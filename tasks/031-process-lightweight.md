@@ -131,4 +131,20 @@
 
 **偏离记档**：无——双源分离按「现实 MD / 工程 JSON+MD」两源三文件落（任务书只约束分离产出，未约束文件数）；产物目录 `docs/procedural-assets/baselines/` 如建议落位。tree.md Family 参数位「族级基建」行的 Baseline 落点由本记录闭合（本 Step 部分）。
 
-（Step 3/4 待执行——每 Step 一段，D16 会话粒度）
+### Step 3 conifer 共享测试 Harness（2026-09-30，代码面 procedural-asset-agent 派遣）
+
+**结果：族级断言面三件交付——4 成员真实消费全绿（25 例·96 次真实几何构建）+ mutation 四类必红（32 例）+ 三门槛 302 文件 / 4961 用例全绿；旧 conifer 19 件 git diff 为空 + src/ 零触碰。含一项主代理裁定：juniperus band 带缘实测重锁。**
+
+**产物清单**（交付代理 agent_715c9a47 两轮，合计 ≈100min / 13.54M tokens）：
+
+- `tests/support/procedural-tree/coniferFamilyHarness.ts` —— **族级断言面**（纯函数断言集，期望值唯一来源 = 工程基线 JSON——数值零硬编码、Baseline↔代码双向对账〔任一侧漂移即红〕；含 schema 校验器 + 新成员消费指引注释块；与 T020 工具脚手架分层：工具函数层 vs 族级断言面）。断言面：① tri 带（8 槽×3 档落 budgetRow + 成员实测带 + slot-0/meta/皮面/rng 逐位对账 + slot-0 Low=lowShellBand）② uv 帧域族级规范（从 1.0 起 +1 连续 + 雪松 1.5 历史例外仅限本员；阈值从真实材质 GLSL 字面量提取非转抄）③ rng/结构计数恒等（三档恒等 + 皮面跨槽恒等；水杉 null → 只断恒等语义；数值 37764/61045/61045 与皮面 28142/16918/16996 对账一致）④ presets 非空（D44 口径 + 基线声明对账）⑤ 卡尺度带（自比超带 ⊆ 记档例外集防漂移锁）＋ 密度谱系固定窗带 + canopy proxy 恒值与预算红线
+- `tests/runtime/procedural/tree/coniferFamily.test.ts` —— 4 成员真实消费主测试（25 例全绿；96 构建 + 8 材质组装 + 4 proxy 构建实测对账）
+- `tests/runtime/procedural/tree/coniferFamily.mutation.test.ts` —— **mutation 四类必红**（32 例，每类绿对照先行防恒红；注入数据全从基线派生零硬编码）：① 数值带变异（11 红：超预算带/带内对账失配/密度卡尺度漂移/canopy 红线）② 恒等性破坏（5 红：三档 rng 不恒等〔水杉 null 档不豁免〕/皮面跨槽不恒等/恒等数值漂移）③ 帧域规则违背（6 红：例外误扩展/不从 1.0 起/非连续/例外漂移/记档失配）④ 结构缺失/schema 破坏（6 红 2 绿对照：缺槽/缺字段/presets 空/基线 schema 篡改 + 未知新成员合法数据全过证明消费路径通）
+
+**主代理裁定——juniperus band 带缘实测重锁**（Baseline↔代码对账发现，活产物数据腐化非代码回归）：记档带 High [26438, 38892] 系 012.3 中间校准态，与基线内「slot-2 用满 98.3%」注记（=39336/40000）自相矛盾；slot-0/meta/皮面/rng 强锚全对账一致。裁定以实测为准重锁（Baseline 是 GENERATOR 可再生活产物，非 D31.1 不回改的历史记录）：High **[26366, 39336]** / Mid **[6264, 9204]** / Low **[1860, 2810]**（旧测试同口径 8 槽×3 档横扫；历史值与重锁原因留脚本注释 + 基线 notes 第 4 条）；harness 恢复 band 逐槽逐档硬门（×4）+ mutation 增 band 判别双例（含余量前提守卫防未来静默失效）；Step 2 测试经实跑实证零修正需求（Diff 维度注册表不消费 band）。
+
+**验证**：npm test **302 文件 / 4961 全绿**（主代理复跑核对；基线 300/4904 +2 文件 +57 用例）+ check:layers **688**（+3 新 TS）+ typecheck 零错 + check:tasks warning 56 持平；`git diff --stat tests/runtime/procedural/tree/ | grep -v coniferFamily` 输出为空（旧 19 件零行变化）；src/ 与 package.json diff 为空。
+
+**偏离记档**：① 断言面较任务书「五项」多出密度谱系与 canopy proxy——均为任务书断言面文字内点名项（mutation ①「越界密度值必红」靶面 + ①「canopyProxy 值」），非扩项；② 基线载入用 Vite JSON import（resolveJsonModule 已开）替代 readFileSync——@types/node 未安装且 package.json 禁改，运行时同一在盘产物语义等价；③ band 硬门恢复属本轮裁定授权范围。
+
+（Step 4 待执行——每 Step 一段，D16 会话粒度）

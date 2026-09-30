@@ -246,12 +246,20 @@ export function buildEngineeringBaseline() {
         source: 'tasks/012.2-metasequoia.md 完成记录 Step 4 + 012.5 ④',
       },
       juniperus: {
-        band: { high: [26438, 38892], mid: [6514, 9526], low: [1884, 2802] },
+        // band 三档 2026-09-30 以实测重锁（T031 Step 3 主代理裁定）：历史记档值 High [26438, 38892] /
+        // Mid [6514, 9526] / Low [1884, 2802] 系 012.3 中间校准态数值，与下条「slot-2 用满 98.3%」注记
+        // （= 39336/40000）自相矛盾属数据腐化——Baseline 是活产物反映当前真实，重锁实测 = 旧测试同口径
+        // （同 seed / profile 路由 / 总量公式 bark+needle+berry）8 槽 × 3 档横扫；详见 notes note-juniperus-band-relock
+        band: { high: [26366, 39336], mid: [6264, 9204], low: [1860, 2810] },
         slot0: { high: 34174, mid: 7962, low: 2442 },
         meta: 34174,
         metaEqualsHigh: true,
-        notes: ['皮恒等 16918 全程不破', 'slot-2 用满 98.3%（预算硬顶——用满非超限，012.5 #20 维持记档）'],
-        source: 'tasks/012.3-juniperus.md 完成记录 Step 4 ②（8 槽×3 档横扫）+ 012.5 ④',
+        notes: [
+          '皮恒等 16918 全程不破',
+          'slot-2 用满 98.3%（预算硬顶——用满非超限，012.5 #20 维持记档）',
+          'band 三档 2026-09-30 T031 Step 3 实测重锁（旧记档 High [26438, 38892] 为中间校准态时差——见 note-juniperus-band-relock）',
+        ],
+        source: 'T031 Step 3 实测重锁（旧测试同口径）+ tasks/012.3-juniperus.md 完成记录 Step 4 ② + 012.5 ④',
       },
       bungeana: {
         band: { high: [31548, 37108], mid: [6544, 7846], low: [2592, 2758] },
@@ -484,6 +492,17 @@ export function buildEngineeringBaseline() {
         conflict: '其余三成员完成记录均记恒等数值（37764/61045/51863），012.2 完成记录未记数值',
         resolution: '水杉 rng 恒等值记 null——数值零发明，恒等语义消费（Step 3 Harness 以测试断言承担，不回补测）',
       },
+      {
+        id: 'note-juniperus-band-relock',
+        fact: '圆柏 tri 带三档带缘',
+        conflict:
+          '旧记档带缘（High [26438, 38892] / Mid [6514, 9526] / Low [1884, 2802]——012.3 中间校准态数值）vs ' +
+          '2026-09-30 T031 Step 3 实测（旧测试同口径 8 槽 × 3 档横扫：High [26366, 39336] / Mid [6264, 9204] / Low [1860, 2810]）；' +
+          '旧记档上沿 38892 与 triBands.juniperus 注记「slot-2 用满 98.3%」（= 39336/40000）自相矛盾',
+        resolution:
+          '主代理裁定以实测重锁（Baseline 是活产物反映当前真实，非历史记录——D31.1 不回改的是任务书/完成记录；' +
+          'slot0/meta/皮面 16918/rng 61045 锚与实测逐位一致不受影响，仅带缘为中间校准态残留）',
+      },
     ],
   };
 }
@@ -560,7 +579,7 @@ export function renderEngineeringBaselineMarkdown() {
   lines.push('| 字段 | 语义 | 来源体系 | 覆盖成员数 |');
   lines.push('|---|---|---|---|');
   lines.push('| `budgetRow` | 家族预算行（High 单上限 / Mid、Low 区间 / Canopy 上限，三角形实数） | lod-spec §5.2 conifer 行 | 族级（4 成员全落带） |');
-  lines.push('| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录 | 4 |');
+  lines.push('| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁——见 notes） | 4 |');
   lines.push('| `triBands.<id>.slot0` / `.meta` | slot-0 三档实数 + meta triangleCount（= High 逐位一致 ×4） | 012.5 ④ 预算探针 | 4 |');
   lines.push('| `canopyProxy` | 远景冠层代理表示（同一 BroadleafCanopyProxy 通道，恒 487） | lod-spec §5.2 + 012.1 Step 3c | 4 |');
   lines.push('| `densitySpectrum.fixedWindowHistorical` | 密度谱系定量带——固定窗历史口径（%M25 冠带绿）×4 值 + min–max 带 + 归因 + caveat | precedents/conifer.md「校准终值带」+ 012.5 ⑥ #19 | 4 |');

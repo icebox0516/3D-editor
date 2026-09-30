@@ -9,7 +9,7 @@
 | 字段 | 语义 | 来源体系 | 覆盖成员数 |
 |---|---|---|---|
 | `budgetRow` | 家族预算行（High 单上限 / Mid、Low 区间 / Canopy 上限，三角形实数） | lod-spec §5.2 conifer 行 | 族级（4 成员全落带） |
-| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录 | 4 |
+| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁——见 notes） | 4 |
 | `triBands.<id>.slot0` / `.meta` | slot-0 三档实数 + meta triangleCount（= High 逐位一致 ×4） | 012.5 ④ 预算探针 | 4 |
 | `canopyProxy` | 远景冠层代理表示（同一 BroadleafCanopyProxy 通道，恒 487） | lod-spec §5.2 + 012.1 Step 3c | 4 |
 | `densitySpectrum.fixedWindowHistorical` | 密度谱系定量带——固定窗历史口径（%M25 冠带绿）×4 值 + min–max 带 + 归因 + caveat | precedents/conifer.md「校准终值带」+ 012.5 ⑥ #19 | 4 |
