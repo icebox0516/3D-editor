@@ -1,6 +1,6 @@
 # T031 树资产生产流程轻量化基建
 
-> 状态：**in-progress（Step 1 done 2026-09-30；2026-09-30 立项——R3-Q1 共识执行序；四 Step 各一会话为默认粒度，D16）** ｜ 无 epic（独立任务）｜ 前置：012.5 族门收官 ✅（2026-09-30）＋ 重轨对照组封存 ✅（`docs/process-baseline/t0124-bungeana-heavy-track/`）｜ 非资产生产任务（无 workflow 声明；Research Gate 见下）
+> 状态：**done（2026-09-30——四 Step 四件套全交付收口：①规则修订 8 项〔D46〕②Baseline+Diff 生成器 ③共享 Harness ④族级 Visual Probe；门内验收 = 四件套就位零补建 ✓；轻轨效果对账归后继龙柏试点）** ｜ 无 epic（独立任务）｜ 前置：012.5 族门收官 ✅（2026-09-30）＋ 重轨对照组封存 ✅（`docs/process-baseline/t0124-bungeana-heavy-track/`）｜ 非资产生产任务（无 workflow 声明；Research Gate 见下）
 
 ## Goal
 
@@ -111,7 +111,7 @@
 
 ### Step 2 ConiferBaseline + Diff 生成器（2026-09-30，代码面 procedural-asset-agent 派遣）
 
-**结果：双源三产物 + 生成器/Diff 生成器 + 测试 14 例交付；npm test 300 文件 / 4904 用例全绿（+1 文件 +14 用例）；零 `src/**` 触碰 + 旧 conifer 19 件测试 git diff 为空 + 事实源文件零改动。**
+**结果：双源三产物 + 生成器/Diff 生成器 + 测试 14 例交付；npm test 300 份测试文件、4904 条用例全数通过（+1 文件 +14 条）；零 `src/**` 触碰 + 旧 conifer 19 件测试 git diff 为空 + 事实源文件零改动。**
 
 **产物清单**（交付代理 agent_76b79b90，≈55min / 4.82M tokens）：
 
@@ -127,13 +127,13 @@
 
 **事实源冲突记档 3 条（产物 notes 不取舍）**：① 水杉密度 34.3（族门闭合值两源一致）vs 012.3 对照句引 34.2——取 34.3，0.1pp 差记档；② 卡尺度成员值与族带两端历史差（cedrus ≥0.3 无上界 / 水杉 0.18–0.30 先于族带收敛）——两存：族带为新成员先验、成员值为历史终态不回改，测试锁「自比超带项 ⊆ 记档例外集」防漂移；③ 水杉 rng 恒等数值未记档——null + note 不回补测，恒等语义归 Step 3 Harness 断言。
 
-**验证**：npm test **300 文件 / 4904 全绿**（主代理复跑 81.8s 逐字核对）+ check:layers 685 + typecheck 零错 + check:tasks 102 份 warning 56 持平；git 改动面 = package.json(+1 行) + 4 新文件/目录，src/、tests/runtime/procedural/tree/（19 件）、4 Spec、4 任务书、conifer.md、DECISIONS diff 全空。
+**验证**：npm test **300 份测试文件、4904 条用例全数通过**（主代理复跑 81.8s 逐字核对）+ check:layers 685 + typecheck 零错 + check:tasks 102 份 warning 56 持平；git 改动面 = package.json(+1 行) + 4 新文件/目录，src/、tests/runtime/procedural/tree/（19 件）、4 Spec、4 任务书、conifer.md、DECISIONS diff 全空。
 
 **偏离记档**：无——双源分离按「现实 MD / 工程 JSON+MD」两源三文件落（任务书只约束分离产出，未约束文件数）；产物目录 `docs/procedural-assets/baselines/` 如建议落位。tree.md Family 参数位「族级基建」行的 Baseline 落点由本记录闭合（本 Step 部分）。
 
 ### Step 3 conifer 共享测试 Harness（2026-09-30，代码面 procedural-asset-agent 派遣）
 
-**结果：族级断言面三件交付——4 成员真实消费全绿（25 例·96 次真实几何构建）+ mutation 四类必红（32 例）+ 三门槛 302 文件 / 4961 用例全绿；旧 conifer 19 件 git diff 为空 + src/ 零触碰。含一项主代理裁定：juniperus band 带缘实测重锁。**
+**结果：族级断言面三件交付——4 成员真实消费全绿（25 例·96 次真实几何构建）+ mutation 四类必红（32 例）+ 三门槛 302 份测试文件、4961 条用例全数通过；旧 conifer 19 件 git diff 为空 + src/ 零触碰。含一项主代理裁定：juniperus band 带缘实测重锁。**
 
 **产物清单**（交付代理 agent_715c9a47 两轮，合计 ≈100min / 13.54M tokens）：
 
@@ -143,8 +143,40 @@
 
 **主代理裁定——juniperus band 带缘实测重锁**（Baseline↔代码对账发现，活产物数据腐化非代码回归）：记档带 High [26438, 38892] 系 012.3 中间校准态，与基线内「slot-2 用满 98.3%」注记（=39336/40000）自相矛盾；slot-0/meta/皮面/rng 强锚全对账一致。裁定以实测为准重锁（Baseline 是 GENERATOR 可再生活产物，非 D31.1 不回改的历史记录）：High **[26366, 39336]** / Mid **[6264, 9204]** / Low **[1860, 2810]**（旧测试同口径 8 槽×3 档横扫；历史值与重锁原因留脚本注释 + 基线 notes 第 4 条）；harness 恢复 band 逐槽逐档硬门（×4）+ mutation 增 band 判别双例（含余量前提守卫防未来静默失效）；Step 2 测试经实跑实证零修正需求（Diff 维度注册表不消费 band）。
 
-**验证**：npm test **302 文件 / 4961 全绿**（主代理复跑核对；基线 300/4904 +2 文件 +57 用例）+ check:layers **688**（+3 新 TS）+ typecheck 零错 + check:tasks warning 56 持平；`git diff --stat tests/runtime/procedural/tree/ | grep -v coniferFamily` 输出为空（旧 19 件零行变化）；src/ 与 package.json diff 为空。
+**验证**：npm test **302 份测试文件、4961 条用例全数通过**（主代理复跑核对；较上轮 300/4904 净增 2 文件 +57 条）+ check:layers **688**（+3 新 TS）+ typecheck 零错 + check:tasks warning 56 持平；`git diff --stat tests/runtime/procedural/tree/ | grep -v coniferFamily` 输出为空（旧 19 件零行变化）；src/ 与 package.json diff 为空。
 
 **偏离记档**：① 断言面较任务书「五项」多出密度谱系与 canopy proxy——均为任务书断言面文字内点名项（mutation ①「越界密度值必红」靶面 + ①「canopyProxy 值」），非扩项；② 基线载入用 Vite JSON import（resolveJsonModule 已开）替代 readFileSync——@types/node 未安装且 package.json 禁改，运行时同一在盘产物语义等价；③ band 硬门恢复属本轮裁定授权范围。
 
-（Step 4 待执行——每 Step 一段，D16 会话粒度）
+### Step 4 族级 Visual Probe（2026-09-30，工具·文档面主代理执行）
+
+**结果：族级探针 10 件落 `docs/procedural-assets/probes/conifer/` + 旧任务目录冻结清单枚举记档；冒烟 5/6 工具实测通过（perf 同构记档）+ 探针三轮修正实录（金丝雀纪律实战）；零 `src/**` 触碰。**
+
+**产物清单**（README + tools/ 9 支）：
+
+- `README.md` —— 定位（四件套之四）+ 能力用法表（环境口径 / `--extra` 轻轨扩展 / `--out` 取证落位）+ #19 crownProjection 双口径采集位说明 + **冻结清单**（57 件全量冻结域 + A/B/C 三类逐份可运行性/冻结理由 + 「9 份」口径对账）+ 冒烟验证记录
+- `tools/cdp.mjs` —— CDP 驱动族级本源（012.5 血缘 + **新增 `screenshotCanvas`**：主视口 canvas 动态 rect + clip 截图〔D45 #4 场景域口径〕+ canvas 占比金丝雀 <40% 抛错）
+- `tools/pixel-diff.mjs` —— 像素 diff 族级本源（012.5 逐字 + 头注）
+- `tools/conifer-members.mjs` —— 成员表共享（默认冻结态 4 成员 + `--extra` 追加 + `--out` 解析）
+- `tools/conifer-baseline-shot.mjs` —— M25 基线帧（Stage 面 + 同机位 empty 差分对）
+- `tools/conifer-montage.mjs` / `conifer-montage-shot.mjs` —— 拼图（manifest 参数化）
+- `tools/conifer-mixed.mjs` —— 混植（46/90m 双距 + console 捕获）
+- `tools/conifer-budget.mjs` —— 预算与表示（slot-0 三档 + **工程基线 JSON 页面消费对账** + canopy 抽查）
+- `tools/conifer-perf.mjs` —— 性能（SOP §4 全流程：阈值表/资源契约/Shadow A/B，012.5 同构参数化）
+- `tools/conifer-crownband.mjs` —— 密度量化（t0124-crownband 泛化，**双分母输出**：固定窗 + 树冠投影带近似——#19 采集位）
+
+**冻结清单枚举核对**（待裁决位 5「以枚举结果为准」）：冻结域 = `docs/acceptance/t012/` 五目录 tools **57 件全量**；A 类逐位复制件 **8 份**（cdp ×4 md5 一致 + pixel-diff ×4 md5 一致）+ B 类同源分化 5 族 10 份（t0123↔t0124 bandwindow/crownband/winmask/wind/evidence——diff 实证非逐位）+ C 类任务专属 39 件。「9 份」共识口径与枚举实差（8 份字面复制件）已记档 README——以枚举为准。
+
+**冒烟验证**（vite 5193 + Chrome 154 headless CDP 9333 vsync-off；收尾进程全清实证 down）：montage/montage-shot ✅ / crownband ✅（**谱系局限记档**：t0122 绿判据 `g>b+8` 对雪松蓝绿叶色不命中——判据常数勿改，对账口径声明承接）/ baseline-shot ✅（三轮修正：①整页→canvas clip〔UI 文字差污染差分〕②tree3aPerf→Stage 面〔机位目标不同〕③补 `__tree3a.unmount()`〔默认装配叠加〕+ empty 收尾同机位）/ budget ✅（baselineMatch:true ×4）/ mixed ✅（console []）/ perf ⚠️同构未全量（README 记档首用先单成员试跑）。
+
+**验证**：npm test 判据不触发（改动面 = docs 探针 + .gitignore〔out/ 临时产物〕+ 任务书——零 `src/**`/`tests/**`/构建脚本）+ check:layers 688 + typecheck 零错 + check:tasks warning 56 持平（收口复跑见下）。
+
+## 全任务收口（四件套就位检查——龙柏试点可启动性）
+
+| 件 | 产物 | 状态 |
+|---|---|---|
+| ① 规则 | D46 + tree.md §1.1 轻轨节 + spine 三处 + task-authoring/模板 | ✅ Step 1（2f83716） |
+| ② Baseline + Diff | `docs/procedural-assets/baselines/` 三产物 + `scripts/conifer-baseline.mjs` + 测试 14 例 | ✅ Step 2（0ddeacc） |
+| ③ 共享 Harness | `tests/support/procedural-tree/coniferFamilyHarness.ts` + 族级/mutation 测试 57 例 | ✅ Step 3（ad12615） |
+| ④ Visual Probe | `docs/procedural-assets/probes/conifer/`（README + 9 支工具）+ 冻结清单 | ✅ Step 4（本节） |
+
+**试点可启动性**：龙柏试点立项时直接消费——调研聚焦差异面（D26 同族口径）+ Step 1 Baseline Diff 对账（`node scripts/conifer-baseline.mjs diff <member.json>`）+ Step 2 初值从工程基线带起步 + Step 4 取证复用 `probes/conifer/`（`--extra asset_tree_kaizuka`）+ 测试消费 `coniferFamilyHarness`——**零补建**。tree.md Family 参数位「族级基建」行已标四件套就位。
