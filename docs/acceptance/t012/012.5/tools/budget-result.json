@@ -1,0 +1,287 @@
+{
+  "budget": {
+    "cedrus": {
+      "meta": 37042,
+      "seed": 3296194777,
+      "high": 37042,
+      "mid": 8698,
+      "low": 2418,
+      "metaEqHigh": true
+    },
+    "metasequoia": {
+      "meta": 32172,
+      "seed": 3180905752,
+      "high": 32172,
+      "mid": 8646,
+      "low": 2482,
+      "metaEqHigh": true
+    },
+    "juniperus": {
+      "meta": 34174,
+      "seed": 1755120523,
+      "high": 34174,
+      "mid": 7962,
+      "low": 2442,
+      "metaEqHigh": true
+    },
+    "bungeana": {
+      "meta": 36752,
+      "seed": 1988762776,
+      "high": 36752,
+      "mid": 7762,
+      "low": 2734,
+      "metaEqHigh": true
+    }
+  },
+  "canopy": {
+    "cedrus": {
+      "250": {
+        "instances": {
+          "high": 0,
+          "mid": 1,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 1,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      },
+      "450": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      }
+    },
+    "metasequoia": {
+      "250": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 1,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 1,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 1,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 1,
+          "buckets": 2,
+          "dualSubmitBuckets": 1
+        }
+      },
+      "450": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      }
+    },
+    "juniperus": {
+      "250": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      },
+      "450": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      }
+    },
+    "bungeana": {
+      "250": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      },
+      "450": {
+        "instances": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "buckets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 1,
+          "culled": 0
+        },
+        "transitionInstances": 0,
+        "transitionTargets": {
+          "high": 0,
+          "mid": 0,
+          "low": 0,
+          "canopy": 0,
+          "culled": 0
+        },
+        "shadowCasterInstances": 1,
+        "transition": {
+          "instances": 0,
+          "buckets": 0,
+          "dualSubmitBuckets": 0
+        }
+      }
+    }
+  },
+  "consoleNoise": []
+}
