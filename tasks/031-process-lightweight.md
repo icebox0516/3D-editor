@@ -109,4 +109,26 @@
 
 **偏离记档**：无——8 项落点与任务书共识清单零偏离；子项 8 落点分流裁定 = 流程级 DECISIONS（D46 §9）+ 资产语义级 precedents（任务书预列三选一中的两选并用，按性质分流本身即任务书授权）。
 
-（Step 2/3/4 待执行——每 Step 一段，D16 会话粒度）
+### Step 2 ConiferBaseline + Diff 生成器（2026-09-30，代码面 procedural-asset-agent 派遣）
+
+**结果：双源三产物 + 生成器/Diff 生成器 + 测试 14 例交付；npm test 300 文件 / 4904 用例全绿（+1 文件 +14 用例）；零 `src/**` 触碰 + 旧 conifer 19 件测试 git diff 为空 + 事实源文件零改动。**
+
+**产物清单**（交付代理 agent_76b79b90，≈55min / 4.82M tokens）：
+
+- `scripts/conifer-baseline.mjs`（923 行）——生成器 + Diff 生成器合一（`generate` / `diff --member <id>` 自比通道 / `diff <file.json>` 文件通道）；族基线数据内嵌、每数值带来源锚、生成确定无时间戳；npm script `conifer:baseline`（package.json 只增一行）
+- `docs/procedural-assets/baselines/conifer-reality-baseline.md` —— **现实基线**（4 成员 × 形态/尺度/叶语言/树皮/果账目，行行带 Spec @版本锚，数值零发明）
+- `docs/procedural-assets/baselines/conifer-engineering-baseline.json` —— **工程基线**（机读 schema 1.0：triBands 8 槽×3 档 + meta=High 逐位 / budgetRow / canopyProxy / densitySpectrum / cardScale / uvFrameDomains / rngLedger / lowShellBand / slotAnchor / familyLanguageIndex / presets / newMemberRulings / notes）
+- `docs/procedural-assets/baselines/conifer-engineering-baseline.md` —— 工程基线说明（字段语义表 + 来源锚体系 + Diff 用法与输入模板）
+- `tests/scripts/conifer-baseline.test.mjs` —— 14 例：schema 完整性 + **再生成逐位一致**（产物可再生机器证明）+ Diff 自比零差异 + 判别力（防恒命中假绿）
+
+**#19 密度谱系口径承接落点**：`densitySpectrum.crownProjection` = 槽位预留（status: reserved-for-pilot-collection）——固定窗历史值 ×4 带口径注不动、树冠投影带新口径数值留给龙柏试点采集回填（空值为设计态非缺失）。
+
+**Diff 门内自测**：`node scripts/conifer-baseline.mjs diff --member bungeana` → 8 维度全命中零冲突（三类判定齐备：带检查 / 规则检查〔uv 从 1.0 起连续分域〕/ 基线未覆盖新维度）；文件通道以龙柏示例数据实测可用。
+
+**事实源冲突记档 3 条（产物 notes 不取舍）**：① 水杉密度 34.3（族门闭合值两源一致）vs 012.3 对照句引 34.2——取 34.3，0.1pp 差记档；② 卡尺度成员值与族带两端历史差（cedrus ≥0.3 无上界 / 水杉 0.18–0.30 先于族带收敛）——两存：族带为新成员先验、成员值为历史终态不回改，测试锁「自比超带项 ⊆ 记档例外集」防漂移；③ 水杉 rng 恒等数值未记档——null + note 不回补测，恒等语义归 Step 3 Harness 断言。
+
+**验证**：npm test **300 文件 / 4904 全绿**（主代理复跑 81.8s 逐字核对）+ check:layers 685 + typecheck 零错 + check:tasks 102 份 warning 56 持平；git 改动面 = package.json(+1 行) + 4 新文件/目录，src/、tests/runtime/procedural/tree/（19 件）、4 Spec、4 任务书、conifer.md、DECISIONS diff 全空。
+
+**偏离记档**：无——双源分离按「现实 MD / 工程 JSON+MD」两源三文件落（任务书只约束分离产出，未约束文件数）；产物目录 `docs/procedural-assets/baselines/` 如建议落位。tree.md Family 参数位「族级基建」行的 Baseline 落点由本记录闭合（本 Step 部分）。
+
+（Step 3/4 待执行——每 Step 一段，D16 会话粒度）
