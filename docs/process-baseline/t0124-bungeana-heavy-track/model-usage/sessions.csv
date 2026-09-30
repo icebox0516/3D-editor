@@ -1,0 +1,10 @@
+session_id,title,parent_id,time_created_utc,time_updated_utc
+sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,新增资产分步验证流程,,2026-09-30T01:28:55+00:00,2026-09-30T08:19:34+00:00
+sess_subagent_agent_eaf34ffe-a588-471b-811b-271696de6394,你是资产现实调研子代理，任务 = 为程序化树木资产「白皮松」生产 Reference Spec（Research ...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T01:54:57+00:00,2026-09-30T02:25:36+00:00
+sess_subagent_agent_96559943-93c7-4a0e-97cc-c4a0381cf52f,你是 procedural-asset-agent，执行 T012.4 白皮松 Step 2 参数化：Conife...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T02:53:15+00:00,2026-09-30T03:09:04+00:00
+sess_subagent_agent_3c53c597-0984-461b-a080-f5ba8c44e9ee,你是 procedural-asset-agent，执行 T012.4 白皮松 Step 3a：几何 + 资产入口...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T03:28:25+00:00,2026-09-30T04:07:34+00:00
+sess_subagent_agent_ee9c3ba9-790f-487e-b2d3-072c2c6751da,你是 park-shader-agent，执行 T012.4 白皮松 Step 3b：材质全套（叶 SDF 第 4...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T03:28:25+00:00,2026-09-30T04:07:35+00:00
+sess_subagent_agent_5cc18ac4-5f7f-4d7a-9591-99bbee638bbb,你是 procedural-asset-agent，执行 T012.4 白皮松 **Step 3a 恢复会话：重验...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T06:09:29+00:00,2026-09-30T06:21:24+00:00
+sess_subagent_agent_9cc0bdea-e03a-4534-8231-28f58927c5f6,你是 threejs-runtime-agent，执行 T012.4 白皮松 Step 3c：DEV 出图面 + ...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T06:46:18+00:00,2026-09-30T07:13:32+00:00
+sess_subagent_agent_258e3971-cefa-4bca-8f0d-f00703418d6a,你是 threejs-runtime-agent，执行 T012.4 白皮松 Step 4 疑点触发的**风动三证...,sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8,2026-09-30T07:57:41+00:00,2026-09-30T08:04:22+00:00
+sess_subagent_agent_5d7ee117-3cfe-446f-ada7-c36041ff12e5,你是调研子代理，为 D:\3D-editor 项目（三维园区编辑器，程序化植被资产生成）调研「中国城市园林绿化常见...,sess_87b52e58-742e-4198-8c5f-029041876dfa,2026-09-20T08:37:55+00:00,2026-09-20T08:53:20+00:00

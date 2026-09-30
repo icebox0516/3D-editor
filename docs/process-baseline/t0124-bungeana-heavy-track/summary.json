@@ -1,0 +1,112 @@
+{
+  "task": "T012.4 白皮松 bungeana 重轨基线快照（一次性归档，非监控流程）",
+  "createdAtUtc": "2026-09-30T10:07:13+00:00",
+  "gitAnchors": {
+    "first": "e88704c 2026-09-30T01:45Z 立项",
+    "last": "7920c79 2026-09-30T08:22Z 收口",
+    "range": "e88704c^..7920c79 共 8 提交"
+  },
+  "mainSession": {
+    "id": "sess_6f690d30-891d-4eb8-a5a9-f27bda1d8ed8",
+    "modelUsageRows": 90,
+    "computedTotalTokensUpperBound": 18304496,
+    "note": "全会话口径上界——含少量非白皮松 turn；事后按 turn/内容过滤可缩小"
+  },
+  "tokenTotals": {
+    "inScopeSubagentsMetadataCompleted": 35444160,
+    "inScopeSubagentsDbIncludingFailedFirstRuns": 66796490,
+    "failedFirstRunsBurn3a3b": 31354545,
+    "mainSessionUpperBound": 18304496,
+    "taskUpperBoundSubagentsPlusMain": 85100986,
+    "note": "不含并行会话主代理代跑的 3b 成功执行成本（无法单独归因）"
+  },
+  "subagents": [
+    {
+      "description": "白皮松 Reference Spec 调研",
+      "status": "completed",
+      "tokensMetadata": 5925183,
+      "tokensDb": 5922968,
+      "dbRows": 60,
+      "durationMsMetadata": 1839570,
+      "durationMsDbSum": 1605562,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "白皮松 Step 2 参数化",
+      "status": "completed",
+      "tokensMetadata": 2223885,
+      "tokensDb": 2223885,
+      "dbRows": 19,
+      "durationMsMetadata": 950098,
+      "durationMsDbSum": 937309,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "白皮松 Step 3a 几何+入口",
+      "status": "failed",
+      "tokensMetadata": null,
+      "tokensDb": 22214564,
+      "dbRows": 88,
+      "durationMsMetadata": null,
+      "durationMsDbSum": 2176504,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "白皮松 Step 3b 材质",
+      "status": "failed",
+      "tokensMetadata": null,
+      "tokensDb": 9139981,
+      "dbRows": 41,
+      "durationMsMetadata": null,
+      "durationMsDbSum": 1571386,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "3a 重验+补缺 共享面收口",
+      "status": "completed",
+      "tokensMetadata": 3255399,
+      "tokensDb": 3255399,
+      "dbRows": 50,
+      "durationMsMetadata": 715240,
+      "durationMsDbSum": 541728,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "白皮松 Step 3c 出图面",
+      "status": "completed",
+      "tokensMetadata": 22935771,
+      "tokensDb": 22935771,
+      "dbRows": 134,
+      "durationMsMetadata": 1635202,
+      "durationMsDbSum": 1449076,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "白皮松风动三证据补采",
+      "status": "completed",
+      "tokensMetadata": 1103922,
+      "tokensDb": 1103922,
+      "dbRows": 22,
+      "durationMsMetadata": 400511,
+      "durationMsDbSum": 366813,
+      "scopeTag": "in-scope"
+    },
+    {
+      "description": "城市树种清单权威调研",
+      "status": "completed",
+      "tokensMetadata": 2638939,
+      "tokensDb": 2638939,
+      "dbRows": 36,
+      "durationMsMetadata": 925717,
+      "durationMsDbSum": 760136,
+      "scopeTag": "preflight-family-level"
+    }
+  ],
+  "attributionCaveats": [
+    "Step 3b 材质的成功执行无独立子代理 metadata——按 012.4 完成记录为并行会话主代理代跑、恢复后按裁定免重验；其成本计入该并行会话主代理 token，本快照无法单独归因",
+    "agent_3c53c597 / agent_ee9c3ba9（3a/3b 首跑）status=failed 且 metadata 无 usage，token 由 db.model_usage 按 childSessionId 回填——首跑并非空烧（合计约 31.4M tokens）",
+    "agent_5d7ee117（09-20 城市树种清单调研）为族级前置调研，服务整个 T012 epic（含后续成员选型），scopeTag=preflight-family-level，计入与否由对账时裁定",
+    "duration 口径：metadata.totalDurationMs 为代理生命周期时长；db duration_ms 之和为请求时长累计（不含等待/中断），两者口径不同，分别保留",
+    "metadata.createdAt/completedAt 为 UTC ISO；db.started_at 已换算为 UTC ISO"
+  ]
+}
