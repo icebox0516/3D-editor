@@ -1,8 +1,9 @@
 /**
  * tests/runtime/procedural/tree/coniferFamily.test.ts —— conifer 族共享 Harness
- * 主测试（T031 Step 3）：4 成员（雪松/水杉/圆柏/白皮松）真实消费全绿 +
- * **第五成员 kaizuka（T012.6 轻轨试点首例）3a 几何面消费用例**（文件尾 describe
- * ——材质/canopy 面随 3b 合并与 3c 接线并入 PROBES 收口）。
+ * 主测试（T031 Step 3 + T012.6 Step 4 收口）：5 成员（雪松/水杉/圆柏/白皮松/龙柏）
+ * 真实消费全绿——**第五成员 kaizuka（T012.6 轻轨试点首例）随 3b 材质合并 + 3c 物种表
+ * 接线 + Step 4 基线升档入 members 收口进 PROBES 数组**（材质 GLSL 阈值提取 + canopy
+ * 面全断言；原 3a 阶段几何侧独立块〔v 域实测提取〕已由 PROBES 粘合提取替代）。
  *
  * 定位（D46 #7 / spine §3 准入口径）：**族级一致性断言的共享消费面首跑**——期望值
  * 唯一来源 = 工程基线产物 conifer-engineering-baseline.json（T031 Step 2），本文件
@@ -13,7 +14,7 @@
  *
  * 覆盖（零 mock——真实几何/材质/proxy 生成；构建手法 = 旧 Lod 测试 buildSlot 先例 +
  * geometryHarness tracker）：
- * - ① tri 带：4 成员 8 槽 × 3 档实测（96 次真实构建）落家族预算行 + 成员实测带；
+ * - ① tri 带：5 成员 8 槽 × 3 档实测（120 次真实构建）落家族预算行 + 成员实测带；
  *   slot-0 三档/meta.triangleCount 与基线逐位对账；slot-0 Low = lowShellBand 记档
  *   ——**顺带锁 Baseline↔代码现状一致**（基线数据腐化或代码漂移任一侧即红，双向）；
  * - ①b canopy：同一 BroadleafCanopyProxy 通道恒值对账 + 预算行 canopy 红线；
@@ -43,11 +44,12 @@ import { JUNIPERUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tre
 import { buildBungeanaGeometry } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaGeometry';
 import { BUNGEANA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaShapeProfile';
 import { buildKaizukaGeometry } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaGeometry';
-import { KAIZUKA_SHAPE_PROFILES, KAIZUKA_SLOT0_PROFILE } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
+import { KAIZUKA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
 import { createCedrusBarkMaterial, createCedrusNeedleMaterial } from '../../../../src/runtime/procedural/tree/cedrus/cedrusMaterials';
 import { createMetasequoiaBarkMaterial, createMetasequoiaNeedleMaterial } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaMaterials';
 import { createJuniperusBarkMaterial, createJuniperusNeedleMaterial } from '../../../../src/runtime/procedural/tree/juniperus/juniperusMaterials';
 import { createBungeanaBarkMaterial, createBungeanaNeedleMaterial } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaMaterials';
+import { createKaizukaBarkMaterial, createKaizukaNeedleMaterial } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaMaterials';
 import { buildBroadleafCanopyGeometry } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
 import { meta as cedrusMeta } from '../../../../src/runtime/procedural/assets/asset_tree_cedrus.asset';
 import { meta as metasequoiaMeta } from '../../../../src/runtime/procedural/assets/asset_tree_metasequoia.asset';
@@ -180,6 +182,27 @@ const PROBES: readonly MemberEnvelope[] = [
         ],
       }),
   },
+  {
+    // T012.6 Step 4 收口（原 3a 几何侧独立块并入）：随 3b 材质合并 + 3c 物种表接线 + Step 4
+    // 基线升档入 members，kaizuka 走 PROBES 全断言面（材质 GLSL 阈值提取 + canopy proxy）
+    id: 'kaizuka',
+    triangleCount: kaizukaMeta.triangleCount,
+    presetIds: kaizukaMeta.presets.map((p) => p.id),
+    runSweep: () =>
+      sweepMember({
+        assetId: 'asset_tree_kaizuka',
+        build: (rng, slot, level) =>
+          buildKaizukaGeometry(rng, KAIZUKA_SHAPE_PROFILES[Math.min(slot, KAIZUKA_SHAPE_PROFILES.length - 1)]!, level),
+        organTris: (stats) => stats.berryTriangles,
+        makeNeedle: () => createKaizukaNeedleMaterial(),
+        makeBark: () => createKaizukaBarkMaterial(),
+        // 龙柏三帧（绳卡 [0,1) / 浆果 [1,2) / 刺卡 [2,3)）：叶材质 kzkUv.y < 1.0 / < 2.0 + 皮材质 vUv.y >= 1.0（结构同圆柏）
+        thresholdPatterns: [
+          { source: 'needle', regex: /kzkUv\.y < ([\d.]+)/g },
+          { source: 'bark', regex: /vUv\.y >= ([\d.]+)/g },
+        ],
+      }),
+  },
 ];
 
 interface MemberSweep {
@@ -231,47 +254,8 @@ function sweepMember<R extends ResultLike>(probe: MemberProbe<R>): MemberSweep {
 
 const sweeps: MemberSweep[] = [];
 
-/** kaizuka（第五成员 3a 几何面）实测收集：8 槽 × 3 档 rng 计数包裹构建 + 皮面账 + 几何侧帧域阈值（无材质/canopy 面——见下方 describe 注） */
-interface KaizukaSweep {
-  bySlot: ConiferTriBySlot[];
-  rngCallsByLevel: Record<ProceduralLevel, number>;
-  barkHighBySlot: number[];
-  thresholds: number[];
-}
-
-let kaizukaSweep: KaizukaSweep;
-
-function sweepKaizuka(): KaizukaSweep {
-  const bySlot: ConiferTriBySlot[] = [];
-  const barkHighBySlot: number[] = [];
-  const rngCallsByLevel = { high: 0, mid: 0, low: 0 } as Record<ProceduralLevel, number>;
-  for (let slot = 0; slot < 8; slot++) {
-    const row: ConiferTriBySlot = { high: 0, mid: 0, low: 0 };
-    for (const level of LEVELS) {
-      const stream = mulberry32(morphSeedOf('asset_tree_kaizuka', slot));
-      let calls = 0;
-      const raw = buildKaizukaGeometry(
-        () => {
-          calls++;
-          return stream();
-        },
-        KAIZUKA_SHAPE_PROFILES[Math.min(slot, KAIZUKA_SHAPE_PROFILES.length - 1)]!,
-        level,
-      );
-      const result = trackGeometry(raw);
-      // 器官三角（浆果）走 raw 闭包差异位（tracker 泛型面 = ResultLike 共有面——四成员 organTris 同口径）
-      row[level] = result.stats.barkTriangles + result.stats.needleTriangles + raw.stats.berryTriangles;
-      if (level === 'high') barkHighBySlot.push(result.stats.barkTriangles);
-      if (slot === 0) rngCallsByLevel[level] = calls;
-    }
-    bySlot.push(row);
-  }
-  return { bySlot, rngCallsByLevel, barkHighBySlot, thresholds: extractKaizukaThresholdsFromGeometry() };
-}
-
 beforeAll(() => {
   for (const probe of PROBES) sweeps.push(probe.runSweep());
-  kaizukaSweep = sweepKaizuka();
 }, 600_000);
 
 afterAll(() => {
@@ -280,9 +264,9 @@ afterAll(() => {
   disposeCanopies();
 });
 
-describe('conifer 族共享 Harness：4 成员真实消费（期望值唯一来源 = 工程基线）', () => {
-  it('收集面：4 成员 × 8 槽 × 3 档 = 96 次真实构建完成（真实消费证据）', () => {
-    expect(sweeps).toHaveLength(4);
+describe('conifer 族共享 Harness：5 成员真实消费（期望值唯一来源 = 工程基线）', () => {
+  it('收集面：5 成员 × 8 槽 × 3 档 = 120 次真实构建完成（真实消费证据——kaizuka Step 4 收口入 PROBES）', () => {
+    expect(sweeps).toHaveLength(5);
     for (const sweep of sweeps) {
       expect(sweep.bySlot).toHaveLength(8);
       expect(sweep.barkHighBySlot).toHaveLength(8);
@@ -321,66 +305,5 @@ describe('conifer 族共享 Harness：4 成员真实消费（期望值唯一来�
         assertDensitySpectrumAgainstBaseline(probe.id, loadConiferBaseline().densitySpectrum.fixedWindowHistorical.members[probe.id]);
       });
     });
-  });
-});
-
-// ═══════════════════════════════════════════════════════════════════
-// 第五成员 kaizuka（T012.6 轻轨试点首例）消费用例——**3a 几何面**
-// （D46 #7 / harness 头注释「新成员消费指引」：按新成员路径消费族级断言集——
-// kaizuka 未入基线 members〔dormant 数据行，见 note-kaizuka-dormant-rows〕，
-// Harness 自动只检家族预算行 + slot-0/meta 自洽 + 恒等语义 + 族规范；**材质阈值
-// 提取与 canopy proxy 面随 3b 合并（kaizukaMaterials GLSL）与 3c 接线
-// （CANOPY_SPECIES 物种表）落地后并入上方 PROBES 数组收口**——本块先以几何侧
-// 实测承担：uv 帧域阈值从几何发射 v 域实测提取〔浆果基 1.0 / 刺卡基 2.0 的
-// 顶点实值——非转抄〕，canopy 恒值断言归 3c。零族级断言复制纪律不变：本块只
-// 调 harness 断言，不复制族级一致性逻辑）
-// ═══════════════════════════════════════════════════════════════════
-
-/** kaizuka 几何侧 uv 帧域阈值实测提取：逐顶点扫 v 域，取各整型器官域的基值
- *  （浆果 [1,2) 域最小 v = 1.0 整、刺卡 [2,3) 域最小 v = 2.0 整——几何发射的
- *  判别阈值顶点实值；绳卡 [0,1) 不产生阈值） */
-function extractKaizukaThresholdsFromGeometry(): number[] {
-  const result = buildKaizukaGeometry(mulberry32(morphSeedOf('asset_tree_kaizuka', 0)), KAIZUKA_SLOT0_PROFILE, 'high');
-  const uv = result.geometry.getAttribute('uv');
-  const bases = new Set<number>();
-  for (let i = 0; i < uv.count; i++) {
-    const v = uv.array[i * 2 + 1]!;
-    if (v >= 1 && v < 2) bases.add(1); // 浆果域在位（其基 = 1.0 判别阈值）
-    else if (v >= 2 && v < 3) bases.add(2); // 刺卡域在位（其基 = 2.0 判别阈值）
-  }
-  result.geometry.dispose();
-  return [...bases].sort((a, b) => a - b).map((b) => Number(b));
-}
-
-describe('conifer 族共享 Harness：第五成员 kaizuka（轻轨试点首例——3a 几何面消费；期望值唯一来源 = 工程基线）', () => {
-  it('收集面：8 槽 × 3 档 = 24 次真实构建完成 + uv 帧域阈值自几何实测提取（真实消费证据）', () => {
-    expect(kaizukaSweep.bySlot).toHaveLength(8);
-    expect(kaizukaSweep.barkHighBySlot).toHaveLength(8);
-    expect(kaizukaSweep.thresholds.length).toBeGreaterThan(0);
-  });
-
-  it('① tri 带：8 槽 × 3 档落家族预算行（新成员路径——kaizuka 基线行 dormant 未入 members，自动跳过成员带对账；slot-0/meta 自洽含 meta = slot-0 High 实数）', () => {
-    expect(kaizukaMeta.triangleCount, 'kaizuka meta.triangleCount 应声明（多档起声明面取细模档——lod-spec §7）').toBeDefined();
-    assertTriBandsAgainstBaseline('kaizuka', kaizukaSweep.bySlot, kaizukaMeta.triangleCount);
-  });
-
-  it('② uv 帧域：几何发射 v 域实测阈值 → 族级规范「从 1.0 起连续分域」（材质 GLSL 判别字面量提取面随 3b 合并后切轨到 PROBES 提取）', () => {
-    assertUvFrameDomainsAgainstBaseline('kaizuka', kaizukaSweep.thresholds);
-  });
-
-  it('③ rng/结构计数恒等：slot-0 三档 rng 消费恒等 + High 皮面跨槽恒等（新成员必测不变量——rngLedger.newMemberRule；数值锁在 kaizukaGeometry.test 成员件）', () => {
-    assertRngLedgerAgainstBaseline('kaizuka', {
-      rngCallsByLevel: kaizukaSweep.rngCallsByLevel,
-      barkHighBySlot: kaizukaSweep.barkHighBySlot,
-    });
-  });
-
-  it('④ presets 非空（D44 族门承接——常绿 default 单卡）', () => {
-    assertPresetsAgainstBaseline('kaizuka', kaizukaMeta.presets.map((p) => p.id));
-  });
-
-  it('⑤ 卡尺度：profile 域直采族带 [0.24, 0.32]（轻轨 Step 2 先验句——新成员无例外记档，超族带即红）', () => {
-    const p = KAIZUKA_SLOT0_PROFILE;
-    assertCardScaleBandAgainstBaseline('kaizuka', [p.rosetteCardMin, p.rosetteCardMin + p.rosetteCardSpan]);
   });
 });

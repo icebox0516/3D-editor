@@ -4,19 +4,21 @@
   "generator": "scripts/conifer-baseline.mjs",
   "family": "conifer",
   "familyLabel": "针叶乔木族",
-  "scope": "T012 四成员（雪松/水杉/圆柏/白皮松）重轨全链收官工程数值；消费方 = 同族后续成员（第五成员龙柏起）轻轨初值先验（D46 #5 / tree.md Step 2 先验句）、Baseline Diff 对账（Step 1 结构分析）、Step 3 共享 Harness。T012.6 第五成员龙柏（轻轨试点首例）Step 3a 几何面先行回填 triBands/presets/cardScale 三块数据行（**dormant——未入 members**：成员资格待 3c canopy 物种表接线 + Step 4 #19 密度双分母采集两块补齐后并入，见 notes note-kaizuka-dormant-rows）。现实事实（形态/尺度/叶语言/树皮/果账目）在 conifer-reality-baseline.md——双源分离。",
+  "scope": "T012 四成员（雪松/水杉/圆柏/白皮松）重轨全链收官工程数值；消费方 = 同族后续成员（第五成员龙柏起）轻轨初值先验（D46 #5 / tree.md Step 2 先验句）、Baseline Diff 对账（Step 1 结构分析）、Step 3 共享 Harness。T012.6 第五成员龙柏（轻轨试点首例）Step 3a–4 全链回填：triBands/presets/cardScale（3a）+ canopyProxy（3c）+ Step 4 升档入 members（#19 双分母采集完成——fixedWindow 42.6 整页口径 + crownProjection 五成员首采，见 notes）。现实事实（形态/尺度/叶语言/树皮/果账目）在 conifer-reality-baseline.md——双源分离。",
   "sources": {
     "specs": {
       "cedrus": "docs/research/cedrus-reference.md @1.0",
       "metasequoia": "docs/research/metasequoia-reference.md @1.0",
       "juniperus": "docs/research/juniperus-reference.md @1.1",
-      "bungeana": "docs/research/bungeana-reference.md @1.1"
+      "bungeana": "docs/research/bungeana-reference.md @1.1",
+      "kaizuka": "docs/research/kaizuka-reference.md @1.1"
     },
     "taskRecords": {
       "cedrus": "tasks/012.1-cedrus.md 完成记录",
       "metasequoia": "tasks/012.2-metasequoia.md 完成记录",
       "juniperus": "tasks/012.3-juniperus.md 完成记录",
-      "bungeana": "tasks/012.4-bungeana.md 完成记录"
+      "bungeana": "tasks/012.4-bungeana.md 完成记录",
+      "kaizuka": "tasks/012.6-kaizuka.md 完成记录"
     },
     "precedents": "docs/procedural-assets/precedents/conifer.md",
     "familyGate": "docs/acceptance/t012/012.5/README.md（族门第二跑取证）",
@@ -27,7 +29,8 @@
     "cedrus",
     "metasequoia",
     "juniperus",
-    "bungeana"
+    "bungeana",
+    "kaizuka"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方）",
@@ -188,9 +191,9 @@
       "notes": [
         "皮面恒等 16918（同圆柏拓扑档）",
         "slot-0 High 33092 ≈ Step 1 设计值 33000（差 +0.3%）",
-        "slot-0 Low 2344 低于族参考带下沿 2418（−3.1%）= Step 1 已记档超带项实测确认（预算行内合法；90m 剪影证据归 Step 4——012.5 #11 口径）"
+        "slot-0 Low 2344 低于旧族参考带下沿 2418（−3.1%）= Step 1 超带项实测确认（预算行内合法）；Step 4 升档后族参考带重锁 [2344, 2734]（note-kaizuka-low-band-relock）+ 混植 90m 剪影可辨证据在档（docs/acceptance/t012/012.6/mixed/——012.5 #11 口径）"
       ],
-      "source": "tasks/012.6-kaizuka.md 完成记录 Step 3a（初版探针 8 槽 × 3 档横扫）"
+      "source": "tasks/012.6-kaizuka.md 完成记录 Step 3a（初版探针 8 槽 × 3 档横扫）+ Step 4（升档入 members）"
     }
   },
   "canopyProxy": {
@@ -199,10 +202,11 @@
       "cedrus": 487,
       "metasequoia": 487,
       "juniperus": 487,
-      "bungeana": 487
+      "bungeana": 487,
+      "kaizuka": 487
     },
-    "note": "同一 BroadleafCanopyProxy 通道（cedrus 3c 接线起族内复用）；恒 487 = 阔叶同恒值；簇场入选 156 封顶、无退化槽",
-    "source": "docs/procedural-assets/lod-spec.md §5.2 conifer 行 + tasks/012.1-cedrus.md 完成记录 Step 3c"
+    "note": "同一 BroadleafCanopyProxy 通道（cedrus 3c 接线起族内复用）；恒 487 = 阔叶同恒值；簇场入选 156 封顶、无退化槽（5 成员——kaizuka 3c 实测同恒值，Step 4 升档）",
+    "source": "docs/procedural-assets/lod-spec.md §5.2 conifer 行 + tasks/012.1-cedrus.md 完成记录 Step 3c + tasks/012.6-kaizuka.md 完成记录 Step 3c/Step 4（kaizuka 实测锚 + 升档）"
   },
   "densitySpectrum": {
     "fixedWindowHistorical": {
@@ -211,7 +215,8 @@
         "cedrus": 33,
         "metasequoia": 34.3,
         "juniperus": 22.8,
-        "bungeana": 45.2
+        "bungeana": 45.2,
+        "kaizuka": 42.6
       },
       "band": [
         22.8,
@@ -221,18 +226,28 @@
         "cedrus": "层板（层叠观感带）",
         "metasequoia": "密羽（密连续锥）",
         "juniperus": "小树稀释（8m 小树固定窗稀释 ~10pt+）",
-        "bungeana": "疏散半透光（11.5m 大树固定窗 +12pp 高于带——疏散冠 caveat 例外第一例，未触发方向）"
+        "bungeana": "疏散半透光（11.5m 大树固定窗 +12pp 高于带——疏散冠 caveat 例外第一例，未触发方向）",
+        "kaizuka": "密实柱冠（狭柱小冠幅 + 绳卡密布——固定窗内高覆盖；Step 2 预记 6–9m 小树体量稀释 caveat 未触发：33.0 起步 → 42.6 终值）"
       },
       "caveat": "固定窗对体量敏感为口径特性（差异归因 = 体量 + 叶语言结构差，非密度缺陷——各树身份判定均成立）；Spec 承重半透光疏散结构时低于带不必然缺陷（疏散冠 caveat）；新成员密度类初值从本带起步、初版显著低于带即疑点信号",
       "source": "docs/procedural-assets/precedents/conifer.md「校准终值带」节 + 012.5 ⑥ #19（族门闭合：密度谱系定量带成立）"
     },
     "crownProjection": {
-      "status": "reserved-for-pilot-collection",
+      "status": "pilot-collected",
       "unit": "%树冠投影带绿（树冠投影带口径——升级口径）",
-      "members": {},
-      "band": null,
-      "note": "口径升级槽位预留（012.5 裁定 #19「固定窗 → 树冠投影带」由 T031 Step 2 生成器承接）：旧值不重测、新口径数值留给第五成员（龙柏）试点采集后回填——本槽空值是设计态而非缺失",
-      "source": "docs/acceptance/t012/012.5/README.md ⑥ #19 + tasks/031-process-lightweight.md 待裁决位（012.5 承接表 #19 行）"
+      "members": {
+        "cedrus": 0.3,
+        "metasequoia": 19.9,
+        "juniperus": 37.6,
+        "bungeana": 28.3,
+        "kaizuka": 52.4
+      },
+      "band": [
+        19.9,
+        52.4
+      ],
+      "note": "口径升级首采（012.5 裁定 #19「固定窗 → 树冠投影带」——T012.6 龙柏试点五成员同机位同帧域一次采集，2026-10-01）：采集口径 = 族级 Visual Probe 主视口 clip 1292×932 · M25（25m/az35°/el8° · day · freezeTime · Stage 面）· 绿判据 g > r+8 && g > b+8（t0122 常数，勿改）；同帧固定窗双出（cedrus 0 / metasequoia 2.4 / juniperus 31.9 / bungeana 4.2 / kaizuka 42.6——与历史整页口径不逐位可比，帧域/机位敏感正是升级动机）；band [19.9, 52.4] 取绿判据命中的四成员（cedrus 0.3 = 蓝绿/灰绿叶色判据局限非密度缺陷——探针 README 谱系局限记档，待对账口径声明）；kaizuka 52.4 = 五成员最高（密实柱冠读向）；整页 1920×1080 历史口径交叉帧 52.2 与 clip 口径一致（±0.2pp）",
+      "source": "docs/acceptance/t012/012.6/（crownband 双分母采集 2026-10-01）+ docs/procedural-assets/probes/conifer/README.md #19 采集位 + docs/acceptance/t012/012.5/README.md ⑥ #19"
     }
   },
   "cardScale": {
@@ -322,6 +337,18 @@
         ],
         "status": "family-rule"
       },
+      "kaizuka": {
+        "domains": [
+          "皮",
+          "浆果",
+          "刺卡"
+        ],
+        "thresholds": [
+          1,
+          2
+        ],
+        "status": "family-rule"
+      },
       "bungeana": {
         "domains": [
           "束卡",
@@ -358,22 +385,28 @@
         "rngConstantAcrossLods": 51863,
         "barkFaceConstant": 16996,
         "source": "tasks/012.4-bungeana.md 完成记录 Step 3a"
+      },
+      "kaizuka": {
+        "rngConstantAcrossLods": 57666,
+        "barkFaceConstant": 16918,
+        "source": "tasks/012.6-kaizuka.md 完成记录 Step 3a（rng 恒等 57666 + 皮面恒等 16918 跨 8 槽）"
       }
     },
     "newMemberRule": "第五成员起 rng 恒等与器官零 rng 账目为必测不变量（Step 3 共享 Harness 消费本约束）",
-    "source": "4 份任务书完成记录（数值）+ docs/procedural-assets/lod-spec.md §2.3（约束语义）"
+    "source": "5 份任务书完成记录（数值）+ docs/procedural-assets/lod-spec.md §2.3（约束语义）"
   },
   "lowShellBand": {
     "unit": "三角形实数（slot-0 Low 档）",
     "familyObservedBand": [
-      2418,
+      2344,
       2734
     ],
     "members": {
       "cedrus": 2418,
       "metasequoia": 2482,
       "juniperus": 2442,
-      "bungeana": 2734
+      "bungeana": 2734,
+      "kaizuka": 2344
     },
     "constraint": "Low 壳卡隔簇抽取口径（012.5 #11 本门闭合——横向证据：四树 Low slot-0 全落带 + 混植 90m 远景剪影可辨无坍缩无断层）；本带为族内实测分布带（参考带），硬门为 budgetRow.low 1500–3000",
     "source": "docs/acceptance/t012/012.5/README.md ④ 预算表 + ⑥ #11"
@@ -402,44 +435,54 @@
       "totalHeight": 11.5,
       "source": "tasks/012.4-bungeana.md 完成记录 Step 1（slot-0 11.5m 锚）"
     },
-    "note": "体量谱系 8–20m+（012.5 #28：conifer 体量带宽于阔叶为 epic Constraints 现实同构，骨架树/庭荫树体量差接受）"
+    "kaizuka": {
+      "totalHeight": 7.5,
+      "source": "tasks/012.6-kaizuka.md 完成记录 Step 2（slot-0 7.5m 标准中龄密柱锚——Spec 生产锚 6–9m 域中位；涌现树高实测 7.944）"
+    },
+    "note": "体量谱系 7.5–20m+（012.5 #28：conifer 体量带宽于阔叶为 epic Constraints 现实同构，骨架树/庭荫树体量差接受）"
   },
   "familyLanguageIndex": {
     "leafLanguages": {
       "cedrus": "第 1 型：短枝莲座簇卡 + 长枝散生针卡（长短枝双挂点）",
       "metasequoia": "第 2 型：羽状小枝卡（脱落性小枝系统、对生二列）",
       "juniperus": "第 3 型：绳状鳞卡（鳞叶小枝聚合）+ 刺卡 minority（二型叶同株——族内首例双叶型并存）",
-      "bungeana": "第 4 型：三针束聚合卡（束生短枝单律 + 螺旋束位）"
+      "bungeana": "第 4 型：三针束聚合卡（束生短枝单律 + 螺旋束位）",
+      "kaizuka": "第 3 型第二成员：绳状鳞卡族内重复消费（零新 SDF——轻轨试点正面考点）+ 刺卡收缩幼态梢 minority 1/1（vs 圆柏 2——成株 ≥90% 鳞叶）"
     },
     "barkLanguages": {
       "cedrus": "第 14 语言：鳞状方块片系",
       "metasequoia": "第 15 语言：纵长条片-纤维剥落系（红褐基调）",
       "juniperus": "第 16 语言：灰-灰褐基调纵长条片剥落系",
-      "bungeana": "第 17 语言：白基调多色斑驳薄片剥落系（族内首个非褐色系）"
+      "bungeana": "第 17 语言：白基调多色斑驳薄片剥落系（族内首个非褐色系）",
+      "kaizuka": "第 16 语言种级同型（同种 *J. chinensis* 三调色直承——单色皮无 y-ramp 年龄轴，#26 不触发）"
     },
     "skeletonTypes": {
       "cedrus": "层状轮生（近轮生成层 + 层角梯度 + 层隙观感带）",
       "metasequoia": "对生轮生密连续锥（decussate 方位律 + tierGapBand 0）",
       "juniperus": "高度域连续散生（第三骨架型——层位契约字段退化消费，零契约修订）",
-      "bungeana": "高度域连续散生第二例直承（零契约修订）"
+      "bungeana": "高度域连续散生第二例直承（零契约修订）",
+      "kaizuka": "高度域连续散生第三例直承 + 螺旋方位律 identity（azimuth 沿高度零 rng 确定性缓转——几何参数非契约位）"
     },
     "crownEnvelopes": {
       "cedrus": "层叠尖塔冠（锥形收顶指数 + 基部最宽）",
       "metasequoia": "密连续锥（同锥形收顶、无层隙）",
       "juniperus": "柱/卵双型冠（第三极——狭圆柱 0.2–0.3 ↔ 卵圆 0.4–0.6）",
-      "bungeana": "开张卵圆→伞形平顶（第四型——exp<1 端型首用 + 解析冠顶适配）"
+      "bungeana": "开张卵圆→伞形平顶（第四型——exp<1 端型首用 + 解析冠顶适配）",
+      "kaizuka": "全柱带 0.22–0.35 恒定（柱体包络域收窄消费——零新包络型，无卵圆/开张端）"
     },
     "fruitForms": {
       "cedrus": "第 1 型：直立如烛账目（两类果并存 + 宿存中轴第三类）",
       "metasequoia": "第 2 型：下垂绿果 + 雄序枯穗双器官账目",
       "juniperus": "第 3 型：浆果双熟度白霜账目（posHash 零 rng）",
-      "bungeana": "第 4 型：双态两年熟松果账目（近景点彩级；Mid/Low 省略 vs 圆柏 Mid 全量——LOD 取舍差异 012.5 #25）"
+      "bungeana": "第 4 型：双态两年熟松果账目（近景点彩级；Mid/Low 省略 vs 圆柏 Mid 全量——LOD 取舍差异 012.5 #25）",
+      "kaizuka": "第 3 型账目继承 + 熟果色相改写：霜蓝纯调 0x4f6a9e（B>2R 且 B>2G vs 圆柏暗蓝紫底）+ 霜量收 0.14–0.28（「微被白粉」FRPS 直证）"
     },
     "windComponents": {
       "cedrus": "三成分（整层低频慢摆 + 层缘/针簇高频颤 + 顶梢专路）",
       "metasequoia": "两成分（顶梢不消费）",
       "juniperus": "两成分（顶梢不消费）",
-      "bungeana": "两成分（顶梢不消费）"
+      "bungeana": "两成分（顶梢不消费）",
+      "kaizuka": "两成分（顶梢不消费——第四例；密实柱冠无独立顶梢摆证据）"
     },
     "source": "docs/procedural-assets/precedents/conifer.md（资产总表 + 各维度节）"
   },
@@ -512,7 +555,13 @@
       "id": "note-kaizuka-dormant-rows",
       "fact": "第五成员龙柏（T012.6 轻轨试点首例）基线数据行 vs 成员资格",
       "conflict": "Step 3a（2026-09-30）已实测回填 triBands/presets/cardScale 三块 kaizuka 数据行，但成员资格（members 数组）需要 canopyProxy.members.kaizuka（3c 物种表接线后可测）与 densitySpectrum.members.kaizuka（Step 4 #19 双分母采集）两块数值——3a 阶段均不可测（数值零发明）",
-      "resolution": "数据先行、资格后并（dormant 行）：kaizuka 不入 MEMBER_IDS（schema 校验与 Harness 已知成员断言不消费 dormant 行——coniferFamily.test.ts kaizuka 用例按「新成员」路径走家族预算行 + slot-0 自洽）；3c 接线 + Step 4 采集后两块补齐、members 加入 kaizuka 即自动升档为已知成员带（Harness 断言面零扩充）；lowShellBand/rngLedger/uvFrameDomains 等其余块随升档一并回填（3a 实测备查：slot-0 Low 2344 / rng 三档恒等 57666 / 皮面 16918 / 帧域阈值 [1.0, 2.0]）"
+      "resolution": "数据先行、资格后并（dormant 行）：kaizuka 不入 MEMBER_IDS（schema 校验与 Harness 已知成员断言不消费 dormant 行——coniferFamily.test.ts kaizuka 用例按「新成员」路径走家族预算行 + slot-0 自洽）；canopyProxy 块 kaizuka 行已随 3c 物种表接线实测回填（487 恒值——2026-10-01），余 densitySpectrum.members.kaizuka（Step 4 #19 双分母采集）一块——采集后 members 加入 kaizuka 即自动升档为已知成员带（Harness 断言面零扩充）；lowShellBand/rngLedger/uvFrameDomains 等其余块随升档一并回填（3a 实测备查：slot-0 Low 2344 / rng 三档恒等 57666 / 皮面 16918 / 帧域阈值 [1.0, 2.0]）。**已收口（2026-10-01 Step 4）**：#19 双分母采集完成（crownProjection 五成员首采 + fixedWindow 整页口径补拍 42.6）——kaizuka 入 MEMBER_IDS，canopyProxy/rngLedger/uvFrameDomains/slotAnchor/语言谱系各块成员行一并升档回填，coniferFamily.test kaizuka 用例收口入 PROBES 数组（材质 GLSL 阈值提取 + canopy 面全断言）"
+    },
+    {
+      "id": "note-kaizuka-low-band-relock",
+      "fact": "Low 壳卡族参考带带缘（012.5 ④ [2418, 2734]）vs 第五成员 kaizuka slot-0 Low 2344",
+      "conflict": "kaizuka Low 2344 低于旧参考带下沿 2418（−3.1%）——Step 1 Diff 超带项记档（预算行 1500–3000 内合法）；归因 = 6–9m 小树簇量自然稀释（3981 vs 圆柏 4231）",
+      "resolution": "主代理裁定：kaizuka Step 4 升档入 members 后族参考带随五成员实测重锁 [2344, 2734]（先例 = note-juniperus-band-relock 同型——Baseline 是活产物反映当前真实；硬门仍为 budgetRow.low 1500–3000 不动）；混植 90m 剪影可辨证据在档（docs/acceptance/t012/012.6/mixed/mixed-planting-90m.png——012.5 #11 口径闭环）"
     }
   ]
 }

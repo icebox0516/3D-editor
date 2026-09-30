@@ -1,8 +1,8 @@
-# Conifer 现实基线（针叶乔木族 · 4 成员现实事实）
+# Conifer 现实基线（针叶乔木族 · 5 成员现实事实）
 
 > GENERATOR: scripts/conifer-baseline.mjs（生成产物——修改数据请改脚本后 `npm run conifer:baseline` 重新生成，勿手改）
-> Baseline Version: 1.0 ｜ Family: conifer（T012 epic 四成员：雪松/水杉/圆柏/白皮松）
-> 定位：**现实基线** = 4 成员 Reference Spec 的现实事实（形态/尺度/叶语言/树皮/果账目）——同族后续成员（第五成员龙柏起）Step 1 结构分析消费（D46 #1：调研聚焦差异面 + Baseline Diff 对账）。工程数值（tri 带/密度谱系等）在 [conifer-engineering-baseline.json](conifer-engineering-baseline.json)——**双源分离**（T031 待裁决位 3）。
+> Baseline Version: 1.0 ｜ Family: conifer（T012 epic 四成员重轨 + T012.6 增补轮第五成员龙柏轻轨试点）
+> 定位：**现实基线** = 5 成员 Reference Spec 的现实事实（形态/尺度/叶语言/树皮/果账目；第五成员龙柏为差异面 Spec——家族共性区段引用承接 juniperus Spec）——Step 1 结构分析消费（D46 #1：调研聚焦差异面 + Baseline Diff 对账）。工程数值（tri 带/密度谱系等）在 [conifer-engineering-baseline.json](conifer-engineering-baseline.json)——**双源分离**（T031 待裁决位 3）。
 
 ## 来源锚体系
 
@@ -18,6 +18,7 @@
 | **metasequoia**<br>水杉 Metasequoia glyptostroboides（柏科〔APG 口径〕，落叶） | 干通直（excurrent 强领导干）；大枝不规则轮生 + 斜展上举；小枝对生/近对生、侧生小枝下垂；冠形幼-中龄窄圆锥/尖塔形→老树阔圆锥 | docs/research/metasequoia-reference.md @1.0 §消费摘要 |
 | **juniperus**<br>圆柏 Juniperus chinensis（柏科刺柏属，常绿、雌雄异株） | 主干通直；大枝斜展上举（下部枝 40–50° 近平展、上部 30–40° 上举；天津型下枝近水平 70–85°）；无层状轮生结构——高度域连续密实冠（族内第三骨架型）；幼树枝条斜上成尖塔→老树下部大枝平展成广圆；中龄冠形域狭圆柱—卵圆—阔卵/广圆谱系（株间变幅大）；冠内密实 90–95% 实心观感 | docs/research/juniperus-reference.md @1.1 §消费摘要 |
 | **bungeana**<br>白皮松 Pinus bungeana（松科松属，常绿、中国特有） | 主干明显或从树干近基部分成数干（单干/近基多干双态——公园常见多干、园林单干为修剪产物；真近基并立型生产不可承载，工程侧以连续参数渐近承载 s08 型）；干通直至略弯（老树端 S 形扭曲）；大枝较细长、斜展、先端上翘；无严格轮生成层（散生为主 4/6 问一致、弱层性趋势不承重）；冠形宽塔形→中龄开张卵圆→老树伞形平顶开阔（中龄冠幅:冠高 ≈0.8–1.2、老树伞形端 >1.2 平截外抛） | docs/research/bungeana-reference.md @1.1 §消费摘要 |
+| **kaizuka**<br>龙柏 Juniperus chinensis 'Kaizuca'（柏科刺柏属，圆柏栽培变种，常绿、雌株品系） | 栽培变种差异面 identity（公园语境三判据链 vs 圆柏原变种）：①大枝向上直展贴干 + 「常有扭转上升之势」（拧转观感权威原句——螺旋方位律名源「盘旋而上的巨龙」）+ 小枝密 + 枝端等长密簇（簇生端——Bean's clustered 同证）；②冠形恒定狭圆柱/柱状塔形——幼中老无序列变化记述（vs 圆柏尖塔→柱/卵→广圆三段序列，无老树开张端）；③成株全鳞叶 ≥90%（vs 圆柏壮龄二型兼刺）；单干通直（「树干挺直」）；螺旋角/贴干程度/上举角量化读向 Unknown——生产从工程基线带起步（轻轨预设路径）；混淆面 = 塔柏 cv. Pyramidalis 柱状冠但叶多为刺形——叶型判据区分 | docs/research/kaizuka-reference.md @1.1 §消费摘要 |
 
 ## 尺度锚（体量/冠幅/干高）
 
@@ -27,6 +28,7 @@
 | **metasequoia**<br>水杉 Metasequoia glyptostroboides（柏科〔APG 口径〕，落叶） | 树高 18–25m（栽培权威域 19–30m 中低段）；冠幅比 0.22–0.30（密林竞争冠可展至 0.5）；干高比 0.35–0.50；干基膨大/板根状——中龄公园 ×1.5–2.0（公园老龄照片 ×2.2–3.3）；胸径上限 2.5m（原生巨树，超公园语境） | docs/research/metasequoia-reference.md @1.0 §消费摘要 |
 | **juniperus**<br>圆柏 Juniperus chinensis（柏科刺柏属，常绿、雌雄异株） | 树高 6–10m（中龄公园典型生产锚；物种上限 20–25m、胸径 3.5m）；冠幅比分型——狭圆柱 0.2–0.3 / 卵圆 0.4–0.6 / 阔卵老树端 0.7–0.9；干高比（裸干）0.1–0.2（下枝低着生密冠贴地感）；干基 ≤1.3 常态（无显著板根） | docs/research/juniperus-reference.md @1.1 §消费摘要 |
 | **bungeana**<br>白皮松 Pinus bungeana（松科松属，常绿、中国特有） | 树高 9–15m（中龄公园典型生产锚；物种上限 30m/胸径 3m 野生极值；慢生三源一致）；冠幅比 0.7–1.2（中龄 0.7–1.0 → 中老 0.8–1.2 → 老树伞形端 >1.2）；裸干比 0.25–0.4；干基膨大弱 ≤1.3 常态 | docs/research/bungeana-reference.md @1.1 §消费摘要 |
+| **kaizuka**<br>龙柏 Juniperus chinensis 'Kaizuca'（柏科刺柏属，圆柏栽培变种，常绿、雌株品系） | 树高 6–9m（生产锚——NC State 域 4.6–9.1m + 圆柏族域 6–10m 重叠主体段）；冠幅比 0.2–0.35 狭圆柱主形（族内最窄均值意义确证：谱系窄 + 无广圆端；中国列植语境更窄无独立量化源）；干高比 0.1–0.2 族带弱读承接；生长速度 medium；口径排除 = 匍地龙柏/球形绿篱雕塑修剪态/斑叶型域外（准入 = 中龄公园典型单干乔木） | docs/research/kaizuka-reference.md @1.1 §消费摘要 |
 
 ## 叶语言（表达路径核心）
 
@@ -36,6 +38,7 @@
 | **metasequoia**<br>水杉 Metasequoia glyptostroboides（柏科〔APG 口径〕，落叶） | 「叶」单位 = 脱落性侧生小枝系统（叶与小枝整枝脱落、冬季仅存骨架枝级）；侧生小枝对生、叶排成二列成羽状、整体轮廓卵状椭圆 3–7 × 1.5–4cm；单叶条形扁平无柄 0.8–1.5cm × 1.2–2mm（老树；幼树叶更长）、对生 decussate 基部扭转二列、沿轴 45–60° 着生间距 2–5mm、先端钝圆；两面色差温和（上面蓝绿/黄绿、下面明显较淡）；落叶性——春浅绿→夏深绿→秋橙/狐红→红褐古铜（9 月末冠仍亮绿实证、11 月叶落尽） | docs/research/metasequoia-reference.md @1.0 §消费摘要 |
 | **juniperus**<br>圆柏 Juniperus chinensis（柏科刺柏属，常绿、雌雄异株） | 二型叶（表达路径核心）——幼树全刺叶→壮龄/中龄鳞叶绝对主导 + 少量刺叶→老龄趋全鳞叶；刺叶三叶交互轮生、披针形 6–12mm、上面两条白粉带；鳞叶紧密直伸近披针形 2.5–5mm（FoC 域 1.5–3mm）、交互对生四列贴生；末级鳞叶小枝自成绳状 corded 聚合叶化单元（单鳞叶 mm 级不独立挂点）；深绿/暗绿—蓝绿域带灰蓝霜调、无两面色差（终审口径）、阳面灰绿亮/阴面深绿暗；龙柏注记：『Kaizuka』= 圆柏栽培变种（主枝斜展、小枝簇生、鳞叶鲜绿、雌株）——与圆柏共骨架基座 | docs/research/juniperus-reference.md @1.1 §消费摘要 |
 | **bungeana**<br>白皮松 Pinus bungeana（松科松属，常绿、中国特有） | 针叶 3 针一束、粗硬、长 5–10cm × 径 1.5–2mm（横截面扇状三角→束外观近扇形放射）；束内 V 形-扇形开展中张角 15–45°、束沿枝螺旋排列、束间距 ≈针长 1/3–1/2（≈2–5cm）；叶鞘早落（束基裸）、针叶存留 2–4 年、背腹两侧气孔线；叶色深绿-中绿带黄绿/灰绿调、无显著两面色差（族内第 4 数据点）、阳面黄绿亮/阴面灰绿暗；⚠ 照片判针数系统性不可靠（束截面+视角遮挡效应）——束针数由文字承重 | docs/research/bungeana-reference.md @1.1 §消费摘要 |
+| **kaizuka**<br>龙柏 Juniperus chinensis 'Kaizuca'（柏科刺柏属，圆柏栽培变种，常绿、雌株品系） | 鳞叶成株 ≥90% 四列（NC State 原句）、排列紧密交互对生；幼态梢 awl 刺叶 minority（幼树分档，成株回到鳞叶——vs 圆柏壮龄兼刺常态）；「vs 圆柏鳞叶更为扁平」弱承重单源（龙柏不扁平读向）；色 = 鲜绿/翠绿域（FRPS「幼嫩时淡黄绿色，后呈翠绿色」+ vivid green/bluish-green 四源同向——vs 圆柏深绿蓝灰霜调，族内第 5 色相数据点）；常绿无季相四季常青（default 单卡）；鳞叶微观机制家族共性承接 juniperus Spec | docs/research/kaizuka-reference.md @1.1 §消费摘要 |
 
 ## 树皮语言
 
@@ -45,6 +48,7 @@
 | **metasequoia**<br>水杉 Metasequoia glyptostroboides（柏科〔APG 口径〕，落叶） | 纵向长条片/纤维状剥落；幼树淡橙褐带深色剥落鳞片→老树暗红褐至灰褐、深纵裂；脊:沟 ≈2–3:1、深索状浮雕、长纤维条边缘翘起（工程语言位 = 第 15 语言，见工程基线） | docs/research/metasequoia-reference.md @1.0 §消费摘要 |
 | **juniperus**<br>圆柏 Juniperus chinensis（柏科刺柏属，常绿、雌雄异株） | 深灰色，纵裂成条片开裂；灰-灰褐基调纵长条片剥落（vs 水杉红褐基调——同为条片轴、色相轴区分）；枝皮灰长纤维条剥（工程语言位 = 第 16 语言，见工程基线） | docs/research/juniperus-reference.md @1.1 §消费摘要 |
 | **bungeana**<br>白皮松 Pinus bungeana（松科松属，常绿、中国特有） | 三段序列（FRPS 原句）：幼树皮光滑灰绿→成树不规则薄块片脱落露淡黄绿新皮→老树淡褐灰/灰白色裂成鳞状块片脱落、脱落后近光滑露粉白色内皮、白褐相间成斑鳞状；中龄公园典型（成树段）斑块参数：乳白/灰白 40–65% + 灰褐/深灰褐 20–30% + 近黑 5–10% + 淡黄绿新皮露斑；斑块地图状不规则大小混杂、边缘窄-中等过渡带（终审槽间分歧不取单一读向）、薄片翘边在亮斑边缘、表面近光滑弱浮雕 + 浅纵细纹；株内梯度：干基老皮深→上部主干/大枝新皮平滑浅白（越向梢部越白越光滑）（工程语言位 = 第 17 白基调多色斑驳系，见工程基线） | docs/research/bungeana-reference.md @1.1 §消费摘要 |
+| **kaizuka**<br>龙柏 Juniperus chinensis 'Kaizuca'（柏科刺柏属，圆柏栽培变种，常绿、雌株品系） | 圆柏同型深灰褐纵长条裂预期（第 16 语言种级同型——单色皮，无 y-ramp 年龄轴记述不编造；家族共性承接 juniperus Spec §5.3，差异面零重复调研） | docs/research/kaizuka-reference.md @1.1 §消费摘要 |
 
 ## 果账目（器官账目）
 
@@ -54,8 +58,9 @@
 | **metasequoia**<br>水杉 Metasequoia glyptostroboides（柏科〔APG 口径〕，落叶） | 雌球果单生去年生枝顶、果柄伸长成熟时下垂；近球形/略方形 1.4–2.5 × 1.6–2.3cm、当年 10–11 月成熟（主语境 9–10 月 = 未熟绿色近成熟体）、冬季枝上仍挂少量宿存；雄球花卵形 2.5–5.5 × 2–3.8mm、上年秋已形成花序穗下垂、次年春（2–3 月）落粉——主语境枯穗残留（工程双器官账目源） | docs/research/metasequoia-reference.md @1.0 §消费摘要 |
 | **juniperus**<br>圆柏 Juniperus chinensis（柏科刺柏属，常绿、雌雄异株） | 浆果状肉质球果、近圆球形径 6–8mm（FoC 域 4–9mm）、两年成熟、熟时暗褐色被白粉（或白粉脱落）、不开裂；同树异年果并存（当年绿幼果 + 翌年蓝黑霜粉熟果）；着生枝腋/小枝节间散生或 2–4 枚小簇；12 月枝上仍大量宿存（20+ 果/枝段——宿存量级中量-较多档）；雌雄异株——果实账目按雌株锚；雄球花黄色椭圆 4–6 × 2–3mm、春季可见 | docs/research/juniperus-reference.md @1.1 §消费摘要 |
 | **bungeana**<br>白皮松 Pinus bungeana（松科松属，常绿、中国特有） | 球果通常单生、初直立后下垂（下垂态仅二年生成果）、两年熟（第二年 10–11 月成熟）、成熟前淡绿色熟时淡黄褐色；卵圆/圆锥状卵圆 5–7 × 4–6cm、有短梗或几无梗；生长季主视觉 = 一年生小绿幼果（卵圆约 1–1.5cm、低-中量单生）；种鳞近菱形有横脊（近景细节位）；雄球花卵圆/椭圆约 1cm、聚生新枝基部成穗状 5–10cm 橙黄色（4–5 月物候窗、默认不做维持） | docs/research/bungeana-reference.md @1.1 §消费摘要 |
+| **kaizuka**<br>龙柏 Juniperus chinensis 'Kaizuca'（柏科刺柏属，圆柏栽培变种，常绿、雌株品系） | 浆果状球果「蓝色，微被白粉」（FRPS 龙柏句原句——vs 圆柏「熟时暗褐色，被白粉」：熟果色相差承重）；浆果机制（肉质不开裂/两年熟/异年并存/宿存/腋生小簇）家族共性承接 juniperus Spec；着生量级 vs 圆柏差异 Unknown（同机制同性消费——中量级）；雌株品系（Bean's Female）——雄球花不做（012.3/012.4 同判） | docs/research/kaizuka-reference.md @1.1 §消费摘要 |
 
 ## 消费口径（同族后续成员）
 
-- Step 1 结构分析：与本表逐维度对账（Diff 语义同工程基线三类判定），差异面聚焦 = 新成员现实身份与四成员基线的真实差分；
+- Step 1 结构分析：与本表逐维度对账（Diff 语义同工程基线三类判定），差异面聚焦 = 新成员现实身份与族基线（五成员）的真实差分；
 - 本表为族内公共现实事实面——新成员特有现实事实（如龙柏主枝斜展/小枝簇生）经其自身 Spec 差异面调研补足（D26 修订：调研聚焦差异面、Spec 仍落盘）。

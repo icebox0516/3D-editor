@@ -3,7 +3,7 @@
  * （T031 Step 2；参照 scan-assets.test.mjs 真实行为验证风格；纯 Node 无 three）。
  *
  * 覆盖（T031 Step 2 交付契约）：
- * - schema 完整性：4 成员齐全 + 必填字段域非空（tri 带 / 密度谱系双口径 / 卡尺度 / uv 帧域 /
+ * - schema 完整性：5 成员齐全（T012.6 Step 4 kaizuka 升档后） + 必填字段域非空（tri 带 / 密度谱系双口径 / 卡尺度 / uv 帧域 /
  *   rng 账目 / Low 壳卡带 / 预算行 / meta=High）；crownProjection 槽位预留语义锁（空值是设计态）；
  * - 再生成一致性：运行生成器到临时目录，与在盘产物逐位相等（产物可再生的机器证明）；
  * - Diff 生成器对成员自比输出零差异（bungeana 基线数据作输入 → 全命中报告）；
@@ -26,7 +26,7 @@ import {
 
 const REPO_PRODUCTS_DIR = resolve(process.cwd(), 'docs/procedural-assets/baselines');
 
-const MEMBER_IDS = ['cedrus', 'metasequoia', 'juniperus', 'bungeana'];
+const MEMBER_IDS = ['cedrus', 'metasequoia', 'juniperus', 'bungeana', 'kaizuka']; // T012.6 Step 4 升档（2026-10-01）——与脚本内 MEMBER_IDS 同步维护
 const tmpDirs = [];
 afterAll(() => {
   for (const d of tmpDirs) rmSync(d, { recursive: true, force: true });
@@ -35,7 +35,7 @@ afterAll(() => {
 describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
   const eng = buildEngineeringBaseline();
 
-  it('4 成员齐全：triBands / 密度谱系 / Low 壳卡 / uv 帧域 / presets / 语言谱系逐块覆盖', () => {
+  it('5 成员齐全：triBands / 密度谱系 / Low 壳卡 / uv 帧域 / presets / 语言谱系逐块覆盖（kaizuka Step 4 升档入 members）', () => {
     expect(eng.members).toEqual(MEMBER_IDS);
     for (const block of [
       eng.triBands,
@@ -55,7 +55,7 @@ describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
     }
   });
 
-  it('tri 带：三档 band 均为二元数值区间且非退化，slot0 实数在 band 内，meta=High 逐位一致 ×4', () => {
+  it('tri 带：三档 band 均为二元数值区间且非退化，slot0 实数在 band 内，meta=High 逐位一致 ×5', () => {
     for (const id of MEMBER_IDS) {
       const t = eng.triBands[id];
       for (const tier of ['high', 'mid', 'low']) {
@@ -83,17 +83,17 @@ describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
     expect(eng.budgetRow.source).toMatch(/lod-spec\.md/);
   });
 
-  it('密度谱系双口径：固定窗四值带 22.8–45.2 且含全部成员；树冠投影带为槽位预留（空值设计态）', () => {
+  it('密度谱系双口径：固定窗五值带 22.8–45.2 且含全部成员（kaizuka 42.6）；树冠投影带五成员首采（T012.6 Step 4 #19——band [19.9, 52.4] 取绿判据命中四成员）', () => {
     const fixed = eng.densitySpectrum.fixedWindowHistorical;
-    expect(fixed.members).toEqual({ cedrus: 33.0, metasequoia: 34.3, juniperus: 22.8, bungeana: 45.2 });
+    expect(fixed.members).toEqual({ cedrus: 33.0, metasequoia: 34.3, juniperus: 22.8, bungeana: 45.2, kaizuka: 42.6 });
     expect(fixed.band).toEqual([22.8, 45.2]);
     expect(fixed.caveat).toMatch(/体量/);
 
     const proj = eng.densitySpectrum.crownProjection;
-    expect(proj.status).toBe('reserved-for-pilot-collection');
-    expect(proj.members).toEqual({}); // 旧值不重测、新口径槽位留给试点采集（012.5 #19 落点）
-    expect(proj.band).toBeNull();
-    expect(proj.source).toMatch(/012\.5/);
+    expect(proj.status).toBe('pilot-collected'); // T012.6 Step 4 龙柏试点五成员首采（012.5 #19 口径升级落点）
+    expect(proj.members).toEqual({ cedrus: 0.3, metasequoia: 19.9, juniperus: 37.6, bungeana: 28.3, kaizuka: 52.4 });
+    expect(proj.band).toEqual([19.9, 52.4]); // 绿判据命中四成员（cedrus 0.3 = 判据局限——note 记档）
+    expect(proj.source).toMatch(/012\.6/);
   });
 
   it('卡尺度族带 + uv 帧域族规范 + 雪松 1.5 历史例外注 + rng 账目（水杉 null 记档）', () => {
@@ -102,25 +102,27 @@ describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
     expect(eng.uvFrameDomains.historicalException.member).toBe('cedrus');
     expect(eng.uvFrameDomains.historicalException.thresholds ?? eng.uvFrameDomains.members.cedrus.thresholds).toEqual([1.5]);
     // 其余三成员按族规范起步
-    for (const id of ['metasequoia', 'juniperus', 'bungeana']) {
+    for (const id of ['metasequoia', 'juniperus', 'bungeana', 'kaizuka']) {
       expect(eng.uvFrameDomains.members[id].thresholds[0]).toBe(1.0);
     }
     expect(eng.rngLedger.members.cedrus.rngConstantAcrossLods).toBe(37764);
     expect(eng.rngLedger.members.juniperus.rngConstantAcrossLods).toBe(61045);
     expect(eng.rngLedger.members.bungeana.rngConstantAcrossLods).toBe(51863);
     expect(eng.rngLedger.members.metasequoia.rngConstantAcrossLods).toBeNull(); // 数值零发明——未记档不补测
+    expect(eng.rngLedger.members.kaizuka.rngConstantAcrossLods).toBe(57666); // T012.6 Step 3a 实测（Step 4 升档入 members）
+    expect(eng.rngLedger.members.kaizuka.barkFaceConstant).toBe(16918);
   });
 
-  it('Low 壳卡带 = 四树 slot-0 Low 实测分布带 [2418, 2734]（012.5 #11）', () => {
-    expect(eng.lowShellBand.familyObservedBand).toEqual([2418, 2734]);
-    expect(eng.lowShellBand.members).toEqual({ cedrus: 2418, metasequoia: 2482, juniperus: 2442, bungeana: 2734 });
+  it('Low 壳卡带 = 五树 slot-0 Low 实测分布带 [2344, 2734]（012.5 #11 + T012.6 Step 4 五成员重锁——note-kaizuka-low-band-relock）', () => {
+    expect(eng.lowShellBand.familyObservedBand).toEqual([2344, 2734]);
+    expect(eng.lowShellBand.members).toEqual({ cedrus: 2418, metasequoia: 2482, juniperus: 2442, bungeana: 2734, kaizuka: 2344 });
   });
 
-  it('canopy 恒 487 ×4；presets 声明与 012.5 ⑥ 一致', () => {
+  it('canopy 恒 487 ×5；presets 声明与 012.5 ⑥ 一致（+ kaizuka 常绿单卡）', () => {
     expect(eng.canopyProxy.constant).toBe(487);
-    expect(eng.canopyProxy.members).toEqual({ cedrus: 487, metasequoia: 487, juniperus: 487, bungeana: 487 });
+    expect(eng.canopyProxy.members).toEqual({ cedrus: 487, metasequoia: 487, juniperus: 487, bungeana: 487, kaizuka: 487 });
     expect(eng.presets.metasequoia).toEqual(['default', 'autumn']);
-    for (const id of ['cedrus', 'juniperus', 'bungeana']) expect(eng.presets[id]).toEqual(['default']);
+    for (const id of ['cedrus', 'juniperus', 'bungeana', 'kaizuka']) expect(eng.presets[id]).toEqual(['default']);
   });
 
   it('新成员裁定三条落位（#1 层数轴 / #8 同源推导 / #26 皮年龄轴）+ 冲突记档非空', () => {
@@ -135,9 +137,10 @@ describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
     expect(ids).toContain('note-metasequoia-density-34.2-vs-34.3');
   });
 
-  it('第五成员龙柏（T012.6 轻轨试点首例）3a 先行 dormant 数据行自洽：未入 members（资格待 3c canopy 接线 + Step 4 密度采集——note-kaizuka-dormant-rows）+ triBands.kaizuka slot0 落 band 内 + meta = High + presets default 单卡 + cardScale ⊆ 族带', () => {
-    expect(eng.members).not.toContain('kaizuka'); // dormant——成员资格两块数值 3a 不可测（数值零发明）
+  it('第五成员龙柏（T012.6 轻轨试点首例）Step 4 升档后成员自洽：入 members（#19 双分母采集完成——canopyProxy 3c 实测 + densitySpectrum Step 4）+ triBands.kaizuka slot0 落 band 内 + meta = High + presets default 单卡 + cardScale ⊆ 族带 + Low 带重锁记档', () => {
+    expect(eng.members).toContain('kaizuka'); // Step 4 升档（2026-10-01）——dormant 机制记档见 note-kaizuka-dormant-rows
     expect(eng.notes.map((n) => n.id)).toContain('note-kaizuka-dormant-rows');
+    expect(eng.notes.map((n) => n.id)).toContain('note-kaizuka-low-band-relock');
     const t = eng.triBands.kaizuka;
     for (const tier of ['high', 'mid', 'low']) {
       const [lo, hi] = t.band[tier];
@@ -191,7 +194,7 @@ describe('scripts/conifer-baseline.mjs：Diff 生成器', () => {
     expect(report).not.toContain('| **超带**');
   });
 
-  it('四成员逐一自比：超带项 ⊆ 基线记档的历史例外（族基线自洽——无未记档冲突）', () => {
+  it('五成员逐一自比：超带项 ⊆ 基线记档的历史例外（族基线自洽——无未记档冲突；kaizuka Step 4 升档后 Low 参考带 [2344,2734] 含其 slot-0——自比全命中）', () => {
     // 历史例外映射（与工程基线 notes / uvFrameDomains.historicalException 对应）：
     // cedrus uv 1.5（首例历史值维持不回改）/ metasequoia 卡尺度 0.18–0.30（早于族带 0.24–0.32 收敛）
     const expectedFindings = {
@@ -199,6 +202,7 @@ describe('scripts/conifer-baseline.mjs：Diff 生成器', () => {
       metasequoia: ['卡尺度'],
       juniperus: [],
       bungeana: [],
+      kaizuka: [], // T012.6：零历史例外（帧域/卡尺度/密度/tri 全按族规范起步——轻轨正面考点）
     };
     for (const id of MEMBER_IDS) {
       const { summary, rows } = diffMember(buildMemberInputFromBaseline(id));

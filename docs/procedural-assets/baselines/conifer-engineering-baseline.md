@@ -2,25 +2,25 @@
 
 > GENERATOR: scripts/conifer-baseline.mjs（生成产物——修改数据请改脚本后 `npm run conifer:baseline` 重新生成，勿手改）
 > Schema Version: 1.0 ｜ Baseline Version: 1.0 ｜ 机读主体：[conifer-engineering-baseline.json](conifer-engineering-baseline.json)
-> 定位：**工程基线** = T012 四成员重轨收官的工程数值——同族后续成员（第五成员龙柏起）Step 2 参数化初值先验（D46 #5 / tree.md Step 2 先验句：**Baseline 工程基线带优先、先例索引终值带兜底**）、Step 1 Baseline Diff 对账、Step 3 共享 Harness 消费。T012.6 龙柏（第五成员）Step 3a 先行回填 triBands/presets/cardScale 三块 dormant 数据行（未入 members——3c canopy 接线 + Step 4 密度采集后并入，见 notes note-kaizuka-dormant-rows）。现实事实在 [conifer-reality-baseline.md](conifer-reality-baseline.md)——双源分离。
+> 定位：**工程基线** = T012 四成员重轨收官 + T012.6 增补轮第五成员龙柏（轻轨试点）升档后的工程数值——后续成员 Step 2 参数化初值先验（D46 #5 / tree.md Step 2 先验句：**Baseline 工程基线带优先、先例索引终值带兜底**）、Step 1 Baseline Diff 对账、Step 3 共享 Harness 消费。T012.6 龙柏（第五成员）Step 3a–4 全链回填并升档入 members（triBands/presets/cardScale〔3a〕+ canopyProxy〔3c〕+ 密度双分母〔Step 4 #19——fixedWindow 42.6 + crownProjection 五成员首采〕；dormant 机制与升档记档见 notes）。现实事实在 [conifer-reality-baseline.md](conifer-reality-baseline.md)——双源分离。
 
 ## 字段语义（schema 字段表）
 
 | 字段 | 语义 | 来源体系 | 覆盖成员数 |
 |---|---|---|---|
-| `budgetRow` | 家族预算行（High 单上限 / Mid、Low 区间 / Canopy 上限，三角形实数） | lod-spec §5.2 conifer 行 | 族级（4 成员全落带） |
-| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁——见 notes；kaizuka dormant 行 = T012.6 Step 3a 探针） | 4（+ kaizuka dormant 1） |
-| `triBands.<id>.slot0` / `.meta` | slot-0 三档实数 + meta triangleCount（= High 逐位一致 ×4） | 012.5 ④ 预算探针 | 4 |
-| `canopyProxy` | 远景冠层代理表示（同一 BroadleafCanopyProxy 通道，恒 487） | lod-spec §5.2 + 012.1 Step 3c | 4 |
-| `densitySpectrum.fixedWindowHistorical` | 密度谱系定量带——固定窗历史口径（%M25 冠带绿）×4 值 + min–max 带 + 归因 + caveat | precedents/conifer.md「校准终值带」+ 012.5 ⑥ #19 | 4 |
-| `densitySpectrum.crownProjection` | **树冠投影带口径槽位预留**（012.5 #19 口径升级落点：旧值不重测、新口径数值留给试点采集——空值是设计态） | 012.5 ⑥ #19 | 0（预留） |
-| `cardScale` | 卡尺度终值带（族带 [0.24,0.32] + 成员值 + 三杠杆②规则） | 012.5 ⑥ #12 + precedents 三杠杆节 | 4（+ kaizuka dormant 1） |
-| `uvFrameDomains` | uv 帧域族级规范（「从 1.0 起连续分域」+ 雪松 1.5 历史例外注 + 成员帧域清单） | precedents「uv 帧域族级规范」+ 012.5 ⑥ #2 | 4 |
-| `rngLedger` | rng 账目约束（三档恒等 + 器官零 rng + 皮面恒等；成员恒等数值——水杉 null 记档） | 4 任务书完成记录 + lod-spec §2.3 | 4（数值 3） |
-| `lowShellBand` | Low 壳卡带（slot-0 Low 实测分布带 [2418,2734]——参考带；硬门为 budgetRow.low） | 012.5 ④ + ⑥ #11 | 4 |
-| `slotAnchor` | slot-0 工程锚（树高/冠幅比/干高比/层数/膨大——初值先验锚点带） | 各任务书完成记录 Step 1/2 | 4 |
-| `familyLanguageIndex` | 族级语言谱系索引（叶语言 4 型/树皮第 14–17/骨架型/冠包络 4 型/果形态 4 型/风动成分——方法先例编号） | precedents/conifer.md 各维度节 | 4 |
-| `presets` | presets 声明（D44 承接：常绿三树单卡 + 水杉双卡） | 012.5 ⑥ presets 非空段 | 4（+ kaizuka dormant 1） |
+| `budgetRow` | 家族预算行（High 单上限 / Mid、Low 区间 / Canopy 上限，三角形实数） | lod-spec §5.2 conifer 行 | 族级（5 成员全落带） |
+| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁；kaizuka Step 3a 探针 + Step 4 升档——见 notes） | 5 |
+| `triBands.<id>.slot0` / `.meta` | slot-0 三档实数 + meta triangleCount（= High 逐位一致 ×5） | 012.5 ④ 预算探针 + T012.6 Step 3a | 5 |
+| `canopyProxy` | 远景冠层代理表示（同一 BroadleafCanopyProxy 通道，恒 487） | lod-spec §5.2 + 012.1 Step 3c（kaizuka = T012.6 Step 3c 实测 + Step 4 升档） | 5 |
+| `densitySpectrum.fixedWindowHistorical` | 密度谱系定量带——固定窗历史口径（%M25 冠带绿）×5 值 + min–max 带 + 归因 + caveat | precedents/conifer.md「校准终值带」+ 012.5 ⑥ #19（kaizuka 42.6 = T012.6 Step 4 整页口径补拍） | 5 |
+| `densitySpectrum.crownProjection` | **树冠投影带口径（升级口径）五成员首采**（012.5 #19 口径升级落点：T012.6 龙柏试点同机位同帧域一次采集——cedrus 绿判据局限注记在 note） | 012.5 ⑥ #19 + T012.6 Step 4 采集 | 5 |
+| `cardScale` | 卡尺度终值带（族带 [0.24,0.32] + 成员值 + 三杠杆②规则） | 012.5 ⑥ #12 + precedents 三杠杆节（kaizuka Step 4 升档） | 5 |
+| `uvFrameDomains` | uv 帧域族级规范（「从 1.0 起连续分域」+ 雪松 1.5 历史例外注 + 成员帧域清单） | precedents「uv 帧域族级规范」+ 012.5 ⑥ #2（kaizuka Step 4 升档——三帧同圆柏判别结构） | 5 |
+| `rngLedger` | rng 账目约束（三档恒等 + 器官零 rng + 皮面恒等；成员恒等数值——水杉 null 记档） | 5 任务书完成记录 + lod-spec §2.3 | 5（数值 4） |
+| `lowShellBand` | Low 壳卡带（slot-0 Low 实测分布带 [2344,2734]——参考带；硬门为 budgetRow.low；五成员重锁见 notes） | 012.5 ④ + ⑥ #11 + T012.6 Step 4 | 5 |
+| `slotAnchor` | slot-0 工程锚（树高/冠幅比/干高比/层数/膨大——初值先验锚点带） | 各任务书完成记录 Step 1/2 | 5 |
+| `familyLanguageIndex` | 族级语言谱系索引（叶语言 4 型/树皮第 14–17/骨架型/冠包络 4 型/果形态 4 型/风动成分——方法先例编号） | precedents/conifer.md 各维度节（kaizuka 同语言第二成员注记） | 5 |
+| `presets` | presets 声明（D44 承接：常绿四树单卡 + 水杉双卡） | 012.5 ⑥ presets 非空段（kaizuka Step 4 升档） | 5 |
 | `newMemberRulings` | 新成员生产裁定（#1 层数轴不扩位 / #8 树高锚同源推导 / #26 皮年龄轴 y-ramp 承载） | DECISIONS D46 第 8 条 + precedents 记档句 | 族级 |
 | `notes` | 事实源冲突记档（不取舍——如水杉密度 34.3 vs 34.2） | 本生成器编写期对账 | — |
 
