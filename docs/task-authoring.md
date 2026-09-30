@@ -38,4 +38,8 @@
 
 `npm run check:tasks`（`scripts/check-task-authoring.mjs`）——**report-only 不硬失败**。信号集：①任务书出现 workflow / docs 规范同名固定段标题；②任务书与 AGENTS / workflow / docs 的行级重合字节占比；③`基线 NNNN` 按章节报告（Acceptance / Constraints → warning；完成记录 → normal；声明固定外部基线 → 允许）+ 同文件 ≥2 个不同基线数算术交叉；④DECISIONS「标题 D 号集合 == 索引 ID 集合」双向核对。不做跨任务书比对（防合法资产事实重复误报）。
 
+## 行数上限（T031 收紧，D46）
+
+**立项差异面清单 ≤10 行**：任务书内立项差异面清单类内容（待裁决位 / 差异面清单 / 缺口源清单等任意形态）行数上限 **10 行**；超出部分归 Epic 文件或独立裁定记档文档（acceptance README / 专门 docs），任务书只留摘要 + 指针。历史任务书超限为当时事实不回改（D31.1）。
+
 历史任务书中的旧协议表述为当时事实，不回改（D40 历史任务隔离子节；D31.1 口径）。

@@ -4,7 +4,7 @@
 
 ## Current
 
-- [ ] T031 树资产生产流程轻量化基建（**立项 2026-09-30**：R3-Q1 共识执行序——四 Step = ①规则修订 8 项 ②ConiferBaseline + Diff 生成器〔现实/工程基线双源分离〕③共享 Harness〔mutation 四类必红 + 旧测试不动〕④族级 Visual Probe〔旧 9 份任务目录复制件冻结〕；012.5 承接 6 项映射入册；门内验收 = 四件套就位〔龙柏试点可直接消费〕；后继 = 第五成员龙柏轻轨试点 + 事后被动成本对账〔质量不降前提下 Token/被动时长/停点三选二——重轨对照组 `docs/process-baseline/t0124-bungeana-heavy-track/`，任务级上界 ≈85.1M〕）→ [tasks/031-process-lightweight.md](tasks/031-process-lightweight.md)
+- [ ] T031 树资产生产流程轻量化基建（**立项 2026-09-30**：R3-Q1 共识执行序——四 Step = ①规则修订 8 项〔**done 2026-09-30——D46 决策锚：轻轨规则 tree.md §1.1 + spine 恒真句 / D26·D30 修订子节 + D37 限定注 / 先验句改 Baseline / 立项差异面 ≤10 行 / 准入补 Harness / 已否决项分流（流程级 ×5 落 D46 §9 + 语义级 ×3 落 conifer.md）+ 012.5 承接 4 项裁定（#1/#26 维持 / #8 新成员同源口径 / #4 转下个触碰）〕②ConiferBaseline + Diff 生成器〔现实/工程基线双源分离〕③共享 Harness〔mutation 四类必红 + 旧测试不动〕④族级 Visual Probe〔旧 9 份任务目录复制件冻结〕；门内验收 = 四件套就位〔龙柏试点可直接消费〕；后继 = 第五成员龙柏轻轨试点 + 事后被动成本对账〔质量不降前提下 Token/被动时长/停点三选二——重轨对照组 `docs/process-baseline/t0124-bungeana-heavy-track/`，任务级上界 ≈85.1M〕）→ [tasks/031-process-lightweight.md](tasks/031-process-lightweight.md)
 - [ ] T025 园区设施扩充（**立项 2026-09-28**：批 A 交通静态六件首例批次〔simple-asset workflow 本立项时创建——D36 第 5 条真实消费者触发 + D43 创建纪律〕；立项必答两问收口〔一批一合并 Spec + 批内逐资产 Gate 留痕 / category 双轨现状即终态——程序化 facility 单栏 + taxonomy.family 细分 + GLB 目录 slug 维持〕；批次 A/B/C/D + 道闸独立子任务 + 收官门顺延——候选文档 §3 承接，D33 同构开放式批次集合）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
