@@ -98,7 +98,7 @@ const f = (x: number): string => (Number.isInteger(x) ? `${x}.0` : String(x));
 /** vec3 字面量 */
 const f3 = (v: readonly [number, number, number]): string => `vec3(${v.map(f).join(', ')})`;
 
-// ── 树种材质参数表（17 树种逐树种转录自各 *Materials.ts；drift-lock 见测试）──────────
+// ── 树种材质参数表（18 树种逐树种转录自各 *Materials.ts；drift-lock 见测试）──────────
 
 /** 风动参数（与该树种高中低档叶材质同公式同常数——逐数对账锁定） */
 export interface BroadleafCanopyWindSpec {
@@ -149,7 +149,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 17 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana；键序与 broadleafCanopyProxy 接入表一致） */
+/** 18 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -313,6 +313,32 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: 0x606d47,
     trunkColor: 0x6f675c,
     variation: { hueCold: [0.96, 1.0, 1.03], hueWarm: [1.05, 1.04, 0.93], hueK: 5.913, hueC: 0.23, lumaBase: 0.92, lumaSpan: 0.16, lumaK: 3.719, lumaC: 0.57, transBase: 0.55, transSpan: 0.45, transK: 9.117, transC: 0.47, transColor: [0.54, 0.82, 0.42], transPeak: 0.42 },
+  },
+  asset_tree_kaizuka: {
+    // conifer 第五例行（T012.6 Step 3c——轻轨试点首例，逐数转录 kaizukaMaterials KZK_WIND /
+    // kzkHue·kzkLuma / KZK_NEEDLE_TRANSLUCENCY，drift-lock 见 broadleafCanopyMaterials.test）：
+    // 风动**两成分直录两槽**（同 metasequoia/juniperus/bungeana——龙柏无顶梢成分
+    //〔windLeader* 零占位第四例，全柱带密实冠无独立顶梢摆证据〕，无需退化记档）：
+    // sway 槽 = 成分① 整冠低频小幅摆**主成分**（windTierFrequency 0.32Hz = 2.0106 rad/s ×
+    // windTierAmplitude 0.02m——密实连续柱冠质量体读向）；flutter 槽 = 成分② 末级鳞叶枝
+    // 细幅微颤（windFringeFrequency 2.0Hz = 12.5664 rad/s——family 快颤链 9–23 内带 ×
+    // windFringeAmplitude 0.016m，频率介于圆柏鳞枝 1.9Hz 与白皮松硬针束 2.4Hz 之间、
+    // 幅低于圆柏 0.018——密质硬质读向，常频率——span 0 = 龙柏快颤无相位调频项，canopy
+    // 公式 0 系数退化逐位一致〔与四先例同型〕）。相位 hash 113.219/5.8 与 85.729/7.6
+    //（与先例相位流去相关）、高度锚 1/7.5 = 0.13333（GLSL 注入 0.13333 五位小数口径 =
+    // #8 同源 KAIZUKA_WIND_ANCHOR_HEIGHT = KAIZUKA_ANCHOR_SCALE.windAnchorHeight =
+    // slot-0 totalHeight 7.5 本源——锚同步轮 6–9m 级）逐数同源；sway 相位-高度耦合系数
+    //（近景 1.2 vs proxy 固定 1.4）= proxy 公式结构性简化记档（与四先例同位）。冠色
+    // 0x406d46 = 绳卡构造色 needleColorSun 0x548a58 / needleColorShade 0x2b5034 **严格
+    // 中点**（cedrus/juniperus/bungeana 常绿构造中点式第四例——三处同源之一：meta
+    // presets swatch #406d46 ↔ kaizukaMaterials 绳卡构造色 ↔ CROWN_PRESETS default 行；
+    // 覆写值 = 物种表同值，default 命中与未命中行为逐位一致）；皮色 0x595955 = 皮
+    // 构造色（barkBaseColor 深灰——第 16 语言种级同型直承〔同种 *J. chinensis*〕）；
+    // 透射 0.26 × 鲜绿透光色 (0.48, 0.74, 0.44)（密实柱冠低幅——圆柏 0.28 带内微收）。
+    wind: { heightScale: 0.13333, swayPhaseK: 113.219, swayPhaseC: 5.8, swayAmplitude: 0.02, swayFrequency: 2.0106, flutterPhaseK: 85.729, flutterPhaseC: 7.6, flutterAmplitude: 0.016, flutterFrequencyBase: 12.5664, flutterFrequencySpan: 0 },
+    crownColor: 0x406d46,
+    trunkColor: 0x595955,
+    variation: { hueCold: [0.97, 1.0, 1.02], hueWarm: [1.04, 1.03, 0.95], hueK: 6.113, hueC: 0.19, lumaBase: 0.92, lumaSpan: 0.16, lumaK: 4.127, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 9.317, transC: 0.43, transColor: [0.48, 0.74, 0.44], transPeak: 0.26 },
   },
 };
 
@@ -526,10 +552,10 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
   asset_tree_kaizuka: {
     default: {
       // 龙柏 default 冠卡（T012.6 Step 3a 先锁色——沿 cedrus/juniperus/bungeana
-      // 常绿单卡 inert 锚先例；**物种表行随 3c 合并阶段落地回填**〔沿四先例接线
-      // 先例〕，drift-lock 测试随之覆盖）：常绿 default 单卡终态（012.6 待裁决位
-      // 7——常绿无季相证据不建卡：四源无秋色语句〔阴性〕+「四季常青」[4] Verified
-      //；新梢淡黄绿→翠绿 = 域内变体非季相）。冠色 0x406d46 = **鲜绿/翠绿域**
+      // 常绿单卡 inert 锚先例；**物种表行已随 3c 合并阶段回填**〔沿 cedrus/metasequoia/
+      // juniperus/bungeana 接线先例〕，drift-lock 测试随之覆盖）：常绿 default 单卡终态
+      //（012.6 待裁决位 7——常绿无季相证据不建卡：四源无秋色语句〔阴性〕+「四季常青」
+      // [4] Verified；新梢淡黄绿→翠绿 = 域内变体非季相）。冠色 0x406d46 = **鲜绿/翠绿域**
       //（Spec §5.1 四源同向 Verified——「密实无层连续柱冠 + 鲜绿/翠绿色带」远景
       // 第一读向——vs 圆柏深绿蓝灰霜调 0x4a5d47：饱和绿主导、灰霜调弱，族内第
       // 5 色相数据点）= needleColorSun 0x548a58 / needleColorShade 0x2b5034
