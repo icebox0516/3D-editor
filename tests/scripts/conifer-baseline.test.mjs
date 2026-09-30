@@ -134,6 +134,24 @@ describe('scripts/conifer-baseline.mjs：schema 完整性', () => {
     const ids = eng.notes.map((n) => n.id);
     expect(ids).toContain('note-metasequoia-density-34.2-vs-34.3');
   });
+
+  it('第五成员龙柏（T012.6 轻轨试点首例）3a 先行 dormant 数据行自洽：未入 members（资格待 3c canopy 接线 + Step 4 密度采集——note-kaizuka-dormant-rows）+ triBands.kaizuka slot0 落 band 内 + meta = High + presets default 单卡 + cardScale ⊆ 族带', () => {
+    expect(eng.members).not.toContain('kaizuka'); // dormant——成员资格两块数值 3a 不可测（数值零发明）
+    expect(eng.notes.map((n) => n.id)).toContain('note-kaizuka-dormant-rows');
+    const t = eng.triBands.kaizuka;
+    for (const tier of ['high', 'mid', 'low']) {
+      const [lo, hi] = t.band[tier];
+      expect(t.slot0[tier], `kaizuka.${tier} slot-0 实数应落 8 槽带内`).toBeGreaterThanOrEqual(lo);
+      expect(t.slot0[tier]).toBeLessThanOrEqual(hi);
+    }
+    expect(t.meta).toBe(t.slot0.high); // meta = High 逐位一致（Step 3a 探针）
+    expect(t.metaEqualsHigh).toBe(true);
+    expect(t.source).toMatch(/012\.6/);
+    expect(eng.presets.kaizuka).toEqual(['default']); // 常绿单卡（待裁决位 7）
+    const card = eng.cardScale.members.kaizuka.value;
+    expect(card[0]).toBeGreaterThanOrEqual(eng.cardScale.familyBand[0]);
+    expect(card[1]).toBeLessThanOrEqual(eng.cardScale.familyBand[1]); // 族终值带直采起步
+  });
 });
 
 describe('scripts/conifer-baseline.mjs：再生成一致性（产物可再生机器证明）', () => {

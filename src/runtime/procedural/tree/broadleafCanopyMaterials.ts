@@ -523,6 +523,23 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       crownColor: 0x606d47,
     },
   },
+  asset_tree_kaizuka: {
+    default: {
+      // 龙柏 default 冠卡（T012.6 Step 3a 先锁色——沿 cedrus/juniperus/bungeana
+      // 常绿单卡 inert 锚先例；**物种表行随 3c 合并阶段落地回填**〔沿四先例接线
+      // 先例〕，drift-lock 测试随之覆盖）：常绿 default 单卡终态（012.6 待裁决位
+      // 7——常绿无季相证据不建卡：四源无秋色语句〔阴性〕+「四季常青」[4] Verified
+      //；新梢淡黄绿→翠绿 = 域内变体非季相）。冠色 0x406d46 = **鲜绿/翠绿域**
+      //（Spec §5.1 四源同向 Verified——「密实无层连续柱冠 + 鲜绿/翠绿色带」远景
+      // 第一读向——vs 圆柏深绿蓝灰霜调 0x4a5d47：饱和绿主导、灰霜调弱，族内第
+      // 5 色相数据点）= needleColorSun 0x548a58 / needleColorShade 0x2b5034
+      // **严格中点**（cedrus/juniperus/bungeana 常绿构造中点式第四例——阳鲜绿亮/
+      // 荫深绿暗受光 ramp 的中距积分读向）——**三处同源**之一（meta presets
+      // swatch #406d46 ↔ kaizukaMaterials 绳卡构造色 0x406d46〔3b 已同值交付〕
+      // ↔ 本行，T024 纪律）。
+      crownColor: 0x406d46,
+    },
+  },
 };
 
 // ── GLSL 配方（参数化拼装——数值来自上表；公式逐字同 species 风动/hue·luma 形态）──────

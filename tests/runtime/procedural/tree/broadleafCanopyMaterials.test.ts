@@ -56,6 +56,9 @@ import { createCedrusNeedleMaterial, createCedrusBarkMaterial } from '../../../.
 import { createMetasequoiaNeedleMaterial, createMetasequoiaBarkMaterial } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaMaterials';
 import { createJuniperusNeedleMaterial, createJuniperusBarkMaterial } from '../../../../src/runtime/procedural/tree/juniperus/juniperusMaterials';
 import { createBungeanaNeedleMaterial, createBungeanaBarkMaterial } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaMaterials';
+// T012.6 龙柏色锚（conifer 第五例——3a 先锁色）：三处同源锁的 profile 针色组源
+//（物种表 kaizuka 行 + 材质工厂 drift-lock 随 3c 合并阶段接线后并入上两组）
+import { KAIZUKA_SLOT0_PROFILE } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
 
 // ── 假 shader 注入（onBeforeCompile 只做字符串替换与 uniforms 挂接——锚点全集喂入即可提取产物）──
 
@@ -456,6 +459,20 @@ describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_bungeana']?.['default']?.crownColor).toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_bungeana']!.crownColor);
     // 常绿单卡终态：无 autumn 行（三源无秋色语句阴性 + 深绿-中绿全年稳定——D44 #1/#7 不投机建卡）
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_bungeana']?.['autumn']).toBeUndefined();
+  });
+
+  it('conifer 第五例色锚（T012.6 Step 3a 先锁色——龙柏轻轨首例；**物种表行随 3c 合并阶段落地回填**后补 SPECIES 对账句，沿四先例「3a 锁色 + 3c 收口」节奏）：default = 0x406d46（鲜绿/翠绿域——Spec §5.1 四源同向〔FRPS「后呈翠绿色」+ Bean\'s vivid green + NC vivid bluish-green + 广西大「颜色翠绿」〕远景第一读向，vs 圆柏深绿蓝灰霜调 0x4a5d47——族内第 5 色相数据点；三处同源之一：canopy 覆写行 ↔ meta presets swatch #406d46 ↔ kaizukaMaterials 绳卡构造色 needleColorSun 0x548a58 / needleColorShade 0x2b5034 严格中点〔cedrus/juniperus/bungeana 常绿构造中点式第四例，3b 已同值交付〕——本 it 以 profile 针色组重算中点锁同源〔色值零内嵌红线〕，物种表 crownColor 对账句随 3c 行回填补）', () => {
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_kaizuka']?.['default']?.crownColor).toBe(0x406d46);
+    // 三处同源锁（profile 针色组严格中点重算——入口 constructDefaultSwatch 同式）
+    const sun = KAIZUKA_SLOT0_PROFILE.needleMaterial.needleColorSun;
+    const shade = KAIZUKA_SLOT0_PROFILE.needleMaterial.needleColorShade;
+    const midpoint =
+      (Math.round((((sun >> 16) & 0xff) + ((shade >> 16) & 0xff)) / 2) << 16) |
+      (Math.round((((sun >> 8) & 0xff) + ((shade >> 8) & 0xff)) / 2) << 8) |
+      Math.round(((sun & 0xff) + (shade & 0xff)) / 2);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_kaizuka']?.['default']?.crownColor, '覆写行 = profile 针色组严格中点（常绿构造中点式第四例）').toBe(midpoint);
+    // 常绿单卡终态：无 autumn 行（四源无秋色语句阴性 +「四季常青」Verified——D44 #1/#7 不投机建卡）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_kaizuka']?.['autumn']).toBeUndefined();
   });
 
   it('uTime 注入：提供时三材质（干柱/冠卡/深度程序）同引用；缺省自建——套内三材质同源、两套之间互相独立', () => {

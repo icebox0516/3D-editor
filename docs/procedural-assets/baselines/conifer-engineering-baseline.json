@@ -4,7 +4,7 @@
   "generator": "scripts/conifer-baseline.mjs",
   "family": "conifer",
   "familyLabel": "针叶乔木族",
-  "scope": "T012 四成员（雪松/水杉/圆柏/白皮松）重轨全链收官工程数值；消费方 = 同族后续成员（第五成员龙柏起）轻轨初值先验（D46 #5 / tree.md Step 2 先验句）、Baseline Diff 对账（Step 1 结构分析）、Step 3 共享 Harness。现实事实（形态/尺度/叶语言/树皮/果账目）在 conifer-reality-baseline.md——双源分离。",
+  "scope": "T012 四成员（雪松/水杉/圆柏/白皮松）重轨全链收官工程数值；消费方 = 同族后续成员（第五成员龙柏起）轻轨初值先验（D46 #5 / tree.md Step 2 先验句）、Baseline Diff 对账（Step 1 结构分析）、Step 3 共享 Harness。T012.6 第五成员龙柏（轻轨试点首例）Step 3a 几何面先行回填 triBands/presets/cardScale 三块数据行（**dormant——未入 members**：成员资格待 3c canopy 物种表接线 + Step 4 #19 密度双分母采集两块补齐后并入，见 notes note-kaizuka-dormant-rows）。现实事实（形态/尺度/叶语言/树皮/果账目）在 conifer-reality-baseline.md——双源分离。",
   "sources": {
     "specs": {
       "cedrus": "docs/research/cedrus-reference.md @1.0",
@@ -162,6 +162,35 @@
         "伞形端型树高涌现实测 8.59–13.55m ⊂ 锚 ±3.2%"
       ],
       "source": "tasks/012.4-bungeana.md 完成记录 Step 3a + 012.5 ④"
+    },
+    "kaizuka": {
+      "band": {
+        "high": [
+          27050,
+          36398
+        ],
+        "mid": [
+          6888,
+          8536
+        ],
+        "low": [
+          1830,
+          2740
+        ]
+      },
+      "slot0": {
+        "high": 33092,
+        "mid": 7920,
+        "low": 2344
+      },
+      "meta": 33092,
+      "metaEqualsHigh": true,
+      "notes": [
+        "皮面恒等 16918（同圆柏拓扑档）",
+        "slot-0 High 33092 ≈ Step 1 设计值 33000（差 +0.3%）",
+        "slot-0 Low 2344 低于族参考带下沿 2418（−3.1%）= Step 1 已记档超带项实测确认（预算行内合法；90m 剪影证据归 Step 4——012.5 #11 口径）"
+      ],
+      "source": "tasks/012.6-kaizuka.md 完成记录 Step 3a（初版探针 8 槽 × 3 档横扫）"
     }
   },
   "canopyProxy": {
@@ -238,6 +267,13 @@
           0.32
         ],
         "source": "docs/procedural-assets/precedents/conifer.md 针叶表达节（0.26–0.32 ⊂ 终值带）"
+      },
+      "kaizuka": {
+        "value": [
+          0.24,
+          0.32
+        ],
+        "source": "tasks/012.6-kaizuka.md Step 2（轻轨先验句族终值带直采——kaizukaShapeProfile rosetteCardMin/Span）+ Step 3a 探针（烘焙卡逐卡落域）"
       }
     },
     "rule": "卡尺度 ≥0.3m 为中距「面」质量杠杆的工程经验值（亚像素卡 <0.2m 中距不可辨；聚合单元同判——012.2 证伪例外假设、杠杆普适族内各叶语言）；新成员卡尺度从族带 0.24–0.32 起步",
@@ -421,8 +457,11 @@
     "bungeana": [
       "default"
     ],
-    "note": "常绿三树单卡（无季相证据不建卡）；水杉 autumn = 落叶秋相唯一季相卡（s04 证据）",
-    "source": "docs/acceptance/t012/012.5/README.md ⑥ presets 非空段"
+    "kaizuka": [
+      "default"
+    ],
+    "note": "常绿三树单卡（无季相证据不建卡）；水杉 autumn = 落叶秋相唯一季相卡（s04 证据）；龙柏 = 常绿单卡（012.6 待裁决位 7——四源无秋色语句阴性 +「四季常青」Verified）",
+    "source": "docs/acceptance/t012/012.5/README.md ⑥ presets 非空段 + tasks/012.6-kaizuka.md 待裁决位 7"
   },
   "newMemberRulings": [
     {
@@ -468,6 +507,12 @@
       "fact": "圆柏 tri 带三档带缘",
       "conflict": "旧记档带缘（High [26438, 38892] / Mid [6514, 9526] / Low [1884, 2802]——012.3 中间校准态数值）vs 2026-09-30 T031 Step 3 实测（旧测试同口径 8 槽 × 3 档横扫：High [26366, 39336] / Mid [6264, 9204] / Low [1860, 2810]）；旧记档上沿 38892 与 triBands.juniperus 注记「slot-2 用满 98.3%」（= 39336/40000）自相矛盾",
       "resolution": "主代理裁定以实测重锁（Baseline 是活产物反映当前真实，非历史记录——D31.1 不回改的是任务书/完成记录；slot0/meta/皮面 16918/rng 61045 锚与实测逐位一致不受影响，仅带缘为中间校准态残留）"
+    },
+    {
+      "id": "note-kaizuka-dormant-rows",
+      "fact": "第五成员龙柏（T012.6 轻轨试点首例）基线数据行 vs 成员资格",
+      "conflict": "Step 3a（2026-09-30）已实测回填 triBands/presets/cardScale 三块 kaizuka 数据行，但成员资格（members 数组）需要 canopyProxy.members.kaizuka（3c 物种表接线后可测）与 densitySpectrum.members.kaizuka（Step 4 #19 双分母采集）两块数值——3a 阶段均不可测（数值零发明）",
+      "resolution": "数据先行、资格后并（dormant 行）：kaizuka 不入 MEMBER_IDS（schema 校验与 Harness 已知成员断言不消费 dormant 行——coniferFamily.test.ts kaizuka 用例按「新成员」路径走家族预算行 + slot-0 自洽）；3c 接线 + Step 4 采集后两块补齐、members 加入 kaizuka 即自动升档为已知成员带（Harness 断言面零扩充）；lowShellBand/rngLedger/uvFrameDomains 等其余块随升档一并回填（3a 实测备查：slot-0 Low 2344 / rng 三档恒等 57666 / 皮面 16918 / 帧域阈值 [1.0, 2.0]）"
     }
   ]
 }

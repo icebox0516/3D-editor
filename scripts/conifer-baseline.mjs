@@ -194,6 +194,8 @@ export function buildEngineeringBaseline() {
     scope:
       'T012 四成员（雪松/水杉/圆柏/白皮松）重轨全链收官工程数值；消费方 = 同族后续成员（第五成员龙柏起）轻轨初值先验' +
       '（D46 #5 / tree.md Step 2 先验句）、Baseline Diff 对账（Step 1 结构分析）、Step 3 共享 Harness。' +
+      'T012.6 第五成员龙柏（轻轨试点首例）Step 3a 几何面先行回填 triBands/presets/cardScale 三块数据行' +
+      '（**dormant——未入 members**：成员资格待 3c canopy 物种表接线 + Step 4 #19 密度双分母采集两块补齐后并入，见 notes note-kaizuka-dormant-rows）。' +
       '现实事实（形态/尺度/叶语言/树皮/果账目）在 conifer-reality-baseline.md——双源分离。',
     sources: {
       specs: {
@@ -269,6 +271,22 @@ export function buildEngineeringBaseline() {
         notes: ['皮面恒等 16996', '伞形端型树高涌现实测 8.59–13.55m ⊂ 锚 ±3.2%'],
         source: 'tasks/012.4-bungeana.md 完成记录 Step 3a + 012.5 ④',
       },
+      // ── T012.6 第五成员龙柏（轻轨试点首例）3a 几何面先行回填（2026-09-30）──
+      // **dormant 数据行**：kaizuka 未入 MEMBER_IDS——成员资格需 canopyProxy（3c 物种表
+      // 接线）+ densitySpectrum（Step 4 #19 双分母采集）两块补齐后并入（members 加入时
+      // 本行自动升档为已知成员带——Harness 断言面零扩充）；数据先行记档 = 3a 实测闭环。
+      kaizuka: {
+        band: { high: [27050, 36398], mid: [6888, 8536], low: [1830, 2740] },
+        slot0: { high: 33092, mid: 7920, low: 2344 },
+        meta: 33092,
+        metaEqualsHigh: true,
+        notes: [
+          '皮面恒等 16918（同圆柏拓扑档）',
+          'slot-0 High 33092 ≈ Step 1 设计值 33000（差 +0.3%）',
+          'slot-0 Low 2344 低于族参考带下沿 2418（−3.1%）= Step 1 已记档超带项实测确认（预算行内合法；90m 剪影证据归 Step 4——012.5 #11 口径）',
+        ],
+        source: 'tasks/012.6-kaizuka.md 完成记录 Step 3a（初版探针 8 槽 × 3 档横扫）',
+      },
     },
 
     // ── Canopy 表示（远景冠层代理）──
@@ -318,6 +336,11 @@ export function buildEngineeringBaseline() {
         metasequoia: { value: [0.18, 0.3], source: 'tasks/012.2-metasequoia.md 完成记录 Step 4（真实 3–7cm 聚合单元放大）' },
         juniperus: { value: [0.24, 0.32], source: 'tasks/012.3-juniperus.md 完成记录 Step 4 几何轮（0.18–0.30 起步→0.24–0.32）' },
         bungeana: { value: [0.26, 0.32], source: 'docs/procedural-assets/precedents/conifer.md 针叶表达节（0.26–0.32 ⊂ 终值带）' },
+        // T012.6 龙柏 3a 先行回填（dormant——未入 members，见 triBands.kaizuka 注）
+        kaizuka: {
+          value: [0.24, 0.32],
+          source: 'tasks/012.6-kaizuka.md Step 2（轻轨先验句族终值带直采——kaizukaShapeProfile rosetteCardMin/Span）+ Step 3a 探针（烘焙卡逐卡落域）',
+        },
       },
       rule:
         '卡尺度 ≥0.3m 为中距「面」质量杠杆的工程经验值（亚像素卡 <0.2m 中距不可辨；聚合单元同判——012.2 证伪例外假设、杠杆普适族内各叶语言）；' +
@@ -446,8 +469,10 @@ export function buildEngineeringBaseline() {
       metasequoia: ['default', 'autumn'],
       juniperus: ['default'],
       bungeana: ['default'],
-      note: '常绿三树单卡（无季相证据不建卡）；水杉 autumn = 落叶秋相唯一季相卡（s04 证据）',
-      source: 'docs/acceptance/t012/012.5/README.md ⑥ presets 非空段',
+      // T012.6 龙柏 3a 先行回填（dormant——未入 members，见 triBands.kaizuka 注）
+      kaizuka: ['default'],
+      note: '常绿三树单卡（无季相证据不建卡）；水杉 autumn = 落叶秋相唯一季相卡（s04 证据）；龙柏 = 常绿单卡（012.6 待裁决位 7——四源无秋色语句阴性 +「四季常青」Verified）',
+      source: 'docs/acceptance/t012/012.5/README.md ⑥ presets 非空段 + tasks/012.6-kaizuka.md 待裁决位 7',
     },
 
     // ── 新成员生产裁定（D46 / 012.5 承接——第五成员起直接消费）──
@@ -502,6 +527,19 @@ export function buildEngineeringBaseline() {
         resolution:
           '主代理裁定以实测重锁（Baseline 是活产物反映当前真实，非历史记录——D31.1 不回改的是任务书/完成记录；' +
           'slot0/meta/皮面 16918/rng 61045 锚与实测逐位一致不受影响，仅带缘为中间校准态残留）',
+      },
+      {
+        id: 'note-kaizuka-dormant-rows',
+        fact: '第五成员龙柏（T012.6 轻轨试点首例）基线数据行 vs 成员资格',
+        conflict:
+          'Step 3a（2026-09-30）已实测回填 triBands/presets/cardScale 三块 kaizuka 数据行，但成员资格（members 数组）需要 ' +
+          'canopyProxy.members.kaizuka（3c 物种表接线后可测）与 densitySpectrum.members.kaizuka（Step 4 #19 双分母采集）' +
+          '两块数值——3a 阶段均不可测（数值零发明）',
+        resolution:
+          '数据先行、资格后并（dormant 行）：kaizuka 不入 MEMBER_IDS（schema 校验与 Harness 已知成员断言不消费 dormant 行——' +
+          'coniferFamily.test.ts kaizuka 用例按「新成员」路径走家族预算行 + slot-0 自洽）；3c 接线 + Step 4 采集后两块补齐、' +
+          'members 加入 kaizuka 即自动升档为已知成员带（Harness 断言面零扩充）；lowShellBand/rngLedger/uvFrameDomains 等' +
+          '其余块随升档一并回填（3a 实测备查：slot-0 Low 2344 / rng 三档恒等 57666 / 皮面 16918 / 帧域阈值 [1.0, 2.0]）',
       },
     ],
   };
@@ -571,7 +609,7 @@ export function renderEngineeringBaselineMarkdown() {
   lines.push(
     '> 定位：**工程基线** = T012 四成员重轨收官的工程数值——同族后续成员（第五成员龙柏起）Step 2 参数化初值先验' +
     '（D46 #5 / tree.md Step 2 先验句：**Baseline 工程基线带优先、先例索引终值带兜底**）、Step 1 Baseline Diff 对账、' +
-    'Step 3 共享 Harness 消费。现实事实在 [conifer-reality-baseline.md](conifer-reality-baseline.md)——双源分离。',
+    'Step 3 共享 Harness 消费。T012.6 龙柏（第五成员）Step 3a 先行回填 triBands/presets/cardScale 三块 dormant 数据行（未入 members——3c canopy 接线 + Step 4 密度采集后并入，见 notes note-kaizuka-dormant-rows）。现实事实在 [conifer-reality-baseline.md](conifer-reality-baseline.md)——双源分离。',
   );
   lines.push('');
   lines.push('## 字段语义（schema 字段表）');
@@ -579,18 +617,18 @@ export function renderEngineeringBaselineMarkdown() {
   lines.push('| 字段 | 语义 | 来源体系 | 覆盖成员数 |');
   lines.push('|---|---|---|---|');
   lines.push('| `budgetRow` | 家族预算行（High 单上限 / Mid、Low 区间 / Canopy 上限，三角形实数） | lod-spec §5.2 conifer 行 | 族级（4 成员全落带） |');
-  lines.push('| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁——见 notes） | 4 |');
+  lines.push('| `triBands.<id>.band` | 8 槽 × 3 档实测带（High/Mid/Low 各 [min,max]） | 各任务书完成记录（juniperus band 2026-09-30 T031 Step 3 实测重锁——见 notes；kaizuka dormant 行 = T012.6 Step 3a 探针） | 4（+ kaizuka dormant 1） |');
   lines.push('| `triBands.<id>.slot0` / `.meta` | slot-0 三档实数 + meta triangleCount（= High 逐位一致 ×4） | 012.5 ④ 预算探针 | 4 |');
   lines.push('| `canopyProxy` | 远景冠层代理表示（同一 BroadleafCanopyProxy 通道，恒 487） | lod-spec §5.2 + 012.1 Step 3c | 4 |');
   lines.push('| `densitySpectrum.fixedWindowHistorical` | 密度谱系定量带——固定窗历史口径（%M25 冠带绿）×4 值 + min–max 带 + 归因 + caveat | precedents/conifer.md「校准终值带」+ 012.5 ⑥ #19 | 4 |');
   lines.push('| `densitySpectrum.crownProjection` | **树冠投影带口径槽位预留**（012.5 #19 口径升级落点：旧值不重测、新口径数值留给试点采集——空值是设计态） | 012.5 ⑥ #19 | 0（预留） |');
-  lines.push('| `cardScale` | 卡尺度终值带（族带 [0.24,0.32] + 成员值 + 三杠杆②规则） | 012.5 ⑥ #12 + precedents 三杠杆节 | 4 |');
+  lines.push('| `cardScale` | 卡尺度终值带（族带 [0.24,0.32] + 成员值 + 三杠杆②规则） | 012.5 ⑥ #12 + precedents 三杠杆节 | 4（+ kaizuka dormant 1） |');
   lines.push('| `uvFrameDomains` | uv 帧域族级规范（「从 1.0 起连续分域」+ 雪松 1.5 历史例外注 + 成员帧域清单） | precedents「uv 帧域族级规范」+ 012.5 ⑥ #2 | 4 |');
   lines.push('| `rngLedger` | rng 账目约束（三档恒等 + 器官零 rng + 皮面恒等；成员恒等数值——水杉 null 记档） | 4 任务书完成记录 + lod-spec §2.3 | 4（数值 3） |');
   lines.push('| `lowShellBand` | Low 壳卡带（slot-0 Low 实测分布带 [2418,2734]——参考带；硬门为 budgetRow.low） | 012.5 ④ + ⑥ #11 | 4 |');
   lines.push('| `slotAnchor` | slot-0 工程锚（树高/冠幅比/干高比/层数/膨大——初值先验锚点带） | 各任务书完成记录 Step 1/2 | 4 |');
   lines.push('| `familyLanguageIndex` | 族级语言谱系索引（叶语言 4 型/树皮第 14–17/骨架型/冠包络 4 型/果形态 4 型/风动成分——方法先例编号） | precedents/conifer.md 各维度节 | 4 |');
-  lines.push('| `presets` | presets 声明（D44 承接：常绿三树单卡 + 水杉双卡） | 012.5 ⑥ presets 非空段 | 4 |');
+  lines.push('| `presets` | presets 声明（D44 承接：常绿三树单卡 + 水杉双卡） | 012.5 ⑥ presets 非空段 | 4（+ kaizuka dormant 1） |');
   lines.push('| `newMemberRulings` | 新成员生产裁定（#1 层数轴不扩位 / #8 树高锚同源推导 / #26 皮年龄轴 y-ramp 承载） | DECISIONS D46 第 8 条 + precedents 记档句 | 族级 |');
   lines.push('| `notes` | 事实源冲突记档（不取舍——如水杉密度 34.3 vs 34.2） | 本生成器编写期对账 | — |');
   lines.push('');
