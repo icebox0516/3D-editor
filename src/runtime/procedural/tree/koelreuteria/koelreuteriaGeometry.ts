@@ -58,33 +58,41 @@
  *     外缘、覆盖率 10–25%（生产口径终版 ④-3；「聚伞圆锥花序大型，顶生，很少腋生」
  *     属级 Verified [5][6] + 花序高出叶幕 [12]）**：每花序 **一对交叉竖卡**（2 卡 ×
  *     2 tri billboard 十字，主代理冻结接口）；花卡宽/长比 **0.65 冻结**；卡长
- *     0.52–0.82（真花序 30–70cm × ≈1.2 映射）、卡心上抬簇心上方 0.26–0.50m（高出
- *     叶幕）；挂点 = 保留 L5 簇位（末级枝顶——顶生语义）**确定性区域判据**（冠上部带：
- *     保留 L5 簇位 Y 排序第 55 百分位以上 ∧ q ≥ 0.30 内位弱滤——百分位口径自校准
- *     簇质量分布，见 FLOWER_PCTL 注释）+ 位置散列排序 + 固定步长抽选（FLOWER_STRIDE
- *     2）——**零 rng 消费**（确定性挂点账目法，vs platanus 果序 rng roll 引起的组 0
- *     带状浮动先例——本例规避记档）；花卡 uv：**u = 逐花序相位 ∈ [0,1)（位置散列，
- *     序内 6 顶点同值——材质相位/变奏通道）、v ∈ [5.0, 5.95] 花域**（沿卡长根 5.0 →
- *     尖 5.95，< 6 与果域隔离——v∈[5,6) 冻结口径）；aLeafRand/aBend 随组 0 恒 0
- *     （花穗刚性——下垂摆动未表达归缺口候选）。
+ *     0.52–0.82（真花序 30–70cm × ≈1.2 映射）、卡心上抬簇心上方 0.12–0.26m（**半收
+ *     档，T011.6 修复轮 2026-10-01**——原 0.26–0.50 悬浮叶幕外读成「悬空黄板」，半收
+ *     保留「花序伸出叶幕」[12] 读向）；挂点 = 保留 L5 簇位（末级枝顶——顶生语义）
+ *     **确定性区域判据**（冠上部带：保留 L5 簇位 Y 排序第 55 百分位以上 ∧ q ≥ 0.30
+ *     内位弱滤——百分位口径自校准簇质量分布，见 FLOWER_PCTL 注释）+ 位置散列排序 +
+ *     固定步长抽选（FLOWER_STRIDE 2）——**零 rng 消费**（确定性挂点账目法，vs
+ *     platanus 果序 rng roll 引起的组 0 带状浮动先例——本例规避记档）；花卡 uv：
+ *     **u = 逐花序相位 ∈ [0,1)（位置散列，序内 6 顶点同值——材质相位/变奏通道）、
+ *     v ∈ [5.0, 5.95] 花域**（沿卡长根 5.0 → 尖 5.95，< 6 与果域隔离——v∈[5,6)
+ *     冻结口径）；aLeafRand/aBend 随组 0 恒 0（花穗刚性——下垂摆动未表达归缺口
+ *     候选）。
  *   - **秋果（Spec 判定做——灯笼蒴果序偏冠缘、覆盖率 15–30%、多色并存（④-4；蒴果
  *     4–7 × 3.5–5cm 中值 5.5×4.2、钝圆顶小凸尖、三棱 Verified [2][4]——尺寸锚文献
  *     域 per 终审裁决 4）**：**八面体灯笼 8 tri/果**（platanus 果球方法复制）真径
- *     ×2 工程映射 → 径 8.4–14cm（半径 0.042–0.070）；**串状挂点**（大型果序轴排布、
- *     后转下垂 [12]——垂挂弧链 5–6 灯笼 × 步距 0.12–0.16m = 串长 0.48–0.80m ≈ 真
- *     果序 30–70cm 同级）：挂点 = 保留 L5 簇位**确定性区域判据**（冠缘中下带：Y 排序
+ *     × ≈2.2 工程映射 → 半径 0.052–0.088（**放大档，T011.6 修复轮 2026-10-01**——
+ *     原 0.042–0.070 中距形状不可辨读成散点）；**串状挂点**（大型果序轴排布、后转
+ *     下垂 [12]——垂挂弧链 5–6 灯笼 × 步距 0.142–0.172m（**防穿插约束钳制档**：步距
+ *     ≥ 0.8 × 相邻径和，见 LANTERN_SPACING_MIN 注释）= 串长 0.57–0.86m ≈ 真果序
+ *     30–70cm 的 ×2 映射同级）+ **每串 1 窄轴 quad（2 tri，全宽 0.018m）**——首→末
+ *     灯笼中心的串联带（修复轮新增：中距「纸灯笼串」垂挂串感 = 身份信号，vs 散点读
+ *     向；uv u = 串共享色档基值（首果 colorRoll）/ v ∈ [6.0, 6.06] 轴子带，见
+ *     emitFruitAxis）：挂点 = 保留 L5 簇位**确定性区域判据**（冠缘中下带：Y 排序
  *     第 50 百分位以下 ∧ q ≥ 0.50 冠外半滤——与花带（第 55 百分位以上）留 5 百分位
- *     中立带不相交，**空间分工避免同点重叠**，
- *     合计冠面非绿信号 ≈25–45% 中庸）+ 散列排序 + 步长抽选（FRUIT_STRIDE 2）——零
- *     rng；灯笼 uv：**u = 逐果色档随机 ∈ [0,1)（位置散列，果内 24 顶点同值——材质
- *     果色档通道：色序 绿→黄绿→鲑粉→玫红→褐 同树并存 [2][4][12]）、v ∈ [6.0,
- *     6.97] 果域**（v∈[6,7] 冻结口径）；aLeafRand/aBend 恒 0（刚性悬垂——摆动语义
- *     归材质层/缺口候选）。
+ *     中立带不相交，**空间分工避免同点重叠**，合计冠面非绿信号 ≈25–45% 中庸）+
+ *     散列排序 + 步长抽选（FRUIT_STRIDE 2）——零 rng；灯笼 uv：**u = 逐果色档随机
+ *     ∈ [0,1)（位置散列，果内 24 顶点同值——材质果色档通道：色序 绿→黄绿→鲑粉→
+ *     玫红→褐 同树并存 [2][4][12]）、v ∈ [6.1, 6.97] 果域**（底带 6.1 让出
+ *     [6.0,6.06] 轴子带——v∈[6,7] 冻结口径）；aLeafRand/aBend 恒 0（刚性悬垂——
+ *     摆动语义归材质层/缺口候选）。
  *   - **uv 域身份标记三重隔离（platanus v∈[2,3] 与皮管弧长域碰撞 66 顶点重叠先例
  *     教训——探针断言强制）**：皮管 v = 累计弧长 × 0.5 ≤ ≈2.0（10m 级最长枝弧
- *     ≈4m）｜花 v∈[5.0, 5.95]｜果 v∈[6.0, 6.97]——**皮管弧长域不得侵入 [5,7]**：
- *     测试探针断言「v∈[4,5) 顶点数 = 0（隔离带空）+ 花域顶点 = 花卡 × 6 + 果域
- *     顶点 = 灯笼 × 24 + 皮组其余顶点 v < 4」（koelreuteriaStructure 测试锁）。
+ *     ≈4m）｜花 v∈[5.0, 5.95]｜果 v∈[6.0, 6.06] 轴子带 + [6.1, 6.97] 灯笼——
+ *     **皮管弧长域不得侵入 [5,7]**：测试探针断言「v∈[4,5) 顶点数 = 0（隔离带空）+
+ *     花域顶点 = 花卡 × 6 + 果域顶点 = 灯笼 × 24 + 轴 × 6 + 皮组其余顶点 v < 4」
+ *     （koelreuteriaStructure 测试锁）。
  *   - 骨架：**5 骨架枝 + 1 领导枝**（wiki EN「few branched」[8] 大枝少而粗弱读 +
  *     花果双信号组 0 预算余量）；拓扑 L1=6 → 枝数 [6,18,54,162,324]、簇位 810（L4
  *     162×1 + L5 324×2）、皮面 20782。
@@ -133,8 +141,8 @@
  *      域（v 轴 = 羽叶长轴——复叶 SDF 消费归 koelreuteriaMaterials——并行交付，签名
  *      冻结：createKoelreuteriaLeafMaterial / createKoelreuteriaBarkMaterial /
  *      createKoelreuteriaLeafDepthMaterial，均 (level?) => 材质）；**花卡 uv u = 逐
- *      花序相位 / v∈[5.0,5.95]、灯笼 uv u = 逐果色档 / v∈[6.0,6.97]**（几何身份
- *      标记——花果入皮组接口记档，见上）；叶法线取卡面单侧（cross(side, dir)）。
+ *      花序相位 / v∈[5.0,5.95]、灯笼 uv u = 逐果色档 / v∈[6.1,6.97]、串轴 uv u =
+ *      串共享色档基值 / v∈[6.0,6.06]**（几何身份标记——花果入皮组接口记档，见上）；叶法线取卡面单侧（cross(side, dir)）。
  * LOD 三档（T011.6，家族方法逐位复制：level 为 Runtime 可选参数——不参与
  *      shapeSlot/morphSeed/sourceKey 形态身份计算；档位缓存维度 = sourceKey + level 归
  *      ProceduralSourceCache）：三档共用**同一条 rng 消费流**与同一套骨架/簇位/花果
@@ -147,8 +155,8 @@
  *        发射（末梢径亚厘米，Mid 观距亚像素；簇位/花果挂点照常派生）+ 簇内叶卡掩码
  *        j % 3 === 1（疏簇 3 候选中 1 张（33%）——被弃候选足额消费 rng 后不进烘焙；
  *        通透过滤对全候选照常执行 → Mid 存活卡 ⊂ High 存活卡逐位同位）+ 树皮微起伏
- *        保留 + **花果全量保留**（身份信号——金黄花团/粉红灯笼串中距可读 [12]，花
- *        4 tri/序 + 8 tri/灯笼预算轻）；皮 3882；
+ *        保留 + **花果全量保留（含串轴——身份信号）**（金黄花团/粉红灯笼串中距可读
+ *        [12]，花 4 tri/序 + 8 tri/灯笼 + 2 tri/串轴预算轻）；皮 3882；
  *      - Low：主干 + L1 骨架极简管（径向 6/4、隔 1 抽 1；递归照常走完消费 rng）+
  *        冠 = High 簇位表驱动的壳层卡（每保留簇 2 张交叉竖卡，半幅 = 簇半径 + 0.58m
  *        余量（复叶大卡尺度：卡长 0.63–0.93 的常态伸出中位 ≈ 半卡长，取 0.58 使壳卡
@@ -195,7 +203,8 @@ interface FruitLantern {
   colorRoll: number;
 }
 
-/** 果序挂点记录：1 串下垂弧链灯笼（4–6 枚） */
+/** 果序挂点记录：1 串下垂弧链灯笼（4–6 枚）+ 串轴 quad（首→末灯笼中心的窄带——
+ *  T011.6 修复轮 2026-10-01 新增：串联读向，中距「纸灯笼串」身份信号） */
 interface FruitSite {
   lanterns: FruitLantern[];
 }
@@ -262,9 +271,11 @@ export interface KoelreuteriaGeometryResult {
     flowerSites: number;
     flowerCards: number;
     flowerTriangles: number;
-    /** 果序账目：挂点数（1 串/点）/ 灯笼数 / 果序三角（灯笼 × 8；Low = 0 省略） */
+    /** 果序账目：挂点数（1 串/点）/ 灯笼数 / **串轴数（1 quad/串——T011.6 修复轮
+     *  2026-10-01 串联读向）** / 果序三角（灯笼 × 8 + 串轴 × 2；Low 全 = 0 省略） */
     fruitSites: number;
     fruitBalls: number;
+    fruitAxes: number;
     fruitTriangles: number;
     /** 通透账目：候选数与三条规则的剔卡数（按首个命中规则计——通道 > 空腔 > 密度） */
     leafCandidates: number;
@@ -409,12 +420,14 @@ const FLOWER_ZONE_Q_MIN = 0.3;
 const FLOWER_STRIDE = 2;
 /** 花卡参数：卡长域 0.52–0.82m（真圆锥花序 30–70cm Verified [2][4]（园艺观测下探
  *  20–30 [8][9]）× ≈1.2 工程映射）；宽/长比 **0.65 冻结**（主代理接口）；卡心上抬
- *  0.26–0.50m（「直立圆锥花序高出叶幕」[12]——顶生上抬） */
+ *  0.12–0.26m（「直立圆锥花序高出叶幕」[12] 顶生上抬的**半收档**——T011.6 修复轮
+ *  2026-10-01：原 0.26–0.50 使花卡悬浮于叶幕之外，14m 中距读成「悬空黄板」——半收
+ *  保留伸出叶幕读向、消灭悬空板感） */
 const FLOWER_CARD_LEN_MIN = 0.52;
 const FLOWER_CARD_LEN_SPAN = 0.3;
 const FLOWER_CARD_WIDTH_RATIO = 0.65;
-const FLOWER_LIFT_MIN = 0.26;
-const FLOWER_LIFT_SPAN = 0.24;
+const FLOWER_LIFT_MIN = 0.12;
+const FLOWER_LIFT_SPAN = 0.14;
 /** 花域 uv 常量：v ∈ [5.0, 5.95]（花域 v∈[5,6) 冻结口径的几何实现——顶边 5.95 < 6
  *  与果域 v ≥ 6.0 严格隔离；沿卡长根 5.0 → 尖 5.95）；u = 逐花序相位（位置散列，
  *  序内恒值——材质花序相位/变奏通道，冻结接口） */
@@ -431,20 +444,37 @@ const FRUIT_ZONE_Q_MIN = 0.5;
 /** 果串抽选步长（散列序每 2 取 1——冠缘覆盖率 15–30% 的工程定档；零 rng 同花） */
 const FRUIT_STRIDE = 2;
 /** 灯笼参数（platanus 果球方法复制 + 串状挂点）：真蒴果 4–7 × 3.5–5cm 中值 5.5×4.2
- *  （Verified [2][4]——尺寸锚文献域 per 终审裁决 4）× 2 工程映射 → 径 8.4–14cm ⇒
- *  半径 0.042–0.070m；串 = 下垂弧链 5–6 灯笼（n = 5 + ⌊散列×2⌋ ∈ {5,6}）× 步距
- *  0.12–0.16m（串长 0.48–0.80m ≈ 大型果序 30–70cm 同级 [12]） */
-const LANTERN_R_MIN = 0.042;
-const LANTERN_R_SPAN = 0.028;
+ *  （Verified [2][4]——尺寸锚文献域 per 终审裁决 4）× ≈2.2 工程映射 → 半径 0.052–
+ *  0.088m（径 10.4–17.6cm——T011.6 修复轮 2026-10-01 放大：原 0.042–0.070 中距灯笼
+ *  形状不可辨、读成无关联散点；放大后形状可辨 + 步距收紧成串）；串 = 下垂弧链 5–6
+ *  灯笼（n = 5 + ⌊散列×2⌋ ∈ {5,6}）× 步距 0.142–0.172m（串长 0.57–0.86m ≈ 大型
+ *  果序 30–70cm 的 ×2 工程映射同级 [12]——步距常量受下方防穿插约束钳制，见
+ *  LANTERN_SPACING_MIN 注释） */
+const LANTERN_R_MIN = 0.052;
+const LANTERN_R_SPAN = 0.036;
 const LANTERN_COUNT_BASE = 5;
 const LANTERN_COUNT_SPAN = 2;
-const LANTERN_SPACING_MIN = 0.12;
-const LANTERN_SPACING_SPAN = 0.04;
-/** 果域 uv 常量：v ∈ [6.0, 6.97]（果域 v∈[6,7] 冻结口径——赤道顶点 6.0 / 面尖
- *  6.97 < 7）；u = 逐果色档随机（位置散列，果内恒值——材质果色档通道：色序绿→黄绿
- *  →鲑粉→玫红→褐同树并存 [2][4][12]，冻结接口） */
-const FRUIT_UV_V_BASE = 6.0;
+/** 串内相邻灯笼中心距下界约束：**步距 ≥ 0.8 × (r_i + r_j) 域最坏对**（防深度穿插；
+ *  轻微相切是真实果串观感，允许）。修复轮原定步距域 0.105–0.135 与放大后径域
+ *  0.052–0.088 冲突（0.8 × 0.176 = 0.1408 > 0.135）——**以本约束为准调整**：步距域
+ *  抬至 [0.142, 0.172]（min 0.142 = 0.1408 + 1.2mm 边际），串长随之 0.48–0.80 →
+ *  0.57–0.86，仍在真果序 ×2 映射同级（记档 2026-10-01） */
+const LANTERN_SPACING_MIN = 0.142;
+const LANTERN_SPACING_SPAN = 0.03;
+/** 果域 uv 常量（v∈[6,7] 冻结口径）：**灯笼 v ∈ [6.1, 6.97]**（赤道顶点 6.1 / 面尖
+ *  6.97 < 7——底带 6.0 → 6.1 让出 [6.0, 6.06] 给果轴子带，T011.6 修复轮 2026-10-01）；
+ *  u = 逐果色档随机（位置散列，果内恒值——材质果色档通道：色序绿→黄绿→鲑粉→玫红→褐
+ *  同树并存 [2][4][12]，冻结接口） */
+const FRUIT_UV_V_BASE = 6.1;
 const FRUIT_UV_V_TIP = 6.97;
+/** 果轴子带 uv 常量（T011.6 修复轮 2026-10-01 新增——串轴 quad 的 v ∈ [6.0, 6.06]，
+ *  果域内与灯笼 [6.1, 6.97] 隔离；沿链根 6.0 → 尖 6.06。u = 串共享色档基值 = 首果
+ *  colorRoll（串内全部顶点同值——材质侧冻结接口：串轴与串首果同色档，串感连贯） */
+const FRUIT_AXIS_UV_V_BASE = 6.0;
+const FRUIT_AXIS_UV_V_TIP = 6.06;
+/** 果轴窄带半宽（米）：全宽 0.018m——中距「串状垂挂」的串联读向（真果序轴细弱，
+ *  几何取中距可辨的最窄带；近景细读归材质层）；vs 灯笼径 0.104–0.176 的 ≈1/8 粗细比 */
+const FRUIT_AXIS_HALF_WIDTH = 0.009;
 
 // ── LOD 三档发射计划（家族方法复制——档位只改「发射」，不改骨架决策/rng 消费序）──
 
@@ -660,9 +690,10 @@ const OCTA_VERTS: THREE.Vector3[] = [
 ];
 
 /**
- * 单灯笼发射：八面体 8 面 × 3 顶点（24 顶点/果）；uv 三角 (u,6.0)(u,6.0)(u,6.97)——
- * **果域 v∈[6,7]**（几何身份标记：与叶卡 0–1 四边形域（组 1）及皮管弧长域（v = 累计
- * 弧长 × 0.5 ≤ ≈2.0）与花域 [5.0,5.95] 三重隔离）。**u = 逐果色档随机 ∈ [0,1)**
+ * 单灯笼发射：八面体 8 面 × 3 顶点（24 顶点/果）；uv 三角 (u,6.1)(u,6.1)(u,6.97)——
+ * **果域 v∈[6,7]**（底带 6.1 让出 [6.0,6.06] 串轴子带，T011.6 修复轮；几何身份标记：
+ * 与叶卡 0–1 四边形域（组 1）及皮管弧长域（v = 累计弧长 × 0.5 ≤ ≈2.0）与花域
+ * [5.0,5.95] 三重隔离）。**u = 逐果色档随机 ∈ [0,1)**
  * （位置散列、果内 24 顶点同值——材质果色档通道：淡紫红→玫红→褐多代并存 [2][4][12]，
  * 冻结接口）；**账目入皮组（组 0）**——koelreuteriaMaterials 按 v 域分流果色配方；
  * aLeafRand/aBend 随皮组恒 0（果串刚性悬垂——摆动语义归材质层/缺口候选）。
@@ -693,6 +724,51 @@ function emitLantern(
 /** 位置确定性散列（salt 分通道——花相位/果色档/抽选排序共用，零 rng） */
 function posHash(px: number, py: number, pz: number, salt: number): number {
   return fract01(Math.sin(px * 12.9898 + py * 78.233 + pz * 37.719 + salt * 53.71) * 43758.5453);
+}
+
+// ── 果串轴带发射（T011.6 修复轮 2026-10-01——每串 1 窄 quad：首→末灯笼中心）──
+
+/**
+ * 单果串轴带发射：从首灯笼中心到末灯笼中心的窄 quad（全宽 0.018m，2 tri——链段直线
+ * 近似：slot-0 全量实测（39 串 × 216 果）中段灯笼到首末弦的最大偏差 ≤ 6.0cm、对灯笼
+ * 体的最坏净间隙 ≤ 3mm（vs 灯笼径 10.4–17.6cm，中/近距亚像素级）——直线近似无读向
+ * 损失，逐段折线方案（+2 tri/段）弃用记档）。朝向 = 链方向 × 水平侧向（side = UP ×
+ * 链方向的水平垂直投影；面法线 = side × 链方向与绕序一致，材质 DoubleSide 双面
+ * 可读）。uv 契约（冻结接口，与材质侧简报一致）：**u = 串共享色档基值 = 首果
+ * colorRoll**（串内全部顶点同值——串轴与串首果同色档）、**v ∈ [6.0, 6.06]**（果域内
+ * 轴子带，沿链根 6.0 → 尖 6.06；与灯笼 [6.1, 6.97] 隔离）。**零 rng**（全部从既有
+ * 果串链数据确定性派生）；aLeafRand/aBend 随皮组恒 0（果串刚性悬垂同灯笼）。
+ * 入皮组（组 0）；Mid 保留（串感 = 中距身份）、Low 随花果省略（lod.shellCards 分支）。
+ */
+function emitFruitAxis(sink: BarkSink, site: FruitSite): void {
+  const first = site.lanterns[0]!;
+  const last = site.lanterns[site.lanterns.length - 1]!;
+  const dir = last.center.clone().sub(first.center);
+  if (dir.lengthSq() < 1e-12) return; // 退化保护（步距域上恒 > 0，确定性不破）
+  dir.normalize();
+  // 水平侧向（UP × 链方向——链方向水平投影的垂直；近铅垂链的确定性回退 (1,0,0)）
+  let side = new THREE.Vector3(dir.z, 0, -dir.x);
+  if (side.lengthSq() < 1e-6) side = new THREE.Vector3(1, 0, 0);
+  side.normalize();
+  const n = side.clone().cross(dir).normalize(); // 与 a0→a1→b1 绕序一致（正面外向）
+  const a0 = first.center.clone().addScaledVector(side, -FRUIT_AXIS_HALF_WIDTH);
+  const a1 = first.center.clone().addScaledVector(side, FRUIT_AXIS_HALF_WIDTH);
+  const b1 = last.center.clone().addScaledVector(side, FRUIT_AXIS_HALF_WIDTH);
+  const b0 = last.center.clone().addScaledVector(side, -FRUIT_AXIS_HALF_WIDTH);
+  const u = first.colorRoll; // 串共享色档基值（首果 colorRoll——串内恒值）
+  const verts: [THREE.Vector3, number, number][] = [
+    [a0, u, FRUIT_AXIS_UV_V_BASE],
+    [a1, u, FRUIT_AXIS_UV_V_BASE],
+    [b1, u, FRUIT_AXIS_UV_V_TIP],
+    [a0, u, FRUIT_AXIS_UV_V_BASE],
+    [b1, u, FRUIT_AXIS_UV_V_TIP],
+    [b0, u, FRUIT_AXIS_UV_V_TIP],
+  ];
+  for (const [v, uu, vv] of verts) {
+    sink.pos.push(v.x, v.y, v.z);
+    sink.nrm.push(n.x, n.y, n.z);
+    sink.uv.push(uu, vv);
+  }
 }
 
 // ── 树皮近景微起伏：固定形态常数（方法层，家族沿用）——非槽差异维度，可调面
@@ -1300,6 +1376,8 @@ export function buildKoelreuteriaGeometry(
   const bakedFlowerCards = lod.shellCards ? 0 : ctx.flowers.length * 2;
   /** 烘焙灯笼数（High/Mid 全量保留——身份信号；Low 省略记档） */
   const bakedFruitBalls = lod.shellCards ? 0 : ctx.fruit.reduce((s, f) => s + f.lanterns.length, 0);
+  /** 烘焙果轴数（每串 1 窄 quad——High/Mid 保留（串感 = 中距身份）；Low 随花果省略） */
+  const bakedFruitAxes = lod.shellCards ? 0 : ctx.fruit.length;
 
   // ── 簇账目：逐簇烘焙疏簇叶量 + 逐烘焙卡簇内归一化半径（烘焙序对齐；Low 壳卡无簇内
   //    径向分布语义——r̂ 记壳面恒 1.0，账目长度与烘焙卡数的既有不变量延续）──
@@ -1393,16 +1471,19 @@ export function buildKoelreuteriaGeometry(
   }
 
   // ── 花果烘焙（High/Mid 全量：花 = 交叉竖卡（emitFlowerSite）/ 果 = 下垂弧链灯笼
-  //    （emitLantern）——**入皮组（组 0）**：花 uv u = 逐序相位 / v∈[5.0,5.95]、果
-  //    uv u = 逐果色档 / v∈[6.0,6.97] 域身份标记 + aLeafRand/aBend 随皮组恒 0（材质
-  //    侧冻结接口——按 v 域分流花/果配方，见 emitFlowerSite/emitLantern 注释）；
-  //    「冠面上部外缘金黄团块 + 冠缘灯笼串」Spec 判定做的几何侧表达；Low 省略记档 ──
+  //    （emitLantern）+ 串轴窄带（emitFruitAxis，T011.6 修复轮——首→末灯笼中心，
+  //    串联读向）——**入皮组（组 0）**：花 uv u = 逐序相位 / v∈[5.0,5.95]、果
+  //    uv u = 逐果色档 / v∈[6.0,6.06] 轴子带 + [6.1,6.97] 灯笼 域身份标记 +
+  //    aLeafRand/aBend 随皮组恒 0（材质侧冻结接口——按 v 域分流花/果配方，见
+  //    emitFlowerSite/emitLantern/emitFruitAxis 注释）；「冠面上部外缘金黄团块 +
+  //    冠缘灯笼串」Spec 判定做的几何侧表达；Low 省略记档 ──
   if (!lod.shellCards) {
     for (const site of ctx.flowers) emitFlowerSite(bark, site);
     for (const site of ctx.fruit) {
       for (const lantern of site.lanterns) {
         emitLantern(bark, lantern.center, lantern.radius, lantern.colorRoll);
       }
+      emitFruitAxis(bark, site);
     }
   }
 
@@ -1438,10 +1519,10 @@ export function buildKoelreuteriaGeometry(
 
   const groups = geometry.groups;
   /** 组 0 = 皮拓扑 + 花 + 果（花果入皮组——材质接口约定）；皮拓扑面数 = 组 0 三角 −
-   *  花 − 果（结构锁 20782 口径不变） */
+   *  花 − 果（结构锁 20782 口径不变）；果 = 灯笼 × 8 + 串轴 × 2 */
   const group0Tris = (groups[0]?.count ?? 0) / 3;
   const flowerTris = bakedFlowerCards * 2;
-  const fruitTris = bakedFruitBalls * 8;
+  const fruitTris = bakedFruitBalls * 8 + bakedFruitAxes * 2;
   return {
     geometry,
     stats: {
@@ -1453,6 +1534,7 @@ export function buildKoelreuteriaGeometry(
       flowerTriangles: flowerTris,
       fruitSites: lod.shellCards ? 0 : ctx.fruit.length,
       fruitBalls: bakedFruitBalls,
+      fruitAxes: bakedFruitAxes,
       fruitTriangles: fruitTris,
       leafCandidates: ctx.leafCandidates.length,
       channelRejects,

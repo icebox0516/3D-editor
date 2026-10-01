@@ -43,23 +43,32 @@
  *   + 局部浅细纵裂（≈28 线/周 × 低频门控局部片域 × 微暗——脊浅沟浅）+ 单色调微变
  *   （无剥落无三色带——悬铃木三色带/榉树锈橙标记不串种）+ 上部红褐细枝收敛（一年生
  *   枝红褐照片双源）；
- *   花域（v∈[5,6]）：团块云包络 ∧ 细碎花簇格（6×8 stagger 抖动、u 相位变奏——JS 锚
- *   填充率 ≈37% 疏散读向 + 边缘裁切 + floret 存在）+ 金黄-橙黄两端变奏 (1.00,0.72,
- *   0.24)↔(1.00,0.87,0.44) + 瓣基橙红点 High 近景细节 ×(0.86,0.34,0.20)；
- *   果域（v∈[6,7]）：五档色序字面量（绿/黄绿乳白/鲑粉/玫红/褐）+ u 果档随机 warp
- *   （0.09·sin(2π(u−0.1)) 相位峰落鲑粉/玫红界——JS 锚鲑粉+玫红 >50% 主导 + 单调无逆
- *   映射 + 绿/褐 <20%）+ 膜质网纹 High（1× vnoise）+ 微透光 High 域门控 + 实体无裁切；
+ *   花域（v∈[5.0,5.95]）：**斜枝列梳结构化剪影（用户异议修复轮 2026-10-01——根因：
+ *   旧实现把 uv.u 当空间横坐标用而几何契约 u = 逐花序相位（序内 6 顶点同值）→ alpha
+ *   逐行常数 = 满幅「矩形板」）**：横向坐标重建 koeFSpread（dot(位置, cross(UP,
+ *   卡法线))/0.67——表面/深度同名同值 vTreePos/vKoeFNrm）+ 斜枝列梳（间距
+ *   0.100–0.122、逐卡相位/倾角/错位变奏）+ 沿枝花簇团链（团距 0.11–0.14、团径
+ *   0.034–0.047）+ 细带连枝——枝间/团间真实裁穿 + v 两端参差收边（无平直边）+
+ *   u 相位变奏通道保留 + JS 锚（填充率 0.25–0.40 / 团实体存在 / 枝间探针全裁穿 /
+ *   行最大填充 <0.8 无满幅行 / 顶底行参差）+ 金黄-橙黄两端变奏 (1.00,0.72,0.24)
+ *   ↔(1.00,0.87,0.44) + 瓣基橙红点 High 近景细节 ×(0.86,0.34,0.20)；
+ *   果域（v∈[6,7]）：**果轴子域（011 修复轮——几何侧轴带 v∈[6.0,6.06] 冻结接口）**
+ *   v∈[6.0,6.08) 绿褐轴色 (0.40,0.44,0.28)·逐串微变奏 + roughness 0.80；v≥6.08
+ *   五档色序字面量（绿/黄绿乳白/鲑粉/玫红/褐）+ u 果档随机 warp（0.09·sin(2π(u−0.1))
+ *   相位峰落鲑粉/玫红界——JS 锚鲑粉+玫红 >50% 主导 + 单调无逆映射 + 绿/褐 <20%）+
+ *   膜质网纹 High（1× vnoise）+ 微透光 High 域门控 6.08 + 实体无裁切；
  * - 深度材质零噪声库注入（两级窗列/锯齿载波/花簇格全 ALU → SDF/花簇零 facVnoise 引用
  *   → 影 pass 不吃噪声纪律——沿榉 011.3 + 银杏 011.4 + 悬铃木 011.5 组合先例）；
  * - 分档实装（level 参数，缺省 'high'）：三工厂缺省 ≡ 显式 'high'（属性 + 键 + GLSL
  *   全文逐位相等）；3 工厂 × 3 档 = 9 键互异（跨资产键零碰撞归 assetTaxonomy 全注册资产
- *   收容断言）；叶 Mid 去小叶脉/叶团/糙度叶团项（**SDF 全形含两级窗列 + 锯齿保留
- *   ——档间剪影一致：复叶羽状剪影是中距身份**）、Low 换 SDF_LOW（去两级窗列——复叶
- *   细化；包络/主轴与 High 逐字同源）再去透光；皮 Mid 去浅细纵裂/果膜/果透光/瓣基
- *   红点（皮孔麻点/花簇/果五档保留——中距身份）、Low 再去皮孔麻点（远距亚像素）；
- *   深度 Mid = High SDF（含两级窗列）、Low = SDF_LOW（表面/影档内一致）；风动三档
- *   顶点 GLSL 同源；分档底参契约（alphaTest/侧向/USE_UV）不因档破；uTime 桥接三档
- *   不缺位；
+ *   收容断言）；叶 Mid **SDF = KOE_LEAF_SDF_MID 羽片带版（011 修复轮——中距羽片剪影
+ *   清晰化：去小叶窗列/锯齿/羽轴细线，包络/主轴/带列折算与 High 逐字同源 + JS 镜像
+ *   带连续/带间缺口/基部 bare 断言）**、去小叶脉/叶团/糙度叶团项；Low 换 SDF_LOW
+ *   （去两级窗列——复叶细化；包络/主轴与 High 逐字同源）再去透光；皮 Mid 去浅细
+ *   纵裂/果膜/果透光/瓣基红点（皮孔麻点/花簇/果五档保留——中距身份）、Low 再去皮
+ *   孔麻点（远距亚像素）；深度 Mid = SDF_MID（羽片带版）、Low = SDF_LOW（表面/影
+ *   档内一致）；风动三档顶点 GLSL 同源；分档底参契约（alphaTest/侧向/USE_UV）不因
+ *   档破；uTime 桥接三档不缺位；
  * - program 键纪律：叶/皮/深度三键互异；两次工厂调用材质对象不同（无模块级共享，D17）但
  *   键相同；uniforms 不跨实例共享；
  * - 成本记账（10 万实例每像素预算，hash21=1×/vnoise=3×）：叶片元 facVnoise 调用 1 处
@@ -93,9 +102,9 @@ const sdfOf = (fragmentShader: string): string =>
 const pinnaOf = (fragmentShader: string): string =>
   extractSdf(fragmentShader, 'float koePinna(float koeX, float koeY, float koeEnv, float koeRand)');
 
-/** 提取注入后的 koeFlowerAlpha 函数全文（花簇单一来源比对用） */
+/** 提取注入后的 koeFlowerAlpha 函数全文（花簇单一来源比对用；011 修复轮签名 +koeFS 横向坐标参） */
 const flowerSdfOf = (fragmentShader: string): string =>
-  extractSdf(fragmentShader, 'float koeFlowerAlpha(vec2 koeF, out float koeFCen, out float koeFVar)');
+  extractSdf(fragmentShader, 'float koeFlowerAlpha(vec2 koeF, float koeFS, out float koeFCen, out float koeFVar)');
 
 // ── SDF JS 数值锚镜像（两级窗列 lift 折叠——与 GLSL 逐式对应）──────────────────────
 
@@ -178,24 +187,51 @@ function koeLeafletRunsJS(rand: number, loff: number): number {
   return runs;
 }
 
-/** 花簇 alpha JS 镜像（与 KOE_FLOWER_ALPHA 逐式对应——inline sin-hash ALU） */
-function koeFlowerAlphaJS(fu: number, fv: number): number {
-  const fx = (fu - 0.5) * 0.65;
-  const env = Math.sin(Math.PI * Math.pow(clamp(fv, 0.001, 0.999), 0.90));
-  const cx = fx * 6.0;
-  const cy = fv * 8.0;
-  const idx = Math.floor(cx);
-  const idy = Math.floor(cy);
-  const R = fract(Math.sin(idx * 127.1 + idy * 311.7 + fu * 9.7) * 43758.5453);
-  const ox = (fract(R * 7.31) - 0.5) * 0.44;
-  const oy = (fract(R * 3.17) - 0.5) * 0.44;
-  let fxr = cx - idx - 0.5 - ox;
-  const fyr = cy - idy - 0.5 - oy;
-  fxr -= (glMod(idy, 2.0) - 0.5) * 0.5;
-  const rad = 0.38 + 0.18 * fract(R * 9.13);
-  const blob = rad - Math.hypot(fxr, fyr);
-  const side = 0.325 * Math.pow(env, 0.75) - Math.abs(fx);
-  return clamp(Math.min(side, blob) / 0.03 + 0.5, 0, 1);
+/** 花簇 alpha JS 镜像（与 KOE_FLOWER_ALPHA 逐式对应——011 修复轮斜枝列梳 + 团链；
+ *  phase = uv.u（逐花序相位——序内同值）、t = (v−5)/0.95 归一、s = koeFSpread 横向卡单位） */
+function koeFlowerAlphaJS(phase: number, t: number, s: number): number {
+  const FY = clamp(t, 0.001, 0.999);
+  const sig = 0.100 + 0.022 * fract(phase * 9.7 + 0.31);
+  const lean = (fract(phase * 4.7 + 0.13) - 0.5) * 0.50;
+  const u = s - phase * 0.61 - lean * FY;
+  const Tc = u / sig;
+  const k = Math.floor(Tc + 0.5);
+  const l = (Tc - k) * sig;
+  const H = fract(Math.sin(k * 311.7 + 17.31 + phase * 9.7) * 43758.5453);
+  const v0 = fract(H * 3.17) * 0.18;
+  const len = 0.55 + 0.45 * fract(H * 5.31);
+  const act = smoothstepJS(0.0, 0.02, FY - v0) * smoothstepJS(0.0, 0.02, v0 + len - FY);
+  const w = 0.008 + 0.004 * fract(H * 7.31);
+  const ribbon = mix(-1, w - Math.abs(l), act);
+  const bsp = 0.11 + 0.03 * fract(H * 9.13);
+  const tv = (FY - v0) / bsp;
+  const kb = Math.floor(tv + 0.5);
+  const lv = (tv - kb) * bsp;
+  const Hb = fract(Math.sin((k * 7.0 + kb) * 311.7 + 17.31 + phase * 9.7) * 43758.5453);
+  const R = 0.034 + 0.013 * fract(Hb * 5.31);
+  const bact = act * (len - 0.03 >= kb * bsp ? 1 : 0) * (kb * bsp + 0.001 >= 0.0 ? 1 : 0);
+  const bead = mix(-1, R - Math.hypot(l, lv), bact);
+  return clamp(Math.max(ribbon, bead) / 0.03 + 0.5, 0, 1);
+}
+
+/** Mid 叶 SDF JS 镜像（与 KOE_LEAF_SDF_MID 逐式对应——羽片带版：连续实体带 + V 缺口） */
+function koeLeafMidAlphaJS(u: number, v: number, rand: number): number {
+  const X = (u - 0.5) * 0.60;
+  const Y = v;
+  const A = Math.abs(X);
+  const env = koeEnvOf(Y);
+  const envEdge = env - A;
+  const rachisEdge = 0.013 * (1.0 - 0.5 * Y) - A;
+  const space = 0.145 + 0.028 * fract(rand * 5.713 + 0.31);
+  const yb = Y - 0.155 - A * 0.78 - Math.max(Math.sign(X), 0) * 0.014;
+  const bandT = yb / space;
+  const bandIdx = Math.floor(bandT + 0.5);
+  const L = (bandT - bandIdx) * space;
+  const rem = Math.max(env - A, 0);
+  const bandHalf = Math.min(0.050 + 0.013 * fract(rand * 5.713 + 0.31), 0.75 * rem);
+  const pinnaEdge = mix(-1, bandHalf - Math.abs(L), smoothstepJS(0.08, 0.13, Y));
+  const edge = Math.max(rachisEdge, Math.min(envEdge, pinnaEdge));
+  return clamp(edge / 0.02 + 0.5, 0, 1);
 }
 
 /** 果色档 warp JS 镜像（u → w 单调；密度峰落鲑粉/玫红界 0.6） */
@@ -298,10 +334,14 @@ describe('复叶 SDF 与透光', () => {
     const shader = assemble(material, THREE.ShaderLib.depth);
     expect(shader.fragmentShader).toContain('koeDepthAlpha(vUv, vLeafRand)'); // 三分支域路由
     expect(shader.fragmentShader).toContain('step(0.0001, koeRand)'); // 皮/果实心守卫（组 0 aLeafRand=0 → 圆柱/八面体域不误裁——platanus 先例）
-    expect(shader.fragmentShader).toContain('koeFlowerAlpha(vec2(koeUv.x, koeUv.y - 5.0)'); // 花卡裁切（v∈[4.5,6) 域即身份）
+    expect(shader.fragmentShader).toContain('koeFlowerAlpha(vec2(koeUv.x, (koeUv.y - 5.0) / 0.95), koeFSpread(vTreePos, vKoeFNrm)'); // 花卡裁切（v∈[4.5,6) 域即身份 + 同式横向坐标重建）
+    expect(shader.fragmentShader).toContain('varying vec3 vTreePos;'); // 横向坐标重建接线（= position——depth 无风动，与表面风前捕获同值）
+    expect(shader.fragmentShader).toContain('varying vec3 vKoeFNrm;'); // 原始 normal（与表面同名同值——单一来源前提）
+    expect(shader.vertexShader).toContain('vTreePos = position;');
+    expect(shader.vertexShader).toContain('vKoeFNrm = normal;');
     expect(shader.vertexShader).toContain('attribute float aLeafRand;');
     expect(shader.vertexShader).not.toContain('uTime'); // 风动不进 depth pass（静态影取舍）
-    expect(count(shader.fragmentShader, 'facVnoise(')).toBe(0); // 零噪声库注入——两级窗列/锯齿/花簇格 ALU 化（影 pass 不吃噪声）
+    expect(count(shader.fragmentShader, 'facVnoise(')).toBe(0); // 零噪声库注入——两级窗列/锯齿/花簇梳 ALU 化（影 pass 不吃噪声）
     expect(shader.fragmentShader).not.toContain('facHash21'); // 噪声库整体未挂（SDF 引入噪声即编译暴雷——保护性约束）
   });
 
@@ -311,13 +351,13 @@ describe('复叶 SDF 与透光', () => {
     expect(flowerSdfOf(bark.fragmentShader)).toBe(flowerSdfOf(depth.fragmentShader)); // 同一 GLSL 字符串（表面改形深度自动同步）
   });
 
-  it('透光项存在且 NUM_DIR_LIGHTS 守卫（无平行光场景安全降级）；果域微透光域门控 v≥6', () => {
+  it('透光项存在且 NUM_DIR_LIGHTS 守卫（无平行光场景安全降级）；果域微透光域门控 v≥6.08（011 修复轮——果轴带不带膜透光）', () => {
     const leaf = assemble(track(createKoelreuteriaLeafMaterial()), THREE.ShaderLib.physical);
     expect(leaf.fragmentShader).toContain('#if NUM_DIR_LIGHTS > 0');
     expect(leaf.fragmentShader).toContain('directionalLights[0]');
     expect(leaf.fragmentShader).toContain('outgoingLight +='); // 透射进完整色调映射管线
     const bark = assemble(track(createKoelreuteriaBarkMaterial()), THREE.ShaderLib.physical);
-    expect(bark.fragmentShader).toContain('if (vUv.y >= 6.0) {'); // 果域微透光域门控（花/皮域不受影响）
+    expect(bark.fragmentShader).toContain('if (vUv.y >= 6.08) {'); // 果域微透光域门控（花/皮/果轴域不受影响）
   });
 });
 
@@ -475,38 +515,106 @@ describe('物种配方锚定（Spec koelreuteria-reference 1.0；生产口径 = 
     expect(fragmentShader).not.toContain('Moss'); // 苔藓不做（不做不编造——沿先例）
   });
 
-  it('花域（v∈[5,6]）：三域分支字面量 + 团块云包络 ∧ 细碎花簇格 + 金黄-橙黄两端变奏 + 瓣基橙红点（High 近景）+ JS 锚（疏散填充率/边缘裁切/floret 存在）', () => {
+  it('花域（v∈[5.0,5.95]）：四分支字面量 + 斜枝列梳结构化剪影（011 修复轮——横向坐标重建 + 枝间/团间裁穿）+ 金黄-橙黄两端变奏 + 瓣基橙红点（High 近景）+ JS 锚（填充率/团实体/枝间裁穿/行不满幅/顶底参差）', () => {
     const { fragmentShader } = assemble(track(createKoelreuteriaBarkMaterial()), THREE.ShaderLib.physical);
-    expect(fragmentShader).toContain('if (vUv.y >= 6.0) {'); // 果域分支（v∈[6,7]）
+    expect(fragmentShader).toContain('if (vUv.y >= 6.08) {'); // 果域分支（v∈[6.08,7)——011 修复轮果轴子域让位）
+    expect(fragmentShader).toContain('} else if (vUv.y >= 6.0) {'); // 果轴子域分支（v∈[6.0,6.08)）
     expect(fragmentShader).toContain('} else if (vUv.y >= 4.5) {'); // 花域分支（v∈[4.5,6)——域身份标记，皮弧长域 ≤2.9 三重隔离）
-    expect(fragmentShader).toContain('vec2(vUv.x, vUv.y - 5.0)'); // 花域 uv 归一（v∈[5,6] → [0,1]）
-    expect(fragmentShader).toContain('(koeF.x - 0.5) * 0.65'); // 花卡宽/长比 0.65 冻结接口
-    expect(fragmentShader).toContain('koeFOs'); // 格内 hash 抖动（防阵列读向）
+    expect(fragmentShader).toContain('vec2(vUv.x, (vUv.y - 5.0) / 0.95)'); // 花域 uv 归一（几何顶边 5.95 冻结——v∈[5.0,5.95]→[0,1]）
+    expect(fragmentShader).toContain('koeFSpread(vTreePos, vKoeFNrm)'); // 横向坐标重建（花卡 uv.u = 逐花序相位非空间坐标——表面/深度同式）
+    expect(fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), koeFWNrm))) / 0.67'); // 卡水平轴 + 长域中值归一（0.52–0.82m 中值）
+    expect(fragmentShader).toContain('0.100 + 0.022 * fract(koeFPh * 9.7 + 0.31)'); // 枝列间距（u 相位变奏通道保留——每卡花簇排布差异）
+    expect(fragmentShader).toContain('0.11 + 0.03 * fract(koeFH * 9.13)'); // 团距 0.11–0.14（「沿 v 每 0.10–0.14 一级」口径）
+    expect(fragmentShader).toContain('0.034 + 0.013 * fract(koeFHb * 5.31)'); // 团径 0.034–0.047（椭圆团 ~0.03–0.05 口径）
+    expect(fragmentShader).toContain('koeFOs'); // 团内 floret 格 hash 抖动（防阵列读向）
     expect(fragmentShader).toContain('mod(koeFId.y, 2.0) - 0.5'); // 奇偶行错位
-    expect(fragmentShader).toContain('sin(dot(koeFId, vec2(127.1, 311.7)) + koeF.x * 9.7)'); // inline sin-hash + u 相位变奏（每卡花簇排布差异）
+    expect(fragmentShader).toContain('sin(dot(koeFId, vec2(127.1, 311.7)) + koeF.x * 9.7)'); // inline sin-hash + u 相位变奏
     expect(fragmentShader).toContain('vec3(1.00, 0.72, 0.24)'); // 金黄-橙黄深端（「花瓣鲜黄」[12] + NC yellow [9]）
     expect(fragmentShader).toContain('vec3(1.00, 0.87, 0.44)'); // 浅金黄端（金黄-橙黄变奏两端）
     expect(fragmentShader).toContain('vec3(0.86, 0.34, 0.20)'); // 瓣基橙红点（「瓣基小片橙红斑块」[12] + NC "touch of red at the base" [9]）
-    // JS 锚：疏散填充率（「圆锥花序大型，分枝广展」FRPS Verified——非密团）+ 侧缘裁切 + floret 实体存在
+    // JS 锚：疏散填充率（「圆锥花序大型，分枝广展」FRPS Verified——非密团非满幅板）
+    const phases = [0.11, 0.37, 0.62, 0.88];
     let fill = 0;
     let tot = 0;
-    for (let i = 0; i < 400; i++) {
-      for (let j = 0; j < 400; j++) {
-        const a = koeFlowerAlphaJS((i + 0.5) / 400, (j + 0.5) / 400);
-        tot++;
-        if (a >= 0.5) fill++;
+    for (const phase of phases) {
+      for (let i = 0; i < 400; i++) {
+        for (let j = 0; j < 400; j++) {
+          const a = koeFlowerAlphaJS(phase, (i + 0.5) / 400, (j / 399 - 0.5) * 0.70);
+          tot++;
+          if (a >= 0.5) fill++;
+        }
       }
     }
-    expect(fill / tot).toBeGreaterThan(0.2); // 非空卡（floret 实体存在）
-    expect(fill / tot).toBeLessThan(0.55); // 疏散细碎（非密团——间斑裁穿）
-    expect(koeFlowerAlphaJS(0.001, 0.5)).toBeLessThan(0.5); // 侧缘裁切（团块云包络）
-    let maxAlpha = 0;
-    for (let s = 0; s < 400; s++) maxAlpha = Math.max(maxAlpha, koeFlowerAlphaJS(0.3 + (s % 20) * 0.02, 0.4 + Math.floor(s / 20) * 0.01));
-    expect(maxAlpha).toBeGreaterThan(0.95); // floret 实心（格心 alpha 满）
+    expect(fill / tot).toBeGreaterThan(0.25); // 非空卡（花簇团实体存在——实测 ≈0.305）
+    expect(fill / tot).toBeLessThan(0.40); // 疏散细碎（非密团——枝间/团间裁穿）
+    // 行不满幅（消灭「矩形板」读向的核心锚：任一 v 行存在真实裁穿）
+    let maxRow = 0;
+    for (const phase of phases) {
+      for (let i = 0; i < 200; i++) {
+        const t = (i + 0.5) / 200;
+        let c = 0;
+        for (let j = 0; j < 200; j++) if (koeFlowerAlphaJS(phase, t, (j / 199 - 0.5) * 0.70) >= 0.5) c++;
+        maxRow = Math.max(maxRow, c / 200);
+      }
+    }
+    expect(maxRow).toBeLessThan(0.8); // 实测 ≈0.73（无满幅行——平直顶/底边结构性不可能）
+    // 顶/底行参差收边（枝列基底/长度 v 两端散列）
+    let topFill = 0;
+    let botFill = 0;
+    for (const phase of phases) {
+      let c = 0;
+      let d = 0;
+      for (let j = 0; j < 200; j++) {
+        if (koeFlowerAlphaJS(phase, 0.985, (j / 199 - 0.5) * 0.70) >= 0.5) c++;
+        if (koeFlowerAlphaJS(phase, 0.01, (j / 199 - 0.5) * 0.70) >= 0.5) d++;
+      }
+      topFill += c / 200;
+      botFill += d / 200;
+    }
+    expect(topFill / phases.length).toBeLessThan(0.15); // 顶行参差（实测 ≈0.04）
+    expect(botFill / phases.length).toBeLessThan(0.05); // 底行参差（实测 ≈0.00）
+    // 枝间裁穿：相邻枝列轴中点横向探针（团链外的间隙）全裁穿
+    for (const phase of phases) {
+      const sig = 0.100 + 0.022 * fract(phase * 9.7 + 0.31);
+      const lean = (fract(phase * 4.7 + 0.13) - 0.5) * 0.50;
+      for (let k = -4; k <= 4; k++) {
+        const H = fract(Math.sin(k * 311.7 + 17.31 + phase * 9.7) * 43758.5453);
+        const v0 = fract(H * 3.17) * 0.18;
+        const len = 0.55 + 0.45 * fract(H * 5.31);
+        const tm = v0 + len * 0.5;
+        const xk = k * sig + phase * 0.61 + lean * tm; // 枝列轴线中点横坐标（镜像折算逆推）
+        expect(koeFlowerAlphaJS(phase, tm, xk + sig / 2), `枝间探针裁穿 phase=${phase} k=${k}`).toBeLessThan(0.5);
+      }
+    }
+    // 花簇团实体存在（团心 alpha 满——镜像逆推团位探针）+ 相位变奏通道有效（不同相位布局不同）
+    let tuftMax = 0;
+    for (const phase of phases) {
+      const sig = 0.100 + 0.022 * fract(phase * 9.7 + 0.31);
+      const lean = (fract(phase * 4.7 + 0.13) - 0.5) * 0.50;
+      for (let k = -4; k <= 4; k++) {
+        const H = fract(Math.sin(k * 311.7 + 17.31 + phase * 9.7) * 43758.5453);
+        const v0 = fract(H * 3.17) * 0.18;
+        const len = 0.55 + 0.45 * fract(H * 5.31);
+        const bsp = 0.11 + 0.03 * fract(H * 9.13);
+        const kb = Math.floor((len - 0.05) / bsp); // 枝长内末团级（kb·bsp ≤ len−0.05——存在门控内）
+        const vb = v0 + kb * bsp;
+        const xk = k * sig + phase * 0.61 + lean * vb; // 团心 = 枝轴线 + 团级高度（镜像折算逆推）
+        tuftMax = Math.max(tuftMax, koeFlowerAlphaJS(phase, vb, xk));
+      }
+    }
+    expect(tuftMax).toBeGreaterThan(0.95); // 团实体（团心 alpha 满——R ≥ 0.034 > 坡宽 0.03）
+    expect(Math.abs(koeFlowerAlphaJS(0.11, 0.5, 0.05) - koeFlowerAlphaJS(0.37, 0.5, 0.05))
+      + Math.abs(koeFlowerAlphaJS(0.62, 0.3, -0.08) - koeFlowerAlphaJS(0.96, 0.3, -0.08))).toBeGreaterThan(0.5); // u 相位通道有效（每卡排布差异）
   });
 
-  it('果域（v∈[6,7]）：五档色序字面量（绿→黄绿/乳白→鲑粉→玫红→褐）+ u 果档随机 warp（鲑粉+玫红 >50% 主导 + 单调）+ 膜质网纹（High）+ 实体无裁切', () => {
+  it('果域（v∈[6,7]）：果轴子域（011 修复轮）v∈[6.0,6.08) 绿褐轴色 + v≥6.08 五档色序字面量（绿→黄绿/乳白→鲑粉→玫红→褐）+ u 果档随机 warp（鲑粉+玫红 >50% 主导 + 单调）+ 膜质网纹（High）+ 实体无裁切', () => {
     const { fragmentShader } = assemble(track(createKoelreuteriaBarkMaterial()), THREE.ShaderLib.physical);
+    // 果轴子域（几何侧轴带 uv v∈[6.0,6.06] 冻结接口 + 0.02 插值安全边；u = 串共享色档 → 逐串微变奏）
+    expect(fragmentShader).toContain('} else if (vUv.y >= 6.0) {');
+    expect(fragmentShader).toContain('vec3(0.40, 0.44, 0.28) * (0.94 + 0.12 * fract(vUv.x * 23.7))'); // 绿褐果序轴 + 逐串微变奏
+    expect(fragmentShader).toContain('roughnessFactor = 0.80;'); // 果序轴哑光（三档同值）
+    expect(fragmentShader).toContain('if (vUv.y >= 6.08) { roughnessFactor = 0.70'); // 灯笼域膜质微泽从 6.08 起（High）
+    // 五档色序（KOE_FRUIT_HEAD 不变——v≥6.08 生效域）
     expect(fragmentShader).toContain('vec3(0.55, 0.64, 0.33)'); // 档 0 绿（幼果）
     expect(fragmentShader).toContain('vec3(0.83, 0.83, 0.68)'); // 档 1 黄绿/乳白（初果期浅色相）
     expect(fragmentShader).toContain('vec3(0.93, 0.64, 0.55)'); // 档 2 鲑粉（主相——fruit-b 同序并存 [12]）
@@ -564,13 +672,24 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
     expect(keys.size).toBe(9);
   });
 
-  it('叶 Mid：SDF 与 High 同源全形（含两级窗列 + 锯齿——档间剪影一致：复叶羽状剪影是中距身份）+ 去小叶脉/叶团/糙度叶团项；透光/hue·luma/shade/叶背保留；片元零噪声', () => {
+  it('叶 Mid：SDF = KOE_LEAF_SDF_MID 羽片带版（011 修复轮——中距羽片剪影清晰化：连续实体带 + V 缺口，去小叶窗列/锯齿/羽轴细线）+ 折算/包络/主轴与 High 逐字同源 + JS 镜像（带连续/带间缺口/基部 bare）+ 去小叶脉/叶团/糙度叶团项；透光/hue·luma/shade/叶背保留；片元零噪声', () => {
     const high = assemble(track(createKoelreuteriaLeafMaterial()), THREE.ShaderLib.physical);
     const mid = assemble(track(createKoelreuteriaLeafMaterial('mid')), THREE.ShaderLib.physical);
-    expect(sdfOf(mid.fragmentShader)).toBe(sdfOf(high.fragmentShader)); // Mid SDF = High 同源全形
-    expect(sdfOf(mid.fragmentShader)).toContain('koePinnaEdge'); // 主函数合成行在场（档间剪影一致）
-    expect(pinnaOf(mid.fragmentShader)).toBe(pinnaOf(high.fragmentShader)); // 两级窗列子函数同源（形态 A 拆分——FXC X4000 规避，数学逐位等价重构）
-    expect(pinnaOf(mid.fragmentShader)).toContain('koeSerrOn'); // 含缘相分档锯齿（子函数体内——SDF 源块全形）
+    const midSdf = sdfOf(mid.fragmentShader);
+    expect(midSdf).not.toBe(sdfOf(high.fragmentShader)); // Mid SDF = 羽片带版（换字符串——非 High 全形）
+    // 羽片带版结构字面量：连续实体带（半宽 0.050–0.063 随包络渐窄）+ mix 负向 bare 门控（无 0.5 台地）
+    expect(midSdf).toContain('min(0.050 + 0.013 * fract(koeRand * 5.713 + 0.31), 0.75 * koeRem)');
+    expect(midSdf).toContain('mix(-1.0, koeBandHalf - abs(koeL), smoothstep(0.08, 0.13, koeY))');
+    expect(midSdf).toContain('clamp(koeEdge / 0.02 + 0.5'); // 坡宽与 High 同步（档间 AA 边一致）
+    // 档间剪影一致：折算/包络/主轴与 High 逐字同源（带位置一致 = 羽状剪影身份不因档漂移）
+    expect(midSdf).toContain('koeY - 0.155 - koeA * 0.78 - max(sign(koeX), 0.0) * 0.014'); // lift 折算 tan38°（KOE_PINNA_BAND 同源）
+    expect(midSdf).toContain('0.145 + 0.028 * fract(koeRand * 5.713 + 0.31)'); // 带间距 rand 变奏（同源）
+    expect(midSdf).toContain('0.013 * (1.0 - 0.5 * koeY)'); // 主轴 rachis（KOE_SCALLOP_HEAD 同源）
+    expect(midSdf).toContain('sin(3.14159 * pow(clamp(koeY, 0.001, 0.999), 0.80))'); // 包络（同源）
+    // 去小叶窗列/锯齿/羽轴细线（负断言——小叶分离只在近景 High 有意义）
+    for (const gone of ['koeLob', 'koeSerrOn', 'koeLfFreq', 'koeAlt', 'koeLen', 'koeRillEdge', 'koeTooth', '620.0', 'float koePinna(']) {
+      expect(mid.fragmentShader, `Mid 不应含 ${gone}`).not.toContain(gone);
+    }
     for (const gone of ['koeVMid', 'koeVLat', 'koeClump', 'koeVPeak']) {
       expect(mid.fragmentShader, `Mid 不应含 ${gone}`).not.toContain(gone);
     }
@@ -582,6 +701,36 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
     expect(mid.fragmentShader).toContain('(0.80 + 0.20 * koeShade)'); // 冠内竖向自遮蔽保留（地板 0.80 沿先例口径）
     expect(mid.fragmentShader).toContain('float(gl_FrontFacing)) * 0.08'); // 两面糙度差保留
     expect(count(mid.fragmentShader, 'facVnoise(')).toBe(3); // 库 3 + 0 调用（叶团去采样——Mid 片元零噪声执行）
+    // JS 镜像数值锚：带连续（羽片 = 实体带——沿折线无小叶 run 断裂）+ 带间 V 缺口裁穿 + 基部 bare 裁穿 + 填充率
+    for (const rand of [0.13, 0.51, 0.77]) {
+      const space = 0.145 + 0.028 * fract(rand * 5.713 + 0.31);
+      for (const k of [2, 3]) {
+        const yc = 0.155 + k * space;
+        for (let a = 0.04; a < 0.26; a += 0.003) {
+          const y = yc + 0.78 * a; // 沿带折线（|l| ≈ 0）
+          if (koeEnvOf(y) - a <= 0.02) break; // 包络内段
+          expect(koeLeafMidAlphaJS(0.5 - a / 0.60, y, rand), `带连续 rand=${rand} k=${k} a=${a.toFixed(3)}`).toBeGreaterThanOrEqual(0.5);
+        }
+      }
+      for (const k of [1, 2, 3]) {
+        const a = 0.12;
+        const y = 0.155 + (k + 0.5) * space + 0.78 * a; // 带间中点（V 缺口腹地）
+        expect(koeLeafMidAlphaJS(0.5 - a / 0.60, y, rand), `带间裁穿 rand=${rand} k=${k}`).toBeLessThan(0.5);
+      }
+      expect(koeLeafMidAlphaJS(0.5 - 0.10 / 0.60, 0.05, rand), `基部 bare rand=${rand}`).toBeLessThan(0.5); // 第一对羽片以下裸叶柄（真裁穿——无 0.5 台地）
+    }
+    let mfill = 0;
+    let mtot = 0;
+    for (const rand of [0.13, 0.51, 0.77]) {
+      for (let i = 0; i < 400; i++) {
+        for (let j = 0; j < 400; j++) {
+          mtot++;
+          if (koeLeafMidAlphaJS((i + 0.5) / 400, (j + 0.5) / 400, rand) >= 0.5) mfill++;
+        }
+      }
+    }
+    expect(mfill / mtot).toBeGreaterThan(0.33); // 羽片带实体质量（vs High 全形镂空 ~0.26——中距色块更实）
+    expect(mfill / mtot).toBeLessThan(0.47); // 且仍留带间缺口（非满幅——实测 ≈0.40）
   });
 
   it('叶 Low：SDF 换 SDF_LOW（去两级窗列/锯齿——复叶细化 Spec §7 牺牲顺序「羽片对数结构 → 复叶层叠剪影（最后保留）」）；包络/主轴与 High 逐字同源；去叶脉/叶团/透光；hue·luma/shade/叶背保留；片元零噪声', () => {
@@ -630,28 +779,30 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
     expect(count(fragmentShader, 'facVnoise(')).toBe(4); // 库 3 + 色调微变 1
   });
 
-  it('深度分档：Mid = High SDF（含两级窗列）/ Low = SDF_LOW（去窗列）；与叶表面档内逐字一致（表面/影裁切档内一致）；三档零噪声库 + 花簇裁切三档在位', () => {
+  it('深度分档：Mid = SDF_MID 羽片带版（011 修复轮）/ Low = SDF_LOW（去窗列）；与叶表面档内逐字一致（表面/影裁切档内一致）；三档零噪声库 + 花簇裁切三档在位', () => {
     const high = assemble(track(createKoelreuteriaLeafDepthMaterial()), THREE.ShaderLib.depth);
     const mid = assemble(track(createKoelreuteriaLeafDepthMaterial('mid')), THREE.ShaderLib.depth);
     const low = assemble(track(createKoelreuteriaLeafDepthMaterial('low')), THREE.ShaderLib.depth);
     const highSdf = sdfOf(high.fragmentShader);
-    expect(sdfOf(mid.fragmentShader)).toBe(highSdf); // Mid 深度 = High SDF（同源全形含两级窗列）
-    expect(highSdf).toContain('koePinnaEdge'); // 档间剪影一致（复叶羽状影读向保留）
+    const midSdf = sdfOf(mid.fragmentShader);
+    expect(midSdf).not.toBe(highSdf); // Mid 深度 = SDF_MID 羽片带版（与叶表面 Mid 同步——表面/影档内一致）
+    expect(midSdf).toContain('koeBandHalf'); // 羽片带版结构字面量
+    expect(highSdf).toContain('koePinnaEdge'); // High 档间剪影锚（两级窗列全形——Mid 带版与 High 带位同源）
     expect(sdfOf(low.fragmentShader)).not.toBe(highSdf); // Low 深度 = SDF_LOW（去窗列版）
     expect(sdfOf(low.fragmentShader)).not.toContain('koeSpace');
     for (const shader of [high, mid, low]) {
       expect(shader.fragmentShader).toContain('koeFlowerAlpha'); // 花簇裁切三档在位（几何 Low 花果省略时为死码）
       expect(count(shader.fragmentShader, 'facVnoise(')).toBe(0); // 三档深度零噪声库
     }
-    // 表面/影档内一致：叶表面各档 SDF === 深度各档 SDF
+    // 表面/影档内一致：叶表面各档 SDF === 深度各档 SDF（同一 GLSL 字符串——单一来源纪律）
     for (const level of ['high', 'mid', 'low'] as const) {
       const surface = assemble(track(createKoelreuteriaLeafMaterial(level)), THREE.ShaderLib.physical);
       const depthShader = assemble(track(createKoelreuteriaLeafDepthMaterial(level)), THREE.ShaderLib.depth);
       expect(sdfOf(surface.fragmentShader)).toBe(sdfOf(depthShader.fragmentShader)); // 同一 GLSL 字符串（单一来源纪律）
-      if (level !== 'low') {
-        expect(pinnaOf(surface.fragmentShader)).toBe(pinnaOf(depthShader.fragmentShader)); // 两级窗列子函数同源（形态 A 拆分——Low = SDF_LOW 无子函数）
-      }
     }
+    // 两级窗列子函数仅 High 档在位（Mid 带版无子函数——单级窗列复杂度低；Low = SDF_LOW 无窗列）
+    expect(pinnaOf(high.fragmentShader)).toBe(pinnaOf(assemble(track(createKoelreuteriaLeafMaterial()), THREE.ShaderLib.physical).fragmentShader));
+    expect(mid.fragmentShader).not.toContain('float koePinna(');
   });
 
   it('风动三档同源：叶/皮三档顶点 GLSL 全文一致（KOE_WIND 同一常量——档间相位一致 = 身份一致）', () => {

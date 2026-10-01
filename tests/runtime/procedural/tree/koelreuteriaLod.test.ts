@@ -12,16 +12,17 @@
  *   ——**花果零 rng**（确定性账目），Low 不发射花穗/灯笼但簇位/候选决策照常）；
  * - 档间同源账目：mid/low 的 stats.clusters / clustersCulled / channels / leafCandidates
  *   与 high 逐位全等（Low 壳卡 = High 簇位表驱动的前提）；mid 的 flowerSites/
- *   flowerCards/fruitSites/fruitBalls 与 high 全等（花果档间同源——身份信号全量
- *   保留）；low 花果账目清零（省略记档）；
+ *   flowerCards/fruitSites/fruitBalls/fruitAxes 与 high 全等（花果含串轴档间同源——
+ *   身份信号全量保留）；low 花果账目清零（省略记档）；
  * - Mid ⊂ High：Mid 存活卡是 High 存活卡的逐位子集（XZ 位置块精确匹配 + 匹配卡 Y 差
  *   恒为单一贴地平移常量；j % 3 === 1 掩码只作用于烘焙阶段——疏簇 3 选 1）；Mid 逐簇
  *   烘焙叶量 ≤ High 同簇；卡数比 ≈ 0.33 统计口径复核（探针终测 0.325–0.338）；
  *   slot-0/6/7 三槽取证（卡数最少 / 最多 + 锚点）；
  * - Low 壳卡账目：leafCards = 保留簇 × 2、叶组三角 = 保留簇 × 4（8 槽全扫；花果 0）；
  * - 预算锁定（D19.8，家族行沿用）：8 槽 × 3 档总面落锁定预算 High ≤ 40000 且
- *   ≥ 24000（栾树参考下沿——复叶大卡低数量语义记档同 platanus/银杏先例口径；终测带
- *   24134–24680）/ Mid 6000–10000（终测 6318–6642）/ Low 1500–3000（终测 1534–1686）；
+ *   ≥ 24000（栾树参考下沿——复叶大卡低数量语义记档同 platanus/银杏先例口径；修复轮
+ *   2026-10-01 终测带 24220–24764——含串轴 39–47×2）/ Mid 6000–10000（终测
+ *   6396–6722）/ Low 1500–3000（终测 1534–1686）；
  * - 恰 2 组（皮 0 / 复叶卡 1，D15——花果入皮组）；档间 bbox 一致：Mid 与 High XZ 跨
  *   差 ≤ 0.5m、Low XZ 跨差 ≤ 1.4m（**竖向壳卡对大水平复叶卡的结构性覆盖缺口**——
  *   High 大卡近水平伸出 ≈1.45m vs 壳卡水平半幅 ≈0.55m，实测 0.67–1.26，档间连续
@@ -142,6 +143,7 @@ describe('档间同源账目（簇位表 / 通道 / 候选 / 花果挂点不随�
         expect(r.stats.flowerTriangles).toBe(high.stats.flowerTriangles);
         expect(r.stats.fruitSites, 'Mid 果串挂点应与 High 同源（全量保留）').toBe(high.stats.fruitSites);
         expect(r.stats.fruitBalls, 'Mid 灯笼数应与 High 同源（身份信号）').toBe(high.stats.fruitBalls);
+        expect(r.stats.fruitAxes, 'Mid 串轴应与 High 同源（串感 = 中距身份——修复轮 2026-10-01）').toBe(high.stats.fruitAxes);
         expect(r.stats.fruitTriangles).toBe(high.stats.fruitTriangles);
         expect(r.stats.barkTriangles, 'Mid 皮面降段阶梯').toBe(BARK_TRIS_MID);
       } else {
@@ -150,6 +152,7 @@ describe('档间同源账目（簇位表 / 通道 / 候选 / 花果挂点不随�
         expect(r.stats.flowerTriangles).toBe(0);
         expect(r.stats.fruitSites, 'Low 果串挂点账目应清零（省略记档）').toBe(0);
         expect(r.stats.fruitBalls, 'Low 灯笼数应清零（远距亚像素）').toBe(0);
+        expect(r.stats.fruitAxes, 'Low 串轴应清零（随花果省略）').toBe(0);
         expect(r.stats.fruitTriangles).toBe(0);
         expect(r.stats.barkTriangles, 'Low 皮面极简管').toBe(BARK_TRIS_LOW);
       }

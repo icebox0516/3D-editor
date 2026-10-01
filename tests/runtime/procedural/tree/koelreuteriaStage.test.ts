@@ -15,10 +15,11 @@
  *   unmount/dispose 幂等清理；freezeTime/unfreezeTime 转调注入 time deps（未注入 no-op）。
  * - mountSlots：8 槽 4×2 行主序网格独立 Mesh（跨槽几何各异——非 InstancedMesh）+
  *   castShadow/customDepthMaterial；stats 逐槽账目（组 0 槽间**平滑带**——皮拓扑恒
- *   20782 + 花序/灯笼确定性账目随槽（花 39–47 序 ×4 + 灯笼 216–251 ×8 → 合计
- *   1900–2184 面平滑变化——**零 rng 挂点法**，vs platanus 果序 rng roll 的带状浮动
- *   本例规避记档），断言带 22682–22966 + 花果 ≡0 mod 4 结构不变量（花 4 面/序 +
- *   灯笼 8 面/果）、顶层合计 8 棵和；复叶卡数只断言 > 0——不锁具体值，档间/槽间数值
+ *   20782 + 花序/灯笼/串轴确定性账目随槽（花 39–47 序 ×4 + 灯笼 216–251 ×8 + 串轴
+ *   39–47 ×2 → 合计 1978–2278 面平滑变化——**零 rng 挂点法**，vs platanus 果序 rng
+ *   roll 的带状浮动本例规避记档；串轴 2 面/串 = 修复轮 2026-10-01），断言带
+ *   22760–23060 + 花果 ≡0 mod 2 结构不变量（花 4 面/序 + 灯笼 8 面/果 + 轴 2 面/串
+ *   ——恒偶）、顶层合计 8 棵和；复叶卡数只断言 > 0——不锁具体值，档间/槽间数值
  *   归资产侧测试）；viewSlots 网格中心机位（球坐标公式复算）+ viewSlot(5) 槽位特写 +
  *   越界 warn no-op；与 mount/mountWindDemo 互斥重建、unmount/dispose 幂等（slots 模式
  *   stats 归零）。
@@ -31,10 +32,11 @@
  * - customDepthMaterial 同源消费（SOP §1.4「DEV 同源」：fake build 带字段 →
  *   mount/mountLevels 挂载与 source.customDepthMaterial 同引用（不自建）、unmount 随
  *   disposeSource 释放恰一次（幂等）；不带字段 → 回退自建进自持释放（两路径行为对账）。
- * 数值锚（vs platanus 差异面）：slot-0 High 组 0 皮 22682（皮拓扑恒 20782 + 花序 43 序
- *   ×4 = 172 + 灯笼 216×8 = 1728 并入组 0——花果入皮组冻结接口，vs platanus 组 0 =
- *   皮 24178 + 果序 920）/ 复叶卡 1586 / 793 卡（T011.6 探针实测 = 资产预算锁定账目
- *   triangleCount 24268 = 22682 + 1586；复叶卡 = 2 tri/卡承载整枚二回羽叶）；取景视心
+ * 数值锚（vs platanus 差异面）：slot-0 High 组 0 皮 22760（皮拓扑恒 20782 + 花序 43 序
+ *   ×4 = 172 + 灯笼 216×8 = 1728 + 串轴 39×2 = 78 并入组 0——花果入皮组冻结接口
+ *   （串轴 = 修复轮 2026-10-01），vs platanus 组 0 = 皮 24178 + 果序 920）/ 复叶卡
+ *   1586 / 793 卡（T011.6 探针实测 = 资产预算锁定账目
+ *   triangleCount 24346 = 22760 + 1586；复叶卡 = 2 tri/卡承载整枚二回羽叶）；取景视心
  *   高 5.9（slot-0 冠域 1.91–9.85 冠心 ≈5.88——vs platanus 7.5 / camphor 5.5 / ginkgo
  *   5.4 / zelkova 5.3 / celtis 4.3，族内第二高——≈10m 级中量级，koelreuteriaStage
  *   模块头「树高参考」）。
@@ -48,14 +50,14 @@ import type { ProceduralLevel } from '../../../../src/domain/assets';
 import { makeControlsStub, makeFakeBuild, makeFakeBuildWithDepth, makeLog } from '../../../support/procedural-tree/stageFixture';
 
 describe('mount / unmount / stats', () => {
-  it('mount：group 挂 scene + stats 账目 = slot-0 锚点实数（组 0 皮 22682 / 叶 1586 / 793 卡，T011.6 探针实测 = 预算锁定账目 slot-0 High——皮 20782 + 花序 43 序×4 + 灯笼 216×8 并入组 0）', () => {
+  it('mount：group 挂 scene + stats 账目 = slot-0 锚点实数（组 0 皮 22760 / 叶 1586 / 793 卡，T011.6+修复轮 2026-10-01 探针实测 = 预算锁定账目 slot-0 High——皮 20782 + 花序 43 序×4 + 灯笼 216×8 + 串轴 39×2 并入组 0）', () => {
     const scene = new THREE.Scene();
     const handle = createKoelreuteriaHandle({ scene });
     handle.mount();
     expect(scene.children).toHaveLength(1);
     const stats = handle.stats();
     expect(stats.mounted).toBe(true);
-    expect(stats.barkTriangles).toBe(22682);
+    expect(stats.barkTriangles).toBe(22760);
     expect(stats.leafTriangles).toBe(1586);
     expect(stats.leafCards).toBe(793);
     handle.dispose();
@@ -235,7 +237,7 @@ describe('mountSlots / viewSlots / viewSlot（8 槽批量出图面）', () => {
     expect(scene.children).toHaveLength(0);
   }, 60000);
 
-  it('stats（slots 模式）：8 项逐槽账目，组 0 平滑带——皮拓扑 20782 恒 + 花果确定性账目随槽（合计 1900–2184 面，带 22682–22966、花果 ≡0 mod 4）+ 顶层合计 8 棵和；复叶卡数只断言 > 0（不锁具体值——数值归资产侧测试）', () => {
+  it('stats（slots 模式）：8 项逐槽账目，组 0 平滑带——皮拓扑 20782 恒 + 花果确定性账目随槽（合计 1978–2278 面，带 22760–23060、花果 ≡0 mod 2）+ 顶层合计 8 棵和；复叶卡数只断言 > 0（不锁具体值——数值归资产侧测试）', () => {
     const scene = new THREE.Scene();
     const handle = createKoelreuteriaHandle({ scene });
     handle.mountSlots();
@@ -246,11 +248,11 @@ describe('mountSlots / viewSlots / viewSlot（8 槽批量出图面）', () => {
       const entry = stats.slots![slot]!;
       expect(entry.slot).toBe(slot);
       // 组 0 = 皮拓扑恒 20782 + 花果确定性账目随槽（花 39–47 序×4 + 灯笼 216–251×8
-      // → 合计 1900–2184 面平滑带，T011.6 探针实测带——零 rng 挂点法，vs platanus 果序
-      // rng roll 的带状浮动本例规避）
-      expect(entry.barkTriangles).toBeGreaterThanOrEqual(20782 + 1900); // 带下沿
-      expect(entry.barkTriangles).toBeLessThanOrEqual(20782 + 2184); // 带上沿
-      expect((entry.barkTriangles - 20782) % 4).toBe(0); // 花果 = 花 4 面/序 + 灯笼 8 面/果——结构不变量（皮拓扑恒 20782）
+      // + 串轴 39–47×2 → 合计 1978–2278 面平滑带，修复轮 2026-10-01 终测——零 rng
+      // 挂点法，vs platanus 果序 rng roll 的带状浮动本例规避）
+      expect(entry.barkTriangles).toBeGreaterThanOrEqual(20782 + 1978); // 带下沿
+      expect(entry.barkTriangles).toBeLessThanOrEqual(20782 + 2278); // 带上沿
+      expect((entry.barkTriangles - 20782) % 2).toBe(0); // 花果 = 花 4 面/序 + 灯笼 8 面/果 + 轴 2 面/串——恒偶结构不变量（皮拓扑恒 20782）
       expect(entry.leafCards).toBeGreaterThan(0); // 复叶卡数随簇级剔除定——不锁具体值
       expect(entry.leafTriangles).toBe(entry.leafCards * 2); // 卡 = 2 三角（整枚二回羽叶 1 卡）
     }

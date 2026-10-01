@@ -22,15 +22,20 @@
  *   最大叶结构体：真复叶 45–70cm Verified [2][4]）；
  * - **uv 域身份标记三重隔离（冻结接口强制——platanus v∈[2,3] 与皮管弧长域碰撞 66
  *   顶点先例教训）**：隔离带 v∈[4,5) 顶点数 = 0；花域 v∈[5,6) 顶点 = 花卡 × 6；
- *   果域 v≥6 顶点 = 灯笼 × 24；皮组其余顶点 v < 4（皮管弧长域实测 max 1.943——
+ *   果域 v≥6 顶点 = 灯笼 × 24 + 串轴 × 6（轴子带 v∈[6.0,6.06] / 灯笼 v∈[6.1,6.97]
+ *   ——T011.6 修复轮 2026-10-01）；皮组其余顶点 v < 4（皮管弧长域实测 max 1.943——
  *   断言 < 2.5 带边际）；组账守恒（组 0 = 皮拓扑 + 花序 + 果串、组 1 = 纯复叶卡 × 2）；
  * - **夏花（Spec 判定做——花序/蒴果序形态组 Verified [2][4][5][6]，生产口径 ④-3）**：
  *   挂点/卡数账目（每序恰一对交叉卡 = 2 卡/序）；花三角 = 序 × 4；**花序高出叶幕**
- *   （花顶点均值 Y > 复叶卡均值 Y——「直立圆锥花序高出叶幕」[12] + 卡心上抬 0.26–0.50
- *   的方向性读数）；
+ *   （花顶点均值 Y > 复叶卡均值 Y——「直立圆锥花序高出叶幕」[12] + 卡心上抬 0.12–0.26
+ *   半收档（修复轮 2026-10-01）的方向性读数）；
  * - **秋果（Spec 判定做——④-4）**：灯笼/串 ∈ [5,6]（LANTERN_COUNT 域）；果三角 =
- *   灯笼 × 8（八面体最小表达，入皮组）；**空间分工**（果串顶点均值 Y < 花序均值 Y
- *   ——花带第 55 百分位以上 / 果带第 50 百分位以下不相交 + 下垂弧链的方向读数 [12]）；
+ *   灯笼 × 8 + 串轴 × 2（**串轴 = 每串 1 窄 quad，修复轮 2026-10-01**——首→末灯笼
+ *   中心的串联带，中距「纸灯笼串」身份信号）；**串结构（发射序流解析）**：相邻灯笼
+ *   中心距 ≥ 0.8 × (ri+rj)（防深度穿插约束——步距域 0.142–0.172 受其钳制）、轴带
+ *   端点 = 首末灯笼中心 / 全宽 0.018 / u = 串共享色档基值（首果 colorRoll）/ v ∈
+ *   [6.0,6.06]、末灯笼 Y < 首灯笼 Y（下垂弧链 [12]）；**空间分工**（果串顶点均值 Y
+ *   < 花序均值 Y——花带第 55 百分位以上 / 果带第 50 百分位以下不相交）；
  * - 冠内通透（显式规则）：候选 → 存活存在剔卡且枝干通道/密度场两规则实际命中（局部
  *   空腔为概率保险——稀疏大卡冠下可 0 命中记档，slot-0 实测 0）；外密内疏——内核
  *   保留率显著低于外壳（crown_fill_gradient Inferred
@@ -203,7 +208,7 @@ describe('复叶卡疏簇挂点（栾树独有身份——家族复叶首例，S
 });
 
 describe('uv 域身份标记三重隔离（冻结接口——platanus 66 顶点碰撞先例教训，探针断言强制）', () => {
-  it('隔离带 v∈[4,5) 顶点数 = 0；花域 v∈[5,6) 顶点 = 花卡 × 6；果域 v≥6 顶点 = 灯笼 × 24；皮组其余顶点 v < 4（皮管弧长域不得侵入 [5,7]）', () => {
+  it('隔离带 v∈[4,5) 顶点数 = 0；花域 v∈[5,6) 顶点 = 花卡 × 6；果域 v≥6 顶点 = 灯笼 × 24 + 串轴 × 6（轴 [6.0,6.06] / 灯笼 [6.1,6.97] 子带隔离）；皮组其余顶点 v < 4（皮管弧长域不得侵入 [5,7]）', () => {
     const result = buildTracked(SEED0);
     const { stats } = result;
     const uv = result.geometry.getAttribute('uv');
@@ -211,28 +216,36 @@ describe('uv 域身份标记三重隔离（冻结接口——platanus 66 顶点�
     let gap = 0;
     let flowerVerts = 0;
     let fruitVerts = 0;
+    let axisVerts = 0;
+    let lanternVerts = 0;
     let barkMaxV = 0;
     for (let i = 0; i < count; i++) {
       const v = uv.array[i * 2 + 1]!;
-      if (v >= 6) fruitVerts++;
-      else if (v >= 5) flowerVerts++;
+      if (v >= 6) {
+        fruitVerts++;
+        if (v <= 6.06) axisVerts++;
+        else lanternVerts++;
+      } else if (v >= 5) flowerVerts++;
       else if (v >= 4) gap++;
       else barkMaxV = Math.max(barkMaxV, v);
     }
     expect(gap, '隔离带 [4,5) 应空（花果域与皮管弧长域的隔离带）').toBe(0);
     expect(flowerVerts, '花域 v∈[5,6) 顶点数应 = 花卡 × 6').toBe(stats.flowerCards * 6);
-    expect(fruitVerts, '果域 v≥6 顶点数应 = 灯笼 × 24').toBe(stats.fruitBalls * 24);
+    expect(fruitVerts, '果域 v≥6 顶点数应 = 灯笼 × 24 + 串轴 × 6').toBe(stats.fruitBalls * 24 + stats.fruitAxes * 6);
+    expect(axisVerts, '轴子带 v∈[6.0,6.06] 顶点应 = 串轴 × 6').toBe(stats.fruitAxes * 6);
+    expect(lanternVerts, '灯笼子带 v∈(6.06,6.97] 顶点应 = 灯笼 × 24').toBe(stats.fruitBalls * 24);
     expect(barkMaxV, '皮管弧长域 max v 应 < 2.5（实测 1.943——10m 级最长枝弧 ×0.5）').toBeLessThan(2.5);
   }, 30000);
 
-  it('组账守恒：组 0 三角 = 皮拓扑 + 花序 + 果串；组 1 三角 = 复叶卡 × 2；花三角 = 序 × 4；果三角 = 灯笼 × 8（花果入皮组——材质接口约定）', () => {
+  it('组账守恒：组 0 三角 = 皮拓扑 + 花序 + 果串；组 1 三角 = 复叶卡 × 2；花三角 = 序 × 4；果三角 = 灯笼 × 8 + 串轴 × 2（花果入皮组——材质接口约定）', () => {
     const result = buildTracked(SEED0);
     const { stats } = result;
     const group0Tris = result.geometry.groups[0]!.count / 3;
     const group1Tris = result.geometry.groups[1]!.count / 3;
     expect(stats.flowerCards, '每花序应恰一对交叉卡（2 卡/序——冻结接口）').toBe(stats.flowerSites * 2);
     expect(stats.flowerTriangles).toBe(stats.flowerSites * 4);
-    expect(stats.fruitTriangles, '八面体最小表达 8 tri/灯笼').toBe(stats.fruitBalls * 8);
+    expect(stats.fruitAxes, '每果串应恰 1 串轴 quad（修复轮 2026-10-01 冻结接口）').toBe(stats.fruitSites);
+    expect(stats.fruitTriangles, '八面体 8 tri/灯笼 + 窄 quad 2 tri/串轴').toBe(stats.fruitBalls * 8 + stats.fruitAxes * 2);
     expect(group0Tris, '组 0（皮+花+果）三角 = 皮拓扑 + 花序 + 果串').toBe(
       stats.barkTriangles + stats.flowerTriangles + stats.fruitTriangles,
     );
@@ -258,7 +271,7 @@ describe('夏花秋果双信号（Spec 判定均做——花序/蒴果序形态�
     return { n, mean: n > 0 ? sum / n : 0 };
   }
 
-  it('花序高出叶幕：花顶点均值 Y > 复叶卡均值 Y（「直立圆锥花序高出叶幕」[12] + 卡心上抬 0.26–0.50 的方向读数）', () => {
+  it('花序高出叶幕：花顶点均值 Y > 复叶卡均值 Y（「直立圆锥花序高出叶幕」[12] + 卡心上抬 0.12–0.26 半收档（修复轮 2026-10-01——保留伸出叶幕读向）的方向读数）', () => {
     const result = buildTracked(SEED0);
     const flower = domainMeanY(result, 5, 6);
     expect(flower.n, '应有花域顶点').toBeGreaterThan(0);
@@ -283,6 +296,104 @@ describe('夏花秋果双信号（Spec 判定均做——花序/蒴果序形态�
     const fruit = domainMeanY(result, 6, 7);
     const flower = domainMeanY(result, 5, 6);
     expect(fruit.mean, '果串均值 Y 应低于花序均值 Y（空间分工——合计冠面非绿信号带分工）').toBeLessThan(flower.mean);
+  }, 30000);
+
+  it('果串结构（发射序流解析）：串长全落 {5,6}；相邻灯笼中心距 ≥ 0.8×(ri+rj)（防深度穿插约束）；轴带端点 = 首末灯笼中心 / 全宽 0.018 / u = 串共享色档基值（首果）/ v∈[6.0,6.06]；末灯笼 Y < 首灯笼 Y（下垂弧链 [12]）', () => {
+    const result = buildTracked(SEED0);
+    const { stats } = result;
+    const pos = result.geometry.getAttribute('position');
+    const uv = result.geometry.getAttribute('uv');
+    const count = pos.count;
+    // 果域顶点发射序 = [串1 灯笼块×n（24 顶点/块）, 串1 轴块（6 顶点）, 串2 ...]——
+    // 灯笼子带 v ∈ {6.1, 6.97} / 轴子带 v ∈ [6.0, 6.06]，按 v 值分块线性扫描
+    const fruitIdx: number[] = [];
+    for (let i = 0; i < count; i++) if (uv.array[i * 2 + 1]! >= 6) fruitIdx.push(i);
+    interface L { c: [number, number, number]; r: number; u: number }
+    interface Axis { u: number; vRoot: number; vTip: number; pts: [number, number, number][] }
+    const chains: { lanterns: L[]; axis: Axis }[] = [];
+    let cur: L[] = [];
+    let i = 0;
+    while (i < fruitIdx.length) {
+      const v0 = uv.array[fruitIdx[i]! * 2 + 1]!;
+      if (v0 > 6.06) {
+        // 灯笼块：24 顶点质心 = 果心（八面体 6 顶点各现 4 面和为零——解析精确）；顶点到
+        // 质心均距 = 半径（flat octa 顶点全在半径上）
+        const block = fruitIdx.slice(i, i + 24);
+        let cx = 0; let cy = 0; let cz = 0;
+        for (const vi of block) { cx += pos.array[vi * 3]!; cy += pos.array[vi * 3 + 1]!; cz += pos.array[vi * 3 + 2]!; }
+        cx /= 24; cy /= 24; cz /= 24;
+        let rSum = 0;
+        for (const vi of block) rSum += Math.hypot(pos.array[vi * 3]! - cx, pos.array[vi * 3 + 1]! - cy, pos.array[vi * 3 + 2]! - cz);
+        cur.push({ c: [cx, cy, cz], r: rSum / 24, u: uv.array[block[0]! * 2]! });
+        i += 24;
+      } else {
+        // 轴块：6 顶点序 a0,a1,b1,a0,b1,b0——根边 6.0 / 尖边 6.06
+        const block = fruitIdx.slice(i, i + 6);
+        chains.push({
+          lanterns: cur,
+          axis: {
+            u: uv.array[block[0]! * 2]!,
+            vRoot: uv.array[block[0]! * 2 + 1]!,
+            vTip: uv.array[block[2]! * 2 + 1]!,
+            pts: block.map((vi) => [pos.array[vi * 3]!, pos.array[vi * 3 + 1]!, pos.array[vi * 3 + 2]!] as [number, number, number]),
+          },
+        });
+        cur = [];
+        i += 6;
+      }
+    }
+    expect(chains.length, '解析串数应 = stats.fruitSites').toBe(stats.fruitSites);
+    expect(chains.reduce((s, c) => s + c.lanterns.length, 0), '解析灯笼数应 = stats.fruitBalls').toBe(stats.fruitBalls);
+    let badLen = 0;
+    let worstRatio = Infinity;
+    let droopBad = 0;
+    let endpointErr = 0;
+    let widthErr = 0;
+    let uMismatch = 0;
+    let vBad = 0;
+    for (const { lanterns, axis } of chains) {
+      if (lanterns.length < 5 || lanterns.length > 6) badLen++;
+      for (let k = 1; k < lanterns.length; k++) {
+        const a = lanterns[k - 1]!;
+        const b = lanterns[k]!;
+        const d = Math.hypot(a.c[0]! - b.c[0]!, a.c[1]! - b.c[1]!, a.c[2]! - b.c[2]!);
+        worstRatio = Math.min(worstRatio, d / (a.r + b.r));
+      }
+      const first = lanterns[0]!;
+      const last = lanterns[lanterns.length - 1]!;
+      if (last.c[1]! >= first.c[1]!) droopBad++; // 下垂弧链：末果恒低于首果
+      // 轴带端点：根边中点（顶点 0,1）= 首灯笼中心、尖边中点（顶点 2,5）= 末灯笼中心
+      const midA: [number, number, number] = [
+        (axis.pts[0]![0]! + axis.pts[1]![0]!) / 2,
+        (axis.pts[0]![1]! + axis.pts[1]![1]!) / 2,
+        (axis.pts[0]![2]! + axis.pts[1]![2]!) / 2,
+      ];
+      const midB: [number, number, number] = [
+        (axis.pts[2]![0]! + axis.pts[5]![0]!) / 2,
+        (axis.pts[2]![1]! + axis.pts[5]![1]!) / 2,
+        (axis.pts[2]![2]! + axis.pts[5]![2]!) / 2,
+      ];
+      endpointErr = Math.max(
+        endpointErr,
+        Math.hypot(midA[0]! - first.c[0]!, midA[1]! - first.c[1]!, midA[2]! - first.c[2]!),
+        Math.hypot(midB[0]! - last.c[0]!, midB[1]! - last.c[1]!, midB[2]! - last.c[2]!),
+      );
+      // 全宽 0.018（根边长）+ uv 契约（u = 首果色档 / v 6.0→6.06）
+      widthErr = Math.max(widthErr, Math.abs(Math.hypot(
+        axis.pts[1]![0]! - axis.pts[0]![0]!,
+        axis.pts[1]![1]! - axis.pts[0]![1]!,
+        axis.pts[1]![2]! - axis.pts[0]![2]!,
+      ) - 0.018));
+      if (Math.abs(axis.u - first.u) > 1e-6) uMismatch++;
+      if (Math.abs(axis.vRoot - 6.0) > 1e-6 || Math.abs(axis.vTip - 6.06) > 1e-6) vBad++;
+    }
+    expect(badLen, '串长应全落 {5,6}（LANTERN_COUNT 域）').toBe(0);
+    expect(worstRatio, '相邻灯笼中心距/径和最坏值应 ≥ 0.8（防深度穿插约束——实测 0.829）').toBeGreaterThanOrEqual(0.8);
+    expect(droopBad, '每串末灯笼应低于首灯笼（下垂弧链 [12]）').toBe(0);
+    expect(endpointErr, '轴带端点应 = 首末灯笼中心（1e-4 = Float32 存储噪声容差）').toBeLessThan(1e-4);
+    expect(widthErr, '轴带全宽应 = 0.018（±1e-4）').toBeLessThan(1e-4);
+    expect(uMismatch, '轴带 u 应 = 串共享色档基值（首果 colorRoll）').toBe(0);
+    expect(vBad, '轴带 v 应根 6.0 → 尖 6.06').toBe(0);
   }, 30000);
 });
 

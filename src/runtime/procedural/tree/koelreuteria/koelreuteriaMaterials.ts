@@ -22,8 +22,10 @@
  *   - 恰两组语义：组 0 = 皮+花+果（本文件 createKoelreuteriaBarkMaterial 一材质
  *     分支三域）、组 1 = 复叶卡（createKoelreuteriaLeafMaterial）。
  *   - uv 域身份标记（几何侧冻结）：皮管弧长 v ≤ ≈2.9（profile 探针断言）；花卡
- *     v∈[5,6]（u∈[0,1) 花序相位变奏）；果 v∈[6,7]（u∈[0,1) 果色档随机）。材质侧
- *     域判据阈值 4.5 / 6.0（花果域与皮弧长域三重隔离——platanus v∈[2,3] 碰撞教训）。
+ *     v∈[5.0,5.95]（u∈[0,1) 花序相位变奏——**序内 6 顶点同值，非空间坐标**）；果
+ *     v∈[6.0,6.97]（u∈[0,1) 果色档随机；v∈[6.0,6.06] = 果序轴带——011 修复轮几何侧
+ *     并行交付，u = 串共享色档）。材质侧域判据阈值 4.5 / 6.0 / 6.08（花/果轴/果三
+ *     重隔离——platanus v∈[2,3] 碰撞教训）。
  *   - 复叶卡：1 卡 = 整枚二回羽叶（几何 2 tri 四边形、宽/长比 **0.60 冻结**、羽叶
  *     长轴沿 v）；花卡宽/长比 **0.65 冻结**（每花序一对交叉竖卡）。
  *   - 顶点属性：aLeafRand/aBend 组 0（含花果）恒 0（几何侧契约——花果刚性，下垂
@@ -147,19 +149,44 @@
  *   - 苔藓/地衣不做（不做不编造，沿先例）；微起伏已归几何层（最浅档——bark-b
  *     「more or less smooth」双系统一致，任务简报冻结）。
  *
- * 花域（v∈[5,6]，组 0 分支——uv 域身份标记 ≧4 家族口径）：
- *   - alpha = 花序团块云包络 ∧ 细碎花簇格（6×8 格 stagger 抖动圆斑——inline sin-
- *     hash ALU；斑间裁穿 = 「细碎」读向；u 相位变奏 = 每卡花簇排布差异——「花序
- *     相位变奏」几何冻结接口）。JS 锚：卡面填充率 ≈37%（疏散花序——「圆锥花序
- *     大型，分枝广展」FRPS Verified [2]，非密团）。
+ * 花域（v∈[5.0,5.95]，组 0 分支——uv 域身份标记 ≧4 家族口径）：
+ *   - 【根因修正（用户异议修复轮 2026-10-01）】旧实现把 uv.u 当空间横坐标用
+ *     （(koeF.x−0.5)·0.65 包络 + 6×8 格），而几何冻结契约 u = 逐花序相位（序内
+ *     6 顶点同值）→ alpha 沿横向逐行常数、只随 v 变 → 整卡渲染成近满幅水平条带
+ *     「矩形板」（14m 满树黄色矩形块 / 6m 平直顶边 / 逆光空心矩形框的完整机制；
+ *     0.325 包络满卡宽只是次要放大项）。
+ *   - 新路径 = **横向坐标重建 + 斜枝列梳结构化剪影**（平移不变——对花卡几何改形
+ *     稳健）：花卡 uv 无横向空间坐标且卡中心横向偏移在 shader 内不可恢复，横向
+ *     坐标取绝对量 s = dot(位置, 卡水平轴)/0.67（卡水平轴 = normalize(cross(UP,
+ *     卡法线))——花卡法线水平（n = axis×UP）；/0.67 = 花卡长域 0.52–0.82m 中值
+ *     归一；±号对 |s| 结构无关）；表面/深度两材质同名同值接线（vTreePos/vKoeFNrm
+ *     均为风前 position/原始 normal attribute）。
+ *   - 结构（「圆锥花序大型，分枝广展」FRPS Verified [2] 的平移不变实现）：斜向
+ *     枝列梳（间距 0.100–0.122 卡单位、逐卡相位/倾角/错位变奏——u 相位通道）+
+ *     沿枝花簇团链（椭圆团半径 0.034–0.047、团距 0.11–0.14「每 0.10–0.14 一级」
+ *     口径、枝列基底/长度 v 两端参差 0.18/0.55–1.0 → 顶底收边参差无平直边）；
+ *     **枝间（梳距−团径）与团间（团距−团径）真实裁穿 alpha=0——消灭「板」读向**；
+ *     细带连枝（半宽 0.008–0.012——「分枝骨架」读向）。中距读「带镂空的羽毛状/
+ *     喷泉状金色花团」，近景读「细碎花簇沿枝分布」。JS 锚实测：填充率 ≈0.305、
+ *     行最大填充 ≈0.73（无满幅行）、顶/底行填充 0.04/0.00（参差收边）、枝间探针
+ *     全裁穿。
  *   - 色：金黄-橙黄两端 per-floret 变奏（(1.00,0.72,0.24) 深金橙 ↔ (1.00,0.87,
  *     0.44) 浅金黄——「花瓣鲜黄」[12] + NC "yellow panicles" [9]；中距 = 金黄团块
  *     主相）+ 瓣基橙红点（High 近景细节层——floret 中心 ×(0.86,0.34,0.20)「瓣基
  *     小片橙红斑块」照片双源 [12] + NC "touch of red at the base" [9]）。
  *   - roughness 0.76（花瓣微泽）；风动 = 整树缓摆同公式（aBend 恒 0 无快颤——花
  *     序下垂摆动未表达归缺口候选③）。
+ *   - 【契约缺口记档（已报主代理）】居中圆锥轮廓（单序轴 + 卡缘裁空的对称剪影）
+ *     需花卡提供卡相对横向空间坐标——当前冻结契约不可实现；几何侧一行级改法 =
+ *     花 u 改 site.phase + 横向 0..1（u∈[phase,phase+1]），材质 fract(u)/floor(u)
+ *     双通道解耦后可切换居中版 SDF（函数签名/色通道已按两案共通设计）。
  *
  * 果域（v∈[6,7]，组 0 分支——八面体灯笼 8 tri/果，几何侧交付）：
+ *   - 【果轴子域（011 修复轮，配合几何侧并行交付的果序轴带）】v∈[6.0,6.08) 染
+ *     绿褐轴色 vec3(0.40,0.44,0.28)·(0.94+0.12·fract(u·23.7))（接口冻结：几何轴带
+ *     uv v∈[6.0,6.06] + 0.02 插值安全边；u = 串共享色档 → 逐串微变奏）；roughness
+ *     0.80（绿嫩轴哑光）；透光域门控同步 6.08（轴不带灯笼膜透光）。深度侧 v≥6
+ *     果实心兜底已覆盖轴带（无需改）。
  *   - 五档色序按 u 分档（u = 果色档随机——几何冻结接口）：w = clamp(u + 0.09·sin
  *     (2π(u−0.1))) 权重倾斜（JS 锚实测 绿 16.5 / 黄绿乳白 14.8 / **鲑粉 28.8 /
  *     玫红 28.8** / 褐 11.2 %——鲑粉+玫红 57.5% 主导 = 生产口径「主相鲑粉-玫红主导」
@@ -184,36 +211,45 @@
  *   - **零噪声库注入**：复叶两级窗列/锯齿载波/花簇格全 ALU（inline sin-hash 非
  *     facVnoise）→ 深度片元不挂 FACILITY_GLSL_NOISE。保护性约束：SDF/花簇字符串
  *     内不得引入 facVnoise——引入即深度材质编译暴雷。
- *   - 档位匹配：Mid = High SDF 同源全形（档间剪影一致——复叶羽状剪影是中距身份，
- *     Spec §7 中距保留面）；Low = SDF_LOW 零窗列版（远距「复叶结构不可辨」Spec §7
- *     牺牲顺序——包络/主轴与 High 逐字同源，去羽片窗列/小叶/锯齿；几何侧 Low 花
- *     果省略档，花簇分支为无害死码）。
+ *   - 档位匹配：Mid = KOE_LEAF_SDF_MID 羽片带版（011 修复轮——Mid 复用 High 全形
+ *     时小叶窗列在 6–16m 亚像素化 + alphaToCoverage → 叶幕「碎点/纱窗」；中距身份
+ *     = 羽片级剪影，Spec §7 牺牲顺序「中距保留羽片级、近距保留小叶级」——包络/
+ *     主轴/羽片带列折算与 High 逐字同源，去小叶窗列/锯齿/羽轴细线）；Low =
+ *     SDF_LOW 零窗列版（远距「复叶结构不可辨」Spec §7 牺牲顺序——包络/主轴与
+ *     High 逐字同源；几何侧 Low 花果省略档，花簇分支为无害死码）。
  *   - 风动不进 depth pass（静态影取舍，沿先例）。
  *
  * 分档记档（T011.6，3 工厂可选 level 参数缺省 'high'；档位配套传参归 asset build 路由）：
- *   - 叶 Mid：去小叶脉/叶团（Spec §7 叶脉仅近距可辨；SDF 全形含羽片窗列+小叶+锯齿
- *     ——档间剪影一致——复叶身份在中距即羽状剪影，去形 = 去身份）/透光/叶背/hue·
- *     luma/shade/两面糙度差保留；叶 Low：SDF 换 SDF_LOW（去两级窗列——复叶细化；
- *     包络/主轴逐字同源）+ 去透光；片元零噪声。
+ *   - 叶 Mid：**SDF 换 SDF_MID 羽片带版（用户异议修复轮 2026-10-01：中距羽片剪影
+ *     清晰化——Mid 复用 High 全形时小叶间隙 6–16m 亚像素化 + alphaToCoverage 半透
+ *     明边 → 绿色叶幕碎屑化「碎点/纱窗」；羽片 = 连续实体带（半宽 0.050–0.063，
+ *     向先端随包络渐窄），带间 V 缺口保留——中距羽状剪影身份；带位置/包络/主轴
+ *     与 High 逐字同源——档间剪影一致；纹理密度分档：小叶分离只在近景 High 有
+ *     意义，Spec §7 牺牲顺序「中距保留羽片级、近距保留小叶级」）** + 去小叶脉/
+ *     叶团/透光注入分档不变；hue·luma/shade/叶背/两面糙度差保留；叶 Low：SDF 换
+ *     SDF_LOW（去两级窗列——复叶细化；包络/主轴逐字同源）+ 去透光；片元零噪声。
  *   - 皮 Mid：去浅细纵裂/果膜网纹/果透光/瓣基红点（近景细节层）；皮孔麻点/花簇
  *     alpha/金黄变奏/果五档保留——中距「皮孔麻点干 + 金黄花簇 + 鲑粉-玫红果团」
  *     = 身份信号（Spec §7 中距保留面）；皮 Low：再去皮孔麻点（远距亚像素），单色
  *     调微变 + 上部红褐 + 果五档 + 花簇金黄保留（几何 Low 花果省略时为死码）。
- *   - 深度：Mid = High SDF；Low = SDF_LOW（表面/影裁切档内一致）。
+ *   - 深度：Mid = SDF_MID（羽片带版）；Low = SDF_LOW（表面/影裁切档内一致）。
  *   - customProgramCacheKey 分档唯一（配方变即键变；koelreuteria 前缀不与六先例
  *     混缓存）：'koelreuteria:leaf' / ':mid' / ':low'；'koelreuteria:bark' …；
- *     'koelreuteria:leaf-depth' …（9 键全异）。
+ *     'koelreuteria:leaf-depth' …（9 键全异；011 修复轮 GLSL 内容更新但键名不变
+ *     ——键标识档位身份，GLSL 内容迭代属正常配方演进）。
  *   - 风动（KOE_WIND 同一常量）三档同源不动——档间风相位一致是身份一致的一部分。
  *
  * 成本记账（10 万实例每像素纪律，hash21=1× / vnoise=3× 口径，沿先例记账体例）：
  *   - 叶 High 片元 = 1× vnoise（叶团）= 3× + 复叶 SDF ALU（两级窗列 floor/fract/
  *     pow/cos ≈ 45 flop ≈ 4.5×——单叶先例 SDF ≈2× 的两倍余，**复叶两级结构的账**，
  *     方法里程碑接受）+ 小叶脉 ≈ 1.5× + 透光/两面/hue ≈ 2× ≈ **11×**（与悬铃木
- *     12× 同档）；叶 Mid ≈ 8×（0 噪声 + SDF 全形）；叶 Low ≈ 3×；
+ *     12× 同档）；叶 Mid ≈ 5.5×（0 噪声 + SDF_MID 羽片带版——单级窗列，比 High 全形
+ *     两级窗列轻）；叶 Low ≈ 3×；
  *   - 皮 High 片元（三域取最重路径）= 皮路径 1× vnoise + 皮孔格 ALU ≈ 5× / 果路径
- *     1× vnoise + 五档链 ≈ 4× / 花路径纯 ALU ≈ 2×——域互斥执行，最重 ≈ **5×**；
+ *     1× vnoise + 五档链 ≈ 4× / 花路径纯 ALU（横向重建 cross/normalize + 斜枝列梳
+ *     + 团链 ≈ 35 flop ≈ 3.5×——011 修复轮结构化的账）——域互斥执行，最重 ≈ **5×**；
  *     皮 Mid/Low ≈ 4×；
- *   - 深度片元 = 复叶 SDF + 花簇格纯 ALU ≈ 6×，**零噪声采样**；
+ *   - 深度片元 = 复叶 SDF + 花簇梳纯 ALU ≈ 6.5×，**零噪声采样**；
  *   - 顶点 = 两次 sin + 一次法线乘，无循环。
  *
  * 契约缺口候选（归 011.13 族级收口；本文件零公共抽象扩展——两级窗列/花簇格/皮孔
@@ -318,17 +354,26 @@ const KOE_SCALLOP_HEAD = /* glsl */ `
 `;
 
 /**
- * 两级窗列变量段（二回第一级羽片带列 + 第二级小叶窗列，到互生侧偏——单一来源：
- * SDF 子函数 koePinna 与叶面小叶脉装饰层两处展开共享同一字符串）。依赖作用域内
- * 已有 koeX/koeY/koeA/koeEnv/koeRand。
+ * 羽片带列折算段（二回第一级——High 全形（经 KOE_PINNA_VARS）与 Mid 羽片带版
+ * （KOE_LEAF_SDF_MID）两档共享：带位置公式逐位同源 = 档间剪影一致——011 修复轮
+ * 拆分，单一来源纪律保持）。依赖作用域内已有 koeX/koeY/koeA/koeEnv。
  */
-const KOE_PINNA_VARS = /* glsl */ `
+const KOE_PINNA_BAND = /* glsl */ `
   // 羽片带列（二回第一级）：lift 折算回水平带帧（tan38° 上举 → 羽片间 V 形缺口）+ 右侧降 0.014 近对生；间距 rand 变奏 → 4–6 对
   float koeSpace = 0.145 + 0.028 * fract(koeRand * 5.713 + 0.31);
   float koeYb = koeY - 0.155 - koeA * 0.78 - max(sign(koeX), 0.0) * 0.014;
   float koeBandT = koeYb / koeSpace;
   float koeBandIdx = floor(koeBandT + 0.5);
   float koeL = (koeBandT - koeBandIdx) * koeSpace; // 距最近带中心有符号距离
+  float koeRem = max(koeEnv - koeA, 0.0); // 距包络余量（High 小叶向先端渐小 / Mid 羽片带渐窄共用）
+`;
+
+/**
+ * 小叶窗列段（二回第二级——High 全形专属；Mid 羽片带版不含本段 = 去小叶分离——
+ * 小叶间隙只在近景（High）有意义，011 修复轮分档）。依赖 KOE_PINNA_BAND 先行展开
+ * （koeBandIdx 在内）。
+ */
+const KOE_PINNA_LEAFLET = /* glsl */ `
   // 小叶窗列（二回第二级）：沿羽轴 a 重复 + 每带相位；freq rand → 周期 0.037–0.048 → 每羽片 5–7 枚
   float koeLfFreq = 21.0 + 6.0 * fract(koeRand * 4.117 + 0.63);
   float koeS = koeA * koeLfFreq + fract(koeBandIdx * 0.371 + koeRand * 0.618) * 8.0;
@@ -336,11 +381,17 @@ const KOE_PINNA_VARS = /* glsl */ `
   float koeFr = fract(koeS);
   float koeLob = pow(sin(3.14159 * koeFr), 1.6); // 小叶凸包（fr=0/1 谷 = 小叶间隙）
   float koeAlt = mod(koeJ, 2.0) * 2.0 - 1.0; // 互生侧别（「互生，很少对生」FRPS Verified [2][4]）
-  float koeRem = max(koeEnv - koeA, 0.0); // 距包络余量（小叶向羽片先端渐小）
   float koeLen = clamp(0.20 * koeRem, 0.012, 0.046);
   float koeHalf = koeLob * koeLen; // 小叶半长（垂直羽轴）
   float koeC = koeAlt * 0.40 * koeLen * (0.30 + 0.70 * koeLob); // 互生侧偏（斜卵形基部偏斜的简化表达）
 `;
+
+/**
+ * 两级窗列变量段组装名（koePinna 子函数与叶面小叶脉装饰层共享展开——单一来源：
+ * SDF 子函数 koePinna 与 KOE_LEAF_VEIN 两处展开共享同一字符串）。依赖作用域内
+ * 已有 koeX/koeY/koeA/koeEnv/koeRand。
+ */
+const KOE_PINNA_VARS = /* glsl */ `${KOE_PINNA_BAND}${KOE_PINNA_LEAFLET}`;
 
 /**
  * 栾树二回羽叶卡覆盖率（uv：u 横 0–1、v 沿主轴 0 基 → 1 先端；宽/长比 0.60 冻结）：
@@ -379,6 +430,31 @@ ${KOE_SCALLOP_HEAD}
 `;
 
 /**
+ * Mid 档叶形覆盖率（SDF 单一来源第三变体——**羽片带版**，用户异议修复轮 2026-10-01：
+ * Mid 复用 High 全形时小叶窗列在 6–16m 观距亚像素化 + alphaToCoverage 半透明边 →
+ * 绿色叶幕「碎点/纱窗」化；中距身份 = 羽片级剪影（羽片带列清晰、V 缺口可辨）——
+ * Spec §7 牺牲顺序：中距保留羽片级、近距保留小叶级）。与 High/Low 并列同函数名同
+ * 签名，深度材质按档取用：保留 = 全叶包络 + 主轴 rachis + 羽片带列（KOE_PINNA_BAND
+ * 与 High 逐字同源——带位置一致 = 档间剪影一致）；去除 = 小叶窗列/互生侧偏/锯齿
+ * 载波/羽轴细线——羽片 = 连续实体带（半宽 0.050–0.063 rand 变奏，与间距同 rand 相位
+ * → 带间缺口 ≈0.045 卡单位稳定可辨；向先端随包络余量渐窄 0.75·rem）；bare 门控与
+ * High 同域（mix 负向形式——门控区真裁穿，无 0.5 台地）。零 facVnoise（深度同源
+ * 前提）。JS 锚：带沿折线连续无缺口（无小叶 run 断裂）、带间 V 缺口裁穿、基部
+ * bare 裁穿、全卡填充 ≈0.40。
+ */
+const KOE_LEAF_SDF_MID = /* glsl */ `
+float koeLeafAlpha(vec2 koeUv, float koeRand) {
+${KOE_SCALLOP_HEAD}
+${KOE_PINNA_BAND}
+  // 羽片带（Mid 版）：连续实体带——半宽 0.050–0.063（与间距同 rand 相位 → 带间缺口 ≈0.045 稳定），向先端随包络余量渐窄
+  float koeBandHalf = min(0.050 + 0.013 * fract(koeRand * 5.713 + 0.31), 0.75 * koeRem);
+  float koePinnaEdge = mix(-1.0, koeBandHalf - abs(koeL), smoothstep(0.08, 0.13, koeY)); // bare 门控同 High 域（mix 负向 = 门控区真裁穿）
+  float koeEdge = max(koeRachisEdge, min(koeEnvEdge, koePinnaEdge));
+  return clamp(koeEdge / 0.02 + 0.5, 0.0, 1.0); // 坡宽与 High 同步（档间 AA 边一致，档间切换无跳变）
+}
+`;
+
+/**
  * Low 档叶形覆盖率（SDF 单一来源分档——与 High 版同函数名同签名，深度材质按档取用）：
  * 包络 + 主轴即可——去两级窗列/锯齿/分型（**复叶细化**：远距复叶结构不可辨 Spec §7
  * 牺牲顺序「羽片对数结构 → 复叶层叠剪影（最后保留）」；片元零噪声先天成立）。包络/
@@ -397,27 +473,63 @@ float koeLeafAlpha(vec2 koeUv, float koeRand) {
 `;
 
 /**
- * 花卡 alpha（组 0 花域 v∈[5,6] 与深度材质共用——单一来源）：
- * 花序团块云包络 ∧ 细碎花簇格（stagger 抖动圆斑，inline sin-hash——**零 facVnoise**
- * 深度同源前提）。out 参：koeFCen = floret 中心近度（瓣基橙红点位）、koeFVar =
- * per-floret 金黄-橙黄深浅变奏（调用方取用；深度调用以哑元变量接收）。
+ * 花卡 alpha（组 0 花域 v∈[5.0,5.95] 与深度材质共用——单一来源）：
+ * **斜枝列梳结构化剪影**（用户异议修复轮 2026-10-01 重做——根因：旧实现把 uv.u 当
+ * 空间横坐标用而几何契约 u = 逐花序相位（序内 6 顶点同值）→ alpha 逐行常数 = 满幅
+ * 「矩形板」）。新结构 = 横向坐标重建 + 平移不变梳（「圆锥花序大型，分枝广展」FRPS
+ * Verified [2]）：斜向枝列梳（间距 0.100–0.122 / 逐卡相位·倾角·错位变奏）+ 沿枝
+ * 花簇团链（团距 0.11–0.14、团径 0.034–0.047）+ 细带连枝——**枝间与团间真实裁穿
+ * alpha=0（消灭「板」读向）**，枝列 v 两端参差收边（无平直顶/底边）。koeFStrand
+ * 子函数拆分沿 011.6 ⑨ 家族纪律（窗列级内联复杂度触发 FXC X4000 保守误报的规避
+ * 形态；单返回零 out 参）。out 参：koeFCen = floret 中心近度（瓣基橙红点位）、
+ * koeFVar = per-floret 金黄-橙黄深浅变奏（调用方取用；深度调用以哑元变量接收）。
+ * **零 facVnoise**（inline sin-hash ALU——深度同源红线）。
  */
 const KOE_FLOWER_ALPHA = /* glsl */ `
-float koeFlowerAlpha(vec2 koeF, out float koeFCen, out float koeFVar) {
-  vec2 koeFP = vec2((koeF.x - 0.5) * 0.65, koeF.y); // 花卡宽/长比 0.65 冻结接口
-  float koeFEnv = sin(3.14159 * pow(clamp(koeFP.y, 0.001, 0.999), 0.90)); // 团块云包络（疏散圆锥花序——非密团）
-  vec2 koeFC = vec2(koeFP.x * 6.0, koeFP.y * 8.0);
+// 横向坐标重建：花卡 uv 无横向空间坐标（u = 逐花序相位，序内 6 顶点同值——几何冻结契约），
+// 取绝对横向量 s = dot(位置, 卡水平轴)/0.67（卡水平轴 = normalize(cross(UP, 卡法线))——花卡
+// 法线水平（n = axis×UP 几何事实）；/0.67 = 花卡长域 0.52–0.82m 中值归一——逐卡物理长度
+// 变奏 → 结构自然大小差异；±号对 |s| 结构无关）。表面/深度两材质同名同值（vTreePos =
+// 风前 position / vKoeFNrm = 原始 normal attribute——两材质同源接线）。
+float koeFSpread(vec3 koeFWPos, vec3 koeFWNrm) {
+  return dot(koeFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), koeFWNrm))) / 0.67;
+}
+// 斜枝列梳 + 团链结构子函数（单返回——FXC X4000 规避形态，沿 koePinna ⑨ 纪律）
+float koeFStrand(float koeFSu, float koeFY, float koeFPh) {
+  float koeFSig = 0.100 + 0.022 * fract(koeFPh * 9.7 + 0.31); // 枝列间距（u 相位变奏通道）
+  float koeFLean = (fract(koeFPh * 4.7 + 0.13) - 0.5) * 0.50; // 逐卡相干倾角 ±0.25（分枝广展读向；间距/倾角/错位三相位去相关）
+  float koeFU = koeFSu - koeFPh * 0.61 - koeFLean * koeFY; // 沿倾角折算回竖直梳帧
+  float koeFTc = koeFU / koeFSig;
+  float koeFK = floor(koeFTc + 0.5);
+  float koeFL = (koeFTc - koeFK) * koeFSig; // 距最近枝轴横向距离
+  float koeFH = fract(sin(koeFK * 311.7 + 17.31 + koeFPh * 9.7) * 43758.5453); // 逐枝 hash（u 相位通道）
+  float koeFV0 = fract(koeFH * 3.17) * 0.18; // 枝列基底 v 参差（0–0.18——底缘参差无平直边）
+  float koeFLen = 0.55 + 0.45 * fract(koeFH * 5.31); // 枝列长度 0.55–1.0（顶缘参差）
+  float koeFAct = smoothstep(0.0, 0.02, koeFY - koeFV0) * smoothstep(0.0, 0.02, (koeFV0 + koeFLen) - koeFY);
+  float koeFRb = mix(-1.0, 0.008 + 0.004 * fract(koeFH * 7.31) - abs(koeFL), koeFAct); // 细带连枝（半宽 0.008–0.012；mix 负向 = 门控区真裁穿无 0.5 台地）
+  float koeFBsp = 0.11 + 0.03 * fract(koeFH * 9.13); // 团距（「沿 v 每 0.10–0.14 一级」口径）
+  float koeFTv = (koeFY - koeFV0) / koeFBsp;
+  float koeFKb = floor(koeFTv + 0.5);
+  float koeFLv = (koeFTv - koeFKb) * koeFBsp;
+  float koeFHb = fract(sin((koeFK * 7.0 + koeFKb) * 311.7 + 17.31 + koeFPh * 9.7) * 43758.5453); // 逐团 hash
+  float koeFBe = mix(-1.0, 0.034 + 0.013 * fract(koeFHb * 5.31) - length(vec2(koeFL, koeFLv)), koeFAct * step(koeFKb * koeFBsp, koeFLen - 0.03) * step(0.0, koeFKb * koeFBsp + 0.001)); // 花簇团（团径 0.034–0.047；枝长内团存在门控）
+  return max(koeFRb, koeFBe);
+}
+float koeFlowerAlpha(vec2 koeF, float koeFS, out float koeFCen, out float koeFVar) {
+  float koeFY = clamp(koeF.y, 0.001, 0.999); // v 归一 [0,1]（几何顶边 5.95——调用点 (v-5.0)/0.95）
+  float koeFSu = koeFS; // 横向卡单位（koeFSpread 已 /0.67 归一）
+  float koeFStr = koeFStrand(koeFSu, koeFY, koeF.x);
+  // per-floret 色通道（团内/枝上细碎——金黄-橙黄变奏 + 瓣基橙红点位；结构外哑值）
+  vec2 koeFC = vec2(koeFSu * 30.0, koeFY * 26.0);
   vec2 koeFId = floor(koeFC);
-  float koeFR = fract(sin(dot(koeFId, vec2(127.1, 311.7)) + koeF.x * 9.7) * 43758.5453); // u 相位变奏（每卡花簇排布差异——几何冻结接口）
+  float koeFR = fract(sin(dot(koeFId, vec2(127.1, 311.7)) + koeF.x * 9.7) * 43758.5453); // inline sin-hash + u 相位变奏（每卡花簇排布差异——几何冻结接口）
   vec2 koeFOs = (vec2(fract(koeFR * 7.31), fract(koeFR * 3.17)) - 0.5) * 0.44;
   vec2 koeFF = fract(koeFC) - 0.5 - koeFOs;
   koeFF.x -= (mod(koeFId.y, 2.0) - 0.5) * 0.5; // 奇偶行错位（防阵列读向）
-  float koeFRad = 0.38 + 0.18 * fract(koeFR * 9.13);
-  koeFCen = 1.0 - smoothstep(0.05, 0.16, length(koeFF)); // floret 中心（瓣基点位）
-  koeFVar = fract(koeFR * 5.31);
-  float koeFBlob = koeFRad - length(koeFF);
-  float koeFSide = 0.325 * pow(koeFEnv, 0.75) - abs(koeFP.x);
-  return clamp(min(koeFSide, koeFBlob) / 0.03 + 0.5, 0.0, 1.0);
+  float koeFTIn = step(0.0, koeFStr); // 结构内门控（枝间/团间裁穿区 = 中距金黄均值）
+  koeFCen = (1.0 - smoothstep(0.06, 0.18, length(koeFF))) * koeFTIn; // floret 中心（瓣基点位）
+  koeFVar = mix(0.55, fract(koeFR * 5.31), koeFTIn);
+  return clamp(koeFStr / 0.03 + 0.5, 0.0, 1.0);
 }
 `;
 
@@ -439,7 +551,7 @@ float koeDepthAlpha(vec2 koeUv, float koeRand) {
     koeD = mix(1.0, koeLeafAlpha(koeUv, koeRand), step(0.0001, koeRand)); // 皮/果实心守卫（组 0 aLeafRand 恒 0）
   } else if (koeUv.y < 6.0) {
     float koeDCen = 0.0; float koeDVar = 0.0; // ANGLE X4000 冷启动「潜在未初始化」告警静默（哑元 out 参：callee 无条件覆写 + 深度路径零回读——零语义变化，验证轮校准项 2026-09-21）
-    koeD = koeFlowerAlpha(vec2(koeUv.x, koeUv.y - 5.0), koeDCen, koeDVar); // 花卡裁切（Color/Depth 同源 GLSL）
+    koeD = koeFlowerAlpha(vec2(koeUv.x, (koeUv.y - 5.0) / 0.95), koeFSpread(vTreePos, vKoeFNrm), koeDCen, koeDVar); // 花卡裁切（Color/Depth 同源 GLSL + 同式横向坐标重建）
   }
   return koeD; // 果八面体实心（初值直通）
 }
@@ -570,10 +682,10 @@ diffuseColor.rgb *= koeBarkMul;`;
 
 /** 花域体（三档共用——alpha 单一来源 + 金黄-橙黄变奏） */
 const KOE_FLOWER_BODY = /* glsl */ `
-  vec2 koeFUv = vec2(vUv.x, vUv.y - 5.0);
+  vec2 koeFUv = vec2(vUv.x, (vUv.y - 5.0) / 0.95); // 花域 v 归一（几何顶边 5.95——v∈[5.0,5.95]→[0,1]）
   float koeFCen; float koeFVar;
-  diffuseColor.a = koeFlowerAlpha(koeFUv, koeFCen, koeFVar); // 花卡裁切（Color/Depth 同源）
-  // 金黄-橙黄细碎花簇（「花瓣鲜黄」[12] + NC "yellow panicles" [9]——中距 = 金黄团块主相；per-floet 深浅变奏）
+  diffuseColor.a = koeFlowerAlpha(koeFUv, koeFSpread(vTreePos, vKoeFNrm), koeFCen, koeFVar); // 花卡裁切（Color/Depth 同源 + 同式横向坐标重建）
+  // 金黄-橙黄细碎花簇（「花瓣鲜黄」[12] + NC "yellow panicles" [9]——中距 = 金黄团块主相；per-floret 深浅变奏）
   diffuseColor.rgb = mix(vec3(1.00, 0.72, 0.24), vec3(1.00, 0.87, 0.44), koeFVar);`;
 
 /** 花域瓣基橙红点（High 专属近景细节层） */
@@ -590,16 +702,23 @@ const KOE_FRUIT_HEAD = /* glsl */ `
   vec3 koeFruit = mix(mix(mix(mix(vec3(0.55, 0.64, 0.33), vec3(0.83, 0.83, 0.68), step(0.5, koeBin)), vec3(0.93, 0.64, 0.55), step(1.5, koeBin)), vec3(0.83, 0.46, 0.54), step(2.5, koeBin)), vec3(0.56, 0.43, 0.34), step(3.5, koeBin));
   diffuseColor.rgb = koeFruit * (0.95 + 0.10 * fract(vUv.x * 23.7)); // 档内 ±5% 变奏`;
 
+/** 果轴子域色（v∈[6.0,6.08)——011 修复轮，配合几何侧并行交付的果序轴带：几何轴带
+ *  uv v∈[6.0,6.06] 冻结接口 + 0.02 插值安全边；u = 串共享色档 → 逐串微变奏）：
+ *  绿褐轴色（果序轴绿褐读向——任务简报口径 (0.40,0.44,0.28) 级）；实体无裁切。 */
+const KOE_FRUIT_AXIS = /* glsl */ `
+  diffuseColor.rgb = vec3(0.40, 0.44, 0.28) * (0.94 + 0.12 * fract(vUv.x * 23.7)); // 绿褐果序轴（串内共享 u 微变奏——同果域变奏频率常数）`;
+
 /** 果域膜质网纹（High 专属——1× vnoise 网纹明暗） */
 const KOE_FRUIT_MEMBRANE = /* glsl */ `
   koeRet = facVnoise(vUv * 6.0 + vec2(43.9, 29.1)); // 膜质网纹（「果瓣膜质，有网状脉纹」属级 Verified [6]——赋值域变量）
   diffuseColor.rgb *= 0.97 + 0.06 * (koeRet - 0.5);`;
 
-/** 果域弱背光透射（High 专属——灯笼膜微透光；<opaque_fragment> 前注入） */
+/** 果域弱背光透射（High 专属——灯笼膜微透光；<opaque_fragment> 前注入；门控 6.08 =
+ *  灯笼域——果轴带 v∈[6,6.08) 不带膜透光，011 修复轮随轴带子域同步） */
 const KOE_FRUIT_TRANSLUCENCY = /* glsl */ `
-// koelreuteria:bark —— 果域膜质微透光（「纸质半透明感」照片 [12]——弱背光 0.16，域门控 v≥6）
+// koelreuteria:bark —— 果域膜质微透光（「纸质半透明感」照片 [12]——弱背光 0.16，域门控 v≥6.08）
 #if NUM_DIR_LIGHTS > 0
-  if (vUv.y >= 6.0) {
+  if (vUv.y >= 6.08) {
     float koeFBack = saturate(dot(normalize(vViewPosition), -directionalLights[0].direction));
     outgoingLight += vec3(1.00, 0.80, 0.78) * directionalLights[0].color * pow(koeFBack, 2.5) * 0.16;
   }
@@ -652,12 +771,14 @@ const KOE_LEAF_PRESETS: Readonly<Record<string, Readonly<KoeLeafPreset>>> = {
 
 /**
  * 复叶卡材质（组 1）：二回羽叶两级窗列 SDF alphaTest 裁切 + 小叶羽状脉（High）+
- * 两面区分 + 中等透光 + 逐叶变奏 + 风动。level 分档（T011.6，缺省 'high'）：Mid 去
- * 小叶脉/叶团/糙度叶团项（Spec §7 叶脉仅近距可辨；**SDF 全形含两级窗列 + 锯齿保留
- * ——档间剪影一致：复叶羽状剪影是中距身份**），透光/叶背/hue·luma/shade/两面糙度差
- * 保留；Low 换 KOE_LEAF_SDF_LOW（去两级窗列/锯齿——复叶细化；包络/主轴与 High
- * 逐字同源）+ 去透光，片元零噪声采样。风动三档同源不动（KOE_WIND 同一常量——档间
- * 风相位一致 = 身份一致）。
+ * 两面区分 + 中等透光 + 逐叶变奏 + 风动。level 分档（T011.6，缺省 'high'；011 修复
+ * 轮 Mid SDF 换羽片带版）：Mid 去 小叶脉/叶团/糙度叶团项（Spec §7 叶脉仅近距可辨）
+ * + **SDF = KOE_LEAF_SDF_MID 羽片带版（用户异议修复轮 2026-10-01：中距身份 = 羽片
+ * 级剪影——羽片带列 + V 缺口保留、小叶窗列/锯齿/羽轴细线去除；带位置/包络/主轴与
+ * High 逐字同源——档间剪影一致）**，透光/叶背/hue·luma/shade/两面糙度差保留；
+ * Low 换 KOE_LEAF_SDF_LOW（去两级窗列/锯齿——复叶细化；包络/主轴与 High 逐字同源）
+ * + 去透光，片元零噪声采样。风动三档同源不动（KOE_WIND 同一常量——档间风相位一致
+ * = 身份一致）。
  * 底参：中绿偏深 #527d37（工程设定——Spec §5 正面中绿（偏深）+ 照片 leaf-a 深绿 [12]
  * 交叉；六树亮度链：银杏 > 朴树 > 悬铃木 > **栾树** > 夏栎 > 榉 > 樟——中绿偏深档）/
  * m 0 / r 0.70（纸质叶哑光——「纸质或近革质」Verified [2][4] 取纸质端；悬铃木厚实
@@ -687,7 +808,9 @@ export function createKoelreuteriaLeafMaterial(
   material.defines = { USE_UV: '' }; // SDF 域 = 复叶卡 uv（无贴图材质默认无 USE_UV，显式打开）
   const uTime = { value: 0 };
   (material as TimeBridgedMaterial).uniforms = { uTime }; // 材质级（TimeUniformService 扫描面）
-  const leafSdf = level === 'low' ? KOE_LEAF_SDF_LOW : KOE_LEAF_SDF; // Mid 表面 SDF = High 同源全形（含两级窗列 + 锯齿）
+  // SDF 分档（011 修复轮三变体）：Mid = KOE_LEAF_SDF_MID 羽片带版（中距羽片剪影清晰化——
+  // 去小叶窗列/锯齿/羽轴细线，包络/主轴/带列折算与 High 逐字同源）；Low = SDF_LOW 去窗列版
+  const leafSdf = level === 'low' ? KOE_LEAF_SDF_LOW : level === 'mid' ? KOE_LEAF_SDF_MID : KOE_LEAF_SDF;
   const leafBody = level === 'high'
     ? KOE_LEAF_HEAD + KOE_LEAF_CLUMP + KOE_LEAF_SHADE + KOE_LEAF_VEIN + KOE_LEAF_MUL_HIGH + KOE_LEAF_BACK
     : KOE_LEAF_HEAD + KOE_LEAF_SHADE + KOE_LEAF_MUL_SIMPLE + KOE_LEAF_BACK; // Mid/Low 同体（档差在 SDF / 透光注入）
@@ -747,9 +870,10 @@ ${leafRoughness}`,
 }
 
 /**
- * 组 0 材质（皮+花+果一材质三域，uv 域身份分支 4.5/6.0）：皮域 = 第七树皮语言「浅色
- * 光滑 + 皮孔麻点 + 局部浅细纵裂」；花域 v∈[5,6] = 金黄-橙黄花簇 alpha 裁切（瓣基
- * 橙红点 High）；果域 v∈[6,7] = 五档色序灯笼实体（膜质网纹 + 微透光 High）。level
+ * 组 0 材质（皮+花+果一材质四分支，uv 域身份分支 4.5/6.0/6.08——011 修复轮增果
+ * 轴子域 v∈[6.0,6.08) 绿褐轴色，配合几何侧果序轴带）：皮域 = 第七树皮语言「浅色
+ * 光滑 + 皮孔麻点 + 局部浅细纵裂」；花域 v∈[5,6) = 金黄-橙黄花簇 alpha 裁切（瓣基
+ * 橙红点 High）；果域 v∈[6.08,7] = 五档色序灯笼实体（膜质网纹 + 微透光 High）。level
  * 分档（T011.6，缺省 'high'）：Mid 去浅细纵裂/果膜网纹/果透光/瓣基红点（近景细节
  * 层），皮孔麻点/花簇/果五档保留——中距「皮孔麻点干 + 金黄花簇 + 鲑粉-玫红果团」
  * 身份信号（Spec §7 中距保留面）；Low 再去皮孔麻点（远距亚像素），单色调微变 +
@@ -787,23 +911,28 @@ export function createKoelreuteriaBarkMaterial(level: ProceduralLevel = 'high'):
       ? 'float koeDot = 0.0; // Mid：皮孔麻点（近景纵裂/果膜随段去）\n'
       : '';
   const body = /* glsl */ `
-// koelreuteria:bark —— 组 0 三域分支（皮 v<4.5 / 花 v∈[5,6] / 果 v∈[6,7)——uv 域身份标记，几何侧冻结契约）
-${domainVars}if (vUv.y >= 6.0) {
+// koelreuteria:bark —— 组 0 四分支（果 v∈[6.08,7) / 果轴 v∈[6.0,6.08) / 花 v∈[4.5,6) / 皮 v<4.5——uv 域身份标记，几何侧冻结契约；果轴子域 011 修复轮）
+${domainVars}if (vUv.y >= 6.08) {
 ${fruitBody}
+} else if (vUv.y >= 6.0) {
+${KOE_FRUIT_AXIS}
 } else if (vUv.y >= 4.5) {
 ${flowerBody}
 } else {
 ${barkBody}
 }`;
   const barkRoughness = level === 'high'
-    ? `if (vUv.y >= 6.0) { roughnessFactor = 0.70 + (koeRet - 0.5) * 0.10; } // 果域膜质微泽 + 网纹糙度变奏
+    ? `if (vUv.y >= 6.08) { roughnessFactor = 0.70 + (koeRet - 0.5) * 0.10; } // 果域膜质微泽 + 网纹糙度变奏
+else if (vUv.y >= 6.0) { roughnessFactor = 0.80; } // 果序轴（绿嫩轴哑光——无膜质微泽；轴带子域 011 修复轮）
 else if (vUv.y >= 4.5) { roughnessFactor = 0.76; } // 花瓣微泽
 else { roughnessFactor = clamp(0.87 + koeDot * 0.03 - koeFis * 0.04, 0.05, 1.0); } // 皮孔微糙 + 裂线微滑（浅细纵裂的低浮雕读向）`
     : level === 'mid'
-      ? `if (vUv.y >= 6.0) { roughnessFactor = 0.72; } // Mid：果膜均值糙度（网纹变奏随段去）
+      ? `if (vUv.y >= 6.08) { roughnessFactor = 0.72; } // Mid：果膜均值糙度（网纹变奏随段去）
+else if (vUv.y >= 6.0) { roughnessFactor = 0.80; } // 果序轴（绿嫩轴哑光）
 else if (vUv.y >= 4.5) { roughnessFactor = 0.76; }
 else { roughnessFactor = clamp(0.87 + koeDot * 0.03, 0.05, 1.0); } // 皮孔微糙保留（裂线项随段去）`
-      : `if (vUv.y >= 6.0) { roughnessFactor = 0.72; }
+      : `if (vUv.y >= 6.08) { roughnessFactor = 0.72; }
+else if (vUv.y >= 6.0) { roughnessFactor = 0.80; } // 果序轴（绿嫩轴哑光）
 else if (vUv.y >= 4.5) { roughnessFactor = 0.76; }
 else { roughnessFactor = 0.87; } // Low：单色调光滑基底（皮孔亚像素去）`;
   material.onBeforeCompile = (shader) => {
@@ -812,13 +941,15 @@ else { roughnessFactor = 0.87; } // Low：单色调光滑基底（皮孔亚像�
       shader.vertexShader,
       '#include <common>',
       `#include <common>
-${KOE_WIND_DECLARE}varying vec3 vTreePos;`,
+${KOE_WIND_DECLARE}varying vec3 vTreePos;
+varying vec3 vKoeFNrm; // 花域横向坐标重建用（原始 normal attribute——深度材质同名同值）`,
     );
     shader.vertexShader = replaceOnce(
       shader.vertexShader,
       '#include <begin_vertex>',
       `#include <begin_vertex>
 vTreePos = position;
+vKoeFNrm = normal;
 ${KOE_WIND}`,
     );
     shader.fragmentShader = replaceOnce(
@@ -826,6 +957,7 @@ ${KOE_WIND}`,
       '#include <common>',
       `#include <common>
 varying vec3 vTreePos;
+varying vec3 vKoeFNrm;
 ${FACILITY_GLSL_NOISE}
 ${KOE_FLOWER_ALPHA}`,
     );
@@ -858,10 +990,12 @@ ${barkRoughness}`,
 /**
  * 叶影裁切深度材质（customDepthMaterial 用）：koeDepthAlpha 三分支（叶卡 SDF / 花
  * 卡 alpha / 皮果实体守卫）+ alphaTest 0.5。level 分档（SDF 单一来源分档——档间
- * 表面/影裁切叶形一致）：Mid = High SDF（同源全形含两级窗列 + 锯齿——档间剪影
- * 一致）；Low = KOE_LEAF_SDF_LOW（表面/影档内一致——去窗列版）。**深度片元不挂
- * 噪声库**——SDF/花簇零 facVnoise 引用（两级窗列/锯齿载波/花簇格全 ALU inline
- * sin-hash；SDF 内引入噪声即编译暴雷——保护性约束）。
+ * 表面/影裁切叶形一致）：Mid = KOE_LEAF_SDF_MID（羽片带版——011 修复轮，与叶表面
+ * Mid 同源）；Low = KOE_LEAF_SDF_LOW（表面/影档内一致——去窗列版）。**深度片元不
+ * 挂噪声库**——SDF/花簇零 facVnoise 引用（两级窗列/锯齿载波/花簇梳全 ALU inline
+ * sin-hash；SDF 内引入噪声即编译暴雷——保护性约束）。花域横向坐标重建与表面同式
+ * 同名（vTreePos = position（depth 无风动）/ vKoeFNrm = 原始 normal——Color/Depth
+ * 裁切语义一致；normal attribute 由 three 顶点前缀无条件声明，depth 材质可用）。
  * 组 0 守卫：皮/果域（aLeafRand 恒 0 且 v≥4.5 域判据）走实心分支，防叶形 SDF 在
  * 圆柱/八面体 uv 域上误裁出洞（platanus 恒等 attribute 实心守卫先例 + uv 域路由）。
  * 风动位移不进 depth pass（静态影取舍，沿先例）；影 pass 侧向由 shadowMap 按主材
@@ -874,26 +1008,33 @@ export function createKoelreuteriaLeafDepthMaterial(level: ProceduralLevel = 'hi
     alphaTest: 0.5,
   });
   material.defines = { USE_UV: '' }; // SDF 域 = 叶卡/花卡 uv
-  const leafSdf = level === 'low' ? KOE_LEAF_SDF_LOW : KOE_LEAF_SDF; // Mid 深度 = High SDF（同源全形含两级窗列 + 锯齿）
+  // SDF 分档与叶表面同步（表面/影裁切档内一致）：Mid = SDF_MID 羽片带版 / Low = SDF_LOW
+  const leafSdf = level === 'low' ? KOE_LEAF_SDF_LOW : level === 'mid' ? KOE_LEAF_SDF_MID : KOE_LEAF_SDF;
   material.onBeforeCompile = (shader) => {
     shader.vertexShader = replaceOnce(
       shader.vertexShader,
       '#include <common>',
       `#include <common>
 attribute float aLeafRand;
-varying float vLeafRand;`,
+varying float vLeafRand;
+varying vec3 vTreePos; // 花域横向坐标重建用（= position——depth 无风动，与表面风前捕获同值）
+varying vec3 vKoeFNrm; // 原始 normal attribute（与表面材质同名同值——花卡 SDF 单一来源前提）`,
     );
     shader.vertexShader = replaceOnce(
       shader.vertexShader,
       '#include <begin_vertex>',
       `#include <begin_vertex>
-vLeafRand = aLeafRand;`,
+vLeafRand = aLeafRand;
+vTreePos = position;
+vKoeFNrm = normal;`,
     );
     shader.fragmentShader = replaceOnce(
       shader.fragmentShader,
       '#include <common>',
       `#include <common>
 varying float vLeafRand;
+varying vec3 vTreePos;
+varying vec3 vKoeFNrm;
 ${leafSdf}
 ${KOE_FLOWER_ALPHA}
 ${KOE_DEPTH_ALPHA}`,
