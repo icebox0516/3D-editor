@@ -22,6 +22,7 @@
 | 白蜡树 fraxinus | `asset_tree_fraxinus` | 011.10 | `fraxinus-reference.md` | 一回羽状对生严格变体 + decussate 对生挂点 + 匙形翅果帘幕账目 |
 | 女贞 ligustrum | `asset_tree_ligustrum` | 011.11 | `ligustrum-reference.md` | 常绿第二例（沿樟口径）；对生单叶挂点首例 + 肾形核果满冠下垂账目 + 树皮第 12 语言 |
 | 垂柳 salix | `asset_tree_salix` | 011.12 | `salix-reference.md` | 垂枝形态域首例（契约应力位①档实证）；狭披针细叶 + 喷泉垂帘 + 树皮第 13 语言 |
+| 东京樱花 yedoensis（花木族首成员——观花语言轴见 `flowering.md`） | `asset_tree_yedoensis` | 013.1 | `yedoensis-reference.md` | BroadleafShapeProfile 第十四实例化（Family 复用裁定首例——观花 = 资产侧语言位）；花先叶双卡几何分源首例 + 花簇卡满壳 SDF + 树皮第 18 语言 |
 
 ## 叶形 SDF 谱系（单叶系）
 
@@ -34,6 +35,7 @@
 - 菱状卵形（sin 包络 × 指数直边收窄 + 尾尖 ramp + 心形凹口弱表达）→ triadica
 - 卵形-卵状披针全缘零载波 · 近零脉（樟全缘路径简化版：无腺窝无离基三出、先端变指数域放宽）→ ligustrum
 - 狭披针-线状披针（窄域极端长宽比 8–15 + 先端长渐尖变指数上探 + 高频细齿小幅值载波〔「齿极细密近全缘观感」= zelkova 单频法频率上探 13 齿〕+ 近零侧脉）→ salix
+- 卵形-倒卵形变奏 + **尖锐重锯齿两级载波**（主齿 56.55 + 副齿 131.9 相位错开 1.7——zelkova 单频法两级扩展；齿端腺体近景不承重）+ 两面色差 + 透射 0.33 + 侧脉 ≈2π·8.5 对 → yedoensis（观花成员叶卡——foliage 满冠 + default 零星叶同域 v∈[6,7)）
 
 ## 复叶谱系（1 卡承载整枚复叶）
 
@@ -75,6 +77,7 @@
 - 灰褐浅-中纵裂 + 幼干近光滑 + 皮孔小不明显 → fraxinus（第 11 语言）
 - 灰褐基 + 细窄纵脊浅沟**低浮雕** + 干面细纹亮线 → ligustrum（第 12 语言）
 - 暗灰黑（全家族最暗基）+ **波状不规则**纵沟脊 + 沟深 + 脊浅褐 vs 沟近黑**双色强对比系统**（vs 先例单色系）+ 横椭圆修剪残桩 → salix（第 13 语言）
+- 灰–灰褐基（#88867f）+ **横向皮孔纹带**（18×64 格 u 拉长 ×4.2 微斜 0.30——vs koe 第 7 点状麻点横纹带状差分）+ 光泽档（roughness 0.60）+ 干侧显纹 62% 衰减门控 → yedoensis（第 18 语言——NC State "glossy bark with prominent horizontal lenticels" 承重）
 
 ## 花果器官（零 rng 确定性账目法）
 

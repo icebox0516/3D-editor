@@ -142,6 +142,17 @@ export interface ProceduralAssetMeta extends AssetCommonMeta {
    * docs/procedural-assets/metadata-taxonomy.md presets 字段节。
    */
   presets: readonly AssetColorPresetMeta[];
+  /**
+   * 几何随卡分化声明（T013.1，D44 #3 前提例外——**结构级变体资产位**）：true = 本资产
+   * build 按 preset 产出**不同几何**（preset 进几何路由——先例 yedoensis：default 花壳
+   * 卡人口 / foliage 绿叶满冠卡人口），「色不进几何」前提对该资产不成立。消费方 =
+   * ProceduralSourceCache 跨卡共享层（声明时 sharedKey 含 preset 段——同槽同档跨卡
+   * 不共享 geometry/customDepthMaterial）；Renderer resolvePoolKey 池键本就含卡段，
+   * 无需消费。缺省（未声明）= 色不进几何，D44 #3 跨卡共享语义逐位不变（色不变几何
+   * 树现状零回退）。声明位惯例 = 注册表 meta 单一真相源（Renderer declaredPresetOf
+   * 同构——缓存不猜）。
+   */
+  presetSplitsGeometry?: boolean;
   /** 尺寸声明（可选；通用维度语义与数值纪律见 ProceduralProfile） */
   proceduralProfile?: ProceduralProfile;
 }

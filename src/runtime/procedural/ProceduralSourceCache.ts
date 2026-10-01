@@ -13,7 +13,10 @@
  *      level」跨色卡共享单份——模块内 shared 登记表 + 引用计数，后到色卡条目新建的
  *      冗余几何/深度即时 dispose（切卡不重建几何；build 侧契约窄化正文见 types.ts
  *      「程序化构建函数」段；preset 进键分桶 = resolveEntry/sourceKeyOf 第三参，
- *      色卡位语义 D44 #1——同场景同树不同卡必须并存）。
+ *      色卡位语义 D44 #1——同场景同树不同卡必须并存。**T013.1 例外**：meta 声明
+ *      presetSplitsGeometry 的结构级变体资产（几何随卡分化——yedoensis 首例）共享键
+ *      含 preset 段，跨卡零共享——D44 #3「色不进几何」前提对该类资产不成立，判据
+ *      走注册表 meta 显式声明、缓存不猜）。
  *      槽路由（D19）：资产 meta 声明 shapeFamily 时，load 的 seed 形参 = **对象 seed**
  *      （asset.seed，仅供内部路由定 sourceKey，seed 缺省按 0 参与路由——确定性回退），
  *      slot = shapeSlotOf(seed, size)；**构建时一律以 morphSeed 调用**
@@ -57,7 +60,9 @@ export interface ProceduralSourceLoadParams {
 
 /** 跨色卡共享登记行（D44 #3）：geometry + customDepthMaterial 单份 + 引用计数。
  *  共享键 = 条目键去掉 preset 段（「无卡 sourceKey::level」；无 shapeFamily 分支
- *  键不含卡段——共享键 = 条目键，引用计数退化为 1 进 1 出，行为与共享层落地前等价）。 */
+ *  键不含卡段——共享键 = 条目键，引用计数退化为 1 进 1 出，行为与共享层落地前等价；
+ *  T013.1 presetSplitsGeometry 声明资产共享键含卡段——同样退化为 1 进 1 出，跨卡
+ *  各自一行互不共享）。 */
 interface SharedSourceResource {
   geometry: InstanceSource['geometry'];
   customDepthMaterial: InstanceSource['customDepthMaterial'];
@@ -92,9 +97,17 @@ export class ProceduralSourceCache {
     const family = routeMeta?.shapeFamily;
     if (family) {
       const slot = shapeSlotOf(params?.seed ?? 0, family.size);
+      const key = `${sourceKeyOf(assetId, slot, params?.preset)}::${level}`;
       return {
-        key: `${sourceKeyOf(assetId, slot, params?.preset)}::${level}`,
-        sharedKey: `${sourceKeyOf(assetId, slot)}::${level}`,
+        key,
+        // T013.1 结构级变体（meta.presetSplitsGeometry——主代理裁定）：几何随卡分化的
+        // 资产 sharedKey 含 preset 段（逐卡一行登记、引用计数退化为 1 进 1 出——跨卡
+        // 零共享；后到卡 build 交付自持不再被共享行错配 dispose）。未声明 = 剥离卡段
+        // 的 D44 #3 共享键（色不变几何树现状逐位不变）
+        sharedKey:
+          routeMeta?.presetSplitsGeometry === true
+            ? key
+            : `${sourceKeyOf(assetId, slot)}::${level}`,
         slot,
         level,
         levelKeyed: true,

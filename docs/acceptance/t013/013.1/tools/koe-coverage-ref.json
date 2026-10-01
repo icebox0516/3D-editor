@@ -1,0 +1,16 @@
+{
+  "frame": "1920x1080",
+  "treeSilhouette": {
+    "pixels": 38562,
+    "bbox": {
+      "minX": 806,
+      "minY": 382,
+      "maxX": 1130,
+      "maxY": 773
+    },
+    "selfBoxPct": 30.3
+  },
+  "flowerPct": 66.5,
+  "greenPct": 27.6,
+  "branchPct": 5.9
+}

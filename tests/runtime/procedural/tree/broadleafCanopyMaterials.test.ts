@@ -4,7 +4,7 @@
  *
  * 覆盖（零 GPU——假 shader 注入提取 onBeforeCompile 产物 GLSL 逐数对账，无需真实编译）：
  * - 两材质成套：工厂按 assetId 交付 [干柱, 冠卡] + 深度三材质（恰 2 组契约对齐）；
- *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；18 树种全覆盖
+ *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；19 树种全覆盖（T013.1 起花木族首例 yedoensis——快颤两档取花档转录，见 windOf yedoensis 分支）
  *   （T012.1 起 conifer 首例 cedrus——三成分风动的 sway 槽 = 成分① tier 退化映射，见
  *   物种行注释；T012.2 起 conifer 转正例 metasequoia / T012.3 第三例 juniperus / T012.4
  *   第四例 bungeana / T012.6 第五例 kaizuka——两成分直录两槽，无退化映射）；
@@ -19,7 +19,7 @@
  *   aSeed=0 相位数值直接复核）；冠色 / 皮色对账树种材质构造色；
  * - 深度材质轮廓-only（§七末段）：alphaTest 0 / 无 SDF / 无噪声采样 / 无 discard；
  *   aBend 风摆进深度顶点且与主渲染同常数（objectNormal 微扑不进——深度链无该变量）；
- * - customProgramCacheKey 18 树种 × 3 角色两两互异。
+ * - customProgramCacheKey 19 树种 × 3 角色两两互异。
  * - 色卡 preset + uTime 注入（T024.1，D44 #1/#3——「冠变干不变」推广到远景表示）：
  *   ginkgo autumn 冠色覆写生效（与 ginkgoMaterials 秋卡基调同源同值 #d4b737；干柱色不
  *   随卡；键与注入 GLSL 零变化——program 不增）；**T024.2 批一新增 platanus/koelreuteria/
@@ -57,6 +57,7 @@ import { createMetasequoiaNeedleMaterial, createMetasequoiaBarkMaterial } from '
 import { createJuniperusNeedleMaterial, createJuniperusBarkMaterial } from '../../../../src/runtime/procedural/tree/juniperus/juniperusMaterials';
 import { createBungeanaNeedleMaterial, createBungeanaBarkMaterial } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaMaterials';
 import { createKaizukaNeedleMaterial, createKaizukaBarkMaterial } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaMaterials';
+import { createYedoensisCanopyMaterial, createYedoensisBarkMaterial } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisMaterials';
 // T012.6 龙柏色锚（conifer 第五例——3a 先锁色）：三处同源锁的 profile 针色组源
 //（物种表 kaizuka 行与材质工厂已随 3c 合并阶段接线并入上两组——本 import 为色锚中点重算源）
 import { KAIZUKA_SLOT0_PROFILE } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
@@ -104,6 +105,7 @@ const SPECIES_LEAF: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_juniperus: createJuniperusNeedleMaterial, // T012.3 conifer 第三例（两成分风动——sway 槽 = 成分① tier〔jnpTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例）
   asset_tree_bungeana: createBungeanaNeedleMaterial, // T012.4 conifer 第四例（两成分风动——sway 槽 = 成分① tier〔bngTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例）
   asset_tree_kaizuka: createKaizukaNeedleMaterial, // T012.6 conifer 第五例（两成分风动——sway 槽 = 成分① tier〔kzkTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例——轻轨试点首例）
+  asset_tree_yedoensis: createYedoensisCanopyMaterial, // T013.1 花木族首例（快颤两档 uv.y 域路由——flutter 槽 = 花档 tier〔yedoensis 分支 mix 第一参数〕，canopy 单式转录位；冠色 = default 花卡构造色——花木族卡相语义）
 };
 
 const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
@@ -125,6 +127,7 @@ const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_juniperus: createJuniperusBarkMaterial,
   asset_tree_bungeana: createBungeanaBarkMaterial,
   asset_tree_kaizuka: createKaizukaBarkMaterial,
+  asset_tree_yedoensis: createYedoensisBarkMaterial,
 };
 
 // ── 注入 GLSL 数值提取器（species 与 canopy 同式——逐数对账的解析面）──
@@ -153,10 +156,30 @@ function windOf(glsl: string): Record<string, number> {
     swayFreq: num1(/(?:Sway|Tier) = \w+WindH \* \w+WindH \* [\d.]+ \* sin\(uTime \* ([\d.]+)/, glsl, 'sway 频率'),
     flutterK: num1(/FlutterPhase = fract\(sin\(\(aSeed \+ aLeafRand\) \* ([\d.]+)/, glsl, 'flutterPhase K'),
     flutterC: num1(/FlutterPhase = fract\(sin\(\(aSeed \+ aLeafRand\) \* [\d.]+ \+ ([\d.]+)\)/, glsl, 'flutterPhase C'),
-    flutterAmp: num1(/Flutter = aBend \* ([\d.]+)/, glsl, 'flutter 幅度'),
-    flutterF0: num1(/Flutter = aBend \* [\d.]+ \* sin\(uTime \* \(?([\d.]+)/, glsl, 'flutter 频率基值'),
-    flutterFSpan: spanOf(glsl),
+    flutterAmp: flutterAmpOf(glsl),
+    flutterF0: flutterFreqOf(glsl).base,
+    flutterFSpan: flutterFreqOf(glsl).span,
   };
+}
+
+/** 快颤幅度提取（T013.1 yedoensis 分支泛化——沿 cedrus conifer 分支先例）：字面量
+ *  形态（aBend · 数字）直取；yedoensis 两档 mix 形态（aBend · 变量）取**花档**
+ *  （tier 0 = mix 第一参数——canopy 单式转录位，物种行注释记档：叶档差 ≤2.5mm
+ *  观距不可辨的取舍） */
+function flutterAmpOf(glsl: string): number {
+  const lit = /Flutter = aBend \* ([\d.]+)/.exec(glsl);
+  if (lit) return Number(lit[1]!);
+  return num1(/FlutterAmp = mix\(([\d.]+), [\d.]+, \w+CardTier\)/, glsl, 'flutter 幅度（yedoensis 两档花档）');
+}
+
+/** 快颤频率基值/跨度提取（T013.1 yedoensis 分支泛化）：字面量形态直取（span 缺失 =
+ *  0 常频率）；yedoensis 两档 mix 形态取花档（第一参数 = base + span·phase） */
+function flutterFreqOf(glsl: string): { base: number; span: number } {
+  const lit = /Flutter = aBend \* [\d.]+ \* sin\(uTime \* \(?([\d.]+)/.exec(glsl);
+  if (lit) return { base: Number(lit[1]!), span: spanOf(glsl) };
+  const two = /FlutterW = mix\(([\d.]+) \+ ([\d.]+) \* \w+FlutterPhase, [\d.]+ \+ [\d.]+ \* \w+FlutterPhase, \w+CardTier\)/.exec(glsl);
+  if (two) return { base: Number(two[1]!), span: Number(two[2]!) };
+  throw new Error('注入 GLSL 缺少 flutter 频率（含 yedoensis 两档分支）');
 }
 
 /** 快颤频率跨度：span 项（相位调频系数）缺失 = 常频率形态（cedrus——canopy 表 span 0 对账） */
@@ -188,7 +211,7 @@ function hueOf(source: string, label: string): { cold: number[]; warm: number[];
 
 describe('两材质成套', () => {
   it('工厂按 assetId 交付干柱 + 冠卡 + 深度；干柱 FrontSide / 冠卡 DoubleSide；materials 元组与组序对齐；未知 assetId 即抛', () => {
-    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(18);
+    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(19);
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
       expect(set.materials, `${id} 应两材质成套`).toHaveLength(2);
@@ -200,11 +223,11 @@ describe('两材质成套', () => {
     expect(() => createBroadleafCanopyMaterials('asset_unknown')).toThrow(/无此树种接入/);
   });
 
-  it('材质表与几何面接入表同 18 树种同序（assetId 粒度派生对齐）', () => {
+  it('材质表与几何面接入表同 19 树种同序（assetId 粒度派生对齐）', () => {
     expect([...BROADLEAF_CANOPY_MATERIAL_ASSET_IDS]).toEqual([...BROADLEAF_CANOPY_ASSET_IDS]);
   });
 
-  it('customProgramCacheKey 18 树种 × 3 角色两两互异', () => {
+  it('customProgramCacheKey 19 树种 × 3 角色两两互异', () => {
     const keys = new Set<string>();
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
@@ -214,7 +237,7 @@ describe('两材质成套', () => {
         keys.add(key);
       }
     }
-    expect(keys.size).toBe(54);
+    expect(keys.size).toBe(57);
   });
 });
 
@@ -265,7 +288,7 @@ describe('风动消费', () => {
 // ── 风相位一致 drift-lock（§6.3 断言面：canopy 参数表 ↔ species 材质真实注入 GLSL 逐数对账）──
 
 describe('风相位一致 drift-lock（与高中低档同公式同常数）', () => {
-  it('18 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射）', () => {
+  it('19 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const speciesWind = windOf(inject(SPECIES_LEAF[id]!()).vertexShader);
       const canopyWind = windOf(inject(createBroadleafCanopyMaterials(id).cardMaterial).vertexShader);
@@ -327,7 +350,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
     }
   });
 
-  it('18 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例）', () => {
+  it('19 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const table = BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!;
       const set = createBroadleafCanopyMaterials(id);
@@ -337,7 +360,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
       expect(set.trunkMaterial.color.getHex(), `${id} 表皮色一致`).toBe(table.trunkColor);
     }
     const crowns = BROADLEAF_CANOPY_MATERIAL_ASSET_IDS.map((id) => BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!.crownColor);
-    expect(new Set(crowns).size, '18 树种冠色应两两互异（中距色块横向可辨）').toBe(18);
+    expect(new Set(crowns).size, '19 树种冠色应两两互异（中距色块横向可辨）').toBe(19);
   });
 });
 
@@ -477,6 +500,17 @@ describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_kaizuka']?.['default']?.crownColor, '覆写行 = profile 针色组严格中点（常绿构造中点式第四例）').toBe(midpoint);
     // 常绿单卡终态：无 autumn 行（四源无秋色语句阴性 +「四季常青」Verified——D44 #1/#7 不投机建卡）
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_kaizuka']?.['autumn']).toBeUndefined();
+  });
+
+  it('花木族首例色锚（T013.1 Step 3b 先锁冠色行 + Step 3c 物种表行回填收口——**双卡 default+foliage 两行，卡 = 季相语义非色相变体**）：default = 0xf0e8ec（花期满树繁花白粉晕——Spec §5.1 三源 Verified + 照片双问；三处同源之一：canopy 覆写行 ↔ meta presets swatch #f0e8ec ↔ yedoensisMaterials YEDOENSIS_FLOWER_CARD_COLOR〔3b 已同值交付〕；覆写值 = 物种表 crownColor 同值——**本资产物种表值 = default 花卡构造色**〔花先叶开放，default 即花期相——vs 族内「= 叶材质构造色」惯例的记档偏离；undefined-preset（散布恒 default 卡）兜底位 = 花相白〕，default 命中与未命中行为逐位一致——沿五先例）/ foliage = 0x6fa24a（花后亮绿——Spec §5.3 NC "Bright green" + 嫩枝绿；与 YEDOENSIS_LEAF_CARD_COLOR 同源同值 = createYedoensisCanopyMaterial〈high, foliage〉构造色——远景所见即所得 drift-lock）；无 autumn 行（黑核果 0.7–1cm 信号弱不建模——花果账目三判据，归 Constraints）', () => {
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_yedoensis']?.['default']?.crownColor).toBe(0xf0e8ec);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_yedoensis']?.['default']?.crownColor).toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_yedoensis']!.crownColor); // 物种表 = default 花卡构造色（undefined-preset 兜底 = 花相白）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_yedoensis']?.['foliage']?.crownColor).toBe(0x6fa24a);
+    // foliage 远近基调同源 drift-lock（叶卡构造色 ↔ canopy 覆写行——同 metasequoia autumn 双卡先例）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_yedoensis']?.['foliage']?.crownColor).toBe(createYedoensisCanopyMaterial('high', 'foliage').color.getHex());
+    expect(createBroadleafCanopyMaterials('asset_tree_yedoensis', 'foliage').cardMaterial.color.getHex(), 'foliage 覆写生效').toBe(0x6fa24a);
+    expect(createBroadleafCanopyMaterials('asset_tree_yedoensis', 'foliage').trunkMaterial.color.getHex(), '干柱色不随卡（冠变干不变——两卡干/骨架/皮同渲）').toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_yedoensis']!.trunkColor);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_yedoensis']?.['autumn']).toBeUndefined(); // 无秋色卡（果不建模 Constraints——非季相卡位）
   });
 
   it('uTime 注入：提供时三材质（干柱/冠卡/深度程序）同引用；缺省自建——套内三材质同源、两套之间互相独立', () => {

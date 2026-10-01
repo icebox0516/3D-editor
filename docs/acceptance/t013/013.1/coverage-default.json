@@ -1,0 +1,17 @@
+{
+  "frame": "1920x1080",
+  "treeSilhouette": {
+    "pixels": 38870,
+    "bbox": {
+      "minX": 698,
+      "minY": 416,
+      "maxX": 1152,
+      "maxY": 767
+    },
+    "selfBoxPct": 24.3
+  },
+  "flowerPct": 88,
+  "greenPct": 1.1,
+  "branchPct": 10.9,
+  "note": "T013.1 视觉校准轮 1 复拍（2026-10-01 Step 4）——shellSurvivalFloor 0.95→0.98 / slot-0 crownCenterRatio 0.54→0.50 / slot-0 leaderLengthRatio 0.46→0.42 / canopyDensity 0.92→0.90；花 88.0 ∈ YEDOENSIS_M25_WHITE_COVERAGE_BAND [0.75,0.90] 带内、三分账 88.0/1.1/10.9 全带维持（[80,90]/[0,5]/[10,15]）；3c 首轮 87.9/1.3/10.8（selfBox 23.7）为校准前历史记档，见 README 校准轮 1 节"
+}

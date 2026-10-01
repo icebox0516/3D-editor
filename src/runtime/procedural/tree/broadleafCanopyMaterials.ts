@@ -340,6 +340,26 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     trunkColor: 0x595955,
     variation: { hueCold: [0.97, 1.0, 1.02], hueWarm: [1.04, 1.03, 0.95], hueK: 6.113, hueC: 0.19, lumaBase: 0.92, lumaSpan: 0.16, lumaK: 4.127, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 9.317, transC: 0.43, transColor: [0.48, 0.74, 0.44], transPeak: 0.26 },
   },
+  // 花木族首例行（T013.1 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿 metasequoia「3a/3b 先锁色、物种表行 3c 落地回填」
+  // 先例）：**快颤两档取花档**——yedoensis 材质快颤经 uv.y 域路由两档（花簇卡高频低幅
+  // 0.0045 / 17+10·phase vs 叶卡 0.007 / 12+6·phase），canopy 卡无 uv.y 两档路由、单式
+  // 取 default 卡相（花壳冠）花档常数转录（叶档差 ≤2.5mm / ≤5 rad/s 在 canopy 观距
+  // 不可辨——记档取舍；drift-lock 提取器 yedoensis 分支同槽位）；缓摆/相位逐数直录
+  // YED_WIND（hash 101.317/6.1 + 75.431/8.2 与先例相位流去相关；高度锚 0.1080 =
+  // 1/9.2584 实测锚定——3c 实测同步回调，本行随材质现值 drift-lock）。冠色
+  // 0xf0e8ec = **default 卡（花期花壳）构造色**
+  // YEDOENSIS_FLOWER_CARD_COLOR——本资产 default ≠ 绿叶（花木族卡相语义），物种表值 =
+  // undefined-preset（散布恒 default 卡）兜底位 = 花相白（vs 族内「= 叶材质构造色」
+  // 惯例的偏离记档：花先叶开放，default 即花期相）；皮色 0x88867f = 第 18 皮语言灰–
+  // 灰褐基（createYedoensisBarkMaterial 构造色）；variation = 叶域转录（yedLHue/
+  // yedLLuma/yedTransVar/透射首匹配叶域——花域绝对赋值无变奏式，变奏面唯一来源）。
+  asset_tree_yedoensis: {
+    wind: { heightScale: 0.1080, swayPhaseK: 101.317, swayPhaseC: 6.1, swayAmplitude: 0.042, swayFrequency: 1.15, flutterPhaseK: 75.431, flutterPhaseC: 8.2, flutterAmplitude: 0.0045, flutterFrequencyBase: 17, flutterFrequencySpan: 10 },
+    crownColor: 0xf0e8ec,
+    trunkColor: 0x88867f,
+    variation: { hueCold: [0.95, 1.0, 1.04], hueWarm: [1.06, 1.04, 0.9], hueK: 6.713, hueC: 0.23, lumaBase: 0.92, lumaSpan: 0.16, lumaK: 4.317, lumaC: 0.47, transBase: 0.55, transSpan: 0.45, transK: 7.813, transC: 0.51, transColor: [0.62, 0.94, 0.36], transPeak: 0.33 },
+  },
 };
 
 /** canopy 材质可用树种 assetId 清单（与几何面接入表同序；接线 / 测试枚举面） */
@@ -564,6 +584,29 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // swatch #406d46 ↔ kaizukaMaterials 绳卡构造色 0x406d46〔3b 已同值交付〕
       // ↔ 本行，T024 纪律）。
       crownColor: 0x406d46,
+    },
+  },
+  asset_tree_yedoensis: {
+    default: {
+      // 东京樱花 default 冠卡（T013.1 Step 3b——**花木族首成员：双卡 = 卡相季语义非
+      // 色相变体**，default = 花期满树繁花相）：冠色 0xf0e8ec **白粉晕**（Spec §5.1
+      // 花色锚——「白主调–淡粉端，不入纯粉/深粉」三源 Verified + 照片双问「白带极
+      // 淡粉晕、蕾淡粉」；hue ≈330°、饱和 ≈11%、亮度 ≈232——远冠 = 白粉晕花壳
+      // 色块 vs 阔叶 13 员绿冠谱独有）。**三处同源**之一（yedoensisMaterials
+      // YEDOENSIS_FLOWER_CARD_COLOR 0xf0e8ec〔3b 已同值交付〕↔ 本行 ↔ meta
+      // presets swatch〔3a——合并对账项〕，T024 纪律）；**物种表行（风动/变奏/
+      // 干柱色转录）随 3c 合并阶段回填**——沿 metasequoia「3a 先锁色、物种表行
+      // 落地回填」先例。
+      crownColor: 0xf0e8ec,
+    },
+    foliage: {
+      // 东京樱花 foliage 冠卡（花后绿叶相——花先叶开放的镜像卡：花期即身份季
+      // default = 散布主用例〔散布链恒 default 契约缺口归族门〕，foliage = 花后
+      // 观感卡）：冠色 0x6fa24a **亮绿**（Spec §5.3 花后新叶「绿色域亮绿带」+
+      // NC "Bright green leaves" Verified——亮度链：银杏 #8ab45d > **东京樱花**
+      // > 国槐 #568a3e）。与 yedoensisMaterials YEDOENSIS_LEAF_CARD_COLOR
+      // **同源同值**（叶卡基色 ↔ 本行 ↔ meta swatch〔3a〕——三处同源之二）。
+      crownColor: 0x6fa24a,
     },
   },
 };

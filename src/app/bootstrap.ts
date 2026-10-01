@@ -138,6 +138,8 @@ import { createBungeanaHandle } from '../runtime/procedural/tree/bungeana/bungea
 import type { BungeanaHandle } from '../runtime/procedural/tree/bungeana/bungeanaStage';
 import { createKaizukaHandle } from '../runtime/procedural/tree/kaizuka/kaizukaStage';
 import type { KaizukaHandle } from '../runtime/procedural/tree/kaizuka/kaizukaStage';
+import { createYedoensisHandle } from '../runtime/procedural/tree/yedoensis/yedoensisStage';
+import type { YedoensisHandle } from '../runtime/procedural/tree/yedoensis/yedoensisStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -542,6 +544,7 @@ declare global {
     __juniperus?: JuniperusHandle;
     __bungeana?: BungeanaHandle;
     __kaizuka?: KaizukaHandle;
+    __yedoensis?: YedoensisHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1413,6 +1416,23 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__kaizuka = kaizuka;
   }
+  // T013.1 DEV 出图面：window.__yedoensis（东京樱花 slot-0 锚点树直挂渲染场景——
+  // 花木族首成员·花卡语言首证：独立 group 挂 scene 兄弟组不参与拾取；mount(preset)
+  // 双卡单树〔几何随卡分源〕/ mountCards 双卡并排〔Step 4 双卡验收载体〕/ mountSlots
+  // 8 槽批量 / mountLevels 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证
+  // 与档位生成验证〔樱花 9.3m 级——视心 6.0 实数版，见 yedoensisStage 模块头「树高
+  // 参考」〕。实现全在 runtime/procedural/tree/yedoensis/yedoensisStage——组合根只
+  // 装配，dispose 只摘自己的实例）。
+  let yedoensis: YedoensisHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    yedoensis = createYedoensisHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__yedoensis = yedoensis;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1756,6 +1776,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (kaizuka && typeof window !== 'undefined' && window.__kaizuka === kaizuka) {
         kaizuka.dispose();
         delete window.__kaizuka;
+      }
+      // T013.1 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (yedoensis && typeof window !== 'undefined' && window.__yedoensis === yedoensis) {
+        yedoensis.dispose();
+        delete window.__yedoensis;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

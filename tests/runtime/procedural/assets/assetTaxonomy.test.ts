@@ -4,7 +4,7 @@
  * 覆盖：
  * - 枚举值域约束：全部收割 meta 的 taxonomy.category ∈ ASSET_TAXONOMY_CATEGORIES、
  *   family（如有）∈ ASSET_TAXONOMY_FAMILIES——锁「所有程序化资产 meta 满足新枚举约束」；
- * - 37 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
+ * - 38 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
  *   约束，双闸——忘声明过不了 typecheck，声明了不登表过不了本测试）；
  * - family ↔ 大类配对约束（broadleaf/conifer/shrub → plant；三个设施细分 → facility）；
  * - proceduralProfile 数值纪律：min ≤ max、正数、有限；实测包围盒落带（细模档、
@@ -31,7 +31,7 @@ import { collectProceduralAssetMetas, getProceduralBuild } from '../../../../src
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
 import * as THREE from 'three';
 
-/** 37 资产归类映射表（整表锁——值域依据与 GLB 侧映射见 docs/procedural-assets/metadata-taxonomy.md；T022 删 v1 四低模植物 flower/shrub/oak/pine 后 23→19；T012.1 雪松 conifer 首例 19→20；T012.2 水杉 conifer 转正例 20→21；T012.3 圆柏 conifer 第三例 21→22〔conifer 计数 2→3，main 线〕；T012.4 白皮松 conifer 第四例 22→23〔conifer 计数 3→4，main 线〕；T025.1 批 A 交通静态六件 20→26、T025.2 批 B 休憩四件 26→30、T025.3 批 C 设备三件 30→33〔设施批，批次线自雪松分叉〕；两线合并 23∪33 = 36；T012.6 龙柏 conifer 第五例 36→37〔conifer 计数 4→5，main 线〕） */
+/** 38 资产归类映射表（整表锁——值域依据与 GLB 侧映射见 docs/procedural-assets/metadata-taxonomy.md；T022 删 v1 四低模植物 flower/shrub/oak/pine 后 23→19；T012.1 雪松 conifer 首例 19→20；T012.2 水杉 conifer 转正例 20→21；T012.3 圆柏 conifer 第三例 21→22〔conifer 计数 2→3，main 线〕；T012.4 白皮松 conifer 第四例 22→23〔conifer 计数 3→4，main 线〕；T025.1 批 A 交通静态六件 20→26、T025.2 批 B 休憩四件 26→30、T025.3 批 C 设备三件 30→33〔设施批，批次线自雪松分叉〕；两线合并 23∪33 = 36；T012.6 龙柏 conifer 第五例 36→37〔conifer 计数 4→5，main 线〕；T013.1 东京樱花 broadleaf 第十四例 37→38〔broadleaf 计数 13→14，main 线〕） */
 const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; family?: AssetTaxonomyFamily }> = {
   asset_tree_3a: { category: 'plant', family: 'broadleaf' },
   asset_tree_celtis: { category: 'plant', family: 'broadleaf' }, // T011.1 朴树——阔叶家族第二实例
@@ -51,6 +51,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_tree_juniperus: { category: 'plant', family: 'conifer' }, // T012.3 圆柏——**针叶家族第三实例/定稿态增量消费例 + 鳞叶首例**（族 2→3：柏科刺柏属常绿裸子乔木按家族形态域归 conifer——高度域连续散生挂点〔层位退化消费〕+ 绳状鳞卡第 3 叶语言 + 刺叶 minority 双叶型并存〔族内首例〕+ 柱/卵双冠轮廓 + 浆果双熟度账目，契约定稿态 80 位增量消费）
   asset_tree_bungeana: { category: 'plant', family: 'conifer' }, // T012.4 白皮松——**针叶家族第四实例/松属针束首例（定稿态增量消费第二例）**（族 3→4：松科松属常绿裸子乔木按家族形态域归 conifer——高度域连续散生挂点〔层位退化消费直承 012.3〕+ 三针束聚合卡第 4 叶语言〔束生短枝单律〕+ 开张卵圆→伞形平顶冠谱系〔exp<1 新端型首用〕+ 双态两年熟低量果账目 + 第 17 树皮语言白基调多色斑驳皮〔identity 级〕，契约定稿态 80 位增量消费）
   asset_tree_kaizuka: { category: 'plant', family: 'conifer' }, // T012.6 龙柏——**针叶家族第五实例/轻轨试点首例（定稿态增量消费第三例 + 螺旋方位律 identity 首例）**（族 4→5：柏科刺柏属常绿裸子乔木栽培变种按家族形态域归 conifer——高度域连续散生挂点〔散生第三例直承〕+ 螺旋方位律确定性缓转〔「常有扭转上升之势」零 rng〕+ 恒上举域枝角 + 全柱带冠包络恒定 + 绳状鳞卡第 3 语言首个同语言第二成员〔零新 SDF〕+ 刺叶卡残留端〔成株 ≥90% 鳞叶〕+ 浆果双熟度霜蓝账目，契约定稿态 80 位增量消费）
+  asset_tree_yedoensis: { category: 'plant', family: 'broadleaf' }, // T013.1 东京樱花——阔叶家族**第十四实例（花木族首成员·花卡语言首证）**（蔷薇科樱属落叶乔木按家族形态域归 broadleaf——观花为语言轴非形态域分类轴：Step 1 裁定 1 伞形开张杯状冠 ⊂ 阔叶参数域 + 花卡双卡分源 = 资产侧语言位，零契约级结构需求不另立形态域行；花先叶开放 + 满树繁花双形态卡 = D19.2/D44 结构级变体首例，记档见资产模块头）
   asset_signpost: { category: 'facility', family: 'road-facility' },
   asset_trashbin: { category: 'facility', family: 'public-facility' },
   asset_streetlamp: { category: 'facility', family: 'road-facility' },

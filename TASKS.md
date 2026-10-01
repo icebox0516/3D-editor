@@ -4,8 +4,8 @@
 
 ## Current
 
-- [ ] T013 花木族（**立项 2026-10-01**：D33 族分立预立位承接 + D34 候选池 §3 乔木型强 8 全验证；Family 判定立项倾向 = BroadleafShapeProfile 复用 + 观花语言资产侧〔归 013.1 Step 1 裁定确认留痕〕；观花身份轴 = 花器官语言 + 花季相 + 花色卡）→ [tasks/013-flowering-trees.md](tasks/013-flowering-trees.md)
-  - [ ] T013.1 东京樱花全链（in-progress 2026-10-01：花木族首成员——**花先叶开放 identity 典型度最高**〔满树繁花无叶相 = 卡体系/花账目/冠面密度首证最强测试面〕+ 花卡语言首证〔库内首个观花器官语言〕+ Family 判定确认成员；Step 0 done〔Spec @1.0 + 终审零修正〕；**Step 1–4 全链同会话连续执行至收口〔D47 2026-10-01〕**）→ [tasks/013.1-yedoensis.md](tasks/013.1-yedoensis.md)
+- [ ] T013 花木族（**立项 2026-10-01**：D33 族分立预立位承接 + D34 候选池 §3 乔木型强 8 全验证；Family 判定已确认 = BroadleafShapeProfile 复用 + 观花语言资产侧〔013.1 Step 1 裁定留痕〕；观花身份轴 = 花器官语言 + 花季相 + 花色卡）→ [tasks/013-flowering-trees.md](tasks/013-flowering-trees.md)
+  - [x] T013.1 东京樱花全链（**done 2026-10-02**：花木族首成员——Step 0–4 同会话全链〔D47 首例实践 + 配额中断一轮恢复〕+ 校准轮 1；花卡语言首证〔方案 A 平移不变花簇卡满壳 SDF〕+ Family 复用裁定确认 + 双卡几何分源首例〔default 花期/foliage 叶相——presetSplitsGeometry 缓存共享层机制〕+ 树皮第 18 语言〔横纹带+光泽〕+ M25 白覆盖 88.0% 带内；`precedents/flowering.md` 跨族索引首建；三门槛 311 文件/5205 全绿）→ [tasks/013.1-yedoensis.md](tasks/013.1-yedoensis.md)
 - [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)

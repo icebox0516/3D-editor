@@ -117,6 +117,8 @@ import { buildTriadicaGeometry } from './triadica/triadicaGeometry';
 import { TRIADICA_SHAPE_PROFILES } from './triadica/triadicaShapeProfile';
 import { buildZelkovaGeometry } from './zelkova/zelkovaGeometry';
 import { ZELKOVA_SHAPE_PROFILES } from './zelkova/zelkovaShapeProfile';
+import { buildYedoensisGeometry } from './yedoensis/yedoensisGeometry';
+import { YEDOENSIS_SHAPE_PROFILES } from './yedoensis/yedoensisShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -246,6 +248,16 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_kaizuka: {
     profiles: KAIZUKA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
     buildLow: (rng, p) => buildKaizukaGeometry(rng, p as unknown as ConiferShapeProfile, 'low'),
+  },
+  // 花木族首例行（T013.1 Step 3c——阔叶家族第十四实例，数据驱动接入同 13 阔叶先例，
+  // 算法体零改动、无 cast）：YEDOENSIS_SHAPE_PROFILES 即 BroadleafShapeProfile（Family
+  // 判定 broadleaf——Step 1 裁定：伞形开张杯状冠 ⊂ 阔叶参数域）；preset 固定 'default'
+  // ——簇位表 rng 恒等不随卡（骨架/簇位生成不读 preset），canopy 收割面（簇表/
+  // groundShift/干基半径）与卡无关；default = 散布链恒定卡相（provideSource 不携 preset
+  // → 冠色 undefined → 物种表 default 花相白——任务书待裁决位 4 契约缺口记档的非阻塞面）
+  asset_tree_yedoensis: {
+    profiles: YEDOENSIS_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildYedoensisGeometry(rng, p, 'low', 'default'),
   },
 };
 

@@ -2,7 +2,7 @@
  * tests/runtime/procedural/assets/assetColorPresets.test.ts —— 程序化资产色卡契约测试（T024.1，D44 #2 双钩之②）。
  *
  * 覆盖：
- * - 37 资产色卡声明整表锁定：新资产不登记映射 = 测试红（配合 presets 必填的编译
+ * - 38 资产色卡声明整表锁定：新资产不登记映射 = 测试红（配合 presets 必填的编译
  *   约束，双闸——忘声明过不了 typecheck，声明了不登表过不了本测试；assetTaxonomy
  *   式先例）；
  * - 卡 id 纪律：资产内唯一、default 卡必在且居首（DEFAULT_COLOR_PRESET_ID 单一真相源）；
@@ -24,7 +24,7 @@ import { DEFAULT_COLOR_PRESET_ID } from '../../../../src/domain/assets';
 import { collectProceduralAssetMetas } from '../../../../src/runtime/procedural/routes';
 import { BROADLEAF_CANOPY_CROWN_PRESETS } from '../../../../src/runtime/procedural/tree/broadleafCanopyMaterials';
 
-/** 35 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕；T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id） */
+/** 38 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕+ T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id；T013.1 加行 = 东京樱花双形态卡〔花木族首成员——'foliage' 入域：**形态语义卡**（几何分源）非纯色卡，卡域语法首例记档〕） */
 const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_3a: [DEFAULT_COLOR_PRESET_ID, 'autumn'], // T024.3 批二：秋·黄褐（Forestry England + Spec §6）
   asset_tree_celtis: [DEFAULT_COLOR_PRESET_ID, 'autumn'], // T024.3 批二：秋·黄（OSU + 温州照片——黄主相不入橙红）
@@ -44,6 +44,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_juniperus: [DEFAULT_COLOR_PRESET_ID], // T012.3 针叶族第三例：常绿 default 单卡（012.3 待裁决位 4——常绿无季相证据不建卡：三源无秋色语句阴性 + 深绿全年稳定；swatch #4a5d47 = needleColorSun/Shade 严格中点——cedrus 常绿构造中点式；meta ↔ juniperusMaterials 绳卡构造色 0x4a5d47 ↔ CROWN_PRESETS 三处同源〔3b 已同值交付〕）
   asset_tree_bungeana: [DEFAULT_COLOR_PRESET_ID], // T012.4 针叶族第四例：常绿 default 单卡（012.4 待裁决位 4——常绿无季相证据不建卡：三源无秋色语句阴性 + 深绿-中绿带黄绿/灰绿全年稳定；swatch #606d47 = needleColorSun/Shade 严格中点——常绿构造中点式第三例；meta ↔ bungeanaMaterials 束卡构造色 0x606d47 ↔ CROWN_PRESETS 三处同源〔3b 已同值交付对账一致〕）
   asset_tree_kaizuka: [DEFAULT_COLOR_PRESET_ID], // T012.6 针叶族第五例：常绿 default 单卡（012.6 待裁决位 7——常绿无季相证据不建卡：四源无秋色语句阴性 +「四季常青」Verified；swatch #406d46 = needleColorSun/Shade 严格中点——常绿构造中点式第四例；meta〔constructDefaultSwatch 色值零内嵌〕↔ kaizukaMaterials 绳卡构造色 0x406d46 ↔ CROWN_PRESETS 三处同源〔3b 已同值交付〕）
+  asset_tree_yedoensis: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T013.1 花木族首成员（阔叶第十四例）：**双形态卡**——default 花期满树繁花（白-淡粉晕）/ foliage 花后绿叶（亮绿）——卡 = 几何分源结构级变体（D19.2/D44——vs 族内 autumn 纯色卡；卡 id 'foliage' 入域 §2.1 记档；swatch 初值与 3b 构造色对账归合并轮；canopy 冠色覆写行随 3c 加行——本表先行声明）
   asset_signpost: [],
   asset_trashbin: [],
   asset_streetlamp: [],
@@ -92,9 +93,9 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 13 树上锁定）', () => {
+  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 14 树上锁定）', () => {
     const trees = metas.filter((m) => m.taxonomy.family === 'broadleaf');
-    expect(trees.length).toBe(13);
+    expect(trees.length).toBe(14);
     for (const meta of trees) {
       expect(meta.presets.length > 0, meta.id).toBe(true);
     }
@@ -109,8 +110,8 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（16 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕，防两处卡集漂移）', () => {
-    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(16); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka（龙柏 default 单卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
+  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（17 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕，防两处卡集漂移）', () => {
+    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(17); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis（龙柏 default 单卡 / 东京樱花双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     for (const [assetId, cards] of Object.entries(BROADLEAF_CANOPY_CROWN_PRESETS)) {
       const declared = EXPECTED_PRESETS[assetId];

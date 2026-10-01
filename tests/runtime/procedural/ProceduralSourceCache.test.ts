@@ -31,6 +31,12 @@
  *   冗余几何/深度即时 dispose（切卡不重建几何——条目持第一次交付）；evict 引用计数
  *   （一卡 evict 共享份存活、两卡全 evict 共享份 dispose 恰一次且登记清空）；dispose
  *   全量共享份各恰一次（不随条目数翻倍）。
+ * - 几何随卡分化旁路（T013.1，meta.presetSplitsGeometry——主代理裁定）：声明资产
+ *   同槽同档两卡零共享（geometry/customDepthMaterial 异引用、逐卡一行登记、后到卡
+ *   交付不被即时 dispose）+ evict 一卡另一卡几何存活；真实 yedoensis 双卡不串共享
+ *   （default 花壳 / foliage 叶冠——骨架皮面同 20782、卡人口分源 5732/6362）；
+ *   真实 koelreuteria 回归锁（未声明 = D44 #3 共享语义逐位不变——跨卡同 geometry
+ *   引用、单行登记）。
  * 边界：绝无模块级单例——每测试 new 独立实例（D17 StrictMode 双挂载裁定）。
  */
 import { afterEach, describe, expect, it } from 'vitest';
@@ -764,4 +770,89 @@ describe('跨色卡共享（D44 #3：preset 进键分桶 + geometry/customDepthM
     expect(log.records[0]!.matDisposed).toBe(1);
     expect(log.records[1]!.matDisposed).toBe(1);
   });
+});
+
+// ── 几何随卡分化旁路（T013.1，meta.presetSplitsGeometry——D44 #3 前提例外）──────────
+
+describe('几何随卡分化（presetSplitsGeometry 声明资产：跨卡零共享 + 未声明共享回归）', () => {
+  it('声明资产（fake 路由）同槽同档两卡两缓存条目：geometry/customDepthMaterial 异引用（各自 build 交付自持——零错配/零即时 dispose）；material 异引用；sharedSize = 2（逐卡一行登记）；evict 一卡——其几何/深度/材质释放、另一卡三资源全存活', async () => {
+    const id = 'test.preset_splits_geometry';
+    tempIds.push(id);
+    const log = { calls: 0, records: [] as PresetBuildRecord[] };
+    const splitsMeta = familyMeta(id, 2);
+    splitsMeta.presetSplitsGeometry = true; // T013.1 结构级变体声明（判据 = meta 显式位，缓存不猜）
+    registerProceduralRoute(id, presetShareBuild(log), splitsMeta);
+    const cache = newCache();
+    const seed = 3;
+    const a = await cache.load(id, { seed }); // default 卡
+    const b = await cache.load(id, { seed, preset: 'foliage' }); // 分源卡
+    expect(cache.size).toBe(2); // 分桶不变（preset 进条目键——D44 #1 恒真）
+    expect(cache.sharedSize).toBe(2); // 逐卡一行登记（跨卡零共享）
+    expect(log.calls).toBe(2);
+    expect(b.geometry).not.toBe(a.geometry); // 几何随卡分化——不得共享（缺口修复核心断言）
+    expect(b.customDepthMaterial).not.toBe(a.customDepthMaterial); // 深度材质同随卡自持
+    expect(b.material).not.toBe(a.material); // 主材质按卡私有（既有语义不变）
+    expect(a.geometry).toBe(log.records[0]!.geometry); // 条目持各自第一次交付
+    expect(b.geometry).toBe(log.records[1]!.geometry);
+    expect(log.records[0]!.geoDisposed).toBe(0); // 两卡交付均不被即时 dispose（vs 未声明资产后到卡冗余份即时 dispose）
+    expect(log.records[1]!.geoDisposed).toBe(0);
+    expect(log.records[0]!.depthDisposed).toBe(0);
+    expect(log.records[1]!.depthDisposed).toBe(0);
+    // evict default 卡：三资源释放；foliage 卡三资源全存活（跨卡无引用纠缠）
+    expect(cache.evict(id, { seed })).toBe(true);
+    expect(log.records[0]!.geoDisposed).toBe(1);
+    expect(log.records[0]!.depthDisposed).toBe(1);
+    expect(log.records[0]!.matDisposed).toBe(1);
+    expect(log.records[1]!.geoDisposed).toBe(0);
+    expect(log.records[1]!.depthDisposed).toBe(0);
+    expect(log.records[1]!.matDisposed).toBe(0);
+    expect(cache.size).toBe(1);
+    expect(cache.sharedSize).toBe(1); // 仅余 foliage 行
+    // foliage 条目仍命中（同引用、不重建）
+    expect(await cache.load(id, { seed, preset: 'foliage' })).toBe(b);
+    expect(log.calls).toBe(2);
+  });
+
+  it('真实 yedoensis（presetSplitsGeometry 激活——3c 主代理裁定 A 行）：default/foliage 同槽同档 geometry 异引用、后到卡几何不被即时 dispose；骨架皮组恒 20782 共享账目、卡人口分源（default 5732 / foliage 6362——双卡分源几何的语义自证）；dispose 全量两卡几何各恰一次', async () => {
+    const cache = newCache();
+    const seed = 3; // 任意对象 seed——槽路由后 build 收同 morphSeed
+    const flower = await cache.load('asset_tree_yedoensis', { seed });
+    const foliage = await cache.load('asset_tree_yedoensis', { seed, preset: 'foliage' });
+    expect(cache.size).toBe(2);
+    expect(cache.sharedSize).toBe(2); // 两卡各自一行（跨卡零共享）
+    expect(foliage.geometry).not.toBe(flower.geometry); // 花壳几何 ≠ 叶冠几何（缺口修复核心断言）
+    let flowerGeoDisposed = 0;
+    let foliageGeoDisposed = 0;
+    flower.geometry.addEventListener('dispose', () => flowerGeoDisposed++);
+    foliage.geometry.addEventListener('dispose', () => foliageGeoDisposed++);
+    // 双卡分源语义自证：皮组（骨架/干共享）跨槽恒等 20782、卡组（卡人口分源）异账目
+    //（slot-0 锚参考：default 5732 / foliage 6362——3c 探针实测；任意路由槽卡面随槽浮动，
+    // 此处只锁「皮恒等 + 卡分源」结构不变量，逐槽数值归 yedoensisStructure/Lod 测试）
+    expect(flower.geometry.groups[0]!.count).toBe(20782 * 3);
+    expect(foliage.geometry.groups[0]!.count).toBe(20782 * 3);
+    expect(flower.geometry.groups[1]!.count).toBeGreaterThan(0);
+    expect(foliage.geometry.groups[1]!.count).not.toBe(flower.geometry.groups[1]!.count);
+    cache.dispose();
+    expect(flowerGeoDisposed).toBe(1); // 各恰一次（不共享不翻倍）
+    expect(foliageGeoDisposed).toBe(1);
+    expect(cache.size).toBe(0);
+    expect(cache.sharedSize).toBe(0);
+  }, 120000);
+
+  it('真实 koelreuteria 回归锁（未声明 presetSplitsGeometry = D44 #3 共享语义逐位不变）：default/autumn 跨卡 geometry/customDepthMaterial 同引用、material 异引用、sharedSize = 1（单行共享）；evict 一卡共享份存活', async () => {
+    const cache = newCache();
+    const seed = 3;
+    const green = await cache.load('asset_tree_koelreuteria', { seed });
+    const autumn = await cache.load('asset_tree_koelreuteria', { seed, preset: 'autumn' });
+    expect(cache.size).toBe(2); // 分桶仍在（色卡条目数 = 用到的组合）
+    expect(cache.sharedSize).toBe(1); // 单行共享登记（无卡 sourceKey::level）
+    expect(autumn.geometry).toBe(green.geometry); // 跨卡共享同一 geometry（色不进几何——13 棵现状零回退）
+    expect(autumn.customDepthMaterial).toBe(green.customDepthMaterial);
+    expect(autumn.material).not.toBe(green.material); // 主材质按卡私有
+    // evict 秋卡：共享份存活（默认卡在用）
+    expect(cache.evict('asset_tree_koelreuteria', { seed, preset: 'autumn' })).toBe(true);
+    expect(cache.sharedSize).toBe(1);
+    const again = await cache.load('asset_tree_koelreuteria', { seed });
+    expect(again).toBe(green); // 默认卡条目仍命中同引用
+  }, 120000);
 });
