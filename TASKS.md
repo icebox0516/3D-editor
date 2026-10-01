@@ -5,8 +5,8 @@
 ## Current
 
 - [ ] T013 花木族（**立项 2026-10-01**：D33 族分立预立位承接 + D34 候选池 §3 乔木型强 8 全验证；Family 判定立项倾向 = BroadleafShapeProfile 复用 + 观花语言资产侧〔归 013.1 Step 1 裁定确认留痕〕；观花身份轴 = 花器官语言 + 花季相 + 花色卡）→ [tasks/013-flowering-trees.md](tasks/013-flowering-trees.md)
-  - [ ] T013.1 东京樱花全链（pending 2026-10-01 立项：花木族首成员——**花先叶开放 identity 典型度最高**〔满树繁花无叶相 = 卡体系/花账目/冠面密度首证最强测试面〕+ 花卡语言首证〔库内首个观花器官语言〕+ Family 判定确认成员；Step 0 差异面调研派遣中）→ [tasks/013.1-yedoensis.md](tasks/013.1-yedoensis.md)
-- [ ] T025 园区设施扩充（**立项 2026-09-28**：批 A 交通静态六件首例批次〔simple-asset workflow 本立项时创建——D36 第 5 条真实消费者触发 + D43 创建纪律〕；立项必答两问收口〔一批一合并 Spec + 批内逐资产 Gate 留痕 / category 双轨现状即终态——程序化 facility 单栏 + taxonomy.family 细分 + GLB 目录 slug 维持〕；批次 A/B/C/D + 道闸独立子任务 + 收官门顺延——候选文档 §3 承接，D33 同构开放式批次集合）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
+  - [ ] T013.1 东京樱花全链（in-progress 2026-10-01：花木族首成员——**花先叶开放 identity 典型度最高**〔满树繁花无叶相 = 卡体系/花账目/冠面密度首证最强测试面〕+ 花卡语言首证〔库内首个观花器官语言〕+ Family 判定确认成员；Step 0 done〔Spec @1.0 + 终审零修正〕；**Step 1–4 全链同会话连续执行至收口〔D47 2026-10-01〕**）→ [tasks/013.1-yedoensis.md](tasks/013.1-yedoensis.md)
+- [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
   - [x] T025.3 批 C 设备 P1 三件（done 2026-09-29：三件交付〔cctv 768 / ev_charger 616 / manhole 1224 tri，零新配方〕+ family 裁定收口〔井盖 road-facility；摄像头/充电桩 family 缺席归 T028〕+ Spec 终审三路硬数值重拉逐字一致 + manhole 总高语义修正 + 冒烟/取证/README；四门槛 285 文件/4507 测全绿）→ [tasks/025.3-device-p1.md](tasks/025.3-device-p1.md)
@@ -104,17 +104,17 @@
 
 > Next 仅表示已排入路线图的后续任务，不代表执行顺序；实际启动顺序由任务文件中的依赖、当前项目状态及有效架构裁定决定（D31.8）。
 
-- [ ] T014 灌木族【占位；候选池（D34 摘要，§5）：强 4——冬青卫矛（「大叶黄杨」口径立项须钉死 Euonymus japonicus）/海桐/珊瑚树/南天竹，中 2（金森女贞/红花檵木），弱 2（小叶女贞/Buxus 口径大叶黄杨），Unknown 1（红叶石楠立项须补园艺权威来源）】
-- [ ] T015 地被/草本族【占位；候选池（D34 摘要，§6）：强 4——狗牙根（暖季草坪）/草地早熟禾（冷季草坪）/鸢尾/萱草，中 1（麦冬——园林地被用途无志书明文），弱 3（结缕草/高羊茅——学名口径立项须钉死/二月兰）】
+- [ ] T014 灌木族（**立项 2026-10-01**：候选池 §4 观花灌木 8 + §5 绿篱造型 9——「大叶黄杨」钉死 *Euonymus japonicus* / 红叶石楠须补园艺来源；Workflow 与家族契约归首成员裁定；观花语言沿 T013 花卡先例承接；**首成员书已立 [014.1 冬青卫矛](tasks/014.1-euonymus.md)**，规划 6 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+- [ ] T015 地被/草本族（**立项 2026-10-01**：池 §6 八行——草坪表面域 vs 资产域归首例裁定〔本 epic 最大分叉〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；**首成员书已立 [015.1 鸢尾](tasks/015.1-iris.md)**〔前置 = 013.1 花卡收口〕，规划 3 成员 + 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T019 颜色管线（Tone Mapping 应急出口 / ACES 素材指针——D29.3 / D39 语义保留；占位行 2026-09-23 补登，D41 会话核实此前未同步）【占位】
 - [ ] T003 收官路径（冻结 2026-09-17；剩余 003.3 验收续走 / 003.5 / 003.6 / 设施返工）→ [tasks/003-scatter-styles.md](tasks/003-scatter-styles.md)
 - [ ] T004 Style Gallery（0/3）→ [tasks/004-style-gallery.md](tasks/004-style-gallery.md)
 - [ ] T005 Animation Pathway（0/3）→ [tasks/005-animation-pathway.md](tasks/005-animation-pathway.md)
 - [ ] T007 Bake Scatter（可选；启动前 grill 拷问门见任务书）→ [tasks/007-bake-scatter.md](tasks/007-bake-scatter.md)
-- [ ] T026 人物与车辆【占位；行人/工作人员 + 轿车/SUV/接驳车/货车/自行车，少量高复用变体；车辆复用 preset 车身色；全新资产域，立项过 Research Gate + Family 判定】
-- [ ] T027 自然小物【占位；景观石/岩石/树桩等】
-- [ ] T028 建筑/设备【占位；扩充终段；设备库见 docs/research/facility-device-candidates.md §2 三线分层（A 户外可视进资产线 / B 室内机电几何暂缓——依赖室内场景线未立项 / C 嵌入式传感遥测点位归 T029）；偏建筑候选（廊架/岗亭/配电柜）届时重裁归属；生产时机可按需提前——Q13 穿插排期待定】
-- [ ] T029 设备点位注册机制【占位·**未立项待用户裁定**；需求来自设备库 §2.C——约 12 类嵌入式传感/遥测点位（地磁/电气火灾抄表/光纤感温/工况/配电遥测组等）无独立几何，需设备类型注册表 + 场景挂点/标记表示（图标 billboard 或列表定位），非 *.asset.ts 几何资产线，对接数字孪生数据面；建议设备可视层（T025 批次 C/D）稳定后启动机制设计】
+- [ ] T026 人物与车辆（**立项 2026-10-01**：行人/工作人员 + 轿车/SUV/接驳车/货车/自行车，少量高复用变体；立项必答 = resolvePoolKey 扩展〔有卡无形态族——归首个色卡消费子任务 Step 1 记 DECISIONS〕；车辆复用 preset 车身色；静态先行 + T005 动画联动在档；自行车架停放姿态联动在档；**首成员书已立 [026.1 轿车](tasks/026.1-sedan.md) + [026.2 行人/工作人员](tasks/026.2-pedestrian.md)**〔026.2 前置 = 026.1 resolvePoolKey 收口〕）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
+- [ ] T027 自然小物（**立项 2026-10-01**：景观石/岩石/树桩——景观石类型学档位〔真实石种 vs 抽象岩石〕归首例裁定；树桩皮语言引用树族先例；simple-asset 适用倾向；**首成员书已立 [027.1 景观石](tasks/027.1-garden-rock.md)**）→ [tasks/027-natural-props.md](tasks/027-natural-props.md)
+- [ ] T028 建筑/设备（**立项 2026-10-01**：设备库 §2 三线承接——A 户外线由 T025 消费、B 室内线暂缓〔依赖室内场景线未立项〕、C 嵌入式点位归 T029；与 T025 域界判据〔体量/构件复杂度〕归首例定档；廊架/岗亭/配电柜留池承接方；Q13 穿插排期可提前；**首成员书已立 [028.1 廊架](tasks/028.1-pergola.md)**）→ [tasks/028-buildings-equipment.md](tasks/028-buildings-equipment.md)
+- [ ] T029 设备点位注册机制【占位·**用户裁定 2026-10-01 = 继续占位**（触发信号 = T025 设备可视层在分支线稳定合入 + 数字孪生数据面真实需求出现——届时再立项机制设计）；需求来自设备库 §2.C——约 12 类嵌入式传感/遥测点位（地磁/电气火灾抄表/光纤感温/工况/配电遥测组等）无独立几何，需设备类型注册表 + 场景挂点/标记表示（图标 billboard 或列表定位），非 *.asset.ts 几何资产线，对接数字孪生数据面】
 - [ ] T017 多边形区域生成重构 · Feature Generator 体系（启动前独立拷问门 D21）【占位】
 
 ## Done
