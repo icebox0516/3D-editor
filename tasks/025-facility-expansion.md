@@ -1,6 +1,6 @@
 # T025 园区设施扩充
 
-> 状态：**in-progress（立项 2026-09-28；批 A done 2026-09-29；批 B done 2026-09-29）**——批 A 首例批次收官（simple-asset workflow 首例验收成立）；收官门未至，可持续增补 ｜ 前置：T002.4 设施五件先例（批量制 + facilityMaterials 配方体系）/ T022 资产库清理（浏览器一行大分类终态）/ T024 presets 体系收官（设施空数组合法态 + preset 消费链全链可用）｜ 候选与批次切分真相源 = `docs/research/facility-device-candidates.md` §1/§3（规划级枚举，逐资产立项时过 Research Gate，D37）｜ 生产方法 = asset-production **`workflows/simple-asset.md`**（本立项时由首例批次触发创建——D36 第 5 条真实消费者触发 + D43 创建纪律）｜ 裁定真相源：D33（批次集合口径同构）/ D30+D43（验收分层与最低可信证据）/ D40（Lean Task 与测试纪律）/ D44（presets 出生即带）。
+> 状态：**in-progress（立项 2026-09-28；批 A/B/C done 2026-09-29）——批 A 首例批次收官（simple-asset workflow 首例验收成立）→ ❄ 冻结 2026-10-01：用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic 任何文件与资产**（恢复入口 = 分支合入后主线按 D33.7 增补轮口径重估收官门与基线） ｜ 前置：T002.4 设施五件先例（批量制 + facilityMaterials 配方体系）/ T022 资产库清理（浏览器一行大分类终态）/ T024 presets 体系收官（设施空数组合法态 + preset 消费链全链可用）｜ 候选与批次切分真相源 = `docs/research/facility-device-candidates.md` §1/§3（规划级枚举，逐资产立项时过 Research Gate，D37）｜ 生产方法 = asset-production **`workflows/simple-asset.md`**（本立项时由首例批次触发创建——D36 第 5 条真实消费者触发 + D43 创建纪律）｜ 裁定真相源：D33（批次集合口径同构）/ D30+D43（验收分层与最低可信证据）/ D40（Lean Task 与测试纪律）/ D44（presets 出生即带）。
 >
 > 本文件口径（D24 / D36 瘦身）：只维护批次清单、立项必答裁定、勾选表与收官门口径——生产流程正文归 workflow，完成详情归各子任务书完成记录。
 
