@@ -121,6 +121,8 @@ import { buildYedoensisGeometry } from './yedoensis/yedoensisGeometry';
 import { YEDOENSIS_SHAPE_PROFILES } from './yedoensis/yedoensisShapeProfile';
 import { buildCerasiferaGeometry } from './cerasifera/cerasiferaGeometry';
 import { CERASIFERA_SHAPE_PROFILES } from './cerasifera/cerasiferaShapeProfile';
+import { buildPersicaGeometry } from './persica/persicaGeometry';
+import { PERSICA_SHAPE_PROFILES } from './persica/persicaShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -175,7 +177,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 20 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 21 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -271,6 +273,18 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_cerasifera: {
     profiles: CERASIFERA_SHAPE_PROFILES,
     buildLow: (rng, p) => buildCerasiferaGeometry(rng, p, 'low', 'default'),
+  },
+  // 花木族第三例行（T013.3 Step 3c——阔叶家族第十六实例·重瓣花语言首例，数据驱动
+  // 接入同两花木族先例，算法体零改动、无 cast）：PERSICA_SHAPE_PROFILES 即
+  // BroadleafShapeProfile（Family 判定 broadleaf——013.1 裁定同构：平展圆头开张冠 ⊂
+  // 阔叶参数域 + 重瓣花卡 = 资产侧语言位）；preset 固定 'default'——簇位表 rng 恒等
+  // 不随卡（76564 双卡恒等——骨架/簇位生成不读 preset），canopy 收割面（簇表/
+  // groundShift/干基半径）与卡无关；default = 散布链恒定卡相（provideSource 不携
+  // preset → 冠色 undefined → 物种表 default 淡红花相——yedoensis 花相白兜底的同型
+  // 第二例，冠色行落 broadleafCanopyMaterials）
+  asset_tree_persica: {
+    profiles: PERSICA_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildPersicaGeometry(rng, p, 'low', 'default'),
   },
 };
 

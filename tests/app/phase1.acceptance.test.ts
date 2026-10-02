@@ -154,7 +154,7 @@ describe('全链路验收流程（可执行版 · 阶段 6 形态）', () => {
     }
     // 注册表就位（T6.9：ElementRegistry/StyleRegistry 已随旧契约类型面删除）、
     // manifest 全量资产、12 个工具（T6.8 增 vertex-edit；T7.6 增 road-split）、22 套预设
-    expect(facade.registries.assets.list()).toHaveLength(manifestAssets.length + 39); // T002.4 设施 5 种 + T008.1 DEV 种子塔 + T008.2 夏栎 + T011.1 朴树 + T011.2 香樟 + T011.3 榉树 + T011.4 银杏 + T011.5 悬铃木 + T011.6 栾树 + T011.7 乌桕 + T011.8 重阳木 + T011.9 国槐 + T011.10 白蜡 + T011.11 女贞 + T011.12 垂柳 + T012.1 雪松 conifer 首例 + T012.2 水杉 conifer 转正例 + T012.3 圆柏 conifer 第三例 + T012.4 白皮松 conifer 第四例 + T012.6 龙柏 conifer 第五例（轻轨试点首例）（同库混排；T022 删 T003.4 v1 四低模植物）+ T013.1 东京樱花（花木族首成员·双卡几何分源首例）+ T013.2 紫叶李（花木族第二成员·彩叶 identity 首例 + 花卡语言首个复制消费者——双卡镜像语义）+ T025.1 批 A 交通静态六件（防撞柱/人行护栏段/道路隔离栏/停车挡车器/交通锥/减速带）+ T025.2 批 B 休憩四件（花箱/休闲桌/遮阳伞/自行车架）+ T025.3 批 C 设备三件（监控摄像头/交流充电桩/井盖）
+    expect(facade.registries.assets.list()).toHaveLength(manifestAssets.length + 40); // T002.4 设施 5 种 + T008.1 DEV 种子塔 + T008.2 夏栎 + T011.1 朴树 + T011.2 香樟 + T011.3 榉树 + T011.4 银杏 + T011.5 悬铃木 + T011.6 栾树 + T011.7 乌桕 + T011.8 重阳木 + T011.9 国槐 + T011.10 白蜡 + T011.11 女贞 + T011.12 垂柳 + T012.1 雪松 conifer 首例 + T012.2 水杉 conifer 转正例 + T012.3 圆柏 conifer 第三例 + T012.4 白皮松 conifer 第四例 + T012.6 龙柏 conifer 第五例（轻轨试点首例）（同库混排；T022 删 T003.4 v1 四低模植物）+ T013.1 东京樱花（花木族首成员·双卡几何分源首例）+ T013.2 紫叶李（花木族第二成员·彩叶 identity 首例 + 花卡语言首个复制消费者——双卡镜像语义）+ T013.3 碧桃（花木族第三成员·重瓣花语言首例 + 花色谱淡红系第三系——先花后叶满壳型第二例）+ T025.1 批 A 交通静态六件（防撞柱/人行护栏段/道路隔离栏/停车挡车器/交通锥/减速带）+ T025.2 批 B 休憩四件（花箱/休闲桌/遮阳伞/自行车架）+ T025.3 批 C 设备三件（监控摄像头/交流充电桩/井盖）
     expect(facade.registries.assets.findByKind('procedural').map((d) => d.asset.id)).toEqual([
       'asset_bike_rack',
       'asset_bollard',
@@ -183,6 +183,7 @@ describe('全链路验收流程（可执行版 · 阶段 6 形态）', () => {
       'asset_tree_koelreuteria',
       'asset_tree_ligustrum',
       'asset_tree_metasequoia',
+      'asset_tree_persica',
       'asset_tree_platanus',
       'asset_tree_salix',
       'asset_tree_sophora',

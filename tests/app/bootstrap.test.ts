@@ -406,7 +406,8 @@ describe('registerAssets', () => {
     // 追加：tree_3a < tree_bischofia < tree_bungeana（T012.4 conifer 第四例）< tree_camphor < tree_cedrus（T012.1 conifer 首例）< tree_celtis <
     // tree_fraxinus < tree_ginkgo < tree_juniperus（T012.3 conifer 第三例）< tree_kaizuka（T012.6 conifer 第五例）<
     // tree_koelreuteria < tree_ligustrum
-    // < tree_metasequoia（T012.2 conifer 转正例）< tree_platanus < tree_salix < tree_sophora < tree_triadica <
+    // < tree_metasequoia（T012.2 conifer 转正例）< tree_persica（T013.3 花木族第三成员·
+    // 重瓣花语言首例）< tree_platanus < tree_salix < tree_sophora < tree_triadica <
     // tree_yedoensis（T013.1 花木族首成员）< tree_zelkova）；T013.2 紫叶李（花木族第二成员·
     // 彩叶 identity 首例）按字典序插入 tree_celtis < tree_cerasifera < tree_fraxinus；T025 设施六件按文件名字母序与树交错：bollard <
     // pedestrian_barrier < road_barrier < seedstack < speedbump < trafficcone < tree_* < wheelstop；
@@ -443,6 +444,7 @@ describe('registerAssets', () => {
       'asset_tree_koelreuteria',
       'asset_tree_ligustrum',
       'asset_tree_metasequoia',
+      'asset_tree_persica',
       'asset_tree_platanus',
       'asset_tree_salix',
       'asset_tree_sophora',
