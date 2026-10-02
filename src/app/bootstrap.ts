@@ -144,6 +144,8 @@ import { createCerasiferaHandle } from '../runtime/procedural/tree/cerasifera/ce
 import type { CerasiferaHandle } from '../runtime/procedural/tree/cerasifera/cerasiferaStage';
 import { createPersicaHandle } from '../runtime/procedural/tree/persica/persicaStage';
 import type { PersicaHandle } from '../runtime/procedural/tree/persica/persicaStage';
+import { createMumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
+import type { MumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -551,6 +553,7 @@ declare global {
     __yedoensis?: YedoensisHandle;
     __cerasifera?: CerasiferaHandle;
     __persica?: PersicaHandle;
+    __mume?: MumeHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1475,6 +1478,25 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__persica = persica;
   }
+  // T013.4 DEV 出图面：window.__mume（梅花 slot-0 锚点树直挂渲染场景——花木族
+  // 第四成员·白系回环第二点 + 单生朵卡布局第三式〔腋生节位列〕+ zigzag 强表达首例 +
+  // 先花后叶满壳型第三例 + 树皮第 19 新语言〔灰绿平滑带〕：独立 group 挂 scene 兄弟组
+  // 不参与拾取；mount(preset) 双卡单树〔几何随卡分源——default 花期白-淡粉单瓣满壳
+  // 裸枝 / foliage 花后绿叶〕/ mountCards 双卡并排〔Step 4 双卡验收载体〕/ mountSlots
+  // 8 槽批量 / mountLevels 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证
+  // 与档位生成验证〔梅花 5.5m 级——视心 3.7 实数版，见 mumeStage 模块头「树高参考」〕
+  // 。实现全在 runtime/procedural/tree/mume/mumeStage——组合根只装配，dispose 只摘
+  // 自己的实例）。
+  let mume: MumeHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    mume = createMumeHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__mume = mume;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1833,6 +1855,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (persica && typeof window !== 'undefined' && window.__persica === persica) {
         persica.dispose();
         delete window.__persica;
+      }
+      // T013.4 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (mume && typeof window !== 'undefined' && window.__mume === mume) {
+        mume.dispose();
+        delete window.__mume;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

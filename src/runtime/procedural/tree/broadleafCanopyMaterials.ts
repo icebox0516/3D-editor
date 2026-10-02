@@ -80,6 +80,10 @@
  */
 import * as THREE from 'three';
 import { applyTreeFadeDither } from './treeFadeDither';
+// T013.4 梅花色锚（花木族第四例——白系回环第二点）：三处同源锚点之三消费位（本表
+// CROWN_PRESETS 双卡两行 import 消费资产侧导出 MUME_PRESET_COLOR_ANCHORS——禁手写
+// 字面量；三处同源 = mumeMaterials 常量 ↔ meta presets swatch ↔ 本表）
+import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -149,7 +153,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 21 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 22 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -407,6 +411,34 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: 0xf0ccd8,
     trunkColor: 0x6b524c,
     variation: { hueCold: [0.96, 1.01, 1.05], hueWarm: [1.07, 1.04, 0.88], hueK: 6.513, hueC: 0.29, lumaBase: 0.92, lumaSpan: 0.14, lumaK: 4.517, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.61, transColor: [0.55, 0.88, 0.38], transPeak: 0.325 },
+  },
+  // 花木族第四例行（T013.4 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿 yedoensis/cerasifera/persica「3b 先锁色、物种表行
+  // 3c 落地回填」先例）：**快颤两档取花档——yedoensis/persica 同型第三例**（default
+  // 卡相 = 花期白-淡粉单瓣满壳〔花卡近满布 0.95〕，canopy 卡无 uv.y 两档路由、单式取
+  // default 卡相花档常数转录〔贴节高频低幅颤最小档 0.002 / 23+10·phase vs 叶档
+  // 0.0055 / 14+6·phase——近无梗 1–3mm 颤幅最小档读向；叶档差 ≤3.5mm / ≤9 rad/s 在
+  // canopy 观距不可辨——记档取舍；drift-lock 提取器 mume 分支取 mix 第一参数〕）。
+  // 缓摆/相位逐数直录 MUM_WIND（hash 103.729/5.7 + 79.641/7.2 与十七先例相位流去
+  // 相关；高度锚 0.18182 = 1/5.5 预定锚——**3c 探针实测 slot-0 5.4798/5.4530 偏差
+  // −0.37%/−0.85% ⊂ ±2% 一次锚准带，零校准轮**〔persica 校准先例教训吸收：3b 预定锚
+  // 无需回调〕，本行随材质现值 drift-lock；摆幅 0.035 / 频率 1.28 为绝对物理量不随
+  // 锚联动）。冠色 = **default 卡（花期白-淡粉单瓣满壳）构造色 MUME_FLOWER_CARD_COLOR
+  // 0xf2e1e5〔三处同源之一——经 MUME_PRESET_COLOR_ANCHORS.flower import 消费，白系
+  // 回环第二点：R−G = 17 白系淡粉端，谱系链 8〔yedoensis 白〕→ 17〔mume 白-淡粉水红〕
+  // → 20〔cerasifera 粉白〕→ 36〔persica 淡红〕——同色域花型谱系分化承担互斥〕；
+  // undefined-preset〔散布恒 default 卡〕兜底位 = 花相白-淡粉〔yedoensis/persica 花相
+  // 兜底同型第三例〕；皮色 0x8a8f83 = **第 19 皮语言灰绿平滑带**基色
+  // （createMumeBarkMaterial 构造色——G−R = +5 谱系唯一绿偏 + 亮度 140 最亮端）；
+  // variation = 叶域转录（mumLHue/mumLLuma/mumTransVar/透射——花域绝对赋值无变奏式，
+  // 变奏面唯一来源，三先例同判）；透射 0.31 家族值域链下沿 +0.01 档 × 绿黄透光色
+  // (0.56, 0.87, 0.38)——MUM_CANOPY_TRANSLUCENCY 叶域分支（花域 0.15 暖白粉弱透层
+  // 不入 canopy 单式）。
+  asset_tree_mume: {
+    wind: { heightScale: 0.18182, swayPhaseK: 103.729, swayPhaseC: 5.7, swayAmplitude: 0.035, swayFrequency: 1.28, flutterPhaseK: 79.641, flutterPhaseC: 7.2, flutterAmplitude: 0.002, flutterFrequencyBase: 23, flutterFrequencySpan: 10 },
+    crownColor: MUME_PRESET_COLOR_ANCHORS.flower,
+    trunkColor: 0x8a8f83,
+    variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.613, hueC: 0.27, lumaBase: 0.92, lumaSpan: 0.14, lumaK: 4.417, lumaC: 0.51, transBase: 0.55, transSpan: 0.45, transK: 7.513, transC: 0.59, transColor: [0.56, 0.87, 0.38], transPeak: 0.31 },
   },
 };
 
@@ -701,10 +733,37 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // 0x5f9247 **标准绿**（NC State "Green" 词集——花后正常绿叶相，无 bright 限定词
       // vs yedoensis "Bright green" #6fa24a；亮度链：国槐 #568a3e < **碧桃** < 东京樱花
       // #6fa24a——中带偏深端）。与 persicaMaterials PERSICA_LEAF_CARD_COLOR
-      // **同源同值**（叶卡基色 ↔ 本行——三处同源之二；meta presets swatch '#6fa24a'
-      // = 3a 工程起步值与 3b 定档 0x5f9247 的对账差异为资产模块头已知记档项，归
-      // 主代理裁定轮）。
+      // **同源同值**（叶卡基色 ↔ 本行 ↔ meta presets swatch〔3a〕——三处同源之二；meta
+      // presets swatch '#6fa24a' = 3a 工程起步值与 3b 定档 0x5f9247 的对账差异为资产
+      // 模块头已知记档项，归主代理裁定轮）。
       crownColor: 0x5f9247,
+    },
+  },
+  asset_tree_mume: {
+    default: {
+      // 梅花 default 冠卡（T013.4 Step 3b 先锁色 + Step 3c 物种表行回填收口——
+      // **先花后叶满壳型第三例〔yedoensis 型直接复制第三例〕：default = 花期白-淡粉
+      // 单瓣满壳裸枝相**，散布主用例）：冠色 = MUME_PRESET_COLOR_ANCHORS.flower
+      // **0xf2e1e5 白-淡粉水红（白系回环第二点——R−G = 17 谱系链记档：yedoensis
+      // 白主调 8 → mume 17 → cerasifera 粉白 20 → persica 淡红 36；同色域花型谱系
+      // 分化承担互斥——vs yedoensis 团簇缺刻花型，mume 单生圆瓣平开碟形）**。
+      // **三处同源**之一（mumeMaterials MUME_FLOWER_CARD_COLOR 0xf2e1e5〔3b 已交付〕
+      // ↔ 本行〔经资产侧 MUME_PRESET_COLOR_ANCHORS import 消费——禁手写字面量〕↔
+      // meta presets swatch〔3a import 同源〕，T024 纪律）；覆写值 = 物种表 crownColor
+      // 同值，default 命中与未命中行为逐位一致——沿 yedoensis/cerasifera/persica 先例。
+      crownColor: MUME_PRESET_COLOR_ANCHORS.flower,
+    },
+    foliage: {
+      // 梅花 foliage 冠卡（花后绿叶相——先花后叶的镜像卡：花期即身份季 default =
+      // 散布主用例〔散布链恒 default 契约缺口归族门〕，foliage = 花后观感卡）：冠色 =
+      // MUME_PRESET_COLOR_ANCHORS.leaf **0x649a4c rich green 中值**（Spec「灰绿色」
+      // 〔FRPS 志书锚〕vs "rich green above"〔NC State 园艺营养枝端〕两源张力取中值
+      // 记档；亮度链：国槐 #568a3e < 碧桃 #5f9247 < **mume** < 东京樱花 #6fa24a <
+      // 银杏 #8ab45d——碧桃与东京樱花之间的中值带）。与 mumeMaterials
+      // MUME_LEAF_CARD_COLOR **同源同值**（叶卡基色 ↔ 本行 ↔ meta presets swatch
+      // 〔3a〕——三处同源之二；远景所见即所得 drift-lock——yedoensis/cerasifera/
+      // persica 双卡先例同法）。
+      crownColor: MUME_PRESET_COLOR_ANCHORS.leaf,
     },
   },
 };

@@ -25,6 +25,7 @@
 | 东京樱花 yedoensis（花木族首成员——观花语言轴见 `flowering.md`） | `asset_tree_yedoensis` | 013.1 | `yedoensis-reference.md` | BroadleafShapeProfile 第十四实例化（Family 复用裁定首例——观花 = 资产侧语言位）；花先叶双卡几何分源首例 + 花簇卡满壳 SDF + 树皮第 18 语言 |
 | 紫叶李 cerasifera（花木族第二成员——观花语言轴见 `flowering.md`） | `asset_tree_cerasifera` | 013.2 | `cerasifera-reference.md` | BroadleafShapeProfile 第十五实例化（**彩叶 identity 首例**——库内首个非绿叶卡色链 / canopy 第三色相紫红）；花叶同放双卡语义翻转首例 + 单生朵卡 + 树皮第 18 语言同系变体 |
 | 碧桃 persica（花木族第三成员——观花语言轴见 `flowering.md`） | `asset_tree_persica` | 013.3 | `persica-reference.md` | BroadleafShapeProfile 第十六实例化；**平展圆头开张最强档**（宽≥高 w/h 全带 1.0–1.2 + 开心形低位分枝）+ 披针叶（salix 邻端宽域）+ 树皮第 18 语言第三变体 |
+| 梅花 mume（花木族第四成员——观花语言轴见 `flowering.md`） | `asset_tree_mume` | 013.4 | `mume-reference.md` | BroadleafShapeProfile 第十七实例化（**逐槽 heightDomain 扩展首例**——树高域前置几何侧，MumeShapeProfile 子类型经 proxy as 收窄接入）；**zigzag 枝姿强表达首例**（末级短节间折角零 rng）+ 树皮第 19 新语言（灰绿平滑带）+ 卵-椭圆叶（库内卵端 1.6–1.8:1 + 尾尖） |
 
 ## 叶形 SDF 谱系（单叶系）
 
@@ -64,6 +65,7 @@
 - 圆锥窄冠（角度梯度零 rng）→ ginkgo
 - 开展宽圆头（低位放射 + 大横展角 + 弱领导枝；族内最宽冠幅档）→ sophora
 - **平展圆头开张**（开张横展 50–66° + upturn 平展链低正→微负尾〔**无拱起漂移——伞形专属机制排除**〕+ 干向长度分级 ×1.08→×0.76 + 角度梯度 +10…12°→−5…−7°——**宽≥高平展最强档**：w/h 生产锚 1.0–1.2 全带维持〔校准轮 slot-2/3 crownWidthRatio 收冠先例〕+ 开心形低位分枝挂高段 0.40–0.64 ≈ 首枝 1.05–1.91m）→ persica
+- **zigzag 枝姿强表达（新骨架枝姿语言位首例）** → mume：**末级细枝（L4/L5）方位角交替折角 + 节间短缩**（段长 2–5cm 带、25°+逐枝散列×15°、段序奇偶交替——**全确定性零 rng**）；**可见性档位 = 强弱表达分野**：花期裸枝态折角直接可见（与花壳同帧身份）vs 国槐 zigzag 弱表达（夏绿叶幕下不可辨）——「强/弱」不由折角幅度单独定义、由**呈现语境**定义；大枝斜伸-开张宽缓弧走既有参数域（sophora 宽冠带 + 角度梯度——连续形态参数不立新语言）；折角度数无文献量化（Unknown）→ 工程定档 + 中距/近帧判读验证；圆头-椭圆开张幅比 0.9–1.1（persica 最强档低一档）+ 逐槽 heightDomain 体量档差异轴（slot-4 ≈4.7m 小体量端 / slot-5 ≈6.5m 大体量端）
 - 两段 scaffold（下带近水平 + 上带斜上）→ bischofia
 - **喷泉伞状垂帘（垂枝形态域首例·契约应力位）**：upturn 强负链 L3/L4/L5 + 骨架外展-拱起窄带 + 末级 lengthRatio 加长垂帘 + 末端细化（L5 实起径 ~1.6mm 地板负锥度）——①档实证（现有参数域内表达，D31.2 未触发）；垂帘密度 A/B 判读口径（同法对照密冠系：绿覆盖/天光隙定量 + 「疏散=物种原句」判读）→ salix
 - 卵圆-圆头中位分歧 → fraxinus（冠底上抬记档）
@@ -85,6 +87,7 @@
 - 灰–灰褐基（#88867f）+ **横向皮孔纹带**（18×64 格 u 拉长 ×4.2 微斜 0.30——vs koe 第 7 点状麻点横纹带状差分）+ 光泽档（roughness 0.60）+ 干侧显纹 62% 衰减门控 → yedoensis（第 18 语言——NC State "glossy bark with prominent horizontal lenticels" 承重）
 - 红褐-暗灰基（#77645e——R−G=19 红褐偏移〔vs yedoensis 中性灰向〕+ 亮度 105 全家族最暗端）+ 横纹皮孔带（16×58 格 ×0.58/2.40 椭圆比微斜 0.34——**第 18 语言同系变体**：机制同型参数域去相关，不立新语言号）+ 光泽降档（roughness 0.74 中间档——Spec 无 glossy 词）+ 当年生小枝暗红两档 → cerasifera（第 18 语言变体——NC State "red-brown to dark gray" + "many horizontal lenticels" 承重）
 - 暗红褐-灰褐基（FRPS「树皮暗红褐色」vs NC State gray 两源张力——主锚中间偏红褐端，谱系色域链第三点：中性灰 134 / 红褐灰 105 / 暗红褐）+ 横纹皮孔带（**第 18 语言第三变体**——机制同系三例同型）+ **老化路径分化记档**（「老时粗糙呈鳞片状」scaly vs 先例纵裂——中龄公园准入不进老干态，鳞片状入语言谱系备注）+ **当年生小枝绿转红有光泽**（FRPS——向阳面转红近景身份点）+ 干侧显纹门控三带随树高锚等比重算（校准轮 5.5→4.9052 联动）→ persica（第 18 语言第三变体）
+- 灰绿基（#8a8f83——G−R=+5 **谱系唯一绿偏** + 亮度 140 最亮端，谱系色域链第四点）+ **平滑主态零皮孔横纹**（FRPS 无皮孔记载 + NC 无 lenticels 词——四重分化 vs 第 18 系：零横纹语 / 绿调 / 平滑 / 老化剥落沟洼〔exfoliating + furrowed vs 纵裂/鳞片状——中龄公园准入不进，入谱系备注〕）+ **当年生小枝 polished shiny green 光泽绿**（NC 承重——花期裸枝态直接可见的近景身份点，绿小枝透现 4.6% 实测位〔yedoensis 1.1% 对照〕；vs persica 小枝绿转红读向对照面）+ 小枝光泽门控带 3.2/4.5 + 二年生灰绿过渡带 2.1/3.4（树高锚 5.5 一次锚准零校准）→ mume（**第 19 新语言**——灰绿平滑带）
 
 ## 花果器官（零 rng 确定性账目法）
 

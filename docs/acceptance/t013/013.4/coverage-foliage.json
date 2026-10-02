@@ -1,0 +1,19 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "crownBand": {
+    "maxYInclusive": 623,
+    "materialPixels": 6102,
+    "shadowBgExcluded": 3017,
+    "bbox": {
+      "minX": 882,
+      "minY": 465,
+      "maxX": 1048,
+      "maxY": 623
+    },
+    "selfBoxPct": 23
+  },
+  "whitePct": 0,
+  "greenPct": 99.9,
+  "branchPct": 0
+}

@@ -4,7 +4,7 @@
  *
  * 覆盖（零 GPU——假 shader 注入提取 onBeforeCompile 产物 GLSL 逐数对账，无需真实编译）：
  * - 两材质成套：工厂按 assetId 交付 [干柱, 冠卡] + 深度三材质（恰 2 组契约对齐）；
- *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；21 树种全覆盖（T013.1 花木族首例 yedoensis——快颤两档取花档转录 / T013.2 第二例 cerasifera——快颤两档取**叶档**（default = 紫叶满冠，yedoensis 镜像）/ T013.3 第三例 persica——快颤两档取**花档**（default = 淡红重瓣满壳，yedoensis 型第二例），见 windOf FLUTTER_TIER 取档）
+ *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；22 树种全覆盖（T013.1 花木族首例 yedoensis——快颤两档取花档转录 / T013.2 第二例 cerasifera——快颤两档取**叶档**（default = 紫叶满冠，yedoensis 镜像）/ T013.3 第三例 persica——快颤两档取**花档**（default = 淡红重瓣满壳，yedoensis 型第二例）/ T013.4 第四例 mume——快颤两档取**花档**（default = 白-淡粉单瓣满壳，yedoensis 型第三例），见 windOf FLUTTER_TIER 取档）
  *   （T012.1 起 conifer 首例 cedrus——三成分风动的 sway 槽 = 成分① tier 退化映射，见
  *   物种行注释；T012.2 起 conifer 转正例 metasequoia / T012.3 第三例 juniperus / T012.4
  *   第四例 bungeana / T012.6 第五例 kaizuka——两成分直录两槽，无退化映射）；
@@ -19,7 +19,7 @@
  *   aSeed=0 相位数值直接复核）；冠色 / 皮色对账树种材质构造色；
  * - 深度材质轮廓-only（§七末段）：alphaTest 0 / 无 SDF / 无噪声采样 / 无 discard；
  *   aBend 风摆进深度顶点且与主渲染同常数（objectNormal 微扑不进——深度链无该变量）；
- * - customProgramCacheKey 21 树种 × 3 角色两两互异。
+ * - customProgramCacheKey 22 树种 × 3 角色两两互异。
  * - 色卡 preset + uTime 注入（T024.1，D44 #1/#3——「冠变干不变」推广到远景表示）：
  *   ginkgo autumn 冠色覆写生效（与 ginkgoMaterials 秋卡基调同源同值 #d4b737；干柱色不
  *   随卡；键与注入 GLSL 零变化——program 不增）；**T024.2 批一新增 platanus/koelreuteria/
@@ -60,6 +60,10 @@ import { createKaizukaNeedleMaterial, createKaizukaBarkMaterial } from '../../..
 import { createYedoensisCanopyMaterial, createYedoensisBarkMaterial } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisMaterials';
 import { createCerasiferaCanopyMaterial, createCerasiferaBarkMaterial } from '../../../../src/runtime/procedural/tree/cerasifera/cerasiferaMaterials';
 import { createPersicaCanopyMaterial, createPersicaBarkMaterial } from '../../../../src/runtime/procedural/tree/persica/persicaMaterials';
+import { createMumeCanopyMaterial, createMumeBarkMaterial } from '../../../../src/runtime/procedural/tree/mume/mumeMaterials';
+// T013.4 梅花色锚（花木族第四例——白系回环第二点）：三处同源锁的资产侧导出消费源
+//（CROWN_PRESETS 双卡两行 import 消费——色值零内嵌红线）
+import { MUME_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/assets/asset_tree_mume.asset';
 // T012.6 龙柏色锚（conifer 第五例——3a 先锁色）：三处同源锁的 profile 针色组源
 //（物种表 kaizuka 行与材质工厂已随 3c 合并阶段接线并入上两组——本 import 为色锚中点重算源）
 import { KAIZUKA_SLOT0_PROFILE } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
@@ -110,6 +114,7 @@ const SPECIES_LEAF: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_yedoensis: createYedoensisCanopyMaterial, // T013.1 花木族首例（快颤两档 uv.y 域路由——flutter 槽 = 花档 tier〔yedoensis 分支 mix 第一参数〕，canopy 单式转录位；冠色 = default 花卡构造色——花木族卡相语义）
   asset_tree_cerasifera: createCerasiferaCanopyMaterial, // T013.2 花木族第二例·彩叶首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔cerasifera 分支 mix 第二参数——default 卡 = 紫叶满冠，yedoensis 取花档的镜像〕；冠色 = default 紫叶卡构造色 0x6f2637——canopy 第三色相首例）
   asset_tree_persica: createPersicaCanopyMaterial, // T013.3 花木族第三例·重瓣花语言首例（快颤两档 uv.y 域路由——flutter 槽 = **花档** tier〔persica 分支 mix 第一参数——default 卡 = 淡红重瓣满壳，yedoensis 取花档同型第二例〕；冠色 = default 花卡构造色 0xf0ccd8——花色谱淡红系第三系）
+  asset_tree_mume: createMumeCanopyMaterial, // T013.4 花木族第四例·白系回环第二点（快颤两档 uv.y 域路由——flutter 槽 = **花档** tier〔mume 分支 mix 第一参数——default 卡 = 白-淡粉单瓣满壳，yedoensis/persica 取花档同型第三例〕；冠色 = default 花卡构造色 0xf2e1e5——白系淡粉端）
 };
 
 const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
@@ -134,6 +139,7 @@ const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_yedoensis: createYedoensisBarkMaterial,
   asset_tree_cerasifera: createCerasiferaBarkMaterial,
   asset_tree_persica: createPersicaBarkMaterial,
+  asset_tree_mume: createMumeBarkMaterial,
 };
 
 // ── 注入 GLSL 数值提取器（species 与 canopy 同式——逐数对账的解析面）──
@@ -172,13 +178,15 @@ function windOf(glsl: string, tier: 0 | 1 = 0): Record<string, number> {
 /** 快颤两档取档位（canopy 单式转录位 = **default 卡相**——花木族卡相语义）：yedoensis
  *  default = 花期花壳 → **花档**（mix 第一参数，T013.1）/ cerasifera default = 长季
  *  紫叶满冠 → **叶档**（mix 第二参数，T013.2——双卡镜像语义的取档镜像）/ persica
- *  default = 花期淡红重瓣满壳 → **花档**（mix 第一参数，T013.3——yedoensis 型第二例）；
- *  物种行注释记档：另一档差 ≤3mm / ≤7 rad/s 在 canopy 观距不可辨的取舍；其余树种
- *  字面量形态无两档（tier 不参与） */
+ *  default = 花期淡红重瓣满壳 → **花档**（mix 第一参数，T013.3——yedoensis 型第二例）/
+ *  mume default = 花期白-淡粉单瓣满壳 → **花档**（mix 第一参数，T013.4——yedoensis
+ *  型第三例）；物种行注释记档：另一档差 ≤3.5mm / ≤9 rad/s 在 canopy 观距不可辨的
+ *  取舍；其余树种字面量形态无两档（tier 不参与） */
 const FLUTTER_TIER: Record<string, 0 | 1> = {
   asset_tree_yedoensis: 0,
   asset_tree_cerasifera: 1,
   asset_tree_persica: 0,
+  asset_tree_mume: 0,
 };
 
 /** 快颤幅度提取（T013.1 yedoensis 分支泛化 + T013.2 cerasifera 叶档分支——沿 cedrus
@@ -234,7 +242,7 @@ function hueOf(source: string, label: string): { cold: number[]; warm: number[];
 
 describe('两材质成套', () => {
   it('工厂按 assetId 交付干柱 + 冠卡 + 深度；干柱 FrontSide / 冠卡 DoubleSide；materials 元组与组序对齐；未知 assetId 即抛', () => {
-    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(21);
+    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(22);
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
       expect(set.materials, `${id} 应两材质成套`).toHaveLength(2);
@@ -246,11 +254,11 @@ describe('两材质成套', () => {
     expect(() => createBroadleafCanopyMaterials('asset_unknown')).toThrow(/无此树种接入/);
   });
 
-  it('材质表与几何面接入表同 21 树种同序（assetId 粒度派生对齐）', () => {
+  it('材质表与几何面接入表同 22 树种同序（assetId 粒度派生对齐）', () => {
     expect([...BROADLEAF_CANOPY_MATERIAL_ASSET_IDS]).toEqual([...BROADLEAF_CANOPY_ASSET_IDS]);
   });
 
-  it('customProgramCacheKey 21 树种 × 3 角色两两互异', () => {
+  it('customProgramCacheKey 22 树种 × 3 角色两两互异', () => {
     const keys = new Set<string>();
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
@@ -260,7 +268,7 @@ describe('两材质成套', () => {
         keys.add(key);
       }
     }
-    expect(keys.size).toBe(63);
+    expect(keys.size).toBe(66);
   });
 });
 
@@ -311,7 +319,7 @@ describe('风动消费', () => {
 // ── 风相位一致 drift-lock（§6.3 断言面：canopy 参数表 ↔ species 材质真实注入 GLSL 逐数对账）──
 
 describe('风相位一致 drift-lock（与高中低档同公式同常数）', () => {
-  it('21 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射；yedoensis/persica/cerasifera 花木族两档 mix 形态按 FLUTTER_TIER 取档）', () => {
+  it('22 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射；yedoensis/persica/cerasifera/mume 花木族两档 mix 形态按 FLUTTER_TIER 取档）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const tier = FLUTTER_TIER[id] ?? 0; // 两档 mix 形态取档（花木族 default 卡相——yedoensis/persica 花档 / cerasifera 叶档）
       const speciesWind = windOf(inject(SPECIES_LEAF[id]!()).vertexShader, tier);
@@ -374,7 +382,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
     }
   });
 
-  it('21 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例；cerasifera = default 紫叶卡构造色 0x6f2637——花木族卡相语义镜像〔default = 紫叶满冠非花相〕+ canopy 第三色相首例；persica = default 花卡构造色 0xf0ccd8——花木族卡相语义第二例〔default = 淡红重瓣满壳即花相，yedoensis 同型〕）', () => {
+  it('22 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例；cerasifera = default 紫叶卡构造色 0x6f2637——花木族卡相语义镜像〔default = 紫叶满冠非花相〕+ canopy 第三色相首例；persica = default 花卡构造色 0xf0ccd8——花木族卡相语义第二例〔default = 淡红重瓣满壳即花相，yedoensis 同型〕；mume = default 花卡构造色 0xf2e1e5——花木族卡相语义第三例〔default = 白-淡粉单瓣满壳即花相，白系回环第二点〕）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const table = BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!;
       const set = createBroadleafCanopyMaterials(id);
@@ -384,7 +392,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
       expect(set.trunkMaterial.color.getHex(), `${id} 表皮色一致`).toBe(table.trunkColor);
     }
     const crowns = BROADLEAF_CANOPY_MATERIAL_ASSET_IDS.map((id) => BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!.crownColor);
-    expect(new Set(crowns).size, '21 树种冠色应两两互异（中距色块横向可辨）').toBe(21);
+    expect(new Set(crowns).size, '22 树种冠色应两两互异（中距色块横向可辨）').toBe(22);
   });
 });
 
@@ -557,6 +565,17 @@ describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批
     expect(createBroadleafCanopyMaterials('asset_tree_persica', 'foliage').cardMaterial.color.getHex(), 'foliage 覆写生效').toBe(0x5f9247);
     expect(createBroadleafCanopyMaterials('asset_tree_persica', 'foliage').trunkMaterial.color.getHex(), '干柱色不随卡（冠变干不变——两卡干/骨架/皮同渲）').toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_persica']!.trunkColor);
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_persica']?.['autumn']).toBeUndefined(); // 无秋色卡（果不建模 Constraints——非季相卡位）
+  });
+
+  it('花木族第四例色锚（T013.4 Step 3b 先锁冠色行 + Step 3c 物种表行回填收口——**双卡 default+foliage 两行，yedoensis 型直接复制第三例**：default = 花期白-淡粉单瓣满壳裸枝 / foliage = 花后绿叶满冠；**色值经 MUME_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写字面量**）：default = MUME_PRESET_COLOR_ANCHORS.flower 0xf2e1e5（白-淡粉水红——**白系回环第二点**：R−G = 17 谱系链 yedoensis 白主调 8 → mume 17 → cerasifera 粉白 20 → persica 淡红 36 的淡粉端扩展档——同色域花型谱系分化〔团簇缺刻 vs 单生圆瓣平开〕承担互斥；三处同源之一：mumeMaterials MUME_FLOWER_CARD_COLOR ↔ 本行〔经资产侧 MUME_PRESET_COLOR_ANCHORS import〕↔ meta presets swatch〔3a import 同源〕；覆写值 = 物种表 crownColor 同值——**本资产物种表值 = default 花卡构造色**〔先花后叶，default 即花期相——yedoensis 同型第三例；undefined-preset（散布恒 default 卡）兜底位 = 花相白-淡粉〕，default 命中与未命中行为逐位一致——沿三先例）/ foliage = MUME_PRESET_COLOR_ANCHORS.leaf 0x649a4c（花后 rich green 中值——Spec「灰绿色」〔FRPS〕vs "rich green above"〔NC〕张力取中值记档；与 mumeMaterials MUME_LEAF_CARD_COLOR 同源同值 = createMumeCanopyMaterial〈high, "foliage"〉构造色——远景所见即所得 drift-lock）；无 autumn 行（梅果三判据全否不建模——Constraints，非季相卡位）', () => {
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_mume']?.['default']?.crownColor).toBe(MUME_PRESET_COLOR_ANCHORS.flower);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_mume']?.['default']?.crownColor).toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_mume']!.crownColor); // 物种表 = default 花卡构造色（undefined-preset 兜底 = 花相白-淡粉）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_mume']?.['foliage']?.crownColor).toBe(MUME_PRESET_COLOR_ANCHORS.leaf);
+    // foliage 远近基调同源 drift-lock（叶卡构造色 ↔ canopy 覆写行——三先例双卡同法）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_mume']?.['foliage']?.crownColor).toBe(createMumeCanopyMaterial('high', 'foliage').color.getHex());
+    expect(createBroadleafCanopyMaterials('asset_tree_mume', 'foliage').cardMaterial.color.getHex(), 'foliage 覆写生效').toBe(MUME_PRESET_COLOR_ANCHORS.leaf);
+    expect(createBroadleafCanopyMaterials('asset_tree_mume', 'foliage').trunkMaterial.color.getHex(), '干柱色不随卡（冠变干不变——两卡干/骨架/皮同渲）').toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_mume']!.trunkColor);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_mume']?.['autumn']).toBeUndefined(); // 无秋色卡（果不建模 Constraints——非季相卡位）
   });
 
   it('uTime 注入：提供时三材质（干柱/冠卡/深度程序）同引用；缺省自建——套内三材质同源、两套之间互相独立', () => {

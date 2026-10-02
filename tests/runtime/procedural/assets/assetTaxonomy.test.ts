@@ -4,7 +4,7 @@
  * 覆盖：
  * - 枚举值域约束：全部收割 meta 的 taxonomy.category ∈ ASSET_TAXONOMY_CATEGORIES、
  *   family（如有）∈ ASSET_TAXONOMY_FAMILIES——锁「所有程序化资产 meta 满足新枚举约束」；
- * - 38 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
+ * - 41 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
  *   约束，双闸——忘声明过不了 typecheck，声明了不登表过不了本测试）；
  * - family ↔ 大类配对约束（broadleaf/conifer/shrub → plant；三个设施细分 → facility）；
  * - proceduralProfile 数值纪律：min ≤ max、正数、有限；实测包围盒落带（细模档、
@@ -31,7 +31,7 @@ import { collectProceduralAssetMetas, getProceduralBuild } from '../../../../src
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
 import * as THREE from 'three';
 
-/** 40 资产归类映射表（整表锁——值域依据与 GLB 侧映射见 docs/procedural-assets/metadata-taxonomy.md；T022 删 v1 四低模植物 flower/shrub/oak/pine 后 23→19；T012.1 雪松 conifer 首例 19→20；T012.2 水杉 conifer 转正例 20→21；T012.3 圆柏 conifer 第三例 21→22〔conifer 计数 2→3，main 线〕；T012.4 白皮松 conifer 第四例 22→23〔conifer 计数 3→4，main 线〕；T025.1 批 A 交通静态六件 20→26、T025.2 批 B 休憩四件 26→30、T025.3 批 C 设备三件 30→33〔设施批，批次线自雪松分叉〕；两线合并 23∪33 = 36；T012.6 龙柏 conifer 第五例 36→37〔conifer 计数 4→5，main 线〕；T013.1 东京樱花 broadleaf 第十四例 37→38〔broadleaf 计数 13→14，main 线〕；T013.2 紫叶李 broadleaf 第十五例 38→39〔broadleaf 计数 14→15，main 线——花木族第二成员·彩叶 identity 首例 + 花卡语言首个复制消费者〕；T013.3 碧桃 broadleaf 第十六例 39→40〔broadleaf 计数 15→16，main 线——花木族第三成员·重瓣花语言首例 + 花色谱淡红系第三系 + 先花后叶满壳型第二例〕） */
+/** 40 资产归类映射表（整表锁——值域依据与 GLB 侧映射见 docs/procedural-assets/metadata-taxonomy.md；T022 删 v1 四低模植物 flower/shrub/oak/pine 后 23→19；T012.1 雪松 conifer 首例 19→20；T012.2 水杉 conifer 转正例 20→21；T012.3 圆柏 conifer 第三例 21→22〔conifer 计数 2→3，main 线〕；T012.4 白皮松 conifer 第四例 22→23〔conifer 计数 3→4，main 线〕；T025.1 批 A 交通静态六件 20→26、T025.2 批 B 休憩四件 26→30、T025.3 批 C 设备三件 30→33〔设施批，批次线自雪松分叉〕；两线合并 23∪33 = 36；T012.6 龙柏 conifer 第五例 36→37〔conifer 计数 4→5，main 线〕；T013.1 东京樱花 broadleaf 第十四例 37→38〔broadleaf 计数 13→14，main 线〕；T013.2 紫叶李 broadleaf 第十五例 38→39〔broadleaf 计数 14→15，main 线——花木族第二成员·彩叶 identity 首例 + 花卡语言首个复制消费者〕；T013.3 碧桃 broadleaf 第十六例 39→40〔broadleaf 计数 15→16，main 线——花木族第三成员·重瓣花语言首例 + 花色谱淡红系第三系 + 先花后叶满壳型第二例〕；T013.4 梅花 broadleaf 第十七例 40→41〔broadleaf 计数 16→17，main 线——花木族第四成员·白系回环第二点 + 单生朵卡腋生列第三式 + zigzag 强表达首例 + 先花后叶满壳型第三例〕） */
 const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; family?: AssetTaxonomyFamily }> = {
   asset_tree_3a: { category: 'plant', family: 'broadleaf' },
   asset_tree_celtis: { category: 'plant', family: 'broadleaf' }, // T011.1 朴树——阔叶家族第二实例
@@ -54,6 +54,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_tree_yedoensis: { category: 'plant', family: 'broadleaf' }, // T013.1 东京樱花——阔叶家族**第十四实例（花木族首成员·花卡语言首证）**（蔷薇科樱属落叶乔木按家族形态域归 broadleaf——观花为语言轴非形态域分类轴：Step 1 裁定 1 伞形开张杯状冠 ⊂ 阔叶参数域 + 花卡双卡分源 = 资产侧语言位，零契约级结构需求不另立形态域行；花先叶开放 + 满树繁花双形态卡 = D19.2/D44 结构级变体首例，记档见资产模块头）
   asset_tree_cerasifera: { category: 'plant', family: 'broadleaf' }, // T013.2 紫叶李——阔叶家族**第十五实例（花木族第二成员·彩叶 identity 首例 + 花卡语言首个复制消费者）**（蔷薇科李属落叶小乔木按家族形态域归 broadleaf——圆头-卵圆冠 ⊂ 阔叶参数域 + 花卡双卡分源 = 资产侧语言位〔013.1 裁定同构〕；紫叶长季满冠 + 花季花叶同放双形态卡 = yedoensis 镜像语义——**花叶同放类首例**，记档见资产模块头）
   asset_tree_persica: { category: 'plant', family: 'broadleaf' }, // T013.3 碧桃——阔叶家族**第十六实例（花木族第三成员·重瓣花语言首例 + 花色谱淡红系第三系 + 先花后叶满壳型第二例）**（蔷薇科桃属落叶小乔木按家族形态域归 broadleaf——平展圆头开张冠 ⊂ 阔叶参数域 + 重瓣花卡双卡分源 = 资产侧语言位〔013.1 裁定同构第三例〕；花期淡红重瓣满壳 + 花后绿叶双形态卡 = yedoensis 型直接复制第二例——**卡位语义两型各第二例，推广性闭环**，记档见资产模块头）
+  asset_tree_mume: { category: 'plant', family: 'broadleaf' }, // T013.4 梅花——阔叶家族**第十七实例（花木族第四成员·白系回环第二点 + 单生朵卡布局第三式〔腋生节位列〕+ zigzag 强表达首例〔新骨架枝姿语言位〕+ 先花后叶满壳型第三例 + 树皮第 19 新语言〔灰绿平滑带〕）**（蔷薇科李（杏）属落叶小乔木按家族形态域归 broadleaf——圆头-椭圆开张冠 ⊂ 阔叶参数域 + 单生朵卡/zigzag 枝姿 = 资产侧语言位〔013.1 裁定同构第四例，零契约级结构需求〕；花期白-淡粉单瓣满壳裸枝 + 花后绿叶双形态卡 = yedoensis 型直接复制第三例，记档见资产模块头）
   asset_signpost: { category: 'facility', family: 'road-facility' },
   asset_trashbin: { category: 'facility', family: 'public-facility' },
   asset_streetlamp: { category: 'facility', family: 'road-facility' },

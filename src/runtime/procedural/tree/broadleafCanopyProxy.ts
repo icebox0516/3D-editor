@@ -123,6 +123,9 @@ import { buildCerasiferaGeometry } from './cerasifera/cerasiferaGeometry';
 import { CERASIFERA_SHAPE_PROFILES } from './cerasifera/cerasiferaShapeProfile';
 import { buildPersicaGeometry } from './persica/persicaGeometry';
 import { PERSICA_SHAPE_PROFILES } from './persica/persicaShapeProfile';
+import { buildMumeGeometry } from './mume/mumeGeometry';
+import { MUME_SHAPE_PROFILES } from './mume/mumeShapeProfile';
+import type { MumeShapeProfile } from './mume/mumeShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -177,7 +180,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 21 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 22 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -285,6 +288,21 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_persica: {
     profiles: PERSICA_SHAPE_PROFILES,
     buildLow: (rng, p) => buildPersicaGeometry(rng, p, 'low', 'default'),
+  },
+  // 花木族第四例行（T013.4 Step 3c——阔叶家族第十七实例·白系回环第二点，数据驱动
+  // 接入同三花木族先例，算法体零改动、无 cast）：MUME_SHAPE_PROFILES 即
+  // BroadleafShapeProfile（Family 判定 broadleaf——013.1 裁定同构：圆头-椭圆开张冠 ⊂
+  // 阔叶参数域 + 单生朵卡/zigzag 枝姿 = 资产侧语言位）；preset 固定 'default'——簇位表
+  // rng 恒等不随卡（69690 双卡恒等——骨架/簇位生成不读 preset），canopy 收割面（簇表/
+  // groundShift/干基半径）与卡无关；default = 散布链恒定卡相（provideSource 不携
+  // preset → 冠色 undefined → 物种表 default 白-淡粉花相——yedoensis/persica 花相
+  // 兜底的同型第三例，冠色行落 broadleafCanopyMaterials）；buildLow 形参经 as 收窄到
+  // MumeShapeProfile（本资产逐槽 heightDomain 字段——类型面适配同 conifer 行先例；
+  // profileForSeed 只索引不消费字段，本行发出者恒为 MUME_SHAPE_PROFILES[slot] 原件，
+  // 运行时无 widening）
+  asset_tree_mume: {
+    profiles: MUME_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildMumeGeometry(rng, p as MumeShapeProfile, 'low', 'default'),
   },
 };
 
