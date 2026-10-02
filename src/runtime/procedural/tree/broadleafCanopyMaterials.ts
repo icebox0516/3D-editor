@@ -149,7 +149,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 18 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 20 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -359,6 +359,29 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: 0xf0e8ec,
     trunkColor: 0x88867f,
     variation: { hueCold: [0.95, 1.0, 1.04], hueWarm: [1.06, 1.04, 0.9], hueK: 6.713, hueC: 0.23, lumaBase: 0.92, lumaSpan: 0.16, lumaK: 4.317, lumaC: 0.47, transBase: 0.55, transSpan: 0.45, transK: 7.813, transC: 0.51, transColor: [0.62, 0.94, 0.36], transPeak: 0.33 },
+  },
+  // 花木族第二例行（T013.2 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿 yedoensis「3b 先锁色、物种表行 3c 落地回填」先例）：
+  // **快颤两档取叶档——yedoensis 取花档的镜像**（default 卡相 = 紫叶满冠〔叶卡近满
+  // 布〕，canopy 卡无 uv.y 两档路由、单式取 default 卡相叶档常数转录——花档差
+  // ≤2.5mm / ≤6 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器 cerasifera
+  // 分支取 mix 第二参数）。缓摆/相位逐数直录 CER_WIND（hash 97.433/5.3 + 71.277/7.6
+  // 与先例相位流去相关；高度锚 0.16667 = 1/6.0 预定锚——**3c 探针实测 slot-0
+  // 6.0135/6.0617 偏差 ≤1% 材质零动**，本行随材质现值 drift-lock；摆幅 0.034 /
+  // 频率 1.25 = 小树短杠杆缩档）。冠色 0x6f2637 = **default 卡（长季紫叶满冠）构造色
+  // CERASIFERA_LEAF_CARD_COLOR——canopy 第三色相首例**（白粉花相/亮绿叶相后首个
+  // 紫红叶相；undefined-preset〔散布恒 default 卡〕兜底位 = 紫叶相——yedoensis 花相
+  // 白兜底的镜像记档）；皮色 0x77645e = 第 18 皮语言同系变体红褐-暗灰基
+  //（createCerasiferaBarkMaterial 构造色）；variation = 叶域转录（default 卡叶头
+  // cerLHue/cerLLuma/cerTransVar/透射——花域无变奏式，变奏面唯一来源；hue 冷暖
+  // 位次与紫叶谱位语义倒置记档：第一参数 = 铜红端 / 第二参数 = 深紫端，按 canopy
+  // mix 位次逐数转录同式同值；透射 0.34 家族链顶 × 红紫光晕色 (0.95, 0.28, 0.44)
+  // ——CER_DEFAULT_TRANSLUCENCY 叶域，「highly translucent」双问上取）。
+  asset_tree_cerasifera: {
+    wind: { heightScale: 0.16667, swayPhaseK: 97.433, swayPhaseC: 5.3, swayAmplitude: 0.034, swayFrequency: 1.25, flutterPhaseK: 71.277, flutterPhaseC: 7.6, flutterAmplitude: 0.0065, flutterFrequencyBase: 13, flutterFrequencySpan: 6 },
+    crownColor: 0x6f2637,
+    trunkColor: 0x77645e,
+    variation: { hueCold: [1.09, 0.95, 0.85], hueWarm: [0.9, 0.95, 1.15], hueK: 6.513, hueC: 0.29, lumaBase: 0.88, lumaSpan: 0.18, lumaK: 4.517, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 7.613, transC: 0.57, transColor: [0.95, 0.28, 0.44], transPeak: 0.34 },
   },
 };
 
@@ -607,6 +630,30 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // > 国槐 #568a3e）。与 yedoensisMaterials YEDOENSIS_LEAF_CARD_COLOR
       // **同源同值**（叶卡基色 ↔ 本行 ↔ meta swatch〔3a〕——三处同源之二）。
       crownColor: 0x6fa24a,
+    },
+  },
+  asset_tree_cerasifera: {
+    default: {
+      // 紫叶李 default 冠卡（T013.2 Step 3b 先锁色 + Step 3c 物种表行回填收口——
+      // **双卡 = 卡相季语义非色相变体，yedoensis 镜像**：default = 长季紫叶满冠相，
+      // 散布主用例）：冠色 0x6f2637 **claret 紫红**（Spec §5.1 Bean's 叶色三段序列
+      // 中段成叶主锚 + 照片双问紫红-青铜带〔上面深紫红〕；hue ≈346°、R−G = 73、
+      // 亮度 ≈62——**canopy 第三色相首例**：白粉花相 yedoensis-default / 亮绿叶相
+      // yedoensis-foliage 后库内首个紫红叶相冠色块）。**三处同源**之一
+      //（cerasiferaMaterials CERASIFERA_LEAF_CARD_COLOR 0x6f2637〔3b 已同值交付〕
+      // ↔ 本行 ↔ meta presets swatch〔3a〕，T024 纪律）；覆写值 = 物种表 crownColor
+      // 同值，default 命中与未命中行为逐位一致——沿 yedoensis 先例。
+      crownColor: 0x6f2637,
+    },
+    blossom: {
+      // 紫叶李 blossom 冠卡（花季花叶同放混布相——双卡第二卡：花单生粉白 + 嫩叶宝石红
+      // 同框，Spec §5.2 花叶比 50–60:40–50 双问承重带；远景冠色块取花相主调）：冠色
+      // 0xf3dfe6 **粉白（偏粉端）**（Spec §5.2 开瓣白-淡粉晕主调 atropurpurea 系——
+      // R−G = 20 偏粉 vs yedoensis #f0e8ec R−G = 8 白主调，分征记档）。与
+      // cerasiferaMaterials CERASIFERA_FLOWER_CARD_COLOR **同源同值**（花卡基色 ↔
+      // 本行 ↔ meta swatch〔3a〕——三处同源之二；远景所见即所得 drift-lock——远冠
+      // 粉白花相 vs 近景 blossom 卡同调）。
+      crownColor: 0xf3dfe6,
     },
   },
 };

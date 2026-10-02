@@ -140,6 +140,8 @@ import { createKaizukaHandle } from '../runtime/procedural/tree/kaizuka/kaizukaS
 import type { KaizukaHandle } from '../runtime/procedural/tree/kaizuka/kaizukaStage';
 import { createYedoensisHandle } from '../runtime/procedural/tree/yedoensis/yedoensisStage';
 import type { YedoensisHandle } from '../runtime/procedural/tree/yedoensis/yedoensisStage';
+import { createCerasiferaHandle } from '../runtime/procedural/tree/cerasifera/cerasiferaStage';
+import type { CerasiferaHandle } from '../runtime/procedural/tree/cerasifera/cerasiferaStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -545,6 +547,7 @@ declare global {
     __bungeana?: BungeanaHandle;
     __kaizuka?: KaizukaHandle;
     __yedoensis?: YedoensisHandle;
+    __cerasifera?: CerasiferaHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1433,6 +1436,24 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__yedoensis = yedoensis;
   }
+  // T013.2 DEV 出图面：window.__cerasifera（紫叶李 slot-0 锚点树直挂渲染场景——花木族
+  // 第二成员·彩叶 identity 首例 + 双卡镜像语义首例：独立 group 挂 scene 兄弟组不参与
+  // 拾取；mount(preset) 双卡单树〔几何随卡分源——default 紫叶满冠 / blossom 花叶同放〕/
+  // mountCards 双卡并排〔Step 4 双卡验收载体〕/ mountSlots 8 槽批量 / mountLevels 三档
+  // 对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证〔紫叶李 6m
+  // 级——视心 4.0 实数版，见 cerasiferaStage 模块头「树高参考」〕。实现全在
+  // runtime/procedural/tree/cerasifera/cerasiferaStage——组合根只装配，dispose 只摘
+  // 自己的实例）。
+  let cerasifera: CerasiferaHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    cerasifera = createCerasiferaHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__cerasifera = cerasifera;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1781,6 +1802,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (yedoensis && typeof window !== 'undefined' && window.__yedoensis === yedoensis) {
         yedoensis.dispose();
         delete window.__yedoensis;
+      }
+      // T013.2 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (cerasifera && typeof window !== 'undefined' && window.__cerasifera === cerasifera) {
+        cerasifera.dispose();
+        delete window.__cerasifera;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

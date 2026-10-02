@@ -23,6 +23,7 @@
 | 女贞 ligustrum | `asset_tree_ligustrum` | 011.11 | `ligustrum-reference.md` | 常绿第二例（沿樟口径）；对生单叶挂点首例 + 肾形核果满冠下垂账目 + 树皮第 12 语言 |
 | 垂柳 salix | `asset_tree_salix` | 011.12 | `salix-reference.md` | 垂枝形态域首例（契约应力位①档实证）；狭披针细叶 + 喷泉垂帘 + 树皮第 13 语言 |
 | 东京樱花 yedoensis（花木族首成员——观花语言轴见 `flowering.md`） | `asset_tree_yedoensis` | 013.1 | `yedoensis-reference.md` | BroadleafShapeProfile 第十四实例化（Family 复用裁定首例——观花 = 资产侧语言位）；花先叶双卡几何分源首例 + 花簇卡满壳 SDF + 树皮第 18 语言 |
+| 紫叶李 cerasifera（花木族第二成员——观花语言轴见 `flowering.md`） | `asset_tree_cerasifera` | 013.2 | `cerasifera-reference.md` | BroadleafShapeProfile 第十五实例化（**彩叶 identity 首例**——库内首个非绿叶卡色链 / canopy 第三色相紫红）；花叶同放双卡语义翻转首例 + 单生朵卡 + 树皮第 18 语言同系变体 |
 
 ## 叶形 SDF 谱系（单叶系）
 
@@ -36,6 +37,7 @@
 - 卵形-卵状披针全缘零载波 · 近零脉（樟全缘路径简化版：无腺窝无离基三出、先端变指数域放宽）→ ligustrum
 - 狭披针-线状披针（窄域极端长宽比 8–15 + 先端长渐尖变指数上探 + 高频细齿小幅值载波〔「齿极细密近全缘观感」= zelkova 单频法频率上探 13 齿〕+ 近零侧脉）→ salix
 - 卵形-倒卵形变奏 + **尖锐重锯齿两级载波**（主齿 56.55 + 副齿 131.9 相位错开 1.7——zelkova 单频法两级扩展；齿端腺体近景不承重）+ 两面色差 + 透射 0.33 + 侧脉 ≈2π·8.5 对 → yedoensis（观花成员叶卡——foliage 满冠 + default 零星叶同域 v∈[6,7)）
+- 椭圆/卵/倒卵逐叶变奏 + **圆钝锯齿缓载波单级**（2π·7.5 = 47.12 pow 1.9 圆钝 + 低频缓幅调制 sin(v·7.85)——zelkova 单频法低频缓幅变体；vs yedoensis 两级重锯齿不串种；Mid = 齿带版 2π·4.5）+ **紫叶两面色差**（上面深紫红 / 下面淡紫灰 ×(1.12,1.32,1.55)——彩叶首例）+ **透射 0.34 家族顶档**（红紫光晕 (0.95,0.28,0.44)「highly translucent」双问上取）+ 侧脉 6.5 对淡红 + 紫度域宽 aLeafRand 键控卡间微变幅（不立槽轴）→ cerasifera（彩叶 identity——default 紫叶满冠 + blossom 幼叶宝石红端 preset 键控）
 
 ## 复叶谱系（1 卡承载整枚复叶）
 
@@ -78,6 +80,7 @@
 - 灰褐基 + 细窄纵脊浅沟**低浮雕** + 干面细纹亮线 → ligustrum（第 12 语言）
 - 暗灰黑（全家族最暗基）+ **波状不规则**纵沟脊 + 沟深 + 脊浅褐 vs 沟近黑**双色强对比系统**（vs 先例单色系）+ 横椭圆修剪残桩 → salix（第 13 语言）
 - 灰–灰褐基（#88867f）+ **横向皮孔纹带**（18×64 格 u 拉长 ×4.2 微斜 0.30——vs koe 第 7 点状麻点横纹带状差分）+ 光泽档（roughness 0.60）+ 干侧显纹 62% 衰减门控 → yedoensis（第 18 语言——NC State "glossy bark with prominent horizontal lenticels" 承重）
+- 红褐-暗灰基（#77645e——R−G=19 红褐偏移〔vs yedoensis 中性灰向〕+ 亮度 105 全家族最暗端）+ 横纹皮孔带（16×58 格 ×0.58/2.40 椭圆比微斜 0.34——**第 18 语言同系变体**：机制同型参数域去相关，不立新语言号）+ 光泽降档（roughness 0.74 中间档——Spec 无 glossy 词）+ 当年生小枝暗红两档 → cerasifera（第 18 语言变体——NC State "red-brown to dark gray" + "many horizontal lenticels" 承重）
 
 ## 花果器官（零 rng 确定性账目法）
 
@@ -95,7 +98,7 @@
 - 革质光泽（specular 档位校准 + envMap 缺口记档）→ camphor
 - 革质光泽 **A/B 判读口径**（同机位同问题对照基线树 + 像素高光探针——「哑光」读向若与樟 011.2 校准基线同档 = 缺口 B 结构上限非树级回退）→ ligustrum
 - 「单面镜」两面分化（上面强光泽 + 背面无 glaucous 深绿——vs 樟「亮面+粉背」对照画面验证）→ ligustrum
-- 小枝两档（当年生黄褐-红铜 vs 老枝灰褐 + 皮孔带）→ fraxinus 首例（ligustrum 沿用）
+- 小枝两档（当年生黄褐-红铜 vs 老枝灰褐 + 皮孔带）→ fraxinus 首例（ligustrum 沿用；cerasifera 当年生**暗红** ×(1.30,0.80,0.78) 沿用）
 - 两面色差档位谱（灰白重档 sophora ↔ 弱档 fraxinus）→ sophora / fraxinus
 - 背光透射家族值域链 → 各任务书材质段（透射值以原任务书为准；salix 0.44 上沿试探〔B25 黄绿光晕画面验证〕）
 - 缘齿载波单频法（「整齐」= 零抖动）→ zelkova（fraxinus 回归同法；salix 频率上探——高频小幅值「近全缘观感」档）

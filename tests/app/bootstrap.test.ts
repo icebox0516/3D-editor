@@ -407,7 +407,8 @@ describe('registerAssets', () => {
     // tree_fraxinus < tree_ginkgo < tree_juniperus（T012.3 conifer 第三例）< tree_kaizuka（T012.6 conifer 第五例）<
     // tree_koelreuteria < tree_ligustrum
     // < tree_metasequoia（T012.2 conifer 转正例）< tree_platanus < tree_salix < tree_sophora < tree_triadica <
-    // tree_zelkova）；T025 设施六件按文件名字母序与树交错：bollard <
+    // tree_yedoensis（T013.1 花木族首成员）< tree_zelkova）；T013.2 紫叶李（花木族第二成员·
+    // 彩叶 identity 首例）按字典序插入 tree_celtis < tree_cerasifera < tree_fraxinus；T025 设施六件按文件名字母序与树交错：bollard <
     // pedestrian_barrier < road_barrier < seedstack < speedbump < trafficcone < tree_* < wheelstop；
     // T025.2 批 B 四件同字母序插入：bike_rack < bollard 前、leisure_table 在 bollard 后、
     // parasol 在 pedestrian_barrier 前、planter 在 pedestrian_barrier 后）；T025.3 批 C 三件
@@ -434,6 +435,7 @@ describe('registerAssets', () => {
       'asset_tree_camphor',
       'asset_tree_cedrus',
       'asset_tree_celtis',
+      'asset_tree_cerasifera',
       'asset_tree_fraxinus',
       'asset_tree_ginkgo',
       'asset_tree_juniperus',

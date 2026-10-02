@@ -119,6 +119,8 @@ import { buildZelkovaGeometry } from './zelkova/zelkovaGeometry';
 import { ZELKOVA_SHAPE_PROFILES } from './zelkova/zelkovaShapeProfile';
 import { buildYedoensisGeometry } from './yedoensis/yedoensisGeometry';
 import { YEDOENSIS_SHAPE_PROFILES } from './yedoensis/yedoensisShapeProfile';
+import { buildCerasiferaGeometry } from './cerasifera/cerasiferaGeometry';
+import { CERASIFERA_SHAPE_PROFILES } from './cerasifera/cerasiferaShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -173,7 +175,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 18 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 20 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -258,6 +260,17 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_yedoensis: {
     profiles: YEDOENSIS_SHAPE_PROFILES,
     buildLow: (rng, p) => buildYedoensisGeometry(rng, p, 'low', 'default'),
+  },
+  // 花木族第二例行（T013.2 Step 3c——阔叶家族第十五实例·彩叶 identity 首例，数据驱动
+  // 接入同 yedoensis 先例，算法体零改动、无 cast）：CERASIFERA_SHAPE_PROFILES 即
+  // BroadleafShapeProfile（Family 判定 broadleaf——013.1 裁定同构：圆头-卵圆冠 ⊂
+  // 阔叶参数域 + 花卡 = 资产侧语言位）；preset 固定 'default'——簇位表 rng 恒等不随卡
+  //（76514 双卡恒等——骨架/簇位生成不读 preset），canopy 收割面（簇表/groundShift/
+  // 干基半径）与卡无关；default = 散布链恒定卡相（provideSource 不携 preset → 冠色
+  // undefined → 物种表 default 紫叶相——yedoensis 花相白兜底的镜像记档）
+  asset_tree_cerasifera: {
+    profiles: CERASIFERA_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildCerasiferaGeometry(rng, p, 'low', 'default'),
   },
 };
 

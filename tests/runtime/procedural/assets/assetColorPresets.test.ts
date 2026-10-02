@@ -45,6 +45,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_bungeana: [DEFAULT_COLOR_PRESET_ID], // T012.4 针叶族第四例：常绿 default 单卡（012.4 待裁决位 4——常绿无季相证据不建卡：三源无秋色语句阴性 + 深绿-中绿带黄绿/灰绿全年稳定；swatch #606d47 = needleColorSun/Shade 严格中点——常绿构造中点式第三例；meta ↔ bungeanaMaterials 束卡构造色 0x606d47 ↔ CROWN_PRESETS 三处同源〔3b 已同值交付对账一致〕）
   asset_tree_kaizuka: [DEFAULT_COLOR_PRESET_ID], // T012.6 针叶族第五例：常绿 default 单卡（012.6 待裁决位 7——常绿无季相证据不建卡：四源无秋色语句阴性 +「四季常青」Verified；swatch #406d46 = needleColorSun/Shade 严格中点——常绿构造中点式第四例；meta〔constructDefaultSwatch 色值零内嵌〕↔ kaizukaMaterials 绳卡构造色 0x406d46 ↔ CROWN_PRESETS 三处同源〔3b 已同值交付〕）
   asset_tree_yedoensis: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T013.1 花木族首成员（阔叶第十四例）：**双形态卡**——default 花期满树繁花（白-淡粉晕）/ foliage 花后绿叶（亮绿）——卡 = 几何分源结构级变体（D19.2/D44——vs 族内 autumn 纯色卡；卡 id 'foliage' 入域 §2.1 记档；swatch 初值与 3b 构造色对账归合并轮；canopy 冠色覆写行随 3c 加行——本表先行声明）
+  asset_tree_cerasifera: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.2 花木族第二成员（阔叶第十五例·彩叶 identity 首例 + 花卡语言首个复制消费者）：**双形态卡 yedoensis 镜像语义**——default 长季·紫叶满冠（claret 紫红 #6f2637）/ blossom 花季·花叶同放（粉白 #f3dfe6）——花叶同放类首例（epic 待裁决位 4）；卡 id 'blossom' 入域（§2.1 记档）；swatch 三处同源已对账（meta ↔ cerasiferaMaterials CERASIFERA_LEAF/FLOWER_CARD_COLOR ↔ CROWN_PRESETS 紫红冠色行随 3c 加行——本表先行声明）
   asset_signpost: [],
   asset_trashbin: [],
   asset_streetlamp: [],
@@ -93,9 +94,9 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 14 树上锁定）', () => {
+  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 15 树上锁定）', () => {
     const trees = metas.filter((m) => m.taxonomy.family === 'broadleaf');
-    expect(trees.length).toBe(14);
+    expect(trees.length).toBe(15); // T013.2 紫叶李第十五例（broadleaf 计数 14→15）
     for (const meta of trees) {
       expect(meta.presets.length > 0, meta.id).toBe(true);
     }
@@ -110,8 +111,8 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（17 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕，防两处卡集漂移）', () => {
-    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(17); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis（龙柏 default 单卡 / 东京樱花双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
+  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（18 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕+ cerasifera 双形态卡〔T013.2 花木族第二成员——3c 加行：default 紫红 claret **canopy 第三色相首例** / blossom 粉白，yedoensis 镜像语义；物种表行同步 3c〕，防两处卡集漂移）', () => {
+    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(18); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis + cerasifera（龙柏 default 单卡 / 东京樱花·紫叶李双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     for (const [assetId, cards] of Object.entries(BROADLEAF_CANOPY_CROWN_PRESETS)) {
       const declared = EXPECTED_PRESETS[assetId];
