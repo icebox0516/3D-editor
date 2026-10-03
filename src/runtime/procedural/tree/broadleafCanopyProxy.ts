@@ -129,6 +129,9 @@ import type { MumeShapeProfile } from './mume/mumeShapeProfile';
 import { buildSpectabilisGeometry } from './spectabilis/spectabilisGeometry';
 import { SPECTABILIS_SHAPE_PROFILES } from './spectabilis/spectabilisShapeProfile';
 import type { SpectabilisShapeProfile } from './spectabilis/spectabilisShapeProfile';
+import { buildMicromalusGeometry } from './micromalus/micromalusGeometry';
+import { MICROMALUS_SHAPE_PROFILES } from './micromalus/micromalusShapeProfile';
+import type { MicromalusShapeProfile } from './micromalus/micromalusShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -322,6 +325,23 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_spectabilis: {
     profiles: SPECTABILIS_SHAPE_PROFILES,
     buildLow: (rng, p) => buildSpectabilisGeometry(rng, p as SpectabilisShapeProfile, 'low', 'default'),
+  },
+  // 花木族第六例行（T013.6 Step 3c——阔叶家族第十九实例·苹果属第二例〔spectabilis 同构
+  // 参数面首消费〕，数据驱动接入同五花木族先例，算法体零改动、无 cast 面）：
+  // MICROMALUS_SHAPE_PROFILES 为 MicromalusShapeProfile（BroadleafShapeProfile + 资产侧
+  // 逐槽 heightDomain 体量域——mume/spectabilis 机制链第三例〔窄冠直立族内最窄端
+  // w/h 0.710–0.893〕），profiles 字段的结构通道同 mume/spectabilis 行；preset 固定
+  // 'default'——簇位表 rng 恒等不随卡（76718 双卡恒等——骨架/簇位生成不读 preset，
+  // preset 只进消费后卡角色映射），canopy 收割面（簇表/groundShift/干基半径）与卡
+  // 无关；default = 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined →
+  // 物种表 default 绿叶相——cerasifera 紫叶兜底的镜像第三例，花相粉花经 blossom
+  // 覆写行表达，冠色行落 broadleafCanopyMaterials）；buildLow 形参经 as 收窄到
+  // MicromalusShapeProfile（本资产逐槽 heightDomain 字段——类型面适配同 mume/
+  // spectabilis 行先例；profileForSeed 只索引不消费字段，本行发出者恒为
+  // MICROMALUS_SHAPE_PROFILES[slot] 原件，运行时无 widening）
+  asset_tree_micromalus: {
+    profiles: MICROMALUS_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildMicromalusGeometry(rng, p as MicromalusShapeProfile, 'low', 'default'),
   },
 };
 

@@ -148,6 +148,9 @@ import { createMumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
 import type { MumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
 import { createSpectabilisHandle } from '../runtime/procedural/tree/spectabilis/spectabilisStage';
 import type { SpectabilisHandle } from '../runtime/procedural/tree/spectabilis/spectabilisStage';
+// T013.6 西府海棠 DEV 出图面（花木族第六成员·苹果属第二例——spectabilis 同构参数面首消费）
+import { createMicromalusHandle } from '../runtime/procedural/tree/micromalus/micromalusStage';
+import type { MicromalusHandle } from '../runtime/procedural/tree/micromalus/micromalusStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -557,6 +560,7 @@ declare global {
     __persica?: PersicaHandle;
     __mume?: MumeHandle;
     __spectabilis?: SpectabilisHandle;
+    __micromalus?: MicromalusHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1519,6 +1523,26 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__spectabilis = spectabilis;
   }
+  // T013.6 DEV 出图面：window.__micromalus（西府海棠 slot-0 锚点树直挂渲染场景——花木族
+  // 第六成员·苹果属第二例 + 团簇卡方法复制第三消费者〔伞形聚簇 4–7 朵 + 长梗斜展疏松〕+
+  // 花叶同放混布双卡（cerasifera 型）第三例 + 蕾 carmine→开粉族内首个瓣内径向双色 + 树皮
+  // 第 19 语言 spectabilis 变体直接复制〔灰褐平滑〕：独立 group 挂 scene 兄弟组不参与拾取；
+  // mount(preset) 双卡单树〔几何随卡分源——default 长季绿叶满冠 / blossom 花季花叶同放
+  // 混布〕/ mountCards 双卡并排〔Step 4 双卡验收载体〕/ mountSlots 8 槽批量 /
+  // mountLevels 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证
+  // 〔西府海棠 ≈3.8m 级族内最矮端——视心 2.6 实数版，见 micromalusStage 模块头「树高
+  // 参考」〕。实现全在 runtime/procedural/tree/micromalus/micromalusStage——组合根只
+  // 装配，dispose 只摘自己的实例）。
+  let micromalus: MicromalusHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    micromalus = createMicromalusHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__micromalus = micromalus;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1887,6 +1911,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (spectabilis && typeof window !== 'undefined' && window.__spectabilis === spectabilis) {
         spectabilis.dispose();
         delete window.__spectabilis;
+      }
+      // T013.6 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (micromalus && typeof window !== 'undefined' && window.__micromalus === micromalus) {
+        micromalus.dispose();
+        delete window.__micromalus;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

@@ -89,6 +89,12 @@ import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 // SPECTABILIS_PRESET_COLOR_ANCHORS——禁手写字面量；三处同源 = spectabilisMaterials
 // 常量 ↔ meta presets swatch ↔ 本表，mume 同构 DAG）
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
+// T013.6 西府海棠色锚（花木族第六例——苹果属第二例 + 粉系主花色首例 + 蕾 carmine→开粉
+// 瓣内径向双色）：三处同源锚点之三消费位（本表 CROWN_PRESETS 双卡两行 + 物种表冠/皮色
+// import 消费 profile 侧导出 MICROMALUS_PRESET_COLOR_ANCHORS——禁手写字面量；三处同源
+// = micromalusMaterials 常量 ↔ meta presets swatch ↔ 本表，**单源在 profile〔纯数据文件〕
+// ——与 spectabilis〔入口组装〕/ mume〔材质侧定义〕反向的第三种 DAG，无循环 import 风险**）
+import { MICROMALUS_PRESET_COLOR_ANCHORS } from './micromalus/micromalusShapeProfile';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -158,7 +164,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 23 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 24 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -471,6 +477,36 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     wind: { heightScale: 0.16667, swayPhaseK: 107.213, swayPhaseC: 6.4, swayAmplitude: 0.035, swayFrequency: 1.22, flutterPhaseK: 85.933, flutterPhaseC: 8.8, flutterAmplitude: 0.005, flutterFrequencyBase: 14, flutterFrequencySpan: 6 },
     crownColor: SPECTABILIS_PRESET_COLOR_ANCHORS.leaf,
     trunkColor: SPECTABILIS_PRESET_COLOR_ANCHORS.bark,
+    variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.313, hueC: 0.31, lumaBase: 0.9, lumaSpan: 0.14, lumaK: 4.217, lumaC: 0.45, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.58, 0.89, 0.38], transPeak: 0.325 },
+  },
+  // 花木族第六例行（T013.6 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿五先例「3b 先锁色、物种表行 3c 落地回填」时序）：
+  // **快颤两档取叶档——cerasifera 镜像第三例**（default 卡相 = 长季绿叶满冠〔叶卡 only
+  // 无地板——default = 绿叶满冠零花卡〕，canopy 卡无 uv.y 两档路由、单式取 default 卡相
+  // 叶档常数转录〔花簇卡长梗斜展快颤 0.0055 / 21+10·phase vs 叶卡 0.005 / 14+6·phase
+  // ——花档差 ≤0.5mm / ≤7 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器
+  // micromalus 分支取 mix 第二参数〕）。缓摆/相位逐数直录 MCM_WIND（hash 109.417/5.9 +
+  // 88.271/7.3 与二十先例相位流去相关；高度锚 0.26316 = 1/3.8 预定锚——**3c 探针实测
+  // slot-0 3.7271/3.8596 偏差 −1.9%/+1.6% ⊂ ±2% 一次锚准带，零校准轮**〔mume/
+  // spectabilis 零校准先例同款〕，本行随材质现值 drift-lock；摆幅 0.035 / 频率 1.22 为
+  // 绝对物理量不随锚联动）。冠色 = **default 卡（长季绿叶满冠）构造色
+  // MICROMALUS_LEAF_CARD_COLOR 0x6aa14d〔三处同源之一——经
+  // MICROMALUS_PRESET_COLOR_ANCHORS.leaf import 消费，嫩绿 rich green 带 spectabilis
+  // 工程沿用同值——blossom 幼叶与 default 成叶共用域；**与 spectabilis 行冠色同值 =
+  // 苹果属第二例绿叶同值沿用的已知同值对（中距色块横向可辨判据对该同属同绿对让位形态
+  // 比可辨——归主代理裁定记档）**〕；undefined-preset〔散布恒 default 卡〕兜底位 =
+  // 绿叶相——cerasifera 紫叶兜底的镜像第三例（花木族 default=绿叶语义的第三个成员），
+  // 花相粉花经 blossom 覆写行表达**；皮色 0x8d8a85 = **第 19 语言 spectabilis 变体直接
+  // 复制灰褐平滑带同值**基色（createMicromalusBarkMaterial 构造色——R−G = 3 微暖灰
+  // 去绿偏与 spectabilis 同值〔vs mume G−R = +5 谱系唯一绿偏〕；经 ANCHORS.bark import
+  // 消费）；variation = 叶域转录（mcmLHue/mcmLLuma/mcmTransVar/透射——spectabilis 同值
+  // 直承：花域绝对赋值无变奏式，变奏面唯一来源，五先例同判）；透射 0.325 家族值域链
+  // 中带 × 绿黄透光色 (0.58, 0.89, 0.38)——MCM_DEFAULT_TRANSLUCENCY 叶域分支
+  // （blossom 花域同值——卡间透射不随卡分叉）。
+  asset_tree_micromalus: {
+    wind: { heightScale: 0.26316, swayPhaseK: 109.417, swayPhaseC: 5.9, swayAmplitude: 0.035, swayFrequency: 1.22, flutterPhaseK: 88.271, flutterPhaseC: 7.3, flutterAmplitude: 0.005, flutterFrequencyBase: 14, flutterFrequencySpan: 6 },
+    crownColor: MICROMALUS_PRESET_COLOR_ANCHORS.leaf,
+    trunkColor: MICROMALUS_PRESET_COLOR_ANCHORS.bark,
     variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.313, hueC: 0.31, lumaBase: 0.9, lumaSpan: 0.14, lumaK: 4.217, lumaC: 0.45, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.58, 0.89, 0.38], transPeak: 0.325 },
   },
 };
@@ -826,6 +862,38 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // swatch〔3a〕——三处同源之二；远景所见即所得 drift-lock——远冠白粉花相 vs
       // 近景 blossom 卡同调，cerasifera blossom 白粉行的白系近端推进点）。
       crownColor: SPECTABILIS_PRESET_COLOR_ANCHORS.flower,
+    },
+  },
+  asset_tree_micromalus: {
+    default: {
+      // 西府海棠 default 冠卡（T013.6 Step 3b 先锁色 + Step 3c 物种表行回填收口——
+      // **花叶同放双卡 cerasifera 型第三例：default = 长季绿叶满冠相**，散布主用例）：
+      // 冠色 = MICROMALUS_PRESET_COLOR_ANCHORS.leaf **0x6aa14d 嫩绿 rich green 带
+      // （spectabilis 工程沿用同值——blossom 幼叶与 default 成叶共用色域无键控，新叶
+      // 微红褐弱倾向 Inferred 不承重；亮度链 mume #649a4c < spectabilis =
+      // micromalus < 东京樱花 #6fa24a）**。**三处同源**之一（micromalusMaterials
+      // MICROMALUS_LEAF_CARD_COLOR 0x6aa14d〔3b 已同值交付〕↔ 本行〔经 profile 侧
+      // MICROMALUS_PRESET_COLOR_ANCHORS import 消费——禁手写字面量；单源在 profile 的
+      // 第三种 DAG〕↔ meta presets swatch〔asset 表 hexOf 派生〕，T024 纪律）；覆写值
+      // = 物种表 crownColor 同值，default 命中与未命中行为逐位一致——沿 yedoensis/
+      // cerasifera/persica/mume/spectabilis 先例（**本资产物种表值 = default 绿叶卡
+      // 构造色——花叶同放型 default=绿叶语义，cerasifera 紫叶兜底的镜像第三例；
+      // undefined-preset 兜底位 = 绿叶相**）。
+      crownColor: MICROMALUS_PRESET_COLOR_ANCHORS.leaf,
+    },
+    blossom: {
+      // 西府海棠 blossom 冠卡（花季花叶同放混布相——双卡第二卡：顶生伞形聚簇 4–7 朵
+      // 粉花 + 幼叶嫩绿同框，混布配比花簇卡 0.62 / 幼叶卡 0.33 / 裸枝 0.05——花季身份
+      // 卡）：冠色 = MICROMALUS_PRESET_COLOR_ANCHORS.crownBlossom **0xe1d2d2 远距混相
+      // 偏粉端工程定档（粉系主花色首例——R−G = 15：远距混相 10–15 带偏粉端〔照片远距
+      // (215,205,205)–(225,210,210) 读向〕；谱系链 yedoensis 白 8 → spectabilis 10 →
+      // mume 17 → micromalus 混相粉 15 → cerasifera 粉白 20 → persica 淡红 36；**非
+      // 近景开瓣锚 #eecdda〔R−G 33〕——远景冠色块取远距混相主调非朵级近色，Step 1
+      // 裁定 3 三端锚的远距端**）**。与 micromalusMaterials 远景读向记档同源（经
+      // profile 侧 ANCHORS.crownBlossom import 消费——禁手写字面量；**crownBlossom 锚
+      // 即为本行设**——冻结接口①「CROWN_PRESETS blossom 行用」位；远景所见即所得
+      // drift-lock——远冠粉花相 vs 近景 blossom 卡同调，粉系首例）。
+      crownColor: MICROMALUS_PRESET_COLOR_ANCHORS.crownBlossom,
     },
   },
 };
