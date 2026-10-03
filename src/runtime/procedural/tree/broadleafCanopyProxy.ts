@@ -126,6 +126,9 @@ import { PERSICA_SHAPE_PROFILES } from './persica/persicaShapeProfile';
 import { buildMumeGeometry } from './mume/mumeGeometry';
 import { MUME_SHAPE_PROFILES } from './mume/mumeShapeProfile';
 import type { MumeShapeProfile } from './mume/mumeShapeProfile';
+import { buildSpectabilisGeometry } from './spectabilis/spectabilisGeometry';
+import { SPECTABILIS_SHAPE_PROFILES } from './spectabilis/spectabilisShapeProfile';
+import type { SpectabilisShapeProfile } from './spectabilis/spectabilisShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -180,7 +183,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 22 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 23 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -303,6 +306,22 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_mume: {
     profiles: MUME_SHAPE_PROFILES,
     buildLow: (rng, p) => buildMumeGeometry(rng, p as MumeShapeProfile, 'low', 'default'),
+  },
+  // 花木族第五例行（T013.5 Step 3c——阔叶家族第十八实例·苹果属首例，数据驱动接入同
+  // 四花木族先例，算法体零改动、无 cast 面）：SPECTABILIS_SHAPE_PROFILES 为
+  // SpectabilisShapeProfile（BroadleafShapeProfile + 资产侧逐槽 heightDomain 体量域
+  // ——mume 机制复制第二例），profiles 字段的结构通道同 mume 行；preset 固定
+  // 'default'——簇位表 rng 恒等不随卡（77728 双卡恒等——骨架/簇位生成不读 preset，
+  // preset 只进消费后卡角色映射），canopy 收割面（簇表/groundShift/干基半径）与卡
+  // 无关；default = 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined →
+  // 物种表 default 绿叶相——cerasifera 紫叶兜底的镜像第二例，花相白粉经 blossom
+  // 覆写行表达，冠色行落 broadleafCanopyMaterials）；buildLow 形参经 as 收窄到
+  // SpectabilisShapeProfile（本资产逐槽 heightDomain 字段——类型面适配同 mume 行
+  // 先例；profileForSeed 只索引不消费字段，本行发出者恒为
+  // SPECTABILIS_SHAPE_PROFILES[slot] 原件，运行时无 widening）
+  asset_tree_spectabilis: {
+    profiles: SPECTABILIS_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildSpectabilisGeometry(rng, p as SpectabilisShapeProfile, 'low', 'default'),
   },
 };
 

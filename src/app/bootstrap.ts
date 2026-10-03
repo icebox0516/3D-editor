@@ -146,6 +146,8 @@ import { createPersicaHandle } from '../runtime/procedural/tree/persica/persicaS
 import type { PersicaHandle } from '../runtime/procedural/tree/persica/persicaStage';
 import { createMumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
 import type { MumeHandle } from '../runtime/procedural/tree/mume/mumeStage';
+import { createSpectabilisHandle } from '../runtime/procedural/tree/spectabilis/spectabilisStage';
+import type { SpectabilisHandle } from '../runtime/procedural/tree/spectabilis/spectabilisStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -554,6 +556,7 @@ declare global {
     __cerasifera?: CerasiferaHandle;
     __persica?: PersicaHandle;
     __mume?: MumeHandle;
+    __spectabilis?: SpectabilisHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1497,6 +1500,25 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__mume = mume;
   }
+  // T013.5 DEV 出图面：window.__spectabilis（海棠花 slot-0 锚点树直挂渲染场景——花木族
+  // 第五成员·苹果属首例 + 团簇卡方法复制第二消费者〔伞房聚簇 4–6 朵 + 长梗斜展疏松〕+
+  // 花叶同放混布双卡（cerasifera 型第二例）+ 树皮第 19 语言同系变体〔灰褐平滑——去绿
+  // 偏〕：独立 group 挂 scene 兄弟组不参与拾取；mount(preset) 双卡单树〔几何随卡分源
+  // ——default 长季绿叶满冠 / blossom 花季花叶同放混布〕/ mountCards 双卡并排〔Step 4
+  // 双卡验收载体〕/ mountSlots 8 槽批量 / mountLevels 三档对照 / 风动 / freezeTime /
+  // 固定机位 view 系供视觉取证与档位生成验证〔海棠花 ≈6.0m 级——视心 4.0 实数版，见
+  // spectabilisStage 模块头「树高参考」〕。实现全在 runtime/procedural/tree/
+  // spectabilis/spectabilisStage——组合根只装配，dispose 只摘自己的实例）。
+  let spectabilis: SpectabilisHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    spectabilis = createSpectabilisHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__spectabilis = spectabilis;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1860,6 +1882,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (mume && typeof window !== 'undefined' && window.__mume === mume) {
         mume.dispose();
         delete window.__mume;
+      }
+      // T013.5 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (spectabilis && typeof window !== 'undefined' && window.__spectabilis === spectabilis) {
+        spectabilis.dispose();
+        delete window.__spectabilis;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

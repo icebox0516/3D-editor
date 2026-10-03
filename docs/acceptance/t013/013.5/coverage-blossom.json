@@ -1,0 +1,19 @@
+{
+  "frame": "1920x1080",
+  "mode": "blossom",
+  "crownBand": {
+    "maxYInclusive": 631,
+    "materialPixels": 16216,
+    "shadowBgExcluded": 0,
+    "bbox": {
+      "minX": 872,
+      "minY": 452,
+      "maxX": 1092,
+      "maxY": 631
+    },
+    "selfBoxPct": 40.8
+  },
+  "whitePct": 85.3,
+  "greenPct": 7.6,
+  "branchPct": 7.1
+}

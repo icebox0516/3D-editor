@@ -53,6 +53,7 @@ import { meta as yedoensis } from '../../../../src/runtime/procedural/assets/ass
 import { meta as cerasifera } from '../../../../src/runtime/procedural/assets/asset_tree_cerasifera.asset';
 import { meta as persica } from '../../../../src/runtime/procedural/assets/asset_tree_persica.asset';
 import { meta as mume } from '../../../../src/runtime/procedural/assets/asset_tree_mume.asset';
+import { meta as spectabilis } from '../../../../src/runtime/procedural/assets/asset_tree_spectabilis.asset';
 import { meta as seedstack } from '../../../../src/runtime/procedural/assets/asset_seedstack.asset';
 import { meta as streetlamp } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { meta as hydrant } from '../../../../src/runtime/procedural/assets/hydrant.asset';
@@ -63,8 +64,8 @@ import { meta as signpost } from '../../../../src/runtime/procedural/assets/sign
 const T = LOD_THRESHOLDS;
 const ORIGIN: Vec3 = { x: 0, y: 0, z: 0 };
 
-/** 22 乔木 meta（顺序 = canopy 工厂接入表 CANOPY_SPECIES 声明序，与 BROADLEAF_CANOPY_ASSET_IDS 对照断言；T012.1 起含 conifer 首例 cedrus / T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana / T012.6 第五例 kaizuka〔轻轨试点首例〕） */
-const TREES = [tree3a, camphor, celtis, zelkova, ginkgo, bischofia, fraxinus, koelreuteria, ligustrum, platanus, salix, sophora, triadica, cedrus, metasequoia, juniperus, bungeana, kaizuka, yedoensis, cerasifera, persica, mume]; // T013.1 yedoensis + T013.2 cerasifera（花木族第二成员·彩叶 identity 首例）+ T013.3 persica（花木族第三成员·重瓣花语言首例）+ T013.4 mume（花木族第四成员·白系回环第二点 + zigzag 强表达首例）入链（3c CANOPY_SPECIES 行随接）
+/** 23 乔木 meta（顺序 = canopy 工厂接入表 CANOPY_SPECIES 声明序，与 BROADLEAF_CANOPY_ASSET_IDS 对照断言；T012.1 起含 conifer 首例 cedrus / T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana / T012.6 第五例 kaizuka〔轻轨试点首例〕） */
+const TREES = [tree3a, camphor, celtis, zelkova, ginkgo, bischofia, fraxinus, koelreuteria, ligustrum, platanus, salix, sophora, triadica, cedrus, metasequoia, juniperus, bungeana, kaizuka, yedoensis, cerasifera, persica, mume, spectabilis]; // T013.1 yedoensis + T013.2 cerasifera（花木族第二成员·彩叶 identity 首例）+ T013.3 persica（花木族第三成员·重瓣花语言首例）+ T013.4 mume（花木族第四成员·白系回环第二点 + zigzag 强表达首例）+ T013.5 spectabilis（花木族第五成员·苹果属首例 + 花叶同放双卡 cerasifera 型第二例）入链（3c CANOPY_SPECIES 行随接）
 
 /** 正交视图：配 orthoHeight 使 r=1 时 m 恰为给定制 */
 function orthoAtM(m: number) {
@@ -85,9 +86,9 @@ function select(
   });
 }
 
-describe('22 乔木 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1 花木族首例 + T013.2 第二成员 + T013.3 第三成员 + T013.4 第四成员入链）', () => {
-  it('声明面：22 乔木 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
-    expect(TREES).toHaveLength(22);
+describe('23 乔木 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1 花木族首例 + T013.2 第二成员 + T013.3 第三成员 + T013.4 第四成员 + T013.5 第五成员入链）', () => {
+  it('声明面：23 乔木 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
+    expect(TREES).toHaveLength(23);
     expect(TREES.map((meta) => meta.id)).toEqual(BROADLEAF_CANOPY_ASSET_IDS); // 声明 ⊆ 工厂可产
     for (const meta of TREES) {
       expect(meta.representations, `${meta.id} canopy 链声明`).toEqual(['high', 'mid', 'canopy']);

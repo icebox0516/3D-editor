@@ -26,6 +26,7 @@
 | 紫叶李 cerasifera（花木族第二成员——观花语言轴见 `flowering.md`） | `asset_tree_cerasifera` | 013.2 | `cerasifera-reference.md` | BroadleafShapeProfile 第十五实例化（**彩叶 identity 首例**——库内首个非绿叶卡色链 / canopy 第三色相紫红）；花叶同放双卡语义翻转首例 + 单生朵卡 + 树皮第 18 语言同系变体 |
 | 碧桃 persica（花木族第三成员——观花语言轴见 `flowering.md`） | `asset_tree_persica` | 013.3 | `persica-reference.md` | BroadleafShapeProfile 第十六实例化；**平展圆头开张最强档**（宽≥高 w/h 全带 1.0–1.2 + 开心形低位分枝）+ 披针叶（salix 邻端宽域）+ 树皮第 18 语言第三变体 |
 | 梅花 mume（花木族第四成员——观花语言轴见 `flowering.md`） | `asset_tree_mume` | 013.4 | `mume-reference.md` | BroadleafShapeProfile 第十七实例化（**逐槽 heightDomain 扩展首例**——树高域前置几何侧，MumeShapeProfile 子类型经 proxy as 收窄接入）；**zigzag 枝姿强表达首例**（末级短节间折角零 rng）+ 树皮第 19 新语言（灰绿平滑带）+ 卵-椭圆叶（库内卵端 1.6–1.8:1 + 尾尖） |
+| 海棠花 spectabilis（花木族第五成员——观花语言轴见 `flowering.md`） | `asset_tree_spectabilis` | 013.5 | `spectabilis-reference.md` | BroadleafShapeProfile 第十八实例化（heightDomain 复制第二例——树高锚 6.0 一次锚准零校准）；树皮第 19 语言同系变体（灰褐平滑去绿偏——弱证据不立新号示范）+ 小枝老时红褐-紫褐门控；椭圆-长椭圆叶 2.3–2.6:1 紧贴细锯齿（披针↔卵形中间长椭圆位） |
 
 ## 叶形 SDF 谱系（单叶系）
 
@@ -88,6 +89,7 @@
 - 红褐-暗灰基（#77645e——R−G=19 红褐偏移〔vs yedoensis 中性灰向〕+ 亮度 105 全家族最暗端）+ 横纹皮孔带（16×58 格 ×0.58/2.40 椭圆比微斜 0.34——**第 18 语言同系变体**：机制同型参数域去相关，不立新语言号）+ 光泽降档（roughness 0.74 中间档——Spec 无 glossy 词）+ 当年生小枝暗红两档 → cerasifera（第 18 语言变体——NC State "red-brown to dark gray" + "many horizontal lenticels" 承重）
 - 暗红褐-灰褐基（FRPS「树皮暗红褐色」vs NC State gray 两源张力——主锚中间偏红褐端，谱系色域链第三点：中性灰 134 / 红褐灰 105 / 暗红褐）+ 横纹皮孔带（**第 18 语言第三变体**——机制同系三例同型）+ **老化路径分化记档**（「老时粗糙呈鳞片状」scaly vs 先例纵裂——中龄公园准入不进老干态，鳞片状入语言谱系备注）+ **当年生小枝绿转红有光泽**（FRPS——向阳面转红近景身份点）+ 干侧显纹门控三带随树高锚等比重算（校准轮 5.5→4.9052 联动）→ persica（第 18 语言第三变体）
 - 灰绿基（#8a8f83——G−R=+5 **谱系唯一绿偏** + 亮度 140 最亮端，谱系色域链第四点）+ **平滑主态零皮孔横纹**（FRPS 无皮孔记载 + NC 无 lenticels 词——四重分化 vs 第 18 系：零横纹语 / 绿调 / 平滑 / 老化剥落沟洼〔exfoliating + furrowed vs 纵裂/鳞片状——中龄公园准入不进，入谱系备注〕）+ **当年生小枝 polished shiny green 光泽绿**（NC 承重——花期裸枝态直接可见的近景身份点，绿小枝透现 4.6% 实测位〔yedoensis 1.1% 对照〕；vs persica 小枝绿转红读向对照面）+ 小枝光泽门控带 3.2/4.5 + 二年生灰绿过渡带 2.1/3.4（树高锚 5.5 一次锚准零校准）→ mume（**第 19 新语言**——灰绿平滑带）
+- 灰褐基（#8d8a85——r−g=+3 **去绿偏回中性灰端**，谱系色域链第五点：中性灰 134/105 → 绿偏 140 → 灰褐 137）+ 平滑主态第 19 机制同型（**零皮孔 + 零横纹**——三志书零树皮句文字缺口 + 照片弱读灰-灰褐较光滑不承重 → **弱证据不立新语言号**〔语言号承重纪律〕+【工程设定无现实基准】标注）+ **当年生小枝老时红褐-紫褐三源 Verified 进小枝色**（苹果属近景身份点——vs mume 小枝光泽绿读向对照面；门控带 2.8–4.2m 随 6.0m 树高锚）→ spectabilis（**第 19 语言同系变体**——灰褐平滑带）
 
 ## 花果器官（零 rng 确定性账目法）
 

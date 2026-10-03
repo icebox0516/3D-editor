@@ -84,6 +84,11 @@ import { applyTreeFadeDither } from './treeFadeDither';
 // CROWN_PRESETS 双卡两行 import 消费资产侧导出 MUME_PRESET_COLOR_ANCHORS——禁手写
 // 字面量；三处同源 = mumeMaterials 常量 ↔ meta presets swatch ↔ 本表）
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
+// T013.5 海棠花色锚（花木族第五例——苹果属首例 + 蕾粉开白双色）：三处同源锚点之三
+// 消费位（本表 CROWN_PRESETS 双卡两行 + 物种表冠/皮色 import 消费资产侧导出
+// SPECTABILIS_PRESET_COLOR_ANCHORS——禁手写字面量；三处同源 = spectabilisMaterials
+// 常量 ↔ meta presets swatch ↔ 本表，mume 同构 DAG）
+import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -153,7 +158,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 22 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 23 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -439,6 +444,34 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: MUME_PRESET_COLOR_ANCHORS.flower,
     trunkColor: 0x8a8f83,
     variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.613, hueC: 0.27, lumaBase: 0.92, lumaSpan: 0.14, lumaK: 4.417, lumaC: 0.51, transBase: 0.55, transSpan: 0.45, transK: 7.513, transC: 0.59, transColor: [0.56, 0.87, 0.38], transPeak: 0.31 },
+  },
+  // 花木族第五例行（T013.5 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿 yedoensis/cerasifera/persica/mume「3b 先锁色、物种
+  // 表行 3c 落地回填」先例）：**快颤两档取叶档——cerasifera 镜像第二例**（default 卡相
+  // = 长季绿叶满冠〔叶卡 only 无地板〕，canopy 卡无 uv.y 两档路由、单式取 default 卡相
+  // 叶档常数转录〔花簇卡长梗斜展快颤 0.0055 / 21+10·phase vs 叶卡 0.005 / 14+6·phase
+  // ——花档差 ≤0.5mm / ≤7 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器
+  // spectabilis 分支取 mix 第二参数〕）。缓摆/相位逐数直录 SPC_WIND（hash 107.213/6.4 +
+  // 85.933/8.8 与十八先例相位流去相关；高度锚 0.16667 = 1/6.0 预定锚——**3c 探针实测
+  // slot-0 5.9015/6.0860 偏差 −1.6%/+1.4% ⊂ ±2% 一次锚准带，零校准轮**〔mume 零校准
+  // 先例同款〕，本行随材质现值 drift-lock；摆幅 0.035 / 频率 1.22 为绝对物理量不随锚
+  // 联动）。冠色 = **default 卡（长季绿叶满冠）构造色 SPECTABILIS_LEAF_CARD_COLOR
+  // 0x6aa14d〔三处同源之一——经 SPECTABILIS_PRESET_COLOR_ANCHORS.leaf import 消费，
+  // 嫩绿 rich green 带：blossom 幼叶与 default 成叶共用域；亮度链 mume #649a4c <
+  // spectabilis < 东京樱花 #6fa24a〕；undefined-preset〔散布恒 default 卡〕兜底位 =
+  // 绿叶相——cerasifera 紫叶兜底的镜像第二例（花木族 default=绿叶语义的第二个成员），
+  // 花相白粉经 blossom 覆写行表达**；皮色 0x8d8a85 = **第 19 皮语言同系变体灰褐平滑
+  // 带去绿偏**基色（createSpectabilisBarkMaterial 构造色——R−G = 3 微暖灰去绿偏〔vs
+  // mume G−R = +5 谱系唯一绿偏〕/ 亮度 138 第 19 带内中间位；经 ANCHORS.bark import
+  // 消费）；variation = 叶域转录（spcLHue/spcLLuma/spcTransVar/透射——花域绝对赋值
+  // 无变奏式，变奏面唯一来源，四先例同判）；透射 0.325 家族值域链中带 × 绿黄透光色
+  // (0.58, 0.89, 0.38)——SPC_DEFAULT_TRANSLUCENCY 叶域分支（blossom 花域同值——
+  // 卡间透射不随卡分叉）。
+  asset_tree_spectabilis: {
+    wind: { heightScale: 0.16667, swayPhaseK: 107.213, swayPhaseC: 6.4, swayAmplitude: 0.035, swayFrequency: 1.22, flutterPhaseK: 85.933, flutterPhaseC: 8.8, flutterAmplitude: 0.005, flutterFrequencyBase: 14, flutterFrequencySpan: 6 },
+    crownColor: SPECTABILIS_PRESET_COLOR_ANCHORS.leaf,
+    trunkColor: SPECTABILIS_PRESET_COLOR_ANCHORS.bark,
+    variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.313, hueC: 0.31, lumaBase: 0.9, lumaSpan: 0.14, lumaK: 4.217, lumaC: 0.45, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.58, 0.89, 0.38], transPeak: 0.325 },
   },
 };
 
@@ -764,6 +797,35 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // 〔3a〕——三处同源之二；远景所见即所得 drift-lock——yedoensis/cerasifera/
       // persica 双卡先例同法）。
       crownColor: MUME_PRESET_COLOR_ANCHORS.leaf,
+    },
+  },
+  asset_tree_spectabilis: {
+    default: {
+      // 海棠花 default 冠卡（T013.5 Step 3b 先锁色 + Step 3c 物种表行回填收口——
+      // **花叶同放双卡 cerasifera 型第二例：default = 长季绿叶满冠相**，散布主用例）：
+      // 冠色 = SPECTABILIS_PRESET_COLOR_ANCHORS.leaf **0x6aa14d 嫩绿 rich green 带**
+      // （Spec 成叶色文字缺口中绿工程档 + 照片 bright green 读向；新叶红褐否定性直承
+      // ——blossom 幼叶与 default 成叶共用色域无键控；亮度链 mume #649a4c <
+      // **spectabilis** < 东京樱花 #6fa24a）。**三处同源**之一（spectabilisMaterials
+      // SPECTABILIS_LEAF_CARD_COLOR 0x6aa14d〔3b 已同值交付〕↔ 本行〔经资产侧
+      // SPECTABILIS_PRESET_COLOR_ANCHORS import 消费——禁手写字面量〕↔ meta presets
+      // swatch〔3a import 同源〕，T024 纪律）；覆写值 = 物种表 crownColor 同值，
+      // default 命中与未命中行为逐位一致——沿 yedoensis/cerasifera/persica/mume 先例
+      //（**本资产物种表值 = default 绿叶卡构造色**——花叶同放型 default=绿叶语义，
+      // cerasifera 紫叶兜底的镜像第二例；undefined-preset 兜底位 = 绿叶相）。
+      crownColor: SPECTABILIS_PRESET_COLOR_ANCHORS.leaf,
+    },
+    blossom: {
+      // 海棠花 blossom 冠卡（花季花叶同放混布相——双卡第二卡：顶生伞房聚簇白花 +
+      // 幼叶嫩绿同框，混布配比花 0.60 / 幼叶 0.35 / 裸枝 0.05——花季身份卡）：冠色 =
+      // SPECTABILIS_PRESET_COLOR_ANCHORS.flower **0xf4eaed 开白主锚（白系近白端
+      // 第二点——R−G = 10，谱系链 yedoensis 白 8 → spectabilis 10 → mume 17 →
+      // cerasifera 粉白 20 → persica 淡红 36；蕾深粉 0xe7abc0 → 开白双色时相族内
+      // 独有，远景冠色块取花相主调）**。与 spectabilisMaterials
+      // SPECTABILIS_FLOWER_CARD_COLOR **同源同值**（花卡基色 ↔ 本行 ↔ meta presets
+      // swatch〔3a〕——三处同源之二；远景所见即所得 drift-lock——远冠白粉花相 vs
+      // 近景 blossom 卡同调，cerasifera blossom 白粉行的白系近端推进点）。
+      crownColor: SPECTABILIS_PRESET_COLOR_ANCHORS.flower,
     },
   },
 };

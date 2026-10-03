@@ -449,6 +449,7 @@ describe('registerAssets', () => {
       'asset_tree_platanus',
       'asset_tree_salix',
       'asset_tree_sophora',
+      'asset_tree_spectabilis',
       'asset_tree_triadica',
       'asset_tree_yedoensis',
       'asset_tree_zelkova',

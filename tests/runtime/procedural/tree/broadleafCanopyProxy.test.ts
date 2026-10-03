@@ -2,11 +2,11 @@
  * tests/runtime/procedural/tree/broadleafCanopyProxy.test.ts —— BroadleafCanopyProxy
  * 几何面不变量测试（T021.6）。
  *
- * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，22 树种全扫 +
+ * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，23 树种全扫 +
  * tree3a 8 槽横扫；Low / High 参照几何同文件构建复用；T012.1 起 conifer 首例 cedrus /
  * T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana /
  * T012.6 第五例 kaizuka〔轻轨试点首例〕入扫）：
- * - 面数预算带：22 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
+ * - 面数预算带：23 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
  *   锁定值，回写 lod-spec §5.2 canopy 列）；tree3a 8 槽全扫同带；恰 2 组（干柱 0 /
  *   冠卡 1，D15）；
  * - 风相位属性契约（§6.3）：aSeed/aBend/aLeafRand/aCrownQ 成套存在；aSeed 恒 0
@@ -25,12 +25,12 @@
  * - 冠形落几何（树种级差异可辨的 domain 级前替）：canopy 跨度落 High 真实冠幅
  *   ±0.7m 带内（垂柳 Low 窄卡是收缩伪影，身份基准 = High）；冠形态比（y/xz）落
  *   High ±0.2；High 形态比差 ≥ 0.2 的树种对在 canopy 序保持（差异方向不翻转）；
- *   22 树种 canopy 形态比两两互异；
+ *   23 树种 canopy 形态比两两互异；
  * - 簇场派生：canopy 卡底边中点 XZ 逐位落在簇心（卡位置 = 簇场派生非自建体系）；
  *   入选簇数 / 双单卡分层账目恒定；
  * - 确定性：同 (assetId, seed) 两次构建全部属性数组与 stats 逐位相等；
  * - 贴地：minY 精确 0（树种原点语义同构）。
- * 边界：22 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
+ * 边界：23 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
  *      参照几何随进程释放；独立二次构建的确定性断言自行 dispose 其产物）。
  */
 import { describe, expect, it } from 'vitest';
@@ -87,6 +87,8 @@ import { buildPersicaGeometry } from '../../../../src/runtime/procedural/tree/pe
 import { PERSICA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/persica/persicaShapeProfile';
 import { buildMumeGeometry } from '../../../../src/runtime/procedural/tree/mume/mumeGeometry';
 import { MUME_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/mume/mumeShapeProfile';
+import { buildSpectabilisGeometry } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisGeometry';
+import { SPECTABILIS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisShapeProfile';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
 
 /** 参照几何构建器表（Low / High 参照与 profile 路由同 canopy 内部口径） */
@@ -113,6 +115,7 @@ const SPECIES_BUILDERS: Record<string, (rng: () => number, level: ProceduralLeve
   asset_tree_cerasifera: (r, l) => buildCerasiferaGeometry(r, CERASIFERA_SHAPE_PROFILES[0]!, l, 'default'), // T013.2 花木族第二例·彩叶首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
   asset_tree_persica: (r, l) => buildPersicaGeometry(r, PERSICA_SHAPE_PROFILES[0]!, l, 'default'), // T013.3 花木族第三例·重瓣花语言首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
   asset_tree_mume: (r, l) => buildMumeGeometry(r, MUME_SHAPE_PROFILES[0]!, l, 'default'), // T013.4 花木族第四例·zigzag 强表达首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
+  asset_tree_spectabilis: (r, l) => buildSpectabilisGeometry(r, SPECTABILIS_SHAPE_PROFILES[0]!, l, 'default'), // T013.5 花木族第五例·苹果属首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
 };
 
 // ── 模块级构建缓存（一次构建多断言消费；afterEach 不清——进程内复用，几何随进程释放）──
@@ -150,8 +153,8 @@ function spanOf(g: import('three').BufferGeometry): { xz: number; y: number; min
 // ── 面数预算带（D41 §6.2：≤500 面 / 树含简化树干；锁定值回写 lod-spec §5.2）──
 
 describe('面数预算带', () => {
-  it('22 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）', () => {
-    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(22);
+  it('23 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）', () => {
+    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(23);
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
       const r = canopyOf(id);
       expect(r.stats.totalTriangles, `${id} 总面应恒 487 ≤ 500`).toBe(487);
@@ -328,7 +331,7 @@ describe('风相位属性契约', () => {
 // ── 冠形落几何（树种级差异可辨的 domain 级前替：几何级断言冠形参数差异落到输出）──
 
 describe('冠形（树种差异落到 canopy 几何）', () => {
-  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；22 树种形态比两两互异', () => {
+  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；23 树种形态比两两互异', () => {
     // juniperus（T012.3 Step 3c 实测出带记档）：canopy aspect 3.025 vs Mid 3.236 差
     // 0.2106 > 0.2——窄冠（狭圆柱 crownWidthRatio 0.28 → 2.5m 级冠宽 / 簇场包络半径
     // ≈1.29m）上 proxy 固定绝对余量（CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀）
@@ -377,8 +380,8 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
       }
     }
     expect(qualifying, '应有 Mid 形态比差 ≥0.2 的树种对（断言面非空）').toBeGreaterThanOrEqual(6);
-    // 22 树种 canopy 形态比两两互异（横向可辨的最小几何判据）
-    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '22 树种 canopy 形态比应两两互异').toBe(22);
+    // 23 树种 canopy 形态比两两互异（横向可辨的最小几何判据）
+    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '23 树种 canopy 形态比应两两互异').toBe(23);
   }, 600000);
 });
 
@@ -429,7 +432,7 @@ describe('确定性与贴地', () => {
     }
   }, 300000);
 
-  it('22 树种 minY 精确 0（原点语义与树种几何一致）', () => {
+  it('23 树种 minY 精确 0（原点语义与树种几何一致）', () => {
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
       const s = spanOf(canopyOf(id).geometry);
       expect(Math.abs(s.minY), `${id} minY 应为 0`).toBeLessThanOrEqual(0.001);

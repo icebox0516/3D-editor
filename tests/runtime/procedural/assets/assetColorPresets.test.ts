@@ -2,7 +2,7 @@
  * tests/runtime/procedural/assets/assetColorPresets.test.ts —— 程序化资产色卡契约测试（T024.1，D44 #2 双钩之②）。
  *
  * 覆盖：
- * - 41 资产色卡声明整表锁定：新资产不登记映射 = 测试红（配合 presets 必填的编译
+ * - 42 资产色卡声明整表锁定：新资产不登记映射 = 测试红（配合 presets 必填的编译
  *   约束，双闸——忘声明过不了 typecheck，声明了不登表过不了本测试；assetTaxonomy
  *   式先例）；
  * - 卡 id 纪律：资产内唯一、default 卡必在且居首（DEFAULT_COLOR_PRESET_ID 单一真相源）；
@@ -24,7 +24,7 @@ import { DEFAULT_COLOR_PRESET_ID } from '../../../../src/domain/assets';
 import { collectProceduralAssetMetas } from '../../../../src/runtime/procedural/routes';
 import { BROADLEAF_CANOPY_CROWN_PRESETS } from '../../../../src/runtime/procedural/tree/broadleafCanopyMaterials';
 
-/** 41 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕+ T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id；T013.1 加行 = 东京樱花双形态卡〔花木族首成员——'foliage' 入域：**形态语义卡**（几何分源）非纯色卡，卡域语法首例记档〕；T013.4 加行 = 梅花双形态卡〔花木族第四成员——default 花期白-淡粉满壳 / foliage 花后绿叶，yedoensis 型第三例；swatch #f2e1e5/#649a4c 三处同源 import 锚定〕） */
+/** 42 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕+ T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id；T013.1 加行 = 东京樱花双形态卡〔花木族首成员——'foliage' 入域：**形态语义卡**（几何分源）非纯色卡，卡域语法首例记档〕；T013.4 加行 = 梅花双形态卡〔花木族第四成员——default 花期白-淡粉满壳 / foliage 花后绿叶，yedoensis 型第三例；swatch #f2e1e5/#649a4c 三处同源 import 锚定〕；T013.5 加行 = 海棠花双形态卡〔花木族第五成员·苹果属首例——default 长季·绿叶满冠（嫩绿 #6aa14d）/ blossom 花季·花叶同放（开白 #f4eaed），cerasifera 型第二例；卡 id blossom 入域（cerasifera 同 id 第二例）；swatch #6aa14d/#f4eaed 三处同源 import 锚定（SPECTABILIS_PRESET_COLOR_ANCHORS）〕） */
 const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_3a: [DEFAULT_COLOR_PRESET_ID, 'autumn'], // T024.3 批二：秋·黄褐（Forestry England + Spec §6）
   asset_tree_celtis: [DEFAULT_COLOR_PRESET_ID, 'autumn'], // T024.3 批二：秋·黄（OSU + 温州照片——黄主相不入橙红）
@@ -48,6 +48,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_cerasifera: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.2 花木族第二成员（阔叶第十五例·彩叶 identity 首例 + 花卡语言首个复制消费者）：**双形态卡 yedoensis 镜像语义**——default 长季·紫叶满冠（claret 紫红 #6f2637）/ blossom 花季·花叶同放（粉白 #f3dfe6）——花叶同放类首例（epic 待裁决位 4）；卡 id 'blossom' 入域（§2.1 记档）；swatch 三处同源已对账（meta ↔ cerasiferaMaterials CERASIFERA_LEAF/FLOWER_CARD_COLOR ↔ CROWN_PRESETS 紫红冠色行随 3c 加行——本表先行声明）
   asset_tree_persica: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T013.3 花木族第三成员（阔叶第十六例·重瓣花语言首例 + 花色谱淡红系第三系 + 先花后叶满壳型第二例）：**双形态卡 yedoensis 型直接复制**——default 花期·淡红重瓣满壳（淡红 #f0ccd8 = profile 色锚 PERSICA_FLOWER_CARD_COLOR 单源）/ foliage 花后·绿叶（标准绿 #5f9247 = persicaMaterials PERSICA_LEAF_CARD_COLOR 3b 定档——meta swatch 校准护栏一轮已对账 '#5f9247' 三处同源）；卡 id 'foliage' 入域（§2.1 记档，yedoensis 同 id 第二例）；CROWN_PRESETS 淡红/绿双行随 3c 加行——本表先行声明
   asset_tree_mume: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T013.4 花木族第四成员（阔叶第十七例·白系回环第二点 + 单生朵卡腋生列第三式 + zigzag 强表达首例 + 先花后叶满壳型第三例）：**双形态卡 yedoensis 型直接复制第三例**——default 花期·白-淡粉单瓣满壳裸枝（白-淡粉水红 #f2e1e5 = mumeMaterials MUME_FLOWER_CARD_COLOR 单源——R−G 17 谱系链 8→17→20→36 的白系淡粉端）/ foliage 花后·绿叶满冠（rich green 中值 #649a4c = MUME_LEAF_CARD_COLOR——灰绿〔FRPS〕vs rich green〔NC〕张力取中值记档）；卡 id 'foliage' 入域（§2.1 记档，yedoensis 同 id 第三例）；CROWN_PRESETS 白系/绿双行随 3c 加行（消费 MUME_PRESET_COLOR_ANCHORS import 三处同源）——本表先行声明
+  asset_tree_spectabilis: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.5 花木族第五成员（阔叶第十八例·苹果属首例 + 团簇卡方法复制第二消费者 + 蕾粉开白双色时相 + 花叶同放双卡 cerasifera 型第二例）：**双形态卡 cerasifera 镜像语义第二例**——default 长季·绿叶满冠（嫩绿 #6aa14d = SPECTABILIS_LEAF_CARD_COLOR 单源——blossom 幼叶与 default 成叶共用域，新叶红褐否定性直承）/ blossom 花季·花叶同放（开白 #f4eaed = SPECTABILIS_FLOWER_CARD_COLOR——白系近白端第二点：R−G 10 谱系链 8→10→17→20→36）；卡 id 'blossom' 入域（§2.1 记档，cerasifera 同 id 第二例）；CROWN_PRESETS 绿/白双行随 3c 加行（消费 SPECTABILIS_PRESET_COLOR_ANCHORS import 三处同源）——本表先行声明
   asset_signpost: [],
   asset_trashbin: [],
   asset_streetlamp: [],
@@ -74,7 +75,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('41 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('42 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);
@@ -96,9 +97,9 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 17 树上锁定）', () => {
+  it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 18 树上锁定）', () => {
     const trees = metas.filter((m) => m.taxonomy.family === 'broadleaf');
-    expect(trees.length).toBe(17); // T013.4 梅花第十七例（broadleaf 计数 16→17）
+    expect(trees.length).toBe(18); // T013.5 海棠花第十八例（broadleaf 计数 17→18）
     for (const meta of trees) {
       expect(meta.presets.length > 0, meta.id).toBe(true);
     }
@@ -113,8 +114,8 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（20 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕+ cerasifera 双形态卡〔T013.2 花木族第二成员——3c 加行：default 紫红 claret **canopy 第三色相首例** / blossom 粉白，yedoensis 镜像语义；物种表行同步 3c〕+ persica 双形态卡〔T013.3 花木族第三成员——3c 加行：default 淡红 **花色谱第三系身份锚**（谱系 R−G 链 8→20→36）/ foliage 标准绿，yedoensis 型第二例；物种表行同步 3c〕+ mume 双形态卡〔T013.4 花木族第四成员——3c 加行：default 白-淡粉水红 **白系回环第二点**（谱系 R−G 链 8→17→20→36 淡粉端扩展档）/ foliage rich green 中值，yedoensis 型第三例；物种表行同步 3c——消费 MUME_PRESET_COLOR_ANCHORS import 三处同源〕，防两处卡集漂移）', () => {
-    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(20); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis + cerasifera + persica + mume（龙柏 default 单卡 / 东京樱花·紫叶李·碧桃·梅花双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
+  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（21 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕+ cerasifera 双形态卡〔T013.2 花木族第二成员——3c 加行：default 紫红 claret **canopy 第三色相首例** / blossom 粉白，yedoensis 镜像语义；物种表行同步 3c〕+ persica 双形态卡〔T013.3 花木族第三成员——3c 加行：default 淡红 **花色谱第三系身份锚**（谱系 R−G 链 8→20→36）/ foliage 标准绿，yedoensis 型第二例；物种表行同步 3c〕+ mume 双形态卡〔T013.4 花木族第四成员——3c 加行：default 白-淡粉水红 **白系回环第二点**（谱系 R−G 链 8→17→20→36 淡粉端扩展档）/ foliage rich green 中值，yedoensis 型第三例；物种表行同步 3c——消费 MUME_PRESET_COLOR_ANCHORS import 三处同源〕+ spectabilis 双形态卡〔T013.5 花木族第五成员·苹果属首例——3c 加行：default 嫩绿 #6aa14d / blossom 开白 **#f4eaed 白系近白端第二点**（谱系 R−G 链 8→10→17→20→36），cerasifera 型第二例；物种表行同步 3c——消费 SPECTABILIS_PRESET_COLOR_ANCHORS import 三处同源〕，防两处卡集漂移）', () => {
+    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(21); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis + cerasifera + persica + mume + spectabilis（龙柏 default 单卡 / 东京樱花·紫叶李·碧桃·梅花·海棠花双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     for (const [assetId, cards] of Object.entries(BROADLEAF_CANOPY_CROWN_PRESETS)) {
       const declared = EXPECTED_PRESETS[assetId];
