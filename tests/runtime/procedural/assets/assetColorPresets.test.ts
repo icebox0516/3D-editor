@@ -50,6 +50,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_mume: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T013.4 花木族第四成员（阔叶第十七例·白系回环第二点 + 单生朵卡腋生列第三式 + zigzag 强表达首例 + 先花后叶满壳型第三例）：**双形态卡 yedoensis 型直接复制第三例**——default 花期·白-淡粉单瓣满壳裸枝（白-淡粉水红 #f2e1e5 = mumeMaterials MUME_FLOWER_CARD_COLOR 单源——R−G 17 谱系链 8→17→20→36 的白系淡粉端）/ foliage 花后·绿叶满冠（rich green 中值 #649a4c = MUME_LEAF_CARD_COLOR——灰绿〔FRPS〕vs rich green〔NC〕张力取中值记档）；卡 id 'foliage' 入域（§2.1 记档，yedoensis 同 id 第三例）；CROWN_PRESETS 白系/绿双行随 3c 加行（消费 MUME_PRESET_COLOR_ANCHORS import 三处同源）——本表先行声明
   asset_tree_spectabilis: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.5 花木族第五成员（阔叶第十八例·苹果属首例 + 团簇卡方法复制第二消费者 + 蕾粉开白双色时相 + 花叶同放双卡 cerasifera 型第二例）：**双形态卡 cerasifera 镜像语义第二例**——default 长季·绿叶满冠（嫩绿 #6aa14d = SPECTABILIS_LEAF_CARD_COLOR 单源——blossom 幼叶与 default 成叶共用域，新叶红褐否定性直承）/ blossom 花季·花叶同放（开白 #f4eaed = SPECTABILIS_FLOWER_CARD_COLOR——白系近白端第二点：R−G 10 谱系链 8→10→17→20→36）；卡 id 'blossom' 入域（§2.1 记档，cerasifera 同 id 第二例）；CROWN_PRESETS 绿/白双行随 3c 加行（消费 SPECTABILIS_PRESET_COLOR_ANCHORS import 三处同源）——本表先行声明
   asset_tree_micromalus: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.6 花木族第六成员（阔叶第十九例·苹果属第二例 + 团簇卡方法复制第三消费者 + **粉系主花色首例 + 瓣内径向双色——族内首个开瓣自身双色** + 花叶同放双卡 cerasifera 型第三例）：**双形态卡 cerasifera 镜像语义第三例**——default 长季·绿叶满冠（嫩绿 #6aa14d = MICROMALUS_PRESET_COLOR_ANCHORS.leaf 单源——spectabilis 工程沿用同值，blossom 幼叶与 default 成叶共用域）/ blossom 花季·花叶同放（开瓣瓣缘粉 #eecdda = ANCHORS.flower——**谱系链第七点 R−G 33**：8→10→17→20→36·60→**33**（cerasifera 20 与 persica 36 带间）+ 蕾 carmine #e6a0b9 R−G 70 → 瓣心近白 #faf8f6 R−G 2 外深内浅瓣内径向渐变）；卡 id 'blossom' 入域（§2.1 记档，cerasifera 同 id 第三例）；CROWN_PRESETS 绿/粉双行随 3c 加行（blossom 行 = ANCHORS.crownBlossom 远距混相偏粉端 #e1d2d2 非近景开瓣锚——消费 MICROMALUS_PRESET_COLOR_ANCHORS import 三处同源，**单源在 profile 第三种 DAG**）——本表先行声明
+  asset_tree_lagerstroemia: [DEFAULT_COLOR_PRESET_ID, 'blossom'], // T013.7 花木族第七成员（阔叶第二十例·千屈菜科首例〔族内首个非蔷薇科〕+ 夏花轴首例〔6–9 月〕+ 圆锥序卡花型谱系第四式 + 六瓣皱波首变 + **紫端花色首例——族内首个蓝通道主导花色 B−R ≥ +6** + 花叶同放双卡 cerasifera 型第四例〔花外缘层语义〕）：**双形态卡 cerasifera 镜像语义第四例**——default 长季·绿叶满冠（成叶中绿 #55924d = LAGERSTROEMIA_PRESET_COLOR_ANCHORS.leaf 单源【工程档——三志书成叶色文字缺口定档 + 避开既有 24 冠色值全仓零碰撞】；blossom 成叶与 default 共用域——夏花无幼叶相零键控）/ blossom 花季·花叶同放（远距混相紫粉端 #cbbfd4 = ANCHORS.crownBlossom——**谱系链第八点紫端首例 B−R +9**；近景开瓣三端锚 petalEdge #e1deeb〔R−G 3, B−R +10〕/ petalCore #c8bedc〔R−G 10, B−R +20——心深缘浅径向双色内端，方向与 micromalus 相反记档〕/ bud mauve #b5a3cf〔R−G 18, B−R +26〕归 3b SDF 域——远景冠色块取远距混相主调非朵级近色，三端锚分工）；卡 id 'blossom' 入域（§2.1 记档，cerasifera 同 id 第四例）；CROWN_PRESETS 绿/紫粉双行随 3c 加行（blossom 行 = ANCHORS.crownBlossom 远距混相紫粉端——消费 LAGERSTROEMIA_PRESET_COLOR_ANCHORS import 三处同源，**单源在 profile 第三种 DAG 直接复制**）——本表先行声明
   asset_signpost: [],
   asset_trashbin: [],
   asset_streetlamp: [],
@@ -76,7 +77,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('43 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('44 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);
@@ -100,7 +101,7 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
 
   it('乔木族（family broadleaf）非空断言——至少 default 卡（族门承接面在现役 19 树上锁定）', () => {
     const trees = metas.filter((m) => m.taxonomy.family === 'broadleaf');
-    expect(trees.length).toBe(19); // T013.6 西府海棠第十九例（broadleaf 计数 18→19——花木族第六成员·苹果属第二例 + 粉系主花色首例）
+    expect(trees.length).toBe(20); // T013.7 紫薇第二十例（broadleaf 计数 19→20——花木族第七成员·千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式 + 紫端花色首例）
     for (const meta of trees) {
       expect(meta.presets.length > 0, meta.id).toBe(true);
     }
@@ -115,8 +116,8 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     }
   });
 
-  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（22 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕+ cerasifera 双形态卡〔T013.2 花木族第二成员——3c 加行：default 紫红 claret **canopy 第三色相首例** / blossom 粉白，yedoensis 镜像语义；物种表行同步 3c〕+ persica 双形态卡〔T013.3 花木族第三成员——3c 加行：default 淡红 **花色谱第三系身份锚**（谱系 R−G 链 8→20→36）/ foliage 标准绿，yedoensis 型第二例；物种表行同步 3c〕+ mume 双形态卡〔T013.4 花木族第四成员——3c 加行：default 白-淡粉水红 **白系回环第二点**（谱系 R−G 链 8→17→20→36 淡粉端扩展档）/ foliage rich green 中值，yedoensis 型第三例；物种表行同步 3c——消费 MUME_PRESET_COLOR_ANCHORS import 三处同源〕+ spectabilis 双形态卡〔T013.5 花木族第五成员·苹果属首例——3c 加行：default 嫩绿 #6aa14d / blossom 开白 **#f4eaed 白系近白端第二点**（谱系 R−G 链 8→10→17→20→36），cerasifera 型第二例；物种表行同步 3c——消费 SPECTABILIS_PRESET_COLOR_ANCHORS import 三处同源〕+ micromalus 双形态卡〔T013.6 花木族第六成员·苹果属第二例 + **粉系主花色首例**——3c 加行：default 嫩绿 #6aa14d（spectabilis 工程沿用同值）/ blossom **远距混相偏粉端 #e1d2d2（R−G 15）非近景开瓣锚 #eecdda（R−G 33）**——crownBlossom 锚 = ANCHORS 设位，cerasifera 型第三例；物种表行同步 3c——消费 MICROMALUS_PRESET_COLOR_ANCHORS import 三处同源（单源在 profile）〕，防两处卡集漂移）', () => {
-    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(22); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis + cerasifera + persica + mume + spectabilis + micromalus（龙柏 default 单卡 / 东京樱花·紫叶李·碧桃·梅花·海棠花·西府海棠双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
+  it('canopy 冠色覆写表与声明卡集同源：只覆盖已声明树种卡（22 行终态——ginkgo 试点 + 批一 6 树 + 批二 4 树 + cedrus 常绿单卡 + metasequoia 双卡〔T012.2〕+ juniperus 常绿单卡〔T012.3〕+ bungeana 常绿单卡〔T012.4〕+ kaizuka 常绿单卡〔T012.6——3a 先锁色，物种表行随 3c〕+ yedoensis 双形态卡〔T013.1 花木族首成员——3b 已加行：花相白粉晕 / 叶相亮绿「冠变干不变」推广首例；物种表行随 3c〕+ cerasifera 双形态卡〔T013.2 花木族第二成员——3c 加行：default 紫红 claret **canopy 第三色相首例** / blossom 粉白，yedoensis 镜像语义；物种表行同步 3c〕+ persica 双形态卡〔T013.3 花木族第三成员——3c 加行：default 淡红 **花色谱第三系身份锚**（谱系 R−G 链 8→20→36）/ foliage 标准绿，yedoensis 型第二例；物种表行同步 3c〕+ mume 双形态卡〔T013.4 花木族第四成员——3c 加行：default 白-淡粉水红 **白系回环第二点**（谱系 R−G 链 8→17→20→36 淡粉端扩展档）/ foliage rich green 中值，yedoensis 型第三例；物种表行同步 3c——消费 MUME_PRESET_COLOR_ANCHORS import 三处同源〕+ spectabilis 双形态卡〔T013.5 花木族第五成员·苹果属首例——3c 加行：default 嫩绿 #6aa14d / blossom 开白 **#f4eaed 白系近白端第二点**（谱系 R−G 链 8→10→17→20→36），cerasifera 型第二例；物种表行同步 3c——消费 SPECTABILIS_PRESET_COLOR_ANCHORS import 三处同源〕+ micromalus 双形态卡〔T013.6 花木族第六成员·苹果属第二例 + **粉系主花色首例**——3c 加行：default 嫩绿 #6aa14d（spectabilis 工程沿用同值）/ blossom **远距混相偏粉端 #e1d2d2（R−G 15）非近景开瓣锚 #eecdda（R−G 33）**——crownBlossom 锚 = ANCHORS 设位，cerasifera 型第三例；物种表行同步 3c——消费 MICROMALUS_PRESET_COLOR_ANCHORS import 三处同源（单源在 profile）〕+ lagerstroemia 双形态卡〔T013.7 花木族第七成员·千屈菜科首例 + **紫端花色首例**——3c 加行：default 成叶中绿 #55924d（工程档零碰撞）/ blossom **远距混相紫粉端 #cbbfd4（B−R +9 谱系链第八点紫端首例——族内首个蓝通道主导花色）**——crownBlossom 锚 = ANCHORS 设位，cerasifera 型第四例；物种表行同步 3c——消费 LAGERSTROEMIA_PRESET_COLOR_ANCHORS import 三处同源（单源在 profile）〕，防两处卡集漂移）', () => {
+    expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS).length).toBe(23); // 行数锁：11 阔叶秋卡 + cedrus + metasequoia + juniperus + bungeana + kaizuka + yedoensis + cerasifera + persica + mume + spectabilis + micromalus + lagerstroemia（龙柏 default 单卡 / 东京樱花·紫叶李·碧桃·梅花·海棠花·西府海棠·紫薇双形态卡——卡 id 与 EXPECTED_PRESETS 冻结一致）
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     for (const [assetId, cards] of Object.entries(BROADLEAF_CANOPY_CROWN_PRESETS)) {
       const declared = EXPECTED_PRESETS[assetId];

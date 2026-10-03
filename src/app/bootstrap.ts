@@ -151,6 +151,9 @@ import type { SpectabilisHandle } from '../runtime/procedural/tree/spectabilis/s
 // T013.6 西府海棠 DEV 出图面（花木族第六成员·苹果属第二例——spectabilis 同构参数面首消费）
 import { createMicromalusHandle } from '../runtime/procedural/tree/micromalus/micromalusStage';
 import type { MicromalusHandle } from '../runtime/procedural/tree/micromalus/micromalusStage';
+// T013.7 紫薇 DEV 出图面（花木族第七成员——千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式）
+import { createLagerstroemiaHandle } from '../runtime/procedural/tree/lagerstroemia/lagerstroemiaStage';
+import type { LagerstroemiaHandle } from '../runtime/procedural/tree/lagerstroemia/lagerstroemiaStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -561,6 +564,7 @@ declare global {
     __mume?: MumeHandle;
     __spectabilis?: SpectabilisHandle;
     __micromalus?: MicromalusHandle;
+    __lagerstroemia?: LagerstroemiaHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1543,6 +1547,27 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__micromalus = micromalus;
   }
+  // T013.7 DEV 出图面：window.__lagerstroemia（紫薇 slot-0 锚点树直挂渲染场景——花木族
+  // 第七成员·千屈菜科首例〔族内首个非蔷薇科〕+ 夏花轴首例〔6–9 月〕+ 圆锥序卡花型谱系
+  // 第四式〔序轴 7–20cm 多级密花〕+ 六瓣皱波首变〔瓣数 5→6 + 全瓣面皱缩 + 心深缘浅〕+
+  // 花叶同放混布双卡（cerasifera 型）第四例 + 树皮第 4 语言同系变体冷灰域〔平滑 + 薄片
+  // 剥落斑驳——不立第 20 新号〕：独立 group 挂 scene 兄弟组不参与拾取；mount(preset)
+  // 双卡单树〔几何随卡分源——default 长季绿叶满冠 / blossom 夏季花叶同放混布〕/
+  // mountCards 双卡并排〔Step 4 双卡验收载体〕/ mountSlots 8 槽批量 / mountLevels
+  // 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证〔紫薇
+  // ≈4.2m 级小乔木中体量端——视心 2.8 惯例档，见 lagerstroemiaStage 模块头「树高
+  // 参考」〕。实现全在 runtime/procedural/tree/lagerstroemia/lagerstroemiaStage——
+  // 组合根只装配，dispose 只摘自己的实例）。
+  let lagerstroemia: LagerstroemiaHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    lagerstroemia = createLagerstroemiaHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__lagerstroemia = lagerstroemia;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1916,6 +1941,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (micromalus && typeof window !== 'undefined' && window.__micromalus === micromalus) {
         micromalus.dispose();
         delete window.__micromalus;
+      }
+      // T013.7 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (lagerstroemia && typeof window !== 'undefined' && window.__lagerstroemia === lagerstroemia) {
+        lagerstroemia.dispose();
+        delete window.__lagerstroemia;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

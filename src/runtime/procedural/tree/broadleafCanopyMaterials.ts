@@ -95,6 +95,13 @@ import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabil
 // = micromalusMaterials 常量 ↔ meta presets swatch ↔ 本表，**单源在 profile〔纯数据文件〕
 // ——与 spectabilis〔入口组装〕/ mume〔材质侧定义〕反向的第三种 DAG，无循环 import 风险**）
 import { MICROMALUS_PRESET_COLOR_ANCHORS } from './micromalus/micromalusShapeProfile';
+// T013.7 紫薇色锚（花木族第七例——千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式 + 紫端
+// 花色首例〔族内首个蓝通道主导花色 B−R ≥ +6〕）：三处同源锚点之三消费位（本表
+// CROWN_PRESETS 双卡两行 + 物种表冠/皮色 import 消费 profile 侧导出
+// LAGERSTROEMIA_PRESET_COLOR_ANCHORS——禁手写字面量；三处同源 =
+// lagerstroemiaMaterials 常量 ↔ meta presets swatch ↔ 本表，**单源在 profile〔纯数据
+// 文件〕——micromalus 第三种 DAG 直接复制，无循环 import 风险**）
+import { LAGERSTROEMIA_PRESET_COLOR_ANCHORS } from './lagerstroemia/lagerstroemiaShapeProfile';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -164,7 +171,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 24 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 25 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕；键序与 broadleafCanopyProxy 接入表一致） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -508,6 +515,39 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: MICROMALUS_PRESET_COLOR_ANCHORS.leaf,
     trunkColor: MICROMALUS_PRESET_COLOR_ANCHORS.bark,
     variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.313, hueC: 0.31, lumaBase: 0.9, lumaSpan: 0.14, lumaK: 4.217, lumaC: 0.45, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.58, 0.89, 0.38], transPeak: 0.325 },
+  },
+  // 花木族第七例行（T013.7 Step 3c 物种表回填——3b 先锁 CROWN_PRESETS 冠色行、本行
+  // 收口风动/变奏/干柱色转录；沿六先例「3b 先锁色、物种表行 3c 落地回填」时序）：
+  // **快颤两档取叶档——cerasifera 镜像第四例**（default 卡相 = 长季绿叶满冠〔叶卡 only
+  // 无地板——default = 绿叶满冠零花卡，任务书 Step 1 裁定 1「远景 canopy 快颤两档取
+  // 叶档」〕，canopy 卡无 uv.y 两档路由、单式取 default 卡相叶档常数转录〔花序卡快颤
+  // 中档 0.005 / 16+8·phase vs 叶卡 0.005 / 14+6·phase——幅值两档同 5mm 序轴硬无放大、
+  // 频率差 ≤2 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器 lagerstroemia
+  // 分支取 mix 第二参数〕）。缓摆/相位逐数直录 LGR_WIND（hash 115.917/6.7 +
+  // 86.711/8.1 与二十一先例相位流去相关；高度锚 0.23810 = 1/4.2 预定锚——**3c 探针实测
+  // slot-0 4.183/4.241 偏差 −0.4%/+1.0% ⊂ ±2% 一次锚准带，零校准轮**〔micromalus/
+  // mume/spectabilis 零校准先例同款〕，本行随材质现值 drift-lock；摆幅 0.035 / 频率
+  // 1.22 为绝对物理量不随锚联动）。冠色 = **default 卡（长季绿叶满冠）构造色
+  // LAGERSTROEMIA_LEAF_CARD_COLOR 0x55924d〔三处同源之一——经
+  // LAGERSTROEMIA_PRESET_COLOR_ANCHORS.leaf import 消费，成叶中绿工程档【三志书成叶色
+  // 文字缺口定档——避开既有 24 树种冠色值全仓零碰撞】；blossom 成叶与 default 成叶
+  // 共用域——夏花无幼叶相零键控〕；undefined-preset〔散布恒 default 卡〕兜底位 =
+  // 绿叶相——cerasifera 紫叶兜底的镜像第四例（花木族 default=绿叶语义的第四个成员），
+  // 花相紫红经 blossom 覆写行表达**；皮色 0x908d86 = **第 4 语言同系变体冷灰域基色**
+  // （createLagerstroemiaBarkMaterial 构造色——FRPS「树皮平滑，灰色或灰褐色」+ Bean's
+  // "grey and smooth" 冷灰〔R−G = 3 与 zelkova/micromalus 同 |R−G| 档、B 通道最高
+  // 微冷偏——vs zelkova 橙锈暖域；经 ANCHORS.bark import 消费〕）；variation = 叶域
+  // 转录（lgrLHue/lgrLLuma/lgrTransVar/透射——常量自 LGR_LEAF_HEAD/
+  // LGR_DEFAULT_TRANSLUCENCY 直录：hueK 5.831/hueC 0.37/luma 0.91+0.13×(3.917+0.53)
+  // /trans 0.55+0.45×(7.413+0.49)：花域绝对赋值无变奏式，变奏面唯一来源，六先例同判）；
+  // 透射 0.32 家族中带 × 绿黄透光色 (0.55, 0.9, 0.35)——LGR_DEFAULT_TRANSLUCENCY
+  // 叶域分支（blossom 花域 0.12 弱档独表——**卡间透射首次随卡分叉记档：紫瓣厚实
+  // 皱缩散射 vs 成叶纸质 0.32，canopy 单式取 default 叶档**）。
+  asset_tree_lagerstroemia: {
+    wind: { heightScale: 0.23810, swayPhaseK: 115.917, swayPhaseC: 6.7, swayAmplitude: 0.035, swayFrequency: 1.22, flutterPhaseK: 86.711, flutterPhaseC: 8.1, flutterAmplitude: 0.005, flutterFrequencyBase: 14, flutterFrequencySpan: 6 },
+    crownColor: LAGERSTROEMIA_PRESET_COLOR_ANCHORS.leaf,
+    trunkColor: LAGERSTROEMIA_PRESET_COLOR_ANCHORS.bark,
+    variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 5.831, hueC: 0.37, lumaBase: 0.91, lumaSpan: 0.13, lumaK: 3.917, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.55, 0.9, 0.35], transPeak: 0.32 },
   },
 };
 
@@ -894,6 +934,37 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       // 即为本行设**——冻结接口①「CROWN_PRESETS blossom 行用」位；远景所见即所得
       // drift-lock——远冠粉花相 vs 近景 blossom 卡同调，粉系首例）。
       crownColor: MICROMALUS_PRESET_COLOR_ANCHORS.crownBlossom,
+    },
+  },
+  asset_tree_lagerstroemia: {
+    default: {
+      // 紫薇 default 冠卡（T013.7 Step 3c——**花叶同放双卡 cerasifera 型第四例：default
+      // = 长季绿叶满冠相**，散布主用例）：冠色 = LAGERSTROEMIA_PRESET_COLOR_ANCHORS.leaf
+      // **0x55924d 成叶中绿【工程档】（三志书成叶色文字缺口〔Spec §5.2 Unknown〕中绿
+      // 定档——避开全部既有 24 树种冠色值，全仓零碰撞核验；G−R = 61 标准绿——vs
+      // spectabilis/micromalus 0x6aa14d 同绿对教训，紫薇绿档独立取值）**；blossom 成叶
+      // 与 default 共用域（夏花无幼叶相——零键控）。**三处同源**之一
+      // （lagerstroemiaMaterials LAGERSTROEMIA_LEAF_CARD_COLOR 0x55924d〔3b 已同值
+      // 交付〕↔ 本行〔经 profile 侧 LAGERSTROEMIA_PRESET_COLOR_ANCHORS import 消费
+      // ——禁手写字面量；单源在 profile 的第三种 DAG 直接复制〕↔ meta presets swatch
+      // 〔asset 表 hexOf 派生〕，T024 纪律）；覆写值 = 物种表 crownColor 同值，
+      // default 命中与未命中行为逐位一致——沿族先例（**本资产物种表值 = default 绿叶卡
+      // 构造色——花叶同放型 default=绿叶语义，cerasifera 紫叶兜底的镜像第四例；
+      // undefined-preset 兜底位 = 绿叶相**）。
+      crownColor: LAGERSTROEMIA_PRESET_COLOR_ANCHORS.leaf,
+    },
+    blossom: {
+      // 紫薇 blossom 冠卡（夏季花叶同放混布相——双卡第二卡：顶生圆锥序紫红花外缘层
+      // 0.55 + 成叶冠内透现 0.40 + 裸枝 0.05，夏花身份卡）：冠色 =
+      // LAGERSTROEMIA_PRESET_COLOR_ANCHORS.crownBlossom **0xcbbfd4 远距混相紫粉端
+      // （**谱系链第八点紫端首例——族内首个蓝通道主导花色：B−R = +9 紫端特征轴**
+      // 〔任务书裁定 4：紫红-玫紫端主调 + 开瓣缘浅 #e1deeb / 心深 #c8bedc / 蕾 mauve
+      // #b5a3cf 三端锚的远距混相端；非近景开瓣锚——远景冠色块取远距混相主调非朵级
+      // 近色〕）**。与 lagerstroemiaMaterials 远景读向记档同源（经 profile 侧
+      // ANCHORS.crownBlossom import 消费——禁手写字面量；**crownBlossom 锚即为本行
+      // 设**——冻结接口①「CROWN_PRESETS blossom 行用」位；远景所见即所得
+      // drift-lock——远冠紫花相 vs 近景 blossom 卡同调，紫端首例）。
+      crownColor: LAGERSTROEMIA_PRESET_COLOR_ANCHORS.crownBlossom,
     },
   },
 };

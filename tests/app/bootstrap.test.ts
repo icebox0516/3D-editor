@@ -442,6 +442,7 @@ describe('registerAssets', () => {
       'asset_tree_juniperus',
       'asset_tree_kaizuka',
       'asset_tree_koelreuteria',
+      'asset_tree_lagerstroemia',
       'asset_tree_ligustrum',
       'asset_tree_metasequoia',
       'asset_tree_micromalus',

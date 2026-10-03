@@ -132,6 +132,9 @@ import type { SpectabilisShapeProfile } from './spectabilis/spectabilisShapeProf
 import { buildMicromalusGeometry } from './micromalus/micromalusGeometry';
 import { MICROMALUS_SHAPE_PROFILES } from './micromalus/micromalusShapeProfile';
 import type { MicromalusShapeProfile } from './micromalus/micromalusShapeProfile';
+import { buildLagerstroemiaGeometry } from './lagerstroemia/lagerstroemiaGeometry';
+import { LAGERSTROEMIA_SHAPE_PROFILES } from './lagerstroemia/lagerstroemiaShapeProfile';
+import type { LagerstroemiaShapeProfile } from './lagerstroemia/lagerstroemiaShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -186,7 +189,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 23 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 25 树种接入表（013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -342,6 +345,25 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_micromalus: {
     profiles: MICROMALUS_SHAPE_PROFILES,
     buildLow: (rng, p) => buildMicromalusGeometry(rng, p as MicromalusShapeProfile, 'low', 'default'),
+  },
+  // 花木族第七例行（T013.7 Step 3c——阔叶家族第二十实例·千屈菜科首例〔族内首个非蔷薇科
+  // 成员〕+ 夏花轴首例〔6–9 月〕+ 圆锥序卡花型谱系第四式 + 六瓣皱波首变，数据驱动接入
+  // 同六花木族先例，算法体零改动、无 cast 面）：LAGERSTROEMIA_SHAPE_PROFILES 为
+  // LagerstroemiaShapeProfile（BroadleafShapeProfile + 资产侧逐槽 heightDomain 体量域
+  // ——mume/spectabilis/micromalus 机制链第四例〔≤7m 生产锚域宽的槽内展开：slot-4
+  // ≈3.67 / slot-5 ≈4.96，卵圆-圆头 w/h 0.85–1.05〕），profiles 字段的结构通道同
+  // mume/spectabilis/micromalus 行；preset 固定 'default'——簇位表 rng 恒等不随卡
+  // （77138 真流双卡恒等——骨架/簇位生成不读 preset，preset 只进消费后卡角色映射），
+  // canopy 收割面（簇表/groundShift/干基半径）与卡无关；default = 散布链恒定卡相
+  // （provideSource 不携 preset → 冠色 undefined → 物种表 default 绿叶相——cerasifera
+  // 紫叶兜底的镜像第四例，花相紫红经 blossom 覆写行表达，冠色行落
+  // broadleafCanopyMaterials）；buildLow 形参经 as 收窄到 LagerstroemiaShapeProfile
+  // （本资产逐槽 heightDomain 字段——类型面适配同先例行；profileForSeed 只索引不
+  // 消费字段，本行发出者恒为 LAGERSTROEMIA_SHAPE_PROFILES[slot] 原件，运行时无
+  // widening）
+  asset_tree_lagerstroemia: {
+    profiles: LAGERSTROEMIA_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildLagerstroemiaGeometry(rng, p as LagerstroemiaShapeProfile, 'low', 'default'),
   },
 };
 
