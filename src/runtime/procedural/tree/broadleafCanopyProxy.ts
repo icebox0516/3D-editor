@@ -135,6 +135,9 @@ import type { MicromalusShapeProfile } from './micromalus/micromalusShapeProfile
 import { buildLagerstroemiaGeometry } from './lagerstroemia/lagerstroemiaGeometry';
 import { LAGERSTROEMIA_SHAPE_PROFILES } from './lagerstroemia/lagerstroemiaShapeProfile';
 import type { LagerstroemiaShapeProfile } from './lagerstroemia/lagerstroemiaShapeProfile';
+import { buildOsmanthusGeometry } from './osmanthus/osmanthusGeometry';
+import { OSMANTHUS_SHAPE_PROFILES } from './osmanthus/osmanthusShapeProfile';
+import type { OsmanthusShapeProfile } from './osmanthus/osmanthusShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -189,7 +192,7 @@ interface BroadleafCanopySpecies {
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
 }
 
-/** 25 树种接入表（013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 26 树种接入表（013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -364,6 +367,24 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_lagerstroemia: {
     profiles: LAGERSTROEMIA_SHAPE_PROFILES,
     buildLow: (rng, p) => buildLagerstroemiaGeometry(rng, p as LagerstroemiaShapeProfile, 'low', 'default'),
+  },
+  // 花木族第八例行（T013.8 Step 3c——阔叶家族第二十一实例·§3 原批末位〔木犀科首例
+  // 〔族内第三科〕+ 秋花轴首例 + 常绿花木首例 + 腋生簇布局语言第四式 + 香花身份视觉
+  // 代理〕，数据驱动接入同七花木族先例，算法体零改动、无 cast 面）：
+  // OSMANTHUS_SHAPE_PROFILES 为 OsmanthusShapeProfile（BroadleafShapeProfile + 资产侧
+  // 逐槽 heightDomain 体量域——mume/spectabilis/micromalus/lagerstroemia 机制链第五例
+  // 〔3–5(–10)m 生产锚域宽的槽内展开：slot-4 ≈4.07 / slot-5 ≈6.23，圆头-浓密 w/h
+  // 0.902–1.035〕），profiles 字段的结构通道同先例行；preset 固定 'default'——簇位表
+  // rng 恒等不随卡（66966 真流双卡六组合恒等——骨架/簇位生成不读 preset，preset 只进
+  // 消费后卡角色映射），canopy 收割面（簇表/groundShift/干基半径）与卡无关；default =
+  // 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined → 物种表 default 常绿
+  // 深绿相——cerasifera 紫叶兜底的镜像第五例，花相黄白经 blossom 覆写行表达，冠色行
+  // 落 broadleafCanopyMaterials）；buildLow 形参经 as 收窄到 OsmanthusShapeProfile
+  // （本资产逐槽 heightDomain 字段——类型面适配同先例行；profileForSeed 只索引不
+  // 消费字段，本行发出者恒为 OSMANTHUS_SHAPE_PROFILES[slot] 原件，运行时无 widening）
+  asset_tree_osmanthus: {
+    profiles: OSMANTHUS_SHAPE_PROFILES,
+    buildLow: (rng, p) => buildOsmanthusGeometry(rng, p as OsmanthusShapeProfile, 'low', 'default'),
   },
 };
 

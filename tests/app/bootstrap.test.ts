@@ -447,6 +447,7 @@ describe('registerAssets', () => {
       'asset_tree_metasequoia',
       'asset_tree_micromalus',
       'asset_tree_mume',
+      'asset_tree_osmanthus', // T013.8 桂花（花木族第八成员·§3 原批末位——木犀科首例 + 秋花轴首例 + 常绿花木首例 + 腋生簇布局第四式 + 香花视觉代理 + 谱系链第九点淡黄-金黄系首例）
       'asset_tree_persica',
       'asset_tree_platanus',
       'asset_tree_salix',

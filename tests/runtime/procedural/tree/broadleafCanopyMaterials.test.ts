@@ -4,7 +4,7 @@
  *
  * 覆盖（零 GPU——假 shader 注入提取 onBeforeCompile 产物 GLSL 逐数对账，无需真实编译）：
  * - 两材质成套：工厂按 assetId 交付 [干柱, 冠卡] + 深度三材质（恰 2 组契约对齐）；
- *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；24 树种全覆盖（T013.1 花木族首例 yedoensis——快颤两档取花档转录 / T013.2 第二例 cerasifera——快颤两档取**叶档**（default = 紫叶满冠，yedoensis 镜像）/ T013.3 第三例 persica——快颤两档取**花档**（default = 淡红重瓣满壳，yedoensis 型第二例）/ T013.4 第四例 mume——快颤两档取**花档**（default = 白-淡粉单瓣满壳，yedoensis 型第三例）/ T013.5 第五例 spectabilis——快颤两档取**叶档**（default = 绿叶满冠，cerasifera 镜像第二例）/ T013.6 第六例 micromalus——快颤两档取**叶档**（default = 绿叶满冠零花卡，cerasifera 镜像第三例）/ T013.7 第七例 lagerstroemia——快颤两档取**叶档**（default = 绿叶满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 镜像第四例），见 windOf FLUTTER_TIER 取档）
+ *   干柱 FrontSide / 冠卡 DoubleSide（水平法线双面读向）；未知 assetId 即抛；26 树种全覆盖（T013.1 花木族首例 yedoensis——快颤两档取花档转录 / T013.2 第二例 cerasifera——快颤两档取**叶档**（default = 紫叶满冠，yedoensis 镜像）/ T013.3 第三例 persica——快颤两档取**花档**（default = 淡红重瓣满壳，yedoensis 型第二例）/ T013.4 第四例 mume——快颤两档取**花档**（default = 白-淡粉单瓣满壳，yedoensis 型第三例）/ T013.5 第五例 spectabilis——快颤两档取**叶档**（default = 绿叶满冠，cerasifera 镜像第二例）/ T013.6 第六例 micromalus——快颤两档取**叶档**（default = 绿叶满冠零花卡，cerasifera 镜像第三例）/ T013.7 第七例 lagerstroemia——快颤两档取**叶档**（default = 绿叶满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 镜像第四例）/ T013.8 第八例 osmanthus——快颤两档取**叶档**（default = 常绿深绿满冠零花卡，cerasifera 镜像第五例；**物种表冠色 = 远距定档 crownLeaf 远近分层首例**），见 windOf FLUTTER_TIER 取档）
  *   （T012.1 起 conifer 首例 cedrus——三成分风动的 sway 槽 = 成分① tier 退化映射，见
  *   物种行注释；T012.2 起 conifer 转正例 metasequoia / T012.3 第三例 juniperus / T012.4
  *   第四例 bungeana / T012.6 第五例 kaizuka——两成分直录两槽，无退化映射）；
@@ -19,7 +19,7 @@
  *   aSeed=0 相位数值直接复核）；冠色 / 皮色对账树种材质构造色；
  * - 深度材质轮廓-only（§七末段）：alphaTest 0 / 无 SDF / 无噪声采样 / 无 discard；
  *   aBend 风摆进深度顶点且与主渲染同常数（objectNormal 微扑不进——深度链无该变量）；
- * - customProgramCacheKey 24 树种 × 3 角色两两互异。
+ * - customProgramCacheKey 26 树种 × 3 角色两两互异。
  * - 色卡 preset + uTime 注入（T024.1，D44 #1/#3——「冠变干不变」推广到远景表示）：
  *   ginkgo autumn 冠色覆写生效（与 ginkgoMaterials 秋卡基调同源同值 #d4b737；干柱色不
  *   随卡；键与注入 GLSL 零变化——program 不增）；**T024.2 批一新增 platanus/koelreuteria/
@@ -64,6 +64,7 @@ import { createMumeCanopyMaterial, createMumeBarkMaterial } from '../../../../sr
 import { createSpectabilisCanopyMaterial, createSpectabilisBarkMaterial } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisMaterials';
 import { createMicromalusCanopyMaterial, createMicromalusBarkMaterial } from '../../../../src/runtime/procedural/tree/micromalus/micromalusMaterials';
 import { createLagerstroemiaCanopyMaterial, createLagerstroemiaBarkMaterial } from '../../../../src/runtime/procedural/tree/lagerstroemia/lagerstroemiaMaterials';
+import { createOsmanthusCanopyMaterial, createOsmanthusBarkMaterial } from '../../../../src/runtime/procedural/tree/osmanthus/osmanthusMaterials';
 // T013.4 梅花色锚（花木族第四例——白系回环第二点）：三处同源锁的资产侧导出消费源
 //（CROWN_PRESETS 双卡两行 import 消费——色值零内嵌红线）
 import { MUME_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/assets/asset_tree_mume.asset';
@@ -80,6 +81,13 @@ import { MICROMALUS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedu
 // 双卡两行 + 物种表冠/皮色 import 消费——色值零内嵌红线；**单源在 profile——第三种
 // DAG 直接复制**）
 import { LAGERSTROEMIA_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/lagerstroemia/lagerstroemiaShapeProfile';
+// T013.8 桂花色锚（花木族第八例·§3 原批末位——木犀科首例 + 秋花轴首例 + 常绿花木首例
+// + 腋生簇布局第四式 + 香花视觉代理 + 谱系链第九点淡黄-金黄系首例〔族内首黄端〕）：
+// 三处同源锁的 profile 侧导出消费源（CROWN_PRESETS 双卡两行 + 物种表冠/皮色 import
+// 消费——色值零内嵌红线；**单源在 profile——第三种 DAG 直接复制**；**远近分层首例：
+// 物种表冠色 = crownLeaf 远距定档 ≠ 近景叶卡记账位 leaf**——冠色对账 it 的 osmanthus
+// 分支消费源）
+import { OSMANTHUS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/osmanthus/osmanthusShapeProfile';
 // T012.6 龙柏色锚（conifer 第五例——3a 先锁色）：三处同源锁的 profile 针色组源
 //（物种表 kaizuka 行与材质工厂已随 3c 合并阶段接线并入上两组——本 import 为色锚中点重算源）
 import { KAIZUKA_SLOT0_PROFILE } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
@@ -134,6 +142,7 @@ const SPECIES_LEAF: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_spectabilis: createSpectabilisCanopyMaterial, // T013.5 花木族第五例·苹果属首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔spectabilis 分支 mix 第二参数——default 卡 = 长季绿叶满冠，cerasifera 取叶档镜像第二例〕；冠色 = default 绿叶卡构造色 0x6aa14d——嫩绿 rich green 带）
   asset_tree_micromalus: createMicromalusCanopyMaterial, // T013.6 花木族第六例·苹果属第二例 + 粉系主花色首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔micromalus 分支 mix 第二参数——default 卡 = 长季绿叶满冠零花卡，cerasifera 取叶档镜像第三例〕；冠色 = default 绿叶卡构造色 0x6aa14d——spectabilis 工程沿用同值〔苹果属同绿对——见冠色互异 it 记档〕）
   asset_tree_lagerstroemia: createLagerstroemiaCanopyMaterial, // T013.7 花木族第七例·千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式 + 紫端花色首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔lagerstroemia 分支 mix 第二参数——default 卡 = 长季绿叶满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第四例；花序卡快颤中档幅值同 5mm 序轴硬无放大——频率差 ≤2 rad/s canopy 观距不可辨记档取舍〕；冠色 = default 绿叶卡构造色 0x55924d——成叶中绿工程档〔全仓冠色零碰撞——vs 苹果属同绿对独立取值〕）
+  asset_tree_osmanthus: createOsmanthusCanopyMaterial, // T013.8 花木族第八例·§3 原批末位（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔osmanthus 分支 mix 第二参数——default 卡 = 常绿深绿满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第五例；花簇卡快颤档 mm 级细弱簇 0.0035/19+10 vs 叶档 0.005/14+6——差 ≤1.5mm canopy 观距不可辨记档取舍〕；冠色 = **远距定档 crownLeaf 0x496b4b 非 near-view 记账位 leaf 0x38683a——远近分层首例**，冠色对账 it 的 osmanthus 分支）
 };
 
 const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
@@ -162,6 +171,7 @@ const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_spectabilis: createSpectabilisBarkMaterial,
   asset_tree_micromalus: createMicromalusBarkMaterial,
   asset_tree_lagerstroemia: createLagerstroemiaBarkMaterial, // T013.7 花木族第七例（皮第 4 语言同系变体冷灰域基色 #908d86——平滑 + 剥落斑驳双色归 3b 材质）
+  asset_tree_osmanthus: createOsmanthusBarkMaterial, // T013.8 花木族第八例（皮第 19 语言同系变体灰褐平滑带跨属第三例基色 #8d8a85——spectabilis 变体 → micromalus → 桂花〔木犀科〕同域同值沿用；平滑主态零皮孔零横纹归 3b 材质）
 };
 
 // ── 注入 GLSL 数值提取器（species 与 canopy 同式——逐数对账的解析面）──
@@ -213,6 +223,7 @@ const FLUTTER_TIER: Record<string, 0 | 1> = {
   asset_tree_spectabilis: 1, // T013.5 花木族第五例（default = 绿叶满冠——cerasifera 取叶档镜像第二例，mix 第二参数）
   asset_tree_micromalus: 1, // T013.6 花木族第六例（default = 绿叶满冠零花卡——cerasifera 取叶档镜像第三例，mix 第二参数）
   asset_tree_lagerstroemia: 1, // T013.7 花木族第七例（default = 绿叶满冠零花卡——任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第四例，mix 第二参数）
+  asset_tree_osmanthus: 1, // T013.8 花木族第八例（default = 常绿深绿满冠零花卡——任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第五例，mix 第二参数）
 };
 
 /** 快颤幅度提取（T013.1 yedoensis 分支泛化 + T013.2 cerasifera 叶档分支——沿 cedrus
@@ -268,7 +279,7 @@ function hueOf(source: string, label: string): { cold: number[]; warm: number[];
 
 describe('两材质成套', () => {
   it('工厂按 assetId 交付干柱 + 冠卡 + 深度；干柱 FrontSide / 冠卡 DoubleSide；materials 元组与组序对齐；未知 assetId 即抛', () => {
-    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(25);
+    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(26);
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
       expect(set.materials, `${id} 应两材质成套`).toHaveLength(2);
@@ -280,11 +291,11 @@ describe('两材质成套', () => {
     expect(() => createBroadleafCanopyMaterials('asset_unknown')).toThrow(/无此树种接入/);
   });
 
-  it('材质表与几何面接入表同 25 树种同序（assetId 粒度派生对齐）', () => {
+  it('材质表与几何面接入表同 26 树种同序（assetId 粒度派生对齐）', () => {
     expect([...BROADLEAF_CANOPY_MATERIAL_ASSET_IDS]).toEqual([...BROADLEAF_CANOPY_ASSET_IDS]);
   });
 
-  it('customProgramCacheKey 25 树种 × 3 角色两两互异', () => {
+  it('customProgramCacheKey 26 树种 × 3 角色两两互异', () => {
     const keys = new Set<string>();
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
@@ -294,7 +305,7 @@ describe('两材质成套', () => {
         keys.add(key);
       }
     }
-    expect(keys.size).toBe(75); // 25 树种 × 3 角色（T013.7 紫薇 25 例——72→75）
+    expect(keys.size).toBe(78); // 26 树种 × 3 角色（T013.8 桂花 26 例——75→78）
   });
 });
 
@@ -345,7 +356,7 @@ describe('风动消费', () => {
 // ── 风相位一致 drift-lock（§6.3 断言面：canopy 参数表 ↔ species 材质真实注入 GLSL 逐数对账）──
 
 describe('风相位一致 drift-lock（与高中低档同公式同常数）', () => {
-  it('25 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射；yedoensis/persica/cerasifera/mume/spectabilis/micromalus/lagerstroemia 花木族两档 mix 形态按 FLUTTER_TIER 取档）', () => {
+  it('26 树种风动 10 常数逐数对账 species 叶材质注入 GLSL；aSeed=0 相位数值直接复核（0=0 同相；cedrus sway 槽 = 成分① tier——三成分退化映射，成分③ leader 近景身份不入槽记档于物种行注释；metasequoia/juniperus/bungeana/kaizuka 两成分直录两槽——无顶梢成分无需退化映射；yedoensis/persica/cerasifera/mume/spectabilis/micromalus/lagerstroemia/osmanthus 花木族两档 mix 形态按 FLUTTER_TIER 取档）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const tier = FLUTTER_TIER[id] ?? 0; // 两档 mix 形态取档（花木族 default 卡相——yedoensis/persica 花档 / cerasifera 叶档）
       const speciesWind = windOf(inject(SPECIES_LEAF[id]!()).vertexShader, tier);
@@ -408,22 +419,32 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
     }
   });
 
-  it('25 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例；cerasifera = default 紫叶卡构造色 0x6f2637——花木族卡相语义镜像〔default = 紫叶满冠非花相〕+ canopy 第三色相首例；persica = default 花卡构造色 0xf0ccd8——花木族卡相语义第二例〔default = 淡红重瓣满壳即花相，yedoensis 同型〕；mume = default 花卡构造色 0xf2e1e5——花木族卡相语义第三例〔default = 白-淡粉单瓣满壳即花相，白系回环第二点〕；spectabilis = default 绿叶卡构造色 0x6aa14d——花木族卡相语义第四例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第二例——花木族 default=绿叶语义的第二个成员〕；micromalus = default 绿叶卡构造色 0x6aa14d——花木族卡相语义第五例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第三例——花木族 default=绿叶语义的第三个成员；**与 spectabilis 同值 = 苹果属同绿对，冠色互异断言的记档例外（见尾段）**〕；lagerstroemia = default 绿叶卡构造色 0x55924d——花木族卡相语义第六例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第四例——花木族 default=绿叶语义的第四个成员；成叶中绿工程档**全仓冠色零碰撞**〕）', () => {
+  it('26 树种冠色 / 皮色对账 species 材质构造色（树种级冠色按 assetId 取各树种叶色——**T013.8 osmanthus 远近分层首例**：物种表冠色 = 远距定档 crownLeaf ≠ 近景叶卡记账位 leaf，循环内分支；cedrus = 针叶构造色中点 0x6b8273——conifer 首例；metasequoia = 羽卡构造色 default 行 0x8ab65a——阳端锚定；juniperus = 绳卡构造色严格中点 0x4a5d47——conifer 第三例常绿中点式；bungeana = 束卡构造色严格中点 0x606d47——conifer 第四例常绿中点式第三例；kaizuka = 绳卡构造色严格中点 0x406d46——conifer 第五例常绿中点式第四例；cerasifera = default 紫叶卡构造色 0x6f2637——花木族卡相语义镜像〔default = 紫叶满冠非花相〕+ canopy 第三色相首例；persica = default 花卡构造色 0xf0ccd8——花木族卡相语义第二例〔default = 淡红重瓣满壳即花相，yedoensis 同型〕；mume = default 花卡构造色 0xf2e1e5——花木族卡相语义第三例〔default = 白-淡粉单瓣满壳即花相，白系回环第二点〕；spectabilis = default 绿叶卡构造色 0x6aa14d——花木族卡相语义第四例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第二例——花木族 default=绿叶语义的第二个成员〕；micromalus = default 绿叶卡构造色 0x6aa14d——花木族卡相语义第五例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第三例——花木族 default=绿叶语义的第三个成员；**与 spectabilis 同值 = 苹果属同绿对，冠色互异断言的记档例外（见尾段）**〕；lagerstroemia = default 绿叶卡构造色 0x55924d——花木族卡相语义第六例镜像〔default = 长季绿叶满冠即绿叶相，cerasifera 镜像第四例——花木族 default=绿叶语义的第四个成员；成叶中绿工程档**全仓冠色零碰撞**〕）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const table = BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!;
       const set = createBroadleafCanopyMaterials(id);
-      expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = species 叶色`).toBe(SPECIES_LEAF[id]!().color.getHex());
+      if (id === 'asset_tree_osmanthus') {
+        // T013.8 远近分层首例：canopy 物种表冠色 = 远距定档 crownLeaf 0x496b4b（leaf
+        // 直锚 0x38683a 的 +10% 天光混相——远冠观距分层）≠ 近景叶卡记账位 leaf（GLSL
+        // 绝对赋值的构造色记账位——近景实际渲色走 SDF 域）；其余 25 树种近远景共用
+        // 同一构造色无分层（族内惯例——本资产首个远距独立定档）
+        expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = 远距定档 crownLeaf`).toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.crownLeaf);
+        expect(SPECIES_LEAF[id]!().color.getHex(), `${id} 近景叶卡记账位 = leaf 直锚`).toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.leaf);
+        expect(set.cardMaterial.color.getHex(), `${id} 远近分层自证`).not.toBe(SPECIES_LEAF[id]!().color.getHex());
+      } else {
+        expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = species 叶色`).toBe(SPECIES_LEAF[id]!().color.getHex());
+      }
       expect(set.trunkMaterial.color.getHex(), `${id} 皮色应 = species 皮色`).toBe(SPECIES_BARK[id]!().color.getHex());
       expect(set.cardMaterial.color.getHex(), `${id} 表冠色一致`).toBe(table.crownColor);
       expect(set.trunkMaterial.color.getHex(), `${id} 表皮色一致`).toBe(table.trunkColor);
     }
     const crowns = BROADLEAF_CANOPY_MATERIAL_ASSET_IDS.map((id) => BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!.crownColor);
-    // 25 树种冠色互异——**唯一记档例外：spectabilis ↔ micromalus 同值 0x6aa14d**（苹果属
+    // 26 树种冠色互异——**唯一记档例外：spectabilis ↔ micromalus 同值 0x6aa14d**（苹果属
     // 第二例绿叶工程沿用同值——Step 1 裁定「blossom 幼叶与 default 成叶共用 spectabilis
     // 同域」+ 冻结接口①色锚单源的必然后果，非转录漂移〔drift-lock 两侧各自对账〕；同属
     // 同绿对的中距横向可辨让位 canopy 形态比两两互异〔proxy 测试另锁〕——**归主代理
     // 裁定记档**：其余 22 树种仍严格互异，第三成员再撞即红）
-    expect(new Set(crowns).size, '25 树种冠色两两互异（唯一例外：苹果属 spectabilis↔micromalus 同绿 0x6aa14d——见上行记档）').toBe(24);
+    expect(new Set(crowns).size, '26 树种冠色两两互异（唯一例外：苹果属 spectabilis↔micromalus 同绿 0x6aa14d——见上行记档）').toBe(25);
     const sharedGreen = SPECTABILIS_PRESET_COLOR_ANCHORS.leaf;
     expect(crowns.filter((c) => c === sharedGreen), '同值对恰为 spectabilis/micromalus 两行（无第三成员、无其他撞值）').toEqual([sharedGreen, sharedGreen]);
   });
@@ -648,6 +669,19 @@ describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批
     expect(createBroadleafCanopyMaterials('asset_tree_lagerstroemia', 'blossom').cardMaterial.color.getHex(), 'blossom 覆写生效').toBe(LAGERSTROEMIA_PRESET_COLOR_ANCHORS.crownBlossom);
     expect(createBroadleafCanopyMaterials('asset_tree_lagerstroemia', 'blossom').trunkMaterial.color.getHex(), '干柱色不随卡（冠变干不变——两卡干/骨架/皮同渲第 4 语言冷灰变体）').toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_lagerstroemia']!.trunkColor);
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_lagerstroemia']?.['autumn']).toBeUndefined(); // 无秋色卡（果不建模第七例 + 花果同窗张力记档归任务书，非季相卡位）
+  });
+
+  it('花木族第八例色锚（T013.8 Step 3c——**双卡 default+blossom 两行，cerasifera 镜像语义第五例**：default = 长季常绿深绿满冠 / blossom = 秋季花叶同放混布〔腋生花簇卡 0.45 + 成叶卡 0.50 + 裸枝 0.05——腋位满冠布点无分层键控〕；**色值经 OSMANTHUS_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写字面量；单源在 profile〔纯数据文件〕第三种 DAG 直接复制**）：default = OSMANTHUS_PRESET_COLOR_ANCHORS.crownLeaf 0x496b4b（**远距冠层深绿——远近分层首例**：leaf 直锚 0x38683a〔三源直锚 lustrous/glossy dark green——族内成叶色罕见有直句锚〕的距离混亮工程定档 ≈ +10% 天光混相；**常绿身份 = 秋冬亦绿冠——香花视觉代理的绿基底〔裁定 10 验收位②〕**；三处同源之一：osmanthusMaterials OSMANTHUS_CROWN_LEAF_COLOR ↔ 本行〔经 profile 侧 ANCHORS import〕↔ meta presets swatch〔asset 表 hexOf 派生〕；覆写值 = 物种表 crownColor 同值——**本资产物种表值 = 远距定档 crownLeaf 非 near-view 记账位 leaf**〔花叶同放型 default=绿叶语义第五例，cerasifera 紫叶兜底的镜像第五例；undefined-preset（散布恒 default 卡）兜底位 = 常绿深绿相〕，default 命中与未命中行为逐位一致——沿七先例）/ blossom = OSMANTHUS_PRESET_COLOR_ANCHORS.crownBlossom 0x889975（**绿冠白点混相端——谱系链第九点淡黄-金黄系首例：族内首黄端〔白/粉/紫三带外新带，R≥G≥B 双轴亮支〕**〔深绿冠 crownLeaf × 腋生黄白点簇层 flower ≈ 60:40 混相工程定档——对齐 M25 覆盖带 [0.30,0.55] 中值 0.42；**非近景朵色两端锚 flower #e6e1b4 / flowerGold #e1b464——远景冠色块取远距混相主调非朵级近色，三端锚分工**；crownBlossom 锚即为本行设〔冻结接口①「CROWN_PRESETS blossom 行用」位〕——远景所见即所得 drift-lock——远冠黄白点层混相 = 香花视觉代理主读向，裁定 10〕）；无 autumn 行（果不建模第八例——核果 1–1.5cm 亚像素三判据全否 + **跨年果窗族内首例**〔秋花 → 跨冬 → 翌年 3 月熟——与身份季错位年跨度〕记档归任务书，非季相卡位）', () => {
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['default']?.crownColor).toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.crownLeaf);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['default']?.crownColor).toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_osmanthus']!.crownColor); // 物种表 = 远距定档 crownLeaf（undefined-preset 兜底 = 常绿深绿相——cerasifera 镜像第五例；远近分层首例）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['default']?.crownColor).not.toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.leaf); // 远近分层自证：远冠 crownLeaf ≠ 近景叶卡记账位 leaf
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['blossom']?.crownColor).toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.crownBlossom);
+    // 朵级两端锚近景端（朵级近色归 osmanthusMaterials SDF 域——远冠混相 vs 近景朵级双端各表）
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['blossom']?.crownColor).not.toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.flower);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['blossom']?.crownColor).not.toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.flowerGold);
+    expect(createBroadleafCanopyMaterials('asset_tree_osmanthus', 'blossom').cardMaterial.color.getHex(), 'blossom 覆写生效').toBe(OSMANTHUS_PRESET_COLOR_ANCHORS.crownBlossom);
+    expect(createBroadleafCanopyMaterials('asset_tree_osmanthus', 'blossom').trunkMaterial.color.getHex(), '干柱色不随卡（冠变干不变——两卡干/骨架/皮同渲第 19 语言灰褐平滑变体）').toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_tree_osmanthus']!.trunkColor);
+    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_tree_osmanthus']?.['autumn']).toBeUndefined(); // 无秋色卡（常绿 + 果不建模第八例——跨年果窗记档归任务书，非季相卡位）
   });
 
   it('uTime 注入：提供时三材质（干柱/冠卡/深度程序）同引用；缺省自建——套内三材质同源、两套之间互相独立', () => {

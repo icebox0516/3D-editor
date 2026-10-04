@@ -154,6 +154,10 @@ import type { MicromalusHandle } from '../runtime/procedural/tree/micromalus/mic
 // T013.7 紫薇 DEV 出图面（花木族第七成员——千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式）
 import { createLagerstroemiaHandle } from '../runtime/procedural/tree/lagerstroemia/lagerstroemiaStage';
 import type { LagerstroemiaHandle } from '../runtime/procedural/tree/lagerstroemia/lagerstroemiaStage';
+// T013.8 桂花 DEV 出图面（花木族第八成员·§3 原批末位——木犀科首例 + 秋花轴首例 +
+// 常绿花木首例 + 腋生簇布局语言第四式 + 香花身份视觉代理）
+import { createOsmanthusHandle } from '../runtime/procedural/tree/osmanthus/osmanthusStage';
+import type { OsmanthusHandle } from '../runtime/procedural/tree/osmanthus/osmanthusStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -565,6 +569,7 @@ declare global {
     __spectabilis?: SpectabilisHandle;
     __micromalus?: MicromalusHandle;
     __lagerstroemia?: LagerstroemiaHandle;
+    __osmanthus?: OsmanthusHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1568,6 +1573,28 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__lagerstroemia = lagerstroemia;
   }
+  // T013.8 DEV 出图面：window.__osmanthus（桂花 slot-0 锚点树直挂渲染场景——花木族
+  // 第八成员·§3 原批末位：木犀科首例〔族内第三科——与库内女贞 ligustrum 同科异属〕+
+  // 秋花轴首例〔花期 9–10 月六源〕+ 常绿花木首例〔前七成员全落叶——常绿 + 秋花 ⇒
+  // 花期满冠成叶必然〕+ 腋生簇布局语言第四式〔叶腋位簇挂点侧——聚伞花序簇生叶腋〕+
+  // 香花身份视觉代理〔fragrans 命名本义——视觉代理上移簇级/冠级记档：秋季满冠腋生
+  // 白-淡黄点簇层 on 常绿深绿浓密冠〕：独立 group 挂 scene 兄弟组不参与拾取；
+  // mount(preset) 双卡单树〔几何随卡分源——default 常绿深绿满冠长季主视觉〔常绿身份
+  // 卡〕/ blossom 秋季花叶同放混布〕/ mountCards 双卡并排〔Step 4 双卡验收载体〕/
+  // mountSlots 8 槽批量 / mountLevels 三档对照 / 风动 / freezeTime / 固定机位 view 系
+  // 供视觉取证与档位生成验证〔桂花 ≈5.0m 级观花小乔木中高体量端——视心 3.4 惯例档，
+  // 见 osmanthusStage 模块头「树高参考」〕。实现全在 runtime/procedural/tree/
+  // osmanthus/osmanthusStage——组合根只装配，dispose 只摘自己的实例）。
+  let osmanthus: OsmanthusHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    osmanthus = createOsmanthusHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__osmanthus = osmanthus;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1946,6 +1973,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (lagerstroemia && typeof window !== 'undefined' && window.__lagerstroemia === lagerstroemia) {
         lagerstroemia.dispose();
         delete window.__lagerstroemia;
+      }
+      // T013.8 DEV 出图面成对拆除（同上：仅摘自己的树与 window 槽）
+      if (osmanthus && typeof window !== 'undefined' && window.__osmanthus === osmanthus) {
+        osmanthus.dispose();
+        delete window.__osmanthus;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {
