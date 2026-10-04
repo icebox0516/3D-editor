@@ -1,0 +1,125 @@
+{
+  "canary": {
+    "handlesReady": true,
+    "canvasCount": 3,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "frames": {
+    "yedoensis": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 5898,
+        "cardCount": 2949
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 6266,
+        "cardCount": 3133
+      }
+    },
+    "cerasifera": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 5740,
+        "cardCount": 2870
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 5340,
+        "cardCount": 2670
+      }
+    },
+    "persica": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 6280,
+        "cardCount": 3140
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 20782,
+        "cardTriangles": 5940,
+        "cardCount": 2970
+      }
+    },
+    "mume": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 25966,
+        "cardTriangles": 5158,
+        "cardCount": 2579
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 25966,
+        "cardTriangles": 4910,
+        "cardCount": 2455
+      }
+    },
+    "spectabilis": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 7388,
+        "cardCount": 3694
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 7056,
+        "cardCount": 3528
+      }
+    },
+    "micromalus": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 4812,
+        "cardCount": 2406
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 4568,
+        "cardCount": 2284
+      }
+    },
+    "lagerstroemia": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 6030,
+        "cardCount": 3015
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 5738,
+        "cardCount": 2869
+      }
+    },
+    "osmanthus": {
+      "default": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 5798,
+        "cardCount": 2899
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 22402,
+        "cardTriangles": 5480,
+        "cardCount": 2740
+      }
+    }
+  },
+  "console": []
+}

@@ -1,0 +1,463 @@
+{
+  "budget": {
+    "rows": [
+      {
+        "member": "yedoensis",
+        "preset": "default",
+        "level": "high",
+        "bark": 20782,
+        "card": 5898,
+        "total": 26680,
+        "band": "in-band",
+        "metaTriangleCount": 26680,
+        "metaEqHigh": true
+      },
+      {
+        "member": "yedoensis",
+        "preset": "default",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3556,
+        "total": 7438,
+        "band": "in-band"
+      },
+      {
+        "member": "yedoensis",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1580,
+        "total": 1910,
+        "band": "in-band"
+      },
+      {
+        "member": "yedoensis",
+        "preset": "foliage",
+        "level": "high",
+        "bark": 20782,
+        "card": 6266,
+        "total": 27048,
+        "band": "in-band"
+      },
+      {
+        "member": "yedoensis",
+        "preset": "foliage",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3772,
+        "total": 7654,
+        "band": "in-band"
+      },
+      {
+        "member": "yedoensis",
+        "preset": "foliage",
+        "level": "low",
+        "bark": 330,
+        "card": 1580,
+        "total": 1910,
+        "band": "in-band"
+      },
+      {
+        "member": "cerasifera",
+        "preset": "default",
+        "level": "high",
+        "bark": 20782,
+        "card": 5740,
+        "total": 26522,
+        "band": "in-band",
+        "metaTriangleCount": 26522,
+        "metaEqHigh": true
+      },
+      {
+        "member": "cerasifera",
+        "preset": "default",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3440,
+        "total": 7322,
+        "band": "in-band"
+      },
+      {
+        "member": "cerasifera",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1448,
+        "total": 1778,
+        "band": "in-band"
+      },
+      {
+        "member": "cerasifera",
+        "preset": "blossom",
+        "level": "high",
+        "bark": 20782,
+        "card": 5340,
+        "total": 26122,
+        "band": "in-band"
+      },
+      {
+        "member": "cerasifera",
+        "preset": "blossom",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3200,
+        "total": 7082,
+        "band": "in-band"
+      },
+      {
+        "member": "cerasifera",
+        "preset": "blossom",
+        "level": "low",
+        "bark": 330,
+        "card": 1448,
+        "total": 1778,
+        "band": "in-band"
+      },
+      {
+        "member": "persica",
+        "preset": "default",
+        "level": "high",
+        "bark": 20782,
+        "card": 6280,
+        "total": 27062,
+        "band": "in-band",
+        "metaTriangleCount": 27062,
+        "metaEqHigh": true
+      },
+      {
+        "member": "persica",
+        "preset": "default",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3756,
+        "total": 7638,
+        "band": "in-band"
+      },
+      {
+        "member": "persica",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1468,
+        "total": 1798,
+        "band": "in-band"
+      },
+      {
+        "member": "persica",
+        "preset": "foliage",
+        "level": "high",
+        "bark": 20782,
+        "card": 5940,
+        "total": 26722,
+        "band": "in-band"
+      },
+      {
+        "member": "persica",
+        "preset": "foliage",
+        "level": "mid",
+        "bark": 3882,
+        "card": 3542,
+        "total": 7424,
+        "band": "in-band"
+      },
+      {
+        "member": "persica",
+        "preset": "foliage",
+        "level": "low",
+        "bark": 330,
+        "card": 1468,
+        "total": 1798,
+        "band": "in-band"
+      },
+      {
+        "member": "mume",
+        "preset": "default",
+        "level": "high",
+        "bark": 25966,
+        "card": 5158,
+        "total": 31124,
+        "band": "in-band",
+        "metaTriangleCount": 31124,
+        "metaEqHigh": true
+      },
+      {
+        "member": "mume",
+        "preset": "default",
+        "level": "mid",
+        "bark": 5826,
+        "card": 2584,
+        "total": 8410,
+        "band": "in-band"
+      },
+      {
+        "member": "mume",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 2184,
+        "total": 2514,
+        "band": "in-band"
+      },
+      {
+        "member": "mume",
+        "preset": "foliage",
+        "level": "high",
+        "bark": 25966,
+        "card": 4910,
+        "total": 30876,
+        "band": "in-band"
+      },
+      {
+        "member": "mume",
+        "preset": "foliage",
+        "level": "mid",
+        "bark": 5826,
+        "card": 2472,
+        "total": 8298,
+        "band": "in-band"
+      },
+      {
+        "member": "mume",
+        "preset": "foliage",
+        "level": "low",
+        "bark": 330,
+        "card": 2184,
+        "total": 2514,
+        "band": "in-band"
+      },
+      {
+        "member": "spectabilis",
+        "preset": "default",
+        "level": "high",
+        "bark": 22402,
+        "card": 7388,
+        "total": 29790,
+        "band": "in-band",
+        "metaTriangleCount": 29790,
+        "metaEqHigh": true
+      },
+      {
+        "member": "spectabilis",
+        "preset": "default",
+        "level": "mid",
+        "bark": 4854,
+        "card": 3712,
+        "total": 8566,
+        "band": "in-band"
+      },
+      {
+        "member": "spectabilis",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1804,
+        "total": 2134,
+        "band": "in-band"
+      },
+      {
+        "member": "spectabilis",
+        "preset": "blossom",
+        "level": "high",
+        "bark": 22402,
+        "card": 7056,
+        "total": 29458,
+        "band": "in-band"
+      },
+      {
+        "member": "spectabilis",
+        "preset": "blossom",
+        "level": "mid",
+        "bark": 4854,
+        "card": 3562,
+        "total": 8416,
+        "band": "in-band"
+      },
+      {
+        "member": "spectabilis",
+        "preset": "blossom",
+        "level": "low",
+        "bark": 330,
+        "card": 1804,
+        "total": 2134,
+        "band": "in-band"
+      },
+      {
+        "member": "micromalus",
+        "preset": "default",
+        "level": "high",
+        "bark": 22402,
+        "card": 4812,
+        "total": 27214,
+        "band": "in-band",
+        "metaTriangleCount": 27214,
+        "metaEqHigh": true
+      },
+      {
+        "member": "micromalus",
+        "preset": "default",
+        "level": "mid",
+        "bark": 4854,
+        "card": 2396,
+        "total": 7250,
+        "band": "in-band"
+      },
+      {
+        "member": "micromalus",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1400,
+        "total": 1730,
+        "band": "in-band"
+      },
+      {
+        "member": "micromalus",
+        "preset": "blossom",
+        "level": "high",
+        "bark": 22402,
+        "card": 4568,
+        "total": 26970,
+        "band": "in-band"
+      },
+      {
+        "member": "micromalus",
+        "preset": "blossom",
+        "level": "mid",
+        "bark": 4854,
+        "card": 2258,
+        "total": 7112,
+        "band": "in-band"
+      },
+      {
+        "member": "micromalus",
+        "preset": "blossom",
+        "level": "low",
+        "bark": 330,
+        "card": 1400,
+        "total": 1730,
+        "band": "in-band"
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "default",
+        "level": "high",
+        "bark": 22402,
+        "card": 6030,
+        "total": 28432,
+        "band": "in-band",
+        "metaTriangleCount": 28432,
+        "metaEqHigh": true
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "default",
+        "level": "mid",
+        "bark": 4854,
+        "card": 3022,
+        "total": 7876,
+        "band": "in-band"
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 1568,
+        "total": 1898,
+        "band": "in-band"
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "blossom",
+        "level": "high",
+        "bark": 22402,
+        "card": 5738,
+        "total": 28140,
+        "band": "in-band"
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "blossom",
+        "level": "mid",
+        "bark": 4854,
+        "card": 2868,
+        "total": 7722,
+        "band": "in-band"
+      },
+      {
+        "member": "lagerstroemia",
+        "preset": "blossom",
+        "level": "low",
+        "bark": 330,
+        "card": 1568,
+        "total": 1898,
+        "band": "in-band"
+      },
+      {
+        "member": "osmanthus",
+        "preset": "default",
+        "level": "high",
+        "bark": 22402,
+        "card": 5798,
+        "total": 28200,
+        "band": "in-band",
+        "metaTriangleCount": 28200,
+        "metaEqHigh": true
+      },
+      {
+        "member": "osmanthus",
+        "preset": "default",
+        "level": "mid",
+        "bark": 4854,
+        "card": 2874,
+        "total": 7728,
+        "band": "in-band"
+      },
+      {
+        "member": "osmanthus",
+        "preset": "default",
+        "level": "low",
+        "bark": 330,
+        "card": 2312,
+        "total": 2642,
+        "band": "in-band"
+      },
+      {
+        "member": "osmanthus",
+        "preset": "blossom",
+        "level": "high",
+        "bark": 22402,
+        "card": 5480,
+        "total": 27882,
+        "band": "in-band"
+      },
+      {
+        "member": "osmanthus",
+        "preset": "blossom",
+        "level": "mid",
+        "bark": 4854,
+        "card": 2716,
+        "total": 7570,
+        "band": "in-band"
+      },
+      {
+        "member": "osmanthus",
+        "preset": "blossom",
+        "level": "low",
+        "bark": 330,
+        "card": 2312,
+        "total": 2642,
+        "band": "in-band"
+      }
+    ],
+    "summary": {
+      "combos": 48,
+      "inBand": 48,
+      "over": 0,
+      "under": 0,
+      "metaMismatch": [],
+      "conclusion": "48/48 全落阔叶行带内（High ≤40K / Mid 6–10K / Low 1.5–3K）"
+    }
+  },
+  "consoleNoise": []
+}

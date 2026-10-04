@@ -1,0 +1,26 @@
+{
+  "note": "T013.9 族门 ② 密度谱系同法 A/B（spine §5 / D46 七件套之二）——8 成员 M25 覆盖谱系横向，数据源 = 013.1–013.8 各成员取证 coverage JSON（crownband 派生族同法，不重拍；成员级 Step 4 已逐一带内验收，本表做族级横向复核：谱系连续性 + 无孤立离群 + 带与口径成对）",
+  "spectrum": [
+    { "member": "yedoensis", "card": "default", "reading": 88.0, "colorSystem": "白系", "criteria": "花像素/树剪影 三分账", "band": [0.75, 0.9], "source": "013.1/coverage-default.json" },
+    { "member": "mume", "card": "default", "reading": 84.8, "colorSystem": "白系", "criteria": "crownband-white 口径直接复用（绿判据恒双轴）", "band": [0.75, 0.9], "source": "013.4/coverage-default.json" },
+    { "member": "spectabilis", "card": "blossom", "reading": 85.3, "colorSystem": "白系", "criteria": "白系标准带（013.5 重标先例）", "band": [0.75, 0.9], "source": "013.5/coverage-blossom.json" },
+    { "member": "persica", "card": "default", "reading": 85.2, "colorSystem": "淡红系", "criteria": "淡红带（蓝剔限暗族 + 蓝移亮支救援）", "band": [0.75, 0.9], "source": "013.3/coverage-default.json（pinkPct）" },
+    { "member": "micromalus", "card": "blossom", "reading": 74.1, "colorSystem": "粉系", "criteria": "复合花支口径 = 白系亮支 ∪ 粉支（013.6 结构性重标 [0.70,0.90] 分立首点）", "band": [0.7, 0.9], "source": "013.6/coverage-blossom.json" },
+    { "member": "lagerstroemia", "card": "blossom", "reading": 61.0, "colorSystem": "紫系", "criteria": "紫红系双轴口径 bl−r≥+6 主轴 ∪ 深蕾支兜底（013.7 三带分立）", "band": [0.6, 0.8], "source": "013.7/coverage-blossom.json" },
+    { "member": "osmanthus", "card": "blossom", "reading": 38.6, "colorSystem": "淡黄亮支（白点层）", "criteria": "亮支白点层口径（013.8 重标——黄序色征 M25 物理不可达零承诺位）", "band": [0.3, 0.55], "source": "013.8/README.md 主对账口径（coverage-blossom.json 黄序口径 0.0 记档）" },
+    { "member": "cerasifera", "card": "blossom", "reading": 41.7, "colorSystem": "朵卡混布（紫叶系口径）", "criteria": "紫叶系双剔除口径（白系口径下分母塌缩不可达——013.5 记档）", "band": [0.4, 0.6], "source": "013.2/coverage-blossom.json" }
+  ],
+  "secondary": [
+    { "member": "cerasifera", "card": "default", "reading": 78.2, "note": "紫叶满冠（彩叶 identity——purplePct）" },
+    { "member": "osmanthus", "card": "default", "reading": 95.5, "note": "常绿深绿满冠（greenPct）" },
+    { "member": "lagerstroemia", "card": "default", "reading": 94.0, "note": "夏花轴成叶满冠（greenPct）" },
+    { "member": "micromalus", "card": "default", "reading": 97.5, "note": "嫩绿满冠（greenPct）" },
+    { "member": "yedoensis", "card": "foliage", "reading": 45.6, "note": "花后严绿（greenPct）> koe 同机位 27.6" },
+    { "member": "mume", "card": "foliage", "reading": 99.9, "note": "花后满绿（greenPct）" }
+  ],
+  "verdicts": {
+    "monotonicity": "花支覆盖随花器官/卡物理尺度单调（满壳花卡 85–88 > 大花聚簇 74.1 > 圆锥序 61.0 > 朵卡混布 41.7 > mm 级小卡白点层 38.6）——与卡宽/朵径谱系物理一致，无孤立离群成员",
+    "bandsPairing": "六读数六口径六带全部成对（带与口径成对标定——013.5/013.6/013.8 三次重标先例横向自洽；四色系带 [0.30,0.55]/[0.60,0.80]/[0.70,0.90]/[0.75,0.90] 分立 = 口径分立非数值互斥——谱系链白 8/紫红 20/淡红 36/白 17/白 10/淡红谱系内各自锚定）",
+    "conclusion": "PASS——族级谱系横向复核通过，成员级带内结论全数维持"
+  }
+}
