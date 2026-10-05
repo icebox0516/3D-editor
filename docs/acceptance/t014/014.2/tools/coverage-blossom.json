@@ -1,0 +1,35 @@
+{
+  "frame": "1920x1080",
+  "label": "blossom",
+  "diffMask": {
+    "materialPixels": 4235,
+    "shadowBgExcluded": 9465,
+    "bbox": {
+      "minX": 750,
+      "minY": 450,
+      "maxX": 1047,
+      "maxY": 1073
+    },
+    "selfBoxPct": 2.3
+  },
+  "greenPct": 18.3,
+  "branchPct": 81.7,
+  "greenMean": {
+    "rgb": [
+      122.7,
+      148.5,
+      133.4
+    ],
+    "gMinusR": 25.8,
+    "luma": 139.1
+  },
+  "leafAnchor": {
+    "hex": "#356844",
+    "rgb": [
+      53,
+      104,
+      68
+    ],
+    "gMinusR": 51
+  }
+}

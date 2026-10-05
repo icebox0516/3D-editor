@@ -162,6 +162,8 @@ import type { OsmanthusHandle } from '../runtime/procedural/tree/osmanthus/osman
 // 密生 + 修剪双形消费语义；双包络四卡 default/clipped/aurea/albo——首个四卡 Stage）
 import { createEuonymusHandle } from '../runtime/procedural/tree/euonymus/euonymusStage';
 import type { EuonymusHandle } from '../runtime/procedural/tree/euonymus/euonymusStage';
+import { createPittosporumHandle } from '../runtime/procedural/tree/pittosporum/pittosporumStage';
+import type { PittosporumHandle } from '../runtime/procedural/tree/pittosporum/pittosporumStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -575,6 +577,7 @@ declare global {
     __lagerstroemia?: LagerstroemiaHandle;
     __osmanthus?: OsmanthusHandle;
     __euonymus?: EuonymusHandle;
+    __pittosporum?: PittosporumHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1620,6 +1623,27 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__euonymus = euonymus;
   }
+  // T014.2 DEV 出图面：window.__pittosporum（海桐 slot-0 锚点丛直挂渲染场景——
+  // 灌木族第二成员·shrub family 第二例：多干丛生 + 近地面密生 + **灌木族首例观花
+  // 常绿灌木**〔default 常绿深绿满丛 ∥ blossom 花位置换 + 伴生减载 = presetSplits
+  // Geometry 结构级分源——白花簇远读 + 白→乳黄同簇转色双色场〕+ variegata 银边
+  // 材质级变体卡〔'Variegatum' 双源——几何与 default 共享〕：独立 group 挂 scene
+  // 兄弟组不参与拾取；mount(preset) 三卡单丛〔几何随卡分源〕/ mountCards 三卡并排
+  // 〔Step 4 三卡验收载体——族内首个三卡 Stage〕/ mountSlots 8 槽批量 / mountLevels
+  // 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证
+  // 〔灌木 1.5m 级——**机位 M8 族级口径第二例确认** + 视心 0.75 丛心中点，见
+  // pittosporumStage 模块头「丛高参考」〕。实现全在 runtime/procedural/tree/
+  // pittosporum/pittosporumStage——组合根只装配，dispose 只摘自己的实例）。
+  let pittosporum: PittosporumHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    pittosporum = createPittosporumHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__pittosporum = pittosporum;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -2008,6 +2032,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (euonymus && typeof window !== 'undefined' && window.__euonymus === euonymus) {
         euonymus.dispose();
         delete window.__euonymus;
+      }
+      // T014.2 DEV 出图面成对拆除（同上：仅摘自己的丛与 window 槽）
+      if (pittosporum && typeof window !== 'undefined' && window.__pittosporum === pittosporum) {
+        pittosporum.dispose();
+        delete window.__pittosporum;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

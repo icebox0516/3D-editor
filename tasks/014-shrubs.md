@@ -22,8 +22,8 @@
 | # | 树种 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
 | 1 | 冬青卫矛（大叶黄杨——口径钉死 *Euonymus japonicus*） | 014.1 | `asset_shrub_euonymus`（tree workflow Family 参数位 shrub 列——2026-10-04 开工前裁定） | `docs/research/euonymus-reference.md` @1.0 | **done 2026-10-05**（族首例全链：ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry + 对生跨科第四例 + 钝圆先端 SDF 首例 + 皮不立号首例 + shrub taxonomy 0→1；**跨会话中断 → 恢复轮发现并修复叶卡渲染不可见缺陷〔uv 契约违约 + 绝对投影无折叠 + 密度三旋钮〕**；352/6264 全绿）→ [014.1-euonymus.md](014.1-euonymus.md) |
-| 2 | 海桐 | 014.2 | `asset_shrub_pittosporum` | `docs/research/pittosporum-reference.md`（Step 0 落盘） | **pending（2026-10-05 立项——契约转正例 + 叶语言第二成员候选 + 花果账目族内首判）** → [014.2-pittosporum.md](014.2-pittosporum.md) |
-| 3 | 珊瑚树 | 014.3 | — | — | 规划（池 §5 强——FRPS 点名城市绿篱） |
+| 2 | 海桐 | 014.2 | `asset_shrub_pittosporum` | `docs/research/pittosporum-reference.md` @1.0 | **done 2026-10-05**（契约转正例 + 轮盘簇卡第二卡式 + 花身份反转首例〔blossom 双卡 + 转色双色场〕+ Step 4 仲裁第四战；358/6403 全绿）→ [014.2-pittosporum.md](014.2-pittosporum.md) |
+| 3 | 珊瑚树 | 014.3 | `asset_shrub_viburnum` | `docs/research/viburnum-reference.md`（Step 0 落盘） | **pending（2026-10-05 立项——对生叶对列卡同语言第二成员零新 SDF 候选 + 花果账目第三例 + 契约定稿后首个纯消费成员）** → [014.3-viburnum.md](014.3-viburnum.md) |
 | 4 | 南天竹 | 014.4 | — | — | 规划（池 §5 强——观叶+果造型灌木） |
 | 5 | 木槿 | 014.5 | — | — | 规划（池 §4 强——观花灌木首例·全国夏花） |
 | 6 | 月季 | 014.6 | — | — | 规划（池 §4 强——全国） |

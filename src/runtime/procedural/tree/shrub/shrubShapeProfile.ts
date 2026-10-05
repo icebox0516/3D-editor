@@ -1,9 +1,11 @@
 /**
- * runtime/procedural/tree/shrub/shrubShapeProfile —— 灌木家族形态参数面**契约草案**
- * （T014.1 Step 2 创建 2026-10-04；D37.2 首例创建——conifer T012.1 草案先例同构：
- * 灌木族首成员冬青卫矛〔asset_shrub_euonymus〕为第一真实消费者，第二例真实消费后
- * 转正定稿——spine §6 D37 六步第 6 步；转正时全字段重标注消费终标，数值零出现纪律
- * 不变）。
+ * runtime/procedural/tree/shrub/shrubShapeProfile —— 灌木家族形态参数面**契约定稿**
+ * （T014.1 Step 2 创建 2026-10-04 草案；**定稿 2026-10-05**——D37.2 六步第二步消费
+ * 复核收口：第二例真实消费海桐〔asset_shrub_pittosporum，T014.2 Step 2〕逐字段复核
+ * **51/51 全消费、零字段增删/改名/类型变化** + 两处 doc 泛化（ShrubStemMaterialProfile
+ * .twigColor 端色相归资产 Spec / ShrubEnvelopeSwitch 花相类 preset 卡内容分源位）；
+ * conifer T012.1 转正同构。**【家族共性候选】标签维持**——后续成员仍按证据增补
+ * （spine §6 D37 六步纪律；数值零出现纪律不变）。
  *
  * 职责：灌木（多干丛生木本）家族的 shapeProfile 类型契约——自第一实例冬青卫矛的
  *      消费需求定字段集（D20.3 / D37——无投机字段；字段消费点 = 其 config
@@ -160,6 +162,9 @@ export interface ShrubShearedSurface {
  * 包络切换表寻址（沿家族先例双卡人口表组织）；骨架 / 簇位生成不读 preset，包络
  * 差异全部落消费后映射（椭球密度场 → 球面约束），rng 消费次数逐位恒等；**表内
  * 无任何结构计数类字段 = 双包络 rng 恒等的结构性保证**（schema 封闭纪律）。
+ * 花相类 preset（blossom）经卡内容分源不改包络——花木族 cerasifera 型消费位
+ * （014.2 pittosporum 实证）；此时 envelopeType = 'natural' 恒占（shearedSurface
+ * 零占位同 natural 语义）。
  */
 export interface ShrubEnvelopeSwitch {
   /** 包络类型（双形契约位——自然态 ∥ 修剪态的 preset 键控开关）。【家族共性候选】
@@ -234,7 +239,8 @@ export interface ShrubFoliageProfile {
  * 材质实现，不进色字段）。【叶身份：槽间恒等】全组。
  */
 export interface ShrubStemMaterialProfile {
-  /** 小枝色（sRGB hex——当年生小枝的绿色端；色相锚归资产 Spec）。【家族共性候选】 */
+  /** 小枝色（sRGB hex——当年生小枝端色（色相归资产 Spec——绿〔euonymus〕/褐
+   *  〔pittosporum 被褐毛读向〕谱））。【家族共性候选】 */
   twigColor: number;
   /** 老干色（sRGB hex——老枝 / 干的灰绿-灰褐端；与小枝色按枝龄梯度插值）。
    *  【家族共性候选】 */

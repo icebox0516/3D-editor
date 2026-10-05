@@ -1,0 +1,248 @@
+{
+  "canary": {
+    "pittosporumReady": true,
+    "canvasCount": 3,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "defaultStats": {
+    "mounted": true,
+    "barkTriangles": 3180,
+    "leafTriangles": 4454,
+    "flowerTriangles": 0,
+    "leafCards": 2227,
+    "flowerCards": 0,
+    "cardTriangles": 4454,
+    "cardCount": 2227
+  },
+  "blossomStats": {
+    "mounted": true,
+    "barkTriangles": 3180,
+    "leafTriangles": 2722,
+    "flowerTriangles": 1170,
+    "leafCards": 1361,
+    "flowerCards": 585,
+    "cardTriangles": 3892,
+    "cardCount": 1946
+  },
+  "variegataStats": {
+    "mounted": true,
+    "barkTriangles": 3180,
+    "leafTriangles": 4454,
+    "flowerTriangles": 0,
+    "leafCards": 2227,
+    "flowerCards": 0,
+    "cardTriangles": 4454,
+    "cardCount": 2227
+  },
+  "cardsStats": {
+    "mounted": true,
+    "barkTriangles": 9540,
+    "leafTriangles": 11630,
+    "flowerTriangles": 1170,
+    "leafCards": 5815,
+    "flowerCards": 585,
+    "cardTriangles": 12800,
+    "cardCount": 6400,
+    "cards": [
+      {
+        "preset": "default",
+        "barkTriangles": 3180,
+        "leafTriangles": 4454,
+        "flowerTriangles": 0,
+        "leafCards": 2227,
+        "flowerCards": 0,
+        "cardTriangles": 4454,
+        "cardCount": 2227
+      },
+      {
+        "preset": "blossom",
+        "barkTriangles": 3180,
+        "leafTriangles": 2722,
+        "flowerTriangles": 1170,
+        "leafCards": 1361,
+        "flowerCards": 585,
+        "cardTriangles": 3892,
+        "cardCount": 1946
+      },
+      {
+        "preset": "variegata",
+        "barkTriangles": 3180,
+        "leafTriangles": 4454,
+        "flowerTriangles": 0,
+        "leafCards": 2227,
+        "flowerCards": 0,
+        "cardTriangles": 4454,
+        "cardCount": 2227
+      }
+    ]
+  },
+  "slotsStats": {
+    "mounted": true,
+    "barkTriangles": 25440,
+    "leafTriangles": 35432,
+    "flowerTriangles": 0,
+    "leafCards": 17716,
+    "flowerCards": 0,
+    "cardTriangles": 35432,
+    "cardCount": 17716,
+    "slots": [
+      {
+        "slot": 0,
+        "barkTriangles": 3180,
+        "leafTriangles": 4454,
+        "flowerTriangles": 0,
+        "leafCards": 2227,
+        "flowerCards": 0,
+        "cardTriangles": 4454,
+        "cardCount": 2227
+      },
+      {
+        "slot": 1,
+        "barkTriangles": 3180,
+        "leafTriangles": 4622,
+        "flowerTriangles": 0,
+        "leafCards": 2311,
+        "flowerCards": 0,
+        "cardTriangles": 4622,
+        "cardCount": 2311
+      },
+      {
+        "slot": 2,
+        "barkTriangles": 3180,
+        "leafTriangles": 4364,
+        "flowerTriangles": 0,
+        "leafCards": 2182,
+        "flowerCards": 0,
+        "cardTriangles": 4364,
+        "cardCount": 2182
+      },
+      {
+        "slot": 3,
+        "barkTriangles": 3180,
+        "leafTriangles": 4538,
+        "flowerTriangles": 0,
+        "leafCards": 2269,
+        "flowerCards": 0,
+        "cardTriangles": 4538,
+        "cardCount": 2269
+      },
+      {
+        "slot": 4,
+        "barkTriangles": 3180,
+        "leafTriangles": 4786,
+        "flowerTriangles": 0,
+        "leafCards": 2393,
+        "flowerCards": 0,
+        "cardTriangles": 4786,
+        "cardCount": 2393
+      },
+      {
+        "slot": 5,
+        "barkTriangles": 3180,
+        "leafTriangles": 4130,
+        "flowerTriangles": 0,
+        "leafCards": 2065,
+        "flowerCards": 0,
+        "cardTriangles": 4130,
+        "cardCount": 2065
+      },
+      {
+        "slot": 6,
+        "barkTriangles": 3180,
+        "leafTriangles": 3236,
+        "flowerTriangles": 0,
+        "leafCards": 1618,
+        "flowerCards": 0,
+        "cardTriangles": 3236,
+        "cardCount": 1618
+      },
+      {
+        "slot": 7,
+        "barkTriangles": 3180,
+        "leafTriangles": 5302,
+        "flowerTriangles": 0,
+        "leafCards": 2651,
+        "flowerCards": 0,
+        "cardTriangles": 5302,
+        "cardCount": 2651
+      }
+    ]
+  },
+  "levelsStats": {
+    "mounted": true,
+    "barkTriangles": 4788,
+    "leafTriangles": 7112,
+    "flowerTriangles": 0,
+    "leafCards": 3556,
+    "flowerCards": 0,
+    "cardTriangles": 7112,
+    "cardCount": 3556,
+    "levels": [
+      {
+        "level": "high",
+        "barkTriangles": 3180,
+        "leafTriangles": 4454,
+        "flowerTriangles": 0,
+        "leafCards": 2227,
+        "flowerCards": 0,
+        "cardTriangles": 4454,
+        "cardCount": 2227
+      },
+      {
+        "level": "mid",
+        "barkTriangles": 1188,
+        "leafTriangles": 2234,
+        "flowerTriangles": 0,
+        "leafCards": 1117,
+        "flowerCards": 0,
+        "cardTriangles": 2234,
+        "cardCount": 1117
+      },
+      {
+        "level": "low",
+        "barkTriangles": 420,
+        "leafTriangles": 424,
+        "flowerTriangles": 0,
+        "leafCards": 212,
+        "flowerCards": 0,
+        "cardTriangles": 424,
+        "cardCount": 212
+      }
+    ]
+  },
+  "canopyPlaced": true,
+  "canopyDistribution": {
+    "instances": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 1,
+      "culled": 0
+    },
+    "buckets": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 1,
+      "culled": 0
+    },
+    "transitionInstances": 0,
+    "transitionTargets": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 0,
+      "culled": 0
+    },
+    "shadowCasterInstances": 1,
+    "transition": {
+      "instances": 0,
+      "buckets": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "console": []
+}
