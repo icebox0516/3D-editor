@@ -1,0 +1,198 @@
+{
+  "canary": {
+    "euonymusReady": true,
+    "canvasCount": 3,
+    "canvases": [
+      {
+        "w": 1292,
+        "h": 932,
+        "attrW": 1292,
+        "attrH": 932
+      },
+      {
+        "w": 88,
+        "h": 88,
+        "attrW": 88,
+        "attrH": 88
+      },
+      {
+        "w": 198,
+        "h": 138,
+        "attrW": 200,
+        "attrH": 140
+      }
+    ],
+    "main": {
+      "w": 1292,
+      "h": 932,
+      "attrW": 1292,
+      "attrH": 932
+    }
+  },
+  "defaultStats": {
+    "mounted": true,
+    "barkTriangles": 3710,
+    "cardTriangles": 6660,
+    "cardCount": 3330
+  },
+  "clippedStats": {
+    "mounted": true,
+    "barkTriangles": 3710,
+    "cardTriangles": 6090,
+    "cardCount": 3045
+  },
+  "cardsStats": {
+    "mounted": true,
+    "barkTriangles": 14840,
+    "cardTriangles": 26070,
+    "cardCount": 13035,
+    "cards": [
+      {
+        "preset": "default",
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      },
+      {
+        "preset": "clipped",
+        "barkTriangles": 3710,
+        "cardTriangles": 6090,
+        "cardCount": 3045
+      },
+      {
+        "preset": "aurea",
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      },
+      {
+        "preset": "albo",
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      }
+    ]
+  },
+  "slotsStats": {
+    "mounted": true,
+    "barkTriangles": 29680,
+    "cardTriangles": 48994,
+    "cardCount": 24497,
+    "slots": [
+      {
+        "slot": 0,
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      },
+      {
+        "slot": 1,
+        "barkTriangles": 3710,
+        "cardTriangles": 6970,
+        "cardCount": 3485
+      },
+      {
+        "slot": 2,
+        "barkTriangles": 3710,
+        "cardTriangles": 5510,
+        "cardCount": 2755
+      },
+      {
+        "slot": 3,
+        "barkTriangles": 3710,
+        "cardTriangles": 6394,
+        "cardCount": 3197
+      },
+      {
+        "slot": 4,
+        "barkTriangles": 3710,
+        "cardTriangles": 6206,
+        "cardCount": 3103
+      },
+      {
+        "slot": 5,
+        "barkTriangles": 3710,
+        "cardTriangles": 6610,
+        "cardCount": 3305
+      },
+      {
+        "slot": 6,
+        "barkTriangles": 3710,
+        "cardTriangles": 3594,
+        "cardCount": 1797
+      },
+      {
+        "slot": 7,
+        "barkTriangles": 3710,
+        "cardTriangles": 7050,
+        "cardCount": 3525
+      }
+    ]
+  },
+  "levelsStats": {
+    "mounted": true,
+    "barkTriangles": 5586,
+    "cardTriangles": 10876,
+    "cardCount": 5438,
+    "levels": [
+      {
+        "level": "high",
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      },
+      {
+        "level": "mid",
+        "barkTriangles": 1386,
+        "cardTriangles": 3332,
+        "cardCount": 1666
+      },
+      {
+        "level": "low",
+        "barkTriangles": 490,
+        "cardTriangles": 884,
+        "cardCount": 442
+      }
+    ]
+  },
+  "canopyPlaced": true,
+  "canopyDistribution": {
+    "instances": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 1,
+      "culled": 0
+    },
+    "buckets": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 1,
+      "culled": 0
+    },
+    "transitionInstances": 0,
+    "transitionTargets": {
+      "high": 0,
+      "mid": 0,
+      "low": 0,
+      "canopy": 0,
+      "culled": 0
+    },
+    "shadowCasterInstances": 1,
+    "transition": {
+      "instances": 0,
+      "buckets": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "canopyStats": {
+    "drawCalls": 7,
+    "triangles": 988,
+    "geometries": 16,
+    "textures": 5,
+    "programs": 12,
+    "objects": 1
+  },
+  "console": []
+}

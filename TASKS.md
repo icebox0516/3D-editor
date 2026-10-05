@@ -4,6 +4,8 @@
 
 ## Current
 
+- [ ] T014 灌木族生产任务集合（**立项 2026-10-01；执行中 2026-10-05——首成员 014.1 done（含中断恢复 + 渲染缺陷修复轮）；用户定时任务指令 D35 串行授权连续执行**；规划 12 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+  - [x] T014.1 冬青卫矛全链（done 2026-10-05：族首例——ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry〔default 自然圆丛 ∥ clipped 修剪几何球〕+ 对生叶序跨科第四例 + 倒卵钝圆先端 SDF 库内首例 + 金边/银边缘带变体卡 + 皮语言不立号首例 + taxonomy shrub 0→1 + M8 族级机位档候选；**跨会话中断 → 恢复轮发现叶卡渲染不可见灾难缺陷〔叶卡 uv 契约违约 + SDF 绝对投影无折叠 + 密度三旋钮 18.6%→55.1%〕双专业代理并行修复 + Step 4 全判 PASS**；文档回写四件〔tree.md shrub 列 / lod-spec §5.2 灌木行 / taxonomy §4 行 / precedents/shrub.md 首建〕+ w/h 灌木族工程带首定义 [0.74,1.22]；三门槛 352 文件 6264 全绿）→ [tasks/014.1-euonymus.md](tasks/014.1-euonymus.md)
 - [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
@@ -105,7 +107,7 @@
 
 > Next 仅表示已排入路线图的后续任务，不代表执行顺序；实际启动顺序由任务文件中的依赖、当前项目状态及有效架构裁定决定（D31.8）。
 
-- [ ] T014 灌木族（**立项 2026-10-01**：候选池 §4 观花灌木 8 + §5 绿篱造型 9——「大叶黄杨」钉死 *Euonymus japonicus* / 红叶石楠须补园艺来源；Workflow 与家族契约归首成员裁定；观花语言沿 T013 花卡先例承接；**首成员书已立 [014.1 冬青卫矛](tasks/014.1-euonymus.md)**，规划 12 成员（§4 观花强全提入）+ 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+- [ ] T014 灌木族（**立项 2026-10-01；执行中移 Current**——候选池 §4 观花灌木 8 + §5 绿篱造型 9；「大叶黄杨」钉死 *Euonymus japonicus* / 红叶石楠须补园艺来源；Workflow/契约双判定随 014.1 收口〔tree workflow Family 参数位 shrub 列 + ShrubShapeProfile 草案〕；下一成员 014.2 海桐按 epic 表序）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
 - [ ] T015 地被/草本族（**立项 2026-10-01**：池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；**首成员书已立 [015.1 鸢尾](tasks/015.1-iris.md)**〔前置 = 013.1 花卡收口〕，规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T019 颜色管线（Tone Mapping 应急出口 / ACES 素材指针——D29.3 / D39 语义保留；占位行 2026-09-23 补登，D41 会话核实此前未同步）【占位】
 - [ ] T003 收官路径（冻结 2026-09-17；剩余 003.3 验收续走 / 003.5 / 003.6 / 设施返工）→ [tasks/003-scatter-styles.md](tasks/003-scatter-styles.md)

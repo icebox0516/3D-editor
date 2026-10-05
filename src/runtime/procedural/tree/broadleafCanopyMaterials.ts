@@ -109,6 +109,18 @@ import { LAGERSTROEMIA_PRESET_COLOR_ANCHORS } from './lagerstroemia/lagerstroemi
 // = osmanthusMaterials 常量 ↔ meta presets swatch ↔ 本表，**单源在 profile〔纯数据
 // 文件〕——micromalus/lagerstroemia 第三种 DAG 直接复制，无循环 import 风险**）
 import { OSMANTHUS_PRESET_COLOR_ANCHORS } from './osmanthus/osmanthusShapeProfile';
+// T014.1 冬青卫矛色锚（灌木族首成员——**shrub family 首例 + 几何态卡入冠色表首例**）：
+// 三处同源锚点之三消费位（本表 CROWN_PRESETS default/clipped 两行 + 物种表冠/皮色
+// import 消费材质侧导出 EUONYMUS_PRESET_COLOR_ANCHORS——禁手写字面量；三处同源 =
+// euonymusMaterials 常量 ↔ meta presets swatch ↔ 本表，**单源在材质侧〔mume 同型
+// DAG——profile 未含 preset 色锚位记档〕；**合并对账已收口（2026-10-04）：3a 先锁色
+// #3d6b45 与 3b 锚 leaf #356844 分叉——3b 锚胜出**（kaizuka/metasequoia「3a 先锁色、
+// 构造色落地后对账」先例；#356844 = osmanthus #38683a 深绿谱位对位独立取值〔同绿对
+// 教训：B 通道 +10 蜡质冷蓝绿差分〕——vs 物种表既有 26 行冠色 + 本表覆写行全部色值
+// **零碰撞复核 2026-10-04**：#356844 (53,104,68) 与最近邻 osmanthus crownLeaf
+// 0x496b4b (73,107,75) / ligustrum 0x31592c (49,89,44) / kaizuka 0x406d46 (64,109,70)
+// 三轴均分立，无同值行〕）
+import { EUONYMUS_PRESET_COLOR_ANCHORS } from './euonymus/euonymusMaterials';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -178,7 +190,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 26 树种接入表（T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；键序与 broadleafCanopyProxy 接入表一致） */
+/** 27 树种接入表（T014.1 加 **shrub 首例 euonymus**〔灌木族首成员·多干丛生身份轴首证——表尾，键序与 broadleafCanopyProxy 接入表一致〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；新树种接入 = 加一行，禁每树种远景算法） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -593,6 +605,45 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: OSMANTHUS_PRESET_COLOR_ANCHORS.crownLeaf,
     trunkColor: OSMANTHUS_PRESET_COLOR_ANCHORS.bark,
     variation: { hueCold: [0.96, 1.0, 1.04], hueWarm: [1.05, 1.03, 0.92], hueK: 5.831, hueC: 0.37, lumaBase: 0.91, lumaSpan: 0.1, lumaK: 3.917, lumaC: 0.53, transBase: 0.55, transSpan: 0.45, transK: 7.413, transC: 0.49, transColor: [0.5, 0.86, 0.32], transPeak: 0.215 },
+  },
+  // 灌木族首例行（T014.1 Step 3c 物种表回填——3a 先锁 CROWN_PRESETS 冠色行（3c 合并
+  // 对账收口：3b 锚 #356844 胜出）、本行收口风动/变奏/干柱色转录；沿 metasequoia/
+  // osmanthus「3a/3b 先锁色、物种表行 3c 落地回填」先例）：**快颤两档经逐卡相位
+  // hash 分档（euoTier = step(0.46, fract(aLeafRand·7.31+0.17))——46% 高频低幅对 0.0032 /
+  // 17+8·phase ∥ 54% 中频中幅对 0.0046 / 12+5·phase，default 卡内两档并存——vs 花木
+  // 族 uv.y 域卡型路由的档位语义差分）**；canopy 卡 aLeafRand = 簇心散列簇级共享（非
+  // High 叶卡逐卡相位域）不承两档分档、单式取**多数
+  // 档（54% 中频中幅）**常数转录（cerasifera 取叶档镜像的多数域同型判据；另一档差
+  // ≤1.4mm / ≤8 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器 euonymus
+  // 分支取 mix 第二参数）。缓摆/相位逐数直录 EUO_WIND（hash 117.419/6.3 + 92.317/7.7
+  // 与二十三先例相位流去相关；高度锚 0.90909 = 1/1.10 **预定锚直读**——profile slot-0
+  // heightDomain [1.04, 0.12] 域中值 1.10 的锚同步轮口径〔**3c 探针实测 slot-0
+  // 1.127/1.060 双包络偏差 +2.5%/−3.6% ⊂ ±10% 宽带、微越 ±2% 一次锚准带——灌木族
+  // 小体量涌现带记档，越带报回主代理不自行调带**〕，本行随材质现值 drift-lock；
+  // 摆幅 0.020 / 频率 1.35 为绝对物理量不随锚联动——**灌木缩档**：低矮丛生根域短杠杆，
+  // 摆幅 vs 乔木 0.035–0.045 档减半、频率小体量微快）。冠色 = **default 卡（常绿深绿
+  // 满丛）构造色 EUONYMUS_PRESET_COLOR_ANCHORS.leaf 0x356844**〔三处同源之一——经
+  // 材质侧 ANCHORS.leaf import 消费，禁手写字面量；3c 合并对账裁定值（3b 锚胜出），
+  // 全仓冠色零碰撞（vs 物种表 26 行 + 覆写表全部色值——最近邻 osmanthus crownLeaf
+  // 0x496b4b 三轴分立）〕；undefined-preset〔散布恒 default 卡〕兜底位 = 常绿深绿圆丘
+  // 相——**灌木首例（osmanthus 远近分层首例的反向：本资产近远共用 leaf 直锚无分层，
+  // 任务书裁定冠色 = 锚表 leaf）**；皮色 0x8a8478 = **枝龄域老干端基色**
+  // （EUONYMUS_PRESET_COLOR_ANCHORS.oldStem——FOC "branches gray-green to gray-brown"
+  // 种级直句；**皮语言不立号首例**：远景剪影项「灰绿褐干柱」经枝龄分置的 v≥6.5 端
+  // 取值，谱系 Unknown 不立号记档归 3b）；variation = 叶域转录（euoLeafVar/
+  // EUO_TRANSLUCENCY 常量直录：hue (0.96,1.00,1.05)↔(1.05,1.03,0.92) K 6.713 C 0.23 /
+  // luma **中心阻尼式 0.98+(fract−0.5)·0.10 → 单边式分布恒等换算 base = 0.98−0.05 =
+  // 0.93** span 0.10 K 4.317 C 0.47 / trans 0.55+0.45×(7.913+0.53)——**随机源结构性
+  // 简化记档**：species 变奏走逐对 SDF 节点 hash（euoLh），canopy 卡无 SDF 节点域、
+  // 随机源换 vLeafRand 逐卡（同 conifer sway 耦合系数 1.2→1.4 简化位——分布族恒等）；
+  // default 卡 varK = 1.0（clipped ×0.5 均化不进 canopy 单式——canopy 无卡内均化语义）；
+  // 透射 0.205 革质蜡亮弱端 × 深绿透光色 (0.48, 0.84, 0.33)——EUO_TRANSLUCENCY 四卡
+  // 同体（变体缘带透射差异不承重）。
+  asset_shrub_euonymus: {
+    wind: { heightScale: 0.90909, swayPhaseK: 117.419, swayPhaseC: 6.3, swayAmplitude: 0.020, swayFrequency: 1.35, flutterPhaseK: 92.317, flutterPhaseC: 7.7, flutterAmplitude: 0.0046, flutterFrequencyBase: 12, flutterFrequencySpan: 5 },
+    crownColor: EUONYMUS_PRESET_COLOR_ANCHORS.leaf,
+    trunkColor: EUONYMUS_PRESET_COLOR_ANCHORS.oldStem,
+    variation: { hueCold: [0.96, 1.0, 1.05], hueWarm: [1.05, 1.03, 0.92], hueK: 6.713, hueC: 0.23, lumaBase: 0.93, lumaSpan: 0.1, lumaK: 4.317, lumaC: 0.47, transBase: 0.55, transSpan: 0.45, transK: 7.913, transC: 0.53, transColor: [0.48, 0.84, 0.33], transPeak: 0.205 },
   },
 };
 
@@ -1048,6 +1099,30 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
       crownColor: OSMANTHUS_PRESET_COLOR_ANCHORS.crownBlossom,
     },
   },
+  // 灌木族首两行（T014.1 Step 3a 先锁色 + **3c 合并对账收口 2026-10-04**——3a 先锁色
+  // #3d6b45 与 3b 锚 leaf #356844 分叉，主代理裁定 **3b 锚胜出**：本两行改 import
+  // EUONYMUS_PRESET_COLOR_ANCHORS 单源消费〔osmanthus 行 OSMANTHUS_PRESET_COLOR_
+  // ANCHORS.crownLeaf 同款接线〕，色值零双写；#356844 vs 物种表既有 26 行冠色零碰撞
+  // 复核结论见本文件 import 注）。**shrub family 首例入冠色表 + 几何态卡入表首例**：
+  // default 自然圆丛 ∥ clipped 修剪几何球 = 结构级双卡〔presetSplitsGeometry〕，
+  // 两卡冠色同值深绿——修剪不改叶色，远距同为深绿圆丘/球剪影；aurea/albo 材质级
+  // 变体不建行〔500 面级 canopy 观距变体边带不可辨——未命中行 = 物种表 default
+  // 兜底〕；物种表行（风动/变奏/干柱色转录 + drift-lock）随本 Step 3c 回填（见
+  // BROADLEAF_CANOPY_MATERIAL_SPECIES 表尾行）。本两行 = **三处同源**之一
+  // （euonymusMaterials EUONYMUS_PRESET_COLOR_ANCHORS.leaf/clippedLeaf ↔ 本行 ↔
+  // meta presets swatch〔asset 表 import 同源〕，T024 纪律）。冠色 = **深绿蜡亮
+  // #356844**（Spec §5.1 四源——FRPS「叶革质，有光泽」/ Bean's "dark polished
+  // green" / NC State "Waxy, lustrous, dark green"：常绿深绿圆丘/绿篱剪影 =
+  // 远距第一读向；vs 阔叶 21 员绿冠谱：深于 osmanthus crownLeaf #496b4b 一档、
+  // 蓝灰向弱于 juniperus #4a5d47——全仓冠色零碰撞核验）
+  asset_shrub_euonymus: {
+    default: {
+      crownColor: EUONYMUS_PRESET_COLOR_ANCHORS.leaf,
+    },
+    clipped: {
+      crownColor: EUONYMUS_PRESET_COLOR_ANCHORS.clippedLeaf, // = leaf 同值（剪切注记：表面处理差异非色差——独立键 = 四卡 swatch 对账位）
+    },
+  }
 };
 
 // ── GLSL 配方（参数化拼装——数值来自上表；公式逐字同 species 风动/hue·luma 形态）──────

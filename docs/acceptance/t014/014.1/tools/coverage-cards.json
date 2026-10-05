@@ -1,0 +1,35 @@
+{
+  "frame": "1920x1080",
+  "label": "cards",
+  "diffMask": {
+    "materialPixels": 9054,
+    "shadowBgExcluded": 33886,
+    "bbox": {
+      "minX": 731,
+      "minY": 447,
+      "maxX": 1330,
+      "maxY": 1073
+    },
+    "selfBoxPct": 2.4
+  },
+  "greenPct": 54.3,
+  "branchPct": 45.7,
+  "greenMean": {
+    "rgb": [
+      89,
+      115.2,
+      90
+    ],
+    "gMinusR": 26.2,
+    "luma": 104.5
+  },
+  "leafAnchor": {
+    "hex": "#356844",
+    "rgb": [
+      53,
+      104,
+      68
+    ],
+    "gMinusR": 51
+  }
+}

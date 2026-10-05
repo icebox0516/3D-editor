@@ -158,6 +158,10 @@ import type { LagerstroemiaHandle } from '../runtime/procedural/tree/lagerstroem
 // 常绿花木首例 + 腋生簇布局语言第四式 + 香花身份视觉代理）
 import { createOsmanthusHandle } from '../runtime/procedural/tree/osmanthus/osmanthusStage';
 import type { OsmanthusHandle } from '../runtime/procedural/tree/osmanthus/osmanthusStage';
+// T014.1 冬青卫矛 DEV 出图面（灌木族首成员——shrub family 首例：多干丛生 + 近地面
+// 密生 + 修剪双形消费语义；双包络四卡 default/clipped/aurea/albo——首个四卡 Stage）
+import { createEuonymusHandle } from '../runtime/procedural/tree/euonymus/euonymusStage';
+import type { EuonymusHandle } from '../runtime/procedural/tree/euonymus/euonymusStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -570,6 +574,7 @@ declare global {
     __micromalus?: MicromalusHandle;
     __lagerstroemia?: LagerstroemiaHandle;
     __osmanthus?: OsmanthusHandle;
+    __euonymus?: EuonymusHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1595,6 +1600,26 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__osmanthus = osmanthus;
   }
+  // T014.1 DEV 出图面：window.__euonymus（冬青卫矛 slot-0 锚点丛直挂渲染场景——
+  // 灌木族首成员·shrub family 首例：多干丛生 + 近地面密生 + 修剪双形消费语义
+  // 〔default 自然圆丛 ∥ clipped 修剪几何球 = presetSplitsGeometry 结构级分源〕+
+  // aurea/albo 材质级变体卡〔金边/银边——几何与 default 共享〕：独立 group 挂 scene
+  // 兄弟组不参与拾取；mount(preset) 四卡单丛〔几何随包络分源〕/ mountCards 四卡并排
+  // 〔Step 4 四卡验收载体——族内首个四卡 Stage〕/ mountSlots 8 槽批量 / mountLevels
+  // 三档对照 / 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证
+  // 〔灌木 1.1m 级——**机位 M8 族级口径候选** + 视心 0.55 丛心中点，见 euonymusStage
+  // 模块头「丛高参考」〕。实现全在 runtime/procedural/tree/euonymus/euonymusStage——
+  // 组合根只装配，dispose 只摘自己的实例）。
+  let euonymus: EuonymusHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    euonymus = createEuonymusHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__euonymus = euonymus;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -1978,6 +2003,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (osmanthus && typeof window !== 'undefined' && window.__osmanthus === osmanthus) {
         osmanthus.dispose();
         delete window.__osmanthus;
+      }
+      // T014.1 DEV 出图面成对拆除（同上：仅摘自己的丛与 window 槽）
+      if (euonymus && typeof window !== 'undefined' && window.__euonymus === euonymus) {
+        euonymus.dispose();
+        delete window.__euonymus;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

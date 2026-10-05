@@ -138,6 +138,9 @@ import type { LagerstroemiaShapeProfile } from './lagerstroemia/lagerstroemiaSha
 import { buildOsmanthusGeometry } from './osmanthus/osmanthusGeometry';
 import { OSMANTHUS_SHAPE_PROFILES } from './osmanthus/osmanthusShapeProfile';
 import type { OsmanthusShapeProfile } from './osmanthus/osmanthusShapeProfile';
+import { buildEuonymusGeometry } from './euonymus/euonymusGeometry';
+import { EUONYMUS_SHAPE_PROFILES } from './euonymus/euonymusShapeProfile';
+import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -186,13 +189,21 @@ interface CanopyLowResult {
   stats: { clusters: BroadleafClusterStatsRecord[] };
 }
 
-/** 树种接入项：8 槽 profile 表 + Low 档构建函数 */
+/** 树种接入项：8 槽 profile 表 + Low 档构建函数 + 干柱姿态数据位 */
 interface BroadleafCanopySpecies {
   profiles: BroadleafShapeProfile[];
   buildLow: (rng: () => number, profile: BroadleafShapeProfile) => CanopyLowResult;
+  /** 干柱轴竖直位（缺省 false = 冠心跟进倾斜——乔木族常态）。**shrub 首例数据位
+   *  （T014.1 修复轮 2026-10-05）**：多干丛干基 = 基盘多干群联合半径（trunkBaseRadius
+   *  采样为贴地带最大水平半径），冠心随丛质心偏移 → 倾斜轴下干基环下沉 |r×sin(tilt)|
+   *  → 整树 minY 贴地平移抬升冠卡，破坏「干基环 Y=0 ⇒ 冠卡帧 = cy + groundShift 恒
+   *  成立」的账目完备不变量（26 乔木直立干恒成立；测试重建/dither 连续性验证的承重
+   *  假设）。竖直轴 = 下沉不发生的结构性修复；远距剪影语义不变（贴地圆丘——干柱被
+   *  冠卡全覆盖）。数据位非每树种算法（加行消费位，禁算法分支复制）。 */
+  trunkVertical?: boolean;
 }
 
-/** 26 树种接入表（013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 27 树种接入表（T014.1 加 shrub 首例 euonymus〔灌木族首成员·多干丛生身份轴首证——shrub family 首例入链〕；013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -385,6 +396,28 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_osmanthus: {
     profiles: OSMANTHUS_SHAPE_PROFILES,
     buildLow: (rng, p) => buildOsmanthusGeometry(rng, p as OsmanthusShapeProfile, 'low', 'default'),
+  },
+  // 灌木族首例行（T014.1 Step 3a——**shrub family 首例：低矮多干丛入 canopy 链**，
+  // 数据驱动接入同 26 先例，算法体零改动、无 cast 面〔类型面同 conifer/花木族
+  // heightDomain 行先例〕）：EUONYMUS_SHAPE_PROFILES 为 ShrubShapeProfile（灌木
+  // 家族契约草案 D37.2——本行 = 第一真实消费者），profiles 字段的结构通道 = proxy
+  // 槽位路由（profileForSeed 只索引不消费字段）；运行时传出 profile 引用即
+  // EUONYMUS_SHAPE_PROFILES[slot] 原件直喂 buildEuonymusGeometry Low 档；preset
+  // 固定 'default'——簇位表 rng 恒等不随包络（骨架/簇位生成不读 preset，53902 双
+  // 包络六组合恒等），canopy 收割面（簇表/groundShift/干基半径）与包络无关；
+  // clipped = 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined →
+  // CROWN_PRESETS default 深绿行兜底——远距修剪球/自然圆丛同为深绿圆丘剪影）；
+  // 多干丛的干基半径采样（树皮组贴地带最大水平半径）= 基盘多干群联合半径——
+  // 低矮圆丘的干柱剪影语义自然成立
+  asset_shrub_euonymus: {
+    profiles: EUONYMUS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+    buildLow: (rng, p) => buildEuonymusGeometry(rng, p as unknown as ShrubShapeProfile, 'low', 'default'),
+    // **干柱轴竖直位（T014.1 修复轮 2026-10-05）**：多干丛质心偏移下倾斜轴使干基环
+    // 下沉 ~2cm（trunkBaseRadius × sin(tilt)）→ 整树 minY 平移抬升冠卡 → 破坏
+    // 「冠卡帧 = cy + groundShift」账目不变量（密度修复后簇表 442 位的同 XZ 邻簇
+    // Y 最近消解随之错配）；竖直轴结构性消除下沉——干基环 Y=0 恒成立，26 乔木行为
+    // 逐位不变
+    trunkVertical: true,
   },
 };
 
@@ -708,7 +741,15 @@ export function buildBroadleafCanopyGeometry(assetId: string, seed?: number): Br
   const trunkUv: number[] = [];
   const trunkZero: number[] = [];
   const base = new THREE.Vector3(0, 0, 0);
-  const top = new THREE.Vector3(centroidX * TRUNK_TOP_LEAN, centroidY + groundShift, centroidZ * TRUNK_TOP_LEAN);
+  // 干柱轴：乔木族 = 冠心方向部分跟进（TRUNK_TOP_LEAN 倾斜）；trunkVertical 行（shrub
+  // 多干丛）= 竖直轴——干基环保持 Y=0 平面（倾斜轴下环面下沉会经整树 minY 贴地平移
+  // 抬升冠卡，破坏冠卡帧 = cy + groundShift 的账目完备性，见 BroadleafCanopySpecies
+  // .trunkVertical 注）
+  const top = new THREE.Vector3(
+    species.trunkVertical ? 0 : centroidX * TRUNK_TOP_LEAN,
+    centroidY + groundShift,
+    species.trunkVertical ? 0 : centroidZ * TRUNK_TOP_LEAN,
+  );
   const axis = top.clone().sub(base).normalize();
   // 环面标架（右手系 (N, B, a)——与树种 emitTube 绕序约定一致，外向绕制）
   const seedVec = Math.abs(axis.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);

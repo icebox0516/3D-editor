@@ -79,7 +79,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 |---|---|---|---|---|
 | `broadleaf` | 阔叶乔木 | plant | tree_3a（家族契约第一实例，`tree/broadleaf/`）+ T011 十二树种 | —（T022 后家族现役 13 实例） |
 | `conifer` | 针叶 | plant | tree_cedrus（T012.1 雪松——**conifer 家族契约第一实例** `tree/conifer/`，D37.2 草案首证；层状轮生骨架 + 长短枝双挂点 + 常绿 default 单卡）+ tree_metasequoia（T012.2 水杉——**契约转正例**，族 1→2：对生轮生挂点 + 羽状小枝卡 + 密连续锥 + 双器官账目 + 落叶 default/autumn 双卡） | T012 针叶族（后续树种） |
-| `shrub` | 灌木 | plant | —（T022 删 shrub 后 0 资产） | T014 灌木族 |
+| `shrub` | 灌木 | plant | shrub_euonymus（T014.1 冬青卫矛——**shrub 家族契约第一实例** `tree/shrub/`，D37.2 草案首证；多干基盘丛发射骨架 + 近地面密生地板 + default 自然圆丛∥clipped 修剪几何球双形〔presetSplitsGeometry〕） | T014 灌木族（规划 12 成员） |
 | `public-facility` | 公共设施 | facility | parkbench、trashbin、T025.2 批 B 四件（planter/leisure_table/parasol/bike_rack） | GLB public-facility 目录（bench） |
 | `road-facility` | 道路设施 | facility | streetlamp、signpost、T025.1 批 A 六件（bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump） | GLB road-facility 目录（streetlight） |
 | `fire-safety` | 消防设施 | facility | hydrant | GLB fire-safety 目录（extinguisher） |

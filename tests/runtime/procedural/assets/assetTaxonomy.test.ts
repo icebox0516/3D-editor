@@ -4,7 +4,7 @@
  * 覆盖：
  * - 枚举值域约束：全部收割 meta 的 taxonomy.category ∈ ASSET_TAXONOMY_CATEGORIES、
  *   family（如有）∈ ASSET_TAXONOMY_FAMILIES——锁「所有程序化资产 meta 满足新枚举约束」；
- * - 41 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
+ * - 46 资产归类映射整表锁定：新资产不登记映射 = 测试红（配合 taxonomy 必填的编译
  *   约束，双闸——忘声明过不了 typecheck，声明了不登表过不了本测试）；
  * - family ↔ 大类配对约束（broadleaf/conifer/shrub → plant；三个设施细分 → facility）；
  * - proceduralProfile 数值纪律：min ≤ max、正数、有限；实测包围盒落带（细模档、
@@ -59,6 +59,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_tree_micromalus: { category: 'plant', family: 'broadleaf' }, // T013.6 西府海棠——阔叶家族**第十九实例（花木族第六成员·苹果属第二例〔spectabilis 同构参数面首消费〕+ 团簇卡方法复制第三消费者〔伞形聚簇 4–7 朵 + 近圆瓣短爪——朵级 SDF 改写位〕+ 粉系主花色首例〔蕾 carmine→开浅粉外深内浅瓣内径向双色——族内首个开瓣自身双色〕+ 花叶同放双卡 cerasifera 型第三例 + heightDomain 逐槽体量域机制复制第三例〔窄冠直立 w/h 0.7–0.9 族内最矮端 2.5–5m〕+ 树皮第 19 语言 spectabilis 变体直接复制〔灰褐平滑——不立新号〕）**（蔷薇科苹果属落叶小乔木〔杂交种〕按家族形态域归 broadleaf——直立椭圆窄冠 ⊂ 阔叶参数域〔连续参数域承载不立新语言位〕+ 团簇卡/heightDomain = 资产侧语言位〔013.1 裁定同构第六例，零契约级结构需求〕；长季绿叶满冠 + 花季花叶同放混布双形态卡 = cerasifera 镜像语义第三例，记档见资产模块头）
   asset_tree_lagerstroemia: { category: 'plant', family: 'broadleaf' }, // T013.7 紫薇——阔叶家族**第二十实例（花木族第七成员·千屈菜科首例〔族内首个非蔷薇科成员——跨科首例〕+ 夏花轴首例〔花期 6–9 月四源 vs 春花五成员——花期轴族内首次分化〕+ 圆锥序卡花型谱系第四式〔D36 分裂判据过——序轴 7–20cm 近金字塔多级密花 vs 短轴聚簇三式〕+ 六瓣皱波首变〔瓣数 5→6 + 全瓣面皱缩 + 长爪域 1/3–1/2 + 蕊显性建账 + 心深缘浅径向双色——方向翻转第二例〕+ 花叶同放双卡 cerasifera 型第四例〔花外缘层语义〕+ 紫端花色首例〔谱系链第八点——族内首个蓝通道主导花色 B−R ≥ +6〕+ 皮第 4 语言同系变体冷灰域〔平滑 + 薄片剥落斑驳——不立第 20 新号〕+ 干 twist 轴连续参数域 + heightDomain 逐槽体量域机制复制第四例〔≤7m 域宽 slot-0 ≈4.2m〕）**（千屈菜科紫薇属落叶小乔木按家族形态域归 broadleaf——卵圆-圆头工程档 ⊂ 阔叶参数域〔连续参数域承载不立新语言位〕+ 圆锥序卡/heightDomain = 资产侧语言位〔013.1 裁定同构第七例，零契约级结构需求〕；长季绿叶满冠 + 夏季花叶同放混布双形态卡 = cerasifera 镜像语义第四例，记档见资产模块头）
   asset_tree_osmanthus: { category: 'plant', family: 'broadleaf' }, // T013.8 桂花——阔叶家族**第二十一实例（花木族第八成员·§3 原批末位：木犀科首例〔族内第三科——蔷薇科六 + 千屈菜科一 + 木犀科一；与库内女贞 ligustrum 同科异属跨族对位〕+ 秋花轴首例〔花期 9–10 月六源 vs 春花五成员 + 夏花紫薇——花期轴族内第三点集齐春秋夏〕+ 常绿花木首例〔前七成员全落叶——常绿 + 秋花 ⇒ 花期满冠成叶必然，双卡语义新输入〕+ 花冠 4 裂第三值〔5/6 后〕+ 腋生簇布局语言第四式〔挂点侧——叶腋位簇，vs 顶生圆锥/枝端聚簇/点阵悬垂/贴枝竖卡/腋生列单生〕+ 花极小亚像素档〔花冠 3–4mm 族内最小端——朵级统计承载〕+ 香花身份视觉代理〔香味 = 非视觉介质，代理上移簇级/冠级记档〕+ 谱系链第九点淡黄-金黄系首例〔族内首黄端——白/粉/紫三带外新带〕+ 皮第 19 语言同系变体跨属第三例 + 对生叶序全档科征〔Oleaceae——fraxinus/ligustrum 同科同档〕+ heightDomain 逐槽体量域机制复制第五例〔3–5(–10)m 域宽 slot-0 ≈5.0m〕）**（木犀科木犀属常绿乔木或灌木〔公园单干口径 = 任务书准入裁定，灌木多干态域外记档〕按家族形态域归 broadleaf——圆头-浓密工程档 ⊂ 阔叶参数域〔连续参数域承载不立新语言位〕+ 腋生花簇卡/heightDomain = 资产侧语言位〔013.1 裁定同构第八例，零契约级结构需求〕；长季常绿深绿满冠〔常绿身份卡〕+ 秋季花叶同放混布双形态卡 = cerasifera 镜像语义第五例，记档见资产模块头）
+  asset_shrub_euonymus: { category: 'plant', family: 'shrub' }, // T014.1 冬青卫矛——**灌木家族第一实例/首例（shrub family 计数 0→1——T022 预留值首消费者，014.1 待裁决位 8）**（卫矛科卫矛属常绿灌木〔FRPS 45(3):14 正名冬青卫矛、苗木通名大叶黄杨——非黄杨科口径钉死本种〕按家族形态域归 **shrub**——多干丛生 + 近地面密生 + 低矮体量域 [0.6, 2.2]m 的木本生活型 = 灌木形态域〔014.1 Step 1 裁定 2/3：ShrubShapeProfile 草案第一实例 D37.2 + 多干基盘丛发射骨架 = 新结构语言身份轴首证——vs 阔叶单干 leader 椭球密度场三处正交〕；修剪双形消费语义〔default 自然圆丛 ∥ clipped 修剪几何球 = presetSplitsGeometry 结构级变体〕+ aurea/albo 材质级变体卡〔金边/银边 FRPS 两变型正列〕+ 卫矛科首例 + 对生叶序跨科第四例〔Oleaceae→Celastraceae〕+ 花果双不建模〔花 Insignificant/果 Showy 但亚像素——灌木族果卡线候选首位归族门〕+ 皮语言不立号〔首例——多干灌木皮面可见度低 + 谱系 Unknown〕，记档见资产模块头）
   asset_signpost: { category: 'facility', family: 'road-facility' },
   asset_trashbin: { category: 'facility', family: 'public-facility' },
   asset_streetlamp: { category: 'facility', family: 'road-facility' },

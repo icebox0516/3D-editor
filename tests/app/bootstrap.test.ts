@@ -414,7 +414,8 @@ describe('registerAssets', () => {
     // T025.2 批 B 四件同字母序插入：bike_rack < bollard 前、leisure_table 在 bollard 后、
     // parasol 在 pedestrian_barrier 前、planter 在 pedestrian_barrier 后）；T025.3 批 C 三件
     // 同字母序插入：cctv_camera 在 bollard 后、ev_charger 在 cctv_camera 后 leisure_table 前、
-    // manhole 在 leisure_table 后 parasol 前），追加注册在后
+    // manhole 在 leisure_table 后 parasol 前）；T014.1 冬青卫矛（灌木族首成员——shrub family
+    // 首例）按字典序插入 seedstack < shrub_euonymus < signpost，追加注册在后
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -428,6 +429,7 @@ describe('registerAssets', () => {
       'asset_planter',
       'asset_road_barrier',
       'asset_seedstack',
+      'asset_shrub_euonymus', // T014.1 冬青卫矛（灌木族首成员——shrub family 首例·taxonomy 0→1 首消费者：多干丛生 + 近地面密生 + 修剪双形消费语义〔default 自然圆丛 ∥ clipped 修剪几何球 presetSplitsGeometry〕+ aurea/albo 材质级变体卡）
       'asset_speedbump',
       'asset_trafficcone',
       'asset_tree_3a',

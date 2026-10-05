@@ -1,0 +1,35 @@
+{
+  "frame": "1920x1080",
+  "label": "clipped",
+  "diffMask": {
+    "materialPixels": 2444,
+    "shadowBgExcluded": 4329,
+    "bbox": {
+      "minX": 750,
+      "minY": 476,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.4
+  },
+  "greenPct": 27.3,
+  "branchPct": 72.7,
+  "greenMean": {
+    "rgb": [
+      73.2,
+      96.9,
+      77.8
+    ],
+    "gMinusR": 23.7,
+    "luma": 87.6
+  },
+  "leafAnchor": {
+    "hex": "#356844",
+    "rgb": [
+      53,
+      104,
+      68
+    ],
+    "gMinusR": 51
+  }
+}

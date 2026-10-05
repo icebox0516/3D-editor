@@ -21,7 +21,7 @@
 
 | # | 树种 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
-| 1 | 冬青卫矛（大叶黄杨——口径钉死 *Euonymus japonicus*） | 014.1 | `asset_shrub_euonymus`（命名随 Workflow 裁定回填） | `docs/research/euonymus-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——族首例：灌木身份轴首证 + Workflow/契约双判定）** → [014.1-euonymus.md](014.1-euonymus.md) |
+| 1 | 冬青卫矛（大叶黄杨——口径钉死 *Euonymus japonicus*） | 014.1 | `asset_shrub_euonymus`（tree workflow Family 参数位 shrub 列——2026-10-04 开工前裁定） | `docs/research/euonymus-reference.md` @1.0 | **done 2026-10-05**（族首例全链：ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry + 对生跨科第四例 + 钝圆先端 SDF 首例 + 皮不立号首例 + shrub taxonomy 0→1；**跨会话中断 → 恢复轮发现并修复叶卡渲染不可见缺陷〔uv 契约违约 + 绝对投影无折叠 + 密度三旋钮〕**；352/6264 全绿）→ [014.1-euonymus.md](014.1-euonymus.md) |
 | 2 | 海桐 | 014.2 | — | — | 规划（池 §5 强——南方/滨海） |
 | 3 | 珊瑚树 | 014.3 | — | — | 规划（池 §5 强——FRPS 点名城市绿篱） |
 | 4 | 南天竹 | 014.4 | — | — | 规划（池 §5 强——观叶+果造型灌木） |
