@@ -24,8 +24,8 @@
 | 1 | 冬青卫矛（大叶黄杨——口径钉死 *Euonymus japonicus*） | 014.1 | `asset_shrub_euonymus`（tree workflow Family 参数位 shrub 列——2026-10-04 开工前裁定） | `docs/research/euonymus-reference.md` @1.0 | **done 2026-10-05**（族首例全链：ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry + 对生跨科第四例 + 钝圆先端 SDF 首例 + 皮不立号首例 + shrub taxonomy 0→1；**跨会话中断 → 恢复轮发现并修复叶卡渲染不可见缺陷〔uv 契约违约 + 绝对投影无折叠 + 密度三旋钮〕**；352/6264 全绿）→ [014.1-euonymus.md](014.1-euonymus.md) |
 | 2 | 海桐 | 014.2 | `asset_shrub_pittosporum` | `docs/research/pittosporum-reference.md` @1.0 | **done 2026-10-05**（契约转正例 + 轮盘簇卡第二卡式 + 花身份反转首例〔blossom 双卡 + 转色双色场〕+ Step 4 仲裁第四战；358/6403 全绿）→ [014.2-pittosporum.md](014.2-pittosporum.md) |
 | 3 | 珊瑚树 | 014.3 | `asset_shrub_viburnum` | `docs/research/viburnum-reference.md` @1.0 | **done 2026-10-06**（契约定稿后首个纯消费成员〔51/51 第三例验证零 D31.2〕：FRPS 点名城市绿篱种〔awabuki 档主消费——锚句归属 awabuki 段组〕+ 对列卡同语言第二成员三差分位〔短尖钝头先端谱系第三位〕+ 圆锥序卡第二消费者跨族〔宽塔 + 7mm 朵级统计 + age 场序内 tl〕+ 常绿成叶同域零键控第三例 + 果 Non-showy 不建模〔果卡线第四数据点〕+ 体量 3–6m 大灌木首例〔M8/M25 双档分化 + w/h 宽幅 ≥1 首例〕+ M25 单帧伪缺陷三路证伪；363/6541 全绿）→ [014.3-viburnum.md](014.3-viburnum.md) |
-| 4 | 南天竹 | 014.4 | — | — | **next（2026-10-06 触发立项——池 §5 强：观叶+果造型灌木）** |
-| 5 | 木槿 | 014.5 | — | — | 规划（池 §4 强——观花灌木首例·全国夏花） |
+| 4 | 南天竹 | 014.4 | `asset_shrub_nandina` | `docs/research/nandina-reference.md` @1.0 | **done 2026-10-07**（定稿后第二纯消费成员〔51/51 零 D31.2〕：复叶整叶卡族内首例〔koe 级联深化三回 + 跨族第三复叶消费者 + sub-1.0 伞形卡〕+ **果卡线开线首例**〔三判据全过反转不做链 + 拱垂果序卡 + 序级红点统计〕+ 观叶季相键控首例〔autumn 同窗卡〕+ cane 短链 2 级 + 直立窄幅 w/h 越带现实优先 + 少大卡预算带第四数据点；跨会话中断恢复轮收口；368/6680 全绿）→ [014.4-nandina.md](014.4-nandina.md) |
+| 5 | 木槿 | 014.5 | — | — | **next（观花灌木首例·全国夏花——池 §4 强）** |
 | 6 | 月季 | 014.6 | — | — | 规划（池 §4 强——全国） |
 | 7 | 杜鹃 | 014.7 | — | — | 规划（池 §4 强——长江以南春花红色系，花海语义） |
 | 8 | 山茶 | 014.8 | — | — | 规划（池 §4 强——冬春红白花 + 常绿，南方） |

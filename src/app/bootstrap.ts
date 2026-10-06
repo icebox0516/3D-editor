@@ -169,6 +169,11 @@ import type { PittosporumHandle } from '../runtime/procedural/tree/pittosporum/p
 // L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry 结构级分源）
 import { createViburnumHandle } from '../runtime/procedural/tree/viburnum/viburnumStage';
 import type { ViburnumHandle } from '../runtime/procedural/tree/viburnum/viburnumStage';
+// T014.4 DEV 出图面：南天竹（灌木族第四成员·shrub family 第四例：cane 型疏朗丛
+// + 复叶整叶卡族内首例 + 果卡线开线首例〔autumn 顶生果序卡新增人口〕+ 观叶季相
+// 键控；双卡 default/autumn——presetSplitsGeometry 结构级分源）
+import { createNandinaHandle } from '../runtime/procedural/tree/nandina/nandinaStage';
+import type { NandinaHandle } from '../runtime/procedural/tree/nandina/nandinaStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -584,6 +589,7 @@ declare global {
     __euonymus?: EuonymusHandle;
     __pittosporum?: PittosporumHandle;
     __viburnum?: ViburnumHandle;
+    __nandina?: NandinaHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1672,6 +1678,29 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__viburnum = viburnum;
   }
+  // T014.4 DEV 出图面：window.__nandina（南天竹 slot-0 锚点丛直挂渲染场景——
+  // 灌木族第四成员·shrub family 第四例：cane 型疏朗丛〔「茎常丛生而少分枝」族内
+  // 唯一志书级丛生直句——上部叶冠 + 下部裸茎二段剪影〕+ **复叶整叶卡族内首例**
+  // （三回羽状 1 卡 = 1 整叶——koe 跨族先例承接）+ **果卡线开线首例**（autumn
+  // 顶生拱垂果序卡新增人口——红叶+红果同窗）+ 观叶季相键控（绿→红紫域）：独立
+  // group 挂 scene 兄弟组不参与拾取；mount(preset) 双卡单丛〔几何随卡分源〕/
+  // mountCards 双卡并排〔Step 4 双卡验收载体——同 seed 同骨架对照〕/ mountSlots
+  // 8 槽批量 / mountLevels 三档对照（Low 壳卡两卡同 default）/ 风动 / freezeTime
+  // / 固定机位 view 系供视觉取证与档位生成验证〔灌木 1.34m 级——**机位 M8 回归
+  // 第四例**（裁定 8：1–2m 体量 @8m ≈ euonymus 同档）+ 视心 0.85 上部叶冠带口径
+  // （二段剪影——叶冠带均值 0.83 上取整），见 nandinaStage 模块头「丛高参考」〕。
+  // 实现全在 runtime/procedural/tree/nandina/nandinaStage——组合根只装配，dispose
+  // 只摘自己的实例）。
+  let nandina: NandinaHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    nandina = createNandinaHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__nandina = nandina;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -2070,6 +2099,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (viburnum && typeof window !== 'undefined' && window.__viburnum === viburnum) {
         viburnum.dispose();
         delete window.__viburnum;
+      }
+      // T014.4 DEV 出图面成对拆除（同上：仅摘自己的丛与 window 槽）
+      if (nandina && typeof window !== 'undefined' && window.__nandina === nandina) {
+        nandina.dispose();
+        delete window.__nandina;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

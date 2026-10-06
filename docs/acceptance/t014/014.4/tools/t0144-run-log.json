@@ -1,0 +1,197 @@
+{
+  "canary": {
+    "nandinaReady": true,
+    "canvasCount": 3,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "defaultStats": {
+    "mounted": true,
+    "barkTriangles": 1116,
+    "leafTriangles": 158,
+    "fruitTriangles": 0,
+    "leafCards": 79,
+    "fruitCards": 0,
+    "cardTriangles": 158,
+    "cardCount": 79
+  },
+  "autumnStats": {
+    "mounted": true,
+    "barkTriangles": 1116,
+    "leafTriangles": 150,
+    "fruitTriangles": 8,
+    "leafCards": 75,
+    "fruitCards": 4,
+    "cardTriangles": 158,
+    "cardCount": 79
+  },
+  "cardsStats": {
+    "mounted": true,
+    "barkTriangles": 2232,
+    "leafTriangles": 308,
+    "fruitTriangles": 8,
+    "leafCards": 154,
+    "fruitCards": 4,
+    "cardTriangles": 316,
+    "cardCount": 158,
+    "cards": [
+      {
+        "preset": "default",
+        "barkTriangles": 1116,
+        "leafTriangles": 158,
+        "fruitTriangles": 0,
+        "leafCards": 79,
+        "fruitCards": 0,
+        "cardTriangles": 158,
+        "cardCount": 79
+      },
+      {
+        "preset": "autumn",
+        "barkTriangles": 1116,
+        "leafTriangles": 150,
+        "fruitTriangles": 8,
+        "leafCards": 75,
+        "fruitCards": 4,
+        "cardTriangles": 158,
+        "cardCount": 79
+      }
+    ]
+  },
+  "slotsStats": {
+    "mounted": true,
+    "barkTriangles": 8928,
+    "leafTriangles": 1274,
+    "fruitTriangles": 0,
+    "leafCards": 637,
+    "fruitCards": 0,
+    "cardTriangles": 1274,
+    "cardCount": 637,
+    "slots": [
+      {
+        "slot": 0,
+        "barkTriangles": 1116,
+        "leafTriangles": 158,
+        "fruitTriangles": 0,
+        "leafCards": 79,
+        "fruitCards": 0,
+        "cardTriangles": 158,
+        "cardCount": 79
+      },
+      {
+        "slot": 1,
+        "barkTriangles": 1116,
+        "leafTriangles": 166,
+        "fruitTriangles": 0,
+        "leafCards": 83,
+        "fruitCards": 0,
+        "cardTriangles": 166,
+        "cardCount": 83
+      },
+      {
+        "slot": 2,
+        "barkTriangles": 1116,
+        "leafTriangles": 150,
+        "fruitTriangles": 0,
+        "leafCards": 75,
+        "fruitCards": 0,
+        "cardTriangles": 150,
+        "cardCount": 75
+      },
+      {
+        "slot": 3,
+        "barkTriangles": 1116,
+        "leafTriangles": 154,
+        "fruitTriangles": 0,
+        "leafCards": 77,
+        "fruitCards": 0,
+        "cardTriangles": 154,
+        "cardCount": 77
+      },
+      {
+        "slot": 4,
+        "barkTriangles": 1116,
+        "leafTriangles": 142,
+        "fruitTriangles": 0,
+        "leafCards": 71,
+        "fruitCards": 0,
+        "cardTriangles": 142,
+        "cardCount": 71
+      },
+      {
+        "slot": 5,
+        "barkTriangles": 1116,
+        "leafTriangles": 162,
+        "fruitTriangles": 0,
+        "leafCards": 81,
+        "fruitCards": 0,
+        "cardTriangles": 162,
+        "cardCount": 81
+      },
+      {
+        "slot": 6,
+        "barkTriangles": 1116,
+        "leafTriangles": 90,
+        "fruitTriangles": 0,
+        "leafCards": 45,
+        "fruitCards": 0,
+        "cardTriangles": 90,
+        "cardCount": 45
+      },
+      {
+        "slot": 7,
+        "barkTriangles": 1116,
+        "leafTriangles": 252,
+        "fruitTriangles": 0,
+        "leafCards": 126,
+        "fruitCards": 0,
+        "cardTriangles": 252,
+        "cardCount": 126
+      }
+    ]
+  },
+  "levelsStats": {
+    "mounted": true,
+    "barkTriangles": 2100,
+    "leafTriangles": 412,
+    "fruitTriangles": 0,
+    "leafCards": 206,
+    "fruitCards": 0,
+    "cardTriangles": 412,
+    "cardCount": 206,
+    "levels": [
+      {
+        "level": "high",
+        "barkTriangles": 1116,
+        "leafTriangles": 158,
+        "fruitTriangles": 0,
+        "leafCards": 79,
+        "fruitCards": 0,
+        "cardTriangles": 158,
+        "cardCount": 79
+      },
+      {
+        "level": "mid",
+        "barkTriangles": 492,
+        "leafTriangles": 106,
+        "fruitTriangles": 0,
+        "leafCards": 53,
+        "fruitCards": 0,
+        "cardTriangles": 106,
+        "cardCount": 53
+      },
+      {
+        "level": "low",
+        "barkTriangles": 492,
+        "leafTriangles": 148,
+        "fruitTriangles": 0,
+        "leafCards": 74,
+        "fruitCards": 0,
+        "cardTriangles": 148,
+        "cardCount": 74
+      }
+    ]
+  },
+  "console": []
+}

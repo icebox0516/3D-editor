@@ -1,0 +1,21 @@
+{
+  "frame": "1920x1080",
+  "diffPixels": 21865,
+  "bbox": {
+    "minX": 808,
+    "minY": 422,
+    "maxX": 1093,
+    "maxY": 1072
+  },
+  "defaultSide": {
+    "red": 58,
+    "redDot": 0,
+    "redDotPctOfMask": 0
+  },
+  "autumnSide": {
+    "red": 8577,
+    "redDot": 78,
+    "redDotPctOfMask": 0.36,
+    "redDotPctOfRed": 0.9
+  }
+}

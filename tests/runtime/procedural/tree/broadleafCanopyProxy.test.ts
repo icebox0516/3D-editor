@@ -2,11 +2,11 @@
  * tests/runtime/procedural/tree/broadleafCanopyProxy.test.ts —— BroadleafCanopyProxy
  * 几何面不变量测试（T021.6）。
  *
- * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，29 树种全扫 +
+ * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，30 树种全扫 +
  * tree3a 8 槽横扫；Low / High 参照几何同文件构建复用；T012.1 起 conifer 首例 cedrus /
  * T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana /
  * T012.6 第五例 kaizuka〔轻轨试点首例〕入扫）：
- * - 面数预算带：29 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
+ * - 面数预算带：30 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
  *   锁定值，回写 lod-spec §5.2 canopy 列）；tree3a 8 槽全扫同带；恰 2 组（干柱 0 /
  *   冠卡 1，D15）；
  * - 风相位属性契约（§6.3）：aSeed/aBend/aLeafRand/aCrownQ 成套存在；aSeed 恒 0
@@ -25,12 +25,12 @@
  * - 冠形落几何（树种级差异可辨的 domain 级前替）：canopy 跨度落 High 真实冠幅
  *   ±0.7m 带内（垂柳 Low 窄卡是收缩伪影，身份基准 = High）；冠形态比（y/xz）落
  *   High ±0.2；High 形态比差 ≥ 0.2 的树种对在 canopy 序保持（差异方向不翻转）；
- *   29 树种 canopy 形态比两两互异；
+ *   30 树种 canopy 形态比两两互异；
  * - 簇场派生：canopy 卡底边中点 XZ 逐位落在簇心（卡位置 = 簇场派生非自建体系）；
  *   入选簇数 / 双单卡分层账目恒定；
  * - 确定性：同 (assetId, seed) 两次构建全部属性数组与 stats 逐位相等；
  * - 贴地：minY 精确 0（树种原点语义同构）。
- * 边界：29 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
+ * 边界：30 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
  *      参照几何随进程释放；独立二次构建的确定性断言自行 dispose 其产物）。
  */
 import { describe, expect, it } from 'vitest';
@@ -105,6 +105,8 @@ import { buildPittosporumGeometry } from '../../../../src/runtime/procedural/tre
 import { PITTOPORUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/pittosporum/pittosporumShapeProfile';
 import { buildViburnumGeometry } from '../../../../src/runtime/procedural/tree/viburnum/viburnumGeometry';
 import { VIBURNUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/viburnum/viburnumShapeProfile';
+import { buildNandinaGeometry } from '../../../../src/runtime/procedural/tree/nandina/nandinaGeometry';
+import { NANDINA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
 
 /** 参照几何构建器表（Low / High 参照与 profile 路由同 canopy 内部口径） */
@@ -138,6 +140,7 @@ const SPECIES_BUILDERS: Record<string, (rng: () => number, level: ProceduralLeve
   asset_shrub_euonymus: (r, l) => buildEuonymusGeometry(r, EUONYMUS_SHAPE_PROFILES[0]!, l, 'default'),
   asset_shrub_pittosporum: (r, l) => buildPittosporumGeometry(r, PITTOPORUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.2 灌木族第二例·shrub 第二例（多干丛生 ShrubShapeProfile 定稿态直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 42425 双卡六组合〕；低矮圆丘 1.5m 级 w/h ≈1.0 全冠贴地密生） // T014.1 灌木族首例·shrub family 首例（多干丛生 ShrubShapeProfile 直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与包络无关〔rng 恒等双包络〕；低矮圆丘 1.1m 级 w/h ≈1.0 全冠贴地密生）
   asset_shrub_viburnum: (r, l) => buildViburnumGeometry(r, VIBURNUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.3 灌木族第三例·shrub 第三例（多干丛生 ShrubShapeProfile 定稿态纯消费第三例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 28439 双卡六组合〕；3–6m 大体量宽幅密丛 4.6m 级 w/h ≈0.94 全冠贴地密生）
+  asset_shrub_nandina: (r, l) => buildNandinaGeometry(r, NANDINA_SHAPE_PROFILES[0]!, l, 'default'), // T014.4 灌木族第四例·shrub 第四例（ShrubShapeProfile 定稿态纯消费第二例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 4356 双卡六组合〕；**cane 疏朗丛 1.34m 级 w/h ≈0.98〔两轮校准后〕——上部叶冠 + 下部裸茎二段剪影：簇场 Y 域 [0.48,1.29] 不含裸茎带，canopy y 跨 < Mid y 跨为结构性预期**）
 };
 
 // ── 模块级构建缓存（一次构建多断言消费；afterEach 不清——进程内复用，几何随进程释放）──
@@ -175,10 +178,29 @@ function spanOf(g: import('three').BufferGeometry): { xz: number; y: number; min
 // ── 面数预算带（D41 §6.2：≤500 面 / 树含简化树干；锁定值回写 lod-spec §5.2）──
 
 describe('面数预算带', () => {
-  it('29 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）', () => {
-    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(29); // T014.3 珊瑚树 29 例（28→29——shrub 第三例）
+  it('30 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina 单行例外（少大卡构型第三例：簇位人口 37 ≪ 先例 212–442 ⇒ min(n,156) 结构性低位，183 面 ≤ 500 红线内）', () => {
+    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(30); // T014.4 南天竹 30 例（29→30——shrub 第四例：cane 疏朗丛 + 复叶首例 + 果卡线开线首例）
+    /** nandina 单行面数例外（T014.4——cane 疏朗丛簇位人口结构性低位：slot-0 保留簇 37
+     *  〔144 簇位 × 簇级互杀——两轮校准后快照〕vs euonymus 442 / pittosporum 212 /
+     *  viburnum 250 ⇒ canopy min(n, 156) = 37 全双卡 = 74 卡 148 面 + 干柱 35 = 183
+     *  ≤ 500 红线；远景 1.3m 圆丘剪影 74 卡密度充分〔先例 226 卡为 1.1–4.6m 丛〕；
+     *  卡尺度结构性〔复叶大卡 0.30–0.45m〕非密度缺失——面积等效口径记档见
+     *  nandinaGeometry 模块头；快照锁随簇位人口确定性派生） */
+    const FACE_EXPECT: Record<string, { total: number; two: number; one: number; selected: number }> = {
+      asset_shrub_nandina: { total: 183, two: 37, one: 0, selected: 37 },
+    };
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
       const r = canopyOf(id);
+      const x = FACE_EXPECT[id];
+      if (x) {
+        expect(r.stats.totalTriangles, `${id} 总面应 = 单行例外快照 ≤ 500`).toBe(x.total);
+        expect(r.stats.trunkTriangles, `${id} 干柱面应恒 35`).toBe(35);
+        expect(r.stats.cardTriangles, `${id} 冠卡面应 = 例外快照`).toBe(x.total - 35);
+        expect(r.stats.twoCardClusters, `${id} 双卡簇应 = 例外快照`).toBe(x.two);
+        expect(r.stats.oneCardClusters, `${id} 单卡簇应 = 例外快照`).toBe(x.one);
+        expect(r.stats.clustersSelected, `${id} 入选簇应 = 例外快照`).toBe(x.selected);
+        continue;
+      }
       expect(r.stats.totalTriangles, `${id} 总面应恒 487 ≤ 500`).toBe(487);
       expect(r.stats.trunkTriangles, `${id} 干柱面应恒 35`).toBe(35);
       expect(r.stats.cardTriangles, `${id} 冠卡面应恒 452`).toBe(452);
@@ -346,7 +368,10 @@ describe('风相位属性契约', () => {
         }
       }
       expect(matched, `${id} 应有命中 Low 的卡`).toBeGreaterThan(0);
-      expect(matched + derived, `${id} 卡数应 = 226`).toBe(226);
+      // nandina 单行例外（少大卡构型第三例——canopy 74 卡 = Low 全簇壳 74 卡逐位同集；
+      // 见面数预算带 FACE_EXPECT 注）
+      const cardTotal = id === 'asset_shrub_nandina' ? 74 : 226;
+      expect(matched + derived, `${id} 卡数应 = ${cardTotal}`).toBe(cardTotal);
     }
   }, 300000);
 });
@@ -354,7 +379,7 @@ describe('风相位属性契约', () => {
 // ── 冠形落几何（树种级差异可辨的 domain 级前替：几何级断言冠形参数差异落到输出）──
 
 describe('冠形（树种差异落到 canopy 几何）', () => {
-  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；29 树种形态比两两互异', () => {
+  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；30 树种形态比两两互异', () => {
     // juniperus（T012.3 Step 3c 实测出带记档）：canopy aspect 3.025 vs Mid 3.236 差
     // 0.2106 > 0.2——窄冠（狭圆柱 crownWidthRatio 0.28 → 2.5m 级冠宽 / 簇场包络半径
     // ≈1.29m）上 proxy 固定绝对余量（CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀）
@@ -368,7 +393,7 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
     // 0.56（沿 conifer 分支先例第二行）+ 记档归 D33.7 增补后族级复核：窄冠树种的形态比
     // 连续性带候选修法 = margin 随簇场包络半径比例化（公共能力变化——proxy 算法体
     // 3c 零改动裁定，归族门/后续任务裁定，同 juniperus 行处置）
-    const ASPECT_BAND_OVERRIDES: Record<string, number> = { asset_tree_juniperus: 0.25, asset_tree_kaizuka: 0.56 };
+    const ASPECT_BAND_OVERRIDES: Record<string, number> = { asset_tree_juniperus: 0.25, asset_tree_kaizuka: 0.56, asset_shrub_nandina: 0.46 }; // nandina 0.46（T014.4——**二段剪影结构性**：canopy 簇场 Y 域 [0.48,1.29] 不含下部裸茎带 ⇒ canopy y ≈ Mid y − 裸茎段，形态比差 0.40〔实测〕为 cane 丛远距剪影预期〔远读 = 叶冠带圆丘 + 干柱线〕非 proxy 缺陷——沿 juniperus/kaizuka 窄冠单行带先例第三例）
     const aspects: { id: string; canopy: number; mid: number }[] = [];
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
       const canopy = spanOf(canopyOf(id).geometry);
@@ -393,6 +418,11 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
       for (let j = i + 1; j < aspects.length; j++) {
         const a = aspects[i]!;
         const b = aspects[j]!;
+        // nandina 序对排除（T014.4——**二段剪影的远距语义反转**：canopy = 叶冠带圆丘 +
+        // 独立干柱〔远读两段〕，簇场形态比〔crown-band〕vs Mid 整丛形态比〔crown+裸茎〕
+        // 的序翻转是设计内结构差分非 proxy 缺陷——实测 tree3a 对翻转：Mid 1.403/1.021
+        // 而 canopy 序反；沿 ASPECT_BAND_OVERRIDES 单行记档同源处置）
+        if (a.id === 'asset_shrub_nandina' || b.id === 'asset_shrub_nandina') continue;
         if (Math.abs(a.mid - b.mid) >= 0.2) {
           qualifying++;
           expect(
@@ -405,7 +435,7 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
     expect(qualifying, '应有 Mid 形态比差 ≥0.2 的树种对（断言面非空）').toBeGreaterThanOrEqual(6);
     // 29 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T014.1 euonymus 圆丘
     // aspect ≈0.99——族内最扁端〔全冠贴地密生 vs 乔木塔状/卵圆谱〕，与既有 26 值分立）
-    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '29 树种 canopy 形态比应两两互异').toBe(29);
+    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '30 树种 canopy 形态比应两两互异').toBe(30);
   }, 600000);
 });
 

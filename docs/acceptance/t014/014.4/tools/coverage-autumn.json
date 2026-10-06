@@ -1,0 +1,80 @@
+{
+  "frame": "1920x1080",
+  "mode": "autumn",
+  "diffMask": {
+    "materialPixels": 5860,
+    "shadowBgExcluded": 7511,
+    "bbox": {
+      "minX": 753,
+      "minY": 476,
+      "maxX": 1034,
+      "maxY": 1073
+    },
+    "selfBoxPct": 3.5
+  },
+  "greenPct": 0.7,
+  "redPct": 37,
+  "redDotPct": 0.2,
+  "branchPct": 62.3,
+  "greenMean": {
+    "rgb": [
+      160.1,
+      181.7,
+      157.2
+    ],
+    "gMinusR": 21.6,
+    "luma": 172.5
+  },
+  "redMean": {
+    "rgb": [
+      122.1,
+      83,
+      91.3
+    ],
+    "rMinusG": 39.1,
+    "luma": 98.8
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#2c5a4c",
+      "rgb": [
+        44,
+        90,
+        76
+      ],
+      "gMinusR": 46
+    },
+    "autumn": {
+      "hex": "#8e3040",
+      "rgb": [
+        142,
+        48,
+        64
+      ],
+      "rMinusG": 94
+    },
+    "fruit": {
+      "hex": "#c22a2e",
+      "rgb": [
+        194,
+        42,
+        46
+      ],
+      "rMinusG": 152
+    },
+    "crownAutumn": {
+      "hex": "#7b3a41",
+      "rgb": [
+        123,
+        58,
+        65
+      ]
+    }
+  },
+  "bands": {
+    "autumnComposite": [
+      0.3,
+      0.6
+    ]
+  }
+}
