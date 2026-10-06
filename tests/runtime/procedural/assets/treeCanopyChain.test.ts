@@ -60,6 +60,7 @@ import { meta as lagerstroemia } from '../../../../src/runtime/procedural/assets
 import { meta as osmanthus } from '../../../../src/runtime/procedural/assets/asset_tree_osmanthus.asset';
 import { meta as euonymus } from '../../../../src/runtime/procedural/assets/asset_shrub_euonymus.asset';
 import { meta as pittosporum } from '../../../../src/runtime/procedural/assets/asset_shrub_pittosporum.asset';
+import { meta as viburnum } from '../../../../src/runtime/procedural/assets/asset_shrub_viburnum.asset';
 import { meta as seedstack } from '../../../../src/runtime/procedural/assets/asset_seedstack.asset';
 import { meta as streetlamp } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { meta as hydrant } from '../../../../src/runtime/procedural/assets/hydrant.asset';
@@ -70,8 +71,8 @@ import { meta as signpost } from '../../../../src/runtime/procedural/assets/sign
 const T = LOD_THRESHOLDS;
 const ORIGIN: Vec3 = { x: 0, y: 0, z: 0 };
 
-/** 28 树种 meta（顺序 = canopy 工厂接入表 CANOPY_SPECIES 声明序，与 BROADLEAF_CANOPY_ASSET_IDS 对照断言；T012.1 起含 conifer 首例 cedrus / T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana / T012.6 第五例 kaizuka〔轻轨试点首例〕；T013.1–T013.8 花木族八成员；T014.1 euonymus + T014.2 pittosporum = **shrub family 两例**〔灌木族首成员 shrub 0→1 + 第二成员 1→2〕，表尾与接入表序一致） **/
-const TREES = [tree3a, camphor, celtis, zelkova, ginkgo, bischofia, fraxinus, koelreuteria, ligustrum, platanus, salix, sophora, triadica, cedrus, metasequoia, juniperus, bungeana, kaizuka, yedoensis, cerasifera, persica, mume, spectabilis, micromalus, lagerstroemia, osmanthus, euonymus, pittosporum]; // T013.1 yedoensis → T013.8 osmanthus 花木族八成员入链（3c CANOPY_SPECIES 行随接）；T014.1 euonymus 入链（3a CANOPY_SPECIES 行已接）；T014.2 pittosporum 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第二例）
+/** 29 树种 meta（顺序 = canopy 工厂接入表 CANOPY_SPECIES 声明序，与 BROADLEAF_CANOPY_ASSET_IDS 对照断言；T012.1 起含 conifer 首例 cedrus / T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana / T012.6 第五例 kaizuka〔轻轨试点首例〕；T013.1–T013.8 花木族八成员；T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum = **shrub family 三例**〔灌木族首成员 shrub 0→1 + 第二成员 1→2 + 第三成员 2→3〕，表尾与接入表序一致） **/
+const TREES = [tree3a, camphor, celtis, zelkova, ginkgo, bischofia, fraxinus, koelreuteria, ligustrum, platanus, salix, sophora, triadica, cedrus, metasequoia, juniperus, bungeana, kaizuka, yedoensis, cerasifera, persica, mume, spectabilis, micromalus, lagerstroemia, osmanthus, euonymus, pittosporum, viburnum]; // T013.1 yedoensis → T013.8 osmanthus 花木族八成员入链（3c CANOPY_SPECIES 行随接）；T014.1 euonymus 入链（3a CANOPY_SPECIES 行已接）；T014.2 pittosporum 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第二例）；T014.3 viburnum 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第三例）
 
 /** 正交视图：配 orthoHeight 使 r=1 时 m 恰为给定制 */
 function orthoAtM(m: number) {
@@ -92,9 +93,9 @@ function select(
   });
 }
 
-describe('28 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum **shrub family 两例**入链）', () => {
-  it('声明面：28 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
-    expect(TREES).toHaveLength(28);
+describe('29 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum **shrub family 三例**入链）', () => {
+  it('声明面：29 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
+    expect(TREES).toHaveLength(29);
     expect(TREES.map((meta) => meta.id)).toEqual(BROADLEAF_CANOPY_ASSET_IDS); // 声明 ⊆ 工厂可产
     for (const meta of TREES) {
       expect(meta.representations, `${meta.id} canopy 链声明`).toEqual(['high', 'mid', 'canopy']);
@@ -114,7 +115,7 @@ describe('28 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.
   });
 });
 
-describe('28 树种全链选档（真实声明链——021.7 起 canopy 可达的预期行为变化锁）', () => {
+describe('29 树种全链选档（真实声明链——021.7 起 canopy 可达的预期行为变化锁）', () => {
   it.each(TREES.map((meta) => ({ id: meta.id })))(
     '$id：m ≤ highToMid high / 至 midToCanopy mid / 至 canopyToCulled canopy / 越线 culled + 升档迟滞 + 退场分型',
     ({ id }) => {

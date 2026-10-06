@@ -416,7 +416,8 @@ describe('registerAssets', () => {
     // 同字母序插入：cctv_camera 在 bollard 后、ev_charger 在 cctv_camera 后 leisure_table 前、
     // manhole 在 leisure_table 后 parasol 前）；T014.1 冬青卫矛（灌木族首成员——shrub family
     // 首例）按字典序插入 seedstack < shrub_euonymus < signpost；T014.2 海桐（灌木族第二成员——shrub
-    // 第二例）同字典序插入 shrub_euonymus < shrub_pittosporum < signpost，追加注册在后
+    // 第二例）同字典序插入 shrub_euonymus < shrub_pittosporum < signpost；T014.3 珊瑚树（灌木族
+    // 第三成员——shrub 第三例）同字典序插入 shrub_pittosporum < shrub_viburnum < signpost，追加注册在后
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -432,6 +433,7 @@ describe('registerAssets', () => {
       'asset_seedstack',
       'asset_shrub_euonymus', // T014.1 冬青卫矛（灌木族首成员——shrub family 首例·taxonomy 0→1 首消费者：多干丛生 + 近地面密生 + 修剪双形消费语义〔default 自然圆丛 ∥ clipped 修剪几何球 presetSplitsGeometry〕+ aurea/albo 材质级变体卡）
       'asset_shrub_pittosporum', // T014.2 海桐（灌木族第二成员——shrub family 第二例·taxonomy 1→2：多干丛生 + 灌木族首例观花常绿灌木〔blossom 花位置换 presetSplitsGeometry〕+ variegata 银边材质级变体卡）
+      'asset_shrub_viburnum', // T014.3 珊瑚树（灌木族第三成员——shrub family 第三例·taxonomy 2→3：多干丛生 + 荚蒾属首例 + 3–6m 大体量宽幅首例〔双卡 blossom = L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry〕+ 对生大叶对列卡同语言第二成员 + 果不建模〔Non-showy 权威〕）
       'asset_speedbump',
       'asset_trafficcone',
       'asset_tree_3a',

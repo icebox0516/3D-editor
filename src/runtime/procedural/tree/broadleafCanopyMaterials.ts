@@ -133,6 +133,18 @@ import { PITTOPORUM_PRESET_COLOR_ANCHORS } from './pittosporum/pittosporumMateri
 // blossom 远读冠色锚（asset 入口派生单源——深绿冠 × 白簇点层 82:18 混相；禁在本
 // 表双写算术）：
 import { PITTOPORUM_CROWN_BLOSSOM_COLOR } from '../assets/asset_shrub_pittosporum.asset';
+// T014.3 珊瑚树色锚（灌木族第三成员——**shrub family 第三例 + 荚蒾属首例 + 大体量
+// 宽幅常绿丛**）：三处同源锚点之三消费位（本表 CROWN_PRESETS default/blossom 两行
+// + 物种表冠/皮色 import 消费 profile 侧导出 VIBURNUM_PRESET_COLOR_ANCHORS——禁手写
+// 字面量；三处同源 = viburnumShapeProfile 锚表 ↔ meta presets swatch〔asset 表
+// hexOf 派生〕↔ 本表，**单源在 profile〔纯数据文件〕——micromalus/lagerstroemia/
+// osmanthus 第三种 DAG 直接复制（灌木族首例的 profile 单源位——euonymus/pittosporum
+// 材质侧 DAG 的演进：014.3 Step 2 起 preset 色锚冻结表落 profile），无循环 import
+// 风险**）；blossom 行 = 远读覆冠混相锚 ANCHORS.crownBlossom（**锚即为本行设**——
+// leaf × flowerWhite 70:30 覆冠派生，profile Step 2 冻结表直供，无需 asset 入口
+// 派生导出〔vs pittosporum PITTOPORUM_CROWN_BLOSSOM_COLOR 的 asset 派生位——冻结
+// 表前移的 DAG 演进记档〕）
+import { VIBURNUM_PRESET_COLOR_ANCHORS } from './viburnum/viburnumShapeProfile';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -202,7 +214,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 28 树种接入表（T014.2 加 **shrub 第二例 pittosporum**〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木——表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.1 加 **shrub 首例 euonymus**〔灌木族首成员·多干丛生身份轴首证〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；新树种接入 = 加一行，禁每树种远景算法） */
+/** 29 树种接入表（T014.3 加 **shrub 第三例 viburnum**〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例——表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.2 加 **shrub 第二例 pittosporum**〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 **shrub 首例 euonymus**〔灌木族首成员·多干丛生身份轴首证〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；新树种接入 = 加一行，禁每树种远景算法） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -698,6 +710,50 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     crownColor: PITTOPORUM_PRESET_COLOR_ANCHORS.leaf,
     trunkColor: PITTOPORUM_PRESET_COLOR_ANCHORS.oldStem,
     variation: { hueCold: [0.96, 1.0, 1.05], hueWarm: [1.05, 1.03, 0.92], hueK: 6.317, hueC: 0.31, lumaBase: 0.93, lumaSpan: 0.1, lumaK: 4.531, lumaC: 0.47, transBase: 0.55, transSpan: 0.45, transK: 8.113, transC: 0.47, transColor: [0.47, 0.83, 0.33], transPeak: 0.21 },
+  },
+  // 灌木族第三例行（T014.3 Step 3c 物种表回填——3b 先锁色〔profile 锚表单源〕、
+  // 本行收口风动/变奏/干柱色转录；沿 euonymus/pittosporum「3b 先锁色、物种表行
+  // 3c 落地回填」先例）：**快颤两档经 uv.y 3.0 域卡种路由**（spectabilis 域开关
+  // 语法第三消费者——pittosporum 同型：花序卡高频低幅 0.0032 / 17+8·phase ∥
+  // 对列叶卡中频中幅 0.0046 / 12+5·phase——大叶革质硬叶与 euonymus 叶档同值），
+  // canopy 卡无 uv.y 域路由、单式取**多数档（对列叶卡——default 全对列叶卡 +
+  // blossom 成叶 786/1533 ≈51% 卡位）**常数转录（mix 第一参数——pittosporum
+  // 同参数位；另一档差 ≤1.4mm / ≤8 rad/s 在 canopy 观距不可辨——记档取舍；
+  // drift-lock 提取器 viburnum 分支取 mix 第一参数）。缓摆/相位逐数直录 VIB_WIND
+  // （hash 117.317/5.9 + 93.113/8.3 与先例相位流去相关；高度锚 0.22222 = 1/4.5
+  // **预定锚直读**——profile slot-0 heightDomain [4.25, 0.5] 域中值 4.5 的锚同步
+  // 轮口径〔3a 探针实测 slot-0 4.627/4.56 双卡偏差 +2.8%/+1.3%——default 微越
+  // ±2% 一次锚准带、双卡合读 ⊂ ±10% 宽带，euonymus/pittosporum 灌木涌现带同款
+  // 记档〕，本行随材质现值 drift-lock；摆幅 0.030 / 频率 1.26 为绝对物理量不随
+  // 锚联动——**大体量灌木档**：灌木缩档 0.020 < viburnum 0.030 < 乔木 0.035–
+  // 0.045——3–6m 丛高长杠杆的族内谱系独立值档）。冠色 = **default 卡（常绿深绿
+  // 宽幅密丛）构造色 VIBURNUM_PRESET_COLOR_ANCHORS.leaf 0x2e5e40**〔三处同源
+  // 之一——经 profile 侧 ANCHORS.leaf import 消费，禁手写字面量；「上面深绿色
+  // 有光泽」四源——(46,94,64) G−R = 48 族内最深绿端；**全仓冠色零碰撞复核
+  // 2026-10-06：vs 物种表 28 行 + 覆写表全部色值——最近邻 ligustrum 0x31592c
+  // (49,89,44) / pittosporum leaf 0x31623e (49,98,62) / euonymus leaf 0x356844
+  // (53,104,68) 三轴均分立，无同值行〕；undefined-preset〔散布恒 default 卡〕
+  // 兜底位 = 常绿深绿宽幅密丛相——**近远共用 leaf 直锚无分层（euonymus/
+  // pittosporum 同判——vs osmanthus 远近分层首例的反向）**；皮色 0x83786c =
+  // **枝龄域老干端基色**（VIBURNUM_PRESET_COLOR_ANCHORS.oldStem——FOC「Bark
+  // gray-brownish」+ FRPS 灰褐皮孔 + 柳州灰褐三源；**皮语言不立号第三例**：
+  // 远景剪影项「灰褐干柱」经枝龄分置的 v≥6.5 端取值，euonymus 0x8a8478 /
+  // pittosporum 0x7a7264 同位差分独立取值）；variation = 叶域转录（VIB_LEAF_VAR/
+  // VIB_TRANSLUCENCY_LEAF 常量直录：hue (0.96,1.00,1.05)↔(1.05,1.03,0.92) K
+  // 6.517 C 0.29 / luma **中心阻尼式 0.98+(fract−0.5)·0.10 → 单边式分布恒等
+  // 换算 base = 0.98−0.05 = 0.93** span 0.10 K 4.417 C 0.43 / trans 0.55+
+  // 0.45×(8.317+0.41)——**随机源结构性简化记档**：species 变奏走逐对 SDF 节点
+  // hash（vibLh），canopy 卡无 SDF 节点域、随机源换 vLeafRand 逐卡〔euonymus/
+  // pittosporum 同位简化——分布族恒等〕；透射 0.208 厚革质弱端 × 深绿透光色
+  // (0.48, 0.84, 0.33)——VIB_TRANSLUCENCY_LEAF（值域链：euonymus 0.205 <
+  // **viburnum 0.208** < ligustrum = pittosporum 0.21 < osmanthus 0.215——
+  // awabuki thickly leathery 厚革质覆被弱透端独立值；花域零透射差分不进 canopy
+  // 单式）。
+  asset_shrub_viburnum: {
+    wind: { heightScale: 0.22222, swayPhaseK: 117.317, swayPhaseC: 5.9, swayAmplitude: 0.03, swayFrequency: 1.26, flutterPhaseK: 93.113, flutterPhaseC: 8.3, flutterAmplitude: 0.0046, flutterFrequencyBase: 12, flutterFrequencySpan: 5 },
+    crownColor: VIBURNUM_PRESET_COLOR_ANCHORS.leaf,
+    trunkColor: VIBURNUM_PRESET_COLOR_ANCHORS.oldStem,
+    variation: { hueCold: [0.96, 1.0, 1.05], hueWarm: [1.05, 1.03, 0.92], hueK: 6.517, hueC: 0.29, lumaBase: 0.93, lumaSpan: 0.1, lumaK: 4.417, lumaC: 0.43, transBase: 0.55, transSpan: 0.45, transK: 8.317, transC: 0.41, transColor: [0.48, 0.84, 0.33], transPeak: 0.208 },
   },
 };
 
@@ -1201,6 +1257,38 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
     },
     blossom: {
       crownColor: PITTOPORUM_CROWN_BLOSSOM_COLOR,
+    },
+  },
+  // 灌木族第三键（T014.3 Step 3c——**双卡 default+blossom 两行〔灌木族第二例花相
+  // 覆写行——大体量宽幅常绿丛的远景所见即所得〕；**色值经 VIBURNUM_PRESET_COLOR_
+  // ANCHORS import 消费——三处同源之三，禁手写字面量；单源在 profile〔纯数据文件
+  // ——micromalus/lagerstroemia/osmanthus 第三种 DAG 直接复制，**灌木族首例的
+  // profile 单源位**：014.3 Step 2 起 preset 色锚冻结表落 profile；blossom 远读
+  // 混相锚 crownBlossom 冻结表直供——无需 asset 入口派生导出〔vs pittosporum
+  // PITTOPORUM_CROWN_BLOSSOM_COLOR 的 asset 派生位——冻结表前移的 DAG 演进记档〕〕**）：
+  // default = ANCHORS.leaf **0x2e5e40 深绿光泽**（Spec §5.1 四源「上面深绿色有光泽」
+  // ——(46,94,64) G−R = 48 族内最深绿端——常绿深绿宽幅密丛/绿墙绿屏剪影 = 远距第一
+  // 读向；**近远共用 leaf 直锚无分层——euonymus/pittosporum 同判**；全仓冠色零碰撞
+  // ——最近邻 ligustrum/pittosporum/euonymus 三轴分立记档见物种表行注）/ blossom =
+  // ANCHORS.crownBlossom **0x6a8b74 覆冠白花远读混相**（**「completely covering
+  // the plant」覆冠直句 [6] 的高花盖度端**：深绿冠 leaf × 覆冠白花层 flowerWhite
+  // ≈ 70:30 派生锚——vs pittosporum 82:18 照片远距 18.3% 覆盖实测带的更稀端；
+  // **非近景朵色两端锚** flowerWhite #f6f4ec / flowerCream #efe7c6〔朵级白→黄白
+  // 同簇转色归 3b SDF 域——远冠混相 vs 近景朵级双端各表，三端锚分工，osmanthus/
+  // pittosporum 同法〕；crownBlossom 锚即为本行设〔profile Step 2 冻结表设位〕；
+  // **3c 像素量化对账收口（2026-10-06）**：M25 白覆盖实测 41.4%（白系双轴三分口径
+  // ——亮支 15.3 + 蓝移支 26.0）∈ **白点层带 [0.30,0.55]**〔osmanthus 常绿花叶同放
+  // 同构口径——结构性同类先例带；满壳白系带 [0.75,0.90] 属落叶先花后叶型不适用〕
+  // ——裁定 B：花卡配比 0.48–0.55 记档为结构读数不强回调，实测记档归 Step 4 判读
+  // ，冠变干不变）；
+  // 无 clipped 行（裁定 5 不建——盒形包络新契约位记档归族门）/ 无变体行
+  // （'Variegatum' 查证不成立）/ 无 autumn 行（常绿 + 果不建模——非季相卡位）
+  asset_shrub_viburnum: {
+    default: {
+      crownColor: VIBURNUM_PRESET_COLOR_ANCHORS.leaf,
+    },
+    blossom: {
+      crownColor: VIBURNUM_PRESET_COLOR_ANCHORS.crownBlossom,
     },
   }
 };

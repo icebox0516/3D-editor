@@ -1,0 +1,87 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 1928,
+    "shadowBgExcluded": 6101,
+    "bbox": {
+      "minX": 750,
+      "minY": 436,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1
+  },
+  "whitePct": 3.7,
+  "whiteBranches": {
+    "brightPct": 3.7,
+    "blueShiftPct": 0
+  },
+  "greenPct": 15.9,
+  "branchPct": 80.4,
+  "whiteMean": {
+    "rgb": [
+      215.3,
+      215.9,
+      208.9
+    ],
+    "rMinusG": -0.6,
+    "luma": 213.4
+  },
+  "greenMean": {
+    "rgb": [
+      94.1,
+      124.8,
+      104.8
+    ],
+    "gMinusR": 30.7,
+    "luma": 113.4
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#2e5e40",
+      "rgb": [
+        46,
+        94,
+        64
+      ],
+      "gMinusR": 48
+    },
+    "flowerWhite": {
+      "hex": "#f6f4ec",
+      "rgb": [
+        246,
+        244,
+        236
+      ],
+      "rMinusG": 2
+    },
+    "flowerCream": {
+      "hex": "#efe7c6",
+      "rgb": [
+        239,
+        231,
+        198
+      ],
+      "rMinusG": 8
+    },
+    "crownBlossom": {
+      "hex": "#6a8b74",
+      "rgb": [
+        106,
+        139,
+        116
+      ]
+    }
+  },
+  "bands": {
+    "whiteFullShell": [
+      0.75,
+      0.9
+    ],
+    "whiteDotLayer": [
+      0.3,
+      0.55
+    ]
+  }
+}

@@ -12,6 +12,7 @@
 |---|---|---|---|---| 
 | 冬青卫矛 euonymus | `asset_shrub_euonymus` | 014.1 | `euonymus-reference.md` | **新 Family 首例**：ShrubShapeProfile 契约草案创建（多干基盘丛发射场参考系）+ **多干丛生骨架身份轴首证**（7 干基盘发射 + 近地面密生地板）+ **修剪双形 presetSplitsGeometry 双包络**（default 自然圆丛 ∥ clipped 几何球——绿篱消费语义）+ 对生叶对列卡（跨科第四例）+ 倒卵-椭圆**钝圆先端**叶 SDF（库内首例）+ 金边/银边卡内径向缘带双变体卡 + **皮语言不立号首例**（枝龄 v 域门控替代）+ taxonomy shrub 0→1 首消费者 |
 | 海桐 pittosporum | `asset_shrub_pittosporum` | 014.2 | `pittosporum-reference.md` | **契约转正例（第二例消费 51/51——草案→定稿 D37.2，零字段增删 + 两 doc 泛化）**：**假轮生聚顶轮盘簇卡第二卡式**（族内唯一轮盘挂点——四源 + sympodial 合轴机理）+ **花身份反转首例**（Showy 白→乳黄顶生伞形——族内首例观花常绿灌木 + blossom 双卡 cerasifera 型第六例 + **同簇转色双色场新读向**）+ 倒卵**微凹先端** SDF 差分位（库内新）+ 全缘零齿载波（叶缘差分）+ variegata 银边缘带 + taxonomy shrub 1→2 |
+| 珊瑚树 viburnum | `asset_shrub_viburnum` | 014.3 | `viburnum-reference.md` | **契约定稿后首个纯消费成员（第三例验证 51/51 成立——零 D31.2）**：族内首例 FRPS 点名城市绿篱种（awabuki 档主消费裁定——两句锚句归属 awabuki 段组 D38 终审确认）+ **对生叶对列卡同语言第二成员**（挂点律同族同类首例成立 + **三差分位改写**：矩圆轮廓 + 短尖渐尖钝头**先端谱系第三位**〔euonymus 钝圆 ∥ pittosporum 微凹 ∥ viburnum 短尖钝头〕+ 上部浅波状弱齿档）+ **圆锥序卡第二消费者（跨族 lagerstroemia 同型）**（宽塔锥形比径长比 0.9 + 朵级 7mm 统计表达零承诺 + 白→黄白 age 场梯度源序内 tl + 全孕性无边花）+ 常绿成叶同域零键控第三例 + 果 Non-showy 不建模（果卡线第四数据点不支持开线）+ **体量 3–6m 大灌木首例**（M8/M25 双档分化 + w/h 宽幅 ≥1 首例 + slot-1 越带回调第三例）+ taxonomy shrub 2→3 |
 
 ## 多干丛生骨架语言（族核心——vs 阔叶「单干 leader + 椭球密度场」/ vs 针叶「层状轮生」）
 
@@ -27,6 +28,8 @@
 - **倒卵-椭圆钝圆先端 SDF**（apex 0.62——库内首例，乔木渐尖/急尖谱〔1.10+〕差分位；「先端圆阔或急尖」钝圆主读 + 阔楔-圆基过渡带基指数 + 上半部浅细钝齿 crenulate 弱载波比例幅）→ euonymus
 - **卡内径向缘带双变体卡**（aurea 金边 broad ∥ albo 银边很狭——FRPS 两变型正列；缘带消费横向归一 euoLw smoothstep + 带面积比断言；几何与 default 共享的材质级变体）→ euonymus
 - **假轮生聚顶轮盘簇卡（族内灌木第二卡式——vs 对生叶对列卡）**：1 卡 = 枝顶假轮盘整簇（近圆 quad 0.08–0.12m + SDF 内 5–8 倒卵叶极坐标扇区放射 + hub 褐位）；方法 = cedrus 莲座跨族 + euonymus 倒卵包络派生；挂点 = 聚顶两位 + K16 = 2 代 × 8 黄金角放射（方位公式零 rng）→ pittosporum（**挂点律差分承重时同语言复用不成立——kaizuka 零新 SDF 判据前提是挂点律同族**）
+- **对列卡同语言第二成员 + 三差分位改写（挂点律复用成立首例）**：viburnum 对列卡复制（decussate 对生对 + π 步进 + 整枝均匀内布点）+ 差分位 = 矩圆轮廓（包络指数峰 v 中带 + 宽楔基）+ **先端谱系第三位**（短尖-渐尖而钝头 apex 0.86–0.98——euonymus 钝圆 0.62 / pittosporum 微凹 / viburnum 短尖钝头三先端位齐）+ 上部浅波状弱齿载波（53.41×0.20 比例幅——弱于 euonymus 钝齿一档、强于 pittosporum 全缘锁；上半部门控）→ viburnum（kaizuka 判据族内首例消费：挂点律同族同类成立〔FOC 恒对生整枝连续句〕但形差分超参数位 → 「同语言复用 + 差分位改写」中间路径）
+- **对生挂点 K 按叶幅负调**：euonymus K12 小叶 6 对 ↔ viburnum K8 大叶 4 对（族内最大叶 2–3 倍 → 每簇对数减——大卡密度平衡设计位）→ viburnum
 - **倒卵微凹先端 + 全缘零齿（族内叶谱差分对位）**：euonymus 钝圆无凹 + 上半钝齿 ∥ pittosporum 圆钝微凹（emarginate V 型减边）+ 全缘（先例载波 absence 锁）+ 革质缘暗带（revolute 弱表达）→ pittosporum
 - **团簇花卡跨族承接 + 同簇转色双色场（族内首例观花常绿灌木）**：spectabilis 团簇结构复制 + 本域重标定（伞形离散团链——团距>团径差分）+ 朵级 cos5θ + **同簇白→乳黄 age 场**（朵hash 限幅 + 新花白端富集）+ 花 u=相位方案 A（周期前提成立——与叶轮盘卡 u=横向**分立双契约**）→ pittosporum
 - **三域卡组 v 域（族规范第二数据点）**：叶轮盘 [0,2.97] ∥ 花簇 [3.0,5.95] ∥ 皮 [6.0,6.97]（阈值 3.0/6.0；6.0 = 灌木族皮域承 euonymus）→ pittosporum

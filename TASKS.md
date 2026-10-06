@@ -4,10 +4,11 @@
 
 ## Current
 
-- [ ] T014 灌木族生产任务集合（**立项 2026-10-01；执行中 2026-10-05——首成员 014.1 done（含中断恢复 + 渲染缺陷修复轮）；用户定时任务指令 D35 串行授权连续执行**；规划 12 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+- [ ] T014 灌木族生产任务集合（**立项 2026-10-01；执行中——三成员 done（014.1 + 014.2 + 014.3）；用户定时任务指令 D35 串行授权连续执行**；规划 12 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
   - [x] T014.1 冬青卫矛全链（done 2026-10-05：族首例——ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry〔default 自然圆丛 ∥ clipped 修剪几何球〕+ 对生叶序跨科第四例 + 倒卵钝圆先端 SDF 库内首例 + 金边/银边缘带变体卡 + 皮语言不立号首例 + taxonomy shrub 0→1 + M8 族级机位档候选；**跨会话中断 → 恢复轮发现叶卡渲染不可见灾难缺陷〔叶卡 uv 契约违约 + SDF 绝对投影无折叠 + 密度三旋钮 18.6%→55.1%〕双专业代理并行修复 + Step 4 全判 PASS**；文档回写四件〔tree.md shrub 列 / lod-spec §5.2 灌木行 / taxonomy §4 行 / precedents/shrub.md 首建〕+ w/h 灌木族工程带首定义 [0.74,1.22]；三门槛 352 文件 6264 全绿）→ [tasks/014.1-euonymus.md](tasks/014.1-euonymus.md)
   - [x] T014.2 海桐全链（done 2026-10-05：**契约转正例**——ShrubShapeProfile 草案→定稿 51/51 零字段增删 + 两 doc 泛化〔D37.2，conifer T012.2 同构〕+ 假轮生聚顶**轮盘簇卡第二卡式**（挂点律差分承重——四源 + sympodial 机理）+ **花身份反转首例**（Showy 白→乳黄顶生伞形 blossom 双卡 cerasifera 型第六例 + 同簇转色双色场新读向）+ 倒卵微凹先端 SDF 差分位 + variegata 银边 + 注册面 shrub 1→2；Step 4 对照组仲裁第四战 PASS〔单帧伪缺陷三路推翻〕；两轮配额中断恢复；三门槛 358/6403 全绿）→ [tasks/014.2-pittosporum.md](tasks/014.2-pittosporum.md)
-  - [ ] T014.3 珊瑚树全链（**立项 2026-10-05——next**：对生叶对列卡同语言第二成员零新 SDF 候选〔kaizuka 判据族内首消费〕+ 花果账目第三例 + 契约定稿后首个纯消费成员〔零改动预期〕+ FRPS 点名城市绿篱种〔池 §5 强〕；待下一执行触发）→ [tasks/014.3-viburnum.md](tasks/014.3-viburnum.md)
+  - [x] T014.3 珊瑚树全链（done 2026-10-06：**契约定稿后首个纯消费成员**——51/51 第三例验证零 D31.2 + FRPS 点名城市绿篱种〔awabuki 档主消费——D38 终审锚句归属确认〕+ 对列卡同语言第二成员三差分位〔kaizuka 判据族内首例：挂点律成立 + 短尖钝头先端谱系第三位〕+ **圆锥序卡第二消费者跨族**〔lagerstroemia 同型——宽塔锥形比 + 7mm 朵级统计表达 + 白→黄白 age 场梯度源序内 tl + 全孕性无边花〕+ 常绿成叶同域零键控第三例 + 果 Non-showy 不建模〔果卡线第四数据点不支持开线〕+ 体量 3–6m 大灌木首例〔M8/M25 双档分化 + w/h 宽幅 ≥1 首例 + slot-1 越带回调第三例〕+ M25 单帧伪缺陷三路证伪第二例 + blossom 白点层带第二实测点 41.4%；两卡 default+blossom〔clipped 球形机制不匹配高绿篱墙记档归族门〕；跨资产发现 pittosporum 朵级公式缺陷归族门；三门槛 363/6541 全绿）→ [tasks/014.3-viburnum.md](tasks/014.3-viburnum.md)
+  - [ ] T014.4 南天竹全链（**执行中 2026-10-06——next：观叶+果造型灌木〔池 §5 强〕+ 复叶/三出叶族内首例候选 + 红果 Showy 果卡线第五数据点候选；待本会话立项执行**）→ 待立任务书
 - [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)

@@ -164,6 +164,11 @@ import { createEuonymusHandle } from '../runtime/procedural/tree/euonymus/euonym
 import type { EuonymusHandle } from '../runtime/procedural/tree/euonymus/euonymusStage';
 import { createPittosporumHandle } from '../runtime/procedural/tree/pittosporum/pittosporumStage';
 import type { PittosporumHandle } from '../runtime/procedural/tree/pittosporum/pittosporumStage';
+// T014.3 珊瑚树 DEV 出图面（灌木族第三成员——shrub family 第三例：多干丛生 +
+// 近地面密生 + 大体量宽幅首例 + 荚蒾属首例；双卡 default/blossom——blossom =
+// L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry 结构级分源）
+import { createViburnumHandle } from '../runtime/procedural/tree/viburnum/viburnumStage';
+import type { ViburnumHandle } from '../runtime/procedural/tree/viburnum/viburnumStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -578,6 +583,7 @@ declare global {
     __osmanthus?: OsmanthusHandle;
     __euonymus?: EuonymusHandle;
     __pittosporum?: PittosporumHandle;
+    __viburnum?: ViburnumHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1644,6 +1650,28 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__pittosporum = pittosporum;
   }
+  // T014.3 DEV 出图面：window.__viburnum（珊瑚树 slot-0 锚点丛直挂渲染场景——
+  // 灌木族第三成员·shrub family 第三例：多干丛生 + 近地面密生 + **3–6m 大体量宽幅
+  // 首例**〔族内最高 slot-0 锚〕+ 荚蒾属首例 + 对生大叶对列卡〔euonymus 同语言第二
+  // 成员〕+ 圆锥序卡〔lagerstroemia 跨族第二消费者〕：独立 group 挂 scene 兄弟组
+  // 不参与拾取；mount(preset) 双卡单丛〔几何随卡分源——default 常绿深绿宽幅密丛
+  // 长季身份卡 / blossom 花季花叶同放混布（L4 满门圆锥序 + 裸枝内浓外稀）〕/
+  // mountCards 双卡并排〔Step 4 双卡验收载体——同 seed 同骨架对照〕/ mountSlots
+  // 8 槽批量 / mountLevels 三档对照（blossom Low = 逐簇混布壳）/ 风动 / freezeTime
+  // / 固定机位 view 系供视觉取证与档位生成验证〔灌木 4.6m 级——**机位 M25 体量
+  // 驱动双档分化首例**（裁定 8：族内 M8 单档 → M8/M25 双档）+ 视心 2.15 丛心中点
+  // ，见 viburnumStage 模块头「丛高参考」〕。实现全在 runtime/procedural/tree/
+  // viburnum/viburnumStage——组合根只装配，dispose 只摘自己的实例）。
+  let viburnum: ViburnumHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    viburnum = createViburnumHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__viburnum = viburnum;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -2037,6 +2065,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (pittosporum && typeof window !== 'undefined' && window.__pittosporum === pittosporum) {
         pittosporum.dispose();
         delete window.__pittosporum;
+      }
+      // T014.3 DEV 出图面成对拆除（同上：仅摘自己的丛与 window 槽）
+      if (viburnum && typeof window !== 'undefined' && window.__viburnum === viburnum) {
+        viburnum.dispose();
+        delete window.__viburnum;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

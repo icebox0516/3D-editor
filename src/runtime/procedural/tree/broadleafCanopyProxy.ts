@@ -142,6 +142,8 @@ import { buildEuonymusGeometry } from './euonymus/euonymusGeometry';
 import { EUONYMUS_SHAPE_PROFILES } from './euonymus/euonymusShapeProfile';
 import { buildPittosporumGeometry } from './pittosporum/pittosporumGeometry';
 import { PITTOPORUM_SHAPE_PROFILES } from './pittosporum/pittosporumShapeProfile';
+import { buildViburnumGeometry } from './viburnum/viburnumGeometry';
+import { VIBURNUM_SHAPE_PROFILES } from './viburnum/viburnumShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
@@ -205,7 +207,7 @@ interface BroadleafCanopySpecies {
   trunkVertical?: boolean;
 }
 
-/** 28 树种接入表（T014.2 加 shrub 第二例 pittosporum〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 shrub 首例 euonymus〔灌木族首成员·多干丛生身份轴首证——shrub family 首例入链〕；013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 29 树种接入表（T014.3 加 shrub 第三例 viburnum〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例〕；T014.2 加 shrub 第二例 pittosporum〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 shrub 首例 euonymus〔灌木族首成员·多干丛生身份轴首证——shrub family 首例入链〕；013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -442,6 +444,30 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
     buildLow: (rng, p) => buildPittosporumGeometry(rng, p as unknown as ShrubShapeProfile, 'low', 'default'),
     // 干柱轴竖直位（euonymus 修复轮同款——多干丛 groundShift 账目不变量的结构性
     // 保证；27 乔木 + euonymus 行为逐位不变）
+    trunkVertical: true,
+  },
+  // 灌木族第三例行（T014.3 Step 3c——**shrub family 第三例：大体量宽幅常绿丛入
+  // canopy 链**，数据驱动接入同 euonymus/pittosporum 两先例，算法体零改动、无
+  // cast 面〔类型面同 pittosporum 行——ShrubShapeProfile 定稿态纯消费第三例的
+  // 结构通道〕）：VIBURNUM_SHAPE_PROFILES 为 ShrubShapeProfile（014.3 契约
+  // 定稿后首个纯消费成员——51/51 第三例验证），profiles 字段的结构通道 = proxy
+  // 槽位路由（profileForSeed 只索引不消费字段）；运行时传出 profile 引用即
+  // VIBURNUM_SHAPE_PROFILES[slot] 原件直喂 buildViburnumGeometry Low 档；preset
+  // 固定 'default'——簇位表 rng 恒等不随卡（28439 双卡六组合恒等——骨架/簇位
+  // 生成不读 preset，preset 只进消费后映射），canopy 收割面（簇表/groundShift/
+  // 干基半径）与卡源无关；default = 散布链恒定卡相（provideSource 不携 preset
+  // → 冠色 undefined → CROWN_PRESETS default 深绿行兜底——花相覆冠白花经
+  // blossom 覆写行表达〔3c 双行接线，pittosporum 先例第二例〕）；**簇场散列重建
+  // 分支沿 euonymus/pittosporum 法**（Low = 逐保留簇混布壳〔default 全叶壳——
+  // stride 壳卡配对序判据不适用，euonymus 同位分支〕）+ **groundShift 账目沿
+  // 干柱轴竖直位**（多干丛质心偏移的下沉不变量消解——第三消费例）；多干丛的
+  // 干基半径采样（树皮组贴地带最大水平半径）= 基盘多干群联合半径——3–6m 级
+  // 大体量宽丛的干柱剪影语义自然成立
+  asset_shrub_viburnum: {
+    profiles: VIBURNUM_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+    buildLow: (rng, p) => buildViburnumGeometry(rng, p as unknown as ShrubShapeProfile, 'low', 'default'),
+    // 干柱轴竖直位（euonymus 修复轮同款第三消费例——多干丛 groundShift 账目
+    // 不变量的结构性保证；27 乔木 + euonymus/pittosporum 行为逐位不变）
     trunkVertical: true,
   },
 };
