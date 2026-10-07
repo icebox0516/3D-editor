@@ -146,6 +146,8 @@ import { buildViburnumGeometry } from './viburnum/viburnumGeometry';
 import { VIBURNUM_SHAPE_PROFILES } from './viburnum/viburnumShapeProfile';
 import { buildNandinaGeometry } from './nandina/nandinaGeometry';
 import { NANDINA_SHAPE_PROFILES } from './nandina/nandinaShapeProfile';
+import { buildHibiscusGeometry } from './hibiscus/hibiscusGeometry';
+import { HIBISCUS_SHAPE_PROFILES } from './hibiscus/hibiscusShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
@@ -209,7 +211,7 @@ interface BroadleafCanopySpecies {
   trunkVertical?: boolean;
 }
 
-/** 30 树种接入表（T014.4 加 shrub 第四例 nandina〔灌木族第四成员·shrub taxonomy 3→4 第四消费者 + 南天竹属首例〔单种属〕+ 复叶整叶卡族内首例 + 果卡线开线首例 + 观叶季相首例 + cane 型疏朗丛——M8 小体量档〕；T014.3 加 shrub 第三例 viburnum〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例〕；T014.2 加 shrub 第二例 pittosporum〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 shrub 首例 euonymus〔灌木族首成员·多干丛生身份轴首证——shrub family 首例入链〕；013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
+/** 31 树种接入表（T014.5 加 shrub 第五例 hibiscus〔灌木族第五成员·shrub taxonomy 4→5 第五消费者 + 族内观花子域首例〔朵级腋生花卡——花色冠混相远读经 CROWN_PRESETS default 行承载〕+ 落叶灌木首例 + 夏花轴灌木首例——M14 中大灌木档，表尾〕；T014.4 加 shrub 第四例 nandina〔灌木族第四成员·shrub taxonomy 3→4 第四消费者 + 南天竹属首例〔单种属〕+ 复叶整叶卡族内首例 + 果卡线开线首例 + 观叶季相首例 + cane 型疏朗丛——M8 小体量档〕；T014.3 加 shrub 第三例 viburnum〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例〕；T014.2 加 shrub 第二例 pittosporum〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 shrub 首例 euonymus〔灌木族首成员·多干丛生身份轴首证——shrub family 首例入链〕；013.6 轮表头漏更 24 一并补正——现含 T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局语言第四式·香花身份视觉代理〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕；新乔木树种接入 = 加一行，禁每树种远景算法） */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
   asset_tree_3a: { profiles: TREE3A_SHAPE_PROFILES, buildLow: (rng, p) => buildTree3aGeometry(rng, p, 'low') },
   asset_tree_camphor: { profiles: CAMPHOR_SHAPE_PROFILES, buildLow: (rng, p) => buildCamphorGeometry(rng, p, 'low') },
@@ -493,6 +495,30 @@ const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {
     buildLow: (rng, p) => buildNandinaGeometry(rng, p as unknown as ShrubShapeProfile, 'low', 'default'),
     // 干柱轴竖直位（euonymus 修复轮同款第四消费例——多干丛 groundShift 账目
     // 不变量的结构性保证；27 乔木 + euonymus/pittosporum/viburnum 行为逐位不变）
+    trunkVertical: true,
+  },
+  // 灌木族第五例行（T014.5 Step 3c——**shrub family 第五例：观花落叶密丛入
+  // canopy 链**，数据驱动接入同 euonymus/pittosporum/viburnum/nandina 四先例，
+  // 算法体零改动、无 cast 面〔类型面同 nandina 行——ShrubShapeProfile 定稿态
+  // 纯消费第三例的结构通道〕）：HIBISCUS_SHAPE_PROFILES 为 ShrubShapeProfile，
+  // profiles 字段的结构通道 = proxy 槽位路由（profileForSeed 只索引不消费字段）；
+  // 运行时传出 profile 引用即 HIBISCUS_SHAPE_PROFILES[slot] 原件直喂
+  // buildHibiscusGeometry Low 档；preset 固定 'default'——簇位表 rng 恒等不随卡
+  // （36948 双卡六组合恒等——骨架/簇位/卡候选生成不读 preset，preset 只进消费后
+  // 映射），canopy 收割面（簇表/groundShift/干基半径）与卡源无关；default =
+  // 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined → CROWN_PRESETS
+  // default 淡紫粉紫花色冠混相 crownBlossom 兜底——**观花资产远读身份位：花卡
+  // @canopy 观距亚像素，花色冠混相经冠色行承载**〔无花绿叶态经 foliage 覆写行
+  // 表达——3c 双行接线第五例〕）；**簇场散列重建分支沿 euonymus 法**（Low =
+  // 逐保留簇壳卡〔default 含花面壳卡人口——stride 壳卡配对序判据不适用，
+  // euonymus 同位分支〕）+ groundShift 账目沿干柱轴竖直位（多干丛质心偏移的
+  // 下沉不变量消解——第五消费例）；多干丛的干基半径采样（树皮组贴地带最大水平
+  // 半径）= 基盘多干群联合半径——2.4–4m 级密丛的干柱剪影语义自然成立
+  asset_shrub_hibiscus: {
+    profiles: HIBISCUS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+    buildLow: (rng, p) => buildHibiscusGeometry(rng, p as unknown as ShrubShapeProfile, 'low', 'default'),
+    // 干柱轴竖直位（euonymus 修复轮同款第五消费例——多干丛 groundShift 账目
+    // 不变量的结构性保证；27 乔木 + euonymus/pittosporum/viburnum/nandina 行为逐位不变）
     trunkVertical: true,
   },
 };

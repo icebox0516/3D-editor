@@ -1,0 +1,124 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 1927,
+    "shadowBgExcluded": 4659,
+    "bbox": {
+      "minX": 750,
+      "minY": 346,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 0.9
+  },
+  "flowerPct": 31.7,
+  "flowerSplit": {
+    "purpleAxis": 20.9,
+    "brightWhite": 10.8
+  },
+  "greenPct": 11.4,
+  "branchPct": 56.9,
+  "greenMean": {
+    "rgb": [
+      100.1,
+      129.3,
+      108.7
+    ],
+    "gMinusR": 29.2,
+    "luma": 118.2
+  },
+  "flowerMean": {
+    "rgb": [
+      151.2,
+      157.9,
+      154.2
+    ],
+    "rMinusG": -6.7,
+    "blMinusR": 3.1,
+    "luma": 154.4
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#3a6344",
+      "rgb": [
+        58,
+        99,
+        68
+      ],
+      "gMinusR": 41
+    },
+    "flowerWhite": {
+      "hex": "#f5f2ec",
+      "rgb": [
+        245,
+        242,
+        236
+      ],
+      "mean": 241
+    },
+    "flowerPink": {
+      "hex": "#f0c4cd",
+      "rgb": [
+        240,
+        196,
+        205
+      ],
+      "mean": 213.7
+    },
+    "flowerLilac": {
+      "hex": "#c9b7dd",
+      "rgb": [
+        201,
+        183,
+        221
+      ],
+      "absRMinusG": 18,
+      "blMinusR": 20
+    },
+    "flowerRose": {
+      "hex": "#ab5f92",
+      "rgb": [
+        171,
+        95,
+        146
+      ],
+      "mean": 137.3
+    },
+    "flowerEye": {
+      "hex": "#b0326a",
+      "rgb": [
+        176,
+        50,
+        106
+      ],
+      "mean": 110.7
+    },
+    "column": {
+      "hex": "#ead9a6",
+      "rgb": [
+        234,
+        217,
+        166
+      ],
+      "mean": 205.7
+    },
+    "crownBlossom": {
+      "hex": "#c9bdd1",
+      "rgb": [
+        201,
+        189,
+        209
+      ],
+      "absRMinusG": 12,
+      "blMinusR": 8,
+      "mean": 199.7
+    }
+  },
+  "bands": {
+    "defaultFlower": [
+      0.25,
+      0.55
+    ]
+  }
+}

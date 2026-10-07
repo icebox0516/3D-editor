@@ -146,6 +146,7 @@ import { PITTOPORUM_CROWN_BLOSSOM_COLOR } from '../assets/asset_shrub_pittosporu
 // 表前移的 DAG 演进记档〕）
 import { VIBURNUM_PRESET_COLOR_ANCHORS } from './viburnum/viburnumShapeProfile';
 import { NANDINA_PRESET_COLOR_ANCHORS } from './nandina/nandinaShapeProfile';
+import { HIBISCUS_PRESET_COLOR_ANCHORS } from './hibiscus/hibiscusShapeProfile';
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -215,7 +216,7 @@ export interface BroadleafCanopySpeciesMaterialSpec {
   variation: BroadleafCanopyVariationSpec;
 }
 
-/** 30 树种接入表（T014.4 加 **shrub 第四例 nandina**〔灌木族第四成员·shrub taxonomy 3→4 第四消费者 + 南天竹属首例〔单种属〕+ 复叶整叶卡族内首例 + 果卡线开线首例 + 观叶季相首例 + cane 型疏朗丛——M8 小体量档，表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.3 加 **shrub 第三例 viburnum**〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例——表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.2 加 **shrub 第二例 pittosporum**〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 **shrub 首例 euonymus**〔灌木族首成员·多干丛生身份轴首证〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；新树种接入 = 加一行，禁每树种远景算法） */
+/** 31 树种接入表（T014.5 加 **shrub 第五例 hibiscus**〔灌木族第五成员·shrub taxonomy 4→5 第五消费者 + 族内观花子域首例〔朵级腋生花卡——花色冠混相远读经冠色行承载〕+ 落叶灌木首例 + 夏花轴灌木首例——M14 中大灌木档，表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.4 加 **shrub 第四例 nandina**〔灌木族第四成员·shrub taxonomy 3→4 第四消费者 + 南天竹属首例〔单种属〕+ 复叶整叶卡族内首例 + 果卡线开线首例 + 观叶季相首例 + cane 型疏朗丛——M8 小体量档，表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.3 加 **shrub 第三例 viburnum**〔灌木族第三成员·shrub taxonomy 2→3 第三消费者 + 荚蒾属首例 + 定稿后首个纯消费成员 + 3–6m 大体量宽幅首例——表尾，键序与 broadleafCanopyProxy 接入表一致〕；T014.2 加 **shrub 第二例 pittosporum**〔灌木族第二成员·shrub taxonomy 1→2 第二消费者 + 灌木族首例观花常绿灌木〕；T014.1 加 **shrub 首例 euonymus**〔灌木族首成员·多干丛生身份轴首证〕；T011 阔叶 13 全量 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 第三例 juniperus + T012.4 第四例 bungeana + T012.6 第五例 kaizuka〔轻轨试点首例〕+ T013.1 花木族首例 yedoensis + T013.2 第二例 cerasifera〔彩叶首例·紫红冠第三色相〕+ T013.3 第三例 persica〔重瓣花语言首例·淡红花相冠色行第二例〕+ T013.4 第四例 mume〔白系回环第二点·单生朵卡腋生列第三式 + zigzag 强表达首例〕+ T013.5 第五例 spectabilis〔苹果属首例·花叶同放双卡 cerasifera 型第二例〕+ T013.6 第六例 micromalus〔苹果属第二例·粉系主花色首例·花叶同放双卡 cerasifera 型第三例〕+ T013.7 第七例 lagerstroemia〔千屈菜科首例·夏花轴首例·圆锥序卡第四式·紫端花色首例——花叶同放双卡 cerasifera 型第四例〕+ T013.8 第八例 osmanthus〔木犀科首例·秋花轴首例·常绿花木首例·腋生簇布局第四式·香花身份视觉代理——花叶同放双卡 cerasifera 型第五例〕；新树种接入 = 加一行，禁每树种远景算法） */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> = {
   asset_tree_3a: {
     wind: { heightScale: 0.1333, swayPhaseK: 78.233, swayPhaseC: 1.37, swayAmplitude: 0.045, swayFrequency: 1.15, flutterPhaseK: 51.171, flutterPhaseC: 4.7, flutterAmplitude: 0.011, flutterFrequencyBase: 14, flutterFrequencySpan: 9 },
@@ -800,6 +801,53 @@ export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, Broadlea
     trunkColor: NANDINA_PRESET_COLOR_ANCHORS.oldStem,
     variation: { hueCold: [0.95, 1.0, 1.07], hueWarm: [1.05, 1.03, 0.92], hueK: 6.517, hueC: 0.29, lumaBase: 0.93, lumaSpan: 0.1, lumaK: 4.417, lumaC: 0.43, transBase: 0.55, transSpan: 0.45, transK: 8.317, transC: 0.41, transColor: [0.5, 0.86, 0.34], transPeak: 0.24 },
   },
+  // 灌木族第五例行（T014.5 Step 3c 物种表回填——3b 先锁色〔profile 锚表单源〕、
+  // 本行收口风动/变奏/干柱色转录；沿「3b 先锁色、物种表行 3c 落地回填」先例第五
+  // 例）：**快颤两档经 uv.y 3.0 域卡种路由**（spectabilis 域开关语法第五消费者
+  // ——pittosporum/viburnum/nandina 同型：花卡高频低幅 0.0030/17+8〔纸质轻瓣
+  // ——yedoensis 花卡先例语义 + aBend 契约实值〕∥ 叶卡中频中幅 0.0046/12+5
+  // 〔菱形薄叶硬枝——euonymus tier 语义同值〕），canopy 卡无 uv.y 域路由、单式
+  // 取**多数档（叶卡——default 叶 2573/2770 ≈93% 卡位）**常数转录（mix 第一
+  // 参数——pittosporum/viburnum/nandina 同参数位；另一档差 ≤1.6mm/≤8 rad/s 在
+  // canopy 观距不可辨——记档取舍；drift-lock 提取器 hibiscus 分支取 mix 第一
+  // 参数）。缓摆/相位逐数直录 HIB_WIND（hash 113.917/6.3 + 91.713/7.7 与先例
+  // 相位流去相关；高度锚 0.38462 = 1/2.6 **2.6m 本地单源直读**——任务书裁定 7
+  // slot-0 锚〔合并对账项③：profile 未落地材质侧本地常量；3a 探针实测 slot-0
+  // 2.668 双卡同值偏差 +2.6% ⊂ ±10% 宽带，越 ±2% 锚准带归校准轮回调〕，本行随
+  // 材质现值 drift-lock；摆幅 0.024 / 频率 1.31 为绝对物理量不随锚联动——
+  // **中大灌木档**：小体量 0.020〔euonymus/pittosporum/nandina 1.3–1.5m〕<
+  // **hibiscus 0.024** < 大体量 viburnum 0.030〔4.5m〕< 乔木 0.035–0.045——
+  // 2.4–4m 丛高中杠杆的族内谱系独立值档）。冠色 = **default 卡（盛花绿叶同放
+  // 满丛）远距混相 HIBISCUS_PRESET_COLOR_ANCHORS.crownBlossom 0xc9bdd1**〔三处
+  // 同源之一——经 profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；
+  // 淡紫粉花 × 浓绿叶远距混相端 (201,189,209) B−R = +8 紫端——**观花资产物种表
+  // 值 = default 花相混色〔yedoensis 花相白兜底的同型第五例〕：花卡 @canopy
+  // 观距亚像素，花色冠混相远读身份位经冠色行承载**；全仓冠色零碰撞复核
+  // 2026-10-07：vs 物种表 30 行 + 覆写表全部色值——最近邻 lagerstroemia
+  // crownBlossom 0xcbbfd4 (203,191,212)〔谱系链第八点紫端邻位——R/G/B 三轴
+  // 2/2/3 分位差分立，无同值行〕；undefined-preset〔散布恒 default 卡〕兜底位
+  // = 盛花淡紫粉紫混相相——**无花绿叶态经 foliage 覆写行 leaf 0x3a6344 表达
+  // 〔远近所见即所得〕**；皮色 0x83756a = **枝龄域老干端基色**（HIBISCUS_
+  // PRESET_COLOR_ANCHORS.oldStem——**Spec Unknown 端工程设定记档**；**皮语言
+  // 不立号第五例**：远景剪影项「灰褐干柱」经枝龄分置的 v≥6.42 端取值，
+  // euonymus 0x8a8478 / pittosporum 0x7a7264 / viburnum 0x83786c / nandina
+  // 0x8c8a84 同位差分独立取值）；variation = 叶域转录（HIB_LEAF_VAR/
+  // HIB_TRANSLUCENCY_LEAF 常量直录：hue (0.95,1.00,1.05)↔(1.06,1.04,0.90) K
+  // 6.517 C 0.33 / luma **单边式直录 0.92+0.14·fract**（vs 前四例中心阻尼式
+  // ——species 侧 hibLuma 本就是单边式，无分布恒等换算）/ trans 0.55+0.45×
+  // (7.717+0.37)——**随机源结构性简化记档**：species 变奏走逐叶 SDF 节点 hash
+  // （hibLh），canopy 卡无 SDF 节点域、随机源换 vLeafRand 逐卡〔四先例同位简化
+  // ——分布族恒等〕；透射 **0.33 纸质叶带上沿** × 绿黄透光色 (0.52, 0.87,
+  // 0.36)——HIB_TRANSLUCENCY_LEAF（值域链：euonymus 0.205 < viburnum 0.208 <
+  // ligustrum = pittosporum 0.21 < osmanthus 0.215 < nandina 0.24 <
+  // **hibiscus 0.33**——「纸质」瓣质同谱位上探；花域 0.19 纸质瓣透差分不进
+  // canopy 单式）。
+  asset_shrub_hibiscus: {
+    wind: { heightScale: 0.38462, swayPhaseK: 113.917, swayPhaseC: 6.3, swayAmplitude: 0.024, swayFrequency: 1.31, flutterPhaseK: 91.713, flutterPhaseC: 7.7, flutterAmplitude: 0.0046, flutterFrequencyBase: 12, flutterFrequencySpan: 5 },
+    crownColor: HIBISCUS_PRESET_COLOR_ANCHORS.crownBlossom,
+    trunkColor: HIBISCUS_PRESET_COLOR_ANCHORS.oldStem,
+    variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.9], hueK: 6.517, hueC: 0.33, lumaBase: 0.92, lumaSpan: 0.14, lumaK: 4.317, lumaC: 0.41, transBase: 0.55, transSpan: 0.45, transK: 7.717, transC: 0.37, transColor: [0.52, 0.87, 0.36], transPeak: 0.33 },
+  },
 };
 
 /** canopy 材质可用树种 assetId 清单（与几何面接入表同序；接线 / 测试枚举面） */
@@ -1360,7 +1408,29 @@ export const BROADLEAF_CANOPY_CROWN_PRESETS: Readonly<
     autumn: {
       crownColor: NANDINA_PRESET_COLOR_ANCHORS.crownAutumn,
     },
-  }
+  },
+  // 灌木族第五键（T014.5 Step 3c——**双卡 default+foliage 两行〔'foliage' id 域
+  // 灌木首例语义位——yedoensis/persica/mume 乔木三例后第四消费者；无 autumn 行
+  // （落叶灌木——裸枝冬态与黄叶秋相均非身份级色征，任务书裁定 6 记档归族门季相
+  // 线）/ 无 clipped / 无变体行〕；**色值经 HIBISCUS_PRESET_COLOR_ANCHORS import
+  // 消费——三处同源之三，禁手写字面量；单源在 profile〔nandina DAG 直接复制
+  // 第三例〕**）：default = ANCHORS.crownBlossom **0xc9bdd1 淡紫粉花 × 浓绿叶
+  // 远距混相**（(201,189,209) B−R = +8 紫端——花色谱淡紫/淡紫粉紫主位的远读
+  // 混相统计态；**观花资产远读身份位**：朵级腋生花卡 @canopy 观距亚像素 ⇒ 花色
+  // 冠混相经本行承载〔default 命中 = 物种表 crownColor 同值——yedoensis 花相
+  // 兜底同型第五例〕；**冠变干不变**：两卡干/骨架/皮相同渲〔presetSplitsGeometry
+  // 只分卡内容〕；3c 像素量化对账读数归 Step 4 判读〔淡紫粉覆盖复合口径——紫
+  // 支 B 主导 + 花点层工具〕）/ foliage = ANCHORS.leaf **0x3a6344 盛夏浓绿**
+  // （无花绿叶态——花后/非盛花读向的绿叶冠；叶色两卡同源〔材质叶域 GLSL 逐字
+  // 同源〕，远近所见即所得）。
+  asset_shrub_hibiscus: {
+    default: {
+      crownColor: HIBISCUS_PRESET_COLOR_ANCHORS.crownBlossom,
+    },
+    foliage: {
+      crownColor: HIBISCUS_PRESET_COLOR_ANCHORS.leaf,
+    },
+  },
 };
 
 // ── GLSL 配方（参数化拼装——数值来自上表；公式逐字同 species 风动/hue·luma 形态）──────

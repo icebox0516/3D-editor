@@ -2,11 +2,11 @@
  * tests/runtime/procedural/tree/broadleafCanopyProxy.test.ts —— BroadleafCanopyProxy
  * 几何面不变量测试（T021.6）。
  *
- * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，30 树种全扫 +
+ * 覆盖（零 mock——真实几何生成；直调 buildBroadleafCanopyGeometry，31 树种全扫 +
  * tree3a 8 槽横扫；Low / High 参照几何同文件构建复用；T012.1 起 conifer 首例 cedrus /
  * T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana /
  * T012.6 第五例 kaizuka〔轻轨试点首例〕入扫）：
- * - 面数预算带：30 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
+ * - 面数预算带：31 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线（D41 §6.2
  *   锁定值，回写 lod-spec §5.2 canopy 列）；tree3a 8 槽全扫同带；恰 2 组（干柱 0 /
  *   冠卡 1，D15）；
  * - 风相位属性契约（§6.3）：aSeed/aBend/aLeafRand/aCrownQ 成套存在；aSeed 恒 0
@@ -25,12 +25,12 @@
  * - 冠形落几何（树种级差异可辨的 domain 级前替）：canopy 跨度落 High 真实冠幅
  *   ±0.7m 带内（垂柳 Low 窄卡是收缩伪影，身份基准 = High）；冠形态比（y/xz）落
  *   High ±0.2；High 形态比差 ≥ 0.2 的树种对在 canopy 序保持（差异方向不翻转）；
- *   30 树种 canopy 形态比两两互异；
+ *   31 树种 canopy 形态比两两互异；
  * - 簇场派生：canopy 卡底边中点 XZ 逐位落在簇心（卡位置 = 簇场派生非自建体系）；
  *   入选簇数 / 双单卡分层账目恒定；
  * - 确定性：同 (assetId, seed) 两次构建全部属性数组与 stats 逐位相等；
  * - 贴地：minY 精确 0（树种原点语义同构）。
- * 边界：30 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
+ * 边界：31 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
  *      参照几何随进程释放；独立二次构建的确定性断言自行 dispose 其产物）。
  */
 import { describe, expect, it } from 'vitest';
@@ -107,6 +107,12 @@ import { buildViburnumGeometry } from '../../../../src/runtime/procedural/tree/v
 import { VIBURNUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/viburnum/viburnumShapeProfile';
 import { buildNandinaGeometry } from '../../../../src/runtime/procedural/tree/nandina/nandinaGeometry';
 import { NANDINA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
+// T014.5 木槿（灌木族第五成员——shrub family 第五例：canopy 收割面与卡源无关〔骨架/
+// 簇位/卡候选生成不读 preset——rng 恒等 36948 双卡六组合〕，preset 固定 default 同
+// CANOPY_SPECIES 行口径；Low = 逐保留簇壳卡〔default 含花面壳卡人口〕——stride 壳卡
+// 配对序判据不适用，euonymus 同位簇场散列直接重建分支）
+import { buildHibiscusGeometry } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusGeometry';
+import { HIBISCUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusShapeProfile';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
 
 /** 参照几何构建器表（Low / High 参照与 profile 路由同 canopy 内部口径） */
@@ -141,6 +147,7 @@ const SPECIES_BUILDERS: Record<string, (rng: () => number, level: ProceduralLeve
   asset_shrub_pittosporum: (r, l) => buildPittosporumGeometry(r, PITTOPORUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.2 灌木族第二例·shrub 第二例（多干丛生 ShrubShapeProfile 定稿态直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 42425 双卡六组合〕；低矮圆丘 1.5m 级 w/h ≈1.0 全冠贴地密生） // T014.1 灌木族首例·shrub family 首例（多干丛生 ShrubShapeProfile 直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与包络无关〔rng 恒等双包络〕；低矮圆丘 1.1m 级 w/h ≈1.0 全冠贴地密生）
   asset_shrub_viburnum: (r, l) => buildViburnumGeometry(r, VIBURNUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.3 灌木族第三例·shrub 第三例（多干丛生 ShrubShapeProfile 定稿态纯消费第三例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 28439 双卡六组合〕；3–6m 大体量宽幅密丛 4.6m 级 w/h ≈0.94 全冠贴地密生）
   asset_shrub_nandina: (r, l) => buildNandinaGeometry(r, NANDINA_SHAPE_PROFILES[0]!, l, 'default'), // T014.4 灌木族第四例·shrub 第四例（ShrubShapeProfile 定稿态纯消费第二例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 4356 双卡六组合〕；**cane 疏朗丛 1.34m 级 w/h ≈0.98〔两轮校准后〕——上部叶冠 + 下部裸茎二段剪影：簇场 Y 域 [0.48,1.29] 不含裸茎带，canopy y 跨 < Mid y 跨为结构性预期**）
+  asset_shrub_hibiscus: (r, l) => buildHibiscusGeometry(r, HIBISCUS_SHAPE_PROFILES[0]!, l, 'default'), // T014.5 灌木族第五例·shrub 第五例（ShrubShapeProfile 定稿态纯消费第三例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 36948 双卡六组合〕；**密丛整丛剪影 2.67m 级 w/h ≈0.83——直立开张 vase 全冠连续叶幕〔首过渡 0.38 上中位〕，簇场 Y 域含中下段通透带**）
 };
 
 // ── 模块级构建缓存（一次构建多断言消费；afterEach 不清——进程内复用，几何随进程释放）──
@@ -178,8 +185,8 @@ function spanOf(g: import('three').BufferGeometry): { xz: number; y: number; min
 // ── 面数预算带（D41 §6.2：≤500 面 / 树含简化树干；锁定值回写 lod-spec §5.2）──
 
 describe('面数预算带', () => {
-  it('30 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina 单行例外（少大卡构型第三例：簇位人口 37 ≪ 先例 212–442 ⇒ min(n,156) 结构性低位，183 面 ≤ 500 红线内）', () => {
-    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(30); // T014.4 南天竹 30 例（29→30——shrub 第四例：cane 疏朗丛 + 复叶首例 + 果卡线开线首例）
+  it('31 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina 单行例外（少大卡构型第三例：簇位人口 37 ≪ 先例 212–442 ⇒ min(n,156) 结构性低位，183 面 ≤ 500 红线内）', () => {
+    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(31); // T014.5 木槿 31 例（30→31——shrub 第五例：观花落叶密丛 + M14 中大灌木档；簇位人口 371 ≥ 156 ⇒ 标准 487 面行非例外）
     /** nandina 单行面数例外（T014.4——cane 疏朗丛簇位人口结构性低位：slot-0 保留簇 37
      *  〔144 簇位 × 簇级互杀——两轮校准后快照〕vs euonymus 442 / pittosporum 212 /
      *  viburnum 250 ⇒ canopy min(n, 156) = 37 全双卡 = 74 卡 148 面 + 干柱 35 = 183
@@ -269,14 +276,16 @@ describe('风相位属性契约', () => {
     }
   }, 300000);
 
-  it('与 Low 壳卡逐位同源：aLeafRand 命中 Low 卡集时 aBend 根/尖逐位相等；未命中者必为命中卡的紧邻第二卡（双卡配对序；cedrus/metasequoia/juniperus/bungeana/kaizuka conifer 分支 + euonymus 灌木首例分支 = 簇场散列直接重建——stride 壳卡配对序判据不适用）', () => {
+  it('与 Low 壳卡逐位同源：aLeafRand 命中 Low 卡集时 aBend 根/尖逐位相等；未命中者必为命中卡的紧邻第二卡（双卡配对序；cedrus/metasequoia/juniperus/bungeana/kaizuka conifer 分支 + euonymus/pittosporum/hibiscus 灌木分支 = 簇场散列直接重建——stride 壳卡配对序判据不适用）', () => {
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
-      if (id === 'asset_tree_cedrus' || id === 'asset_tree_metasequoia' || id === 'asset_tree_juniperus' || id === 'asset_tree_bungeana' || id === 'asset_tree_kaizuka' || id === 'asset_shrub_euonymus' || id === 'asset_shrub_pittosporum') {
+      if (id === 'asset_tree_cedrus' || id === 'asset_tree_metasequoia' || id === 'asset_tree_juniperus' || id === 'asset_tree_bungeana' || id === 'asset_tree_kaizuka' || id === 'asset_shrub_euonymus' || id === 'asset_shrub_pittosporum' || id === 'asset_shrub_hibiscus') {
         // ── conifer 分支（T012.1 cedrus / T012.2 metasequoia / T012.3 juniperus /
-        // T012.4 bungeana / T012.6 kaizuka）+ T014.1 灌木族首例 euonymus / T014.2 第二例 pittosporum：Low = 隔簇抽取壳卡（cedrus stride 2 双卡、metasequoia
+        // T012.4 bungeana / T012.6 kaizuka）+ T014.1 灌木族首例 euonymus / T014.2 第二例 pittosporum / T014.5 第五例 hibiscus：Low = 隔簇抽取壳卡（cedrus stride 2 双卡、metasequoia
         // stride 3 单卡、juniperus stride 5 单卡、bungeana stride 5 单卡、kaizuka stride 5 单卡——簇量级
         // 900+/2500+/5000+/5000+/5000+ 的预算适配，kaizuka 与 juniperus/bungeana 同值；euonymus/pittosporum
-        // 隔 2 簇壳卡〔簇位 504/288 × 密度场抑制后入选簇级〕——Low 卡集 ⊂ 全簇表，
+        // 隔 2 簇壳卡〔簇位 504/288 × 密度场抑制后入选簇级〕；hibiscus 隔 2 簇叶壳
+        // 〔保留簇 ≈371 的密丛预算带适配〕+ default 花面壳卡人口〔花身份 Low 保留——
+        // Low 卡集 ⊂ 全簇表并含花域壳卡〕——Low 卡集 ⊂ 全簇表，
         //「未命中 = 双卡第二卡」配对序判据不成立；改簇场
         // 散列直接重建对账：每张 canopy 卡的 aLeafRand = 该卡簇心 shellCard 散列
         //（proxy 与各树种几何同常数同式）或其 derive-1 像（双卡第二卡），aBend 根/尖 =
@@ -379,7 +388,7 @@ describe('风相位属性契约', () => {
 // ── 冠形落几何（树种级差异可辨的 domain 级前替：几何级断言冠形参数差异落到输出）──
 
 describe('冠形（树种差异落到 canopy 几何）', () => {
-  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；30 树种形态比两两互异', () => {
+  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；31 树种形态比两两互异', () => {
     // juniperus（T012.3 Step 3c 实测出带记档）：canopy aspect 3.025 vs Mid 3.236 差
     // 0.2106 > 0.2——窄冠（狭圆柱 crownWidthRatio 0.28 → 2.5m 级冠宽 / 簇场包络半径
     // ≈1.29m）上 proxy 固定绝对余量（CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀）
@@ -435,7 +444,7 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
     expect(qualifying, '应有 Mid 形态比差 ≥0.2 的树种对（断言面非空）').toBeGreaterThanOrEqual(6);
     // 29 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T014.1 euonymus 圆丘
     // aspect ≈0.99——族内最扁端〔全冠贴地密生 vs 乔木塔状/卵圆谱〕，与既有 26 值分立）
-    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '30 树种 canopy 形态比应两两互异').toBe(30);
+    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '31 树种 canopy 形态比应两两互异').toBe(31);
   }, 600000);
 });
 
