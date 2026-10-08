@@ -419,7 +419,8 @@ describe('registerAssets', () => {
     // 第二例）同字典序插入 shrub_euonymus < shrub_pittosporum < signpost；T014.3 珊瑚树（灌木族
     // 第三成员——shrub 第三例）同字典序插入 shrub_pittosporum < shrub_viburnum < signpost；T014.4 南天竹（灌木族
     // 第四成员——shrub 第四例）同字典序插入 shrub_euonymus < shrub_nandina < shrub_pittosporum，追加注册在后；
-    // T014.5 木槿（灌木族第五成员——shrub 第五例）同字典序插入 shrub_euonymus < shrub_hibiscus < shrub_nandina
+    // T014.5 木槿（灌木族第五成员——shrub 第五例）同字典序插入 shrub_euonymus < shrub_hibiscus < shrub_nandina；
+    // T014.6 月季（灌木族第六成员——shrub 第六例）同字典序插入 shrub_pittosporum < shrub_rosa < shrub_viburnum
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -437,6 +438,7 @@ describe('registerAssets', () => {
       'asset_shrub_hibiscus', // T014.5 木槿（灌木族第五成员——shrub family 第五例·taxonomy 4→5：族内观花子域首例〔朵级腋生花卡 5–8cm 真比例直绘〕+ 落叶灌木首例 + 夏花轴灌木首例 + 菱形 3 裂新叶形〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_nandina', // T014.4 南天竹（灌木族第四成员——shrub family 第四例·taxonomy 3→4：cane 型直立窄幅丛生 + 复叶整叶卡族内首例 + autumn 红叶红果同窗卡〔presetSplitsGeometry〕+ 果卡线开线首例〔红果 Showy 经冬不落〕）
       'asset_shrub_pittosporum', // T014.2 海桐（灌木族第二成员——shrub family 第二例·taxonomy 1→2：多干丛生 + 灌木族首例观花常绿灌木〔blossom 花位置换 presetSplitsGeometry〕+ variegata 银边材质级变体卡）
+      'asset_shrub_rosa', // T014.6 月季（灌木族第六成员——shrub family 第六例·taxonomy 5→6：族内观花子域第二例〔朵级半重瓣花卡 4–5cm 真比例第二例 + 连续花期「月月红」〕+ 蔷薇科灌木首例 + 奇数羽状复叶族内第二例〔双卡 default 盛花 ∥ foliage 无花——卡序反转第二例 presetSplitsGeometry〕）
       'asset_shrub_viburnum', // T014.3 珊瑚树（灌木族第三成员——shrub family 第三例·taxonomy 2→3：多干丛生 + 荚蒾属首例 + 3–6m 大体量宽幅首例〔双卡 blossom = L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry〕+ 对生大叶对列卡同语言第二成员 + 果不建模〔Non-showy 权威〕）
       'asset_speedbump',
       'asset_trafficcone',

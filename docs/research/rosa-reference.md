@@ -4,7 +4,7 @@ Spec Version: 1.0
 Domain: plant
 Asset: shrub-rosa（`asset_shrub_rosa`，月季花 *Rosa chinensis* Jacq.）
 Updated: 2026-10-07
-状态：**待 D38 终审**
+状态：**D38 终审通过（零修正）**
 
 ## 消费摘要（Step 1–4 默认只读本节）
 
@@ -151,4 +151,4 @@ Bean's 分类学注记（2025 增补）：「R. chinensis is **essentially a rac
 
 ## 终审记录（一行）
 
-（待 D38 主代理终审）
+通过（零修正）——2026-10-07 主代理 D38 终审：13 硬锚独立重拉逐位一致（iplant/河师大/北京园林局三镜像 + FRPS/FOC 双志书 + NC State/Bean's 英文源）+ 连续开花四锚成立 + 皮刺密度全域无典型档/蔷薇果无 Showy 字段两关键发现复核；详细抽查过程归 T014.6 任务完成记录。

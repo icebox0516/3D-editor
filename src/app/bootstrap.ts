@@ -179,6 +179,12 @@ import type { NandinaHandle } from '../runtime/procedural/tree/nandina/nandinaSt
 // + 菱形裂叶新叶形；双卡 default/foliage——presetSplitsGeometry 结构级分源）
 import { createHibiscusHandle } from '../runtime/procedural/tree/hibiscus/hibiscusStage';
 import type { HibiscusHandle } from '../runtime/procedural/tree/hibiscus/hibiscusStage';
+// T014.6 DEV 出图面：月季（灌木族第六成员·shrub family 第六例：族内观花子域第二例
+// 〔朵级半重瓣花卡——4–5cm 真比例第二例〕+ 蔷薇科灌木首例 + 连续花期轴语义第二式
+// 「月月红」+ 奇数羽状复叶族内第二例；双卡 default/foliage 卡序反转第二例
+// ——presetSplitsGeometry 结构级分源）
+import { createRosaHandle } from '../runtime/procedural/tree/rosa/rosaStage';
+import type { RosaHandle } from '../runtime/procedural/tree/rosa/rosaStage';
 import { clearStyleNotifier, setStyleNotifier } from '../runtime/styles/engine';
 import type { StyleNotice } from '../runtime/styles/engine';
 import { SceneSerializer } from '../io/SceneSerializer';
@@ -596,6 +602,7 @@ declare global {
     __viburnum?: ViburnumHandle;
     __nandina?: NandinaHandle;
     __hibiscus?: HibiscusHandle;
+    __rosa?: RosaHandle;
     __tree3aPerf?: Tree3aPerfHandle;
   }
 }
@@ -1732,6 +1739,33 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
     });
     window.__hibiscus = hibiscus;
   }
+  // T014.6 DEV 出图面：window.__rosa（月季 slot-0 锚点丛直挂渲染场景——
+  // 灌木族第六成员·shrub family 第六例：**族内观花子域第二例**（朵级半重瓣
+  // 花卡〔花几朵集生枝梢 FRPS——4–5cm 真比例第二例 + 外轮 5 瓣 + 内轮错半
+  // 相位半重瓣定档 + 红主读向/粉/白稀/紫端四端点统计谱 + 外向微俯谱〕）+
+  // **蔷薇科灌木首例**（与 T013 花木族蔷薇科乔木跨族同科对位）+ **连续花期
+  // 轴语义第二式**（「月月红」4–9 月六个月长窗连续盛花统计态 vs 木槿朝开暮
+  // 落逐日更替）+ **奇数羽状复叶族内第二例**（一回 3–5 小叶粗档——互生复叶
+  // 列卡 nandina 先例承接）：独立 group 挂 scene 兄弟组不参与拾取；
+  // mount(preset) 双卡单丛〔几何随卡分源——default 连续盛花绿叶同放身份卡 /
+  // foliage 无花绿叶态——**卡序反转第二例**〕/ mountCards 双卡并排〔Step 4
+  // 双卡验收载体——同 seed 同骨架对照〕/ mountSlots 8 槽批量 / mountLevels
+  // 三档对照（**Low 双卡几何互异**——花面壳卡人口，hibiscus 同判第二例）/
+  // 风动 / freezeTime / 固定机位 view 系供视觉取证与档位生成验证〔灌木
+  // 1.5m 级——**机位 M8 回归第五例**（裁定 7：1.5m × 5.4 ≈ 8m 与 euonymus
+  // 同档）+ 视心 0.75 丛心中点口径（密丛整丛剪影——hibiscus 1.3 同判），
+  // 见 rosaStage 模块头「丛高参考」〕。实现全在 runtime/procedural/tree/
+  // rosa/rosaStage——组合根只装配，dispose 只摘自己的实例）。
+  let rosa: RosaHandle | null = null;
+  if (import.meta.env.DEV && renderer && typeof window !== 'undefined') {
+    rosa = createRosaHandle({
+      scene: renderer.scene,
+      camera: renderer.camera,
+      controls: renderer.controls,
+      time: renderer.uTime,
+    });
+    window.__rosa = rosa;
+  }
   // T009.7 性能验收 DEV 驱动面：window.__tree3aPerf（import.meta.env.DEV 守卫，生产零痕迹；
   // 无 Renderer（无头）不挂）。经产品放置路径（真实命令管线 → SceneSync → 实例化池）批量
   // 放置/清除夏栎 + 帧采样/资源计数/太阳阴影 A/B/固定机位——句柄只给数据，阈值/环境归
@@ -2140,6 +2174,11 @@ export function createEditor(canvas: HTMLCanvasElement | null, opts: CreateEdito
       if (hibiscus && typeof window !== 'undefined' && window.__hibiscus === hibiscus) {
         hibiscus.dispose();
         delete window.__hibiscus;
+      }
+      // T014.6 DEV 出图面成对拆除（同上：仅摘自己的丛与 window 槽）
+      if (rosa && typeof window !== 'undefined' && window.__rosa === rosa) {
+        rosa.dispose();
+        delete window.__rosa;
       }
       // T009.7 性能验收驱动面成对拆除（clear 自己的对象——经命令；仅摘自己的 window 槽）
       if (tree3aPerf && typeof window !== 'undefined' && window.__tree3aPerf === tree3aPerf) {

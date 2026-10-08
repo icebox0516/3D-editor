@@ -1,0 +1,156 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 1814,
+    "shadowBgExcluded": 4471,
+    "bbox": {
+      "minX": 750,
+      "minY": 353,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 0.9
+  },
+  "flowerPct": 24,
+  "flowerSplit": {
+    "redAxis": 3.7,
+    "brightWhite": 20.3
+  },
+  "greenPct": 9.2,
+  "branchPct": 66.8,
+  "greenMean": {
+    "rgb": [
+      78.8,
+      108.1,
+      90.8
+    ],
+    "gMinusR": 29.3,
+    "luma": 97.4
+  },
+  "flowerMean": {
+    "rgb": [
+      159.3,
+      155.7,
+      152.1
+    ],
+    "rMinusG": 3.6,
+    "blMinusR": -7.2,
+    "luma": 155.7
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#2f5a37",
+      "rgb": [
+        47,
+        90,
+        55
+      ],
+      "gMinusR": 43
+    },
+    "flowerRed": {
+      "hex": "#c03040",
+      "rgb": [
+        192,
+        48,
+        64
+      ],
+      "rMinusG": 144,
+      "mean": 101.3
+    },
+    "flowerPink": {
+      "hex": "#efa8b8",
+      "rgb": [
+        239,
+        168,
+        184
+      ],
+      "rMinusG": 71,
+      "mean": 197
+    },
+    "flowerWhite": {
+      "hex": "#f6f3ee",
+      "rgb": [
+        246,
+        243,
+        238
+      ],
+      "mean": 242.3
+    },
+    "flowerPurple": {
+      "hex": "#93487b",
+      "rgb": [
+        147,
+        72,
+        123
+      ],
+      "rMinusG": 75,
+      "mean": 114
+    },
+    "stamen": {
+      "hex": "#e6c34d",
+      "rgb": [
+        230,
+        195,
+        77
+      ],
+      "rMinusG": 35,
+      "mean": 167.3
+    },
+    "crownBlossom": {
+      "hex": "#a05855",
+      "rgb": [
+        160,
+        88,
+        85
+      ],
+      "rMinusG": 72,
+      "mean": 111
+    },
+    "crownFoliage": {
+      "hex": "#40704a",
+      "rgb": [
+        64,
+        112,
+        74
+      ],
+      "gMinusR": 48
+    },
+    "twig": {
+      "hex": "#8f4f5b",
+      "rgb": [
+        143,
+        79,
+        91
+      ],
+      "rMinusG": 64,
+      "mean": 104.3
+    },
+    "newLeaf": {
+      "hex": "#83414e",
+      "rgb": [
+        131,
+        65,
+        78
+      ],
+      "rMinusG": 66,
+      "mean": 91.3
+    },
+    "oldStem": {
+      "hex": "#7d6a5e",
+      "rgb": [
+        125,
+        106,
+        94
+      ],
+      "rMinusG": 19,
+      "mean": 108.3
+    }
+  },
+  "bands": {
+    "defaultFlower": [
+      0.25,
+      0.55
+    ]
+  }
+}
