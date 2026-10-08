@@ -1,7 +1,9 @@
 /**
  * tests/runtime/procedural/tree/nandinaStructure.test.ts —— 南天竹 cane 型丛生骨架
- * 结构真实性测试（T014.4 Step 3a，对称 euonymus/pittosporum/viburnum Structure
- * 组织——方法复制，数值锚为南天竹自己的 Step 3a 探针实测〔2026-10-06〕；**灌木族
+ * 结构真实性测试（T014.4 Step 3a；**T032 阶段二 Step B 迁移：族级断言走
+ * shrubFamilyHarness**——rng 六组合恒等 / 皮面三档 / 确定性 / 双卡互异守恒期望值
+ * 唯一源 = docs/procedural-assets/baselines/shrub-engineering-baseline.json；数值锚为
+ * 南天竹自己的 Step 3a 探针实测〔2026-10-06〕；**灌木族
  * 第四成员 + 定稿后第二纯消费成员 + 复叶语言族内首例 + 果卡线开线首例 + cane 型
  * 短链 2 级首例（levels 短链实例映射）+ autumn 双卡（族内首例 autumn id 卡——
  * T024 域承接）**的断言面）。
@@ -81,20 +83,31 @@ import {
   NANDINA_SLOT0_PROFILE,
 } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
 import type { NandinaCardPresetId } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
+import {
+  assertBarkTopologyAgainstBaseline,
+  assertBuildDeterminism,
+  assertDualCardAgainstBaseline,
+  assertRngLedgerAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const ASSET_ID = 'asset_shrub_nandina';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
-/** slot-0 rng 消费快照（Step 3a 探针实测，包裹闭包逐调用计数——任何条件跳过消费都
- *  违约；**三档 × 双卡六组合恒等**：档位只改发射、preset 只进消费后映射——模块头
- *  设计①②③；跨槽/跨 seed 随保留簇数变化（通透 roll 计数 = 候选数——家族机制） */
-const RNG_CALLS_LOCK = 4356;
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——rng 六组合恒等 /
+ *  皮面三档经 shrubFamilyHarness 消费，本文件族级数值零硬编码） */
+const shrubBaseline = loadShrubBaseline();
+/** slot-0 rng 消费恒等数值（Step 3a 探针实测入基线，包裹闭包逐调用计数——任何条件
+ *  跳过消费都违约；**三档 × 双卡六组合恒等**：档位只改发射、preset 只进消费后
+ *  映射——模块头设计①②③；跨槽/跨 seed 随保留簇数变化（通透 roll 计数 = 候选数——
+ *  家族机制） */
+const RNG_CALLS_LOCK = shrubBaseline.rngLedger.members.nandina!.rngConstantAcrossSixCombos;
 /** 皮拓扑面数三档快照（槽间/卡源间恒等——结构性保证；High = 基盖 36 + 基干 360 +
  *  L1 288 + L2 432；Mid = 36 + 216 + 240〔L2 不发射 + 隔 1 抽 1〕；Low = Mid 同值
  *  〔两级短链无再降级位：L2 本不发射，基干 + L1 极简管即 Low 骨架位〕） */
-const BARK_TRIS_HIGH = 1116;
-const BARK_TRIS_MID = 492;
-const BARK_TRIS_LOW = 492;
+const BARK_TRIS_HIGH = shrubBaseline.barkTopology.members.nandina!.high;
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.nandina!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.nandina!.low;
 /** slot-0 双卡分项快照（探针实测——密度场〔恒 natural〕存活映射 + autumn 果序
  *  末位路由；对账不变量：default 79 = autumn 75 + 4——果序 1:1 置换零减载守恒；
  *  **3c 裁定 A 两轮校准后复测**〔干姿收紧 → 簇位互杀加剧：37 保留簇 × 存活 79〕） */
@@ -122,15 +135,14 @@ const K_PER_CLUSTER = 3;
 /** 果序拱垂角设计带（度，自水平——果重压弯茎顶读向 P1/P4 双帧承重的工程带） */
 const FRUIT_DROOP_MIN = 25;
 const FRUIT_DROOP_MAX = 45;
-/** 8 槽涌现带（3c 裁定 A 两轮校准后探针实测 h 1.135–2.125 / w 1.217–1.646 /
- *  w-h 比 0.759–1.109——取整外沿锁；**涌现 w/h 记档带** = 两轮校准终值带〔仍越
- *  ≤0.85 目标的槽位差距记档归 Step 4——护栏两轮封顶〕） */
+/** 8 槽涌现带（3c 裁定 A 两轮校准后探针实测 h 1.135–2.125 / w 1.217–1.646——
+ *  取整外沿锁；**涌现 w/h 记档带** = 基线 whBand.members.nandina 记档带〔两轮校准
+ *  终值带——仍越 ≤0.85 目标的槽位差距记档归 Step 4——护栏两轮封顶〕） */
 const H_MIN = 1.13;
 const H_MAX = 2.13;
 const W_MIN = 1.21;
 const W_MAX = 1.65;
-const WH_MIN = 0.75;
-const WH_MAX = 1.11;
+const [WH_MIN, WH_MAX] = shrubBaseline.whBand.members.nandina!.band;
 
 const built: NandinaGeometryResult[] = [];
 
@@ -149,15 +161,24 @@ afterEach(() => {
   for (const { geometry } of built.splice(0)) geometry.dispose();
 });
 
-describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——测试锁）', () => {
-  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ autumn 双卡各锁）', () => {
+/** 确定性五属性表提取（冻结接口属性集——harness 确定性断言消费面） */
+function attrArraysOf(result: NandinaGeometryResult): Record<string, ArrayLike<number>> {
+  const g = result.geometry;
+  return {
+    position: g.getAttribute('position').array as ArrayLike<number>,
+    normal: g.getAttribute('normal').array as ArrayLike<number>,
+    uv: g.getAttribute('uv').array as ArrayLike<number>,
+    aLeafRand: g.getAttribute('aLeafRand').array as ArrayLike<number>,
+    aBend: g.getAttribute('aBend').array as ArrayLike<number>,
+  };
+}
+
+describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——测试锁；族级断言走 shrubFamilyHarness）', () => {
+  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ autumn 双卡各锁——harness 确定性断言）', () => {
     for (const preset of ['default', 'autumn'] as const) {
       const a = buildTracked(SEED0, NANDINA_SLOT0_PROFILE, preset);
       const b = buildTracked(SEED0, NANDINA_SLOT0_PROFILE, preset);
-      for (const attr of ['position', 'normal', 'uv', 'aLeafRand', 'aBend'] as const) {
-        expect(a.geometry.getAttribute(attr).array, `${preset} ${attr} 应逐位相等`).toEqual(b.geometry.getAttribute(attr).array);
-      }
-      expect(a.stats).toEqual(b.stats);
+      assertBuildDeterminism(`nandina/${preset}`, { attrArrays: attrArraysOf(a), stats: a.stats }, { attrArrays: attrArraysOf(b), stats: b.stats });
     }
   }, 30000);
 
@@ -169,7 +190,8 @@ describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——
     expect(a.stats).toEqual(b.stats);
   }, 30000);
 
-  it(`双卡 × 三档 rng 消费六组合恒等 ${RNG_CALLS_LOCK}（骨架/干/簇位生成不读 preset + 档位只改发射——真流包裹闭包逐调用计数，任何条件跳过消费都违约；黄金角方位公式/果位派生/拱垂角/壳卡身份为零 rng 确定性函数）`, () => {
+  it(`双卡 × 三档 rng 消费六组合恒等（基线单源 ${RNG_CALLS_LOCK}——骨架/干/簇位生成不读 preset + 档位只改发射；真流包裹闭包逐调用计数，任何条件跳过消费都违约；黄金角方位公式/果位派生/拱垂角/壳卡身份为零 rng 确定性函数）`, () => {
+    const rngCalls: Record<string, number> = {};
     for (const level of LEVELS) {
       for (const preset of ['default', 'autumn'] as const) {
         const stream = mulberry32(SEED0);
@@ -183,9 +205,10 @@ describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——
           level,
           preset,
         ).geometry.dispose();
-        expect(calls, `slot-0 ${level}/${preset} rng 消费应 = 快照（六组合同流）`).toBe(RNG_CALLS_LOCK);
+        rngCalls[`${level}/${preset}`] = calls;
       }
     }
+    assertRngLedgerAgainstBaseline('nandina', rngCalls);
   }, 60000);
 
   it(`FRUIT_PANICLE_CARD_W_MID 冻结导出 = 0.18625（序长 0.20–0.35 × 锥形轮廓比 0.55–0.75 的域界算术派生——3b 方案 A 横向归一分母单源，禁双写）`, () => {
@@ -368,6 +391,14 @@ describe('双卡骨架一致性与分源（D19.2 presetSplitsGeometry——defau
       '双卡总面应同值（果序 1:1 置换守恒 ⇒ 总面与 preset 无关的结构性保证）',
     ).toBe(a.stats.barkTriangles + a.stats.leafTriangles + a.stats.fruitTriangles);
     expect(d.geometry.getAttribute('position').array).not.toEqual(a.geometry.getAttribute('position').array);
+    // 双卡互异守恒族级断言（皮跨卡恒等 + 互异 + parity——基线单源）
+    assertDualCardAgainstBaseline('nandina', {
+      barkDefault: d.stats.barkTriangles,
+      barkAlt: a.stats.barkTriangles,
+      totalDefault: d.stats.barkTriangles + d.stats.leafTriangles,
+      totalAlt: a.stats.barkTriangles + a.stats.leafTriangles + a.stats.fruitTriangles,
+      positionsDiffer: true, // 上行 expect 已证互异（互异证据 → 族级守恒面）
+    });
   }, 30000);
 
   it(`通透账守恒：存活 = 候选 ${CARD_CANDIDATES} − 通道 ${CHANNEL_REJECTS} − 密度场 ${GRADIENT_REJECTS}（恒 natural 密度场——双卡共读；候选 = 保留簇 37 × K3）`, () => {
@@ -404,26 +435,23 @@ describe('双卡骨架一致性与分源（D19.2 presetSplitsGeometry——defau
   }, 30000);
 });
 
-describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——两级短链的 Low = Mid 派生 + 两卡种分项账）', () => {
-  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照 1116/492/492（槽间/卡源间恒等；Low = Mid——两级短链无再降级位）+ 皮面拓扑展开算术（基盖 6×6 + 基干 6×6×5×2 + L1 12×4×3×2 + L2 36×3×2×2）+ 组账守恒（组 0 = 纯皮、组 1 = (复叶 + 果序) × 2）', () => {
+describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——两级短链的 Low = Mid 派生 + 两卡种分项账；皮面三档数值经 harness 基线单源）', () => {
+  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照（基线单源——槽间/卡源间恒等；Low = Mid——两级短链无再降级位）+ 皮面拓扑展开算术（基盖 6×6 + 基干 6×6×5×2 + L1 12×4×3×2 + L2 36×3×2×2）+ 组账守恒（组 0 = 纯皮、组 1 = (复叶 + 果序) × 2）', () => {
     const p = NANDINA_SLOT0_PROFILE;
     const derived =
       p.basalStemCount * p.stems.radial +
       p.basalStemCount * p.stems.radial * p.stems.segs * 2 +
       12 * p.levels[0]!.radial * p.levels[0]!.segs * 2 +
       36 * p.levels[1]!.radial * p.levels[1]!.segs * 2;
-    expect(derived, '皮面拓扑展开算术应 = 1116（profile 结构计数的派生复算——笔误拦截）').toBe(BARK_TRIS_HIGH);
-    for (const [level, bark] of [
-      ['high', BARK_TRIS_HIGH],
-      ['mid', BARK_TRIS_MID],
-      ['low', BARK_TRIS_LOW],
-    ] as const) {
+    expect(derived, '皮面拓扑展开算术应 = 基线皮面快照（profile 结构计数的派生复算——笔误拦截）').toBe(BARK_TRIS_HIGH);
+    const barkByLevel = { high: 0, mid: 0, low: 0 } as Record<ProceduralLevel, number>;
+    for (const level of LEVELS) {
       for (const preset of ['default', 'autumn'] as const) {
         const r = buildTracked(SEED0, NANDINA_SLOT0_PROFILE, preset, level);
         expect(r.geometry.groups, `${level}/${preset} 应恰 2 组（D15 免组膨胀）`).toHaveLength(2);
         expect(r.geometry.groups[0]!.materialIndex).toBe(0);
         expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-        expect(r.stats.barkTriangles, `${level}/${preset} 皮面应 = 快照 ${bark}`).toBe(bark);
+        if (preset === 'default') barkByLevel[level] = r.stats.barkTriangles;
         expect(r.geometry.groups[0]!.count / 3, `${level}/${preset} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
         expect(
           r.geometry.groups[1]!.count / 3,
@@ -431,6 +459,7 @@ describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——两
         ).toBe((r.stats.leafCards + r.stats.fruitCards) * 2);
       }
     }
+    assertBarkTopologyAgainstBaseline('nandina', barkByLevel);
   }, 60000);
 });
 
@@ -659,7 +688,8 @@ describe('贴地契约、体量带与参数面（8 槽 × 双卡实测带对账�
     }
   }, 60000);
 
-  it(`8 槽 High 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}]（消费主档 1–2m 涌现读数：slot-4 ≈1.14 小体量端 / slot-3 偏丛主干 ≈2.13〔rank×1.50——种锚 1–3m 域内个体读向记档〕）；**涌现 w/h ⊂ [${WH_MIN}, ${WH_MAX}] 记档带**（3c 裁定 A 两轮校准终值带——卡上倾内收 + 大卡外伸 cap 0.11 + 干姿收紧共构；slot-0 锚 0.98 及 slot-1/2/4/7 仍越 ≤0.85 目标的差距记档归 Step 4 主代理裁定〔校准护栏两轮封顶〕——nandinaGeometry 模块头涌现宽物理轴记档）；slot-0 锚涌现 ⊂ 锚 1.4 ±10%`, () => {
+  it(`8 槽 High 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}]（消费主档 1–2m 涌现读数：slot-4 ≈1.14 小体量端 / slot-3 偏丛主干 ≈2.13〔rank×1.50——种锚 1–3m 域内个体读向记档〕）；**涌现 w/h ⊂ [${WH_MIN}, ${WH_MAX}] 记档带**（基线单源——3c 裁定 A 两轮校准终值带；slot-0 锚 0.98 及 slot-1/2/4/7 仍越 ≤0.85 目标的差距记档归 Step 4 主代理裁定〔校准护栏两轮封顶〕——nandinaGeometry 模块头涌现宽物理轴记档）；slot-0 锚涌现 ⊂ 锚 1.4 ±10%；皮拓扑跨槽恒等（harness 族级断言——基线单源）`, () => {
+    const barkHighBySlot: number[] = [];
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'autumn'] as const) {
         const r = buildTracked(
@@ -677,9 +707,11 @@ describe('贴地契约、体量带与参数面（8 槽 × 双卡实测带对账�
         expect(w).toBeLessThanOrEqual(W_MAX);
         expect(w / h, `slot-${slot} ${preset} 涌现 w/h 应 ⊂ 记档带 [${WH_MIN}, ${WH_MAX}]（大卡外伸主导——3c 收敛杠杆记档非硬身份带）`).toBeGreaterThanOrEqual(WH_MIN);
         expect(w / h).toBeLessThanOrEqual(WH_MAX);
-        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 1116（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 ${BARK_TRIS_HIGH}（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        if (preset === 'default') barkHighBySlot.push(r.stats.barkTriangles);
       }
     }
+    assertBarkTopologyAgainstBaseline('nandina', { high: BARK_TRIS_HIGH, mid: BARK_TRIS_MID, low: BARK_TRIS_LOW }, barkHighBySlot);
     const anchor = buildTracked(SEED0);
     anchor.geometry.computeBoundingBox();
     const h0 = anchor.geometry.boundingBox!.max.y - anchor.geometry.boundingBox!.min.y;

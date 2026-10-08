@@ -4,8 +4,8 @@
 
 ## Current
 
-- [ ] T032 流程评审二轮：资产生产体系优化（**立项 2026-10-08——用户 grill-me 六裁定全按推荐；阶段一〔文档面〕done 同会话，阶段二/三〔代码面〕插 014.7 前执行〔D49 一次性插队授权〕，阶段四随 014.7 验证**；决策锚 D48 收口记录单源 / D49 轻轨基建推广与代码复制收敛）→ [tasks/032-process-review-2.md](tasks/032-process-review-2.md)
-- [ ] T014 灌木族生产任务集合（**立项 2026-10-01；执行中——六成员 done（014.1–014.6）；用户定时任务指令 D35 串行授权连续执行；下一成员 014.7 杜鹃前置 = T032 阶段二+三（2026-10-08 用户授权插队一次）**；规划 12 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+- [ ] T032 流程评审二轮：资产生产体系优化（**立项 2026-10-08——用户 grill-me 六裁定全按推荐；阶段一〔文档面〕done 同会话；阶段二〔代码面 A：shared/ 几何工具四模块 33 文件收敛 + thinStations 分叉收敛 + shrubFamilyHarness + 六成员测试迁移〕done 2026-10-08；阶段三〔注册面单源化〕插 014.7 前执行〔D49 一次性插队授权〕，阶段四随 014.7 验证**；决策锚 D48 收口记录单源 / D49 轻轨基建推广与代码复制收敛）→ [tasks/032-process-review-2.md](tasks/032-process-review-2.md)
+- [ ] T014 灌木族生产任务集合（**立项 2026-10-01；执行中——六成员 done（014.1–014.6）；用户定时任务指令 D35 串行授权连续执行；下一成员 014.7 杜鹃前置 = T032 阶段三（阶段二 ✅ 2026-10-08——shrubFamilyHarness 就位，014.7 起走轻轨）**；规划 12 成员 + 族门见 epic 表）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
   - [x] T014.1 冬青卫矛全链（done 2026-10-05：族首例——ShrubShapeProfile 契约草案 D37.2 + 多干丛发射骨架身份轴首证 + 双形 presetSplitsGeometry〔default 自然圆丛 ∥ clipped 修剪几何球〕+ 对生叶序跨科第四例 + 倒卵钝圆先端 SDF 库内首例 + 金边/银边缘带变体卡 + 皮语言不立号首例 + taxonomy shrub 0→1 + M8 族级机位档候选；**跨会话中断 → 恢复轮发现叶卡渲染不可见灾难缺陷〔叶卡 uv 契约违约 + SDF 绝对投影无折叠 + 密度三旋钮 18.6%→55.1%〕双专业代理并行修复 + Step 4 全判 PASS**；文档回写四件〔tree.md shrub 列 / lod-spec §5.2 灌木行 / taxonomy §4 行 / precedents/shrub.md 首建〕+ w/h 灌木族工程带首定义 [0.74,1.22]；三门槛 352 文件 6264 全绿）→ [tasks/014.1-euonymus.md](tasks/014.1-euonymus.md)
   - [x] T014.2 海桐全链（done 2026-10-05：**契约转正例**——ShrubShapeProfile 草案→定稿 51/51 零字段增删 + 两 doc 泛化〔D37.2，conifer T012.2 同构〕+ 假轮生聚顶**轮盘簇卡第二卡式**（挂点律差分承重——四源 + sympodial 机理）+ **花身份反转首例**（Showy 白→乳黄顶生伞形 blossom 双卡 cerasifera 型第六例 + 同簇转色双色场新读向）+ 倒卵微凹先端 SDF 差分位 + variegata 银边 + 注册面 shrub 1→2；Step 4 对照组仲裁第四战 PASS〔单帧伪缺陷三路推翻〕；两轮配额中断恢复；三门槛 358/6403 全绿）→ [tasks/014.2-pittosporum.md](tasks/014.2-pittosporum.md)
   - [x] T014.3 珊瑚树全链（done 2026-10-06：**契约定稿后首个纯消费成员**——51/51 第三例验证零 D31.2 + FRPS 点名城市绿篱种〔awabuki 档主消费——D38 终审锚句归属确认〕+ 对列卡同语言第二成员三差分位〔kaizuka 判据族内首例：挂点律成立 + 短尖钝头先端谱系第三位〕+ **圆锥序卡第二消费者跨族**〔lagerstroemia 同型——宽塔锥形比 + 7mm 朵级统计表达 + 白→黄白 age 场梯度源序内 tl + 全孕性无边花〕+ 常绿成叶同域零键控第三例 + 果 Non-showy 不建模〔果卡线第四数据点不支持开线〕+ 体量 3–6m 大灌木首例〔M8/M25 双档分化 + w/h 宽幅 ≥1 首例 + slot-1 越带回调第三例〕+ M25 单帧伪缺陷三路证伪第二例 + blossom 白点层带第二实测点 41.4%；两卡 default+blossom〔clipped 球形机制不匹配高绿篱墙记档归族门〕；跨资产发现 pittosporum 朵级公式缺陷归族门；三门槛 363/6541 全绿）→ [tasks/014.3-viburnum.md](tasks/014.3-viburnum.md)
@@ -113,7 +113,7 @@
 
 > Next 仅表示已排入路线图的后续任务，不代表执行顺序；实际启动顺序由任务文件中的依赖、当前项目状态及有效架构裁定决定（D31.8）。
 
-- [ ] T014 灌木族（**立项 2026-10-01；执行中移 Current**——候选池 §4 观花灌木 8 + §5 绿篱造型 9；「大叶黄杨」钉死 *Euonymus japonicus* / 红叶石楠须补园艺来源；Workflow/契约双判定已收口〔tree workflow Family 参数位 shrub 列 + ShrubShapeProfile 定稿〕；下一成员 014.7 杜鹃按 epic 表序——**前置 = T032 阶段二+三〔2026-10-08 插队授权〕**）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
+- [ ] T014 灌木族（**立项 2026-10-01；执行中移 Current**——候选池 §4 观花灌木 8 + §5 绿篱造型 9；「大叶黄杨」钉死 *Euonymus japonicus* / 红叶石楠须补园艺来源；Workflow/契约双判定已收口〔tree workflow Family 参数位 shrub 列 + ShrubShapeProfile 定稿〕；下一成员 014.7 杜鹃按 epic 表序——**前置 = T032 阶段三〔阶段二 ✅ 2026-10-08；插队授权 D49；shrub 族级基建已回补〕**）→ [tasks/014-shrubs.md](tasks/014-shrubs.md)
 - [ ] T015 地被/草本族（**立项 2026-10-01**：池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；**首成员书已立 [015.1 鸢尾](tasks/015.1-iris.md)**〔前置 = 013.1 花卡收口〕，规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T019 颜色管线（Tone Mapping 应急出口 / ACES 素材指针——D29.3 / D39 语义保留；占位行 2026-09-23 补登，D41 会话核实此前未同步）【占位】
 - [ ] T003 收官路径（冻结 2026-09-17；剩余 003.3 验收续走 / 003.5 / 003.6 / 设施返工）→ [tasks/003-scatter-styles.md](tasks/003-scatter-styles.md)

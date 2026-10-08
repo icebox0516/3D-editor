@@ -1,9 +1,11 @@
 /**
  * tests/runtime/procedural/tree/rosaStructure.test.ts —— 月季多干直立圆整密丛
- * 骨架结构真实性测试（T014.6 Step 2 + 3a〔中断恢复重验后补写〕，对称
- * euonymus/pittosporum/viburnum/nandina/hibiscus Structure 组织——方法复制，
- * 数值锚为月季自己的 Step 3a 探针实测〔2026-10-07，一轮探针回调后；中断恢复
- * 重验复测同值 2026-10〕；**灌木族第六成员 + 族内观花子域第二例 + 蔷薇科灌木
+ * 骨架结构真实性测试（T014.6 Step 2 + 3a〔中断恢复重验后补写〕；**T032 阶段二
+ * Step B 迁移：族级断言走 shrubFamilyHarness**——rng 六组合恒等 / 皮面三档 /
+ * 确定性 / 双卡互异守恒期望值唯一源 =
+ * docs/procedural-assets/baselines/shrub-engineering-baseline.json；数值锚为月季
+ * 自己的 Step 3a 探针实测〔2026-10-07，一轮探针回调后；中断恢复重验复测同值
+ * 2026-10〕；**灌木族第六成员 + 族内观花子域第二例 + 蔷薇科灌木
  * 首例 + 连续花期轴首例「月月红」+ 落叶第二例 + 定稿后第四纯消费成员 + 复叶
  * 整叶卡〔nandina 先例承接——族内复叶第二例〕+ 枝梢集生簇朵级花卡〔hibiscus
  * 朵级谱的集生簇改写〕+ 双卡 default 盛花 ∥ foliage 无花（**卡序反转第二例**
@@ -88,21 +90,31 @@ import {
   ROSA_SLOT0_PROFILE,
 } from '../../../../src/runtime/procedural/tree/rosa/rosaShapeProfile';
 import type { RosaCardPresetId } from '../../../../src/runtime/procedural/tree/rosa/rosaShapeProfile';
+import {
+  assertBarkTopologyAgainstBaseline,
+  assertBuildDeterminism,
+  assertDualCardAgainstBaseline,
+  assertRngLedgerAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const ASSET_ID = 'asset_shrub_rosa';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
-/** slot-0 rng 消费快照（Step 3a 探针实测 2026-10-07〔中断恢复重验复测同值〕，
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——rng 六组合恒等 /
+ *  皮面三档经 shrubFamilyHarness 消费，本文件族级数值零硬编码） */
+const shrubBaseline = loadShrubBaseline();
+/** slot-0 rng 消费恒等数值（Step 3a 探针实测入基线〔中断恢复重验复测同值〕，
  *  包裹闭包逐调用计数——任何条件跳过消费都违约；**三档 × 双卡六组合恒等**：
  *  档位只改发射、preset 只进消费后映射——模块头设计①②③；跨槽/跨 seed 随保留
  *  簇数变化（通透 roll 计数 = 候选数——家族机制） */
-const RNG_CALLS_LOCK = 24198;
+const RNG_CALLS_LOCK = shrubBaseline.rngLedger.members.rosa!.rngConstantAcrossSixCombos;
 /** 皮拓扑面数三档快照（槽间/卡源间恒等——结构性保证；High = 基盖 30 + 基干 300
  *  + L1 400 + L2 480 + L3 480 + L4 960；Mid = 30 + 180 + 200 + 320〔L3/L4 不
  *  发射 + 隔 1 抽 1〕；Low = 30 + 180 + 200〔基干 + L1 极简管〕） */
-const BARK_TRIS_HIGH = 2650;
-const BARK_TRIS_MID = 730;
-const BARK_TRIS_LOW = 410;
+const BARK_TRIS_HIGH = shrubBaseline.barkTopology.members.rosa!.high;
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.rosa!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.rosa!.low;
 /** slot-0 双卡分项快照（探针实测——密度场〔恒 natural〕存活映射 + default L4
  *  顶位簇候选末 n 位路由；对账不变量：foliage 1515 = default 1326 + 189——花卡
  *  1:1 置换零减载守恒） */
@@ -132,16 +144,15 @@ const K_PER_CLUSTER = 7;
  *  P1 nodding 互证读向的工程带，posHash 零 rng 派生） */
 const FLOWER_NOD_MIN = 8;
 const FLOWER_NOD_MAX = 35;
-/** 8 槽涌现带（探针实测 h 1.049–1.882 / w 1.005–1.828 / w-h 比 0.835–1.274
- *  ——取整外沿锁；**涌现 w/h 记档带**：slot-2 涌现 1.274 微越族工程带上界
- *  1.22 槽级记档归族门〔裁定 7〕，envelopeWidthRatio 仅密度场参考系（五先例
- *  同型记档），端点槽涌现极值归 Step 4 判读） */
+/** 8 槽涌现带（探针实测 h 1.049–1.882 / w 1.005–1.828——取整外沿锁；
+ *  **涌现 w/h 记档带** = 基线 whBand.members.rosa 记档带：slot-2 涌现 1.274
+ *  微越族工程带上界 1.22 槽级记档归族门〔裁定 7〕，envelopeWidthRatio 仅密度场
+ *  参考系（五先例同型记档），端点槽涌现极值归 Step 4 判读） */
 const H_MIN = 1.04;
 const H_MAX = 1.9;
 const W_MIN = 1.0;
 const W_MAX = 1.85;
-const WH_MIN = 0.83;
-const WH_MAX = 1.28;
+const [WH_MIN, WH_MAX] = shrubBaseline.whBand.members.rosa!.band;
 /** 8 槽 High 花卡人口带（实测 122–189——连续盛花满树统计态取整外沿） */
 const FLOWER_POP_MIN = 122;
 const FLOWER_POP_MAX = 189;
@@ -163,15 +174,24 @@ afterEach(() => {
   for (const { geometry } of built.splice(0)) geometry.dispose();
 });
 
-describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——测试锁；卡序反转第二例）', () => {
-  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ foliage 双卡各锁）', () => {
+/** 确定性五属性表提取（冻结接口属性集——harness 确定性断言消费面） */
+function attrArraysOf(result: RosaGeometryResult): Record<string, ArrayLike<number>> {
+  const g = result.geometry;
+  return {
+    position: g.getAttribute('position').array as ArrayLike<number>,
+    normal: g.getAttribute('normal').array as ArrayLike<number>,
+    uv: g.getAttribute('uv').array as ArrayLike<number>,
+    aLeafRand: g.getAttribute('aLeafRand').array as ArrayLike<number>,
+    aBend: g.getAttribute('aBend').array as ArrayLike<number>,
+  };
+}
+
+describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——测试锁；卡序反转第二例；族级断言走 shrubFamilyHarness）', () => {
+  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ foliage 双卡各锁——harness 确定性断言）', () => {
     for (const preset of ['default', 'foliage'] as const) {
       const a = buildTracked(SEED0, ROSA_SLOT0_PROFILE, preset);
       const b = buildTracked(SEED0, ROSA_SLOT0_PROFILE, preset);
-      for (const attr of ['position', 'normal', 'uv', 'aLeafRand', 'aBend'] as const) {
-        expect(a.geometry.getAttribute(attr).array, `${preset} ${attr} 应逐位相等`).toEqual(b.geometry.getAttribute(attr).array);
-      }
-      expect(a.stats).toEqual(b.stats);
+      assertBuildDeterminism(`rosa/${preset}`, { attrArrays: attrArraysOf(a), stats: a.stats }, { attrArrays: attrArraysOf(b), stats: b.stats });
     }
   }, 30000);
 
@@ -183,7 +203,8 @@ describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——
     expect(a.stats).toEqual(b.stats);
   }, 30000);
 
-  it(`双卡 × 三档 rng 消费六组合恒等 ${RNG_CALLS_LOCK}（骨架/干/簇位/复叶位/花位候选生成不读 preset + 档位只改发射——真流包裹闭包逐调用计数，任何条件跳过消费都违约；黄金角方位公式/集生簇人口/朵位环方位/俯角谱为零 rng 确定性函数——卡序反转第二例的 rng 侧锁）`, () => {
+  it(`双卡 × 三档 rng 消费六组合恒等（基线单源 ${RNG_CALLS_LOCK}——骨架/干/簇位/复叶位/花位候选生成不读 preset + 档位只改发射；真流包裹闭包逐调用计数，任何条件跳过消费都违约；黄金角方位公式/集生簇人口/朵位环方位/俯角谱为零 rng 确定性函数——卡序反转第二例的 rng 侧锁）`, () => {
+    const rngCalls: Record<string, number> = {};
     for (const level of LEVELS) {
       for (const preset of ['default', 'foliage'] as const) {
         const stream = mulberry32(SEED0);
@@ -197,9 +218,10 @@ describe('确定性与双卡 rng 恒等（profile 模块头设计①②③——
           level,
           preset,
         ).geometry.dispose();
-        expect(calls, `slot-0 ${level}/${preset} rng 消费应 = 快照（六组合同流）`).toBe(RNG_CALLS_LOCK);
+        rngCalls[`${level}/${preset}`] = calls;
       }
     }
+    assertRngLedgerAgainstBaseline('rosa', rngCalls);
   }, 60000);
 
   it(`ROSA_FLOWER_CARD_W_MID 冻结导出 = 0.045（花卡宽域 0.04–0.05 单域直取中值——3b 方案 A 横向归一分母单源，禁双写）`, () => {
@@ -385,6 +407,14 @@ describe('双卡骨架一致性与分源（D19.2 presetSplitsGeometry——defau
       '双卡总面应同值（花卡 1:1 置换守恒 ⇒ 总面与 preset 无关的结构性保证）',
     ).toBe(f.stats.barkTriangles + f.stats.leafTriangles);
     expect(d.geometry.getAttribute('position').array).not.toEqual(f.geometry.getAttribute('position').array);
+    // 双卡互异守恒族级断言（皮跨卡恒等 + 互异 + parity——基线单源）
+    assertDualCardAgainstBaseline('rosa', {
+      barkDefault: d.stats.barkTriangles,
+      barkAlt: f.stats.barkTriangles,
+      totalDefault: d.stats.barkTriangles + d.stats.leafTriangles + d.stats.flowerTriangles,
+      totalAlt: f.stats.barkTriangles + f.stats.leafTriangles,
+      positionsDiffer: true, // 上行 expect 已证互异（互异证据 → 族级守恒面）
+    });
   }, 30000);
 
   it(`通透账守恒：存活 = 候选 ${CARD_CANDIDATES} − 通道 ${CHANNEL_REJECTS} − 密度场 ${GRADIENT_REJECTS}（恒 natural 密度场——双卡共读；候选 = 保留簇 280 × K7）`, () => {
@@ -421,8 +451,8 @@ describe('双卡骨架一致性与分源（D19.2 presetSplitsGeometry——defau
   }, 30000);
 });
 
-describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——4 级链的 Mid/Low 两级降位 + 两卡种分项账）', () => {
-  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照 2650/730/410（槽间/卡源间恒等）+ 皮面拓扑展开算术（基盖 5×6 + 基干 5×6×5×2 + L1 10×5×4×2 + L2 20×4×3×2 + L3 40×3×2×2 + L4 80×3×2×2）+ 组账守恒（组 0 = 纯皮、组 1 = (复叶 + 花) × 2）', () => {
+describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——4 级链的 Mid/Low 两级降位 + 两卡种分项账；皮面三档数值经 harness 基线单源）', () => {
+  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照（基线单源——槽间/卡源间恒等）+ 皮面拓扑展开算术（基盖 5×6 + 基干 5×6×5×2 + L1 10×5×4×2 + L2 20×4×3×2 + L3 40×3×2×2 + L4 80×3×2×2）+ 组账守恒（组 0 = 纯皮、组 1 = (复叶 + 花) × 2）', () => {
     const p = ROSA_SLOT0_PROFILE;
     const derived =
       p.basalStemCount * p.stems.radial +
@@ -431,18 +461,15 @@ describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——4 �
       20 * p.levels[1]!.radial * p.levels[1]!.segs * 2 +
       40 * p.levels[2]!.radial * p.levels[2]!.segs * 2 +
       80 * p.levels[3]!.radial * p.levels[3]!.segs * 2;
-    expect(derived, '皮面拓扑展开算术应 = 2650（profile 结构计数的派生复算——笔误拦截）').toBe(BARK_TRIS_HIGH);
-    for (const [level, bark] of [
-      ['high', BARK_TRIS_HIGH],
-      ['mid', BARK_TRIS_MID],
-      ['low', BARK_TRIS_LOW],
-    ] as const) {
+    expect(derived, '皮面拓扑展开算术应 = 基线皮面快照（profile 结构计数的派生复算——笔误拦截）').toBe(BARK_TRIS_HIGH);
+    const barkByLevel = { high: 0, mid: 0, low: 0 } as Record<ProceduralLevel, number>;
+    for (const level of LEVELS) {
       for (const preset of ['default', 'foliage'] as const) {
         const r = buildTracked(SEED0, ROSA_SLOT0_PROFILE, preset, level);
         expect(r.geometry.groups, `${level}/${preset} 应恰 2 组（D15 免组膨胀）`).toHaveLength(2);
         expect(r.geometry.groups[0]!.materialIndex).toBe(0);
         expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-        expect(r.stats.barkTriangles, `${level}/${preset} 皮面应 = 快照 ${bark}`).toBe(bark);
+        if (preset === 'default') barkByLevel[level] = r.stats.barkTriangles;
         expect(r.geometry.groups[0]!.count / 3, `${level}/${preset} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
         expect(
           r.geometry.groups[1]!.count / 3,
@@ -450,6 +477,7 @@ describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——4 �
         ).toBe((r.stats.leafCards + r.stats.flowerCards) * 2);
       }
     }
+    assertBarkTopologyAgainstBaseline('rosa', barkByLevel);
   }, 60000);
 });
 
@@ -684,7 +712,8 @@ describe('贴地契约、体量带与参数面（8 槽 × 双卡实测带对账�
     }
   }, 60000);
 
-  it(`8 槽 High 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}]（消费主档 1.0–2.0m 涌现读数）；**涌现 w/h ⊂ [${WH_MIN}, ${WH_MAX}] 记档带**（slot-2 涌现 1.274 微越族工程带上界 1.22 槽级记档归族门〔裁定 7〕——envelopeWidthRatio 仅密度场参考系，五先例同型：干姿 + 枝级外拱 + 小卡外伸共构；vs 配置面裁定谱带锁 [0.90, 1.25] 的 ShapeSlots 分件）；slot-0 锚涌现 ⊂ 锚 1.5 ±10%`, () => {
+  it(`8 槽 High 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}]（消费主档 1.0–2.0m 涌现读数）；**涌现 w/h ⊂ [${WH_MIN}, ${WH_MAX}] 记档带**（基线单源——slot-2 涌现 1.274 微越族工程带上界 1.22 槽级记档归族门〔裁定 7〕——envelopeWidthRatio 仅密度场参考系，五先例同型：干姿 + 枝级外拱 + 小卡外伸共构；vs 配置面裁定谱带锁 [0.90, 1.25] 的 ShapeSlots 分件）；slot-0 锚涌现 ⊂ 锚 1.5 ±10%；皮拓扑跨槽恒等（harness 族级断言——基线单源）`, () => {
+    const barkHighBySlot: number[] = [];
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'foliage'] as const) {
         const r = buildTracked(
@@ -702,9 +731,11 @@ describe('贴地契约、体量带与参数面（8 槽 × 双卡实测带对账�
         expect(w).toBeLessThanOrEqual(W_MAX);
         expect(w / h, `slot-${slot} ${preset} 涌现 w/h 应 ⊂ 记档带 [${WH_MIN}, ${WH_MAX}]（干姿 + 枝级外拱 + 小卡外伸共构——非硬身份带）`).toBeGreaterThanOrEqual(WH_MIN);
         expect(w / h).toBeLessThanOrEqual(WH_MAX);
-        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 2650（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 ${BARK_TRIS_HIGH}（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        if (preset === 'default') barkHighBySlot.push(r.stats.barkTriangles);
       }
     }
+    assertBarkTopologyAgainstBaseline('rosa', { high: BARK_TRIS_HIGH, mid: BARK_TRIS_MID, low: BARK_TRIS_LOW }, barkHighBySlot);
     // slot-2 微越记档锁（实测值锁定——w/h 第六数据点宽端谱补全）
     const s2 = buildTracked(morphSeedOf(ASSET_ID, 2), ROSA_SHAPE_PROFILES[2]!);
     s2.geometry.computeBoundingBox();

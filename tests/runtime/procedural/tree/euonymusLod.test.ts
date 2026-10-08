@@ -1,9 +1,11 @@
 /**
  * tests/runtime/procedural/tree/euonymusLod.test.ts —— 冬青卫矛 LOD 三档几何不变量
- * 测试（T014.1 Step 3a，对称 osmanthusLod/yedoensisLod 组织——方法复制；快照数为
- * 冬青卫矛自己的实测锚〔**2026-10-05 3a 修复轮复测**——uv 契约改写 + 密度修复（簇
- * 抑制/通道/keep 三旋钮）后全表重锚，规范种子 morphSeedOf；48 组合全表面数表承接进
- * 本文件〕；**双包络 × 三档 = 6 组合横扫 + Mid 卡掩码 j%2<1（12 选 6——密度修复轮
+ * 测试（T014.1 Step 3a；**T032 阶段二 Step B 迁移：族级断言走 shrubFamilyHarness**
+ * ——总面全表锁 / 预算带 / w-h 族带 / 档间容差 / 皮面三档期望值唯一源 =
+ * docs/procedural-assets/baselines/shrub-engineering-baseline.json，本文件零硬编码族级数值；
+ * 快照历史锚〔**2026-10-05 3a 修复轮复测**——uv 契约改写 + 密度修复（簇
+ * 抑制/通道/keep 三级插桩定档）后全表重锚，规范种子 morphSeedOf〕随迁移入基线；
+ * **双包络 × 三档 = 6 组合横扫 + Mid 卡掩码 j%2<1（12 选 6——密度修复轮
  * 回归族内乔木 Mid 子集语义）+ Low 隔 2 簇壳卡（504 位量级的灌木预算适配）+ clipped
  * 贴面语义跨档延续 = 本资产口径**）。
  *
@@ -58,52 +60,29 @@ import { EUONYMUS_SHAPE_PROFILES, EUONYMUS_ENVELOPE_PRESETS } from '../../../../
 import { build as buildAsset, meta as assetMeta } from '../../../../src/runtime/procedural/assets/asset_shrub_euonymus.asset';
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
 import { createGeometryTracker, leafCardXZ, spanOf } from '../../../support/procedural-tree/geometryHarness';
+import {
+  assertPresetsAgainstBaseline,
+  assertSpanContinuityAgainstBaseline,
+  assertSweepComboHealth,
+  assertTriSweepAgainstBaseline,
+  assertWhBandAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
+import type { ShrubTotalsMap } from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
 const ASSET_ID = 'asset_shrub_euonymus';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
-/** High slot-0 皮面 / 总面快照（皮拓扑恒等不动——euonymusStructure 同款锁；rng 六组合
- *  恒等 53902 锁在该分件，本件不重复计数循环） */
-const BARK_TRIS_LOCK = 3710;
-const TOTAL_HIGH_DEFAULT = 10370;
-/** Mid/Low slot-0 皮面（发射计划派生账：Mid = 基盖 42 + 基干 168 + L1 280 + L2 448 +
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——本文件族级数值零硬编码：
+ *  总面全表锁 / 预算带 / w-h 族带 / 档间容差 / 皮面三档全部经 shrubFamilyHarness 消费；
+ *  rng 六组合恒等锁在 euonymusStructure 分件〔亦经基线单源〕，本件不重复计数循环） */
+const shrubBaseline = loadShrubBaseline();
+/** slot-0 皮面三档（发射计划派生账：Mid = 基盖 42 + 基干 168 + L1 280 + L2 448 +
  *  L3 448〔L4 不发射〕；Low = 基盖 42 + 基干 168 + L1 280——lodPlanFor 模块头对账） */
-const BARK_TRIS_MID = 1386;
-const BARK_TRIS_LOW = 490;
-/** 档间 bbox 容差（探针实测带 + 余量：Mid 与 High 两位小数逐位同值〔卡组逐位相同 +
- *  皮极值站点档间同保〕；Low |Δh| 实测 ≤ 0.03 / |Δw| 实测 ≤ 0.16——壳卡半幅吞并簇
- *  半径 + 常态伸出域的收缩读向） */
-const SPAN_TOL_MID = 0.05;
-const SPAN_TOL_LOW_H = 0.1;
-const SPAN_TOL_LOW_W = 0.2;
-/** High w/h 实测带（8 槽 × 双包络 0.75–1.21——**灌木族工程带首定义 = 本带**〔2026-10-05
- *  主代理裁定〕：两端为 slot-3 偏丛 / slot-2 宽扁槽设计位——乔木圆丘带 [0.85, 1.15] 不
- *  约束灌木冠形差异轴〔013.7 乔木 Mid/Low w/h 微越维持先例同向〕；后续成员默认 ⊂ 本带，
- *  冠形轴设计位超出须槽级记档） */
-const WH_MIN = 0.74;
-const WH_MAX = 1.22;
-
-/** 8 槽 × 双包络总面锁定表（**2026-10-05 3a 修复轮复测**（uv 契约改写 + 密度修复）
- *  全表实测——[high, mid, low]；确定性下同 seed 同面数，快照逐位锁；Low 双包络同值
- *  = 皮/簇位与 default 恒等〔簇位表不读 preset〕+ 壳卡数随簇表的结构性保证） */
-const TOTAL_LOCK: Record<`${number}/${'default' | 'clipped'}`, [number, number, number]> = {
-  '0/default': [10370, 4718, 1374],
-  '0/clipped': [9800, 4414, 1374],
-  '1/default': [10680, 4844, 1362],
-  '1/clipped': [10242, 4642, 1362],
-  '2/default': [9220, 4116, 1374],
-  '2/clipped': [8160, 3586, 1374],
-  '3/default': [10104, 4592, 1374],
-  '3/clipped': [8446, 3768, 1374],
-  '4/default': [9916, 4484, 1434],
-  '4/clipped': [8380, 3720, 1434],
-  '5/default': [10320, 4688, 1330],
-  '5/clipped': [10340, 4680, 1330],
-  '6/default': [7304, 3188, 1166],
-  '6/clipped': [8324, 3698, 1166],
-  '7/default': [10760, 4906, 1430],
-  '7/clipped': [10120, 4604, 1430],
-};
+const BARK_TRIS_LOCK = shrubBaseline.barkTopology.members.euonymus!.high;
+const TOTAL_HIGH_DEFAULT = shrubBaseline.triSweep.members.euonymus!.totals['0/default']![0];
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.euonymus!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.euonymus!.low;
 
 const { track, disposeAll } = createGeometryTracker<EuonymusGeometryResult>();
 const builtSources: { geometry: InstanceSource['geometry']; materials: import('three').Material[] }[] = [];
@@ -188,7 +167,7 @@ describe('High 逐位不动（缺省档回归锁）', () => {
     expect(a.stats).toEqual(b.stats);
   }, 60000);
 
-  it(`slot-0 皮面 ${BARK_TRIS_LOCK} / 总面 ${TOTAL_HIGH_DEFAULT} 快照延续（High 快照口径；rng 消费 53902 六组合恒等锁在 euonymusStructure 分件——档间恒等的 rng 面不在此重复）`, () => {
+  it(`slot-0 皮面 ${BARK_TRIS_LOCK} / 总面 ${TOTAL_HIGH_DEFAULT} 快照延续（High 快照口径——基线单源；rng 六组合恒等锁在 euonymusStructure 分件——档间恒等的 rng 面不在此重复）`, () => {
     const { stats } = buildSlot(0);
     expect(stats.barkTriangles).toBe(BARK_TRIS_LOCK);
     expect(stats.leafTriangles).toBe((TOTAL_HIGH_DEFAULT - BARK_TRIS_LOCK) / 2 * 2);
@@ -347,55 +326,48 @@ describe('Mid/Low 确定性（同 seed 同档同包络逐位复现）', () => {
   }, 120000);
 });
 
-describe('8 槽 × 3 档 × 双包络横扫（48 组合面数全表锁 + 预算带 / 恰 2 组 / minY / 档间轮廓连续 / High w/h 带 / 法线健康）', () => {
-  it('总面逐位 = 修复轮全表锁定；预算带对账（灌木候选带 High ≤ 20000〔修复轮实测 7304–10760〕/ Mid 2500–5000〔实测 3188–4906〕/ Low 800–1600〔实测 1166–1434〕——全落带）；恰 2 组 + 组账守恒；minY 全 0；档间 bbox 连续（Mid |Δ| ≤ 0.05 / Low |Δh| ≤ 0.10、|Δw| ≤ 0.20）；High w/h ⊂ 实测带 [0.74, 1.22]（灌木族工程带首定义 2026-10-05 主代理裁定——乔木圆丘带不约束灌木冠形差异轴）；法线有限', () => {
+describe('8 槽 × 3 档 × 双包络横扫（48 组合全表锁 + 预算带 / 组合结构健康 / 档间轮廓连续 / High w/h 带——族级断言走 shrubFamilyHarness，期望值基线单源）', () => {
+  it('总面逐位 = 基线全表锁（修复轮 2026-10-05 实测入基线）；预算带对账（bandPolicy 全带）；组合结构健康（恰 2 组 + 组账守恒 + minY 贴地 + 法线有限）；档间 bbox 连续（成员容差行 0.05/0.10/0.20）；High w/h ⊂ 族工程带 [0.74, 1.22]（euonymus 首定义带——slot-3 偏丛 / slot-2 宽扁谱带两端设计位）；meta.triangleCount = slot-0 High default', () => {
+    const measuredTotals: ShrubTotalsMap = {};
+    const whHigh: Record<string, number> = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'clipped'] as const) {
-        const lock = TOTAL_LOCK[`${slot}/${preset}`];
+        const key = `${slot}/${preset}`;
+        const row: [number, number, number] = [0, 0, 0];
         const spans = {} as Record<ProceduralLevel, { xz: number; y: number; minY: number }>;
         for (let li = 0; li < LEVELS.length; li++) {
           const level = LEVELS[li]!;
           const r = buildSlot(slot, level, preset);
-          const total = r.stats.barkTriangles + r.stats.leafTriangles;
-          // 面数全表锁（探针 2026-10-04 快照——确定性下同 seed 同面数）
-          expect(total, `slot-${slot} ${preset} ${level} 总面应 = 修复轮全表锁定值 ${lock[li]}`).toBe(lock[li]);
-          // 预算带对账（T014 立项候选带——§5.2 灌木行回写归任务收口）
-          if (level === 'high') {
-            expect(total, `slot-${slot} ${preset} High 总面应 ≤ 20000（灌木候选带上限）`).toBeLessThanOrEqual(20000);
-          } else if (level === 'mid') {
-            expect(total, `slot-${slot} ${preset} Mid 总面应落 2500–5000`).toBeGreaterThanOrEqual(2500);
-            expect(total).toBeLessThanOrEqual(5000);
-          } else {
-            expect(total, `slot-${slot} ${preset} Low 总面应落 800–1600`).toBeGreaterThanOrEqual(800);
-            expect(total).toBeLessThanOrEqual(1600);
-          }
-          // 恰 2 组 + 组账守恒
-          expect(r.geometry.groups, `slot-${slot} ${level}/${preset} 应恰 2 组`).toHaveLength(2);
-          expect(r.geometry.groups[0]!.materialIndex).toBe(0);
-          expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-          expect(r.geometry.groups[0]!.count / 3, `slot-${slot} ${level}/${preset} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
-          expect(r.geometry.groups[1]!.count / 3, `slot-${slot} ${level}/${preset} 组 1 三角 = 叶卡 × 2`).toBe(r.stats.leafCards * 2);
-          // 法线健康（皮/卡/壳卡 flat 法线全覆盖）
+          row[li] = r.stats.barkTriangles + r.stats.leafTriangles;
+          // 组合结构健康 + 法线健康（族级不变量——harness 消费面）
           const nrm = r.geometry.getAttribute('normal');
-          let bad = 0;
-          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) bad++;
-          expect(bad, `slot-${slot} ${level}/${preset} 法线应有限无 NaN`).toBe(0);
-          // bbox：minY 贴地 + High w/h 实测带
+          let nonFinite = 0;
+          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) nonFinite++;
           const s = spanOf(r);
-          expect(Math.abs(s.minY), `slot-${slot} ${level}/${preset} minY 应为 0`).toBeLessThanOrEqual(0.001);
-          if (level === 'high') {
-            expect(s.xz / s.y, `slot-${slot} ${preset} High w/h 应 ⊂ 实测带 [${WH_MIN}, ${WH_MAX}]（灌木族工程带首定义——slot-3 偏丛 / slot-2 宽扁谱带两端设计位）`).toBeGreaterThanOrEqual(WH_MIN);
-            expect(s.xz / s.y).toBeLessThanOrEqual(WH_MAX);
-          }
+          assertSweepComboHealth({
+            tag: `euonymus slot-${slot} ${level}/${preset}`,
+            groupCount: r.geometry.groups.length,
+            group0MaterialIndex: r.geometry.groups[0]!.materialIndex,
+            group1MaterialIndex: r.geometry.groups[1]!.materialIndex,
+            group0Tris: r.geometry.groups[0]!.count / 3,
+            barkTris: r.stats.barkTriangles,
+            group1Tris: r.geometry.groups[1]!.count / 3,
+            cardCount: r.stats.leafCards,
+            minY: s.minY,
+            nonFiniteNormals: nonFinite,
+          });
           spans[level] = s;
         }
-        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」）
-        expect(Math.abs(spans.mid.xz - spans.high.xz), `slot-${slot} ${preset} Mid XZ 跨与 High 差应 ≤ ${SPAN_TOL_MID}（实测两位小数同值）`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.mid.y - spans.high.y), `slot-${slot} ${preset} Mid 总高与 High 差应 ≤ ${SPAN_TOL_MID}`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.low.xz - spans.high.xz), `slot-${slot} ${preset} Low XZ 跨与 High 差应 ≤ ${SPAN_TOL_LOW_W}（实测 ≤ 0.16——壳卡吞并常态伸出域）`).toBeLessThanOrEqual(SPAN_TOL_LOW_W);
-        expect(Math.abs(spans.low.y - spans.high.y), `slot-${slot} ${preset} Low 总高与 High 差应 ≤ ${SPAN_TOL_LOW_H}（实测 ≤ 0.03）`).toBeLessThanOrEqual(SPAN_TOL_LOW_H);
+        measuredTotals[key] = row;
+        whHigh[key] = spans.high!.xz / spans.high!.y;
+        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」；成员容差行）
+        assertSpanContinuityAgainstBaseline('euonymus', spans, key);
       }
     }
+    // 总面全表锁 + 预算带 + meta 声明面（基线单源——Baseline↔代码双向对账锁）
+    assertTriSweepAgainstBaseline('euonymus', measuredTotals, assetMeta.triangleCount);
+    // High w/h 族工程带（euonymus = 族带成员）
+    assertWhBandAgainstBaseline('euonymus', whHigh);
   }, 300000);
 });
 
@@ -416,10 +388,11 @@ describe('build 入口契约（level 透传 / preset 尾参路由 / meta 声明�
     expect(albo.geometry.getAttribute('position').array, 'build preset=albo 同理共享 default 几何').toEqual(a.geometry.getAttribute('position').array);
   }, 120000);
 
-  it("meta 声明面：levels 三档 [{high},{mid},{low}] + representations ['high', 'mid', 'canopy']（灌木首例入链——低矮常绿圆丘/绿篱剪影 = 远距第一读向）+ triangleCount 10370 = slot-0 High default 实测（声明面 ↔ 实测对账）", () => {
+  it("meta 声明面：levels 三档 [{high},{mid},{low}] + representations ['high', 'mid', 'canopy']（灌木首例入链——低矮常绿圆丘/绿篱剪影 = 远距第一读向）+ triangleCount = slot-0 High default 实测（声明面 ↔ 实测对账）+ presets 族级断言（D44 非空 + default 居首 + 基线声明对账）", () => {
     expect(assetMeta.levels?.map((l) => l.id), 'levels 应声明三构建档（D27 首版最小化 [{id}]）').toEqual(['high', 'mid', 'low']);
     expect(assetMeta.representations, 'representations 应 = high/mid/canopy（canopy 非构建档——远景代理声明）').toEqual(['high', 'mid', 'canopy']);
     const r = buildSlot(0, 'high', 'default');
-    expect(assetMeta.triangleCount, 'meta.triangleCount 应 = slot-0 High default 实数（多档起声明面取细模档——修复轮 10370）').toBe(r.stats.barkTriangles + r.stats.leafTriangles);
+    expect(assetMeta.triangleCount, 'meta.triangleCount 应 = slot-0 High default 实数（多档起声明面取细模档——基线单源）').toBe(r.stats.barkTriangles + r.stats.leafTriangles);
+    assertPresetsAgainstBaseline('euonymus', assetMeta.presets.map((p) => p.id));
   }, 60000);
 });

@@ -246,6 +246,14 @@ import {
 import type { BroadleafBarkRelief, BroadleafShapeProfile } from '../broadleaf/broadleafShapeProfile';
 import type { BroadleafClusterRecord } from '../broadleaf/broadleafClusterField';
 import type { ProceduralLevel } from '../../../../domain/assets';
+import { UP, jitter, randUnit, distToSegmentSq, fract01, posHash, segOf, thinStations, shellCardRandOf } from '../shared/treeGeometryMath';
+import type { ChannelSeg } from '../shared/treeGeometryMath';
+import { emitBaseCapTri } from '../shared/barkEmit';
+import type { BarkSink } from '../shared/barkEmit';
+import { BARK_RELIEF_WEIGHT_BASE, BARK_RELIEF_WANDER_FREQ, BARK_RELIEF_WANDER_AMP, BARK_RELIEF_BREATHE_FREQ, BARK_RELIEF_BREATHE_AMP, barkReliefPhaseSeed, emitReliefVertex } from '../shared/barkRelief';
+import type { ReliefRing, ReliefPhaseScratch } from '../shared/barkRelief';
+import { ROLE_SALT, emitCard, emitPhaseShellCard } from '../shared/cardEmit';
+import type { CardRole } from '../shared/cardEmit';
 
 /** 卡候选描述子：烘焙前先收集（候选 → 通透过滤 → 角色映射 → 两段式烘焙，冠内高度
  *  权重需存活卡 Y 域）。尺寸/朝向 rng 无条件消费后存 **u 值**（不落域）——圆锥序卡/
@@ -273,35 +281,11 @@ interface CardCandidate {
   emitOrdinal: number;
 }
 
-/** 卡种角色（消费后映射——确定性散列 + 卡人口配比阈值 + **径向分层**，零 rng）：
- *  default = 绿叶卡满冠（零花卡零裸枝）/ blossom = 圆锥序卡 + 成叶卡 + 裸枝小档
- *  （LAGERSTROEMIA_CARD_POPULATIONS 键控——**花外缘层语义**：花序卡候选集中冠缘
- *  外层〔q 分层阈值〕） */
-type CardRole = 'flower' | 'leaf' | 'bare';
-
 /** 叶簇记录：挂点 + 簇中心 + 簇方向（= 挂点枝切向）+ 半径（枝梢驱动叶簇——家族方法
  *  沿用；紫薇语义 = **末级枝顶生聚簇位**：default = 叶卡满冠布点 + blossom = 圆锥
  *  序卡与成叶卡混布；簇心 = 花序卡布位原点〔顶生圆锥序贴枝端——Bean's "terminating
  *  the current year's growths" 直句〕） */
 type ClusterRecord = BroadleafClusterRecord;
-
-/** 枝干发射槽：非索引三角形流（pos/normal/uv 三数组同步追加） */
-interface BarkSink {
-  pos: number[];
-  nrm: number[];
-  uv: number[];
-}
-
-/** 枝干通道线段（点到线段距离 < r 即硬抑制——冠内通透规则①） */
-interface ChannelSeg {
-  ax: number;
-  ay: number;
-  az: number;
-  bx: number;
-  by: number;
-  bz: number;
-  r2: number; // 半径平方（判定预热）
-}
 
 /** 局部空腔球（冠内通透规则③） */
 interface CavitySphere {
@@ -390,58 +374,6 @@ export interface LagerstroemiaGeometryResult {
   };
 }
 
-/** 世界向上基向量（只读复用） */
-const UP = new THREE.Vector3(0, 1, 0);
-
-/** rng → [0,1) 均匀；对称抖动 ±span */
-function jitter(rng: () => number, span: number): number {
-  return (rng() - 0.5) * 2 * span;
-}
-
-/** rng → 单位球面随机方向（两次 rng 消费：z 平均分布 + 方位角均匀） */
-function randUnit(rng: () => number): THREE.Vector3 {
-  const z = rng() * 2 - 1;
-  const az = rng() * Math.PI * 2;
-  const r = Math.sqrt(Math.max(0, 1 - z * z));
-  return new THREE.Vector3(r * Math.cos(az), z, r * Math.sin(az));
-}
-
-/** 点到线段距离平方（通道判定；p 在 [a,b] 参数域外取端点距离） */
-function distToSegmentSq(
-  px: number,
-  py: number,
-  pz: number,
-  ax: number,
-  ay: number,
-  az: number,
-  bx: number,
-  by: number,
-  bz: number,
-): number {
-  const abx = bx - ax;
-  const aby = by - ay;
-  const abz = bz - az;
-  const apx = px - ax;
-  const apy = py - ay;
-  const apz = pz - az;
-  const lenSq = abx * abx + aby * aby + abz * abz;
-  const t = lenSq > 1e-12 ? Math.max(0, Math.min(1, (apx * abx + apy * aby + apz * abz) / lenSq)) : 0;
-  const dx = apx - abx * t;
-  const dy = apy - aby * t;
-  const dz = apz - abz * t;
-  return dx * dx + dy * dy + dz * dz;
-}
-
-/** x → [0,1)（确定性散列分量） */
-function fract01(x: number): number {
-  return x - Math.floor(x);
-}
-
-/** 位置确定性散列（salt 分通道——卡角色/序卡方位轴/对生门控/壳卡身份共用，零 rng） */
-function posHash(px: number, py: number, pz: number, salt: number): number {
-  return fract01(Math.sin(px * 12.9898 + py * 78.233 + pz * 37.719 + salt * 53.71) * 43758.5453);
-}
-
 // ── 紫薇骨架姿态常量（结构常数：槽间恒等——连续形态方法常量，非槽差异维度）──
 
 /** 黄金角（互生叶序螺旋步进——族默认簇内方位语言：φ_j = j×137.5° + 抖动） */
@@ -502,8 +434,6 @@ const FLOWER_UV_V_TOP = 5.95;
 const LEAF_UV_V_BASE = 6.0;
 const LEAF_UV_V_TIP = 6.97;
 
-/** 卡角色判定盐（posHash 分通道——与序卡方位盐/对生门控盐错开） */
-const ROLE_SALT = 31.7;
 /** 花序卡方位轴判定盐（竖卡水平轴方位——确定性散列，零 rng；团簇卡先例结构复制位） */
 const PANICLE_AXIS_SALT = 7.1;
 
@@ -586,16 +516,6 @@ function lodPlanFor(profile: BroadleafShapeProfile, level: ProceduralLevel): Lod
   };
 }
 
-/** 轴向站点抽取（step ≤ 1 原数组透传——High 逐位不变；step > 1 每 step 站取一 + 恒保末站） */
-function thinStations<T>(list: T[], step: number): T[] {
-  if (step <= 1) return list;
-  const out: T[] = [];
-  for (let i = 0; i < list.length; i += step) out.push(list[i]!);
-  const last = list[list.length - 1]!;
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-}
-
 /** Low 壳卡半幅余量（米）：High 卡自簇心的常态伸出 ≈ r̂×簇半径 + 半卡长（花序卡半长
  *  0.05–0.095 / 叶卡半长 0.024–0.08——本资产小叶档 + 序卡收档）——取 0.10（vs
  *  micromalus 0.12 大卡档）使壳卡吞并簇半径 + 常态伸出域，极值叶尖仍由 High 决定
@@ -609,25 +529,9 @@ const LOW_SHELL_CARDS_PER_CLUSTER = 2;
 const LOW_SHELL_RATIO_LEAF = 0.56;
 const LOW_SHELL_RATIO_FLOWER = 0.62;
 
-/** Low 壳卡逐卡身份（aLeafRand 契约值 ∈ [0,1)）：簇心 sin 散列 + 第二卡派生错相（零 rng
- *  ——簇位表跨档同源，壳卡身份随簇确定；同簇双卡色相微错开避免同色块读向） */
-function shellCardRandOf(cx: number, cy: number, cz: number, derive: number): number {
-  const base = fract01(Math.sin(cx * 12.9898 + cy * 78.233 + cz * 37.719) * 43758.5453);
-  return derive === 0 ? base : fract01(base * 7.31 + 0.37);
-}
-
 // ── 树皮近景微起伏：固定形态常数（方法层，家族沿用）——非槽差异维度，可调面
 //    全在 shapeProfile.barkRelief 三字段（紫薇 0.011/{3,5}/3 见
 //    lagerstroemiaShapeProfile——第 4 语言同系变体平滑基）+ 本组剥落斑块补层常量 ──
-/** 谐波权重基线（低次主导；按 harmonics 序循环取用后组内归一） */
-const BARK_RELIEF_WEIGHT_BASE = [0.42, 0.33, 0.25];
-/** 相位游走正弦项频率（rad/m）/幅度（rad）——沿轴缓变游走分量 */
-const BARK_RELIEF_WANDER_FREQ = 1.6;
-const BARK_RELIEF_WANDER_AMP = 0.5;
-/** 脊深呼吸（权重沿轴调制）频率（rad/m）/幅度——起伏深浅沿干交错（平滑基底缓变
- *  浅浮雕的交错读向；幅度工程设定） */
-const BARK_RELIEF_BREATHE_FREQ = 2.4;
-const BARK_RELIEF_BREATHE_AMP = 0.3;
 /** 亚视觉幅度地板（米，峰值）：管起径 × amplitudeRatio < 此值 → 该管整体跳过起伏
  *  （近景不可辨的亚毫米层，兼免低径向段细枝上高次谐波混叠成无意义计算——紫薇
  *  amplitudeRatio 0.011 下起径 < 0.136m 的管（L1 以下细枝典型域）平滑发射，仅主干
@@ -651,12 +555,6 @@ const BARK_PATCH_AMPLITUDE_RATIO = 0.006;
 /** 斑块补层组内权重基线（独立于平滑基组归一） */
 const BARK_PATCH_WEIGHT_BASE = [0.55, 0.45];
 
-/** 管起点确定性相位源：位置 + 起径的 sin 散列（零 rng；同位同相位——确定性不破，
- *  跨 seed 因起径/站位差异自然去克隆——主干起点虽恒原点，r0 随 seed 变化） */
-function barkReliefPhaseSeed(px: number, py: number, pz: number, r0: number): number {
-  return fract01(Math.sin(px * 12.9898 + py * 78.233 + pz * 37.719 + r0 * 53.71) * 43758.5453);
-}
-
 /** 单谐波沿轴缓变函数的常量系数（由管起点散列派生）；amp = 组幅度比（平滑基 =
  *  relief.amplitudeRatio / 斑块补层 = BARK_PATCH_AMPLITUDE_RATIO——组内权重归一） */
 interface ReliefHarmonic {
@@ -676,23 +574,6 @@ interface ReliefHarmonic {
   baseW: number;
   /** 组幅度比（米/米——d 项 = amp × rBase × w × cos） */
   amp: number;
-}
-
-/** 单环起伏预算：径向各 θ 位的位移与解析导数（顶点位置/法线共用；cos/sin 一并预算） */
-interface ReliefRing {
-  d: Float64Array;
-  dTheta: Float64Array;
-  dS: Float64Array;
-  cos: Float64Array;
-  sin: Float64Array;
-}
-
-/** 逐站点谐波沿轴相位/权重状态（emitTube 单管私有 scratch，避免逐环分配） */
-interface ReliefPhaseScratch {
-  phi: Float64Array;
-  dPhi: Float64Array;
-  w: Float64Array;
-  dW: Float64Array;
 }
 
 /** 组内权重归一（weight base 循环取用后归一——平滑基组/斑块补层组独立归一） */
@@ -795,43 +676,6 @@ function computeReliefRing(
 }
 
 /**
- * 发射单个起伏管顶点：位置 = p + R·(cosθ·N + sinθ·B)（R = r + d——位移沿环向外向）；
- * 法线 = 参数面 X(θ,s) = C(s) + R·e(θ) 导数的解析修正：n ∝ e − (d_θ/R)·ē − d_s·T
- * （ē = −sinθ·N + cosθ·B；量纲：θ 的米制弧长 = R·dθ → 环向坡度 = d_θ/R，s 已是米 →
- * 轴向坡度 = d_s 直接使用不除 R；锥度项沿现状约定忽略——起伏坡度倾斜进法线、平滑
- * 外向、禁平面着色化）；uv 透传不变。
- */
-function emitReliefVertex(
-  sink: BarkSink,
-  ring: ReliefRing,
-  j: number,
-  p: THREE.Vector3,
-  n: THREE.Vector3,
-  b: THREE.Vector3,
-  t: THREE.Vector3,
-  rBase: number,
-  u: number,
-  vT: number,
-): void {
-  const c = ring.cos[j]!;
-  const s = ring.sin[j]!;
-  const R = rBase + ring.d[j]!;
-  const g = ring.dTheta[j]! / R; // 环向坡度（θ 米制弧长 = R·dθ → 除 R）
-  const h = ring.dS[j]!; // 轴向坡度（s 已是米——不除 R）
-  const nx = c + g * s;
-  const ny = s - g * c;
-  const nz = -h;
-  const inv = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz);
-  sink.pos.push(p.x + (n.x * c + b.x * s) * R, p.y + (n.y * c + b.y * s) * R, p.z + (n.z * c + b.z * s) * R);
-  sink.nrm.push(
-    (nx * n.x + ny * b.x + nz * t.x) * inv,
-    (nx * n.y + ny * b.y + nz * t.y) * inv,
-    (nx * n.z + ny * b.z + nz * t.z) * inv,
-  );
-  sink.uv.push(u, vT);
-}
-
-/**
  * 锥度管发射：沿站点序列（points/radii 等长）平行传输标架，逐段发射外向绕制四边形
  * （三角形 (a0,b1,b0)/(a0,a1,b1)——右手系 (N,B,T) 下外向），uv = 环向 θ/2π × 累计弧长
  * ×0.5（族先例：皮面 v = 弧长 × 0.5 ≤ ≈1.2〔4.2m 级最长枝弧实测——组 0 皮材质私有域〕）。
@@ -923,31 +767,6 @@ function emitTube(
   }
 }
 
-/** 主干底盖：封住从上方斜看进空心干身的可见洞；扇面 (c, V_j, V_{j+1})，法线 +Y。
- *  保持无起伏（近地视角不可见——树基 minY=0 贴地，盖沿与管壁首环的 ≤ 4mm 环形错位
- *  由地面遮挡；封洞功能不受影响）。 */
-function emitBaseCapTri(sink: BarkSink, center: THREE.Vector3, radius: number, radial: number): void {
-  const tangent = new THREE.Vector3(0, 1, 0); // 主干首站切向恒近 +Y（lean 幅度 ≤2.9°）
-  const seed = Math.abs(tangent.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  const n = seed.clone().sub(tangent.clone().multiplyScalar(tangent.dot(seed))).normalize();
-  const b = tangent.clone().cross(n);
-  for (let j = 0; j < radial; j++) {
-    const th0 = (j / radial) * Math.PI * 2;
-    const th1 = ((j + 1) / radial) * Math.PI * 2;
-    const v0 = center.clone().addScaledVector(n, radius * Math.cos(th0)).addScaledVector(b, radius * Math.sin(th0));
-    const v1 = center.clone().addScaledVector(n, radius * Math.cos(th1)).addScaledVector(b, radius * Math.sin(th1));
-    for (const [vtx, u, vv] of [
-      [center, 0.5, 0.5],
-      [v0, 0.5 + 0.5 * Math.cos(th0), 0.5 + 0.5 * Math.sin(th0)],
-      [v1, 0.5 + 0.5 * Math.cos(th1), 0.5 + 0.5 * Math.sin(th1)],
-    ] as const) {
-      sink.pos.push(vtx.x, vtx.y, vtx.z);
-      sink.nrm.push(tangent.x, tangent.y, tangent.z);
-      sink.uv.push(u, vv);
-    }
-  }
-}
-
 /** 卡角色判定（消费后映射——双卡 rng 恒等设计③；零 rng）：候选中心确定性散列 h +
  *  **冠面候选径向位置 q 分层阈值**（花外缘层语义——花序卡集中冠缘外层：外层
  *  q ≥ FLOWER_SHELL_Q 阈值上浮 ×GAIN / 内层压缩 ×CUT，名义配比为全冠均值）+
@@ -970,82 +789,6 @@ function roleOf(
 
 // ── 卡发射（组 1——花序卡 v∈[0,5.95] / 叶卡 v∈[6.0,6.97]；u = 逐卡相位恒值；
 //    **无 aPetalRadial——冻结接口④**：蕊/爪/径向渐变全归 3b SDF 域内计算）──
-
-/**
- * 单卡发射（6 顶点 2 tri 四边形；根边 → 尖边）。uv 契约（冻结接口）：**u = 逐卡相位
- * （candidate.rand，卡内 6 顶点同值——材质相位/变奏通道，不得当横向空间坐标用）**、
- * v = 沿卡长轴根 → 尖（花序卡域 [0.0, 5.95] / 叶域 [6.0, 6.97]）。aLeafRand = rand；
- * aBend 根→尖非降（根 0.12·hw / 尖 0.52+0.44·hw——**花序卡与叶卡同契约**〔卡组语义：
- *  混布/满冠风动两层成立——3b blossom 花序卡快颤中档〔序轴硬无长梗放大——vs
- *  micromalus 长梗档〕的顶点域基础〕）。
- */
-function emitCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  r0: THREE.Vector3,
-  r1: THREE.Vector3,
-  t0: THREE.Vector3,
-  t1: THREE.Vector3,
-  normal: THREE.Vector3,
-  phase: number,
-  vBase: number,
-  vTip: number,
-  hw: number,
-): void {
-  const bendRoot = 0.12 * hw; // 根边（簇位端语义）≈ 0
-  const bendTip = 0.52 + 0.44 * hw; // 尖边大；树顶卡 > 树底卡（家族公式）
-  const verts: [THREE.Vector3, number, number, number][] = [
-    [r0, phase, vBase, bendRoot],
-    [r1, phase, vBase, bendRoot],
-    [t1, phase, vTip, bendTip],
-    [r0, phase, vBase, bendRoot],
-    [t1, phase, vTip, bendTip],
-    [t0, phase, vTip, bendTip],
-  ];
-  for (const [v, u, vv, bb] of verts) {
-    pos.push(v.x, v.y, v.z);
-    nrm.push(normal.x, normal.y, normal.z);
-    uv.push(u, vv);
-    rand.push(phase);
-    bend.push(bb);
-  }
-}
-
-/**
- * Low 壳卡发射：簇心交叉竖卡——宽轴 w（水平单位向量）× 宽半幅 = ratio × 半幅（**卡
- *  语言比例在 Low 壳卡延续**——default 叶比例 0.56〔绿叶满冠〕/ blossom 混布壳按簇内
- *  多数角色〔花序 0.62 / 叶 0.56——先例同法〕）、高轴 UP × 半幅；六顶点卡 /
- *  uv u = 壳卡身份散列（逐卡恒值）/ v 域随卡语言域（花序卡域 [0, 5.95] / 叶域
- *  [6.0, 6.97]——档间颜色语义与 High 卡组同卡同域）/ aLeafRand / aBend 契约与 High
- *  卡同构（同公式同常数——档间风相位/摆幅语义一致）；卡面法线 = w × UP（水平——
- *  竖卡双面读向 + 方案 A 重建前提）。
- */
-function emitShellCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  center: THREE.Vector3,
-  w: THREE.Vector3,
-  half: number,
-  ratio: number,
-  cardRand: number,
-  hw: number,
-  vBase: number,
-  vTip: number,
-): void {
-  const halfW = half * ratio; // 卡语言比例延续（宽轴）
-  const r0 = center.clone().addScaledVector(w, -halfW);
-  const r1 = center.clone().addScaledVector(w, halfW);
-  const t0 = r0.clone().addScaledVector(UP, half);
-  const t1 = r1.clone().addScaledVector(UP, half);
-  const n = w.clone().cross(UP).normalize();
-  emitCard(pos, nrm, uv, rand, bend, r0, r1, t0, t1, n, cardRand, vBase, vTip, hw);
-}
 
 /**
  * 主生成入口：rng（morphRng）+ shapeProfile + level + preset → 合并几何 + 账目。
@@ -1403,14 +1146,12 @@ export function buildLagerstroemiaGeometry(
         0,
         1,
       );
-      emitShellCard(
-        cardPos, cardNrm, cardUv, cardRand, cardBend,
-        cluster.center, h, half, ratio,
+      emitPhaseShellCard(
+        cardPos, cardNrm, cardUv, cardRand, cardBend, cluster.center, h, half, ratio,
         shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 0), hw, vBase, vTip,
       );
-      emitShellCard(
-        cardPos, cardNrm, cardUv, cardRand, cardBend,
-        cluster.center, perp, half, ratio,
+      emitPhaseShellCard(
+        cardPos, cardNrm, cardUv, cardRand, cardBend, cluster.center, perp, half, ratio,
         shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 1), hw, vBase, vTip,
       );
       cardRhat.push(1, 1); // 壳面 r̂ 恒 1.0（壳即簇外壳）
@@ -1548,11 +1289,6 @@ export function buildLagerstroemiaGeometry(
   };
   // 账目口径记档：组 0 = 纯皮拓扑（22402 恒等——圆锥序卡入卡组后回归）、组 1 = 卡组
   // （三角 = 花序卡 + 叶卡 × 2——守恒断言消费几何 groups，先例同款口径）
-}
-
-/** 通道线段构造（半径平方预热） */
-function segOf(a: THREE.Vector3, b: THREE.Vector3, radius: number): ChannelSeg {
-  return { ax: a.x, ay: a.y, az: a.z, bx: b.x, by: b.y, bz: b.z, r2: radius * radius };
 }
 
 /**

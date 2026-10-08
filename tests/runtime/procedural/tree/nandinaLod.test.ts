@@ -1,17 +1,21 @@
 /**
  * tests/runtime/procedural/tree/nandinaLod.test.ts —— 南天竹 LOD 三档几何不变量
- * 测试（T014.4 Step 3a，对称 euonymus/pittosporum/viburnum Lod 组织——方法复制；
- * 快照数为南天竹自己的实测锚〔**3c 裁定 A 两轮校准后复测 2026-10-06**，规范种子 morphSeedOf；48 组合全表锁〕；**Mid 卡掩码 j%2<1 = 3 选 2（K3 奇数的族掩码语义取整档——果序
+ * 测试（T014.4 Step 3a；**T032 阶段二 Step B 迁移：族级断言走 shrubFamilyHarness**
+ * ——总面全表锁 / 预算带（bandPolicy measured-only 成员策略）/ w-h 记档带 / 档间
+ * 容差 / 皮面三档期望值唯一源 =
+ * docs/procedural-assets/baselines/shrub-engineering-baseline.json，本文件零硬编码
+ * 族级数值；快照历史锚〔**3c 裁定 A 两轮校准后复测 2026-10-06**，规范种子
+ * morphSeedOf；48 组合全表锁〕随迁移入基线；**Mid 卡掩码 j%2<1 = 3 选 2（K3 奇数的族掩码语义取整档——果序
  * 末位 j=2 保持入选 = autumn 果身份 Mid 延续）+ Low 逐保留簇壳卡（stride 1 全簇壳
  * ——总量结构性低位下保剪影连续；竖向居中锚定不涨出 High bbox；两卡同 default ⇒
  * Low 双卡几何逐位恒等）= 本资产口径**）。
  *
- * **预算越带记档（主代理已裁定 2026-10-06：不硬断族带下限）**：少大卡构型
- * （卡面积 ≈ 族先例 5–14×）⇒ 三角形计数结构性低于族带 Mid 2500–5000 / Low
- * 800–1600 下段——面积等效密度（存活卡面积 / 体量投影）⊂ 先例疏朗下段的对账记档
- * 见 nandinaGeometry 模块头；本件锁 **TOTAL_LOCK 实测表**（High ≤ 20000 硬上限
- * 保留——结构性上限 1980），Mid/Low 不作族带断言（预算带第四数据点 + 族带重估归
- * 族门——任务书裁定 9）。
+ * **预算越带记档（主代理已裁定 2026-10-06：bandPolicy measured-only——不硬断族带
+ * 下限）**：少大卡构型（卡面积 ≈ 族先例 5–14×）⇒ 三角形计数结构性低于族带 Mid
+ * 2500–5000 / Low 800–1600 下段——面积等效密度（存活卡面积 / 体量投影）⊂ 先例
+ * 疏朗下段的对账记档见 nandinaGeometry 模块头；本件锁 **基线全表实测表**（High ≤
+ * 20000 硬上限保留——结构性上限 1980），Mid/Low 不作族带断言（预算带第四数据点 +
+ * 族带重估归族门——任务书裁定 9）。
  *
  * 覆盖（零 mock——真实几何生成；直调 buildNandinaGeometry 三档 × 双卡，与资产
  * 入口契约〔3b/3c 合并后〕互补——本文件锁「档间不变量怎么成立」）：
@@ -54,48 +58,33 @@ import type { NandinaGeometryResult } from '../../../../src/runtime/procedural/t
 import { NANDINA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
 import type { NandinaCardPresetId } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
 import { createGeometryTracker, leafCardXZ, spanOf } from '../../../support/procedural-tree/geometryHarness';
+import { meta as assetMeta } from '../../../../src/runtime/procedural/assets/asset_shrub_nandina.asset';
+import {
+  assertPresetsAgainstBaseline,
+  assertSpanContinuityAgainstBaseline,
+  assertSweepComboHealth,
+  assertTriSweepAgainstBaseline,
+  assertWhBandAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
+import type { ShrubTotalsMap } from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
 const ASSET_ID = 'asset_shrub_nandina';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——本文件族级数值零硬编码：
+ *  总面全表锁〔3c 裁定 A 两轮校准后复测 2026-10-06 入基线〕/ 预算带〔bandPolicy
+ *  measured-only〕/ w-h 记档带 / 档间容差 / 皮面三档全部经 shrubFamilyHarness 消费；
+ *  rng 六组合恒等锁在 nandinaStructure 分件〔亦经基线单源〕，本件不重复计数循环） */
+const shrubBaseline = loadShrubBaseline();
 /** High slot-0 皮面 / 总面快照（皮拓扑恒等不动——nandinaStructure 同款锁；rng
- *  消费 4356 六组合恒等锁在该分件，本件不重复计数循环） */
-const BARK_TRIS_LOCK = 1116;
-const TOTAL_HIGH_DEFAULT = 1274;
+ *  六组合恒等锁在该分件，本件不重复计数循环） */
+const BARK_TRIS_LOCK = shrubBaseline.barkTopology.members.nandina!.high;
+const TOTAL_HIGH_DEFAULT = shrubBaseline.triSweep.members.nandina!.totals['0/default']![0];
 /** Mid/Low slot-0 皮面（发射计划派生账：Mid = 基盖 36 + 基干 216 + L1 240〔L2
  *  不发射〕；Low = Mid 同值〔两级短链无再降级位〕——lodPlanFor 模块头对账） */
-const BARK_TRIS_MID = 492;
-const BARK_TRIS_LOW = 492;
-/** 档间 bbox 容差（大平展卡档的掩码/壳化容差：Mid 2/3 掩码可失极值卡 / Low 壳化
- *  竖向居中不涨出——实测 Mid ≤ 0.10 / Low |Δh| ≤ 0.24、|Δw| ≤ 0.36） */
-const SPAN_TOL_MID = 0.15;
-const SPAN_TOL_LOW_H = 0.25;
-const SPAN_TOL_LOW_W = 0.4;
-/** High w/h 涌现记档带（**3c 裁定 A 两轮校准终值：8 槽 × 双卡 0.759–1.109**——
- *  Structure 分件同款；仍越 ≤0.85 目标的槽位差距记档归 Step 4〔护栏两轮封顶〕） */
-const WH_MIN = 0.75;
-const WH_MAX = 1.11;
-
-/** 8 槽 × 双卡总面锁定表（**3c 裁定 A 两轮校准后复测全表 2026-10-06**；**双卡同值**——果序 1:1
- *  置换守恒 ⇒ 总面与 preset 无关的结构性保证；确定性下同 seed 同面数，快照逐位锁） */
-const TOTAL_LOCK: Record<`${number}/${'default' | 'autumn'}`, [number, number, number]> = {
-  '0/default': [1274, 598, 640],
-  '0/autumn': [1274, 598, 640],
-  '1/default': [1282, 618, 664],
-  '1/autumn': [1282, 618, 664],
-  '2/default': [1266, 596, 656],
-  '2/autumn': [1266, 596, 656],
-  '3/default': [1270, 600, 648],
-  '3/autumn': [1270, 600, 648],
-  '4/default': [1258, 590, 620],
-  '4/autumn': [1258, 590, 620],
-  '5/default': [1278, 600, 640],
-  '5/autumn': [1278, 600, 640],
-  '6/default': [1206, 552, 600],
-  '6/autumn': [1206, 552, 600],
-  '7/default': [1368, 668, 704],
-  '7/autumn': [1368, 668, 704],
-};
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.nandina!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.nandina!.low;
 
 const { track, disposeAll } = createGeometryTracker<NandinaGeometryResult>();
 
@@ -284,51 +273,48 @@ describe('Mid/Low 确定性（同 seed 同档同卡源逐位复现）', () => {
   }, 120000);
 });
 
-describe('8 槽 × 3 档 × 双卡横扫（48 组合面数全表锁 + 预算对账 / 恰 2 组 / minY / 档间轮廓连续 / High w/h 记档带 / 法线健康）', () => {
-  it('总面逐位 = 探针全表锁定；预算对账（High ≤ 20000 硬上限〔实测 1220–1390〕；Mid 558–674 / Low 604–704 **实测锁定——不作族带下限断言**：少大卡构型的结构性越带记档〔卡面积 5–14× 先例 ⇒ 计数不可同带平移〕，预算带第四数据点 + 族带重估归族门〔主代理已裁定〕）；恰 2 组 + 组账守恒；minY 全 0；档间 bbox 连续（Mid |Δ| ≤ 0.15 / Low |Δh| ≤ 0.25、|Δw| ≤ 0.30——大平展卡档掩码/壳化容差，Low 恒不涨出）；High w/h ⊂ [0.90, 1.36]（涌现记档带）；法线有限', () => {
+describe('8 槽 × 3 档 × 双卡横扫（48 组合全表锁 + 预算带 / 组合结构健康 / 档间轮廓连续 / High w/h 记档带——族级断言走 shrubFamilyHarness，期望值基线单源）', () => {
+  it('总面逐位 = 基线全表锁（裁定 A 两轮校准后复测 2026-10-06 入基线——双卡同值 = 果序 1:1 置换守恒）；预算对账（High ≤ 20000 硬上限；Mid/Low **measured-only——不作族带下限断言**：少大卡构型的结构性越带记档〔卡面积 5–14× 先例 ⇒ 计数不可同带平移〕，预算带第四数据点 + 族带重估归族门〔主代理已裁定〕）；组合结构健康（恰 2 组 + 组账守恒 + minY 贴地 + 法线有限）；档间 bbox 连续（成员容差行 0.15/0.25/0.40——大平展卡档掩码/壳化容差）；High w/h ⊂ 记档带（裁定 A 两轮校准终值带——基线单源）；meta.triangleCount = slot-0 High default + presets 族级断言（D44）；法线有限', () => {
+    const measuredTotals: ShrubTotalsMap = {};
+    const whHigh: Record<string, number> = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'autumn'] as const) {
-        const lock = TOTAL_LOCK[`${slot}/${preset}`];
+        const key = `${slot}/${preset}`;
+        const row: [number, number, number] = [0, 0, 0];
         const spans = {} as Record<ProceduralLevel, { xz: number; y: number; minY: number }>;
         for (let li = 0; li < LEVELS.length; li++) {
           const level = LEVELS[li]!;
           const r = buildSlot(slot, level, preset);
-          const total = r.stats.barkTriangles + r.stats.leafTriangles + r.stats.fruitTriangles;
-          // 面数全表锁（探针快照——确定性下同 seed 同面数）
-          expect(total, `slot-${slot} ${preset} ${level} 总面应 = 全表锁定值 ${lock[li]}`).toBe(lock[li]);
-          // 预算对账（High ≤ 20000 硬上限——结构性上限 1980；Mid/Low 越带结构性记档
-          // 不硬断族带下限——主代理裁定）
-          if (level === 'high') {
-            expect(total, `slot-${slot} ${preset} High 总面应 ≤ 20000（灌木族带上限）`).toBeLessThanOrEqual(20000);
-          }
-          // 恰 2 组 + 组账守恒
-          expect(r.geometry.groups, `slot-${slot} ${level}/${preset} 应恰 2 组`).toHaveLength(2);
-          expect(r.geometry.groups[0]!.materialIndex).toBe(0);
-          expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-          expect(r.geometry.groups[0]!.count / 3, `slot-${slot} ${level}/${preset} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
-          expect(r.geometry.groups[1]!.count / 3, `slot-${slot} ${level}/${preset} 组 1 三角 = (复叶+果序) × 2`).toBe(
-            (r.stats.leafCards + r.stats.fruitCards) * 2,
-          );
-          // 法线健康（皮/卡/壳卡 flat 法线全覆盖）
+          row[li] = r.stats.barkTriangles + r.stats.leafTriangles + r.stats.fruitTriangles;
+          // 组合结构健康 + 法线健康（族级不变量——harness 消费面；High 硬上限断言含于 ①）
           const nrm = r.geometry.getAttribute('normal');
-          let bad = 0;
-          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) bad++;
-          expect(bad, `slot-${slot} ${level}/${preset} 法线应有限无 NaN`).toBe(0);
-          // bbox：minY 贴地 + High w/h 涌现记档带
+          let nonFinite = 0;
+          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) nonFinite++;
           const s = spanOf(r);
-          expect(Math.abs(s.minY), `slot-${slot} ${level}/${preset} minY 应为 0`).toBeLessThanOrEqual(0.001);
-          if (level === 'high') {
-            expect(s.xz / s.y, `slot-${slot} ${preset} High w/h 应 ⊂ 记档带 [${WH_MIN}, ${WH_MAX}]（大卡外伸主导——3c 收敛杠杆记档）`).toBeGreaterThanOrEqual(WH_MIN);
-            expect(s.xz / s.y).toBeLessThanOrEqual(WH_MAX);
-          }
+          assertSweepComboHealth({
+            tag: `nandina slot-${slot} ${level}/${preset}`,
+            groupCount: r.geometry.groups.length,
+            group0MaterialIndex: r.geometry.groups[0]!.materialIndex,
+            group1MaterialIndex: r.geometry.groups[1]!.materialIndex,
+            group0Tris: r.geometry.groups[0]!.count / 3,
+            barkTris: r.stats.barkTriangles,
+            group1Tris: r.geometry.groups[1]!.count / 3,
+            cardCount: r.stats.leafCards + r.stats.fruitCards,
+            minY: s.minY,
+            nonFiniteNormals: nonFinite,
+          });
           spans[level] = s;
         }
-        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」）
-        expect(Math.abs(spans.mid.xz - spans.high.xz), `slot-${slot} ${preset} Mid XZ 跨与 High 差应 ≤ ${SPAN_TOL_MID}`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.mid.y - spans.high.y), `slot-${slot} ${preset} Mid 总高与 High 差应 ≤ ${SPAN_TOL_MID}`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.low.xz - spans.high.xz), `slot-${slot} ${preset} Low XZ 跨与 High 差应 ≤ ${SPAN_TOL_LOW_W}（大平展卡壳化容差〔实测 ≤ 0.36〕——Low 恒不涨出）`).toBeLessThanOrEqual(SPAN_TOL_LOW_W);
-        expect(Math.abs(spans.low.y - spans.high.y), `slot-${slot} ${preset} Low 总高与 High 差应 ≤ ${SPAN_TOL_LOW_H}`).toBeLessThanOrEqual(SPAN_TOL_LOW_H);
+        measuredTotals[key] = row;
+        whHigh[key] = spans.high!.xz / spans.high!.y;
+        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」；成员容差行）
+        assertSpanContinuityAgainstBaseline('nandina', spans, key);
       }
     }
+    // 总面全表锁 + 预算带（bandPolicy measured-only）+ meta 声明面（基线单源——Baseline↔代码双向对账锁）
+    assertTriSweepAgainstBaseline('nandina', measuredTotals, assetMeta.triangleCount);
+    // High w/h 记档带（nandina = recorded-band 成员——基线单源）+ presets 族级断言
+    assertWhBandAgainstBaseline('nandina', whHigh);
+    assertPresetsAgainstBaseline('nandina', assetMeta.presets.map((p) => p.id));
   }, 300000);
 });

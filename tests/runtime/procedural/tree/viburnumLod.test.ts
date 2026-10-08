@@ -1,8 +1,10 @@
 /**
  * tests/runtime/procedural/tree/viburnumLod.test.ts —— 珊瑚树 LOD 三档几何不变量
- * 测试（T014.3 Step 3a，对称 euonymus/pittosporum Lod 组织——方法复制；快照数为
- * 珊瑚树自己的实测锚〔2026-10-06 Step 3a 探针，规范种子 morphSeedOf；48 组合全表
- * 锁〕；**双卡 × 三档 = 6 组合横扫 + Mid 卡不掩码（100% 存活卡——带下限倒逼定档，
+ * 测试（T014.3 Step 3a；**T032 阶段二 Step B 迁移：族级断言走 shrubFamilyHarness**
+ * ——总面全表锁 / 预算带 / w-h 族带 / 档间容差 / 皮面三档期望值唯一源 =
+ * docs/procedural-assets/baselines/shrub-engineering-baseline.json，本文件零硬编码族级数值；
+ * 快照历史锚〔2026-10-06 Step 3a 探针 + 3c 裁定 A 回调轮，规范种子 morphSeedOf〕随迁移入基线；
+ * **双卡 × 三档 = 6 组合横扫 + Mid 卡不掩码（100% 存活卡——带下限倒逼定档，
  * euonymus 首版同款先例：50% 族标准掩码实测 1782–2800 撞 2500 下限〔4 干 × K8
  * 大叶构型候选基数结构性偏低〕，密度上修即回归掩码记档归主代理）+ Low 逐保留簇
  * 壳卡（隔 2 簇实测 732–904 撞 800 下限 → 全簇壳，lagerstroemia 先例同法）+
@@ -53,53 +55,31 @@ import type { ViburnumGeometryResult } from '../../../../src/runtime/procedural/
 import { VIBURNUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/viburnum/viburnumShapeProfile';
 import type { ViburnumCardPresetId } from '../../../../src/runtime/procedural/tree/viburnum/viburnumShapeProfile';
 import { createGeometryTracker, leafCardXZ, spanOf } from '../../../support/procedural-tree/geometryHarness';
+import { meta as assetMeta } from '../../../../src/runtime/procedural/assets/asset_shrub_viburnum.asset';
+import {
+  assertPresetsAgainstBaseline,
+  assertSpanContinuityAgainstBaseline,
+  assertSweepComboHealth,
+  assertTriSweepAgainstBaseline,
+  assertWhBandAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
+import type { ShrubTotalsMap } from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
 const ASSET_ID = 'asset_shrub_viburnum';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
-/** High slot-0 皮面 / 总面快照（皮拓扑恒等不动——viburnumStructure 同款锁；rng
- *  消费 28439 六组合恒等锁在该分件，本件不重复计数循环） */
-const BARK_TRIS_LOCK = 2296;
-const TOTAL_HIGH_DEFAULT = 5388;
-/** Mid/Low slot-0 皮面（发射计划派生账：Mid = 基盖 24 + 基干 144 + L1 160 + L2 256
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——本文件族级数值零硬编码：
+ *  总面全表锁〔Step 3a 探针 2026-10-06 + 3c 裁定 A 回调轮 slot-1 两行重出入基线〕/
+ *  预算带 / w-h 族带 / 档间容差 / 皮面三档全部经 shrubFamilyHarness 消费；
+ *  rng 六组合恒等锁在 viburnumStructure 分件〔亦经基线单源〕，本件不重复计数循环） */
+const shrubBaseline = loadShrubBaseline();
+/** slot-0 皮面三档（发射计划派生账：Mid = 基盖 24 + 基干 144 + L1 160 + L2 256
  *  + L3 256〔L4 不发射〕；Low = 基盖 24 + 基干 144 + L1 160——lodPlanFor 模块头对账） */
-const BARK_TRIS_MID = 840;
-const BARK_TRIS_LOW = 328;
-/** 档间 bbox 容差（探针实测带 + 余量：Mid 卡不掩码 + 皮极值站点档间同保 → |Δ| 实测
- *  ≤ 0.001；Low |Δh| 实测 ≤ 0.12 / |Δw| 实测 ≤ 0.54——平展大叶卡横向伸出超壳卡宽轴
- *  的比例差〔大体量大卡档等比容差——lagerstroemia 4m 级树 Low XZ 0.6 同量级先例〕） */
-const SPAN_TOL_MID = 0.05;
-const SPAN_TOL_LOW_H = 0.15;
-const SPAN_TOL_LOW_W = 0.6;
-/** High w/h 带（8 槽 × 双卡 0.755–1.17——**族工程带 [0.74, 1.22] 全槽收敛锁
- *  〔3c 裁定 A 物理轴回调后收紧：slot-1 直立窄端 3a 涌现 0.67 越下界，经 stemLean
- *  5–17° + curve 0.28 最小幅度回调收敛 0.755——pittosporum slot-2「回调旋钮不调带」
- *  同型先例〕**；slot-2 宽扁端 1.17 带内宽端） */
-const WH_MIN = 0.74;
-const WH_MAX = 1.22;
-
-/** 8 槽 × 双卡总面锁定表（Step 3a 探针 2026-10-06 全表 + **3c 裁定 A 回调轮 slot-1
- *  两行重出**〔物理轴回调改连续形态值 → slot-1 卡人口微变——[high, mid, low]；
- *  确定性下同 seed 同面数，快照逐位锁；**Mid/Low 双卡同值带差**：Mid 卡不掩码 →
- *  双卡差 = 裸枝丢弃数（≤ 0.5%）；Low 壳卡数随簇表 → 双卡同值） */
-const TOTAL_LOCK: Record<`${number}/${'default' | 'blossom'}`, [number, number, number]> = {
-  '0/default': [5388, 3932, 1328],
-  '0/blossom': [5362, 3906, 1328],
-  '1/default': [5680, 4224, 1412],
-  '1/blossom': [5642, 4186, 1412],
-  '2/default': [5156, 3700, 1364],
-  '2/blossom': [5102, 3646, 1364],
-  '3/default': [5674, 4218, 1380],
-  '3/blossom': [5656, 4200, 1380],
-  '4/default': [5244, 3788, 1320],
-  '4/blossom': [5214, 3758, 1320],
-  '5/default': [5618, 4162, 1436],
-  '5/blossom': [5586, 4130, 1436],
-  '6/default': [4254, 2798, 1132],
-  '6/blossom': [4216, 2760, 1132],
-  '7/default': [6170, 4714, 1476],
-  '7/blossom': [6110, 4654, 1476],
-};
+const BARK_TRIS_LOCK = shrubBaseline.barkTopology.members.viburnum!.high;
+const TOTAL_HIGH_DEFAULT = shrubBaseline.triSweep.members.viburnum!.totals['0/default']![0];
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.viburnum!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.viburnum!.low;
 
 const { track, disposeAll } = createGeometryTracker<ViburnumGeometryResult>();
 
@@ -306,56 +286,48 @@ describe('Mid/Low 确定性（同 seed 同档同卡源逐位复现）', () => {
   }, 120000);
 });
 
-describe('8 槽 × 3 档 × 双卡横扫（48 组合面数全表锁 + 预算带 / 恰 2 组 / minY / 档间轮廓连续 / High w/h 带 / 法线健康）', () => {
-  it('总面逐位 = 探针全表锁定；预算带对账（High ≤ 20000〔实测 4216–6170〕/ Mid 2500–5000〔实测 2760–4714 全落带——**Mid 不掩码定档**：50% 掩码实测 1782–2800 撞下限，euonymus 首版同款先例〕/ Low 800–1600〔实测 1132–1476 全落带——逐保留簇壳定档〕）；恰 2 组 + 组账守恒；minY 全 0；档间 bbox 连续（Mid |Δ| ≤ 0.05 / Low |Δh| ≤ 0.15、|Δw| ≤ 0.60〔大体量大卡档等比容差——lagerstroemia 4m 级先例同量级〕）；High w/h ⊂ [0.74, 1.22]（族工程带全槽收敛——3c 裁定 A 回调后收紧）；法线有限', () => {
+describe('8 槽 × 3 档 × 双卡横扫（48 组合全表锁 + 预算带 / 组合结构健康 / 档间轮廓连续 / High w/h 带——族级断言走 shrubFamilyHarness，期望值基线单源）', () => {
+  it('总面逐位 = 基线全表锁（Step 3a 探针 2026-10-06 + 3c 裁定 A 回调轮实测入基线）；预算带对账（bandPolicy 全带——Mid 不掩码定档后全槽落带）；组合结构健康（恰 2 组 + 组账守恒 + minY 贴地 + 法线有限）；档间 bbox 连续（成员容差行 0.05/0.15/0.60——大体量大卡档等比容差）；High w/h ⊂ 族工程带（3c 裁定 A 回调后全槽收敛——首版 slot-1 0.67 越下界已收口）；meta.triangleCount = slot-0 High default + presets 族级断言（D44）', () => {
+    const measuredTotals: ShrubTotalsMap = {};
+    const whHigh: Record<string, number> = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'blossom'] as const) {
-        const lock = TOTAL_LOCK[`${slot}/${preset}`];
+        const key = `${slot}/${preset}`;
+        const row: [number, number, number] = [0, 0, 0];
         const spans = {} as Record<ProceduralLevel, { xz: number; y: number; minY: number }>;
         for (let li = 0; li < LEVELS.length; li++) {
           const level = LEVELS[li]!;
           const r = buildSlot(slot, level, preset);
-          const total = r.stats.barkTriangles + r.stats.leafTriangles + r.stats.flowerTriangles;
-          // 面数全表锁（探针快照——确定性下同 seed 同面数）
-          expect(total, `slot-${slot} ${preset} ${level} 总面应 = 全表锁定值 ${lock[li]}`).toBe(lock[li]);
-          // 预算带对账（灌木族带 014.1 终态 / lod-spec §5.2 硬界——48 组合全落带）
-          if (level === 'high') {
-            expect(total, `slot-${slot} ${preset} High 总面应 ≤ 20000（灌木族带上限）`).toBeLessThanOrEqual(20000);
-          } else if (level === 'mid') {
-            expect(total, `slot-${slot} ${preset} Mid 总面应落 2500–5000`).toBeGreaterThanOrEqual(2500);
-            expect(total).toBeLessThanOrEqual(5000);
-          } else {
-            expect(total, `slot-${slot} ${preset} Low 总面应落 800–1600`).toBeGreaterThanOrEqual(800);
-            expect(total).toBeLessThanOrEqual(1600);
-          }
-          // 恰 2 组 + 组账守恒
-          expect(r.geometry.groups, `slot-${slot} ${level}/${preset} 应恰 2 组`).toHaveLength(2);
-          expect(r.geometry.groups[0]!.materialIndex).toBe(0);
-          expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-          expect(r.geometry.groups[0]!.count / 3, `slot-${slot} ${level}/${preset} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
-          expect(r.geometry.groups[1]!.count / 3, `slot-${slot} ${level}/${preset} 组 1 三角 = (对列+圆锥序) × 2`).toBe(
-            (r.stats.leafCards + r.stats.flowerCards) * 2,
-          );
-          // 法线健康（皮/卡/壳卡 flat 法线全覆盖）
+          row[li] = r.stats.barkTriangles + r.stats.leafTriangles + r.stats.flowerTriangles;
+          // 组合结构健康 + 法线健康（族级不变量——harness 消费面）
           const nrm = r.geometry.getAttribute('normal');
-          let bad = 0;
-          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) bad++;
-          expect(bad, `slot-${slot} ${level}/${preset} 法线应有限无 NaN`).toBe(0);
-          // bbox：minY 贴地 + High w/h 实测带
+          let nonFinite = 0;
+          for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) nonFinite++;
           const s = spanOf(r);
-          expect(Math.abs(s.minY), `slot-${slot} ${level}/${preset} minY 应为 0`).toBeLessThanOrEqual(0.001);
-          if (level === 'high') {
-            expect(s.xz / s.y, `slot-${slot} ${preset} High w/h 应 ⊂ [${WH_MIN}, ${WH_MAX}]（slot-1 0.67 越族带下界记档——Structure 分件同款）`).toBeGreaterThanOrEqual(WH_MIN);
-            expect(s.xz / s.y).toBeLessThanOrEqual(WH_MAX);
-          }
+          assertSweepComboHealth({
+            tag: `viburnum slot-${slot} ${level}/${preset}`,
+            groupCount: r.geometry.groups.length,
+            group0MaterialIndex: r.geometry.groups[0]!.materialIndex,
+            group1MaterialIndex: r.geometry.groups[1]!.materialIndex,
+            group0Tris: r.geometry.groups[0]!.count / 3,
+            barkTris: r.stats.barkTriangles,
+            group1Tris: r.geometry.groups[1]!.count / 3,
+            cardCount: r.stats.leafCards + r.stats.flowerCards,
+            minY: s.minY,
+            nonFiniteNormals: nonFinite,
+          });
           spans[level] = s;
         }
-        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」）
-        expect(Math.abs(spans.mid.xz - spans.high.xz), `slot-${slot} ${preset} Mid XZ 跨与 High 差应 ≤ ${SPAN_TOL_MID}`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.mid.y - spans.high.y), `slot-${slot} ${preset} Mid 总高与 High 差应 ≤ ${SPAN_TOL_MID}`).toBeLessThanOrEqual(SPAN_TOL_MID);
-        expect(Math.abs(spans.low.xz - spans.high.xz), `slot-${slot} ${preset} Low XZ 跨与 High 差应 ≤ ${SPAN_TOL_LOW_W}（大体量大卡档等比容差——Low 恒窄不涨出）`).toBeLessThanOrEqual(SPAN_TOL_LOW_W);
-        expect(Math.abs(spans.low.y - spans.high.y), `slot-${slot} ${preset} Low 总高与 High 差应 ≤ ${SPAN_TOL_LOW_H}`).toBeLessThanOrEqual(SPAN_TOL_LOW_H);
+        measuredTotals[key] = row;
+        whHigh[key] = spans.high!.xz / spans.high!.y;
+        // 档间轮廓连续（档间身份一致——「同一棵树远近都是那棵树」；成员容差行）
+        assertSpanContinuityAgainstBaseline('viburnum', spans, key);
       }
     }
+    // 总面全表锁 + 预算带 + meta 声明面（基线单源——Baseline↔代码双向对账锁）
+    assertTriSweepAgainstBaseline('viburnum', measuredTotals, assetMeta.triangleCount);
+    // High w/h 族工程带（viburnum = 族带成员）+ presets 族级断言
+    assertWhBandAgainstBaseline('viburnum', whHigh);
+    assertPresetsAgainstBaseline('viburnum', assetMeta.presets.map((p) => p.id));
   }, 300000);
 });

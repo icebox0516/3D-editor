@@ -229,6 +229,11 @@ import { NANDINA_SLOT0_PROFILE } from './nandinaShapeProfile';
 import type { NandinaCardPresetId } from './nandinaShapeProfile';
 import type { ShrubShapeProfile } from '../shrub/shrubShapeProfile';
 import type { ProceduralLevel } from '../../../../domain/assets';
+import { UP, jitter, randUnit, distToSegmentSq, posHash, segOf, thinStations, shellCardRandOf } from '../shared/treeGeometryMath';
+import type { ChannelSeg } from '../shared/treeGeometryMath';
+import { emitBarkDomainTube, emitBarkDomainBaseCap } from '../shared/barkEmit';
+import type { BarkSink } from '../shared/barkEmit';
+import { emitCardSpatial, emitShellCardCentered } from '../shared/cardEmit';
 
 /** 卡候选描述子：烘焙前先收集（候选 → 通透过滤 → 掩码 → 双卡内容路由 → 两段式烘焙
  *  ，冠内高度权重需存活卡 Y 域）。尺寸/朝向 rng 无条件消费后存 **u 值**（不落域）——
@@ -269,24 +274,6 @@ interface ClusterRecord {
   dir: THREE.Vector3;
   /** 顶位簇（t≈1 位——「圆锥花序…顶生」/果序同位顶生的路由标记；零 rng 固定派生） */
   isTip: boolean;
-}
-
-/** 枝干发射槽：非索引三角形流（pos/normal/uv 三数组同步追加） */
-interface BarkSink {
-  pos: number[];
-  nrm: number[];
-  uv: number[];
-}
-
-/** 枝干通道线段（点到线段距离 < r 即硬抑制——通透规则①：cane 下部裸茎读向的主承载位） */
-interface ChannelSeg {
-  ax: number;
-  ay: number;
-  az: number;
-  bx: number;
-  by: number;
-  bz: number;
-  r2: number; // 半径平方（判定预热）
 }
 
 /** 干记录（多干骨架账目——Structure 测试的基盘起源/干数带/倾角带断言面） */
@@ -382,58 +369,6 @@ export interface NandinaGeometryResult {
      *  〔P1/P4 双帧承重〕的确定性散列派生，零 rng） */
     fruitDroopDeg: number[];
   };
-}
-
-/** 世界向上基向量（只读复用） */
-const UP = new THREE.Vector3(0, 1, 0);
-
-/** rng → [0,1) 均匀；对称抖动 ±span */
-function jitter(rng: () => number, span: number): number {
-  return (rng() - 0.5) * 2 * span;
-}
-
-/** rng → 单位球面随机方向（两次 rng 消费：z 平均分布 + 方位角均匀） */
-function randUnit(rng: () => number): THREE.Vector3 {
-  const z = rng() * 2 - 1;
-  const az = rng() * Math.PI * 2;
-  const r = Math.sqrt(Math.max(0, 1 - z * z));
-  return new THREE.Vector3(r * Math.cos(az), z, r * Math.sin(az));
-}
-
-/** 点到线段距离平方（通道判定；p 在 [a,b] 参数域外取端点距离） */
-function distToSegmentSq(
-  px: number,
-  py: number,
-  pz: number,
-  ax: number,
-  ay: number,
-  az: number,
-  bx: number,
-  by: number,
-  bz: number,
-): number {
-  const abx = bx - ax;
-  const aby = by - ay;
-  const abz = bz - az;
-  const apx = px - ax;
-  const apy = py - ay;
-  const apz = pz - az;
-  const lenSq = abx * abx + aby * aby + abz * abz;
-  const t = lenSq > 1e-12 ? Math.max(0, Math.min(1, (apx * abx + apy * aby + apz * abz) / lenSq)) : 0;
-  const dx = apx - abx * t;
-  const dy = apy - aby * t;
-  const dz = apz - abz * t;
-  return dx * dx + dy * dy + dz * dz;
-}
-
-/** x → [0,1)（确定性散列分量——壳卡身份/果序方位与拱垂散列的基元） */
-function fract01(x: number): number {
-  return x - Math.floor(x);
-}
-
-/** 位置确定性散列（salt 分通道——果序方位轴/拱垂角/壳卡身份共用，零 rng） */
-function posHash(px: number, py: number, pz: number, salt: number): number {
-  return fract01(Math.sin(px * 12.9898 + py * 78.233 + pz * 37.719 + salt * 53.71) * 43758.5453);
 }
 
 // ── 南天竹骨架姿态常量（euonymus/pittosporum/viburnus 整体复制——结构常数：槽间恒等） ──
@@ -583,14 +518,6 @@ const LEAF_UV_V_TIP = 2.97;
  *  重建——与叶卡 u 分立双契约） */
 const FRUIT_UV_V_BASE = 3.0;
 const FRUIT_UV_V_TIP = 5.95;
-/** 皮域 uv 常量（三域之三：皮域 v ∈ [6.0, 6.97]）：逐管归一弧长 6.0 → 6.97
- *  （<7 守卫；底盖 = 带中位 6.485）——全网格 v 域身份标记单调可分（v<3 ⇔ 复叶卡
- *  / 3≤v<6 ⇔ 果序卡 / v≥6 ⇔ 皮），**枝龄 v 域门控**（幼枝红 twigColor ↔ 老干灰
- *  oldStemColor 两段谱系的 3b 消费面——归一弧长 = 枝龄代理：干基段 v≈6.0 老干端
- *  / 梢段 v≈6.97 当年生端） */
-const BARK_UV_V_BASE = 6.0;
-const BARK_UV_V_TIP = 6.97;
-const BARK_UV_V_CAP = 6.485;
 
 // ── LOD 三档发射计划（家族方法复制——档位只改「发射」，不改骨架决策/rng 消费序） ──
 
@@ -670,16 +597,6 @@ function lodPlanFor(profile: ShrubShapeProfile, level: ProceduralLevel): LodEmis
   };
 }
 
-/** 轴向站点抽取（step ≤ 1 原数组透传——High 逐位不变；step > 1 每 step 站取一 + 恒保末站） */
-function thinStations<T>(list: T[], step: number): T[] {
-  if (step <= 1) return list;
-  const out: T[] = [];
-  for (let i = 0; i < list.length; i += step) out.push(list[i]!);
-  const last = list[list.length - 1]!;
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-}
-
 /** Low 壳卡半幅余量（米）：复叶大卡自簇心的常态伸出 ≈ r̂×簇半径 + 卡长（0.30–0.45
  *  宽 × 0.72–0.88 长 → 卡长 0.22–0.40——族内最大卡档）——取 0.12 使壳卡吞并簇
  *  半径 + 常态伸出域的代表性下段（**竖向居中锚定**下壳卡不涨出 High bbox，极值
@@ -691,201 +608,8 @@ const LOW_SHELL_CARDS_PER_CLUSTER = 2;
  *  与烘焙卡比例同源，档间剪影语义一致；族先例同法） */
 const LOW_SHELL_RATIO = 1 / ((0.72 + 0.88) / 2);
 
-/** Low 壳卡逐卡身份（aLeafRand 契约值 ∈ [0,1)）：簇心 sin 散列 + 第二卡派生错相（零 rng
- *  ——簇位表跨档同源，壳卡身份随簇确定；同簇双卡色相微错开避免同色块读向） */
-function shellCardRandOf(cx: number, cy: number, cz: number, derive: number): number {
-  const base = fract01(Math.sin(cx * 12.9898 + cy * 78.233 + cz * 37.719) * 43758.5453);
-  return derive === 0 ? base : fract01(base * 7.31 + 0.37);
-}
-
-/**
- * 锥度管发射（平行传输标架——无树皮微起伏：皮语言不立号第四例维持〔cane 光滑
- * 质感归 3b〕）：沿站点序列逐段发射外向绕制四边形（右手系 (N,B,T) 下外向）；
- * uv = 环向 θ/2π × **逐管归一弧长 v ∈ [6.0, 6.97]**（皮域冻结接口——每管归一：
- * **枝龄 v 域门控**〔幼枝红 ↔ 老干灰两段谱系的 3b 消费面——色值 import
- * NANDINA_PRESET_COLOR_ANCHORS.twig/oldStem 单源，几何侧零色值〕与环向纹带；
- * euonymus/pittosporum/viburnum 同法逐段复制）。
- */
-function emitTube(
-  sink: BarkSink,
-  points: THREE.Vector3[],
-  radii: number[],
-  radial: number,
-): void {
-  const stations = points.length;
-  const tangents: THREE.Vector3[] = [];
-  for (let i = 0; i < stations; i++) {
-    const prev = points[Math.max(0, i - 1)]!;
-    const next = points[Math.min(stations - 1, i + 1)]!;
-    tangents.push(next.clone().sub(prev).normalize());
-  }
-  // 平行传输法向：首站取与世界 up 最不共线基，后续投影去切向分量
-  const normals: THREE.Vector3[] = [];
-  const t0 = tangents[0]!;
-  let seed = Math.abs(t0.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  normals.push(seed.clone().sub(t0.clone().multiplyScalar(t0.dot(seed))).normalize());
-  for (let i = 1; i < stations; i++) {
-    const t = tangents[i]!;
-    const n = normals[i - 1]!.clone().sub(t.clone().multiplyScalar(t.dot(normals[i - 1]!)));
-    if (n.lengthSq() < 1e-8) n.copy(seed).sub(t.clone().multiplyScalar(t.dot(seed)));
-    normals.push(n.normalize());
-  }
-  const arcs: number[] = [0];
-  for (let i = 1; i < stations; i++) arcs.push(arcs[i - 1]! + points[i]!.distanceTo(points[i - 1]!));
-  const totalArc = Math.max(1e-6, arcs[stations - 1]!);
-  const vOf = (i: number): number => BARK_UV_V_BASE + (arcs[i]! / totalArc) * (BARK_UV_V_TIP - BARK_UV_V_BASE);
-
-  for (let i = 0; i < stations - 1; i++) {
-    const tA = tangents[i]!;
-    const nA = normals[i]!;
-    const bA = tA.clone().cross(nA); // B = T×N（(N,B,T) 右手系）
-    const tB = tangents[i + 1]!;
-    const nB = normals[i + 1]!;
-    const bB = tB.clone().cross(nB);
-    const pA = points[i]!;
-    const pB = points[i + 1]!;
-    const rA = radii[i]!;
-    const rB = radii[i + 1]!;
-    const vA = vOf(i);
-    const vB = vOf(i + 1);
-    for (let j = 0; j < radial; j++) {
-      const u0 = j / radial;
-      const u1 = (j + 1) / radial;
-      /** 单顶点发射（θ 分数 u → 环向基展开；法线 = 环向外向 e(θ)） */
-      const emit = (p: THREE.Vector3, n: THREE.Vector3, b: THREE.Vector3, r: number, u: number, v: number): void => {
-        const theta = u * Math.PI * 2;
-        const ct = Math.cos(theta);
-        const st = Math.sin(theta);
-        sink.pos.push(p.x + (n.x * ct + b.x * st) * r, p.y + (n.y * ct + b.y * st) * r, p.z + (n.z * ct + b.z * st) * r);
-        sink.nrm.push(n.x * ct + b.x * st, n.y * ct + b.y * st, n.z * ct + b.z * st);
-        sink.uv.push(u, v);
-      };
-      // 顶点流：a0 a1 b1 | a0 b1 b0（外向绕制）
-      emit(pA, nA, bA, rA, u0, vA);
-      emit(pA, nA, bA, rA, u1, vA);
-      emit(pB, nB, bB, rB, u1, vB);
-      emit(pA, nA, bA, rA, u0, vA);
-      emit(pB, nB, bB, rB, u1, vB);
-      emit(pB, nB, bB, rB, u0, vB);
-    }
-  }
-}
-
-/** 基干底盖（per 干）：封住从上方斜看进空心干身的可见洞；扇面 (c, V_j, V_{j+1})，
- *  法线 −Y（贴地朝下——近地视角不可见，封洞功能位）；v = 皮域带中位。 */
-function emitBaseCapTri(sink: BarkSink, center: THREE.Vector3, radius: number, radial: number): void {
-  const tangent = new THREE.Vector3(0, 1, 0);
-  const seed = Math.abs(tangent.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  const n = seed.clone().sub(tangent.clone().multiplyScalar(tangent.dot(seed))).normalize();
-  const b = tangent.clone().cross(n);
-  for (let j = 0; j < radial; j++) {
-    const th0 = (j / radial) * Math.PI * 2;
-    const th1 = ((j + 1) / radial) * Math.PI * 2;
-    const v0 = center.clone().addScaledVector(n, radius * Math.cos(th0)).addScaledVector(b, radius * Math.sin(th0));
-    const v1 = center.clone().addScaledVector(n, radius * Math.cos(th1)).addScaledVector(b, radius * Math.sin(th1));
-    for (const [vtx, u, vv] of [
-      [center, 0.5, BARK_UV_V_CAP],
-      [v1, 0.5 + 0.5 * Math.cos(th1), BARK_UV_V_CAP],
-      [v0, 0.5 + 0.5 * Math.cos(th0), BARK_UV_V_CAP],
-    ] as const) {
-      sink.pos.push(vtx.x, vtx.y, vtx.z);
-      sink.nrm.push(-tangent.x, -tangent.y, -tangent.z);
-      sink.uv.push(u, vv);
-    }
-  }
-}
-
 // ── 卡发射（组 1——复叶卡 v∈[0.0,2.97] / 果序卡 v∈[3.0,5.95]；两卡种同 emitCard
 //    顶点流，u 语义按卡种分域：复叶 = 横向 0–1 空间坐标 / 果序 = 逐卡相位） ──
-
-/** 6 顶点卡横向空间坐标布局（emitCard 顶点流 r0 r1 t1 | r0 t1 t0——r0/t0 左缘 0 /
- *  r1/t1 右缘 1，根边与尖边同映射） */
-const U_SPATIAL_LAYOUT = [0, 1, 1, 0, 1, 0] as const;
-
-/**
- * 单卡发射（6 顶点 2 tri 四边形；根边 → 尖边）。uv 契约（冻结接口 2——u 语义按
- * 卡种分域）：**复叶卡 u = 卡内横向空间坐标 [0,1]**（SDF 卡心居中消费——014.1
- * 修复轮终态族契约）/ **果序卡 u = 逐卡相位**（候选 rand 卡内 6 顶点同值——花木
- * 族花/果卡契约，横向空间坐标由 3b 方案 A 位置投影重建）；v = 沿卡长轴根 → 尖
- * （各自 v 域）。aLeafRand = cardRand（逐卡相位/变奏宿主——两卡种共用；果序卡
- * uv.u 同值双消费）；aBend 根→尖非降（根 0.12·hw / 尖 0.52+0.44·hw——两卡种同
- * 公式同常数，**果序卡硬轴档的顶点契约实值**〔分档在 3b 材质侧消费〕，皮组恒 0）。
- */
-function emitCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  r0: THREE.Vector3,
-  r1: THREE.Vector3,
-  t0: THREE.Vector3,
-  t1: THREE.Vector3,
-  normal: THREE.Vector3,
-  cardRand: number,
-  uPhase: boolean,
-  vBase: number,
-  vTip: number,
-  hw: number,
-): void {
-  const bendRoot = 0.12 * hw; // 根边（簇内节位端语义）≈ 0
-  const bendTip = 0.52 + 0.44 * hw; // 尖边大；丛顶卡 > 丛底卡（家族公式）
-  const verts: [THREE.Vector3, number, number, number][] = [
-    [r0, uPhase ? cardRand : U_SPATIAL_LAYOUT[0], vBase, bendRoot],
-    [r1, uPhase ? cardRand : U_SPATIAL_LAYOUT[1], vBase, bendRoot],
-    [t1, uPhase ? cardRand : U_SPATIAL_LAYOUT[2], vTip, bendTip],
-    [r0, uPhase ? cardRand : U_SPATIAL_LAYOUT[3], vBase, bendRoot],
-    [t1, uPhase ? cardRand : U_SPATIAL_LAYOUT[4], vTip, bendTip],
-    [t0, uPhase ? cardRand : U_SPATIAL_LAYOUT[5], vTip, bendTip],
-  ];
-  for (const [v, u, vv, bb] of verts) {
-    pos.push(v.x, v.y, v.z);
-    nrm.push(normal.x, normal.y, normal.z);
-    uv.push(u, vv);
-    rand.push(cardRand);
-    bend.push(bb);
-  }
-}
-
-/**
- * Low 壳卡发射：簇心交叉竖卡——宽轴 w（水平单位向量）× 宽半幅 = ratio × 半幅（卡
- *  语言比例在 Low 壳卡延续：1/aspect 域中值 1.25）、高轴 UP × 半幅；**竖向居中
- *  锚定**（根边下移 half/2——大平展卡冠的 Low 壳不涨出 High bbox：壳卡竖域
- *  [cy − half/2, cy + half/2]）；六顶点卡 / uv = **叶域契约**（u = 卡内横向空间
- *  坐标 {0,1}——与 High 复叶烘焙卡同契约；v ∈ [0.0, 2.97]——壳卡 = 簇心代表
- *  复叶卡〔「1 卡 = 整簇复叶伞面」语义的远距化〕，档间 SDF 同消费）/ aLeafRand =
- *  壳卡簇心散列身份 / aBend 契约与 High 卡同构（同公式同常数）；卡面法线 =
- *  w × UP（水平——竖卡双面读向）。**autumn Low 壳卡同 default**（果序 @Low 亚
- *  像素 + autumn 远读红冠身份由 3b 叶色键控承载 ⇒ Low 双卡几何逐位恒等——
- *  pittosporum blossom 同款先例记档）。
- */
-function emitShellCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  center: THREE.Vector3,
-  w: THREE.Vector3,
-  half: number,
-  ratio: number,
-  cardRand: number,
-  hw: number,
-): void {
-  const halfW = half * ratio; // 卡语言比例延续（宽轴）
-  const base = center.clone().addScaledVector(UP, -half * 0.5); // 竖向居中锚定
-  const r0 = base.clone().addScaledVector(w, -halfW);
-  const r1 = base.clone().addScaledVector(w, halfW);
-  const t0 = r0.clone().addScaledVector(UP, half);
-  const t1 = r1.clone().addScaledVector(UP, half);
-  const n = w.clone().cross(UP).normalize();
-  emitCard(pos, nrm, uv, rand, bend, r0, r1, t0, t1, n, cardRand, false, LEAF_UV_V_BASE, LEAF_UV_V_TIP, hw);
-}
-
-/** 通道线段构造（半径平方预热） */
-function segOf(a: THREE.Vector3, b: THREE.Vector3, radius: number): ChannelSeg {
-  return { ax: a.x, ay: a.y, az: a.z, bx: b.x, by: b.y, bz: b.z, r2: radius * radius };
-}
 
 /**
  * 分枝递归：level 0–1（L1–L2——**两级短链**）；路径 = 起点方向 + 每步游走 +
@@ -939,7 +663,7 @@ function growBranch(
   }
   // 管发射按档位计划：未发射级（Mid/Low L2）只递归不发射——站点/簇位/卡候选/rng 照常
   if (lod.emitTube[1 + level]!) {
-    emitTube(ctx.bark, thinStations(pts, lod.stationStep[1 + level]!), thinStations(radii, lod.stationStep[1 + level]!), lod.radial[1 + level]!);
+    emitBarkDomainTube(ctx.bark, thinStations(pts, lod.stationStep[1 + level]!), thinStations(radii, lod.stationStep[1 + level]!), lod.radial[1 + level]!);
   }
   ctx.levelBranches[1 + level]!++;
   ctx.levelRadiusSum[1 + level]! += startR;
@@ -1186,13 +910,13 @@ export function buildNandinaGeometry(
         p = p.clone().addScaledVector(d, stemLen / profile.stems.segs);
       }
     }
-    emitTube(
+    emitBarkDomainTube(
       ctx.bark,
       thinStations(stemPts, lod.stationStep[0]!),
       thinStations(stemRadii, lod.stationStep[0]!),
       lod.radial[0]!,
     );
-    emitBaseCapTri(ctx.bark, stemPts[0]!, stemRadii[0]!, lod.radial[0]!);
+    emitBarkDomainBaseCap(ctx.bark, stemPts[0]!, stemRadii[0]!, lod.radial[0]!);
     ctx.levelBranches[0]!++;
     ctx.levelRadiusSum[0]! += baseR;
     ctx.maxY = Math.max(ctx.maxY, stemPts[stemPts.length - 1]!.y);
@@ -1404,15 +1128,13 @@ export function buildNandinaGeometry(
         1,
       );
       const half = cluster.radius + LOW_SHELL_MARGIN;
-      emitShellCard(
-        cardPos, cardNrm, cardUv, cardRand, cardBend,
-        cluster.center, h, half, LOW_SHELL_RATIO,
-        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 0), hw,
+      emitShellCardCentered(
+        cardPos, cardNrm, cardUv, cardRand, cardBend, cluster.center, h, half, LOW_SHELL_RATIO,
+        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 0), LEAF_UV_V_BASE, LEAF_UV_V_TIP, hw,
       );
-      emitShellCard(
-        cardPos, cardNrm, cardUv, cardRand, cardBend,
-        cluster.center, perp, half, LOW_SHELL_RATIO,
-        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 1), hw,
+      emitShellCardCentered(
+        cardPos, cardNrm, cardUv, cardRand, cardBend, cluster.center, perp, half, LOW_SHELL_RATIO,
+        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 1), LEAF_UV_V_BASE, LEAF_UV_V_TIP, hw,
       );
       clusterLeaves[ci] = LOW_SHELL_CARDS_PER_CLUSTER;
       cardRhat.push(1, 1); // 壳面 r̂ 恒 1.0（壳即簇外壳）
@@ -1462,7 +1184,7 @@ export function buildNandinaGeometry(
         const r1 = card.center.clone().addScaledVector(w, halfW);
         const t0 = r0.clone().addScaledVector(dir, panicleLen);
         const t1 = r1.clone().addScaledVector(dir, panicleLen);
-        emitCard(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, n, card.rand, true, FRUIT_UV_V_BASE, FRUIT_UV_V_TIP, hw);
+        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, n, card.rand, true, FRUIT_UV_V_BASE, FRUIT_UV_V_TIP, hw);
         fruitCards++;
         clusterLeaves[card.clusterIndex]!++;
         cardRhat.push(card.rhat);
@@ -1481,7 +1203,7 @@ export function buildNandinaGeometry(
         const t0 = r0.clone().addScaledVector(card.cardDir, height);
         const t1 = r1.clone().addScaledVector(card.cardDir, height);
         const n = card.side.clone().cross(card.cardDir).normalize();
-        emitCard(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, n, card.rand, false, LEAF_UV_V_BASE, LEAF_UV_V_TIP, hw);
+        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, n, card.rand, false, LEAF_UV_V_BASE, LEAF_UV_V_TIP, hw);
         leafCards++;
         clusterLeaves[card.clusterIndex]!++;
         cardRhat.push(card.rhat);

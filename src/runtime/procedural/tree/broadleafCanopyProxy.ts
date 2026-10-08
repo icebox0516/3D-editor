@@ -155,6 +155,9 @@ import { HIBISCUS_SHAPE_PROFILES } from './hibiscus/hibiscusShapeProfile';
 import { buildRosaGeometry } from './rosa/rosaGeometry';
 import { ROSA_SHAPE_PROFILES } from './rosa/rosaShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
+// T032 阶段二 Step A：UP/fract01/shellCardRandOf 三助手自本模块逐字节复制收敛至
+// shared/treeGeometryMath（与树种几何文件同一实现源——「同常数同式」耦合由共享构造保证）
+import { UP, shellCardRandOf } from './shared/treeGeometryMath';
 
 // ── 预算与形态常数（锁定账目：lod-spec §5.2 canopy 列；调值须同步预算表与本模块头）──
 
@@ -179,21 +182,6 @@ const MAX_INFLATE = 2.1;
 /** 包络外溢容差（米）：卡半幅钳制使 canopy 冠包络 ⊆ 簇场球包络 + 此值（簇场球包络
  *  ≈ High 实测冠幅——Low 窄卡树种〔垂柳〕反低于真实冠幅，canopy 以 High 为身份基准） */
 const ENVELOPE_POKE = 0.15;
-
-/** 世界向上基向量（只读复用） */
-const UP = new THREE.Vector3(0, 1, 0);
-
-/** x → [0,1)（确定性散列分量） */
-function fract01(x: number): number {
-  return x - Math.floor(x);
-}
-
-/** Low 壳卡逐卡身份同式（aLeafRand 契约值 ∈ [0,1)）：簇心 sin 散列 + 第二卡派生错相——
- *  与 13 树种几何文件 shellCardRandOf 同常数同式（零 rng，共享簇逐位同值） */
-function shellCardRandOf(cx: number, cy: number, cz: number, derive: number): number {
-  const base = fract01(Math.sin(cx * 12.9898 + cy * 78.233 + cz * 37.719) * 43758.5453);
-  return derive === 0 ? base : fract01(base * 7.31 + 0.37);
-}
 
 // ── 树种接入表（18 树种按 assetId 全可用——T011 阔叶 13 + T012.1 conifer 首例 cedrus + T012.2 conifer 转正例 metasequoia + T012.3 conifer 第三例 juniperus + T012.4 conifer 第四例 bungeana + T012.6 第五例 kaizuka；buildLow = 该树种现有几何生成器 Low 档）──
 

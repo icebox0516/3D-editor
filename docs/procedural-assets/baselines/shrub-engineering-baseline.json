@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "1.0-shrub",
+  "baselineVersion": "1.0",
+  "generator": "一次性探针实测（T032 阶段二 Step B：六成员 8 槽 × 双卡 × 3 档真实构建全横扫 + slot-0 rng 六组合计数 + 皮面跨槽实测——探针用后即删，无常驻生成器，见 notes.note-no-generator）+ 既有 green 测试字面量核对双法收口（96 表行 / rng 六值 / 皮面三档 / w-h 带 / 容差全部逐位一致）",
+  "family": "shrub",
+  "familyLabel": "灌木族",
+  "scope": "T014 六成员（冬青卫矛/海桐/珊瑚树/南天竹/木槿/月季）全链收官工程数值；消费方 = shrubFamilyHarness（T032 阶段二 Step B——族级断言期望值唯一源）+ 同族后续成员（014.7 杜鹃起）轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 conifer 基线（schema 1.0）同构但字段面按灌木族断言面适配：双卡 rng 六组合 / 预算带成员策略 / w-h 记档带例外 / 档间容差包络为灌木特有——schema 版本注明 1.0-shrub。",
+  "sources": {
+    "taskRecords": {
+      "euonymus": "tasks/014.1-euonymus.md 完成记录",
+      "pittosporum": "tasks/014.2-pittosporum.md 完成记录",
+      "viburnum": "tasks/014.3-viburnum.md 完成记录",
+      "nandina": "tasks/014.4-nandina.md 完成记录",
+      "hibiscus": "tasks/014.5-hibiscus.md 完成记录",
+      "rosa": "tasks/014.6-rosa.md 完成记录"
+    },
+    "precedents": "docs/procedural-assets/precedents/shrub.md",
+    "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 灌木行（High ≤ 20000 / Mid 2500–5000 / Low 800–1600 候选带）",
+    "decision": "DECISIONS.md D49（轻轨基建推广——本基线的决策锚）"
+  },
+  "members": [
+    "euonymus",
+    "pittosporum",
+    "viburnum",
+    "nandina",
+    "hibiscus",
+    "rosa"
+  ],
+  "budgetRow": {
+    "unit": "三角形实数（多材质组之和：皮 + 叶卡 (+ 花卡|果卡 器官和)）；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方",
+    "high": {
+      "min": null,
+      "max": 20000
+    },
+    "mid": {
+      "min": 2500,
+      "max": 5000
+    },
+    "low": {
+      "min": 800,
+      "max": 1600
+    },
+    "bandPolicy": {
+      "unit": "成员级带策略（越带记档结构化——族带下限不作硬断言的主代理裁定随成员记档）",
+      "members": {
+        "euonymus": {
+          "mid": "band",
+          "low": "band"
+        },
+        "pittosporum": {
+          "mid": "band",
+          "low": "band"
+        },
+        "viburnum": {
+          "mid": "band",
+          "low": "band"
+        },
+        "nandina": {
+          "mid": "measured-only",
+          "low": "measured-only"
+        },
+        "hibiscus": {
+          "mid": "band",
+          "low": "band"
+        },
+        "rosa": {
+          "mid": "upper-only",
+          "low": "band"
+        }
+      },
+      "note": "high 恒为硬上限（六成员全断言）；mid=band → 2500–5000 全带断言；mid=upper-only → 仅 ≤5000 上限（rosa——朵级小卡 + 复叶小卡构型的结构性低位，部分槽低于 2500 越下界记档，预算带第六数据点归族门）；measured-only → 仅全表实测锁定、不断族带（nandina——少大卡构型卡面积 5–14× 先例 ⇒ 计数不可同带平移，主代理 2026-10-06 裁定不硬断族带下限，Mid/Low 实测带归族门重估记档）",
+      "source": "六成员 Lod 横扫预算对账现状 + tasks/014.4 / 014.6 主代理裁定句"
+    },
+    "source": "docs/procedural-assets/lod-spec.md §5.2 灌木行 + T014 立项候选带"
+  },
+  "triSweep": {
+    "unit": "总面三角形实数 [high, mid, low] × 16 键（8 槽 × 双卡——确定性下同 seed 同面数，全表逐位锁）",
+    "members": {
+      "euonymus": {
+        "totals": {
+          "0/default": [
+            10370,
+            4718,
+            1374
+          ],
+          "0/clipped": [
+            9800,
+            4414,
+            1374
+          ],
+          "1/default": [
+            10680,
+            4844,
+            1362
+          ],
+          "1/clipped": [
+            10242,
+            4642,
+            1362
+          ],
+          "2/default": [
+            9220,
+            4116,
+            1374
+          ],
+          "2/clipped": [
+            8160,
+            3586,
+            1374
+          ],
+          "3/default": [
+            10104,
+            4592,
+            1374
+          ],
+          "3/clipped": [
+            8446,
+            3768,
+            1374
+          ],
+          "4/default": [
+            9916,
+            4484,
+            1434
+          ],
+          "4/clipped": [
+            8380,
+            3720,
+            1434
+          ],
+          "5/default": [
+            10320,
+            4688,
+            1330
+          ],
+          "5/clipped": [
+            10340,
+            4680,
+            1330
+          ],
+          "6/default": [
+            7304,
+            3188,
+            1166
+          ],
+          "6/clipped": [
+            8324,
+            3698,
+            1166
+          ],
+          "7/default": [
+            10760,
+            4906,
+            1430
+          ],
+          "7/clipped": [
+            10120,
+            4604,
+            1430
+          ]
+        },
+        "metaTriangleCount": 10370,
+        "metaEqualsSlot0HighDefault": true
+      },
+      "pittosporum": {
+        "totals": {
+          "0/default": [
+            7634,
+            3422,
+            844
+          ],
+          "0/blossom": [
+            7072,
+            3422,
+            844
+          ],
+          "1/default": [
+            7802,
+            3482,
+            832
+          ],
+          "1/blossom": [
+            7050,
+            3482,
+            832
+          ],
+          "2/default": [
+            7544,
+            3372,
+            856
+          ],
+          "2/blossom": [
+            7038,
+            3372,
+            856
+          ],
+          "3/default": [
+            7718,
+            3472,
+            848
+          ],
+          "3/blossom": [
+            7058,
+            3472,
+            848
+          ],
+          "4/default": [
+            7966,
+            3586,
+            908
+          ],
+          "4/blossom": [
+            7418,
+            3586,
+            908
+          ],
+          "5/default": [
+            7310,
+            3238,
+            824
+          ],
+          "5/blossom": [
+            6616,
+            3238,
+            824
+          ],
+          "6/default": [
+            6416,
+            2836,
+            820
+          ],
+          "6/blossom": [
+            5934,
+            2836,
+            820
+          ],
+          "7/default": [
+            8482,
+            3848,
+            908
+          ],
+          "7/blossom": [
+            7756,
+            3848,
+            908
+          ]
+        },
+        "metaTriangleCount": 7634,
+        "metaEqualsSlot0HighDefault": true
+      },
+      "viburnum": {
+        "totals": {
+          "0/default": [
+            5388,
+            3932,
+            1328
+          ],
+          "0/blossom": [
+            5362,
+            3906,
+            1328
+          ],
+          "1/default": [
+            5680,
+            4224,
+            1412
+          ],
+          "1/blossom": [
+            5642,
+            4186,
+            1412
+          ],
+          "2/default": [
+            5156,
+            3700,
+            1364
+          ],
+          "2/blossom": [
+            5102,
+            3646,
+            1364
+          ],
+          "3/default": [
+            5674,
+            4218,
+            1380
+          ],
+          "3/blossom": [
+            5656,
+            4200,
+            1380
+          ],
+          "4/default": [
+            5244,
+            3788,
+            1320
+          ],
+          "4/blossom": [
+            5214,
+            3758,
+            1320
+          ],
+          "5/default": [
+            5618,
+            4162,
+            1436
+          ],
+          "5/blossom": [
+            5586,
+            4130,
+            1436
+          ],
+          "6/default": [
+            4254,
+            2798,
+            1132
+          ],
+          "6/blossom": [
+            4216,
+            2760,
+            1132
+          ],
+          "7/default": [
+            6170,
+            4714,
+            1476
+          ],
+          "7/blossom": [
+            6110,
+            4654,
+            1476
+          ]
+        },
+        "metaTriangleCount": 5388,
+        "metaEqualsSlot0HighDefault": true
+      },
+      "nandina": {
+        "totals": {
+          "0/default": [
+            1274,
+            598,
+            640
+          ],
+          "0/autumn": [
+            1274,
+            598,
+            640
+          ],
+          "1/default": [
+            1282,
+            618,
+            664
+          ],
+          "1/autumn": [
+            1282,
+            618,
+            664
+          ],
+          "2/default": [
+            1266,
+            596,
+            656
+          ],
+          "2/autumn": [
+            1266,
+            596,
+            656
+          ],
+          "3/default": [
+            1270,
+            600,
+            648
+          ],
+          "3/autumn": [
+            1270,
+            600,
+            648
+          ],
+          "4/default": [
+            1258,
+            590,
+            620
+          ],
+          "4/autumn": [
+            1258,
+            590,
+            620
+          ],
+          "5/default": [
+            1278,
+            600,
+            640
+          ],
+          "5/autumn": [
+            1278,
+            600,
+            640
+          ],
+          "6/default": [
+            1206,
+            552,
+            600
+          ],
+          "6/autumn": [
+            1206,
+            552,
+            600
+          ],
+          "7/default": [
+            1368,
+            668,
+            704
+          ],
+          "7/autumn": [
+            1368,
+            668,
+            704
+          ]
+        },
+        "metaTriangleCount": 1274,
+        "metaEqualsSlot0HighDefault": true
+      },
+      "hibiscus": {
+        "totals": {
+          "0/default": [
+            8792,
+            3916,
+            1466
+          ],
+          "0/foliage": [
+            8792,
+            3916,
+            1236
+          ],
+          "1/default": [
+            8828,
+            3936,
+            1466
+          ],
+          "1/foliage": [
+            8828,
+            3936,
+            1244
+          ],
+          "2/default": [
+            8742,
+            3936,
+            1476
+          ],
+          "2/foliage": [
+            8742,
+            3936,
+            1244
+          ],
+          "3/default": [
+            8690,
+            3868,
+            1442
+          ],
+          "3/foliage": [
+            8690,
+            3868,
+            1220
+          ],
+          "4/default": [
+            8690,
+            3876,
+            1442
+          ],
+          "4/foliage": [
+            8690,
+            3876,
+            1228
+          ],
+          "5/default": [
+            8682,
+            3852,
+            1446
+          ],
+          "5/foliage": [
+            8682,
+            3852,
+            1232
+          ],
+          "6/default": [
+            7550,
+            3282,
+            1374
+          ],
+          "6/foliage": [
+            7550,
+            3282,
+            1172
+          ],
+          "7/default": [
+            9504,
+            4378,
+            1520
+          ],
+          "7/foliage": [
+            9504,
+            4378,
+            1272
+          ]
+        },
+        "metaTriangleCount": 8792,
+        "metaEqualsSlot0HighDefault": true
+      },
+      "rosa": {
+        "totals": {
+          "0/default": [
+            5680,
+            2462,
+            1042
+          ],
+          "0/foliage": [
+            5680,
+            2462,
+            970
+          ],
+          "1/default": [
+            5824,
+            2552,
+            1056
+          ],
+          "1/foliage": [
+            5824,
+            2552,
+            982
+          ],
+          "2/default": [
+            5430,
+            2304,
+            1046
+          ],
+          "2/foliage": [
+            5430,
+            2304,
+            970
+          ],
+          "3/default": [
+            5904,
+            2600,
+            1070
+          ],
+          "3/foliage": [
+            5904,
+            2600,
+            990
+          ],
+          "4/default": [
+            5466,
+            2356,
+            1000
+          ],
+          "4/foliage": [
+            5466,
+            2356,
+            946
+          ],
+          "5/default": [
+            5774,
+            2510,
+            1076
+          ],
+          "5/foliage": [
+            5774,
+            2510,
+            1006
+          ],
+          "6/default": [
+            4984,
+            2066,
+            992
+          ],
+          "6/foliage": [
+            4984,
+            2066,
+            938
+          ],
+          "7/default": [
+            5976,
+            2632,
+            1078
+          ],
+          "7/foliage": [
+            5976,
+            2632,
+            1002
+          ]
+        },
+        "metaTriangleCount": 5680,
+        "metaEqualsSlot0HighDefault": true
+      }
+    },
+    "source": "T032 阶段二 Step B 一次性探针实测（与六成员 Lod TOTAL_LOCK 字面量 96 表行逐位一致——双法收口）"
+  },
+  "rngLedger": {
+    "constraint": "rng 流六组合恒等（三档 × 双卡——档位只改发射、preset 只进消费后映射：骨架/干/簇位/器官候选生成不读 preset；发射省略不省略消费，任何条件跳过消费都违约；方位公式/器官派生/壳卡身份为零 rng 确定性函数）",
+    "members": {
+      "euonymus": {
+        "rngConstantAcrossSixCombos": 56554
+      },
+      "pittosporum": {
+        "rngConstantAcrossSixCombos": 42425
+      },
+      "viburnum": {
+        "rngConstantAcrossSixCombos": 28439
+      },
+      "nandina": {
+        "rngConstantAcrossSixCombos": 4356
+      },
+      "hibiscus": {
+        "rngConstantAcrossSixCombos": 36948
+      },
+      "rosa": {
+        "rngConstantAcrossSixCombos": 24198
+      }
+    },
+    "newMemberRule": "第七成员起（014.7 起）rng 六组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面）",
+    "source": "六成员 Structure 分件 rng 六组合锁（56554/42425/28439/4356/36948/24198）+ 探针实测逐位一致"
+  },
+  "barkTopology": {
+    "constraint": "皮拓扑三档快照（发射计划派生账）跨槽/跨卡恒等（bark 不读 preset、不读槽——结构性保证）",
+    "members": {
+      "euonymus": {
+        "high": 3710,
+        "mid": 1386,
+        "low": 490
+      },
+      "pittosporum": {
+        "high": 3180,
+        "mid": 1188,
+        "low": 420
+      },
+      "viburnum": {
+        "high": 2296,
+        "mid": 840,
+        "low": 328
+      },
+      "nandina": {
+        "high": 1116,
+        "mid": 492,
+        "low": 492
+      },
+      "hibiscus": {
+        "high": 3252,
+        "mid": 876,
+        "low": 492
+      },
+      "rosa": {
+        "high": 2650,
+        "mid": 730,
+        "low": 410
+      }
+    },
+    "source": "六成员 Structure/Lod 分件皮面三档快照 + 探针实测（跨槽恒等六成员全部实测成立）"
+  },
+  "whBand": {
+    "unit": "High 档涌现 w/h（8 槽 × 双卡）",
+    "familyBand": [
+      0.74,
+      1.22
+    ],
+    "familyBandSource": "euonymusLod 灌木族工程带首定义（2026-10-05 主代理裁定——乔木圆丘带 [0.85, 1.15] 不约束灌木冠形差异轴；slot-3 偏丛 / slot-2 宽扁槽设计位谱带两端）",
+    "members": {
+      "euonymus": {
+        "band": [
+          0.74,
+          1.22
+        ],
+        "kind": "family-band"
+      },
+      "pittosporum": {
+        "band": [
+          0.74,
+          1.22
+        ],
+        "kind": "family-band"
+      },
+      "viburnum": {
+        "band": [
+          0.74,
+          1.22
+        ],
+        "kind": "family-band"
+      },
+      "nandina": {
+        "band": [
+          0.75,
+          1.11
+        ],
+        "kind": "recorded-band",
+        "exception": "note-wh-nandina"
+      },
+      "hibiscus": {
+        "band": [
+          0.66,
+          1.02
+        ],
+        "kind": "recorded-band",
+        "exception": "note-wh-hibiscus"
+      },
+      "rosa": {
+        "band": [
+          0.83,
+          1.28
+        ],
+        "kind": "recorded-band",
+        "exception": "note-wh-rosa"
+      }
+    },
+    "rule": "族带成员（euonymus/pittosporum/viburnum）实测 ⊆ 族带；记档带成员（nandina/hibiscus/rosa）实测 ⊆ 各自记档带（涌现记档带——envelopeWidthRatio 仅密度场参考系，非硬身份带）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
+    "source": "六成员 Lod/Structure w-h 带锁定值 + 探针实测范围对账（0.755–1.215 / 0.787–1.172 / 0.755–1.171 / 0.759–1.109 / 0.680–1.017 / 0.835–1.274）"
+  },
+  "spanContinuity": {
+    "unit": "档间 bbox 轮廓连续容差（Mid |Δ| 双向 / Low |Δh| / Low |Δw|——档间身份一致「同一棵丛远近都是那棵丛」）",
+    "members": {
+      "euonymus": {
+        "midTol": 0.05,
+        "lowHTol": 0.1,
+        "lowWTol": 0.2
+      },
+      "pittosporum": {
+        "midTol": 0.05,
+        "lowHTol": 0.1,
+        "lowWTol": 0.2
+      },
+      "viburnum": {
+        "midTol": 0.05,
+        "lowHTol": 0.15,
+        "lowWTol": 0.6
+      },
+      "nandina": {
+        "midTol": 0.15,
+        "lowHTol": 0.25,
+        "lowWTol": 0.4
+      },
+      "hibiscus": {
+        "midTol": 0.15,
+        "lowHTol": 0.3,
+        "lowWTol": 0.4
+      },
+      "rosa": {
+        "midTol": 0.05,
+        "lowHTol": 0.05,
+        "lowWTol": 0.25
+      }
+    },
+    "familyEnvelope": {
+      "midTol": [
+        0.05,
+        0.15
+      ],
+      "lowHTol": [
+        0.05,
+        0.3
+      ],
+      "lowWTol": [
+        0.2,
+        0.6
+      ]
+    },
+    "rule": "成员行 = 各自测试锁定容差（体量/卡语言差分——大体量大卡档等比容差、竖向居中锚定壳卡紧容差）；familyEnvelope = 六成员容差 min–max 机械包络（新成员档间连续从包络起步——包络外即红）",
+    "source": "六成员 Lod SPAN_TOL_* 锁定值"
+  },
+  "dualCard": {
+    "constraint": "双卡几何互异守恒（D19.2 presetSplitsGeometry）：两卡 position 数组互异（分源/内容路由真实生效）+ 皮面跨卡恒等（bark 不读 preset）",
+    "members": {
+      "euonymus": {
+        "altPreset": "clipped",
+        "totalEqualAtSlot0High": false
+      },
+      "pittosporum": {
+        "altPreset": "blossom",
+        "totalEqualAtSlot0High": false
+      },
+      "viburnum": {
+        "altPreset": "blossom",
+        "totalEqualAtSlot0High": false
+      },
+      "nandina": {
+        "altPreset": "autumn",
+        "totalEqualAtSlot0High": true
+      },
+      "hibiscus": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": true
+      },
+      "rosa": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": true
+      }
+    },
+    "note": "totalEqualAtSlot0High：true = 器官卡 1:1 置换守恒（nandina 果序 / hibiscus / rosa 花卡——总面与 preset 无关的结构性保证）；false = 分源/减载（euonymus 包络分源 / pittosporum 伴生减载 / viburnum 裸枝丢弃——High 档总面随卡变化）；Low 档总面六成员实测跨卡同值（壳卡数随簇表的结构性保证，不单列字段）",
+    "source": "六成员 Structure 双卡分源块 + 探针 slot-0 实测"
+  },
+  "presets": {
+    "members": {
+      "euonymus": [
+        "default",
+        "clipped",
+        "aurea",
+        "albo"
+      ],
+      "pittosporum": [
+        "default",
+        "blossom",
+        "variegata"
+      ],
+      "viburnum": [
+        "default",
+        "blossom"
+      ],
+      "nandina": [
+        "default",
+        "autumn"
+      ],
+      "hibiscus": [
+        "default",
+        "foliage"
+      ],
+      "rosa": [
+        "default",
+        "foliage"
+      ]
+    },
+    "note": "D44 族门承接（非空 + default 居首）；六成员卡集 4/3/2/2/2/2 卡——注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts（T032 阶段三单源化范围），本表为 harness 侧族级断言期望值",
+    "source": "六成员 asset meta presets 声明（探针读取）"
+  },
+  "notes": [
+    {
+      "id": "note-no-generator",
+      "fact": "基线生成方式",
+      "detail": "conifer 基线有常驻生成器（scripts/conifer-baseline.mjs）；本基线 = 一次性探针实测（探针测试用后即删）+ green 测试字面量核对双法收口——T032 阶段二任务书授权口径。后续成员数据行 = 其自身测试实测后回填本表（数值零发明）；表损坏修复走各成员测试 + 探针复测，勿手改数值"
+    },
+    {
+      "id": "note-band-policy-nandina",
+      "fact": "nandina Mid/Low 越族带",
+      "detail": "Mid 实测 558–674 / Low 实测 604–704 低于族带下段——少大卡构型（卡面积 ≈ 族先例 5–14×）⇒ 三角形计数结构性低于族带，面积等效密度对账记档见 nandinaGeometry 模块头；主代理 2026-10-06 裁定不硬断族带下限（bandPolicy.measured-only），预算带第四数据点 + 族带重估归族门"
+    },
+    {
+      "id": "note-band-policy-rosa-mid",
+      "fact": "rosa Mid 部分槽越下界",
+      "detail": "Mid 实测 2066–2632，部分槽（0/2/4/6）低于族带 Mid 下界 2500——朵级小卡（0.04–0.05）+ 复叶小卡（0.04–0.07）构型的结构性低位（bandPolicy.mid=upper-only 仅断上限）；预算带第六数据点归族门重估记档（nandina 先例同型）"
+    },
+    {
+      "id": "note-wh-nandina",
+      "fact": "nandina w/h 记档带 [0.75, 1.11]",
+      "detail": "直立窄幅谱（3c 裁定 A 两轮校准终值带：卡上倾内收 + 大卡外伸 cap 0.11 + 干姿收紧共构）；带 ⊆ 族带（收紧带非越带）；slot-0 锚 0.98 及 slot-1/2/4/7 仍越 ≤0.85 收敛目标的差距记档归 Step 4（校准护栏两轮封顶）。历史中间态（首版涌现约 0.62–0.67 越族带下界段）经两轮校准收带，历史不回改"
+    },
+    {
+      "id": "note-wh-hibiscus",
+      "fact": "hibiscus w/h 记档带 [0.66, 1.02]",
+      "detail": "直立端 slot-1 下探 0.68 越族带下界 0.74（直立开张干姿 5–14° + 枝级外拱 + 中卡外伸共构的端点槽涌现）；Step 4 像素判读取舍记档——记档带例外结构化，不断红"
+    },
+    {
+      "id": "note-wh-rosa",
+      "fact": "rosa w/h 记档带 [0.83, 1.28]",
+      "detail": "slot-2 宽幅端 1.274 微越族工程带上界 1.22 槽级记档归族门（014.6 裁定 7——w/h 第六数据点宽端谱补全，族内首例配置面越带上端槽，仅此一槽）"
+    },
+    {
+      "id": "note-viburnum-wh-converged",
+      "fact": "viburnum w/h 全槽收敛",
+      "detail": "3c 裁定 A 物理轴回调后 8 槽收敛族带（实测 0.755–1.171）；首版 3a 涌现 slot-1 直立窄端 0.67 越下界已收口（历史中间态不回改）——迁移前测试消息文本中的「slot-1 0.67 越族带下界记档」为历史引文"
+    },
+    {
+      "id": "note-hibiscus-rng-36948",
+      "fact": "hibiscus rng 恒等数值",
+      "detail": "36948（Structure 分件锁定 + 探针实测逐位一致；T032 阶段二派遣简报引文同值）"
+    }
+  ]
+}

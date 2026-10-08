@@ -151,6 +151,11 @@ import { METASEQUOIA_SLOT0_PROFILE } from './metasequoiaShapeProfile';
 import type { ConiferShapeProfile } from '../conifer/coniferShapeProfile';
 import type { BroadleafClusterRecord } from '../broadleaf/broadleafClusterField';
 import type { ProceduralLevel } from '../../../../domain/assets';
+import { UP, jitter, randUnit, distToSegmentSq, fract01, posHash, segOf, thinStations, shellCardRandOf, arcOf, sagAxis } from '../shared/treeGeometryMath';
+import type { ChannelSeg } from '../shared/treeGeometryMath';
+import { emitTube, emitBaseCapTri } from '../shared/barkEmit';
+import type { BarkSink } from '../shared/barkEmit';
+import { emitShellCardBend } from '../shared/cardEmit';
 
 /** 羽卡描述子：烘焙前先收集（候选 → 通透过滤 → 两段式烘焙；bend 随候选携带） */
 interface FeatherCard {
@@ -173,24 +178,6 @@ interface FeatherCard {
 /** 叶簇记录：挂点 + 簇中心 + 簇方向（= 挂点枝切向）+ 半径——羽簇的簇空间。
  *  T021.6 家族共享契约同构（canopy proxy 消费——BroadleafClusterRecord 字段兼容） */
 type ClusterRecord = BroadleafClusterRecord;
-
-/** 枝干发射槽：非索引三角形流（pos/normal/uv 三数组同步追加——器官卡同槽） */
-interface BarkSink {
-  pos: number[];
-  nrm: number[];
-  uv: number[];
-}
-
-/** 枝干通道线段（点到线段距离 < r 即硬抑制——密冠露干的通透规则） */
-interface ChannelSeg {
-  ax: number;
-  ay: number;
-  az: number;
-  bx: number;
-  by: number;
-  bz: number;
-  r2: number; // 半径平方（判定预热）
-}
 
 /** 器官候选位（双器官账目原料：cone / strobili 共池分账） */
 interface FruitCandidate {
@@ -279,58 +266,6 @@ export interface MetasequoiaGeometryResult {
     /** 通道线段表（诊断/测试口径：ax..bz + 半径 r；世界坐标 = 贴地平移前） */
     channels: { ax: number; ay: number; az: number; bx: number; by: number; bz: number; r: number }[];
   };
-}
-
-/** 世界向上基向量（只读复用） */
-const UP = new THREE.Vector3(0, 1, 0);
-
-/** rng → [0,1) 均匀；对称抖动 ±span */
-function jitter(rng: () => number, span: number): number {
-  return (rng() - 0.5) * 2 * span;
-}
-
-/** rng → 单位球面随机方向（两次 rng 消费：z 平均分布 + 方位角均匀） */
-function randUnit(rng: () => number): THREE.Vector3 {
-  const z = rng() * 2 - 1;
-  const az = rng() * Math.PI * 2;
-  const r = Math.sqrt(Math.max(0, 1 - z * z));
-  return new THREE.Vector3(r * Math.cos(az), z, r * Math.sin(az));
-}
-
-/** 点到线段距离平方（通道判定；p 在 [a,b] 参数域外取端点距离） */
-function distToSegmentSq(
-  px: number,
-  py: number,
-  pz: number,
-  ax: number,
-  ay: number,
-  az: number,
-  bx: number,
-  by: number,
-  bz: number,
-): number {
-  const abx = bx - ax;
-  const aby = by - ay;
-  const abz = bz - az;
-  const apx = px - ax;
-  const apy = py - ay;
-  const apz = pz - az;
-  const lenSq = abx * abx + aby * aby + abz * abz;
-  const t = lenSq > 1e-12 ? Math.max(0, Math.min(1, (apx * abx + apy * aby + apz * abz) / lenSq)) : 0;
-  const dx = apx - abx * t;
-  const dy = apy - aby * t;
-  const dz = apz - abz * t;
-  return dx * dx + dy * dy + dz * dz;
-}
-
-/** x → [0,1)（确定性散列分量——双器官账目零 rng 的布点源） */
-function fract01(x: number): number {
-  return x - Math.floor(x);
-}
-
-/** 位置确定性散列（salt 分通道——器官排序抽选/色档/姿态/尺寸共用，零 rng） */
-function posHash(x: number, y: number, z: number, salt: number): number {
-  return fract01(Math.sin(x * 12.9898 + y * 78.233 + z * 37.719 + salt * 53.71) * 43758.5453);
 }
 
 // ── 对生轮生形态常数（工程设定——几何私有算法面；Spec 依据见 metasequoiaShapeProfile
@@ -468,123 +403,10 @@ function lodPlanFor(profile: ConiferShapeProfile, level: ProceduralLevel): LodEm
   };
 }
 
-/** 轴向站点抽取（step ≤ 1 原数组透传——High 逐位不变；step > 1 每 step 站取一 + 恒保末站） */
-function thinStations<T>(list: T[], step: number): T[] {
-  if (step <= 1) return list;
-  const out: T[] = [];
-  for (let i = 0; i < list.length; i += step) out.push(list[i]!);
-  const last = list[list.length - 1]!;
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-}
-
 // ── 锥度管发射（家族方法复制：平行传输标架 + 外向绕制四边形；无树皮起伏——
 //    水杉纵长条片-纤维剥落为纯材质语言（ConiferBarkProfile 全组 3b 消费），几何侧
 //    零起伏场。**v 域逐管归一**：vScale = TUBE_V_MAX / 全弧长——三级帧域球果卡自
 //    1.0 起，任意管长按比例缩放恒落 [0, 0.92]（雪松主干归一防线的全程推广）────────
-
-/**
- * 锥度管发射：沿站点序列（points/radii 等长）平行传输标架，逐段发射外向绕制四边形
- * （三角形 (a0,b1,b0)/(a0,a1,b1)——右手系 (N,B,T) 下外向），uv = 环向 θ/2π × 逐管
- * 归一累计弧长（vScale = TUBE_V_MAX / 弧长，调用方传入）。
- */
-function emitTube(
-  sink: BarkSink,
-  points: THREE.Vector3[],
-  radii: number[],
-  radial: number,
-  vScale: number,
-): void {
-  const stations = points.length;
-  const tangents: THREE.Vector3[] = [];
-  for (let i = 0; i < stations; i++) {
-    const prev = points[Math.max(0, i - 1)]!;
-    const next = points[Math.min(stations - 1, i + 1)]!;
-    tangents.push(next.clone().sub(prev).normalize());
-  }
-  // 平行传输法向：首站取与世界 up 最不共线基，后续投影去切向分量
-  const normals: THREE.Vector3[] = [];
-  const t0 = tangents[0]!;
-  let seed = Math.abs(t0.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  normals.push(seed.clone().sub(t0.clone().multiplyScalar(t0.dot(seed))).normalize());
-  for (let i = 1; i < stations; i++) {
-    const t = tangents[i]!;
-    const n = normals[i - 1]!.clone().sub(t.clone().multiplyScalar(t.dot(normals[i - 1]!)));
-    if (n.lengthSq() < 1e-8) n.copy(seed).sub(t.clone().multiplyScalar(t.dot(seed)));
-    normals.push(n.normalize());
-  }
-  const arcs: number[] = [0];
-  for (let i = 1; i < stations; i++) arcs.push(arcs[i - 1]! + points[i]!.distanceTo(points[i - 1]!));
-
-  for (let i = 0; i < stations - 1; i++) {
-    const tA = tangents[i]!;
-    const nA = normals[i]!;
-    const bA = tA.clone().cross(nA); // B = T×N（(N,B,T) 右手系）
-    const tB = tangents[i + 1]!;
-    const nB = normals[i + 1]!;
-    const bB = tB.clone().cross(nB);
-    const pA = points[i]!;
-    const pB = points[i + 1]!;
-    const rA = radii[i]!;
-    const rB = radii[i + 1]!;
-    const vA = arcs[i]! * vScale;
-    const vB = arcs[i + 1]! * vScale;
-    for (let j = 0; j < radial; j++) {
-      const j1 = (j + 1) % radial;
-      const u0 = j / radial;
-      const u1 = (j + 1) / radial;
-      // 顶点流：a0 a1 b1 | a0 b1 b0（外向绕制）
-      const push = (p: THREE.Vector3, n: THREE.Vector3, b: THREE.Vector3, jj: number, r: number, u: number, v: number): void => {
-        const c = Math.cos((jj / radial) * Math.PI * 2);
-        const s = Math.sin((jj / radial) * Math.PI * 2);
-        sink.pos.push(p.x + (n.x * c + b.x * s) * r, p.y + (n.y * c + b.y * s) * r, p.z + (n.z * c + b.z * s) * r);
-        sink.nrm.push(n.x * c + b.x * s, n.y * c + b.y * s, n.z * c + b.z * s);
-        sink.uv.push(u, v);
-      };
-      push(pA, nA, bA, j, rA, u0, vA);
-      push(pA, nA, bA, j1, rA, u1, vA);
-      push(pB, nB, bB, j1, rB, u1, vB);
-      push(pA, nA, bA, j, rA, u0, vA);
-      push(pB, nB, bB, j1, rB, u1, vB);
-      push(pB, nB, bB, j, rB, u0, vB);
-    }
-  }
-}
-
-/** 主干底盖：封住从上方斜看进空心干身的可见洞；扇面 (c, V_j, V_{j+1})，法线 +Y */
-function emitBaseCapTri(sink: BarkSink, center: THREE.Vector3, radius: number, radial: number): void {
-  const tangent = new THREE.Vector3(0, 1, 0); // 主干首站切向恒近 +Y（lean 幅度小）
-  const seed = Math.abs(tangent.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  const n = seed.clone().sub(tangent.clone().multiplyScalar(tangent.dot(seed))).normalize();
-  const b = tangent.clone().cross(n);
-  for (let j = 0; j < radial; j++) {
-    const th0 = (j / radial) * Math.PI * 2;
-    const th1 = ((j + 1) / radial) * Math.PI * 2;
-    const v0 = center.clone().addScaledVector(n, radius * Math.cos(th0)).addScaledVector(b, radius * Math.sin(th0));
-    const v1 = center.clone().addScaledVector(n, radius * Math.cos(th1)).addScaledVector(b, radius * Math.sin(th1));
-    for (const [vtx, u, vv] of [
-      [center, 0.5, 0.5],
-      [v0, 0.5 + 0.4 * Math.cos(th0), 0.5 + 0.4 * Math.sin(th0)],
-      [v1, 0.5 + 0.4 * Math.cos(th1), 0.5 + 0.4 * Math.sin(th1)],
-    ] as const) {
-      sink.pos.push(vtx.x, vtx.y, vtx.z);
-      sink.nrm.push(tangent.x, tangent.y, tangent.z);
-      sink.uv.push(u, vv);
-    }
-  }
-}
-
-/** 通道线段构造（半径平方预热） */
-function segOf(a: THREE.Vector3, b: THREE.Vector3, radius: number): ChannelSeg {
-  return { ax: a.x, ay: a.y, az: a.z, bx: b.x, by: b.y, bz: b.z, r2: radius * radius };
-}
-
-/** 站点序列全弧长（逐管归一 vScale 的分母） */
-function arcOf(points: THREE.Vector3[]): number {
-  let arc = 0;
-  for (let i = 1; i < points.length; i++) arc += points[i]!.distanceTo(points[i - 1]!);
-  return Math.max(arc, 1e-6);
-}
 
 // ── 双器官下垂账目（零 rng——koelreuteria 账目法改写；「足额候选 posHash 排序 +
 //    keep 抽选」；长柄下垂姿态 = 水杉改写，vs 雪松直立如烛）─────────────────────────
@@ -661,12 +483,6 @@ function accountOrgans(ctx: BuildCtx, profile: ConiferShapeProfile): { cones: Or
   return { cones, strobili };
 }
 
-/** 弯垂轴构造（器官共用：竖直向下 + 外倾水平分量——「长柄下垂 + 弯垂」姿态） */
-function sagAxis(az: number, sagAmount: number, sagGain: number): THREE.Vector3 {
-  const out = new THREE.Vector3(Math.cos(az), 0, Math.sin(az)).multiplyScalar(sagAmount * sagGain);
-  return new THREE.Vector3(0, -1, 0).add(out).normalize();
-}
-
 /**
  * 单枚球果发射：**长柄下垂交叉方卡**（2 卡 × 2 tri——交叉方位对展）：卡根坐挂点下方
  * CONE_STALK 果柄处（「果柄伸长、成熟时下垂」Verified + s06 柄 2–3cm Observed），
@@ -739,53 +555,6 @@ function emitStrobilusCard(sink: BarkSink, st: OrganCard): void {
 }
 
 // ── Low 壳卡（簇位表驱动——确定性几何，非 billboard；单切向竖卡 × 隔簇抽取）──────────
-
-/** Low 壳卡逐卡身份（aLeafRand 契约值 ∈ [0,1)）：簇心 sin 散列（零 rng——簇位表跨档同源） */
-function shellCardRandOf(cx: number, cy: number, cz: number): number {
-  return fract01(Math.sin(cx * 12.9898 + cy * 78.233 + cz * 37.719) * 43758.5453);
-}
-
-/**
- * Low 壳卡发射：簇心切向竖卡——宽轴 = 簇切向水平投影，高轴 UP，半幅 = 簇半径 +
- * LOW_SHELL_MARGIN；六顶点卡 / aLeafRand / aBend 契约与 High 羽卡同构（根边 v 域
- * 基 / 尖边 v 域顶；**aBend 沿用簇位弧长权重**（clusterBends 平行账——沿枝弧长
- * 语义 Low 档不失；尖边 = 根 + 0.28 末级跨度）。**uv v∈[0, 0.99] 羽卡帧**（壳卡 =
- * 整簇抽象 → 材质 Low 档 8 元素羽 SDF 同帧——「Low 单卡」冻结接口）。
- */
-function emitShellCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  center: THREE.Vector3,
-  w: THREE.Vector3,
-  half: number,
-  cardRand: number,
-  bendRoot: number,
-): void {
-  const bendTip = bendRoot + 0.28; // 末级跨度（lf 1.0——与 High L5 尖边跨度同常数）
-  const r0 = center.clone().addScaledVector(w, -half);
-  const r1 = center.clone().addScaledVector(w, half);
-  const t0 = r0.clone().addScaledVector(UP, half);
-  const t1 = r1.clone().addScaledVector(UP, half);
-  const n = w.clone().cross(UP).normalize();
-  const verts: [THREE.Vector3, number, number, number][] = [
-    [r0, 0, 0.0, bendRoot],
-    [r1, 1, 0.0, bendRoot],
-    [t1, 1, FEATHER_V_TIP, bendTip],
-    [r0, 0, 0.0, bendRoot],
-    [t1, 1, FEATHER_V_TIP, bendTip],
-    [t0, 0, FEATHER_V_TIP, bendTip],
-  ];
-  for (const [v, u, vv, b] of verts) {
-    pos.push(v.x, v.y, v.z);
-    nrm.push(n.x, n.y, n.z);
-    uv.push(u, vv);
-    rand.push(cardRand);
-    bend.push(b);
-  }
-}
 
 // ── 卡发射辅助（六顶点卡——aBend 根→尖契约序）────────────────────────────────────
 
@@ -904,7 +673,7 @@ export function buildMetasequoiaGeometry(
     lod.radial[0]!,
     TUBE_V_MAX / arcOf(trunkPts), // 逐管归一——v 域上限恒 0.92 < 1.0（三级帧域防线）
   );
-  emitBaseCapTri(bark, trunkPts[0]!, trunkRadii[0]!, lod.radial[0]!);
+  emitBaseCapTri(bark, trunkPts[0]!, trunkRadii[0]!, lod.radial[0]!, 0.4);
   ctx.maxY = Math.max(ctx.maxY, trunkPts[trunkPts.length - 1]!.y);
 
   /** 主干半径/位置插值（挂点处子枝起径连续源） */
@@ -1064,11 +833,9 @@ export function buildMetasequoiaGeometry(
       h.y = 0; // 簇切向水平投影
       if (h.lengthSq() < 1e-6) h.set(1, 0, 0); // 近铅垂切向的确定性回退
       h.normalize();
-      emitShellCard(
-        leafPos, leafNrm, leafUv, leafRand, leafBend,
-        cluster.center, h, half,
-        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z),
-        ctx.clusterBends[i]!,
+      emitShellCardBend(
+        leafPos, leafNrm, leafUv, leafRand, leafBend, cluster.center, h, half, 0.0, FEATHER_V_TIP,
+        shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z), ctx.clusterBends[i]!,
       );
     }
   } else {

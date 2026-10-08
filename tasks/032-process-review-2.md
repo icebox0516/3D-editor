@@ -1,6 +1,6 @@
 # T032 流程评审二轮：资产生产体系优化（T013/T014 一周对比）
 
-> 状态：**in-progress（2026-10-08 立项——用户 grill-me 会话六裁定〔全按推荐〕；阶段一 done 本会话，阶段二/三插 014.7 前〔用户授权打断 D35 串行链一次，见 D49 第 6 条〕，阶段四随 014.7 生效验证）** ｜ 无 workflow（流程任务） ｜ 前置：无 ｜ 决策锚：D48（收口记录单源）/ D49（轻轨基建推广 + 代码复制收敛）。
+> 状态：**in-progress（2026-10-08 立项——用户 grill-me 会话六裁定〔全按推荐〕；阶段一 done〔文档面〕+ 阶段二 done 2026-10-08〔共享几何工具模块 + shrubFamilyHarness + 测试消费迁移〕，阶段三插 014.7 前〔用户授权打断 D35 串行链一次，见 D49 第 6 条〕，阶段四随 014.7 生效验证）** ｜ 无 workflow（流程任务） ｜ 前置：无 ｜ 决策锚：D48（收口记录单源）/ D49（轻轨基建推广 + 代码复制收敛）。
 
 ## Goal
 
@@ -43,3 +43,11 @@
 3. **threejs-towers 归档附注**：原预绑定 T028 建筑线（未立项）——T028 立项时从 `.zcode/skills/_archive/threejs-towers/` 恢复并重登记路由（README 已删除节登记）。
 
 遗留：spine.md 两条「试行待补证」条款与 precedents 行宽膨胀为评审观察项，未在六裁定范围——归阶段四评估输入，不动正文。
+
+阶段二（2026-10-08）：常规事实集见本任务 commit message（D48）。记偏差与例外：
+
+1. **事故与中断**：Step B（shrubFamilyHarness + 测试迁移）首次派遣因子代理 5 小时限额 [1308] 中断——半成品自洽（harness 554 行 + 基线 JSON + mutation 27 it + 12 测试文件已迁 5，定向 111 例绿）；限额重置后续作代理「先审计后补完」，并修复中断遗留的 15 个 typecheck 错（vitest 不做类型检查，定向跑测试未暴露）。
+2. **超出简报预期的迁移面**：`broadleafCanopyProxy.ts` 作为第 33 个文件并入共享模块消费（清册复扫发现其 UP/fract01/shellCardRandOf 为逐字节第 33 份副本，模块头自述「与 13 树种同常数同式」）——留副本即违背 D49-4，并入。
+3. **行为变化面 = 仅 thinStations**：30 个值判旧版文件全量测试证实潜伏「丢末站」缺陷零触发，迁移消费索引判版后无一需保留旧包装；其余收敛点均为零行为差改写（同算式同常量同求值序），首轮迁移曾因参数序错位红 3 例（osmanthusLod 等），修共享签名对齐调用点后全绿——未改任何测试期望值。
+4. **未收敛项记档（主代理接受执行代理判定）**：① Materials/ShapeSlots/Stage 测试不迁 harness（纯物种材质语义 / 配置面断言 / mount 常量——非族级期望数值面；如族门横向验收需要再整族同改评估）；② Step A 侧真变体留物种文件——lagerstroemia 斑驳补层全套 / conifer 结构卡 emitCard ×5 / 单·双文件 shell 卡变体 ×4 / micromalus petal 卡 / osmanthus roleOf 双段 / 骨架逻辑（growBranch/lodPlanFor/针叶递归）——「真实逻辑差异或收益不抵签名面扩张」，shared 模块头已记档。
+5. **stale 文本顺手修正两处**（非锁定值）：nandinaLod it 标题引校准前旧带 [0.90,1.36]（可执行常量 0.75/1.11 与基线一致）；euonymusLod/hibiscusLod 消息文本中修复轮前旧 rng 数——权威锁定在 Structure 分件与基线，Lod 文件不计数 rng。

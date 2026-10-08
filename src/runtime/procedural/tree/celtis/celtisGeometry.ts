@@ -76,9 +76,14 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CELTIS_SLOT0_PROFILE } from './celtisShapeProfile';
-import type { BroadleafBarkRelief, BroadleafShapeProfile } from '../broadleaf/broadleafShapeProfile';
+import type { BroadleafShapeProfile } from '../broadleaf/broadleafShapeProfile';
 import type { BroadleafClusterRecord } from '../broadleaf/broadleafClusterField';
 import type { ProceduralLevel } from '../../../../domain/assets';
+import { UP, jitter, randUnit, distToSegmentSq, segOf, thinStations, shellCardRandOf } from '../shared/treeGeometryMath';
+import type { ChannelSeg } from '../shared/treeGeometryMath';
+import { emitReliefTube, emitBaseCapTri } from '../shared/barkEmit';
+import type { BarkSink } from '../shared/barkEmit';
+import { emitShellCard } from '../shared/cardEmit';
 
 /** 叶卡描述子：烘焙前先收集（候选 → 通透过滤 → 两段式烘焙，冠内高度权重需存活卡 Y 域） */
 interface LeafCard {
@@ -98,24 +103,6 @@ interface LeafCard {
 /** 叶簇记录：挂点 + 簇中心 + 簇方向（= 挂点枝切向）+ 半径（枝梢驱动叶簇）——T021.6 收编
  *  家族共享契约（字段语义真相源 = ../broadleaf/broadleafClusterField，本地名零 churn） */
 type ClusterRecord = BroadleafClusterRecord;
-
-/** 枝干发射槽：非索引三角形流（pos/normal/uv 三数组同步追加） */
-interface BarkSink {
-  pos: number[];
-  nrm: number[];
-  uv: number[];
-}
-
-/** 枝干通道线段（点到线段距离 < r 即硬抑制——冠内通透规则①） */
-interface ChannelSeg {
-  ax: number;
-  ay: number;
-  az: number;
-  bx: number;
-  by: number;
-  bz: number;
-  r2: number; // 半径平方（判定预热）
-}
 
 /** 局部空腔球（冠内通透规则③） */
 interface CavitySphere {
@@ -184,48 +171,6 @@ export interface CeltisGeometryResult {
     /** 逐存活卡簇内归一化半径（对齐存活卡烘焙序——shellBias 外偏的结构证据） */
     leafRhat: number[];
   };
-}
-
-/** 世界向上基向量（只读复用） */
-const UP = new THREE.Vector3(0, 1, 0);
-
-/** rng → [0,1) 均匀；对称抖动 ±span */
-function jitter(rng: () => number, span: number): number {
-  return (rng() - 0.5) * 2 * span;
-}
-
-/** rng → 单位球面随机方向（两次 rng 消费：z 平均分布 + 方位角均匀） */
-function randUnit(rng: () => number): THREE.Vector3 {
-  const z = rng() * 2 - 1;
-  const az = rng() * Math.PI * 2;
-  const r = Math.sqrt(Math.max(0, 1 - z * z));
-  return new THREE.Vector3(r * Math.cos(az), z, r * Math.sin(az));
-}
-
-/** 点到线段距离平方（通道判定；p 在 [a,b] 参数域外取端点距离） */
-function distToSegmentSq(
-  px: number,
-  py: number,
-  pz: number,
-  ax: number,
-  ay: number,
-  az: number,
-  bx: number,
-  by: number,
-  bz: number,
-): number {
-  const abx = bx - ax;
-  const aby = by - ay;
-  const abz = bz - az;
-  const apx = px - ax;
-  const apy = py - ay;
-  const apz = pz - az;
-  const lenSq = abx * abx + aby * aby + abz * abz;
-  const t = lenSq > 1e-12 ? Math.max(0, Math.min(1, (apx * abx + apy * aby + apz * abz) / lenSq)) : 0;
-  const dx = apx - abx * t;
-  const dy = apy - aby * t;
-  const dz = apz - abz * t;
-  return dx * dx + dy * dy + dz * dz;
 }
 
 // ── LOD 三档发射计划（夏栎 T009.6 同流派生——档位只改「发射」，不改骨架决策/rng 消费序）──
@@ -297,16 +242,6 @@ function lodPlanFor(profile: BroadleafShapeProfile, level: ProceduralLevel): Lod
   };
 }
 
-/** 轴向站点抽取（step ≤ 1 原数组透传——High 逐位不变；step > 1 每 step 站取一 + 恒保末站） */
-function thinStations<T>(list: T[], step: number): T[] {
-  if (step <= 1) return list;
-  const out: T[] = [];
-  for (let i = 0; i < list.length; i += step) out.push(list[i]!);
-  const last = list[list.length - 1]!;
-  if (out[out.length - 1] !== last) out.push(last);
-  return out;
-}
-
 /** Low 壳卡半幅余量（米）：High 簇内叶卡自簇心的最大伸出 ≈ 簇半径 + 卡长（≤0.26m 斜向），
  *  典型伸出（r̂≤1 壳位 + 近水平摊开卡）中位 ≈ 半卡长 0.09–0.13m——取 0.12 使壳卡吞并簇
  *  半径的常态视觉域，且极值叶尖仍由 High 决定冠包络（Low 不涨出，档间 bbox 一致性
@@ -315,344 +250,13 @@ const LOW_SHELL_MARGIN = 0.12;
 /** Low 每保留簇壳卡数（交叉双竖卡：任意水平方位至少一卡正面可读——确定性几何，非 billboard） */
 const LOW_SHELL_CARDS_PER_CLUSTER = 2;
 
-/** Low 壳卡逐卡身份（aLeafRand 契约值 ∈ [0,1)）：簇心 sin 散列 + 第二卡派生错相（零 rng
- *  ——簇位表跨档同源，壳卡身份随簇确定；同簇双卡色相微错开避免同色块读向） */
-function shellCardRandOf(cx: number, cy: number, cz: number, derive: number): number {
-  const base = fract01(Math.sin(cx * 12.9898 + cy * 78.233 + cz * 37.719) * 43758.5453);
-  return derive === 0 ? base : fract01(base * 7.31 + 0.37);
-}
-
-/**
- * Low 壳卡发射：簇心交叉竖卡——宽轴 w（水平单位向量）、高轴 UP、半幅 half；六顶点卡 /
- * uv 0–1 四边形域 / aLeafRand / aBend 契约与 High 叶卡同构（根边 v=0、尖边 v=1；aBend
- * 根 0.12·hw / 尖 0.52+0.44·hw 与 High 同公式同常数——档间风相位/摆幅语义一致，D19.7）；
- * 卡面法线 = w × UP（水平——竖卡双面读向）。
- */
-function emitShellCard(
-  pos: number[],
-  nrm: number[],
-  uv: number[],
-  rand: number[],
-  bend: number[],
-  center: THREE.Vector3,
-  w: THREE.Vector3,
-  half: number,
-  cardRand: number,
-  hw: number,
-): void {
-  const bendRoot = 0.12 * hw; // 根边（簇挂枝端语义）≈ 0
-  const bendTip = 0.52 + 0.44 * hw; // 尖边大；树顶簇 > 树底簇（同 High 公式）
-  const r0 = center.clone().addScaledVector(w, -half);
-  const r1 = center.clone().addScaledVector(w, half);
-  const t0 = r0.clone().addScaledVector(UP, half);
-  const t1 = r1.clone().addScaledVector(UP, half);
-  const n = w.clone().cross(UP).normalize();
-  const verts: [THREE.Vector3, number, number, number][] = [
-    [r0, 0, 0, bendRoot],
-    [r1, 1, 0, bendRoot],
-    [t1, 1, 1, bendTip],
-    [r0, 0, 0, bendRoot],
-    [t1, 1, 1, bendTip],
-    [t0, 0, 1, bendTip],
-  ];
-  for (const [v, u, vv, b] of verts) {
-    pos.push(v.x, v.y, v.z);
-    nrm.push(n.x, n.y, n.z);
-    uv.push(u, vv);
-    rand.push(cardRand);
-    bend.push(b);
-  }
-}
-
 // ── 树皮近景微起伏：固定形态常数（方法层，夏栎 T009.4 沿用）——非槽差异维度，可调面
 //    全在 shapeProfile.barkRelief 三字段（朴树幅度/谐波/游走率见 celtisShapeProfile）──
-/** 谐波权重基线（低次主导；按 harmonics 序循环取用后归一） */
-const BARK_RELIEF_WEIGHT_BASE = [0.42, 0.33, 0.25];
-/** 相位游走正弦项频率（rad/m）/幅度（rad）——沿轴缓变游走分量 */
-const BARK_RELIEF_WANDER_FREQ = 1.6;
-const BARK_RELIEF_WANDER_AMP = 0.5;
-/** 脊深呼吸（权重沿轴调制）频率（rad/m）/幅度——起伏深浅沿干交错（Spec bark_relief
- *  「低-中浮雕、成熟浅裂小斑块」Verified [6] 定性方向的工程映射，幅度工程设定） */
-const BARK_RELIEF_BREATHE_FREQ = 2.4;
-const BARK_RELIEF_BREATHE_AMP = 0.3;
 /** 亚视觉幅度地板（米，峰值）：管起径 × amplitudeRatio < 此值 → 该管整体跳过起伏
  *  （近景不可辨的亚毫米层，兼免低径向段细枝上高次谐波混叠成无意义计算——朴树
  *  amplitudeRatio 0.016 下起径 < 0.094m 的管（L2 以下细枝典型域）平滑发射，主干+L1
  *  低浮雕斑块、细枝平滑的 Spec 读向 [6] 自然涌现） */
 const BARK_RELIEF_MIN_EFFECTIVE = 0.0015;
-
-/** x → [0,1)（确定性散列分量） */
-function fract01(x: number): number {
-  return x - Math.floor(x);
-}
-
-/** 管起点确定性相位源：位置 + 起径的 sin 散列（零 rng；同位同相位——确定性不破，
- *  跨 seed 因起径/站位差异自然去克隆——主干起点虽恒原点，r0 随 seed 变化） */
-function barkReliefPhaseSeed(px: number, py: number, pz: number, r0: number): number {
-  return fract01(Math.sin(px * 12.9898 + py * 78.233 + pz * 37.719 + r0 * 53.71) * 43758.5453);
-}
-
-/** 单谐波沿轴缓变函数的常量系数（由管起点散列派生；phi(s)/w(s) 见 computeReliefRing） */
-interface ReliefHarmonic {
-  /** 环向谐波数（整数——θ 周期性的来源） */
-  k: number;
-  /** 相位原点 */
-  psi: number;
-  /** 轴向游走率（±drift 域内确定性取值——朴树 drift 16：轴向快速去相关成浅裂短斑；
-   *  夏栎 0.85：纵脊缓游走。速率值 = profile.barkRelief.drift） */
-  driftRate: number;
-  /** 游走正弦相位 */
-  chi: number;
-  /** 呼吸正弦相位 */
-  omega: number;
-  /** 权重基线（归一） */
-  baseW: number;
-}
-
-/** 单环起伏预算：径向各 θ 位的位移与解析导数（顶点位置/法线共用；cos/sin 一并预算） */
-interface ReliefRing {
-  d: Float64Array;
-  dTheta: Float64Array;
-  dS: Float64Array;
-  cos: Float64Array;
-  sin: Float64Array;
-}
-
-/** 逐站点谐波沿轴相位/权重状态（emitTube 单管私有 scratch，避免逐环分配） */
-interface ReliefPhaseScratch {
-  phi: Float64Array;
-  dPhi: Float64Array;
-  w: Float64Array;
-  dW: Float64Array;
-}
-
-/** 管谐波状态：harmonics 序 → 权重基线（循环取 BARK_RELIEF_WEIGHT_BASE 后归一）+
- *  相位/游走/呼吸系数（管起点散列派生的确定性纯函数，零 rng） */
-function buildReliefHarmonics(origin: THREE.Vector3, r0: number, relief: BroadleafBarkRelief): ReliefHarmonic[] {
-  const seed = barkReliefPhaseSeed(origin.x, origin.y, origin.z, r0);
-  const raw = relief.harmonics.map((_, m) => BARK_RELIEF_WEIGHT_BASE[m % BARK_RELIEF_WEIGHT_BASE.length]!);
-  const wSum = raw.reduce((sum, w) => sum + w, 0);
-  return relief.harmonics.map((k, m) => ({
-    k,
-    psi: Math.PI * 2 * fract01(seed * (7.31 + 2.93 * m)),
-    driftRate: relief.drift * (2 * fract01(seed * (3.77 + 1.71 * m)) - 1),
-    chi: Math.PI * 2 * fract01(seed * (5.13 + 2.37 * m)),
-    omega: Math.PI * 2 * fract01(seed * (9.29 + 3.17 * m)),
-    baseW: raw[m]! / wSum,
-  }));
-}
-
-/**
- * 填充单环起伏预算：d(θ,s) = A·Σₘ wₘ(s)·cos(kₘθ + φₘ(s))，A = amplitudeRatio × 环基准
- * 半径；d_θ/d_s 为解析导数（法线修正源）。φₘ(s) = ψₘ + driftₘ·s + wander 正弦项（朴树
- * driftₘ ±16 rad/m——轴向快速去相关 → 浅裂小斑块；夏栎 ±0.85 ——纵脊缓游走）、
- * wₘ(s) = baseWₘ·(1 + breathe 正弦项)（脊深呼吸）——均弧长 s 的缓变函数。
- * amplitudeRatio ≤ 0（亚视觉地板跳过路径）时三数组清零——环 cos/sin 仍预算（发射共享）。
- */
-function computeReliefRing(
-  out: ReliefRing,
-  scratch: ReliefPhaseScratch,
-  radial: number,
-  s: number,
-  rBase: number,
-  harmonics: ReliefHarmonic[],
-  amplitudeRatio: number,
-): void {
-  for (let j = 0; j < radial; j++) {
-    const th = (j / radial) * Math.PI * 2;
-    out.cos[j] = Math.cos(th);
-    out.sin[j] = Math.sin(th);
-  }
-  if (amplitudeRatio <= 0) {
-    out.d.fill(0);
-    out.dTheta.fill(0);
-    out.dS.fill(0);
-    return;
-  }
-  const M = harmonics.length;
-  for (let m = 0; m < M; m++) {
-    const h = harmonics[m]!;
-    const wanderArg = BARK_RELIEF_WANDER_FREQ * s + h.chi;
-    const breatheArg = BARK_RELIEF_BREATHE_FREQ * s + h.omega;
-    scratch.phi[m] = h.psi + h.driftRate * s + BARK_RELIEF_WANDER_AMP * Math.sin(wanderArg);
-    scratch.dPhi[m] = h.driftRate + BARK_RELIEF_WANDER_AMP * BARK_RELIEF_WANDER_FREQ * Math.cos(wanderArg);
-    scratch.w[m] = h.baseW * (1 + BARK_RELIEF_BREATHE_AMP * Math.sin(breatheArg));
-    scratch.dW[m] = h.baseW * BARK_RELIEF_BREATHE_AMP * BARK_RELIEF_BREATHE_FREQ * Math.cos(breatheArg);
-  }
-  const A = amplitudeRatio * rBase;
-  for (let j = 0; j < radial; j++) {
-    const th = (j / radial) * Math.PI * 2;
-    let d = 0;
-    let dTheta = 0;
-    let dS = 0;
-    for (let m = 0; m < M; m++) {
-      const h = harmonics[m]!;
-      const arg = h.k * th + scratch.phi[m]!;
-      const ca = Math.cos(arg);
-      const sa = Math.sin(arg);
-      const w = scratch.w[m]!;
-      d += w * ca;
-      dTheta -= w * h.k * sa;
-      dS += scratch.dW[m]! * ca - w * scratch.dPhi[m]! * sa;
-    }
-    out.d[j] = A * d;
-    out.dTheta[j] = A * dTheta;
-    out.dS[j] = A * dS;
-  }
-}
-
-/**
- * 发射单个起伏管顶点：位置 = p + R·(cosθ·N + sinθ·B)（R = r + d——位移沿环向外向）；
- * 法线 = 参数面 X(θ,s) = C(s) + R·e(θ) 导数的解析修正：n ∝ e − (d_θ/R)·ē − d_s·T
- * （ē = −sinθ·N + cosθ·B；量纲：θ 的米制弧长 = R·dθ → 环向坡度 = d_θ/R，s 已是米 →
- * 轴向坡度 = d_s 直接使用不除 R；锥度项沿现状约定忽略——起伏坡度倾斜进法线、平滑
- * 外向、禁平面着色化）；uv 透传不变。
- */
-function emitReliefVertex(
-  sink: BarkSink,
-  ring: ReliefRing,
-  j: number,
-  p: THREE.Vector3,
-  n: THREE.Vector3,
-  b: THREE.Vector3,
-  t: THREE.Vector3,
-  rBase: number,
-  u: number,
-  vT: number,
-): void {
-  const c = ring.cos[j]!;
-  const s = ring.sin[j]!;
-  const R = rBase + ring.d[j]!;
-  const g = ring.dTheta[j]! / R; // 环向坡度（θ 米制弧长 = R·dθ → 除 R）
-  const h = ring.dS[j]!; // 轴向坡度（s 已是米——不除 R）
-  const nx = c + g * s;
-  const ny = s - g * c;
-  const nz = -h;
-  const inv = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz);
-  sink.pos.push(p.x + (n.x * c + b.x * s) * R, p.y + (n.y * c + b.y * s) * R, p.z + (n.z * c + b.z * s) * R);
-  sink.nrm.push(
-    (nx * n.x + ny * b.x + nz * t.x) * inv,
-    (nx * n.y + ny * b.y + nz * t.y) * inv,
-    (nx * n.z + ny * b.z + nz * t.z) * inv,
-  );
-  sink.uv.push(u, vT);
-}
-
-/**
- * 锥度管发射：沿站点序列（points/radii 等长）平行传输标架，逐段发射外向绕制四边形
- * （三角形 (a0,b1,b0)/(a0,a1,b1)——右手系 (N,B,T) 下外向），uv = 环向 θ/2π × 累计弧长。
- * 树皮近景微起伏：每环预算 ReliefRing（位移 + 导数 + cos/sin）后发射——同一环顶点跨
- * 相邻四边形复用同一预算值，wrap 位（j=radial−1 的 th1）直接取 j=0 的预算值，
- * 环向浮点级无缝（顶点位置差恰为 0）；拓扑/绕序/uv 与无起伏路径完全一致。
- */
-function emitTube(
-  sink: BarkSink,
-  points: THREE.Vector3[],
-  radii: number[],
-  radial: number,
-  vScale: number,
-  relief: BroadleafBarkRelief,
-): void {
-  const stations = points.length;
-  const tangents: THREE.Vector3[] = [];
-  for (let i = 0; i < stations; i++) {
-    const prev = points[Math.max(0, i - 1)]!;
-    const next = points[Math.min(stations - 1, i + 1)]!;
-    tangents.push(next.clone().sub(prev).normalize());
-  }
-  // 平行传输法向：首站取与世界上up 最不共线基，后续投影去切向分量
-  const normals: THREE.Vector3[] = [];
-  const t0 = tangents[0]!;
-  let seed = Math.abs(t0.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  normals.push(seed.clone().sub(t0.clone().multiplyScalar(t0.dot(seed))).normalize());
-  for (let i = 1; i < stations; i++) {
-    const t = tangents[i]!;
-    const n = normals[i - 1]!.clone().sub(t.clone().multiplyScalar(t.dot(normals[i - 1]!)));
-    if (n.lengthSq() < 1e-8) n.copy(seed).sub(t.clone().multiplyScalar(t.dot(seed)));
-    normals.push(n.normalize());
-  }
-  const arcs: number[] = [0];
-  for (let i = 1; i < stations; i++) arcs.push(arcs[i - 1]! + points[i]!.distanceTo(points[i - 1]!));
-
-  // 起伏预算流：逐管谐波状态（起点散列派生）+ 双环 ping-pong（环 A 沿段间传递复用）。
-  // 亚视觉地板：起径 × 幅度比 < 1.5mm 的管（朴树 0.016 幅度下 L2 以下细枝典型域）
-  // 整体按 0 起伏发射——近景不可辨的亚毫米层不值得算，主干强末梢弱读向不变
-  const effectiveAmplitude =
-    relief.amplitudeRatio * radii[0]! >= BARK_RELIEF_MIN_EFFECTIVE ? relief.amplitudeRatio : 0;
-  const harmonics = buildReliefHarmonics(points[0]!, radii[0]!, relief);
-  const scratch: ReliefPhaseScratch = {
-    phi: new Float64Array(harmonics.length),
-    dPhi: new Float64Array(harmonics.length),
-    w: new Float64Array(harmonics.length),
-    dW: new Float64Array(harmonics.length),
-  };
-  const makeRing = (): ReliefRing => ({
-    d: new Float64Array(radial),
-    dTheta: new Float64Array(radial),
-    dS: new Float64Array(radial),
-    cos: new Float64Array(radial),
-    sin: new Float64Array(radial),
-  });
-  let ringA = makeRing();
-  let ringB = makeRing();
-  computeReliefRing(ringA, scratch, radial, arcs[0]!, radii[0]!, harmonics, effectiveAmplitude);
-
-  for (let i = 0; i < stations - 1; i++) {
-    const tA = tangents[i]!;
-    const nA = normals[i]!;
-    const bA = tA.clone().cross(nA); // B = T×N（(N,B,T) 右手系）
-    const tB = tangents[i + 1]!;
-    const nB = normals[i + 1]!;
-    const bB = tB.clone().cross(nB);
-    const pA = points[i]!;
-    const pB = points[i + 1]!;
-    const rA = radii[i]!;
-    const rB = radii[i + 1]!;
-    const vA = arcs[i]! * vScale;
-    const vB = arcs[i + 1]! * vScale;
-    computeReliefRing(ringB, scratch, radial, arcs[i + 1]!, rB, harmonics, effectiveAmplitude);
-    for (let j = 0; j < radial; j++) {
-      const j1 = (j + 1) % radial; // wrap 位取 j=0 预算值——θ=2π ≡ 0 浮点级一致
-      const u0 = j / radial;
-      const u1 = (j + 1) / radial;
-      // 顶点流：a0 a1 b1 | a0 b1 b0（外向绕制——绕序与起伏无关，保持不变）
-      emitReliefVertex(sink, ringA, j, pA, nA, bA, tA, rA, u0, vA);
-      emitReliefVertex(sink, ringA, j1, pA, nA, bA, tA, rA, u1, vA);
-      emitReliefVertex(sink, ringB, j1, pB, nB, bB, tB, rB, u1, vB);
-      emitReliefVertex(sink, ringA, j, pA, nA, bA, tA, rA, u0, vA);
-      emitReliefVertex(sink, ringB, j1, pB, nB, bB, tB, rB, u1, vB);
-      emitReliefVertex(sink, ringB, j, pB, nB, bB, tB, rB, u0, vB);
-    }
-    const swap = ringA;
-    ringA = ringB;
-    ringB = swap;
-  }
-}
-
-/** 主干底盖：封住从上方斜看进空心干身的可见洞；扇面 (c, V_j, V_{j+1})，法线 +Y。
- *  保持无起伏（近地视角不可见——树基 minY=0 贴地，盖沿与管壁首环的 ≤ 5mm 环形错位
- *  由地面遮挡；封洞功能不受影响）。 */
-function emitBaseCapTri(sink: BarkSink, center: THREE.Vector3, radius: number, radial: number): void {
-  const tangent = new THREE.Vector3(0, 1, 0); // 主干首站切向恒近 +Y（lean 幅度 ≤4°）
-  const seed = Math.abs(tangent.y) < 0.9 ? UP : new THREE.Vector3(1, 0, 0);
-  const n = seed.clone().sub(tangent.clone().multiplyScalar(tangent.dot(seed))).normalize();
-  const b = tangent.clone().cross(n);
-  for (let j = 0; j < radial; j++) {
-    const th0 = (j / radial) * Math.PI * 2;
-    const th1 = ((j + 1) / radial) * Math.PI * 2;
-    const v0 = center.clone().addScaledVector(n, radius * Math.cos(th0)).addScaledVector(b, radius * Math.sin(th0));
-    const v1 = center.clone().addScaledVector(n, radius * Math.cos(th1)).addScaledVector(b, radius * Math.sin(th1));
-    for (const [vtx, u, vv] of [
-      [center, 0.5, 0.5],
-      [v0, 0.5 + 0.5 * Math.cos(th0), 0.5 + 0.5 * Math.sin(th0)],
-      [v1, 0.5 + 0.5 * Math.cos(th1), 0.5 + 0.5 * Math.sin(th1)],
-    ] as const) {
-      sink.pos.push(vtx.x, vtx.y, vtx.z);
-      sink.nrm.push(tangent.x, tangent.y, tangent.z);
-      sink.uv.push(u, vv);
-    }
-  }
-}
 
 /**
  * 主生成入口：rng（morphRng）+ shapeProfile → 合并几何 + 账目。
@@ -704,13 +308,14 @@ export function buildCeltisGeometry(
       p = p.clone().addScaledVector(dir, trunkH / profile.trunk.segs);
     }
   }
-  emitTube(
+  emitReliefTube(
     bark,
     thinStations(trunkPts, lod.stationStep[0]!),
     thinStations(trunkRadii, lod.stationStep[0]!),
     lod.radial[0]!,
     0.5,
     profile.barkRelief,
+    BARK_RELIEF_MIN_EFFECTIVE,
   );
   // 底盖独立性说明：emitBaseCapTri 保持无起伏（近地视角不可见——盖沿与管壁首环的
   // ≤5mm 环形错位由地面遮挡；封洞功能不受影响）
@@ -919,13 +524,11 @@ export function buildCeltisGeometry(
         1,
       );
       emitShellCard(
-        leafPos, leafNrm, leafUv, leafRand, leafBend,
-        cluster.center, h, half,
+        leafPos, leafNrm, leafUv, leafRand, leafBend, cluster.center, h, half, 1, 0, 1,
         shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 0), hw,
       );
       emitShellCard(
-        leafPos, leafNrm, leafUv, leafRand, leafBend,
-        cluster.center, perp, half,
+        leafPos, leafNrm, leafUv, leafRand, leafBend, cluster.center, perp, half, 1, 0, 1,
         shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 1), hw,
       );
       leafRhat.push(1, 1); // 壳面 r̂ 恒 1.0（壳即簇外壳）
@@ -1041,11 +644,6 @@ export function buildCeltisGeometry(
   };
 }
 
-/** 通道线段构造（半径平方预热） */
-function segOf(a: THREE.Vector3, b: THREE.Vector3, radius: number): ChannelSeg {
-  return { ax: a.x, ay: a.y, az: a.z, bx: b.x, by: b.y, bz: b.z, r2: radius * radius };
-}
-
 /**
  * 分枝递归：level 0–4（L1–L5）；路径 = 起点方向 + 每步游走 + 上扬偏置（朴树前三级
  * 刚直、末级近水平——upturn 收小，冠缘末梢微下垂读向见 celtisShapeProfile levels 注释）；
@@ -1091,13 +689,14 @@ function growBranch(
   }
   // 管发射按档位计划：未发射级（Mid L5 / Low L2–L5）只递归不发射——站点/簇位/rng 照常
   if (lod.emitTube[level]) {
-    emitTube(
+    emitReliefTube(
       ctx.bark,
       thinStations(pts, lod.stationStep[1 + level]!),
       thinStations(radii, lod.stationStep[1 + level]!),
       lod.radial[1 + level]!,
       0.5,
       profile.barkRelief,
+      BARK_RELIEF_MIN_EFFECTIVE,
     );
   }
   ctx.levelBranches[level]!++;

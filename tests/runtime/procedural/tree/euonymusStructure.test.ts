@@ -1,6 +1,8 @@
 /**
  * tests/runtime/procedural/tree/euonymusStructure.test.ts —— 冬青卫矛多干丛生骨架
- * 结构真实性测试（T014.1 Step 3a，对称 osmanthusStructure 组织——方法复制，数值锚为
+ * 结构真实性测试（T014.1 Step 3a；**T032 阶段二 Step B 迁移：族级断言走
+ * shrubFamilyHarness**——rng 六组合恒等 / 皮面三档 / 确定性 / 双卡互异守恒的期望值
+ * 唯一源 = docs/procedural-assets/baselines/shrub-engineering-baseline.json；数值锚为
  * 冬青卫矛自己的 Step 3a 探针实测〔**2026-10-05 3a 修复轮复测**——uv 契约改写 +
  * 密度修复（簇抑制 0.30→0.12 / 通道 0.10→0.055 / keep 0.72→0.95）后全量重锚；探针
  * 文件已按 yedoensis 校准探针删除先例移除——承重快照全部移入本文件与
@@ -90,19 +92,30 @@ import {
 } from '../../../../src/runtime/procedural/tree/euonymus/euonymusShapeProfile';
 import { build as buildAsset, meta as assetMeta } from '../../../../src/runtime/procedural/assets/asset_shrub_euonymus.asset';
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
+import {
+  assertBarkTopologyAgainstBaseline,
+  assertBuildDeterminism,
+  assertDualCardAgainstBaseline,
+  assertRngLedgerAgainstBaseline,
+  loadShrubBaseline,
+} from '../../../support/procedural-tree/shrubFamilyHarness';
 
 const ASSET_ID = 'asset_shrub_euonymus';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
-/** slot-0 rng 消费快照（Step 3a 探针实测，包裹闭包逐调用计数——任何条件跳过消费都
- *  违约；**三档 × 双包络六组合恒等**：档位只改发射、preset 只进消费后映射——模块头
- *  设计①②③；跨槽/跨 seed 随保留簇数变化（通透 roll 计数 = 候选数——家族机制） */
-const RNG_CALLS_LOCK = 56554;
+/** 族级断言期望值唯一源 = 工程基线（T032 阶段二 Step B 迁移——rng 六组合恒等 /
+ *  皮面三档经 shrubFamilyHarness 消费，本文件族级数值零硬编码） */
+const shrubBaseline = loadShrubBaseline();
+/** slot-0 rng 消费恒等数值（Step 3a 探针实测入基线，包裹闭包逐调用计数——任何条件
+ *  跳过消费都违约；**三档 × 双包络六组合恒等**：档位只改发射、preset 只进消费后
+ *  映射——模块头设计①②③；跨槽/跨 seed 随保留簇数变化（通透 roll 计数 = 候选数——
+ *  家族机制） */
+const RNG_CALLS_LOCK = shrubBaseline.rngLedger.members.euonymus!.rngConstantAcrossSixCombos;
 /** 皮拓扑面数三档快照（槽间/包络间恒等——结构性保证；High = 基盖 42 + 基干 336 +
  *  L1 420 + L2 672 + L3 896 + L4 1344；Mid/Low 派生账见 euonymusLod 分件） */
-const BARK_TRIS_HIGH = 3710;
-const BARK_TRIS_MID = 1386;
-const BARK_TRIS_LOW = 490;
+const BARK_TRIS_HIGH = shrubBaseline.barkTopology.members.euonymus!.high;
+const BARK_TRIS_MID = shrubBaseline.barkTopology.members.euonymus!.mid;
+const BARK_TRIS_LOW = shrubBaseline.barkTopology.members.euonymus!.low;
 /** slot-0 双包络叶卡快照（修复轮 2026-10-05 复测——密度场/球面带两包络的存活映射分源读数） */
 const LEAF_DEFAULT = 3330;
 const LEAF_CLIPPED = 3045;
@@ -192,14 +205,23 @@ function sphereBandFit(
   return best;
 }
 
-describe('确定性与双包络 rng 恒等（profile 模块头设计①②③——灌木首证测试锁）', () => {
-  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等', () => {
+/** 确定性五属性表提取（冻结接口属性集——harness 确定性断言消费面） */
+function attrArraysOf(result: EuonymusGeometryResult): Record<string, ArrayLike<number>> {
+  const g = result.geometry;
+  return {
+    position: g.getAttribute('position').array as ArrayLike<number>,
+    normal: g.getAttribute('normal').array as ArrayLike<number>,
+    uv: g.getAttribute('uv').array as ArrayLike<number>,
+    aLeafRand: g.getAttribute('aLeafRand').array as ArrayLike<number>,
+    aBend: g.getAttribute('aBend').array as ArrayLike<number>,
+  };
+}
+
+describe('确定性与双包络 rng 恒等（profile 模块头设计①②③——灌木首证测试锁；族级断言走 shrubFamilyHarness）', () => {
+  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（harness 确定性断言）', () => {
     const a = buildTracked(SEED0);
     const b = buildTracked(SEED0);
-    for (const attr of ['position', 'normal', 'uv', 'aLeafRand', 'aBend'] as const) {
-      expect(a.geometry.getAttribute(attr).array).toEqual(b.geometry.getAttribute(attr).array);
-    }
-    expect(a.stats).toEqual(b.stats);
+    assertBuildDeterminism('euonymus', { attrArrays: attrArraysOf(a), stats: a.stats }, { attrArrays: attrArraysOf(b), stats: b.stats });
   }, 30000);
 
   it('profile 缺省 = slot-0 标准组合显式传入（锚点回落路径逐位一致）', () => {
@@ -210,7 +232,8 @@ describe('确定性与双包络 rng 恒等（profile 模块头设计①②③—
     expect(a.stats).toEqual(b.stats);
   }, 30000);
 
-  it(`双包络 × 三档 rng 消费六组合恒等 ${RNG_CALLS_LOCK}（骨架/干/簇位生成不读 preset + 档位只改发射——真流包裹闭包逐调用计数，任何条件跳过消费都违约；对生方位公式/包络切换/球面贴面改写为零 rng 确定性函数）`, () => {
+  it(`双包络 × 三档 rng 消费六组合恒等（基线单源 ${RNG_CALLS_LOCK}——骨架/干/簇位生成不读 preset + 档位只改发射；真流包裹闭包逐调用计数，任何条件跳过消费都违约；对生方位公式/包络切换/球面贴面改写为零 rng 确定性函数）`, () => {
+    const rngCalls: Record<string, number> = {};
     for (const level of LEVELS) {
       for (const preset of ['default', 'clipped'] as const) {
         const stream = mulberry32(SEED0);
@@ -224,9 +247,10 @@ describe('确定性与双包络 rng 恒等（profile 模块头设计①②③—
           level,
           preset,
         ).geometry.dispose();
-        expect(calls, `slot-0 ${level}/${preset} rng 消费应 = 快照（六组合同流）`).toBe(RNG_CALLS_LOCK);
+        rngCalls[`${level}/${preset}`] = calls;
       }
     }
+    assertRngLedgerAgainstBaseline('euonymus', rngCalls);
   }, 60000);
 });
 
@@ -393,6 +417,14 @@ describe('双包络骨架一致性与分源（D19.2 presetSplitsGeometry——de
     expect(d.stats.barkTriangles + d.stats.leafTriangles, 'default 总面应 = 10370').toBe(BARK_TRIS_HIGH + LEAF_DEFAULT * 2);
     expect(c.stats.barkTriangles + c.stats.leafTriangles, 'clipped 总面应 = 9800').toBe(BARK_TRIS_HIGH + LEAF_CLIPPED * 2);
     expect(d.geometry.getAttribute('position').array).not.toEqual(c.geometry.getAttribute('position').array);
+    // 双卡互异守恒族级断言（皮跨卡恒等 + 互异 + parity——基线单源）
+    assertDualCardAgainstBaseline('euonymus', {
+      barkDefault: d.stats.barkTriangles,
+      barkAlt: c.stats.barkTriangles,
+      totalDefault: d.stats.barkTriangles + d.stats.leafTriangles,
+      totalAlt: c.stats.barkTriangles + c.stats.leafTriangles,
+      positionsDiffer: true, // 上行 expect 已证互异（互异证据 → 族级守恒面）
+    });
   }, 30000);
 
   it(`clipped 球面带语义（按暴露面断言）：内膛剔除实际命中 bandInteriorCut ${BAND_INTERIOR_CUT} + 贴面投影无条件（projectedCards = 烘焙卡数 ${LEAF_CLIPPED}、全卡心距球心 ∈ Rs×[1−fuzz, 1+fuzz]）+ 朝向改写（卡尖球面外向 dot > 0 + 上举 Δy > 0）；default envelope 零占位（natural 专路不实现）`, () => {
@@ -493,21 +525,19 @@ describe('双包络骨架一致性与分源（D19.2 presetSplitsGeometry——de
   }, 30000);
 });
 
-describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照 + 零花卡零果卡）', () => {
-  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照 3710/1386/490（槽间/包络间恒等的结构性保证）+ 组账守恒（组 0 = 纯皮、组 1 = 叶卡 × 2）', () => {
-    for (const [level, bark] of [
-      ['high', BARK_TRIS_HIGH],
-      ['mid', BARK_TRIS_MID],
-      ['low', BARK_TRIS_LOW],
-    ] as const) {
+describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照 + 零花卡零果卡；皮面三档数值经 harness 基线单源）', () => {
+  it('恰 2 组（皮 0 / 卡 1——materialIndex 契约序）+ 皮拓扑三档快照（基线单源——槽间/包络间恒等的结构性保证）+ 组账守恒（组 0 = 纯皮、组 1 = 叶卡 × 2）', () => {
+    const barkByLevel = { high: 0, mid: 0, low: 0 } as Record<ProceduralLevel, number>;
+    for (const level of LEVELS) {
       const r = buildTracked(SEED0, EUONYMUS_SLOT0_PROFILE, 'default', level);
       expect(r.geometry.groups, `${level} 应恰 2 组（D15 免组膨胀）`).toHaveLength(2);
       expect(r.geometry.groups[0]!.materialIndex).toBe(0);
       expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-      expect(r.stats.barkTriangles, `${level} 皮面应 = 快照 ${bark}`).toBe(bark);
+      barkByLevel[level] = r.stats.barkTriangles;
       expect(r.geometry.groups[0]!.count / 3, `${level} 组 0 三角 = 纯皮拓扑`).toBe(r.stats.barkTriangles);
       expect(r.geometry.groups[1]!.count / 3, `${level} 组 1 三角 = 叶卡 × 2`).toBe(r.stats.leafCards * 2);
     }
+    assertBarkTopologyAgainstBaseline('euonymus', barkByLevel);
   }, 60000);
 
   it('零花卡零果卡（花 5–7mm 白绿 Insignificant / 果 mm 级亚像素——Step 1 裁定双不建模）：stats 无任何 flower/fruit 账字段（灌木族果卡线候选首位记档归族门）', () => {
@@ -711,10 +741,11 @@ describe('贴地契约、体量带与参数面（8 槽 × 双包络 ↔ procedur
     }
   }, 60000);
 
-  it('8 槽 High 双包络 h/w ⊂ meta.proceduralProfile 声明带（heightRange [0.65, 1.9] / widthRange [0.78, 1.9]——实测带 h 0.66–1.85 / w 0.80–1.86 的声明面收拢）；slot-0 锚 default 涌现 1.127 ⊂ 锚 1.1 ±10% 宽带（clipped 1.060——贴面球压低）', () => {
+  it('8 槽 High 双包络 h/w ⊂ meta.proceduralProfile 声明带（heightRange [0.65, 1.9] / widthRange [0.78, 1.9]——实测带 h 0.66–1.85 / w 0.80–1.86 的声明面收拢）；slot-0 锚 default 涌现 1.127 ⊂ 锚 1.1 ±10% 宽带（clipped 1.060——贴面球压低）；皮拓扑跨槽恒等（harness 族级断言——基线单源）', () => {
     const range = assetMeta.proceduralProfile!;
     const heightRange = range.heightRange!;
     const widthRange = range.widthRange!;
+    const barkHighBySlot: number[] = [];
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'clipped'] as const) {
         const r = buildTracked(
@@ -730,9 +761,11 @@ describe('贴地契约、体量带与参数面（8 槽 × 双包络 ↔ procedur
         expect(h).toBeLessThanOrEqual(heightRange.max);
         expect(w, `slot-${slot} ${preset} 涌现宽应 ⊂ 声明带 [${widthRange.min}, ${widthRange.max}]`).toBeGreaterThanOrEqual(widthRange.min);
         expect(w).toBeLessThanOrEqual(widthRange.max);
-        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 3710（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        expect(r.stats.barkTriangles, `slot-${slot} ${preset} 皮拓扑应跨槽恒等 ${BARK_TRIS_HIGH}（结构计数类）`).toBe(BARK_TRIS_HIGH);
+        if (preset === 'default') barkHighBySlot.push(r.stats.barkTriangles);
       }
     }
+    assertBarkTopologyAgainstBaseline('euonymus', { high: BARK_TRIS_HIGH, mid: BARK_TRIS_MID, low: BARK_TRIS_LOW }, barkHighBySlot);
     const anchor = buildTracked(SEED0);
     anchor.geometry.computeBoundingBox();
     const h0 = anchor.geometry.boundingBox!.max.y - anchor.geometry.boundingBox!.min.y;
