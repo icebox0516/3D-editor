@@ -107,12 +107,13 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     // HEAD 锁抓不出「物种行在而 preset 键丢」（如 ginkgo 块在、autumn 键丢仍 30 不红），键级
     // 锁任何物种行或单键丢失即红；45 构成 = 11 阔叶 autumn 单卡 + conifer 6 键（cedrus/
     // metasequoia 双卡/juniperus/bungeana/kaizuka）+ 花木 16（8 物种 ×2 形态卡）+ 灌木 12
-    // （6 物种 ×2 卡）。行级/值级判别力另由三道独立锁链式保持：①下行 metasequoia 冻结锚
+    // （6 物种 ×2 卡）；**T014.7 杜鹃双卡 +2 → 47**（灌木 12→14——7 物种 ×2 卡）。行级/值级
+    // 判别力另由三道独立锁链式保持：①下行 metasequoia 冻结锚
     // （手维期望 ↔ 单源表数据）②containment 对账（覆写行 ↔ *.asset.ts meta 卡声明——见下）
     // ③各物种 Structure 测试逐行手维色值锚
     expect(
       Object.values(BROADLEAF_CANOPY_CROWN_PRESETS).reduce((n, cards) => n + Object.keys(cards).length, 0),
-    ).toBe(45);
+    ).toBe(47);
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     // T032 阶段三判别力裁决：containment 对账的「已声明」侧改取 **meta.presets（*.asset.ts
     // 声明面）**——EXPECTED_PRESETS 物种行已自单源表派生，若沿用会与覆写表（同源）对账

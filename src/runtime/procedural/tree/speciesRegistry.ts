@@ -97,6 +97,8 @@ import { buildHibiscusGeometry } from './hibiscus/hibiscusGeometry';
 import { HIBISCUS_SHAPE_PROFILES } from './hibiscus/hibiscusShapeProfile';
 import { buildRosaGeometry } from './rosa/rosaGeometry';
 import { ROSA_SHAPE_PROFILES } from './rosa/rosaShapeProfile';
+import { buildRhododendronGeometry } from './rhododendron/rhododendronGeometry';
+import { RHODODENDRON_SHAPE_PROFILES } from './rhododendron/rhododendronShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -110,6 +112,7 @@ import { VIBURNUM_PRESET_COLOR_ANCHORS } from './viburnum/viburnumShapeProfile';
 import { NANDINA_PRESET_COLOR_ANCHORS } from './nandina/nandinaShapeProfile';
 import { HIBISCUS_PRESET_COLOR_ANCHORS } from './hibiscus/hibiscusShapeProfile';
 import { ROSA_PRESET_COLOR_ANCHORS } from './rosa/rosaShapeProfile';
+import { RHODODENDRON_PRESET_COLOR_ANCHORS } from './rhododendron/rhododendronShapeProfile';
 import { createTree3aHandle } from './tree3a/tree3aStage';
 import { createCamphorHandle } from './camphor/camphorStage';
 import { createCeltisHandle } from './celtis/celtisStage';
@@ -142,6 +145,7 @@ import { createViburnumHandle } from './viburnum/viburnumStage';
 import { createNandinaHandle } from './nandina/nandinaStage';
 import { createHibiscusHandle } from './hibiscus/hibiscusStage';
 import { createRosaHandle } from './rosa/rosaStage';
+import { createRhododendronHandle } from './rhododendron/rhododendronStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -174,6 +178,7 @@ import { createViburnumCanopyMaterial, createViburnumBarkMaterial } from './vibu
 import { createNandinaCanopyMaterial, createNandinaBarkMaterial } from './nandina/nandinaMaterials';
 import { createHibiscusCanopyMaterial, createHibiscusBarkMaterial } from './hibiscus/hibiscusMaterials';
 import { createRosaCanopyMaterial, createRosaBarkMaterial } from './rosa/rosaMaterials';
+import { createRhododendronCanopyMaterial, createRhododendronBarkMaterial } from './rhododendron/rhododendronMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -2308,6 +2313,119 @@ export const SPECIES_REGISTRY = {
     },
     stage: createRosaHandle,
     materials: { leaf: createRosaCanopyMaterial, bark: createRosaBarkMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+    // 灌木族第七例行（T014.7 Step 3c——**shrub family 第七例：观花半常绿密丛入
+    // canopy 链**，数据驱动接入同 euonymus/pittosporum/viburnum/nandina/hibiscus/
+    // rosa 六先例，算法体零改动、无 cast 面〔类型面同 rosa 行——ShrubShapeProfile
+    // 定稿态纯消费第五例的结构通道〕）：RHODODENDRON_SHAPE_PROFILES 为
+    // ShrubShapeProfile，profiles 字段的结构通道 = proxy 槽位路由（profileForSeed
+    // 只索引不消费字段）；运行时传出 profile 引用即 RHODODENDRON_SHAPE_PROFILES
+    // [slot] 原件直喂 buildRhododendronGeometry Low 档；preset 固定 'default'——
+    // 簇位表 rng 恒等不随卡（六组合真流实测——骨架/簇位/卡候选生成不读 preset，
+    // preset 只进消费后映射），canopy 收割面（簇表/groundShift/干基半径）与卡源
+    // 无关；default = 散布链恒定卡相（provideSource 不携 preset → 冠色 undefined
+    // → CROWN_PRESETS default 鲜红花色冠混相 crownBlossom 兜底——**观花资产远读
+    // 身份位：花卡 @canopy 观距亚像素，花色冠混相经冠色行承载**〔无花绿叶态经
+    // foliage 覆写行 crownFoliage 表达——3c 双行接线第七例，本资产新增键〕）；
+    // **簇场散列重建分支沿 euonymus 法**（Low = 逐保留簇单叶壳卡〔default 含花面
+    // 壳卡人口——stride 壳卡配对序判据不适用，euonymus/hibiscus/rosa 同位分支〕
+    // ）+ groundShift 账目沿干柱轴竖直位（多干丛质心偏移的下沉不变量消解——第七
+    // 消费例）；多干丛的干基半径采样（树皮组贴地带最大水平半径）= 基盘多干群
+    // 联合半径——1–2.5m 级密丛的干柱剪影语义自然成立
+  rhododendron: {
+    assetId: 'asset_shrub_rhododendron',
+    family: 'shrub',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: RHODODENDRON_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildRhododendronGeometry(rng, p as unknown as ShrubShapeProfile, level, 'default'),
+      // 干柱轴竖直位（euonymus 修复轮同款第七消费例——多干丛 groundShift 账目
+      // 不变量的结构性保证；27 乔木 + euonymus/pittosporum/viburnum/nandina/
+      // hibiscus/rosa 行为逐位不变）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // 灌木族第七例行（T014.7 Step 3c 物种表回填——3b 先锁色〔profile 锚表单源〕、
+      // 本行收口风动/变奏/干柱色转录；沿「3b 先锁色、物种表行 3c 落地回填」先例第
+      // 七例）：**快颤两档经 uv.y 3.0 域卡种路由**（spectabilis 域开关语法第七消费者
+      // ——pittosporum/viburnum/nandina/hibiscus/rosa 同型：花卡高频低幅 0.0030/
+      // 17+8〔纸质漏斗瓣——hibiscus/rosa 花卡先例语义 + aBend 契约实值〕∥ 单叶卡
+      // 中频中幅 0.0046/12+5〔0.03–0.05m 互生单叶小卡惯量——euonymus 小叶卡同档〕
+      // ），canopy 卡无 uv.y 域路由、单式取**多数档（单叶卡——default 单叶 2072/
+      // 2284 ≈91% 卡位〔校准轮后——q≥0.72 花路由扩容〕）**常数转录（mix 第一参数——rosa 同参数位；另一档差
+      // ≤1.6mm/≤9 rad/s 在 canopy 观距不可辨——记档取舍；drift-lock 提取器
+      // rhododendron 分支取 mix 第一参数）。缓摆/相位逐数直录 RHO_WIND（hash
+      // 117.373/6.7 与 91.119/7.9 与先例相位流去相关；高度锚 0.66667 = 1/1.5
+      // **1.5m 本地单源直读**——任务书裁定 8 slot-0 锚〔合并对账项③：profile
+      // heightDomain 域中值 1.50 = 涌现 1.4880 偏差 0.8% < 2% 容差锚维持〕，本行
+      // 随材质现值 drift-lock；摆幅 0.021 / 频率 1.33 为绝对物理量不随锚联动——
+      // **1.5m 中小灌木档**：rosa 同档同值〔细枝密丛「分枝多而纤细」不开新值——
+      // 小体量 0.020 < 0.021 < 中大 hibiscus 0.024 谱系位复用〕）。冠色 = **default
+      // 卡（盛花满丛花被覆）远距混相 RHODODENDRON_PRESET_COLOR_ANCHORS.
+      // crownBlossom 0xa45748**〔三处同源之一——经 profile 侧 ANCHORS.
+      // crownBlossom import 消费，禁手写字面量；鲜红花被覆 × 暗绿叶远距混相端
+      // (164,87,72)——R 通道主相暖红调〔「映山红」名锚鲜红主读向 + FOC "bright
+      // to dark red" 主的远读统计混相主位〕——**观花资产物种表值 = default 花相
+      // 混色〔yedoensis 花相兜底/hibiscus 混相分层同型第七例〕：花卡 @canopy
+      // 观距亚像素，花色冠混相远读身份位经冠色行承载**；undefined-preset〔散布
+      // 恒 default 卡〕兜底位 = 盛花鲜红混相——**无花绿叶态经 foliage 覆写行
+      // crownFoliage 0x417050 表达〔本资产新增键——rosa crownFoliage 同构第三例：
+      // 观花资产无花态冠色 = 远距读向端非近景记账位〕**；皮色 0x857a58 = **枝龄
+      // 域老干端基色**（RHODODENDRON_PRESET_COLOR_ANCHORS.oldStem——「老枝灰黄色」
+      // Single-source 直读；**皮语言不立号第七例**：远景剪影项「灰黄干柱」经枝龄
+      // 两段分置的 v≥6.0 端取值，euonymus/pittosporum/viburnum/nandina/hibiscus/
+      // rosa 同位差分独立取值——两段谱无中段〔vs rosa 三段〕归 3b 近景位〕；
+      // variation = 叶域转录（RHO_LEAF_VAR/RHO_TRANSLUCENCY 叶域分支直录：hue
+      // (0.95,1.00,1.05)↔(1.06,1.04,0.91) K 6.517 C 0.37 / luma **单边式直录
+      // 0.93+0.13·fract**（rosa 单边式第三例）/ trans 0.55+0.45×(7.917+0.37)
+      // ——**随机源结构性简化记档**：species 变奏走逐叶 SDF 节点 hash（rhoLh），
+      // canopy 卡无 SDF 节点域、随机源换 vLeafRand 逐卡〔六先例同位简化——分布族
+      // 恒等〕；透射 **0.24 糙伏毛哑光端**（值域链：nandina 薄革质 0.24 = **本例
+      // 0.24** < rosa 草本半光泽 0.27 < hibiscus 纸质 0.33——「两面糙伏毛」哑光
+      // 上抬与革质并列暗端）× 绿黄透光色 (0.50, 0.85, 0.35)——花域透差不进 canopy
+      // 单式（rosa 同判取舍）。
+
+        wind: { heightScale: 0.66667, swayPhaseK: 117.373, swayPhaseC: 6.7, swayAmplitude: 0.021, swayFrequency: 1.33, flutterPhaseK: 91.119, flutterPhaseC: 7.9, flutterAmplitude: 0.0046, flutterFrequencyBase: 12, flutterFrequencySpan: 5 },
+        crownColor: RHODODENDRON_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: RHODODENDRON_PRESET_COLOR_ANCHORS.oldStem,
+        variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.91], hueK: 6.517, hueC: 0.37, lumaBase: 0.93, lumaSpan: 0.13, lumaK: 4.517, lumaC: 0.37, transBase: 0.55, transSpan: 0.45, transK: 7.917, transC: 0.37, transColor: [0.5, 0.85, 0.35], transPeak: 0.24 },
+
+    },
+    crownPresets: {
+      // 灌木族第七键（T014.7 Step 3c——**双卡 default+foliage 两行〔卡序反转惯例
+      // 第三例——两例即惯例后首个纯消费验证，任务书裁定 2；无 autumn 行（半常绿
+      // ——裸枝冬态非身份级色征，裁定 7 记档归族门季相线）/ 无 clipped / 无变体
+      // 行（var. mesembrinum + azalea 品种群归族门变体线——裁定 9）〕；**色值经
+      // RHODODENDRON_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写
+      // 字面量；单源在 profile〔nandina/hibiscus/rosa DAG 直接复制第五例〕**）：
+      // default = ANCHORS.crownBlossom **0xa45748 鲜红花被覆 × 暗绿叶远距混相**
+      // （(164,87,72)——R 通道主相暖红调〔「映山红」名锚鲜红主读向 + FOC "bright
+      // to dark red" 主的远读统计混相主位〕；**观花资产远读身份位**：顶生簇朵级
+      // 漏斗花卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行承载〔default 命中 = 物种
+      // 表 crownColor 同值——yedoensis 花相兜底/hibiscus 混相分层同型第七例〕；
+      // **冠变干不变**：两卡干/骨架/皮相同渲〔presetSplitsGeometry 只分卡内容〕；
+      // 3c 像素量化对账读数归 Step 4 判读〔鲜红覆盖复合口径——红支 R 主导四端点
+      // 谱 + 花点层工具，对照观花先例带 [0.25,0.55]——落带外只记档上报不硬回调〕
+      // ）/ foliage = ANCHORS.crownFoliage **0x417050 绿叶丛**（无花绿叶态——花后
+      // /非盛花读向的绿叶冠；**本资产新增键**：叶绿锚 leaf 0x335c46 的远距提亮
+      // 派生端 (65,112,80)——观花资产无花态冠色 = 远距读向端非近景记账位〔rosa
+      // crownFoliage 同构第三例——双键双行需求〕；叶色两卡同源〔材质叶域 GLSL
+      // 逐字同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: RHODODENDRON_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: RHODODENDRON_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createRhododendronHandle,
+    materials: { leaf: createRhododendronCanopyMaterial, bark: createRhododendronBarkMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

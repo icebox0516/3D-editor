@@ -438,6 +438,7 @@ describe('registerAssets', () => {
       'asset_shrub_hibiscus', // T014.5 木槿（灌木族第五成员——shrub family 第五例·taxonomy 4→5：族内观花子域首例〔朵级腋生花卡 5–8cm 真比例直绘〕+ 落叶灌木首例 + 夏花轴灌木首例 + 菱形 3 裂新叶形〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_nandina', // T014.4 南天竹（灌木族第四成员——shrub family 第四例·taxonomy 3→4：cane 型直立窄幅丛生 + 复叶整叶卡族内首例 + autumn 红叶红果同窗卡〔presetSplitsGeometry〕+ 果卡线开线首例〔红果 Showy 经冬不落〕）
       'asset_shrub_pittosporum', // T014.2 海桐（灌木族第二成员——shrub family 第二例·taxonomy 1→2：多干丛生 + 灌木族首例观花常绿灌木〔blossom 花位置换 presetSplitsGeometry〕+ variegata 银边材质级变体卡）
+      'asset_shrub_rhododendron', // T014.7 杜鹃（灌木族第七成员——shrub family 第七例·taxonomy 6→7：族内观花子域第三例〔惯例首个纯消费验证〕+ 杜鹃花科首例 + 春花轴首例〔合瓣漏斗朵级花卡 3.5–6cm 真比例第三例 + 上瓣深红斑 + 蕊环 10 药点〕+ 花海承载语义〔远读 crownBlossom 冠色行〕+ 外冠壳路由 q≥0.72 校准〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_rosa', // T014.6 月季（灌木族第六成员——shrub family 第六例·taxonomy 5→6：族内观花子域第二例〔朵级半重瓣花卡 4–5cm 真比例第二例 + 连续花期「月月红」〕+ 蔷薇科灌木首例 + 奇数羽状复叶族内第二例〔双卡 default 盛花 ∥ foliage 无花——卡序反转第二例 presetSplitsGeometry〕）
       'asset_shrub_viburnum', // T014.3 珊瑚树（灌木族第三成员——shrub family 第三例·taxonomy 2→3：多干丛生 + 荚蒾属首例 + 3–6m 大体量宽幅首例〔双卡 blossom = L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry〕+ 对生大叶对列卡同语言第二成员 + 果不建模〔Non-showy 权威〕）
       'asset_speedbump',
