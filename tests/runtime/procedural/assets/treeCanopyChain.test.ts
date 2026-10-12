@@ -22,6 +22,11 @@
  *   （双表示共存）——021.3 分型表在新声明链上的组合锁。
  * 边界：只读 meta 纯数据与 domain 纯函数，零 THREE 实例化（check:layers 语义）；
  *      阈值以 LOD_THRESHOLDS 常量相对构造（±ε），021.8 重锁时随常量走。
+ * 判别力裁决（T032 阶段三，D49 #5）：原手维 TREES 列表（每物种一 import + 一行 + 计数）
+ * 退役——改「meta 声明面（*.asset.ts representations，glob 收割）↔ 单源物种表
+ * SPECIES_REGISTRY」双向集合对账；两侧独立成面（资产文件声明 vs 注册表行），多登 /
+ * 漏登 / 失配皆红，锁面 ⊇ 原「声明 ⊆ 工厂」单向锁；计数锚改派生（类级丢失由本对账
+ * 与 assetTaxonomy 整表锁链式拦截）——新增物种零触碰本文件。
  */
 import { describe, expect, it } from 'vitest';
 import type { Vec3 } from '../../../../src/core/types';
@@ -32,38 +37,10 @@ import { transitionKindOf } from '../../../../src/domain/lod/transition';
 import { LOD_THRESHOLDS } from '../../../../src/domain/lod/lodPolicy';
 import { BROADLEAF_CANOPY_ASSET_IDS } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
 
-import { meta as tree3a } from '../../../../src/runtime/procedural/assets/asset_tree_3a.asset';
-import { meta as celtis } from '../../../../src/runtime/procedural/assets/asset_tree_celtis.asset';
-import { meta as camphor } from '../../../../src/runtime/procedural/assets/asset_tree_camphor.asset';
-import { meta as zelkova } from '../../../../src/runtime/procedural/assets/asset_tree_zelkova.asset';
-import { meta as ginkgo } from '../../../../src/runtime/procedural/assets/asset_tree_ginkgo.asset';
-import { meta as platanus } from '../../../../src/runtime/procedural/assets/asset_tree_platanus.asset';
-import { meta as koelreuteria } from '../../../../src/runtime/procedural/assets/asset_tree_koelreuteria.asset';
-import { meta as triadica } from '../../../../src/runtime/procedural/assets/asset_tree_triadica.asset';
-import { meta as bischofia } from '../../../../src/runtime/procedural/assets/asset_tree_bischofia.asset';
-import { meta as sophora } from '../../../../src/runtime/procedural/assets/asset_tree_sophora.asset';
-import { meta as fraxinus } from '../../../../src/runtime/procedural/assets/asset_tree_fraxinus.asset';
-import { meta as ligustrum } from '../../../../src/runtime/procedural/assets/asset_tree_ligustrum.asset';
-import { meta as salix } from '../../../../src/runtime/procedural/assets/asset_tree_salix.asset';
-import { meta as cedrus } from '../../../../src/runtime/procedural/assets/asset_tree_cedrus.asset';
-import { meta as metasequoia } from '../../../../src/runtime/procedural/assets/asset_tree_metasequoia.asset';
-import { meta as juniperus } from '../../../../src/runtime/procedural/assets/asset_tree_juniperus.asset';
-import { meta as bungeana } from '../../../../src/runtime/procedural/assets/asset_tree_bungeana.asset';
-import { meta as kaizuka } from '../../../../src/runtime/procedural/assets/asset_tree_kaizuka.asset';
-import { meta as yedoensis } from '../../../../src/runtime/procedural/assets/asset_tree_yedoensis.asset';
-import { meta as cerasifera } from '../../../../src/runtime/procedural/assets/asset_tree_cerasifera.asset';
-import { meta as persica } from '../../../../src/runtime/procedural/assets/asset_tree_persica.asset';
-import { meta as mume } from '../../../../src/runtime/procedural/assets/asset_tree_mume.asset';
-import { meta as spectabilis } from '../../../../src/runtime/procedural/assets/asset_tree_spectabilis.asset';
-import { meta as micromalus } from '../../../../src/runtime/procedural/assets/asset_tree_micromalus.asset';
-import { meta as lagerstroemia } from '../../../../src/runtime/procedural/assets/asset_tree_lagerstroemia.asset';
-import { meta as osmanthus } from '../../../../src/runtime/procedural/assets/asset_tree_osmanthus.asset';
-import { meta as euonymus } from '../../../../src/runtime/procedural/assets/asset_shrub_euonymus.asset';
-import { meta as pittosporum } from '../../../../src/runtime/procedural/assets/asset_shrub_pittosporum.asset';
-import { meta as viburnum } from '../../../../src/runtime/procedural/assets/asset_shrub_viburnum.asset';
-import { meta as nandina } from '../../../../src/runtime/procedural/assets/asset_shrub_nandina.asset';
-import { meta as hibiscus } from '../../../../src/runtime/procedural/assets/asset_shrub_hibiscus.asset';
-import { meta as rosa } from '../../../../src/runtime/procedural/assets/asset_shrub_rosa.asset';
+import { collectProceduralAssetMetas } from '../../../../src/runtime/procedural/routes';
+// T032 阶段三：TREES 自单源物种表派生（meta 侧 = glob 收割的 representations 声明面——
+// 与注册表双向对账，判别力裁决见文件头）
+import { SPECIES_REGISTRY } from '../../../../src/runtime/procedural/tree/speciesRegistry';
 import { meta as seedstack } from '../../../../src/runtime/procedural/assets/asset_seedstack.asset';
 import { meta as streetlamp } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { meta as hydrant } from '../../../../src/runtime/procedural/assets/hydrant.asset';
@@ -74,9 +51,16 @@ import { meta as signpost } from '../../../../src/runtime/procedural/assets/sign
 const T = LOD_THRESHOLDS;
 const ORIGIN: Vec3 = { x: 0, y: 0, z: 0 };
 
-/** 32 树种 meta（顺序 = canopy 工厂接入表 CANOPY_SPECIES 声明序，与 BROADLEAF_CANOPY_ASSET_IDS 对照断言；T012.1 起含 conifer 首例 cedrus / T012.2 转正例 metasequoia / T012.3 第三例 juniperus / T012.4 第四例 bungeana / T012.6 第五例 kaizuka〔轻轨试点首例〕；T013.1–T013.8 花木族八成员；T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa = **shrub family 六例**〔灌木族首成员 shrub 0→1 + 第二成员 1→2 + 第三成员 2→3 + 第四成员 3→4 + 第五成员 4→5 + 第六成员 5→6——复叶首例 + 果卡线开线首例 + 观叶季相首例 + 观花落叶首例 + 观花子域第二例·蔷薇科灌木首例〕，表尾与接入表序一致） **/
-const TREES = [tree3a, camphor, celtis, zelkova, ginkgo, bischofia, fraxinus, koelreuteria, ligustrum, platanus, salix, sophora, triadica, cedrus, metasequoia, juniperus, bungeana, kaizuka, yedoensis, cerasifera, persica, mume, spectabilis, micromalus, lagerstroemia, osmanthus, euonymus, pittosporum, viburnum, nandina, hibiscus, rosa]; // T014.6 rosa 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第六例）
-// （承接上行注释）T013.1 yedoensis → T013.8 osmanthus 花木族八成员入链（3c CANOPY_SPECIES 行随接）；T014.1 euonymus 入链（3a CANOPY_SPECIES 行已接）；T014.2 pittosporum 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第二例）；T014.3 viburnum 入链（3c CANOPY_SPECIES 行随接——表尾，shrub 第三例）
+/** 树种 meta（T032 阶段三：TREES = 单源表声明序派生〔SpeciesName 序〕——物种身份记档随行迁至 speciesRegistry） **/
+/** canopy 链声明 meta（声明面 = 各 *.asset.ts meta.representations——与注册表独立成面） */
+const canopyDeclaredMetas = collectProceduralAssetMetas().filter((m) => m.representations?.includes('canopy'));
+const metaOf = (id: string) => {
+  const m = canopyDeclaredMetas.find((x) => x.id === id);
+  if (!m) throw new Error(`canopy 链声明面缺物种: ${id}（*.asset.ts representations 或单源表失配）`);
+  return m;
+};
+/** 树种 meta 列表（T032 阶段三：序 = 单源表声明序——TREES 手维列表退役，声明面 ↔ 注册面双向对账见下） */
+const TREES = Object.values(SPECIES_REGISTRY).map((row) => metaOf(row.assetId));
 
 /** 正交视图：配 orthoHeight 使 r=1 时 m 恰为给定制 */
 function orthoAtM(m: number) {
@@ -99,7 +83,8 @@ function select(
 
 describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa **shrub family 六例**入链）', () => {
   it('声明面：32 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
-    expect(TREES).toHaveLength(32);
+    expect(TREES.length).toBeGreaterThan(0); // 非空哨兵（类级丢失由下条双向对账 + taxonomy 整表锁拦截）
+    expect(canopyDeclaredMetas.map((m) => m.id).sort(), '声明面 ↔ 单源表双向对账（多登/漏登/失配皆红）').toEqual([...BROADLEAF_CANOPY_ASSET_IDS].sort());
     expect(TREES.map((meta) => meta.id)).toEqual(BROADLEAF_CANOPY_ASSET_IDS); // 声明 ⊆ 工厂可产
     for (const meta of TREES) {
       expect(meta.representations, `${meta.id} canopy 链声明`).toEqual(['high', 'mid', 'canopy']);

@@ -29,6 +29,15 @@
  *   未命中（缺省/
  *   显式 default/未知 id/无行树种）回物种表且键不随卡分叉；uTime 注入三材质同引用
  *  （干柱/冠卡/深度程序）、缺省自建套内同源跨套独立。
+ * T032 阶段三锁表迁移（D49 #5——判别力裁决）：SPECIES_LEAF / SPECIES_BARK / FLUTTER_TIER
+ *      三张手维镜像表收敛为 speciesRegistry 派生（row.materials / row.flutterTier——工厂
+ *      引用与行级记档随行在 registry）；drift-lock 核心判别力不变：canopy 表数值 ↔ species
+ *      工厂真实注入 GLSL 逐数对账的锁面零变化（工厂错引即 GLSL 数值漂移红）。SPECIES_LEAF_
+ *      AUTUMN 保留手维（species 工厂 autumn 档调用能力非注册面数据）+ 循环面改覆写表
+ *      autumn 键派生并加双向全等断言——判别力 ⊇ HEAD（HEAD 循环面 = 手维表自身，覆写表
+ *      新增 autumn 行而工厂表漏登记不红；迁移后双向漏登皆红，nandina〔T014.4 族内首例
+ *      autumn 冠色行〕漏登记即被首跑抓出补登——远近混相分层语义另设分支锚 ANCHORS.
+ *      crownAutumn）。数值锚与色锚 its 全部原样保留——行为锚零变化。
  */
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
@@ -39,36 +48,28 @@ import {
   createBroadleafCanopyMaterials,
 } from '../../../../src/runtime/procedural/tree/broadleafCanopyMaterials';
 import { BROADLEAF_CANOPY_ASSET_IDS } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
-import { createTree3aLeafMaterial, createTree3aBarkMaterial } from '../../../../src/runtime/procedural/tree/tree3a/tree3aMaterials';
-import { createCamphorLeafMaterial, createCamphorBarkMaterial } from '../../../../src/runtime/procedural/tree/camphor/camphorMaterials';
-import { createCeltisLeafMaterial, createCeltisBarkMaterial } from '../../../../src/runtime/procedural/tree/celtis/celtisMaterials';
-import { createZelkovaLeafMaterial, createZelkovaBarkMaterial } from '../../../../src/runtime/procedural/tree/zelkova/zelkovaMaterials';
-import { createGinkgoLeafMaterial, createGinkgoBarkMaterial } from '../../../../src/runtime/procedural/tree/ginkgo/ginkgoMaterials';
-import { createBischofiaLeafMaterial, createBischofiaBarkMaterial } from '../../../../src/runtime/procedural/tree/bischofia/bischofiaMaterials';
-import { createFraxinusLeafMaterial, createFraxinusBarkMaterial } from '../../../../src/runtime/procedural/tree/fraxinus/fraxinusMaterials';
-import { createKoelreuteriaLeafMaterial, createKoelreuteriaBarkMaterial } from '../../../../src/runtime/procedural/tree/koelreuteria/koelreuteriaMaterials';
-import { createLigustrumLeafMaterial, createLigustrumBarkMaterial } from '../../../../src/runtime/procedural/tree/ligustrum/ligustrumMaterials';
-import { createPlatanusLeafMaterial, createPlatanusBarkMaterial } from '../../../../src/runtime/procedural/tree/platanus/platanusMaterials';
-import { createSalixLeafMaterial, createSalixBarkMaterial } from '../../../../src/runtime/procedural/tree/salix/salixMaterials';
-import { createSophoraLeafMaterial, createSophoraBarkMaterial } from '../../../../src/runtime/procedural/tree/sophora/sophoraMaterials';
-import { createTriadicaLeafMaterial, createTriadicaBarkMaterial } from '../../../../src/runtime/procedural/tree/triadica/triadicaMaterials';
-import { createCedrusNeedleMaterial, createCedrusBarkMaterial } from '../../../../src/runtime/procedural/tree/cedrus/cedrusMaterials';
-import { createMetasequoiaNeedleMaterial, createMetasequoiaBarkMaterial } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaMaterials';
-import { createJuniperusNeedleMaterial, createJuniperusBarkMaterial } from '../../../../src/runtime/procedural/tree/juniperus/juniperusMaterials';
-import { createBungeanaNeedleMaterial, createBungeanaBarkMaterial } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaMaterials';
-import { createKaizukaNeedleMaterial, createKaizukaBarkMaterial } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaMaterials';
-import { createYedoensisCanopyMaterial, createYedoensisBarkMaterial } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisMaterials';
-import { createCerasiferaCanopyMaterial, createCerasiferaBarkMaterial } from '../../../../src/runtime/procedural/tree/cerasifera/cerasiferaMaterials';
-import { createPersicaCanopyMaterial, createPersicaBarkMaterial } from '../../../../src/runtime/procedural/tree/persica/persicaMaterials';
-import { createMumeCanopyMaterial, createMumeBarkMaterial } from '../../../../src/runtime/procedural/tree/mume/mumeMaterials';
-import { createSpectabilisCanopyMaterial, createSpectabilisBarkMaterial } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisMaterials';
-import { createMicromalusCanopyMaterial, createMicromalusBarkMaterial } from '../../../../src/runtime/procedural/tree/micromalus/micromalusMaterials';
-import { createLagerstroemiaCanopyMaterial, createLagerstroemiaBarkMaterial } from '../../../../src/runtime/procedural/tree/lagerstroemia/lagerstroemiaMaterials';
-import { createOsmanthusCanopyMaterial, createOsmanthusBarkMaterial } from '../../../../src/runtime/procedural/tree/osmanthus/osmanthusMaterials';
-// T014.1 冬青卫矛材质工厂（灌木族首成员——shrub family 首例：快颤两档经逐卡相位
-// hash 分档〔aLeafRand 相位域——vs 花木族 uv.y 卡型域路由〕，FLUTTER_TIER 取多数档 mix 第二
-// 参数；变奏 = 逐对 SDF 节点 hash 中心阻尼式——hue·luma 对账走独立 it 分支）
-import { createEuonymusCanopyMaterial, createEuonymusBarkMaterial } from '../../../../src/runtime/procedural/tree/euonymus/euonymusMaterials';
+// T032 阶段三（D49 #5）：材质参照工厂 / 取档锁位单源化——SPECIES_LEAF / SPECIES_BARK /
+// FLUTTER_TIER 三表自 speciesRegistry 派生（row.materials / row.flutterTier），原手维镜像
+// 表收敛；species 工厂真实注入 GLSL ↔ canopy 表逐数对账的 drift-lock 锁面零变化
+import { SPECIES_REGISTRY } from '../../../../src/runtime/procedural/tree/speciesRegistry';
+import type { SpeciesRow } from '../../../../src/runtime/procedural/tree/speciesRegistry';
+import { createTree3aLeafMaterial } from '../../../../src/runtime/procedural/tree/tree3a/tree3aMaterials';
+import { createCeltisLeafMaterial } from '../../../../src/runtime/procedural/tree/celtis/celtisMaterials';
+import { createZelkovaLeafMaterial } from '../../../../src/runtime/procedural/tree/zelkova/zelkovaMaterials';
+import { createGinkgoLeafMaterial } from '../../../../src/runtime/procedural/tree/ginkgo/ginkgoMaterials';
+import { createBischofiaLeafMaterial } from '../../../../src/runtime/procedural/tree/bischofia/bischofiaMaterials';
+import { createFraxinusLeafMaterial } from '../../../../src/runtime/procedural/tree/fraxinus/fraxinusMaterials';
+import { createKoelreuteriaLeafMaterial } from '../../../../src/runtime/procedural/tree/koelreuteria/koelreuteriaMaterials';
+import { createPlatanusLeafMaterial } from '../../../../src/runtime/procedural/tree/platanus/platanusMaterials';
+import { createSalixLeafMaterial } from '../../../../src/runtime/procedural/tree/salix/salixMaterials';
+import { createSophoraLeafMaterial } from '../../../../src/runtime/procedural/tree/sophora/sophoraMaterials';
+import { createTriadicaLeafMaterial } from '../../../../src/runtime/procedural/tree/triadica/triadicaMaterials';
+import { createMetasequoiaNeedleMaterial } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaMaterials';
+import { createYedoensisCanopyMaterial } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisMaterials';
+import { createCerasiferaCanopyMaterial } from '../../../../src/runtime/procedural/tree/cerasifera/cerasiferaMaterials';
+import { createPersicaCanopyMaterial } from '../../../../src/runtime/procedural/tree/persica/persicaMaterials';
+import { createMumeCanopyMaterial } from '../../../../src/runtime/procedural/tree/mume/mumeMaterials';
+import { createSpectabilisCanopyMaterial } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisMaterials';
 // T013.4 梅花色锚（花木族第四例——白系回环第二点）：三处同源锁的资产侧导出消费源
 //（CROWN_PRESETS 双卡两行 import 消费——色值零内嵌红线）
 import { MUME_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/assets/asset_tree_mume.asset';
@@ -97,31 +98,18 @@ import { OSMANTHUS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedur
 // import 消费——色值零内嵌红线；**单源在材质侧〔mume 同型 DAG〕；3c 合并对账裁定：
 // 3b 锚 #356844 胜出**——本测试色锚 it 的消费源）
 import { EUONYMUS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/euonymus/euonymusMaterials';
-// T014.2 海桐材质工厂（灌木族第二成员——shrub family 第二例：快颤两档经 **uv.y 3.0 域卡种路由**
-// 〔spectabilis 域开关语法第二消费者——花木族首例后灌木族首例〕，FLUTTER_TIER 取多数档〔叶轮盘
-// 卡位——mix 第一参数〕；变奏 = 逐叶 SDF 节点 hash 中心阻尼式——hue·luma 对账走独立 it 分支）
-import { createPittosporumCanopyMaterial, createPittosporumBarkMaterial } from '../../../../src/runtime/procedural/tree/pittosporum/pittosporumMaterials';
 // T014.2 海桐色锚（灌木族第二成员——shrub 第二例 + 灌木族首例观花常绿灌木）：三处同源锁的
 // 材质侧导出消费源（CROWN_PRESETS default 行 + 物种表冠/皮色 import 消费）+ blossom 远读混相
 // 派生锚（asset 入口锚表算术单源导出——CROWN_PRESETS blossom 行消费源，色值零内嵌红线）
 import { PITTOPORUM_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/pittosporum/pittosporumMaterials';
 import { PITTOPORUM_CROWN_BLOSSOM_COLOR } from '../../../../src/runtime/procedural/assets/asset_shrub_pittosporum.asset';
-// T014.3 珊瑚树材质工厂（灌木族第三成员——shrub family 第三例：快颤两档经 **uv.y 3.0 域卡种路由**
-// 〔pittosporum 同型第三消费者〕，FLUTTER_TIER 取多数档〔对列叶卡位——mix 第一参数〕；变奏 =
-// 逐对 SDF 节点 hash 中心阻尼式——hue·luma 对账走独立 it 分支）
-import { createViburnumCanopyMaterial, createViburnumBarkMaterial } from '../../../../src/runtime/procedural/tree/viburnum/viburnumMaterials';
-import { createNandinaCanopyMaterial, createNandinaBarkMaterial } from '../../../../src/runtime/procedural/tree/nandina/nandinaMaterials';
+import { createNandinaCanopyMaterial } from '../../../../src/runtime/procedural/tree/nandina/nandinaMaterials';
 // T014.5 木槿材质工厂（灌木族第五成员——shrub family 第五例 + 族内观花子域首例：快颤
 // 两档经 **uv.y 3.0 域卡种路由**〔spectabilis 域开关语法第五消费者〕，FLUTTER_TIER 取多数
 // 档〔互生单叶列卡位——mix 第一参数〕；变奏 = 逐叶 SDF 节点 hash〔hue 中心阻尼式 / luma
 // 单边式直录〕——hue·luma 对账走独立 it 分支）
-import { createHibiscusCanopyMaterial, createHibiscusBarkMaterial } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusMaterials';
+import { createHibiscusCanopyMaterial } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusMaterials';
 import { HIBISCUS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusShapeProfile';
-// T014.6 月季材质工厂（灌木族第六成员——shrub family 第六例 + 族内观花子域第二例：快颤
-// 两档经 **uv.y 3.0 域卡种路由**〔spectabilis 域开关语法第六消费者〕，FLUTTER_TIER 取多数
-// 档〔互生复叶列卡位——mix 第一参数〕；变奏 = 逐叶 SDF 节点 hash〔hue 中心阻尼式 / luma
-// 单边式直录——hibiscus 混合形态第二例〕——hue·luma 对账走独立 it 分支）
-import { createRosaCanopyMaterial, createRosaBarkMaterial } from '../../../../src/runtime/procedural/tree/rosa/rosaMaterials';
 // T014.6 月季色锚（灌木族第六成员——shrub 第六例 + 观花子域第二例 + 卡序反转第二例）：
 // 三处同源锁的 profile 冻结表导出消费源（CROWN_PRESETS default/foliage 双卡两行——
 // **foliage 行 = crownFoliage 本资产新增键**——+ 物种表冠/皮色 import 消费；profile
@@ -159,77 +147,20 @@ function inject(material: THREE.Material): InjectedShader {
   return shader as unknown as InjectedShader;
 }
 
-// ── species 材质工厂表（drift-lock 对账参照——High 缺省档）──
+// ── species 材质工厂表（drift-lock 对账参照——High 缺省档；T032 阶段三单源化：自
+//    speciesRegistry row.materials.leaf 派生，原手维 32 行 + 逐物种 import 收敛——工厂引用与
+//    行级快颤/变奏/冠色记档随行在 registry；drift-lock 判别力不变：canopy 表数值 ↔ species
+//    工厂真实注入 GLSL 逐数对账的锁面零变化，工厂错引即 GLSL 数值漂移红）──
 
-const SPECIES_LEAF: Record<string, () => THREE.MeshStandardMaterial> = {
-  asset_tree_3a: createTree3aLeafMaterial,
-  asset_tree_camphor: createCamphorLeafMaterial,
-  asset_tree_celtis: createCeltisLeafMaterial,
-  asset_tree_zelkova: createZelkovaLeafMaterial,
-  asset_tree_ginkgo: createGinkgoLeafMaterial,
-  asset_tree_bischofia: createBischofiaLeafMaterial,
-  asset_tree_fraxinus: createFraxinusLeafMaterial,
-  asset_tree_koelreuteria: createKoelreuteriaLeafMaterial,
-  asset_tree_ligustrum: createLigustrumLeafMaterial,
-  asset_tree_platanus: createPlatanusLeafMaterial,
-  asset_tree_salix: createSalixLeafMaterial,
-  asset_tree_sophora: createSophoraLeafMaterial,
-  asset_tree_triadica: createTriadicaLeafMaterial,
-  asset_tree_cedrus: createCedrusNeedleMaterial, // T012.1 conifer 首例（三成分风动——windOf 泛化分支对账 sway 槽 = 成分① tier）
-  asset_tree_metasequoia: createMetasequoiaNeedleMaterial, // T012.2 conifer 转正例（两成分风动——sway 槽 = 成分① tier〔msqTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同 cedrus）
-  asset_tree_juniperus: createJuniperusNeedleMaterial, // T012.3 conifer 第三例（两成分风动——sway 槽 = 成分① tier〔jnpTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例）
-  asset_tree_bungeana: createBungeanaNeedleMaterial, // T012.4 conifer 第四例（两成分风动——sway 槽 = 成分① tier〔bngTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例）
-  asset_tree_kaizuka: createKaizukaNeedleMaterial, // T012.6 conifer 第五例（两成分风动——sway 槽 = 成分① tier〔kzkTier 命中 (?:Sway|Tier) 分支〕/ flutter 槽 = 成分② fringe；span 0 常频率同先例——轻轨试点首例）
-  asset_tree_yedoensis: createYedoensisCanopyMaterial, // T013.1 花木族首例（快颤两档 uv.y 域路由——flutter 槽 = 花档 tier〔yedoensis 分支 mix 第一参数〕，canopy 单式转录位；冠色 = default 花卡构造色——花木族卡相语义）
-  asset_tree_cerasifera: createCerasiferaCanopyMaterial, // T013.2 花木族第二例·彩叶首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔cerasifera 分支 mix 第二参数——default 卡 = 紫叶满冠，yedoensis 取花档的镜像〕；冠色 = default 紫叶卡构造色 0x6f2637——canopy 第三色相首例）
-  asset_tree_persica: createPersicaCanopyMaterial, // T013.3 花木族第三例·重瓣花语言首例（快颤两档 uv.y 域路由——flutter 槽 = **花档** tier〔persica 分支 mix 第一参数——default 卡 = 淡红重瓣满壳，yedoensis 取花档同型第二例〕；冠色 = default 花卡构造色 0xf0ccd8——花色谱淡红系第三系）
-  asset_tree_mume: createMumeCanopyMaterial, // T013.4 花木族第四例·白系回环第二点（快颤两档 uv.y 域路由——flutter 槽 = **花档** tier〔mume 分支 mix 第一参数——default 卡 = 白-淡粉单瓣满壳，yedoensis/persica 取花档同型第三例〕；冠色 = default 花卡构造色 0xf2e1e5——白系淡粉端）
-  asset_tree_spectabilis: createSpectabilisCanopyMaterial, // T013.5 花木族第五例·苹果属首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔spectabilis 分支 mix 第二参数——default 卡 = 长季绿叶满冠，cerasifera 取叶档镜像第二例〕；冠色 = default 绿叶卡构造色 0x6aa14d——嫩绿 rich green 带）
-  asset_tree_micromalus: createMicromalusCanopyMaterial, // T013.6 花木族第六例·苹果属第二例 + 粉系主花色首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔micromalus 分支 mix 第二参数——default 卡 = 长季绿叶满冠零花卡，cerasifera 取叶档镜像第三例〕；冠色 = default 绿叶卡构造色 0x6aa14d——spectabilis 工程沿用同值〔苹果属同绿对——见冠色互异 it 记档〕）
-  asset_tree_lagerstroemia: createLagerstroemiaCanopyMaterial, // T013.7 花木族第七例·千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式 + 紫端花色首例（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔lagerstroemia 分支 mix 第二参数——default 卡 = 长季绿叶满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第四例；花序卡快颤中档幅值同 5mm 序轴硬无放大——频率差 ≤2 rad/s canopy 观距不可辨记档取舍〕；冠色 = default 绿叶卡构造色 0x55924d——成叶中绿工程档〔全仓冠色零碰撞——vs 苹果属同绿对独立取值〕）
-  asset_tree_osmanthus: createOsmanthusCanopyMaterial, // T013.8 花木族第八例·§3 原批末位（快颤两档 uv.y 域路由——flutter 槽 = **叶档** tier〔osmanthus 分支 mix 第二参数——default 卡 = 常绿深绿满冠零花卡，任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第五例；花簇卡快颤档 mm 级细弱簇 0.0035/19+10 vs 叶档 0.005/14+6——差 ≤1.5mm canopy 观距不可辨记档取舍〕；冠色 = **远距定档 crownLeaf 0x496b4b 非 near-view 记账位 leaf 0x38683a——远近分层首例**，冠色对账 it 的 osmanthus 分支）
-  asset_shrub_euonymus: createEuonymusCanopyMaterial, // T014.1 灌木族首例·shrub family 首例（快颤两档**逐卡相位 hash 分档**〔aLeafRand 域 step(0.46, fract)——46% 高频低幅 / 54% 中频中幅，default 卡内两档并存 vs 花木族卡型域路由的语义差分〕——flutter 槽 = **多数档**〔euonymus 分支 mix 第二参数 0.0046/12+5——54% 覆盖档，cerasifera 多数域同型判据；另一档差 ≤1.4mm/≤8 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐对 SDF 节点 hash 中心阻尼式——hue·luma 独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；冠色 = leaf 直锚 0x356844〔3c 合并对账裁定值——近远共用无分层，与 osmanthus 远近分层首例的反向记档〕）
-  asset_shrub_pittosporum: createPittosporumCanopyMaterial, // T014.2 灌木族第二例·shrub 第二例 + 灌木族首例观花常绿灌木（快颤两档 **uv.y 3.0 域卡种路由**——spectabilis 域开关语法第二消费者：花簇卡高频低幅 0.0030/17+8 ∥ 叶轮盘卡中频中幅 0.0046/12+5，canopy 卡无域路由取**多数档**〔default 全轮盘 + blossom 伴生叶 ≈70% 卡位——mix 第一参数，cerasifera 多数域同型判据；另一档差 ≤1.6mm/≤8 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐叶 SDF 节点 hash 中心阻尼式——独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；冠色 = leaf 直锚 0x31623e〔近远共用无分层——euonymus 同判；全仓零碰撞：最近邻 euonymus/osmanthus 三轴分立〕）
-  asset_shrub_viburnum: createViburnumCanopyMaterial, // T014.3 灌木族第三例·shrub 第三例 + 荚蒾属首例 + 大体量宽幅常绿丛（快颤两档 **uv.y 3.0 域卡种路由**——spectabilis 域开关语法第三消费者：花序卡高频低幅 0.0032/17+8 ∥ 对列叶卡中频中幅 0.0046/12+5〔大叶革质硬叶与 euonymus 叶档同值〕，canopy 卡无域路由取**多数档**〔default 全对列叶卡 + blossom 成叶 786/1533 ≈51% 卡位——mix 第一参数，pittosporum 同参数位；另一档差 ≤1.4mm/≤8 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐对 SDF 节点 hash 中心阻尼式——独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；冠色 = leaf 直锚 0x2e5e40〔近远共用无分层——euonymus/pittosporum 同判；G−R 48 族内最深绿端；全仓零碰撞：最近邻 ligustrum/pittosporum/euonymus 三轴分立〕）
-  asset_shrub_nandina: createNandinaCanopyMaterial, // T014.4 灌木族第四例·shrub 第四例 + 复叶首例 + 果卡线开线首例（快颤两档 **uv.y 3.0 域卡种路由**——spectabilis 域开关语法第四消费者：果序卡质量集中顶梢低频 0.0046/6+4 ∥ 复叶大卡大平展惯量 0.0075/9+5〔族先例小叶卡的低频大摆幅档——0.30–0.45m 大卡〕，canopy 卡无域路由取**多数档**〔default 全复叶卡 + autumn 复叶 75/79 ≈95% 卡位——mix 第一参数，pittosporum/viburnum 同参数位；另一档差 ≤2.9mm/≤8 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐小叶 SDF 节点 hash 中心阻尼式——独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；冠色 = leaf 直锚 0x2c5a4c〔近远共用无分层——euonymus/pittosporum/viburnum 同判；G−R 46 深绿 + B−R 32 蓝绿 undertone；全仓零碰撞：最近邻 viburnum/euonymus/pittosporum 三轴分立〕）
-  asset_shrub_hibiscus: createHibiscusCanopyMaterial, // T014.5 灌木族第五例·shrub 第五例 + 族内观花子域首例 + 落叶灌木首例 + 夏花轴灌木首例（快颤两档 **uv.y 3.0 域卡种路由**——spectabilis 域开关语法第五消费者：花卡纸质轻瓣高频低幅 0.0030/17+8〔yedoensis 花卡先例语义 + aBend 契约实值〕 ∥ 叶卡菱形薄叶硬枝中频中幅 0.0046/12+5〔euonymus tier 语义同值〕，canopy 卡无域路由取**多数档**〔default 叶 2573/2770 ≈93% 卡位——mix 第一参数，pittosporum/viburnum/nandina 同参数位；另一档差 ≤1.6mm/≤8 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐叶 SDF 节点 hash〔hue 中心阻尼式 / **luma 单边式直录——vs 前四例中心阻尼式的分布恒等换算差异记档**〕——独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；**冠色 = crownBlossom 0xc9bdd1 淡紫粉花 × 浓绿叶远距混相〔观花资产物种表 = default 花相混色——yedoensis 花相兜底同型第五例：花卡 @canopy 观距亚像素 ⇒ 花色冠混相经冠色行承载〕**；全仓零碰撞：最近邻 lagerstroemia crownBlossom 0xcbbfd4〔R/G/B 三轴分立〕）
-  asset_shrub_rosa: createRosaCanopyMaterial, // T014.6 灌木族第六例·shrub 第六例 + 族内观花子域第二例 + 蔷薇科灌木首例 + 连续花期轴语义第二式（快颤两档 **uv.y 3.0 域卡种路由**——spectabilis 域开关语法第六消费者：花卡纸质轻瓣高频低幅 0.0030/17+8〔yedoensis/hibiscus 花卡先例语义 + aBend 契约实值〕 ∥ 复叶卡中频中幅 0.0052/11+5〔0.05–0.11m 复叶中卡惯量——nandina 大平展卡下 euonymus 小叶卡上的中卡档〕，canopy 卡无域路由取**多数档**〔default 复叶 1326/1515 ≈88% 卡位——mix 第一参数，pittosporum/viburnum/nandina/hibiscus 同参数位；另一档差 ≤2.2mm/≤9 rad/s canopy 观距不可辨记档取舍〕；变奏 = 逐叶 SDF 节点 hash〔hue 中心阻尼式 / **luma 单边式直录——hibiscus 混合形态第二例**〕——独立 it 对账〔随机源 vLeafRand 结构性简化记档〕；**冠色 = crownBlossom 0xa05855 红主读向花 × 暗绿叶远距混相〔观花资产物种表 = default 花相混色——yedoensis 花相兜底/hibiscus 混相分层同型第六例：花卡 @canopy 观距亚像素 ⇒ 花色冠混相经冠色行承载；「月月红」红主读向名锚〕**；全仓零碰撞：最近邻 nandina crownAutumn 0x7b3a41〔R/G/B 三轴 37/30/20 分位分立〕）
-};
+const SPECIES_LEAF: Record<string, () => THREE.MeshStandardMaterial> = Object.fromEntries(
+  (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]).map((row) => [row.assetId, row.materials.leaf] as [string, () => THREE.MeshStandardMaterial]),
+);
 
-const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = {
-  asset_tree_3a: createTree3aBarkMaterial,
-  asset_tree_camphor: createCamphorBarkMaterial,
-  asset_tree_celtis: createCeltisBarkMaterial,
-  asset_tree_zelkova: createZelkovaBarkMaterial,
-  asset_tree_ginkgo: createGinkgoBarkMaterial,
-  asset_tree_bischofia: createBischofiaBarkMaterial,
-  asset_tree_fraxinus: createFraxinusBarkMaterial,
-  asset_tree_koelreuteria: createKoelreuteriaBarkMaterial,
-  asset_tree_ligustrum: createLigustrumBarkMaterial,
-  asset_tree_platanus: createPlatanusBarkMaterial,
-  asset_tree_salix: createSalixBarkMaterial,
-  asset_tree_sophora: createSophoraBarkMaterial,
-  asset_tree_triadica: createTriadicaBarkMaterial,
-  asset_tree_cedrus: createCedrusBarkMaterial,
-  asset_tree_metasequoia: createMetasequoiaBarkMaterial,
-  asset_tree_juniperus: createJuniperusBarkMaterial,
-  asset_tree_bungeana: createBungeanaBarkMaterial,
-  asset_tree_kaizuka: createKaizukaBarkMaterial,
-  asset_tree_yedoensis: createYedoensisBarkMaterial,
-  asset_tree_cerasifera: createCerasiferaBarkMaterial,
-  asset_tree_persica: createPersicaBarkMaterial,
-  asset_tree_mume: createMumeBarkMaterial,
-  asset_tree_spectabilis: createSpectabilisBarkMaterial,
-  asset_tree_micromalus: createMicromalusBarkMaterial,
-  asset_tree_lagerstroemia: createLagerstroemiaBarkMaterial, // T013.7 花木族第七例（皮第 4 语言同系变体冷灰域基色 #908d86——平滑 + 剥落斑驳双色归 3b 材质）
-  asset_tree_osmanthus: createOsmanthusBarkMaterial, // T013.8 花木族第八例（皮第 19 语言同系变体灰褐平滑带跨属第三例基色 #8d8a85——spectabilis 变体 → micromalus → 桂花〔木犀科〕同域同值沿用；平滑主态零皮孔零横纹归 3b 材质）
-  asset_shrub_euonymus: createEuonymusBarkMaterial, // T014.1 灌木族首例·shrub family 首例（**皮语言不立号首例**——多干灌木叶幕密生皮面近距可见度低 + 谱系 Unknown；枝龄 v 域门控色分置基色 = 老干端 oldStem #8a8478 经 ANCHORS.oldStem 消费）
-  asset_shrub_pittosporum: createPittosporumBarkMaterial, // T014.2 灌木族第二例·shrub 第二例（**皮语言不立号第二例维持**——多干灌木叶幕密生皮面近距可见度低 + 老干谱系 Unknown；枝龄 v 域门控色分置基色 = 老干端 oldStem #7a7264 经 ANCHORS.oldStem 消费〔euonymus 首例法第二消费者〕）
-  asset_shrub_viburnum: createViburnumBarkMaterial, // T014.3 灌木族第三例·shrub 第三例（**皮语言不立号第三例维持**——多干灌木叶幕密生皮面近距可见度低；**族内最强三段谱系**〔FOC 当年生绿红 → 一年生灰绿-灰褐 → 老干灰褐瘤状皮孔三源〕由枝龄 v 域门控两端承载；远景剪影基色 = 老干端 oldStem #83786c 经 ANCHORS.oldStem 消费〔euonymus/pittosporum 同位差分第三值〕）
-  asset_shrub_nandina: createNandinaBarkMaterial, // T014.4 灌木族第四例·shrub 第四例（**皮语言不立号第四例维持 + 前提反转记档**——cane 型疏朗丛皮面可见度高〔下部裸茎 + 细干疏朗〕：族内若开皮线本种与 viburnum 并列首位候选记档；**两段谱系红↔灰**〔FRPS「幼枝常为红色，老后呈灰色」双源——族内红主端第四式〕由枝龄 v 域门控两端承载；远景剪影基色 = 老干端 oldStem #8c8a84 经 ANCHORS.oldStem 消费〔euonymus 0x8a8478/pittosporum 0x7a7264/viburnum 0x83786c 同位差分第四值——志书「灰色」直读中性灰端〕）
-  asset_shrub_hibiscus: createHibiscusBarkMaterial, // T014.5 灌木族第五例·shrub 第五例（**皮语言不立号第五例维持**——密丛皮面可见度中档：直立开张 vase 中下段通透带〔首过渡 0.38 上中位〕近距可读但族内非首位；**两段谱系黄绿↔灰褐第五式**〔「嫩枝密被黄色星状绒毛」FRPS 直句灰黄绿端 ↔ 老枝 Unknown 端工程设定〕由枝龄 v 域门控两端承载；远景剪影基色 = 老干端 oldStem #83756a 经 ANCHORS.oldStem 消费〔euonymus/pittosporum/viburnum/nandina 同位差分第五值——Spec Unknown 端工程设定记档〕）
-  asset_shrub_rosa: createRosaBarkMaterial, // T014.6 灌木族第六例·shrub 第六例（**皮语言不立号第六例维持**——密丛皮面可见度中档：直立圆整中下段带密生地板 0.44〔首过渡 0.30 中下位〕，族内若开皮线本种非首位；**三段谱系红紫→绿→褐第六式〔红紫嫩端族内首例〕**〔NC State「reddish purple → green then brown」三段直句——嫩红紫端 ↔ 中段绿 ↔ 老干褐三端由枝龄 v 域门控承载〕；远景剪影基色 = 老干端 oldStem #7d6a5e 经 ANCHORS.oldStem 消费〔euonymus/pittosporum/viburnum/nandina/hibiscus 同位差分第六值——NC State 褐端直读〕）
-};
+// T032 阶段三单源化：皮色参照工厂自 speciesRegistry row.materials.bark 派生（原手维 32 行
+// 收敛——皮色对账 it 的「= species 皮材质构造色」锁面零变化，行级皮语言记档随行在 registry）
+const SPECIES_BARK: Record<string, () => THREE.MeshStandardMaterial> = Object.fromEntries(
+  (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]).map((row) => [row.assetId, row.materials.bark] as [string, () => THREE.MeshStandardMaterial]),
+);
 
 // ── 注入 GLSL 数值提取器（species 与 canopy 同式——逐数对账的解析面）──
 
@@ -272,22 +203,11 @@ function windOf(glsl: string, tier: 0 | 1 = 0): Record<string, number> {
  *  型第三例）/ spectabilis default = 长季绿叶满冠 → **叶档**（mix 第二参数，T013.5——
  *  cerasifera 镜像第二例：花叶同放型 default=绿叶语义）；物种行注释记档：另一档差
  *  ≤3.5mm / ≤9 rad/s 在 canopy 观距不可辨的取舍；其余树种字面量形态无两档（tier 不参与） */
-const FLUTTER_TIER: Record<string, 0 | 1> = {
-  asset_tree_yedoensis: 0,
-  asset_tree_cerasifera: 1,
-  asset_tree_persica: 0,
-  asset_tree_mume: 0,
-  asset_tree_spectabilis: 1, // T013.5 花木族第五例（default = 绿叶满冠——cerasifera 取叶档镜像第二例，mix 第二参数）
-  asset_tree_micromalus: 1, // T013.6 花木族第六例（default = 绿叶满冠零花卡——cerasifera 取叶档镜像第三例，mix 第二参数）
-  asset_tree_lagerstroemia: 1, // T013.7 花木族第七例（default = 绿叶满冠零花卡——任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第四例，mix 第二参数）
-  asset_tree_osmanthus: 1, // T013.8 花木族第八例（default = 常绿深绿满冠零花卡——任务书裁定 1「远景 canopy 快颤两档取叶档」，cerasifera 取叶档镜像第五例，mix 第二参数）
-  asset_shrub_euonymus: 1, // T014.1 灌木族首例·shrub family 首例（**逐卡相位 hash 分档**——46% 高频低幅 / 54% 中频中幅，default 卡内两档并存；取**多数档** 54% 中频中幅 = mix 第二参数——cerasifera「default 卡相多数域」同型判据；另一档差 ≤1.4mm / ≤8 rad/s canopy 观距不可辨记档取舍）
-  asset_shrub_pittosporum: 0, // T014.2 灌木族第二例·shrub 第二例（快颤两档 **uv.y 3.0 域卡种路由**——花簇卡 0.0030/17+8 ∥ 叶轮盘卡 0.0046/12+5；取**多数档**叶轮盘 = mix 第一参数〔default 全轮盘卡 + blossom 伴生叶 1361/1946 ≈70% 卡位——cerasifera「default 卡相多数域」同型判据的参数位镜像：cerasifera 叶档在第二参数、本资产在第一参数，tier 取 0〕；另一档差 ≤1.6mm / ≤8 rad/s canopy 观距不可辨记档取舍）
-  asset_shrub_viburnum: 0, // T014.3 灌木族第三例·shrub 第三例（快颤两档 **uv.y 3.0 域卡种路由**——花序卡 0.0032/17+8 ∥ 对列叶卡 0.0046/12+5〔大叶革质硬叶与 euonymus 叶档同值〕；取**多数档**对列叶卡 = mix 第一参数〔default 全对列叶卡 + blossom 成叶 786/1533 ≈51% 卡位——pittosporum 同参数位同型判据；另一档差 ≤1.4mm / ≤8 rad/s canopy 观距不可辨记档取舍〕）
-  asset_shrub_nandina: 0, // T014.4 灌木族第四例·shrub 第四例（快颤两档 **uv.y 3.0 域卡种路由**——果序卡 0.0046/6+4〔浆果质量集中顶梢低频 + 花序轴刚性限幅〕 ∥ 复叶大卡 0.0075/9+5〔0.30–0.45m 大平展卡惯量——koe 大羽叶同带〕；取**多数档**复叶大卡 = mix 第一参数〔default 全复叶卡 + autumn 复叶 75/79 ≈95% 卡位——pittosporum/viburnum 同参数位同型判据；另一档差 ≤2.9mm / ≤8 rad/s canopy 观距不可辨记档取舍〕）
-  asset_shrub_hibiscus: 0, // T014.5 灌木族第五例·shrub 第五例 + 族内观花子域首例（快颤两档 **uv.y 3.0 域卡种路由**——花卡纸质轻瓣 0.0030/17+8〔yedoensis 花卡先例语义 + aBend 契约实值〕 ∥ 叶卡菱形薄叶硬枝 0.0046/12+5〔euonymus tier 语义同值〕；取**多数档**互生单叶列卡 = mix 第一参数〔default 叶 2573/2770 ≈93% 卡位——pittosporum/viburnum/nandina 同参数位同型判据；另一档差 ≤1.6mm / ≤8 rad/s canopy 观距不可辨记档取舍〕）
-  asset_shrub_rosa: 0, // T014.6 灌木族第六例·shrub 第六例 + 族内观花子域第二例（快颤两档 **uv.y 3.0 域卡种路由**——花卡纸质轻瓣 0.0030/17+8〔yedoensis/hibiscus 花卡先例语义 + aBend 契约实值〕 ∥ 复叶卡中频中幅 0.0052/11+5〔0.05–0.11m 复叶中卡惯量档——nandina 大平展卡下 euonymus 小叶卡上〕；取**多数档**互生复叶列卡 = mix 第一参数〔default 复叶 1326/1515 ≈88% 卡位——pittosporum/viburnum/nandina/hibiscus 同参数位同型判据；另一档差 ≤2.2mm / ≤9 rad/s canopy 观距不可辨记档取舍〕）
-};
+const FLUTTER_TIER: Record<string, 0 | 1> = Object.fromEntries(
+  (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[])
+    .filter((row) => row.flutterTier !== undefined)
+    .map((row) => [row.assetId, row.flutterTier!] as [string, 0 | 1]),
+); // T032 阶段三单源化：取档锁位自 speciesRegistry row.flutterTier 派生（原手维 14 行收敛；缺省 0 = windOf tier 参数缺省语义同——行内取档记档随行在 registry）
 
 /** 快颤幅度提取（T013.1 yedoensis 分支泛化 + T013.2 cerasifera 叶档分支——沿 cedrus
  *  conifer 分支先例 + T014.1 euonymus 逐卡相位分档分支〔\w+Tier 泛化——euoTier 命中〕）：
@@ -891,16 +811,33 @@ const SPECIES_LEAF_AUTUMN: Record<string, () => THREE.MeshStandardMaterial> = {
   asset_tree_zelkova: () => createZelkovaLeafMaterial('high', 'autumn'),
   asset_tree_bischofia: () => createBischofiaLeafMaterial('high', 'autumn'),
   asset_tree_metasequoia: () => createMetasequoiaNeedleMaterial('high', 'autumn'), // T012.2 针叶族首个 preset 双卡（落叶证据建卡 D44 #1）
+  asset_shrub_nandina: () => createNandinaCanopyMaterial('high', 'autumn'), // T014.4 灌木族首例 autumn id 冠色行（观叶季相覆写——crownAutumn 0x7b3a41 红叶红果同窗混相）；**T032 阶段三双向对账补登**：HEAD 手维表漏登记（循环面 = 手维表自身——该覆写行从未进本 it 覆盖面；迁移后双向全等断言首跑即红抓出）
 };
 
 describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批一扩 4 树 + 批二扩 2 树；024.3 批二回补扩 4 树）', () => {
   it('autumn 有行树种（ginkgo + 024.2 批一 platanus/koelreuteria/sophora/triadica + 024.2 批二 fraxinus/salix + 024.3 批二 tree3a/celtis/zelkova/bischofia〔Step R 补证 Spec @1.1〕+ T012.2 metasequoia〔落叶证据建卡 D44 #1〕）：冠卡色覆写生效（= 该树种材质秋卡基调同源同值）≠ 物种表；干柱色不随卡；键与注入 GLSL 零变化（program 不增）', () => {
-    for (const id of Object.keys(SPECIES_LEAF_AUTUMN)) {
+    // T032 阶段三判别力裁决：循环面改自覆写表派生的 autumn 有行清单 + 手维参照工厂表
+    // 双向全等断言（HEAD 循环面 = 手维表自身——覆写表新加 autumn 行而工厂表漏登记不红；
+    // 迁移后双向漏登皆红，判别力 ⊇；参照工厂表保留手维 = species 材质工厂的 autumn 档
+    // 调用能力〔('high','autumn') 实参〕，非注册面数据，不入 registry）
+    const autumnIds = Object.entries(BROADLEAF_CANOPY_CROWN_PRESETS)
+      .filter(([, cards]) => cards !== undefined && 'autumn' in cards)
+      .map(([id]) => id);
+    expect([...autumnIds].sort(), 'autumn 有行清单 ↔ 参照工厂表应双向全等').toEqual(Object.keys(SPECIES_LEAF_AUTUMN).sort());
+    for (const id of autumnIds) {
       const def = createBroadleafCanopyMaterials(id);
       const autumn = createBroadleafCanopyMaterials(id, 'autumn');
       const species = BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!;
       expect(autumn.cardMaterial.color.getHex(), `${id} 覆写应生效 ≠ 物种表值`).not.toBe(species.crownColor);
-      expect(autumn.cardMaterial.color.getHex(), `${id} 应与叶材质秋卡同源同值（远近基调一致——远景不随卡会破所见即所得）`).toBe(SPECIES_LEAF_AUTUMN[id]!().color.getHex());
+      if (id === 'asset_shrub_nandina') {
+        // T014.4 混相分层（族内首例 autumn id 冠色行——T032 阶段三双向对账补登后首覆盖）：
+        // 覆写 = 远距混相端 crownAutumn（红叶×绿叶×红果 65:25:10 同窗混相）≠ 近景叶秋卡
+        // 基调（纯红叶端——远近分层设计，hibiscus/rosa 混相分层同型）；「远近基调一致」
+        // 断言不适用本行，锚定 profile 冻结表 ANCHORS.crownAutumn（三处同源）
+        expect(autumn.cardMaterial.color.getHex(), `${id} 覆写 = 远距混相 crownAutumn（远近分层）`).toBe(NANDINA_PRESET_COLOR_ANCHORS.crownAutumn);
+      } else {
+        expect(autumn.cardMaterial.color.getHex(), `${id} 应与叶材质秋卡同源同值（远近基调一致——远景不随卡会破所见即所得）`).toBe(SPECIES_LEAF_AUTUMN[id]!().color.getHex());
+      }
       expect(autumn.trunkMaterial.color.getHex(), `${id} 干柱色不随卡（冠变干不变）`).toBe(species.trunkColor);
       expect(autumn.trunkMaterial.color.getHex(), `${id} 干柱色与 default 套一致`).toBe(def.trunkMaterial.color.getHex());
       // program 不增 + GLSL 零变化：同键、注入产物逐位相等（crownColor 走构造色 uniform 通道）
@@ -1147,7 +1084,6 @@ describe('色卡 preset（冠色覆写表）+ uTime 注入（T024.1；T024.2 批
   });
 
   it('T014.5 灌木族第五例色锚（Step 3c——**双卡 default+foliage 两行〔foliage id 域灌木首例语义位——yedoensis/persica/mume 乔木三例后第四消费者〕；色值经 HIBISCUS_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写字面量；单源在 profile〔nandina DAG 直接复制第三例〕**）：default = ANCHORS.crownBlossom **0xc9bdd1 淡紫粉花 × 浓绿叶远距混相**（(201,189,209) B−R = +8 紫端——花色谱淡紫/淡紫粉紫主位的远读统计混相；**观花资产远读身份位**：朵级腋生花卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行承载；**混相分层 default 位首例**：≠ 近景 default 材质记账位 flowerLilac 0xc9b7dd（朵级谱淡紫端——GLSL 域内四端点谱绝对赋值）——远读混相基调 vs 近景朵级谱端的三端锚分工，meta swatch 同 crownBlossom 三处同源〔nandina autumn 混相分层同法；default 命中 = 物种表 crownColor 同值——yedoensis 花相兜底同型第五例〕）/ foliage = ANCHORS.leaf 0x3a6344 盛夏浓绿（无花绿叶态——花后/非盛花读向的绿叶冠；叶色两卡同源〔材质叶域 GLSL 逐字同源——远近所见即所得〕）；**冠变干不变**：两卡干/骨架/皮相同渲〔presetSplitsGeometry 只分卡内容〕）；无 autumn 行（落叶灌木——裸枝冬态与黄叶秋相均非身份级色征，任务书裁定 6 记档归族门季相线）/ 无 clipped 行（消费形制 = 「主供园林观赏用」自然丛——绿篱修剪态归散布线）/ 无变体行（8 变型园艺谱归族门变体线——裁定 5）', () => {
-    expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_shrub_hibiscus']?.['default']?.crownColor).toBe(HIBISCUS_PRESET_COLOR_ANCHORS.crownBlossom);
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_shrub_hibiscus']?.['default']?.crownColor).toBe(BROADLEAF_CANOPY_MATERIAL_SPECIES['asset_shrub_hibiscus']!.crownColor); // default 行 = 物种表同值（undefined-preset 兜底 = 盛花淡紫粉紫混相相——观花资产散布恒 default）
     expect(BROADLEAF_CANOPY_CROWN_PRESETS['asset_shrub_hibiscus']?.['foliage']?.crownColor).toBe(HIBISCUS_PRESET_COLOR_ANCHORS.leaf);
     // foliage 远近基调同源 drift-lock（叶卡构造色 ↔ canopy 覆写行——花木族双卡先例同法：

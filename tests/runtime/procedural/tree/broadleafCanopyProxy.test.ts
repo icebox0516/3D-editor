@@ -30,6 +30,15 @@
  *   入选簇数 / 双单卡分层账目恒定；
  * - 确定性：同 (assetId, seed) 两次构建全部属性数组与 stats 逐位相等；
  * - 贴地：minY 精确 0（树种原点语义同构）。
+ * T032 阶段三锁表迁移（D49 #5——判别力裁决）：SPECIES_BUILDERS 手维 32 行镜像表与
+ *      逐物种 geometry/profiles import 收敛为 speciesRegistry 派生（row.canopy.build
+ *      档位参数化 + slot-0 profile）；「与 CANOPY_SPECIES 行口径一致」由同源结构性成立
+ *      （HEAD 靠两份手维表人肉对齐，单源化后镜像表已不存在、漂移面消失）；参照存在性
+ *      判别力由消费面保持（registry 缺行 → ASSET_IDS 计数锁先红 / refOf 表驱动枚举即抛）。
+ *      「与 Low 壳卡同源」it 的 conifer/灌木分支手维 9 id 清单改 row.canopy.
+ *      lowCardCoverage 锁位派生（registry 字段设计即测试锁位；错路由由两分支各自的
+ *      aBend/rand 散列断言面拦截）。数值锚（487 面 / 156 入选 / nandina FACE_EXPECT /
+ *      ASPECT_BAND_OVERRIDES / 树种对序保持 / 两两互异）全部原样保留——行为锚零变化。
  * 边界：32 树种 × (canopy + Mid + High) 构建走模块级缓存（一次构建多断言消费——
  *      参照几何随进程释放；独立二次构建的确定性断言自行 dispose 其产物）。
  */
@@ -43,119 +52,37 @@ import {
 } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
 import type { BroadleafCanopyGeometryResult } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
 import type { BroadleafCanopyField } from '../../../../src/runtime/procedural/tree/broadleafCanopyProxy';
-import { buildTree3aGeometry } from '../../../../src/runtime/procedural/tree/tree3a/tree3aGeometry';
-import { TREE3A_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/tree3a/tree3aShapeProfile';
-import { buildCamphorGeometry } from '../../../../src/runtime/procedural/tree/camphor/camphorGeometry';
-import { CAMPHOR_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/camphor/camphorShapeProfile';
-import { buildCeltisGeometry } from '../../../../src/runtime/procedural/tree/celtis/celtisGeometry';
-import { CELTIS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/celtis/celtisShapeProfile';
-import { buildZelkovaGeometry } from '../../../../src/runtime/procedural/tree/zelkova/zelkovaGeometry';
-import { ZELKOVA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/zelkova/zelkovaShapeProfile';
-import { buildGinkgoGeometry } from '../../../../src/runtime/procedural/tree/ginkgo/ginkgoGeometry';
-import { GINKGO_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/ginkgo/ginkgoShapeProfile';
-import { buildBischofiaGeometry } from '../../../../src/runtime/procedural/tree/bischofia/bischofiaGeometry';
-import { BISCHOFIA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/bischofia/bischofiaShapeProfile';
-import { buildFraxinusGeometry } from '../../../../src/runtime/procedural/tree/fraxinus/fraxinusGeometry';
-import { FRAXINUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/fraxinus/fraxinusShapeProfile';
-import { buildKoelreuteriaGeometry } from '../../../../src/runtime/procedural/tree/koelreuteria/koelreuteriaGeometry';
-import { KOELREUTERIA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/koelreuteria/koelreuteriaShapeProfile';
-import { buildLigustrumGeometry } from '../../../../src/runtime/procedural/tree/ligustrum/ligustrumGeometry';
-import { LIGUSTRUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/ligustrum/ligustrumShapeProfile';
-import { buildPlatanusGeometry } from '../../../../src/runtime/procedural/tree/platanus/platanusGeometry';
-import { PLATANUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/platanus/platanusShapeProfile';
-import { buildSalixGeometry } from '../../../../src/runtime/procedural/tree/salix/salixGeometry';
-import { SALIX_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/salix/salixShapeProfile';
-import { buildSophoraGeometry } from '../../../../src/runtime/procedural/tree/sophora/sophoraGeometry';
-import { SOPHORA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/sophora/sophoraShapeProfile';
-import { buildTriadicaGeometry } from '../../../../src/runtime/procedural/tree/triadica/triadicaGeometry';
-import { TRIADICA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/triadica/triadicaShapeProfile';
-import { buildCedrusGeometry } from '../../../../src/runtime/procedural/tree/cedrus/cedrusGeometry';
-import { CEDRUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/cedrus/cedrusShapeProfile';
-import { buildMetasequoiaGeometry } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaGeometry';
-import { METASEQUOIA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/metasequoia/metasequoiaShapeProfile';
-import { buildJuniperusGeometry } from '../../../../src/runtime/procedural/tree/juniperus/juniperusGeometry';
-import { JUNIPERUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/juniperus/juniperusShapeProfile';
-import { buildBungeanaGeometry } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaGeometry';
-import { BUNGEANA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/bungeana/bungeanaShapeProfile';
-import { buildKaizukaGeometry } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaGeometry';
-import { KAIZUKA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/kaizuka/kaizukaShapeProfile';
-import { buildYedoensisGeometry } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisGeometry';
-import { YEDOENSIS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/yedoensis/yedoensisShapeProfile';
-import { buildCerasiferaGeometry } from '../../../../src/runtime/procedural/tree/cerasifera/cerasiferaGeometry';
-import { CERASIFERA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/cerasifera/cerasiferaShapeProfile';
-import { buildPersicaGeometry } from '../../../../src/runtime/procedural/tree/persica/persicaGeometry';
-import { PERSICA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/persica/persicaShapeProfile';
-import { buildMumeGeometry } from '../../../../src/runtime/procedural/tree/mume/mumeGeometry';
-import { MUME_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/mume/mumeShapeProfile';
-import { buildSpectabilisGeometry } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisGeometry';
-import { SPECTABILIS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/spectabilis/spectabilisShapeProfile';
-import { buildMicromalusGeometry } from '../../../../src/runtime/procedural/tree/micromalus/micromalusGeometry';
-import { MICROMALUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/micromalus/micromalusShapeProfile';
-import { buildLagerstroemiaGeometry } from '../../../../src/runtime/procedural/tree/lagerstroemia/lagerstroemiaGeometry';
-import { LAGERSTROEMIA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/lagerstroemia/lagerstroemiaShapeProfile';
-import { buildOsmanthusGeometry } from '../../../../src/runtime/procedural/tree/osmanthus/osmanthusGeometry';
-import { OSMANTHUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/osmanthus/osmanthusShapeProfile';
-// T014.1 冬青卫矛（灌木族首成员——shrub family 首例：canopy 收割面与包络无关〔骨架/
-// 簇位生成不读 preset——rng 恒等 53902 双包络六组合〕，preset 固定 default 同
-// CANOPY_SPECIES 行口径；Low = 隔 2 簇壳卡〔stride〕——卡集 ⊂ 全簇表，走 conifer 型
-// 簇场散列直接重建分支）
-import { buildEuonymusGeometry } from '../../../../src/runtime/procedural/tree/euonymus/euonymusGeometry';
-import { EUONYMUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/euonymus/euonymusShapeProfile';
-import { buildPittosporumGeometry } from '../../../../src/runtime/procedural/tree/pittosporum/pittosporumGeometry';
-import { PITTOPORUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/pittosporum/pittosporumShapeProfile';
-import { buildViburnumGeometry } from '../../../../src/runtime/procedural/tree/viburnum/viburnumGeometry';
-import { VIBURNUM_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/viburnum/viburnumShapeProfile';
-import { buildNandinaGeometry } from '../../../../src/runtime/procedural/tree/nandina/nandinaGeometry';
-import { NANDINA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/nandina/nandinaShapeProfile';
-// T014.5 木槿（灌木族第五成员——shrub family 第五例：canopy 收割面与卡源无关〔骨架/
-// 簇位/卡候选生成不读 preset——rng 恒等 36948 双卡六组合〕，preset 固定 default 同
-// CANOPY_SPECIES 行口径；Low = 逐保留簇壳卡〔default 含花面壳卡人口〕——stride 壳卡
-// 配对序判据不适用，euonymus 同位簇场散列直接重建分支）
-import { buildHibiscusGeometry } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusGeometry';
-import { HIBISCUS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/hibiscus/hibiscusShapeProfile';
-// T014.6 月季（灌木族第六成员——shrub family 第六例：canopy 收割面与卡源无关〔骨架/
-// 簇位/卡候选生成不读 preset——rng 恒等 24198 双卡六组合〕，preset 固定 default 同
-// CANOPY_SPECIES 行口径；Low = 逐保留簇复叶壳卡〔default 含花面壳卡人口〕——stride
-// 壳卡配对序判据不适用，euonymus/hibiscus 同位分支）
-import { buildRosaGeometry } from '../../../../src/runtime/procedural/tree/rosa/rosaGeometry';
-import { ROSA_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/rosa/rosaShapeProfile';
+// T032 阶段三（D49 #5）：参照构建器单源化——SPECIES_BUILDERS 自 speciesRegistry 派生
+//（row.canopy.build 档位参数化 + slot-0 profile；原 32 物种 geometry/profiles 逐物种
+// import 与手维镜像表收敛——「同 CANOPY_SPECIES 行口径」由同源结构性成立，行级接入
+// 注释与身份记档随行在 speciesRegistry）；subset 分支清单改 row.canopy.lowCardCoverage
+// 锁位消费（registry 字段设计即测试锁位——原手维 9 id 清单同源收敛）
+import { SPECIES_REGISTRY } from '../../../../src/runtime/procedural/tree/speciesRegistry';
+import type { SpeciesRow } from '../../../../src/runtime/procedural/tree/speciesRegistry';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
 
-/** 参照几何构建器表（Low / High 参照与 profile 路由同 canopy 内部口径） */
-const SPECIES_BUILDERS: Record<string, (rng: () => number, level: ProceduralLevel) => { geometry: import('three').BufferGeometry; stats: { clusters: unknown[] } }> = {
-  asset_tree_3a: (r, l) => buildTree3aGeometry(r, TREE3A_SHAPE_PROFILES[0]!, l),
-  asset_tree_camphor: (r, l) => buildCamphorGeometry(r, CAMPHOR_SHAPE_PROFILES[0]!, l),
-  asset_tree_celtis: (r, l) => buildCeltisGeometry(r, CELTIS_SHAPE_PROFILES[0]!, l),
-  asset_tree_zelkova: (r, l) => buildZelkovaGeometry(r, ZELKOVA_SHAPE_PROFILES[0]!, l),
-  asset_tree_ginkgo: (r, l) => buildGinkgoGeometry(r, GINKGO_SHAPE_PROFILES[0]!, l),
-  asset_tree_bischofia: (r, l) => buildBischofiaGeometry(r, BISCHOFIA_SHAPE_PROFILES[0]!, l),
-  asset_tree_fraxinus: (r, l) => buildFraxinusGeometry(r, FRAXINUS_SHAPE_PROFILES[0]!, l),
-  asset_tree_koelreuteria: (r, l) => buildKoelreuteriaGeometry(r, KOELREUTERIA_SHAPE_PROFILES[0]!, l),
-  asset_tree_ligustrum: (r, l) => buildLigustrumGeometry(r, LIGUSTRUM_SHAPE_PROFILES[0]!, l),
-  asset_tree_platanus: (r, l) => buildPlatanusGeometry(r, PLATANUS_SHAPE_PROFILES[0]!, l),
-  asset_tree_salix: (r, l) => buildSalixGeometry(r, SALIX_SHAPE_PROFILES[0]!, l),
-  asset_tree_sophora: (r, l) => buildSophoraGeometry(r, SOPHORA_SHAPE_PROFILES[0]!, l),
-  asset_tree_triadica: (r, l) => buildTriadicaGeometry(r, TRIADICA_SHAPE_PROFILES[0]!, l),
-  asset_tree_cedrus: (r, l) => buildCedrusGeometry(r, CEDRUS_SHAPE_PROFILES[0]!, l), // T012.1 conifer 首例（ConiferShapeProfile 行内自洽——同 CANOPY_SPECIES 行口径）
-  asset_tree_metasequoia: (r, l) => buildMetasequoiaGeometry(r, METASEQUOIA_SHAPE_PROFILES[0]!, l), // T012.2 conifer 转正例（同上口径）
-  asset_tree_juniperus: (r, l) => buildJuniperusGeometry(r, JUNIPERUS_SHAPE_PROFILES[0]!, l), // T012.3 conifer 第三例（同上口径）
-  asset_tree_bungeana: (r, l) => buildBungeanaGeometry(r, BUNGEANA_SHAPE_PROFILES[0]!, l), // T012.4 conifer 第四例（同上口径）
-  asset_tree_kaizuka: (r, l) => buildKaizukaGeometry(r, KAIZUKA_SHAPE_PROFILES[0]!, l), // T012.6 conifer 第五例·轻轨试点首例（同上口径）
-  asset_tree_yedoensis: (r, l) => buildYedoensisGeometry(r, YEDOENSIS_SHAPE_PROFILES[0]!, l), // T013.1 花木族首例（preset 缺省 default——canopy 收割面与卡无关，同 CANOPY_SPECIES 行口径）
-  asset_tree_cerasifera: (r, l) => buildCerasiferaGeometry(r, CERASIFERA_SHAPE_PROFILES[0]!, l, 'default'), // T013.2 花木族第二例·彩叶首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
-  asset_tree_persica: (r, l) => buildPersicaGeometry(r, PERSICA_SHAPE_PROFILES[0]!, l, 'default'), // T013.3 花木族第三例·重瓣花语言首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
-  asset_tree_mume: (r, l) => buildMumeGeometry(r, MUME_SHAPE_PROFILES[0]!, l, 'default'), // T013.4 花木族第四例·zigzag 强表达首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
-  asset_tree_spectabilis: (r, l) => buildSpectabilisGeometry(r, SPECTABILIS_SHAPE_PROFILES[0]!, l, 'default'), // T013.5 花木族第五例·苹果属首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关）
-  asset_tree_micromalus: (r, l) => buildMicromalusGeometry(r, MICROMALUS_SHAPE_PROFILES[0]!, l, 'default'), // T013.6 花木族第六例·苹果属第二例 + 粉系主花色首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关；窄冠直立族内最矮端 w/h 0.710–0.893）
-  asset_tree_lagerstroemia: (r, l) => buildLagerstroemiaGeometry(r, LAGERSTROEMIA_SHAPE_PROFILES[0]!, l, 'default'), // T013.7 花木族第七例·千屈菜科首例 + 夏花轴首例 + 圆锥序卡第四式（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关；卵圆-圆头 w/h 0.85–1.05 中体量端 4.2m 级）
-  asset_tree_osmanthus: (r, l) => buildOsmanthusGeometry(r, OSMANTHUS_SHAPE_PROFILES[0]!, l, 'default'), // T013.8 花木族第八例·§3 原批末位·木犀科首例 + 秋花轴首例 + 常绿花木首例（preset 显式 default 同 CANOPY_SPECIES 行口径——canopy 收割面与卡无关；圆头-浓密 w/h 0.902–1.035 + 体量档轴 slot-4 ≈4.0/slot-5 ≈6.1 展开 5.0m 级）
-  asset_shrub_euonymus: (r, l) => buildEuonymusGeometry(r, EUONYMUS_SHAPE_PROFILES[0]!, l, 'default'),
-  asset_shrub_pittosporum: (r, l) => buildPittosporumGeometry(r, PITTOPORUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.2 灌木族第二例·shrub 第二例（多干丛生 ShrubShapeProfile 定稿态直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 42425 双卡六组合〕；低矮圆丘 1.5m 级 w/h ≈1.0 全冠贴地密生） // T014.1 灌木族首例·shrub family 首例（多干丛生 ShrubShapeProfile 直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与包络无关〔rng 恒等双包络〕；低矮圆丘 1.1m 级 w/h ≈1.0 全冠贴地密生）
-  asset_shrub_viburnum: (r, l) => buildViburnumGeometry(r, VIBURNUM_SHAPE_PROFILES[0]!, l, 'default'), // T014.3 灌木族第三例·shrub 第三例（多干丛生 ShrubShapeProfile 定稿态纯消费第三例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 28439 双卡六组合〕；3–6m 大体量宽幅密丛 4.6m 级 w/h ≈0.94 全冠贴地密生）
-  asset_shrub_nandina: (r, l) => buildNandinaGeometry(r, NANDINA_SHAPE_PROFILES[0]!, l, 'default'), // T014.4 灌木族第四例·shrub 第四例（ShrubShapeProfile 定稿态纯消费第二例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 4356 双卡六组合〕；**cane 疏朗丛 1.34m 级 w/h ≈0.98〔两轮校准后〕——上部叶冠 + 下部裸茎二段剪影：簇场 Y 域 [0.48,1.29] 不含裸茎带，canopy y 跨 < Mid y 跨为结构性预期**）
-  asset_shrub_hibiscus: (r, l) => buildHibiscusGeometry(r, HIBISCUS_SHAPE_PROFILES[0]!, l, 'default'), // T014.5 灌木族第五例·shrub 第五例（ShrubShapeProfile 定稿态纯消费第三例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 36948 双卡六组合〕；**密丛整丛剪影 2.67m 级 w/h ≈0.83——直立开张 vase 全冠连续叶幕〔首过渡 0.38 上中位〕，簇场 Y 域含中下段通透带**）
-  asset_shrub_rosa: (r, l) => buildRosaGeometry(r, ROSA_SHAPE_PROFILES[0]!, l, 'default'), // T014.6 灌木族第六例·shrub 第六例（ShrubShapeProfile 定稿态纯消费第四例直接闭包——同 CANOPY_SPECIES 行 buildLow 口径；preset 显式 default 同行口径——canopy 收割面与卡源无关〔rng 恒等 24198 双卡六组合〕；**密丛整丛剪影 1.52m 级 w/h ≈0.88——直立圆整全冠连续叶幕〔密生地板 0.44 + 首过渡 0.30 中下位〕**）
-};
+/** 参照几何构建器表（T032 阶段三单源化：自 speciesRegistry 派生——row.canopy.build 档位
+ *  参数化 + slot-0 profile，Low / Mid / High 参照与 profile 路由同 canopy 内部收割口径
+ *  同源；原手维 32 行镜像表与逐物种 geometry/profiles import 收敛，行级接入注释随行在
+ *  speciesRegistry——「同 CANOPY_SPECIES 行口径」由同源结构性成立（新物种 = 单源表加行，
+ *  本表零触碰）；参照缺失的判别力由 refOf 消费面保持（registry 缺行 → BROADLEAF_CANOPY_
+ *  ASSET_IDS 计数锁先红 / 表驱动枚举断言面即抛）。*/
+const SPECIES_BUILDERS: Record<string, (rng: () => number, level: ProceduralLevel) => { geometry: import('three').BufferGeometry; stats: { clusters: unknown[] } }> = Object.fromEntries(
+  (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]).map((row) => [
+    row.assetId,
+    (rng: () => number, level: ProceduralLevel) => row.canopy.build(rng, row.canopy.profiles[0]!, level),
+  ] as [string, (rng: () => number, level: ProceduralLevel) => { geometry: import('three').BufferGeometry; stats: { clusters: unknown[] } }]),
+);
+
+/** subset 分支锁位（T032 阶段三单源化：row.canopy.lowCardCoverage = 'subset'——Low 壳卡
+ *  隔簇/逐保留簇抽取〔卡集 ⊂ 全簇表〕物种走「簇场散列直接重建」分支，配对序判据不适用；
+ *  registry 字段设计即测试锁位，原手维 9 id 清单同源收敛——错路由由两分支各自的
+ *  aBend/rand 断言面拦截，新物种 subset 判定 = 单源表行内声明） */
+const LOW_CARD_SUBSET_IDS = new Set(
+  (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[])
+    .filter((row) => row.canopy.lowCardCoverage === 'subset')
+    .map((row) => row.assetId),
+);
 
 // ── 模块级构建缓存（一次构建多断言消费；afterEach 不清——进程内复用，几何随进程释放）──
 const canopyCache = new Map<string, BroadleafCanopyGeometryResult>();
@@ -285,7 +212,7 @@ describe('风相位属性契约', () => {
 
   it('与 Low 壳卡逐位同源：aLeafRand 命中 Low 卡集时 aBend 根/尖逐位相等；未命中者必为命中卡的紧邻第二卡（双卡配对序；cedrus/metasequoia/juniperus/bungeana/kaizuka conifer 分支 + euonymus/pittosporum/hibiscus/rosa 灌木分支 = 簇场散列直接重建——stride 壳卡配对序判据不适用）', () => {
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
-      if (id === 'asset_tree_cedrus' || id === 'asset_tree_metasequoia' || id === 'asset_tree_juniperus' || id === 'asset_tree_bungeana' || id === 'asset_tree_kaizuka' || id === 'asset_shrub_euonymus' || id === 'asset_shrub_pittosporum' || id === 'asset_shrub_hibiscus' || id === 'asset_shrub_rosa') {
+      if (LOW_CARD_SUBSET_IDS.has(id)) {
         // ── conifer 分支（T012.1 cedrus / T012.2 metasequoia / T012.3 juniperus /
         // T012.4 bungeana / T012.6 kaizuka）+ T014.1 灌木族首例 euonymus / T014.2 第二例 pittosporum / T014.5 第五例 hibiscus：Low = 隔簇抽取壳卡（cedrus stride 2 双卡、metasequoia
         // stride 3 单卡、juniperus stride 5 单卡、bungeana stride 5 单卡、kaizuka stride 5 单卡——簇量级

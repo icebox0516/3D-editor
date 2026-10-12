@@ -1,6 +1,6 @@
 # T032 流程评审二轮：资产生产体系优化（T013/T014 一周对比）
 
-> 状态：**in-progress（2026-10-08 立项——用户 grill-me 会话六裁定〔全按推荐〕；阶段一 done〔文档面〕+ 阶段二 done 2026-10-08〔共享几何工具模块 + shrubFamilyHarness + 测试消费迁移〕，阶段三插 014.7 前〔用户授权打断 D35 串行链一次，见 D49 第 6 条〕，阶段四随 014.7 生效验证）** ｜ 无 workflow（流程任务） ｜ 前置：无 ｜ 决策锚：D48（收口记录单源）/ D49（轻轨基建推广 + 代码复制收敛）。
+> 状态：**in-progress（2026-10-08 立项——用户 grill-me 会话六裁定〔全按推荐〕；阶段一 done〔文档面〕+ 阶段二 done 2026-10-08〔共享几何工具模块 + shrubFamilyHarness + 测试消费迁移〕+ 阶段三 done 2026-10-12〔注册面单源化 speciesRegistry〕——插队授权 D49 第 6 条已消费完毕，D35 串行链恢复 epic 表序；阶段四随 014.7 生效验证）** ｜ 无 workflow（流程任务） ｜ 前置：无 ｜ 决策锚：D48（收口记录单源）/ D49（轻轨基建推广 + 代码复制收敛）。
 
 ## Goal
 
@@ -51,3 +51,12 @@
 3. **行为变化面 = 仅 thinStations**：30 个值判旧版文件全量测试证实潜伏「丢末站」缺陷零触发，迁移消费索引判版后无一需保留旧包装；其余收敛点均为零行为差改写（同算式同常量同求值序），首轮迁移曾因参数序错位红 3 例（osmanthusLod 等），修共享签名对齐调用点后全绿——未改任何测试期望值。
 4. **未收敛项记档（主代理接受执行代理判定）**：① Materials/ShapeSlots/Stage 测试不迁 harness（纯物种材质语义 / 配置面断言 / mount 常量——非族级期望数值面；如族门横向验收需要再整族同改评估）；② Step A 侧真变体留物种文件——lagerstroemia 斑驳补层全套 / conifer 结构卡 emitCard ×5 / 单·双文件 shell 卡变体 ×4 / micromalus petal 卡 / osmanthus roleOf 双段 / 骨架逻辑（growBranch/lodPlanFor/针叶递归）——「真实逻辑差异或收益不抵签名面扩张」，shared 模块头已记档。
 5. **stale 文本顺手修正两处**（非锁定值）：nandinaLod it 标题引校准前旧带 [0.90,1.36]（可执行常量 0.75/1.11 与基线一致）；euonymusLod/hibiscusLod 消息文本中修复轮前旧 rng 数——权威锁定在 Structure 分件与基线，Lod 文件不计数 rng。
+
+阶段三（2026-10-12）：常规事实集见本任务 commit message（D48）。记偏差与例外：
+
+1. **事故与中断**：首派 threejs-runtime-agent 于 speciesRegistry 数据迁入中途 [1308] 限额中断——半成品含断言口径错（assetColorPresets 冠色锁 assetId 级 30 与键级 45 混用比对）与两处 `asset_signpost` 重复键残留（TS1117）；限额重置后续作代理脚本化审计 + 修复收口。
+2. **主代理断点误判纠偏（自主决策记档）**：中断评估时判「crownPresets 30/45 截断需补行」——续作逐字段审计证伪（45/45 零截断，红因纯在断言侧）。教训：中断半成品的状态结论以脚本审计为准，不以外层单点观察推断（已作为续作简报前置信息传给代理并由其纠正）。
+3. **锁面增强（增向偏差）**：assetColorPresets 冠色锁升键级计数 45（任何单键丢失即红——判别力 ⊇ HEAD assetId 级锁 30）；broadleafCanopyMaterials 的 autumn 覆写 it 首跑即抓出 HEAD 盲区——nandina（族内首例 autumn 冠色行）从未进该覆盖面，补登工厂 + 混相分层语义分支。
+4. **触点终态与残留手维锚**：新增物种 = 物种自有文件 + `*.asset.ts` 自描述 + **speciesRegistry 一行**；残留手维锚三处记档 014.7 消费路径——冠色键级计数 45（冠卡新物种 +1/+2 手调）/ SPECIES_LEAF_AUTUMN（新 autumn 卡物种 +1）/ 设施行（非物种域）。
+5. **flaky 观察项（未定位）**：续作轮全量首跑 1 红未留名（输出 tail 截断），复跑两轮 + 主代理终验一轮全绿判 flaky——不阻塞收口，如复发再定位。
+6. **bootstrap 语义逐项保持自查**：DEV 守卫（import.meta.env.DEV && renderer && window）/ dispose identity-check（StrictMode 先卸载者不拆后挂载者钩子）/ window 槽类型面迁 registry mapped 声明——均由续作记档 + Stage 侧测试全绿承证。
