@@ -420,7 +420,9 @@ describe('registerAssets', () => {
     // 第三成员——shrub 第三例）同字典序插入 shrub_pittosporum < shrub_viburnum < signpost；T014.4 南天竹（灌木族
     // 第四成员——shrub 第四例）同字典序插入 shrub_euonymus < shrub_nandina < shrub_pittosporum，追加注册在后；
     // T014.5 木槿（灌木族第五成员——shrub 第五例）同字典序插入 shrub_euonymus < shrub_hibiscus < shrub_nandina；
-    // T014.6 月季（灌木族第六成员——shrub 第六例）同字典序插入 shrub_pittosporum < shrub_rosa < shrub_viburnum
+    // T014.6 月季（灌木族第六成员——shrub 第六例）同字典序插入 shrub_pittosporum < shrub_rosa < shrub_viburnum；
+    // T014.7 杜鹃（灌木族第七成员——shrub 第七例）同字典序插入 shrub_rhododendron 在 shrub_pittosporum 后；
+    // T014.8 山茶（灌木族第八成员——shrub 第八例）按字典序插入 seedstack < shrub_camellia < shrub_euonymus（c < e 灌木段首位）
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -434,6 +436,7 @@ describe('registerAssets', () => {
       'asset_planter',
       'asset_road_barrier',
       'asset_seedstack',
+      'asset_shrub_camellia', // T014.8 山茶（灌木族第八成员——shrub family 第八例·taxonomy 7→8：族内观花子域第四例〔卡序惯例纯消费第二例〕+ 山茶科灌木首例〔第八科〕+ 冬春花轴首例〔花期轴第四式〕+ 常绿朵级大花首例·族内最大花档〔6–10cm 真比例上端〕+ 贴枝近无梗挂点第三式 + 单瓣 6(±1) 瓣定档〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_euonymus', // T014.1 冬青卫矛（灌木族首成员——shrub family 首例·taxonomy 0→1 首消费者：多干丛生 + 近地面密生 + 修剪双形消费语义〔default 自然圆丛 ∥ clipped 修剪几何球 presetSplitsGeometry〕+ aurea/albo 材质级变体卡）
       'asset_shrub_hibiscus', // T014.5 木槿（灌木族第五成员——shrub family 第五例·taxonomy 4→5：族内观花子域首例〔朵级腋生花卡 5–8cm 真比例直绘〕+ 落叶灌木首例 + 夏花轴灌木首例 + 菱形 3 裂新叶形〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_nandina', // T014.4 南天竹（灌木族第四成员——shrub family 第四例·taxonomy 3→4：cane 型直立窄幅丛生 + 复叶整叶卡族内首例 + autumn 红叶红果同窗卡〔presetSplitsGeometry〕+ 果卡线开线首例〔红果 Showy 经冬不落〕）

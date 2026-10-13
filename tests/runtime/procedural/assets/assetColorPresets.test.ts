@@ -25,7 +25,7 @@ import { collectProceduralAssetMetas } from '../../../../src/runtime/procedural/
 import { BROADLEAF_CANOPY_CROWN_PRESETS } from '../../../../src/runtime/procedural/tree/broadleafCanopyMaterials';
 import { SPECIES_REGISTRY } from '../../../../src/runtime/procedural/tree/speciesRegistry';
 
-/** 51 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕+ T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id；T013.1 加行 = 东京樱花双形态卡〔花木族首成员——'foliage' 入域：**形态语义卡**（几何分源）非纯色卡，卡域语法首例记档〕；T013.4 加行 = 梅花双形态卡〔花木族第四成员——default 花期白-淡粉满壳 / foliage 花后绿叶，yedoensis 型第三例；swatch #f2e1e5/#649a4c 三处同源 import 锚定〕；T013.5 加行 = 海棠花双形态卡〔花木族第五成员·苹果属首例——default 长季·绿叶满冠（嫩绿 #6aa14d）/ blossom 花季·花叶同放（开白 #f4eaed），cerasifera 型第二例；卡 id blossom 入域（cerasifera 同 id 第二例）；swatch #6aa14d/#f4eaed 三处同源 import 锚定（SPECTABILIS_PRESET_COLOR_ANCHORS）〕；T013.6 加行 = 西府海棠双形态卡〔花木族第六成员·苹果属第二例 + 粉系主花色首例——default 长季·绿叶满冠（嫩绿 #6aa14d spectabilis 工程沿用同值）/ blossom 花季·花叶同放（开瓣瓣缘粉 #eecdda），cerasifera 型第三例；卡 id blossom 入域（cerasifera 同 id 第三例）；swatch #6aa14d/#eecdda 三处同源 import 锚定（MICROMALUS_PRESET_COLOR_ANCHORS——**单源在 profile 第三种 DAG**；CROWN_PRESETS blossom 行取远距混相 crownBlossom #e1d2d2 非近景开瓣锚——三端锚纪律）〕；T014.5 加行 = 木槿双卡〔灌木族第五成员——**default 盛花远距混相 crownBlossom #c9bdd1（观花资产花相混色 swatch——混相分层 default 位首例 ≠ 近景记账位 flowerLilac #c9b7dd）∥ foliage 浓绿 leaf #3a6344（T024 'foliage' id 域第二消费者——yedoensis/persica/mume 后灌木首例）**；'foliage' 入域 §2.1 记档；profile 锚 import 单源；无 autumn/clipped/变体〕；T014.6 加行 = 月季双卡〔灌木族第六成员·观花子域第二例 + **卡序反转第二例**——default 盛花远距混相 crownBlossom #a05855（红主读向「月月红」——混相分层 default 位第二例 ≠ 近景记账位 flowerRed #c03040）∥ foliage 绿叶 crownFoliage #40704a（**本资产新增键**——观花资产无花态冠色 = 远距读向端非近景 leaf 记账位；T024 'foliage' id 域第三消费者）；profile 锚 import 单源；无 autumn/clipped/变体〕） */
+/** 51 资产色卡映射整表（值域依据 docs/procedural-assets/metadata-taxonomy.md §2.1；T024.3 批二收官 = **13 树卡集全量终态**：11 树双卡 default+autumn + camphor/ligustrum 常绿单卡终态；设施/DEV 空数组显式无卡；卡 id 域 = {'default','autumn'} + T025.1 增 'yellow'〔设施色卡首例——交通锥〕+ T025.2 增 'dark-green'/'wine-red'〔遮阳伞伞面素色相副卡，Spec §3.5 厂家标准三色聚簇〕+ T012.1 加行 = 针叶族首例 cedrus 常绿 default 单卡〔Spec §5 常绿季相 Verified——FRPS 终年常绿 + NC 无秋色字段阴性 + 冬季三点直证；swatch 0x6b8273 灰绿-蓝绿中调三处同源，3a meta 侧〕；T012.2 加行 = 水杉双卡〔落叶证据建卡——Spec §5.2 四源 + s10/s04 照片；default 亮黄绿 #8ab65a / autumn 锈橙-红褐 #a55d2c 三处同源〕；T012.3 加行 = 圆柏常绿 default 单卡〔鳞叶首例——常绿无季相证据不建卡；swatch #4a5d47 深绿-灰蓝霜调三处同源〕；T025.3 批 C 三件显式无卡零新卡 id；T013.1 加行 = 东京樱花双形态卡〔花木族首成员——'foliage' 入域：**形态语义卡**（几何分源）非纯色卡，卡域语法首例记档〕；T013.4 加行 = 梅花双形态卡〔花木族第四成员——default 花期白-淡粉满壳 / foliage 花后绿叶，yedoensis 型第三例；swatch #f2e1e5/#649a4c 三处同源 import 锚定〕；T013.5 加行 = 海棠花双形态卡〔花木族第五成员·苹果属首例——default 长季·绿叶满冠（嫩绿 #6aa14d）/ blossom 花季·花叶同放（开白 #f4eaed），cerasifera 型第二例；卡 id blossom 入域（cerasifera 同 id 第二例）；swatch #6aa14d/#f4eaed 三处同源 import 锚定（SPECTABILIS_PRESET_COLOR_ANCHORS）〕；T013.6 加行 = 西府海棠双形态卡〔花木族第六成员·苹果属第二例 + 粉系主花色首例——default 长季·绿叶满冠（嫩绿 #6aa14d spectabilis 工程沿用同值）/ blossom 花季·花叶同放（开瓣瓣缘粉 #eecdda），cerasifera 型第三例；卡 id blossom 入域（cerasifera 同 id 第三例）；swatch #6aa14d/#eecdda 三处同源 import 锚定（MICROMALUS_PRESET_COLOR_ANCHORS——**单源在 profile 第三种 DAG**；CROWN_PRESETS blossom 行取远距混相 crownBlossom #e1d2d2 非近景开瓣锚——三端锚纪律）〕；T014.5 加行 = 木槿双卡〔灌木族第五成员——**default 盛花远距混相 crownBlossom #c9bdd1（观花资产花相混色 swatch——混相分层 default 位首例 ≠ 近景记账位 flowerLilac #c9b7dd）∥ foliage 浓绿 leaf #3a6344（T024 'foliage' id 域第二消费者——yedoensis/persica/mume 后灌木首例）**；'foliage' 入域 §2.1 记档；profile 锚 import 单源；无 autumn/clipped/变体〕；T014.6 加行 = 月季双卡〔灌木族第六成员·观花子域第二例 + **卡序反转第二例**——default 盛花远距混相 crownBlossom #a05855（红主读向「月月红」——混相分层 default 位第二例 ≠ 近景记账位 flowerRed #c03040）∥ foliage 绿叶 crownFoliage #40704a（**本资产新增键**——观花资产无花态冠色 = 远距读向端非近景 leaf 记账位；T024 'foliage' id 域第三消费者）；profile 锚 import 单源；无 autumn/clipped/变体〕；T014.7 加行 = 杜鹃双卡〔灌木族第七成员——卡序反转惯例第三例·纯消费验证：default 盛花远距混相 crownBlossom #a45748（鲜红「映山红」）∥ foliage crownFoliage #417050；profile 锚 import 单源〕；T014.8 加行 = 山茶双卡〔灌木族第八成员·观花子域第四例：**default 盛花远距混相 crownBlossom #8f4a44（红主「山茶」名锚——疏花大朵红主读向远读混相 ≠ 近景记账位 flowerRed #c0262c）∥ foliage 绿叶 crownFoliage #3a5f4c（观花资产无花态远距读向端——rosa/rhododendron crownFoliage 同构链）**；profile 锚 import 单源〔色锚冻结表第四例〕；无 autumn〔常绿〕/clipped/变体〕） */
 const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   // 乔木/灌木物种行：自单源物种表派生（T032 阶段三——色卡 id 序 = row.presets；锁面 =
   // 注册表 presets ↔ *.asset.ts meta.presets 双向独立成面对账，行内色证注释随行迁至
@@ -63,7 +63,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('51 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('52 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);
@@ -107,13 +107,14 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     // HEAD 锁抓不出「物种行在而 preset 键丢」（如 ginkgo 块在、autumn 键丢仍 30 不红），键级
     // 锁任何物种行或单键丢失即红；45 构成 = 11 阔叶 autumn 单卡 + conifer 6 键（cedrus/
     // metasequoia 双卡/juniperus/bungeana/kaizuka）+ 花木 16（8 物种 ×2 形态卡）+ 灌木 12
-    // （6 物种 ×2 卡）；**T014.7 杜鹃双卡 +2 → 47**（灌木 12→14——7 物种 ×2 卡）。行级/值级
+    // （6 物种 ×2 卡）；**T014.7 杜鹃双卡 +2 → 47**（灌木 12→14——7 物种 ×2 卡）；
+    // **T014.8 山茶双卡 +2 → 49**（灌木 14→16——8 物种 ×2 卡）。行级/值级
     // 判别力另由三道独立锁链式保持：①下行 metasequoia 冻结锚
     // （手维期望 ↔ 单源表数据）②containment 对账（覆写行 ↔ *.asset.ts meta 卡声明——见下）
     // ③各物种 Structure 测试逐行手维色值锚
     expect(
       Object.values(BROADLEAF_CANOPY_CROWN_PRESETS).reduce((n, cards) => n + Object.keys(cards).length, 0),
-    ).toBe(47);
+    ).toBe(49);
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     // T032 阶段三判别力裁决：containment 对账的「已声明」侧改取 **meta.presets（*.asset.ts
     // 声明面）**——EXPECTED_PRESETS 物种行已自单源表派生，若沿用会与覆写表（同源）对账

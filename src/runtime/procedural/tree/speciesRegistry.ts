@@ -99,6 +99,8 @@ import { buildRosaGeometry } from './rosa/rosaGeometry';
 import { ROSA_SHAPE_PROFILES } from './rosa/rosaShapeProfile';
 import { buildRhododendronGeometry } from './rhododendron/rhododendronGeometry';
 import { RHODODENDRON_SHAPE_PROFILES } from './rhododendron/rhododendronShapeProfile';
+import { buildCamelliaGeometry } from './camellia/camelliaGeometry';
+import { CAMELLIA_SHAPE_PROFILES, CAMELLIA_PRESET_COLOR_ANCHORS } from './camellia/camelliaShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -146,6 +148,7 @@ import { createNandinaHandle } from './nandina/nandinaStage';
 import { createHibiscusHandle } from './hibiscus/hibiscusStage';
 import { createRosaHandle } from './rosa/rosaStage';
 import { createRhododendronHandle } from './rhododendron/rhododendronStage';
+import { createCamelliaHandle } from './camellia/camelliaStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -179,6 +182,7 @@ import { createNandinaCanopyMaterial, createNandinaBarkMaterial } from './nandin
 import { createHibiscusCanopyMaterial, createHibiscusBarkMaterial } from './hibiscus/hibiscusMaterials';
 import { createRosaCanopyMaterial, createRosaBarkMaterial } from './rosa/rosaMaterials';
 import { createRhododendronCanopyMaterial, createRhododendronBarkMaterial } from './rhododendron/rhododendronMaterials';
+import { createCamelliaCanopyMaterial, createCamelliaBarkMaterial } from './camellia/camelliaMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -2426,6 +2430,129 @@ export const SPECIES_REGISTRY = {
     },
     stage: createRhododendronHandle,
     materials: { leaf: createRhododendronCanopyMaterial, bark: createRhododendronBarkMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+    // 灌木族第八例行（T014.8 Step 3c——**shrub family 第八例：观花常绿密圆冠大花丛入
+    // canopy 链**，数据驱动接入同 euonymus…rhododendron 七先例，算法体零改动、无
+    // cast 面〔类型面同 rhododendron 行——ShrubShapeProfile 定稿态纯消费第六例的
+    // 结构通道〕）：CAMELLIA_SHAPE_PROFILES 为 ShrubShapeProfile，profiles 字段的
+    // 结构通道 = proxy 槽位路由（profileForSeed 只索引不消费字段）；运行时传出
+    // profile 引用即 CAMELLIA_SHAPE_PROFILES[slot] 原件直喂 buildCamelliaGeometry
+    // Low 档；preset 固定 'default'——簇位表 rng 恒等不随卡（93917 六组合真流实测——R2 修复轮重锁
+    // ——骨架/簇位/卡候选生成不读 preset，preset 只进消费后映射），canopy 收割面
+    // （簇表/groundShift/干基半径）与卡源无关；default = 散布链恒定卡相（provideSource
+    // 不携 preset → 冠色 undefined → CROWN_PRESETS default 红主花色冠混相 crownBlossom
+    // 兜底——**观花资产远读身份位：花卡 @canopy 观距亚像素，花色冠混相经冠色行
+    // 承载**〔无花绿叶态经 foliage 覆写行 crownFoliage 表达——3c 双行接线第八例〕
+    // ）；**簇场散列重建分支沿 euonymus 法**（Low = 逐保留簇单叶壳卡〔default 含
+    // 花面壳卡人口——stride 壳卡配对序判据不适用，euonymus/hibiscus/rosa/
+    // rhododendron 同位分支〕）+ groundShift 账目沿干柱轴竖直位（多干丛质心偏移
+    // 的下沉不变量消解——第八消费例）；多干丛的干基半径采样（树皮组贴地带最大
+    // 水平半径）= 基盘多干群联合半径——1.5–4.0m 级密圆冠常绿丛的干柱剪影语义
+    // 自然成立
+  camellia: {
+    assetId: 'asset_shrub_camellia',
+    family: 'shrub',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: CAMELLIA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildCamelliaGeometry(rng, p as unknown as ShrubShapeProfile, level, 'default'),
+      // 干柱轴竖直位（euonymus 修复轮同款第八消费例——多干丛 groundShift 账目
+      // 不变量的结构性保证；27 乔木 + euonymus…rhododendron 七灌木行行为逐位不变）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // 灌木族第八例行（T014.8 Step 3c 物种表回填——3b 先锁色〔profile 锚表单源
+      // ——色锚冻结表第四例〕、本行收口风动/变奏/干柱色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第八例）：**快颤两档经 uv.y 3.0 域卡种路由**
+      // （spectabilis 域开关语法第八消费者——pittosporum…rhododendron 同型，但**档
+      // 位语义族内首变：花卡低频高幅**〔8cm 大花惯量 9–14 rad/s × ≤5.8mm——
+      // hibiscus/rosa/杜鹃花卡高频低幅 ≤3.0mm 纸质瓣谱系的首破：花幅 > 叶幅族内
+      // 首例〕∥ 单叶卡中频中幅 0.0050/11+5〔0.03–0.05m 互生单叶中大卡惯量档
+      // ——rosa 复叶中卡同档幅微收〕），canopy 卡无 uv.y 域路由、单式取**多数档
+      // （单叶卡——default 单叶 4197/4300 ≈97.6% 卡位〔R2 修复轮重锁〕）**常数转录（mix 第一参数
+      // ——rhododendron 同参数位；另一档差 ≤0.8mm/≤2 rad/s 在 canopy 观距不可辨
+      // ——记档取舍；drift-lock 提取器 camellia 走泛化 \w+ 分支〔camIsFlower 命中
+      // 〕）。缓摆/相位逐数直录 CAM_WIND（hash 117.397/7.3 与 91.327/8.7 与先例
+      // 相位流去相关；高度锚 0.4 = 1/2.5 **本地单源直读**——profile slot-0
+      // heightDomain [2.4, 0.2] 域中值 2.5 的锚同步轮口径〔**3a 密度修复轮重锁：
+      // slot-0 涌现 2.543 双卡同值偏差 +1.7% ⊂ ±2% 锚准带——修复前 +7.7% 越带
+      // 偏差随结构重排自收敛，校准轮材质侧回调位〔CAM_WIND position.y 行 +
+      // CAM_LEAF_SHADE 冠基行 + 皮基部暗化带〕解除零回调，本行 drift-lock 维持**〕；摆幅 0.024 / 频率
+      // 1.33 为绝对物理量不随锚联动——**中大灌木档**：hibiscus 2.6m 同值〔rosa
+      // 1.5m 档 0.021 < 0.024 < viburnum 4.5m 档 0.030——2.5m 丛高中杠杆的族内
+      // 谱系同值段〕）。冠色 = **default 卡（盛花疏花大朵红主）远距混相
+      // CAMELLIA_PRESET_COLOR_ANCHORS.crownBlossom 0x8f4a44**〔三处同源之一——
+      // 经 profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；红大花疏布
+      // 外冠 × 深绿叶远距混相端 (143,74,68)——R 通道主相暖红调〔「山茶」红名锚
+      // FRPS「红色」+ iPlant「大多数为红色或淡红色」主读向 + FOC "rose or white"
+      // 种级域红端 + NC State "white to all shades of pink and red" 全谱的四端点
+      // 统计谱红主 45% 的远读混相主位〕——**观花资产物种表值 = default 花相混色
+      // 〔yedoensis 花相兜底/hibiscus 混相分层同型第八例〕：花卡 @canopy 观距
+      // 亚像素，花色冠混相远读身份位经冠色行承载**；全仓冠色零碰撞复核
+      // 2026-10-13：vs 物种表 33 行 + 覆写表全部色值——最近邻 rosa crownBlossom
+      // 0xa05855 (160,88,85)〔ΔR/G/B 17/14/17 分立〕/ rhododendron crownBlossom
+      // 0xa45748 (164,87,72)〔Δ21/13/4 分立〕/ nandina crownAutumn 0x7b3a41
+      // (123,58,65)〔Δ20/16/3 分立〕，无同值行〕；undefined-preset〔散布恒
+      // default 卡〕兜底位 = 盛花红主混相——**无花绿叶态经 foliage 覆写行
+      // crownFoliage 0x3a5f4c 表达〔rosa/rhododendron crownFoliage 同构链——观花
+      // 资产无花态冠色 = 远距读向端非近景记账位〕**；皮色 0x5d5248 = **枝龄域
+      // 老干端基色**（CAMELLIA_PRESET_COLOR_ANCHORS.oldStem——FOC "young branches
+      // grayish brown" + NC State "dark brown, blackish lenticels" 双源；**皮语言
+      // 不立号第九例**：远景剪影项「灰褐干柱」经枝龄两段分置的 v≥6.0 端取值——
+      // 两段弱色差〔嫩紫褐 #6b4844 ↔ 老灰褐——段间饱和度差小〕+ 黑色皮孔点弱
+      // 表达 High only 归 3b 近景位〕；variation = 叶域转录（camLh 域——**hue
+      // 中心阻尼式 ∥ luma 单边式直录的混合形态第四例**〔hibiscus/rosa/
+      // rhododendron 同型：camLuma 本就是 0.93 + 0.13·fract 单边式，无分布恒等
+      // 换算〕/ trans vLeafRand 单边式直录——**随机源结构性简化记档**：species
+      // 变奏走逐叶 SDF 节点 hash（camLh），canopy 卡无 SDF 节点域、随机源换
+      // vLeafRand 逐卡〔七先例同位简化——分布族恒等〕）；透射 **0.18 厚革质最低
+      // 透端** × 深绿透光色 (0.48, 0.82, 0.33)——CAM_TRANSLUCENCY 叶域分支（值域
+      // 链：**camellia 0.18** < euonymus 0.205 < viburnum 0.208 < ligustrum =
+      // pittosporum 0.21 < osmanthus 0.215 < nandina 0.24 < rosa 0.27 < hibiscus
+      // 0.33——「革质」厚叶光亮低透端〔Spec 透射谱系下探记档〕；花域 0.22 厚瓣
+      // 透暖红白差分不进 canopy 单式）。
+
+        wind: { heightScale: 0.4, swayPhaseK: 117.397, swayPhaseC: 7.3, swayAmplitude: 0.024, swayFrequency: 1.33, flutterPhaseK: 91.327, flutterPhaseC: 8.7, flutterAmplitude: 0.005, flutterFrequencyBase: 11, flutterFrequencySpan: 5 },
+        crownColor: CAMELLIA_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: CAMELLIA_PRESET_COLOR_ANCHORS.oldStem,
+        variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.91], hueK: 6.113, hueC: 0.43, lumaBase: 0.93, lumaSpan: 0.13, lumaK: 4.317, lumaC: 0.29, transBase: 0.55, transSpan: 0.45, transK: 7.731, transC: 0.41, transColor: [0.48, 0.82, 0.33], transPeak: 0.18 },
+
+    },
+    crownPresets: {
+      // 灌木族第八键（T014.8 Step 3c——**双卡 default+foliage 两行〔卡序惯例纯消费
+      // 第二例；无 autumn 行（常绿——无季相色征，裁定 7 记档归族门季相线）/ 无
+      // clipped（消费形制 = 公园/林地自然密圆冠——绿篱修剪态归散布线）/ 无变体行
+      // （var. japonica/var. rusticana + 品种群 26,000+ 归族门变体线——裁定 9〕〕
+      // ；**色值经 CAMELLIA_PRESET_COLOR_ANCHORS import 消费——三处同源之三，
+      // 禁手写字面量；单源在 profile〔nandina…rhododendron DAG 直接复制第六例
+      // ——色锚冻结表第四例〕**）：default = ANCHORS.crownBlossom **0x8f4a44 红大
+      // 花疏布外冠 × 深绿叶远距混相**（(143,74,68)——R 通道主相暖红调〔「山茶」
+      // 红名锚 + 四端点统计谱红主 45% 的远读统计混相主位〕；**观花资产远读身份位
+      // **：贴枝朵级大花卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行承载〔default
+      // 命中 = 物种表 crownColor 同值——yedoensis 花相兜底/hibiscus 混相分层同型
+      // 第八例〕；**冠变干不变**：两卡干/骨架/皮相同渲〔presetSplitsGeometry 只
+      // 分卡内容〕；3c 像素量化对账读数归 Step 4 判读〔**红支口径——白端伪影不
+      // 入花读数**〔014.7 带失效裁定〕〕）/ foliage = ANCHORS.crownFoliage
+      // **0x3a5f4c 绿叶丛**（无花绿叶态——非盛花读向的绿叶冠；**本资产新增键**
+      // ：叶绿锚 leaf #27523d 的远距提亮派生端 (58,95,76)——观花资产无花态冠色 =
+      // 远距读向端非近景记账位〔rosa/rhododendron crownFoliage 同构链第三、四
+      // 例后又一例——双键双行需求〕；叶色两卡同源〔材质叶域 GLSL 逐字同源〕，
+      // 远近所见即所得）。
+
+        default: {
+          crownColor: CAMELLIA_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: CAMELLIA_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createCamelliaHandle,
+    materials: { leaf: createCamelliaCanopyMaterial, bark: createCamelliaBarkMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

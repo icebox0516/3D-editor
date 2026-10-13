@@ -1,0 +1,142 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 2090,
+    "shadowBgExcluded": 3907,
+    "bbox": {
+      "minX": 750,
+      "minY": 356,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1
+  },
+  "flowerPct": 14.1,
+  "flowerSplit": {
+    "redAxis": 3,
+    "brightWhite": 11.1
+  },
+  "greenPct": 19.3,
+  "branchPct": 66.6,
+  "greenMean": {
+    "rgb": [
+      69.6,
+      110.7,
+      97.7
+    ],
+    "gMinusR": 41.1,
+    "luma": 96.9
+  },
+  "flowerMean": {
+    "rgb": [
+      159.2,
+      155.9,
+      147.9
+    ],
+    "rMinusG": 3.3,
+    "blMinusR": -11.3,
+    "luma": 154.3
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#27523d",
+      "rgb": [
+        39,
+        82,
+        61
+      ],
+      "gMinusR": 43
+    },
+    "flowerRed": {
+      "hex": "#c0262c",
+      "rgb": [
+        192,
+        38,
+        44
+      ],
+      "rMinusG": 154,
+      "mean": 91.3
+    },
+    "flowerRose": {
+      "hex": "#c4526e",
+      "rgb": [
+        196,
+        82,
+        110
+      ],
+      "rMinusG": 114,
+      "mean": 129.3
+    },
+    "flowerPink": {
+      "hex": "#e8a4b4",
+      "rgb": [
+        232,
+        164,
+        180
+      ],
+      "rMinusG": 68,
+      "mean": 192
+    },
+    "flowerWhite": {
+      "hex": "#f5eef0",
+      "rgb": [
+        245,
+        238,
+        240
+      ],
+      "rMinusG": 7,
+      "mean": 241
+    },
+    "stamen": {
+      "hex": "#d9a441",
+      "rgb": [
+        217,
+        164,
+        65
+      ],
+      "rMinusG": 53,
+      "mean": 148.7
+    },
+    "crownBlossom": {
+      "hex": "#8f4a44",
+      "rgb": [
+        143,
+        74,
+        68
+      ],
+      "rMinusG": 69,
+      "mean": 95
+    },
+    "crownFoliage": {
+      "hex": "#3a5f4c",
+      "rgb": [
+        58,
+        95,
+        76
+      ],
+      "gMinusR": 37
+    },
+    "twig": {
+      "hex": "#6b4844",
+      "rgb": [
+        107,
+        72,
+        68
+      ],
+      "rMinusG": 35,
+      "mean": 82.3
+    },
+    "oldStem": {
+      "hex": "#5d5248",
+      "rgb": [
+        93,
+        82,
+        72
+      ],
+      "rMinusG": 11,
+      "mean": 82.3
+    }
+  },
+  "bands": null
+}

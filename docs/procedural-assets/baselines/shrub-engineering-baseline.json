@@ -4,7 +4,7 @@
   "generator": "一次性探针实测（T032 阶段二 Step B：六成员 8 槽 × 双卡 × 3 档真实构建全横扫 + slot-0 rng 六组合计数 + 皮面跨槽实测——探针用后即删，无常驻生成器，见 notes.note-no-generator）+ 既有 green 测试字面量核对双法收口（96 表行 / rng 六值 / 皮面三档 / w-h 带 / 容差全部逐位一致）",
   "family": "shrub",
   "familyLabel": "灌木族",
-  "scope": "T014 六成员（冬青卫矛/海桐/珊瑚树/南天竹/木槿/月季）全链收官工程数值；014.7 杜鹃（第七成员）Step 3a 探针实测回填成员行（2026-10-12——数据先行、资格随回填升档）；消费方 = shrubFamilyHarness（T032 阶段二 Step B——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 conifer 基线（schema 1.0）同构但字段面按灌木族断言面适配：双卡 rng 六组合 / 预算带成员策略 / w-h 记档带例外 / 档间容差包络为灌木特有——schema 版本注明 1.0-shrub。",
+  "scope": "T014 六成员（冬青卫矛/海桐/珊瑚树/南天竹/木槿/月季）全链收官工程数值；014.7 杜鹃（第七成员）Step 3a 探针实测回填成员行（2026-10-12——数据先行、资格随回填升档）；014.8 山茶（第八成员）Step 3a 探针实测回填成员行（2026-10-13——同口径）；消费方 = shrubFamilyHarness（T032 阶段二 Step B——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 conifer 基线（schema 1.0）同构但字段面按灌木族断言面适配：双卡 rng 六组合 / 预算带成员策略 / w-h 记档带例外 / 档间容差包络为灌木特有——schema 版本注明 1.0-shrub。",
   "sources": {
     "taskRecords": {
       "euonymus": "tasks/014.1-euonymus.md 完成记录",
@@ -13,7 +13,8 @@
       "nandina": "tasks/014.4-nandina.md 完成记录",
       "hibiscus": "tasks/014.5-hibiscus.md 完成记录",
       "rosa": "tasks/014.6-rosa.md 完成记录",
-      "rhododendron": "tasks/014.7-rhododendron.md 完成记录（回填时点 = Step 3a 探针实测）"
+      "rhododendron": "tasks/014.7-rhododendron.md 完成记录（回填时点 = Step 3a 探针实测）",
+      "camellia": "tasks/014.8-camellia.md 完成记录（回填时点 = Step 3a 探针实测）"
     },
     "precedents": "docs/procedural-assets/precedents/shrub.md",
     "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 灌木行（High ≤ 20000 / Mid 2500–5000 / Low 800–1600 候选带）",
@@ -26,7 +27,8 @@
     "nandina",
     "hibiscus",
     "rosa",
-    "rhododendron"
+    "rhododendron",
+    "camellia"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和：皮 + 叶卡 (+ 花卡|果卡 器官和)）；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方",
@@ -72,9 +74,13 @@
         "rhododendron": {
           "mid": "band",
           "low": "band"
+        },
+        "camellia": {
+          "mid": "band",
+          "low": "band"
         }
       },
-      "note": "high 恒为硬上限（成员全断言）；mid=band → 2500–5000 全带断言；mid=upper-only → 仅 ≤5000 上限（rosa——朵级小卡 + 复叶小卡构型的结构性低位，部分槽低于 2500 越下界记档，预算带第六数据点归族门）；measured-only → 仅全表实测锁定、不断族带（nandina——少大卡构型卡面积 5–14× 先例 ⇒ 计数不可同带平移，主代理 2026-10-06 裁定不硬断族带下限，Mid/Low 实测带归族门重估记档）；rhododendron = band/band 全带断言（第七成员——K9 候选计划下 Mid 2688–3946 结构性足量，三档全落带无越带记档）",
+      "note": "high 恒为硬上限（成员全断言）；mid=band → 2500–5000 全带断言；mid=upper-only → 仅 ≤5000 上限（rosa——朵级小卡 + 复叶小卡构型的结构性低位，部分槽低于 2500 越下界记档，预算带第六数据点归族门）；measured-only → 仅全表实测锁定、不断族带（nandina——少大卡构型卡面积 5–14× 先例 ⇒ 计数不可同带平移，主代理 2026-10-06 裁定不硬断族带下限，Mid/Low 实测带归族门重估记档）；rhododendron = band/band 全带断言（第七成员——K9 候选计划下 Mid 2688–3946 结构性足量，三档全落带无越带记档）；camellia = band/band 全带断言（第八成员——R2 密度修复轮 K16 三分掩码 j%3<1 下 Mid 3322–4988 结构性足量，三档全落带无越带记档）",
       "source": "六成员 Lod 横扫预算对账现状 + tasks/014.4 / 014.6 主代理裁定句"
     },
     "source": "docs/procedural-assets/lod-spec.md §5.2 灌木行 + T014 立项候选带"
@@ -683,6 +689,92 @@
         },
         "metaTriangleCount": 7748,
         "metaEqualsSlot0HighDefault": true
+      },
+      "camellia": {
+        "totals": {
+          "0/default": [
+            13172,
+            4370,
+            1274
+          ],
+          "0/foliage": [
+            13172,
+            4370,
+            1220
+          ],
+          "1/default": [
+            13530,
+            4508,
+            1284
+          ],
+          "1/foliage": [
+            13530,
+            4508,
+            1204
+          ],
+          "2/default": [
+            12532,
+            4162,
+            1314
+          ],
+          "2/foliage": [
+            12532,
+            4162,
+            1216
+          ],
+          "3/default": [
+            13948,
+            4674,
+            1276
+          ],
+          "3/foliage": [
+            13948,
+            4674,
+            1216
+          ],
+          "4/default": [
+            12468,
+            4086,
+            1268
+          ],
+          "4/foliage": [
+            12468,
+            4086,
+            1188
+          ],
+          "5/default": [
+            13142,
+            4378,
+            1302
+          ],
+          "5/foliage": [
+            13142,
+            4378,
+            1216
+          ],
+          "6/default": [
+            10562,
+            3322,
+            1210
+          ],
+          "6/foliage": [
+            10562,
+            3322,
+            1148
+          ],
+          "7/default": [
+            14810,
+            4988,
+            1366
+          ],
+          "7/foliage": [
+            14810,
+            4988,
+            1268
+          ]
+        },
+        "metaTriangleCount": 13172,
+        "metaEqualsSlot0HighDefault": true
       }
     },
     "source": "T032 阶段二 Step B 一次性探针实测（与六成员 Lod TOTAL_LOCK 字面量 96 表行逐位一致——双法收口）"
@@ -710,6 +802,9 @@
       },
       "rhododendron": {
         "rngConstantAcrossSixCombos": 36684
+      },
+      "camellia": {
+        "rngConstantAcrossSixCombos": 93917
       }
     },
     "newMemberRule": "第七成员起（014.7 起）rng 六组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面）",
@@ -752,6 +847,11 @@
         "high": 3180,
         "mid": 876,
         "low": 492
+      },
+      "camellia": {
+        "high": 4572,
+        "mid": 1188,
+        "low": 612
       }
     },
     "source": "六成员 Structure/Lod 分件皮面三档快照 + 探针实测（跨槽恒等六成员全部实测成立）"
@@ -815,10 +915,17 @@
           1.22
         ],
         "kind": "family-band"
+      },
+      "camellia": {
+        "band": [
+          0.74,
+          1.22
+        ],
+        "kind": "family-band"
       }
     },
-    "rule": "族带成员（euonymus/pittosporum/viburnum/rhododendron）实测 ⊆ 族带；记档带成员（nandina/hibiscus/rosa）实测 ⊆ 各自记档带（涌现记档带——envelopeWidthRatio 仅密度场参考系，非硬身份带）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
-    "source": "七成员 Lod/Structure w-h 带锁定值 + 探针实测范围对账（0.755–1.215 / 0.787–1.172 / 0.755–1.171 / 0.759–1.109 / 0.680–1.017 / 0.835–1.274 / 0.858–1.120）"
+    "rule": "族带成员（euonymus/pittosporum/viburnum/rhododendron/camellia）实测 ⊆ 族带；记档带成员（nandina/hibiscus/rosa）实测 ⊆ 各自记档带（涌现记档带——envelopeWidthRatio 仅密度场参考系，非硬身份带）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
+    "source": "八成员 Lod/Structure w-h 带锁定值 + 探针实测范围对账（0.755–1.215 / 0.787–1.172 / 0.755–1.171 / 0.759–1.109 / 0.680–1.017 / 0.835–1.274 / 0.858–1.197 / 0.766–1.136）"
   },
   "spanContinuity": {
     "unit": "档间 bbox 轮廓连续容差（Mid |Δ| 双向 / Low |Δh| / Low |Δw|——档间身份一致「同一棵丛远近都是那棵丛」）",
@@ -856,6 +963,11 @@
       "rhododendron": {
         "midTol": 0.05,
         "lowHTol": 0.05,
+        "lowWTol": 0.25
+      },
+      "camellia": {
+        "midTol": 0.05,
+        "lowHTol": 0.1,
         "lowWTol": 0.25
       }
     },
@@ -906,6 +1018,10 @@
       "rhododendron": {
         "altPreset": "foliage",
         "totalEqualAtSlot0High": true
+      },
+      "camellia": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": true
       }
     },
     "note": "totalEqualAtSlot0High：true = 器官卡 1:1 置换守恒（nandina 果序 / hibiscus / rosa / rhododendron 花卡——总面与 preset 无关的结构性保证）；false = 分源/减载（euonymus 包络分源 / pittosporum 伴生减载 / viburnum 裸枝丢弃——High 档总面随卡变化）；Low 档总面成员实测跨卡同值或互异（观花资产花面壳卡人口差——hibiscus/rosa/rhododendron 互异；壳卡数随簇表的结构性保证，不单列字段）",
@@ -943,9 +1059,13 @@
       "rhododendron": [
         "default",
         "foliage"
+      ],
+      "camellia": [
+        "default",
+        "foliage"
       ]
     },
-    "note": "D44 族门承接（非空 + default 居首）；七成员卡集 4/3/2/2/2/2/2 卡——注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts（T032 阶段三单源化范围），本表为 harness 侧族级断言期望值（rhododendron 行 = profile 切换表键导出，资产入口 meta 归收尾 Step 对账）",
+    "note": "D44 族门承接（非空 + default 居首）；八成员卡集 4/3/2/2/2/2/2/2 卡——注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts（T032 阶段三单源化范围），本表为 harness 侧族级断言期望值（rhododendron/camellia 行 = profile 切换表键导出，资产入口 meta 归收尾 Step 对账）",
     "source": "六成员 asset meta presets 声明（探针读取）"
   },
   "notes": [
@@ -998,6 +1118,11 @@
       "id": "note-rhododendron-budget",
       "fact": "rhododendron 预算带第七数据点（三档全落带）",
       "detail": "High 6476–8698 / Mid 2688–3946 / Low 1216–1368（default）∥ 1136–1268（foliage）——bandPolicy band/band 全带断言（K9 候选计划下 Mid 结构性足量，vs rosa mid upper-only 越下界记档）；slot-0 锚：皮 3180 + 卡 2284×2 = 7748，rng 六组合 36684，花卡 160（Mid 88 / Low 壳 47）"
+    },
+    {
+      "id": "note-camellia-budget",
+      "fact": "camellia 预算带第八数据点（三档全落带）",
+      "detail": "camellia 预算带第八数据点（三档全落带）——**3a 密度修复轮 R2 后重锁 2026-10-13**（第二轮封顶轮：K 8→16 LLC 叶幕加密〔1.15→2.85 层——对齐杜鹃 3.01 量级〕+ 卡幅 ×1.08 上探 0.032–0.054 + Mid 掩码 j%2<1→j%3<1〔16 选 ~5——K16 下 50% 掩码撞 Mid 上限的回调，euonymus 掩码回调先例第二例〕+ 花面仰角 30–55°→8–35° 外倾微仰主带 + 花门外冠壳门 L4-only→末两级 L3+L4〔q≥0.72 语义不变〕+ 花位段 K−2 →末 n 位〔掩码安全位 j=K−1〕+ slot-1 干群 7–13°/外拱 0.30 回带回调）：High 10562–14810 ≤ 20000 / Mid 3322–4988 ⊆ [2500, 5000] / Low default 1210–1366 ∥ foliage 1148–1268 ⊆ [800, 1600]（Low 花面壳卡随 L3 门 ~×2）；slot-0 锚：皮 4572 + 卡 4300×2 = 13172（default 单叶 4197 + 花 103 = foliage 4300——1:1 置换守恒），rng 六组合 93917，花卡 103（8 槽 89–185——L3 门后观花身份强化）；簇位保留 455（L3 215〔tip 72〕+ L4 240〔tip 114〕）/ 剔除 193 = 648、候选 7280、通透剔 2980（通道 0——slot-0）；结构性上限 25308 = 皮 + 648×16×2〔**公式口径越带记档**：密度场结构性剔除 ~40% 恒在（100% 存活非物理态），实测带 10562–14810 ⊆ 20000〕；涌现 h 1.96–3.37 / w 1.91–3.38、w/h 0.833–1.100 ⊆ 族带 [0.74, 1.22]（slot-1 K16 流移位越带经干群回调回带）"
     }
   ]
 }
