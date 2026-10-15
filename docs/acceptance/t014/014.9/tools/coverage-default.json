@@ -1,0 +1,122 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 2438,
+    "shadowBgExcluded": 2000,
+    "bbox": {
+      "minX": 750,
+      "minY": 344,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.2
+  },
+  "flowerPct": 31.5,
+  "flowerSplit": {
+    "redAxis": 2.8,
+    "brightWhite": 28.7
+  },
+  "greenPct": 17.2,
+  "branchPct": 51.3,
+  "greenMean": {
+    "rgb": [
+      112.5,
+      153.2,
+      129.6
+    ],
+    "gMinusR": 40.8,
+    "luma": 138.3
+  },
+  "flowerMean": {
+    "rgb": [
+      153.1,
+      156.4,
+      157.6
+    ],
+    "rMinusG": -3.3,
+    "blMinusR": 4.5,
+    "luma": 155.7
+  },
+  "anchors": {
+    "leaf": {
+      "hex": "#40703a",
+      "rgb": [
+        64,
+        112,
+        58
+      ],
+      "gMinusR": 48
+    },
+    "flowerPurpleRed": {
+      "hex": "#b03a63",
+      "rgb": [
+        176,
+        58,
+        99
+      ],
+      "rMinusG": 118,
+      "mean": 111
+    },
+    "flowerMagenta": {
+      "hex": "#c2528f",
+      "rgb": [
+        194,
+        82,
+        143
+      ],
+      "rMinusG": 112,
+      "mean": 139.7
+    },
+    "flowerPink": {
+      "hex": "#e3a8c8",
+      "rgb": [
+        227,
+        168,
+        200
+      ],
+      "rMinusG": 59,
+      "mean": 198.3
+    },
+    "crownBlossom": {
+      "hex": "#9c5a72",
+      "rgb": [
+        156,
+        90,
+        114
+      ],
+      "rMinusG": 66,
+      "mean": 120
+    },
+    "crownFoliage": {
+      "hex": "#517548",
+      "rgb": [
+        81,
+        117,
+        72
+      ],
+      "gMinusR": 36
+    },
+    "twig": {
+      "hex": "#7d4030",
+      "rgb": [
+        125,
+        64,
+        48
+      ],
+      "rMinusG": 61,
+      "mean": 79
+    },
+    "oldStem": {
+      "hex": "#8b8578",
+      "rgb": [
+        139,
+        133,
+        120
+      ],
+      "rMinusG": 6,
+      "mean": 130.7
+    }
+  },
+  "bands": null
+}

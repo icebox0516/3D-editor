@@ -63,7 +63,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('52 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('53 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);
@@ -108,13 +108,15 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     // 锁任何物种行或单键丢失即红；45 构成 = 11 阔叶 autumn 单卡 + conifer 6 键（cedrus/
     // metasequoia 双卡/juniperus/bungeana/kaizuka）+ 花木 16（8 物种 ×2 形态卡）+ 灌木 12
     // （6 物种 ×2 卡）；**T014.7 杜鹃双卡 +2 → 47**（灌木 12→14——7 物种 ×2 卡）；
-    // **T014.8 山茶双卡 +2 → 49**（灌木 14→16——8 物种 ×2 卡）。行级/值级
+    // **T014.8 山茶双卡 +2 → 49**（灌木 14→16——8 物种 ×2 卡）；
+    // **T014.9 紫荆双卡 +2 → 51**（灌木 16→18——9 物种 ×2 卡——干生花挂点首例 +
+    // 早春花轴首例 + 先花后叶减载型双卡）。行级/值级
     // 判别力另由三道独立锁链式保持：①下行 metasequoia 冻结锚
     // （手维期望 ↔ 单源表数据）②containment 对账（覆写行 ↔ *.asset.ts meta 卡声明——见下）
     // ③各物种 Structure 测试逐行手维色值锚
     expect(
       Object.values(BROADLEAF_CANOPY_CROWN_PRESETS).reduce((n, cards) => n + Object.keys(cards).length, 0),
-    ).toBe(49);
+    ).toBe(51);
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     // T032 阶段三判别力裁决：containment 对账的「已声明」侧改取 **meta.presets（*.asset.ts
     // 声明面）**——EXPECTED_PRESETS 物种行已自单源表派生，若沿用会与覆写表（同源）对账

@@ -101,6 +101,8 @@ import { buildRhododendronGeometry } from './rhododendron/rhododendronGeometry';
 import { RHODODENDRON_SHAPE_PROFILES } from './rhododendron/rhododendronShapeProfile';
 import { buildCamelliaGeometry } from './camellia/camelliaGeometry';
 import { CAMELLIA_SHAPE_PROFILES, CAMELLIA_PRESET_COLOR_ANCHORS } from './camellia/camelliaShapeProfile';
+import { buildCercisGeometry } from './cercis/cercisGeometry';
+import { CERCIS_SHAPE_PROFILES, CERCIS_PRESET_COLOR_ANCHORS } from './cercis/cercisShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -149,6 +151,7 @@ import { createHibiscusHandle } from './hibiscus/hibiscusStage';
 import { createRosaHandle } from './rosa/rosaStage';
 import { createRhododendronHandle } from './rhododendron/rhododendronStage';
 import { createCamelliaHandle } from './camellia/camelliaStage';
+import { createCercisHandle } from './cercis/cercisStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -183,6 +186,7 @@ import { createHibiscusCanopyMaterial, createHibiscusBarkMaterial } from './hibi
 import { createRosaCanopyMaterial, createRosaBarkMaterial } from './rosa/rosaMaterials';
 import { createRhododendronCanopyMaterial, createRhododendronBarkMaterial } from './rhododendron/rhododendronMaterials';
 import { createCamelliaCanopyMaterial, createCamelliaBarkMaterial } from './camellia/camelliaMaterials';
+import { createCercisCanopyMaterial, createCercisBarkMaterial } from './cercis/cercisMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -2554,6 +2558,118 @@ export const SPECIES_REGISTRY = {
     stage: createCamelliaHandle,
     materials: { leaf: createCamelliaCanopyMaterial, bark: createCamelliaBarkMaterial },
     flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  cercis: {
+    assetId: 'asset_shrub_cercis',
+    family: 'shrub',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: CERCIS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildCercisGeometry(rng, p as unknown as ShrubShapeProfile, level, 'default'),
+      // 干柱轴竖直位（euonymus 修复轮同款第九消费例——多干丛 groundShift 账目
+      // 不变量的结构性保证；27 乔木 + euonymus…camellia 八灌木行行为逐位不变）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // 灌木族第九例行（T014.9 Step 3c 物种表回填——3b 先锁色〔profile 锚表单源
+      // ——色锚冻结表第五例〕、本行收口风动/变奏/干柱色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第九例）：**快颤两档经 uv.y 3.0 域卡种路由**
+      // （spectabilis 域开关语法第九消费者——pittosporum…camellia 同型：**干生
+      // 束卡高频低幅 0.0030/17+8**〔束级小花簇轻质——rosa/hibiscus/杜鹃花卡族
+      // 惯例同值段〕∥ 单叶大卡中频中幅 0.0062/10+5〔0.055–0.095m 纸质大卡
+      // 惯量档——camellia 革质中大卡 0.0050 与 nandina 大平展 0.0075 折衷〕），
+      // canopy 卡无 uv.y 域路由、单式取**多数档 = 干生束卡档**（default 卡位 束卡
+      // 511×2 = 1022 ∥ 残叶 281×2 = 562 → 束卡 ≈64.5% 多数〔3a 探针 2026-10-14〕
+      // + 观花资产远读花雾承重位——**shrub 族内首例 canopy 单式取花卡档**〔跨族
+      // yedoensis/persica/mume 花档先例链——观花 default 承重位同判；camellia
+      // 大花低频高幅反向首例后族内第二变〕：mix 第二参数 0.0030/17+8 转录
+      // 〔flutterTier 1——drift-lock 提取器取档位〕；另一档差 ≤3.2mm/≤7 rad/s
+      // 在 canopy 观距不可辨——记档取舍；drift-lock 提取器 cercis 走泛化 \w+
+      // 分支〔cerIsFlower 命中〕）。缓摆/相位逐数直录 CER_WIND（hash 119.713/6.8
+      // 与 93.419/7.9 与先例相位流去相关；高度锚 **0.3125 = 1/3.2 本地单源直读**
+      // ——profile slot-0 heightDomain [3.1, 0.2] 域中值 3.2 的锚同步轮口径〔
+      // **3c Stage 探针实测：slot-0 涌现 3.3194 双卡同值偏差 +3.7% 越 ±2% 锚准带
+      // ——归校准轮**（材质侧回调位 = CER_WIND position.y 行 + CER_LEAF_SHADE
+      // 冠基行 + 皮基部暗化带；本行 drift-lock 维持锚口径直录——涌现偏差与锚分账
+      // 记档归 Step 4 判读输入）〕；摆幅 0.026 / 频率 1.29 为绝对物理量不随锚联动
+      // ——**3.2m 中大灌木上段档**：camellia/hibiscus 0.024 < 0.026 < viburnum
+      // 0.030〔3.2m 体量插值档——族内摆幅谱系位〕）。冠色 = **default 卡（裸枝
+      // 满花紫红花雾）远距混相 CERCIS_PRESET_COLOR_ANCHORS.crownBlossom
+      // 0x9c5a72**〔三处同源之一——经 profile 侧 ANCHORS.crownBlossom import
+      // 消费，禁手写字面量；紫红花雾 × 灰白裸枝的远距混相端 (156,90,114)——
+      // R>B>G 紫红主相暖调〔「紫红色」FRPS 主锚 + FOC "purplish red" 主序端 +
+      // 三端点统计谱紫红 0.45/玫紫 0.37/粉 0.18 主导——**无白端**〔f. alba 域外
+      // 记档——裁定 9〕的远读统计混相主位；花被覆枝干面 30–50% hab1 读向——
+      // **先花后叶裸枝相**：default 远读 = 花雾 × 灰白皮混相〔vs 盛花×绿叶混相
+      // 的族先例谱——减载型双卡的冠色语义〕〕——**观花资产物种表值 = default
+      // 花相混色〔yedoensis 花相兜底/hibiscus 混相分层同型第九例〕：干生束卡
+      // @canopy 观距亚像素，花色冠混相远读身份位经冠色行承载**；全仓冠色零碰撞
+      // 复核 2026-10-14：vs 物种表 34 行 + 覆写表全部色值——最近邻 rosa
+      // crownBlossom 0xa05855 (160,88,85)〔ΔR/G/B 4/2/29 分立〕/ camellia
+      // crownBlossom 0x8f4a44 (143,74,68)〔Δ13/16/46 分立〕/ rhododendron
+      // crownBlossom 0xa45748 (164,87,72)〔Δ8/3/42 分立〕，无同值行〕；
+      // undefined-preset〔散布恒 default 卡〕兜底位 = 裸枝紫红花雾混相——**无花
+      // 绿叶态经 foliage 覆写行 crownFoliage 0x517548 表达〔rosa/rhododendron/
+      // camellia crownFoliage 同构链——观花资产无花态冠色 = 远距读向端非近景
+      // 记账位〕**；皮色 0x8b8578 = **枝龄域老干端基色**
+      // （CERCIS_PRESET_COLOR_ANCHORS.oldStem——"Bark and branchlets grayish
+      // white" FOC＝「树皮和小枝灰白色」FRPS 双源；**皮语言不立号第十例维持**
+      // ：远景剪影项「灰白干柱」经枝龄两段分置的 v≥6.0 端取值——两段强对比档
+      // 第九式〔老灰白-灰褐亮端 ↔ 当年生红褐-暗红褐暗端——段间 R−G 差 61→17，
+      // vs camellia 35→11 弱色差档对比更强：干生花近景载体，老干皮面即花束
+      // 背景幕〕+ 皮孔细点微亮端 High only 归 3b 近景位〕；variation = 叶域转录
+      // （cerLh 域——**hue 中心阻尼式 ∥ luma 单边式直录的混合形态第五例**
+      // 〔camellia 链沿承：cerLuma 本就是 0.93 + 0.13·fract 单边式，无分布恒等
+      // 换算〕/ trans vLeafRand 单边式直录——**随机源结构性简化记档**：species
+      // 变奏走逐叶 SDF 节点 hash（cerLh），canopy 卡无 SDF 节点域、随机源换
+      // vLeafRand 逐卡〔八先例同位简化——分布族恒等〕）；透射 **0.26 纸质高透
+      // 端** × 绿黄透光色 (0.48, 0.82, 0.33)——CER_TRANSLUCENCY 叶域分支（值域
+      // 链：杜鹃 0.24 < **本例 0.26** < rosa 0.27——「纸质高透」沿族谱上探端；
+      // 束卡花域 0.20 纸质瓣透不进 canopy 单式〔rosa/杜鹃/camellia 同判取舍〕）。
+
+        wind: { heightScale: 0.3125, swayPhaseK: 119.713, swayPhaseC: 6.8, swayAmplitude: 0.026, swayFrequency: 1.29, flutterPhaseK: 93.419, flutterPhaseC: 7.9, flutterAmplitude: 0.003, flutterFrequencyBase: 17, flutterFrequencySpan: 8 },
+        crownColor: CERCIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: CERCIS_PRESET_COLOR_ANCHORS.oldStem,
+        variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.06, 1.04, 0.91], hueK: 6.113, hueC: 0.43, lumaBase: 0.93, lumaSpan: 0.13, lumaK: 4.317, lumaC: 0.29, transBase: 0.55, transSpan: 0.45, transK: 7.731, transC: 0.41, transColor: [0.48, 0.82, 0.33], transPeak: 0.26 },
+
+    },
+    crownPresets: {
+      // 灌木族第九键（T014.9 Step 3c——**双卡 default+foliage 两行〔卡序惯例纯消费
+      // 第三例；无 autumn 行（落叶——裸枝冬态非身份级色征，裁定 7 记档归族门季相
+      // 线）/ 无 clipped（消费形制 = 庭园/绿地自然丛——绿篱修剪态归散布线，裁定 8
+      // ）/ 无变体行（f. alba/f. pubescens + 品种群归族门变体线——裁定 9）〕〕
+      // ；**色值经 CERCIS_PRESET_COLOR_ANCHORS import 消费——三处同源之三，
+      // 禁手写字面量；单源在 profile〔nandina…camellia DAG 直接复制第五例
+      // ——色锚冻结表第五例〕**）：default = ANCHORS.crownBlossom **0x9c5a72
+      // 紫红花雾 × 灰白裸枝远距混相**（(156,90,114)——R>B>G 紫红主相暖调〔
+      // 「紫红色」FRPS 主锚 + 三端点统计谱紫红 0.45 主导的远读统计混相主位〕；
+      // **观花资产远读身份位**：干生束卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行
+      // 承载〔default 命中 = 物种表 crownColor 同值——yedoensis 花相兜底/hibiscus
+      // 混相分层同型第九例〕；**冠变干不变**：两卡干/骨架/皮相同渲
+      // 〔presetSplitsGeometry 只分卡内容——减载型：default 卡面结构性少于
+      // foliage 全叶载〕；3c 像素量化对账读数归 Step 4 判读〔**紫红花轴口径——
+      // 白端伪影不入花读数**〔014.7 带失效裁定延伸，任务书 Acceptance 既定〕〕
+      // ）/ foliage = ANCHORS.crownFoliage **0x517548 绿叶丛**（无花绿叶态——
+      // 非盛花读向的绿叶冠；**本资产新增键**：叶绿锚 leaf #40703a 的远距提亮
+      // 派生端 (81,117,72)——观花资产无花态冠色 = 远距读向端非近景记账位
+      // 〔rosa/rhododendron/camellia crownFoliage 同构链第四、五例后又一例
+      // ——双键双行需求〕；叶色两卡同源〔材质叶域 GLSL 逐字同源〕，远近所见
+      // 即所得）。
+
+        default: {
+          crownColor: CERCIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: CERCIS_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createCercisHandle,
+    materials: { leaf: createCercisCanopyMaterial, bark: createCercisBarkMaterial },
+    flutterTier: 1,
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;
