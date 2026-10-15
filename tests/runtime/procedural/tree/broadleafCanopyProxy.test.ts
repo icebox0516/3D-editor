@@ -119,8 +119,8 @@ function spanOf(g: import('three').BufferGeometry): { xz: number; y: number; min
 // ── 面数预算带（D41 §6.2：≤500 面 / 树含简化树干；锁定值回写 lod-spec §5.2）──
 
 describe('面数预算带', () => {
-  it('35 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina 单行例外（少大卡构型第三例：簇位人口 37 ≪ 先例 212–442 ⇒ min(n,156) 结构性低位，183 面 ≤ 500 红线内）', () => {
-    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(35); // T014.9 紫荆 35 例（34→35——shrub 第九例：观花落叶多干扇形开张丛 + M14 中大档第三例观花；簇位人口 ≥ 156 ⇒ 标准 487 面行非例外——T014.8 山茶 34 例同判）
+  it('36 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina 单行例外（少大卡构型第三例：簇位人口 37 ≪ 先例 212–442 ⇒ min(n,156) 结构性低位，183 面 ≤ 500 红线内）', () => {
+    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(36); // T014.10 栀子 36 例（35→36——shrub 第十例：观花常绿密圆冠小灌木白花疏布 + M8 小档第三例观花；簇位人口 ≥ 156〔slot-0 保留簇 312〕⇒ 标准 487 面行非例外——T014.9 紫荆 35 例同判）
     /** nandina 单行面数例外（T014.4——cane 疏朗丛簇位人口结构性低位：slot-0 保留簇 37
      *  〔144 簇位 × 簇级互杀——两轮校准后快照〕vs euonymus 442 / pittosporum 212 /
      *  viburnum 250 ⇒ canopy min(n, 156) = 37 全双卡 = 74 卡 148 面 + 干柱 35 = 183
@@ -322,7 +322,7 @@ describe('风相位属性契约', () => {
 // ── 冠形落几何（树种级差异可辨的 domain 级前替：几何级断言冠形参数差异落到输出）──
 
 describe('冠形（树种差异落到 canopy 几何）', () => {
-  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；35 树种形态比两两互异', () => {
+  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持；36 树种形态比两两互异', () => {
     // juniperus（T012.3 Step 3c 实测出带记档）：canopy aspect 3.025 vs Mid 3.236 差
     // 0.2106 > 0.2——窄冠（狭圆柱 crownWidthRatio 0.28 → 2.5m 级冠宽 / 簇场包络半径
     // ≈1.29m）上 proxy 固定绝对余量（CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀）
@@ -376,9 +376,9 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
       }
     }
     expect(qualifying, '应有 Mid 形态比差 ≥0.2 的树种对（断言面非空）').toBeGreaterThanOrEqual(6);
-    // 35 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T014.1 euonymus 圆丘
+    // 36 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T014.1 euonymus 圆丘
     // aspect ≈0.99——族内最扁端〔全冠贴地密生 vs 乔木塔状/卵圆谱〕，与既有 26 值分立）
-    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '35 树种 canopy 形态比应两两互异').toBe(35);
+    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '36 树种 canopy 形态比应两两互异').toBe(36);
   }, 600000);
 });
 

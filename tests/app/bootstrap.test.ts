@@ -423,7 +423,8 @@ describe('registerAssets', () => {
     // T014.6 月季（灌木族第六成员——shrub 第六例）同字典序插入 shrub_pittosporum < shrub_rosa < shrub_viburnum；
     // T014.7 杜鹃（灌木族第七成员——shrub 第七例）同字典序插入 shrub_rhododendron 在 shrub_pittosporum 后；
     // T014.8 山茶（灌木族第八成员——shrub 第八例）按字典序插入 seedstack < shrub_camellia < shrub_euonymus（c < e 灌木段首位）；
-    // T014.9 紫荆（灌木族第九成员——shrub 第九例）按字典序插入 shrub_camellia < shrub_cercis < shrub_euonymus（c-e < e-u 灌木段第二位）
+    // T014.9 紫荆（灌木族第九成员——shrub 第九例）按字典序插入 shrub_camellia < shrub_cercis < shrub_euonymus（c-e < e-u 灌木段第二位）；
+    // T014.10 栀子（灌木族第十成员——shrub 第十例）按字典序插入 shrub_euonymus < shrub_gardenia < shrub_hibiscus（e-u < g-a < h-i 灌木段第三位）
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -440,6 +441,7 @@ describe('registerAssets', () => {
       'asset_shrub_camellia', // T014.8 山茶（灌木族第八成员——shrub family 第八例·taxonomy 7→8：族内观花子域第四例〔卡序惯例纯消费第二例〕+ 山茶科灌木首例〔第八科〕+ 冬春花轴首例〔花期轴第四式〕+ 常绿朵级大花首例·族内最大花档〔6–10cm 真比例上端〕+ 贴枝近无梗挂点第三式 + 单瓣 6(±1) 瓣定档〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_cercis', // T014.9 紫荆（灌木族第九成员——shrub family 第九例·taxonomy 8→9：族内观花子域第五例〔卡序惯例纯消费第三例〕+ 豆科灌木首例〔第九科〕+ 早春花轴首例〔花期轴第五式〕+ 干生花挂点首例〔挂点第五式〕+ 先花后叶时序首例〔减载型双卡 default 裸枝满花 ∥ foliage 无花 presetSplitsGeometry〕+ 心形全缘近圆叶轮廓 + 族内最小花档束级统计卡）
       'asset_shrub_euonymus', // T014.1 冬青卫矛（灌木族首成员——shrub family 首例·taxonomy 0→1 首消费者：多干丛生 + 近地面密生 + 修剪双形消费语义〔default 自然圆丛 ∥ clipped 修剪几何球 presetSplitsGeometry〕+ aurea/albo 材质级变体卡）
+      'asset_shrub_gardenia', // T014.10 栀子（灌木族第十成员——shrub family 第十例·taxonomy 9→10：族内观花子域第六例〔卡序惯例第六例——常绿花叶同放〕+ 茜草科灌木首例〔第十科〕+ 观花子域白花首例 + 初夏花轴首例〔花期轴第六式 5–7 月〕+ 观花侧白→乳黄转色首例〔花卡人口层时序场〕+ 枝顶单生挂点首例〔挂点第六式·朵人恒 1〕+ 高脚碟 6 裂旋转花型新语言 + 对列卡第三例〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry——置换守恒型〕）
       'asset_shrub_hibiscus', // T014.5 木槿（灌木族第五成员——shrub family 第五例·taxonomy 4→5：族内观花子域首例〔朵级腋生花卡 5–8cm 真比例直绘〕+ 落叶灌木首例 + 夏花轴灌木首例 + 菱形 3 裂新叶形〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_nandina', // T014.4 南天竹（灌木族第四成员——shrub family 第四例·taxonomy 3→4：cane 型直立窄幅丛生 + 复叶整叶卡族内首例 + autumn 红叶红果同窗卡〔presetSplitsGeometry〕+ 果卡线开线首例〔红果 Showy 经冬不落〕）
       'asset_shrub_pittosporum', // T014.2 海桐（灌木族第二成员——shrub family 第二例·taxonomy 1→2：多干丛生 + 灌木族首例观花常绿灌木〔blossom 花位置换 presetSplitsGeometry〕+ variegata 银边材质级变体卡）
