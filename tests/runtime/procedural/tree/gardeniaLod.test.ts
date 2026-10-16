@@ -288,6 +288,47 @@ describe('Low 壳卡（双卡分源壳模式——两卡同隔簇对列叶壳 st
     }
     expect(badZero, 'default Low 皮组 aLeafRand/aBend 应恒 0').toBe(0);
   }, 60000);
+
+  it('Low 花面壳卡三角形绕向与法线一致：花壳两三角 winding·normal = +1（014.10 修复轮回归锁——High 烘焙花卡同 placement 派生源同判：发射序几何法线 = 属性法线 axis；活体探针绕向反转结论的 Low 侧镜像）+ 叶壳（emitShellCardCentered）对照同判全 +1', () => {
+    const r = buildSlot(0, 'low', 'default');
+    const pos = r.geometry.getAttribute('position');
+    const nrm = r.geometry.getAttribute('normal');
+    const uv = r.geometry.getAttribute('uv');
+    const card = r.geometry.groups[1]!;
+    let flowerShells = 0;
+    let flowerBad = 0;
+    let leafBad = 0;
+    for (let base = card.start; base < card.start + card.count; base += 6) {
+      const isFlowerShell = uv.array[base * 2 + 1]! >= 3.0; // 花壳 = 花域 v ∈ [3.0, 5.95]
+      if (isFlowerShell) flowerShells++;
+      // 两三角 (r0,r1,t1) = (0,1,2) / (r0,t1,t0) = (3,4,5)：发射序边叉积应与属性法线同向
+      for (const [a, b, c] of [[0, 1, 2], [3, 4, 5]] as const) {
+        const ax = pos.array[(base + a) * 3]!;
+        const ay = pos.array[(base + a) * 3 + 1]!;
+        const az = pos.array[(base + a) * 3 + 2]!;
+        const e1x = pos.array[(base + b) * 3]! - ax;
+        const e1y = pos.array[(base + b) * 3 + 1]! - ay;
+        const e1z = pos.array[(base + b) * 3 + 2]! - az;
+        const e2x = pos.array[(base + c) * 3]! - ax;
+        const e2y = pos.array[(base + c) * 3 + 1]! - ay;
+        const e2z = pos.array[(base + c) * 3 + 2]! - az;
+        const wx = e1y * e2z - e1z * e2y;
+        const wy = e1z * e2x - e1x * e2z;
+        const wz = e1x * e2y - e1y * e2x;
+        const len = Math.hypot(wx, wy, wz) || 1;
+        const dot =
+          (wx * nrm.array[(base + a) * 3]! + wy * nrm.array[(base + a) * 3 + 1]! + wz * nrm.array[(base + a) * 3 + 2]!) / len;
+        if (dot <= 0.99) {
+          if (isFlowerShell) flowerBad++;
+          else leafBad++;
+        }
+      }
+    }
+    expect(flowerShells, 'Low 花壳块计数应 = stats.flowerCards（v ≥ 3.0 域判据）').toBe(r.stats.flowerCards);
+    expect(flowerShells, '断言面非空防伪（slot-0 Low 花壳实测 9）').toBeGreaterThan(0);
+    expect(flowerBad, 'Low 花面壳卡两三角 winding·normal 应恒 +1（绕向与法线一致——014.10 绕向反转缺陷的 Low 侧回归锁）').toBe(0);
+    expect(leafBad, 'Low 叶壳对照同判应全 +1（emitShellCardCentered 法线 w×UP 与发射序一致——校准位）').toBe(0);
+  }, 60000);
 });
 
 describe('Mid/Low 确定性（同 seed 同档同卡源逐位复现）', () => {

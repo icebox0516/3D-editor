@@ -1,0 +1,50 @@
+{
+  "tool": "T014.10 复验轮 2（2026-10-16 下午）纯像素复验记录——修复链两轮后（材质四守卫 + terminalFlowerOf 右手基）",
+  "verdict": "FAIL：缺陷未修复。修复 2（花卡绕向）已确认编译进活体（winding·normal = +1 ×8/8，修复前 −1 ×4/4）且清场干净（产品 cache key gardenia:canopy+dither 无探针残留），但白瓣仍冷灰蓝、warmWhite 支未恢复——直射日光对花卡片元的贡献仍为零，且该零贡献与绕向无关（花色跨修复逐位不变）、与阴影链无关（castShadow 关断仲裁仍冷）。",
+  "frames": {
+    "四机位重拍": "14:35–14:36 覆盖写 README 帧清单原位（M8 组 empty/baseline/baseline-foliage + 3m 组 + 2m 组 + 顶视组）；冻结相位跨重挂载可复现（复现帧 vs near-2m.png 逐位 diff=0）",
+    "canary": "tools/canary-recapture.json——主视口 canvas 1292×712（最大 canvas）✓ 小地图 200×140 / 轴指示器 88×88 分离识别",
+    "console": "console-dump-recapture.txt + errors-dump-recapture.txt 均 0 字节（五段转台 GLSL 冒烟 + 影 pass 深度链覆盖）；已复制覆盖 console-dump-final.txt / errors-dump-final.txt——本轮零注入零自误报（上轮 -final 的 a1keep v1 自误报错清除）"
+  },
+  "coverage_reads": {
+    "净白差（default−foliage 白轴）": {
+      "M8": "79−67 = 12px（复验轮 1：5px；原始轮：3px）",
+      "3m": "494−453 = 41px（复验轮 1：19px；原始轮：6px）",
+      "2m": "561−487 = 74px（复验轮 1：1px；原始轮：4px）",
+      "顶视80°": "98−62 = 36px（复验轮 1：19px；原始轮：1px）"
+    },
+    "白均值色相": {
+      "3m default": "(187.2,216.9,211.8)——仍青相 bl−r 24.6（复验轮 1 (184,215,210)；暖白锚 #f6f3ea r−bl +12）",
+      "2m default": "(187.7,219.0,214.2) bl−r 26.5",
+      "M8 default": "(215.9,218.4,206.7)——地面高光底带主导（行带护栏内），非花人口"
+    },
+    "绿支守恒（信息读数）": "M8 default 52.8% ∥ foliage 53.0%（≈53% 基线）✓；greenMean g−r 42.3/42.4 同锚方向"
+  },
+  "cardsdiff_reads": {
+    "M8": "diff 944 / warm 0 / cool 530 / green 325 / other 89（复验轮 1：902/0/519/302/81）",
+    "3m": "diff 1828 / warm 7 / cool 789 / green 851 / other 181（复验轮 1：1905/0/840/860/205）",
+    "2m": "diff 2648 / warm 11 / cool 772 / green 997 / other 868（复验轮 1：2686/3/770/981/932）",
+    "顶视": "diff 4318 / warm 6 / cool 2050 / green 1480 / other 782（复验轮 1：4251/2/2100/1412/737）",
+    "结论": "warmWhite 支 0–11px 未恢复；花位置置换带总量三轮同构（902→944 / 1905→1828 / 2686→2648 / 4251→4318）——双卡 1:1 置换守恒未破（修复 2 理论零视觉差于叶幕成立）"
+  },
+  "fix2_liveness": {
+    "绕向活体直读": "花卡三角 winding·normal = +1 ×8/8（修复前复验轮 1 实测 −1 ×4/4）；对列叶卡 +0.866×8（叶面弯垂法线逐顶点异号，符号正 = 右手）——修复 2 已编译进活体几何",
+    "材质四守卫": "本会话源码在位（git diff 在档）；复验轮 1 已证活体 HLSL 编译含四守卫且零 X4008"
+  },
+  "adjudications": {
+    "投影采样（2m 帧）": "14 花卡中心投影（rPx 13–31）逐盘采样（合计 ~17k px）：warm = 0；正对相机卡（facing +0.11~+0.37）盘面呈纯天空色 (196-207,246-251,252-255)——卡面 SDF 外区域透空；背对卡呈冷白+绿混合 (195,210,217) 类",
+    "hug 正对（真 18cm，minDistance 临时降 0.05）": {
+      "协议勘误": "历轮 hug.js 直接 cam.position.set + controls.update()——OrbitControls minDistance=2.0 把 0.18m 半径钳回 2.0m（沿法线方向不变）。复验轮 1 的「18cm 贴脸」帧实为 2.0m 正法线视角（结论冷灰蓝不受影响，距离标签勘误）；本轮临时降 minDistance 后相机稳定保持 (0.69,1.08,0)/(−0.43,1.25,0.59) 拍得真 18cm 帧，拍后恢复 minDistance=2",
+      "卡14（N·L=0.91 全场最强日照位，JS 移植判开朵 cov 45.8%）": "中心 60×60：warm 0 / cool 104 mean(151,173,177) / green 1321 / sky 1193——盘面呈绿主导团块 + 透空（蕾相或萼绿罩主导，白端仍冷）",
+      "卡2（N·L=0.74，JS 移植判开朵 cov 70.8%——开朵主证）": "500×500 中心：warm 0 / cool 5211 mean(150,176,177) / green 56095 / sky 175335——开朵冠 limb 冷灰蓝 (150,176,177)，非暖白 (246,243,234)；白系像素行分布 y290-777 峰行仅 45px（薄散非整盘）",
+      "同协议跨修复对照": "上轮 hug 帧（修复 2 前）中心 60×60 coolMean (195,210,233) vs 本轮 (196,211,233)——花色跨绕向修复逐位不变 ⇒ 冷相与绕向/光照法线翻转无关"
+    },
+    "castShadow 关断仲裁": "同卡同机位 castShadow=false 拍帧：卡区仍冷 (205,219,240)、warm 0——冷相非阴影链所致（拍后已恢复 castShadow=true）"
+  },
+  "root_cause_status": "复验轮 1 定位的绕向根因（winding·normal=−1）为真实几何缺陷但非冷相主因：修复后花色不变。直射日光对花卡（疑为 canopy 全卡）片元的贡献为零——上轮 a1keep（α=1 强制保色路）花瓣冷白 (188,208,222) 亦证色路暖锚正确而光照端直射缺失；叶卡「受光」外观可由蓝天 IBL 环境单独解释（绿锚 × 冷环境仍绿）。修复方向（供下轮）：排查 canopy 材质直射光响应链（lights_fragment_begin 消费的法线/几何链在注入后的实效、或花域/卡域对直射项的系统性置零），勿再停留在绕向/阴影/SDF 层。",
+  "hypothesis_for_fix_round": "canopy 网格整体（叶+花）或均未收到直射光贡献：白瓣 albedo 暖白 × 仅蓝天 IBL ⇒ 冷灰蓝；叶 albedo 绿 × 冷环境 ⇒ 仍绿（缺陷被掩盖）。可由「关 __envProbe 仅留 DirectionalLight」或「读 canopy 材质编译产物 lights_fragment_begin 段」一步仲裁。",
+  "artifacts": {
+    "帧": "probe-hug-card14-18cm.png + probe-hug-card2-18cm.png（真 18cm 开朵仲裁主帧）+ probe-hug-noshadow.png（阴影仲裁）+ probe-hug-foliage-recapture2.png（同位叶对照）+ probe-hug-flower-recapture2.png（2.0m 钳位正法线帧——勘误标记）",
+    "读数": "本文件 + coverage-*.json / cardsdiff-*.json（覆盖写）+ canary-recapture.json + console·errors-dump-recapture.txt / -final.txt（0 字节）"
+  }
+}

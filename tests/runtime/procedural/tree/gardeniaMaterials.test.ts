@@ -159,7 +159,7 @@ function gardeniaLeafAlphaJS(r: number, u: number, v: number): {
  * 朵级高脚碟花卡场 JS 镜像（与 GARD_FLOWER_ALPHA 位点阵后段逐式对应——folded
  * 帧直接求值：x/y = 朵内坐标〔s 单位，ASP 折算后〕；hm = 位点 hash）。
  */
-function gardeniaFlowerFieldJS(hm: number, x: number, y: number, opts?: { budOn?: number }): {
+function gardeniaFlowerFieldJS(hm: number, x: number, y: number, opts?: { budOn?: number; c6Override?: number }): {
   d: number; rb: number; pet: number; rad: number; kf: number; c6: number; twist: number;
   sti: number; cyxMask: number; alpha: number; budR: number;
 } {
@@ -179,11 +179,13 @@ function gardeniaFlowerFieldJS(hm: number, x: number, y: number, opts?: { budOn?
   const z3y = z2x * zy + z2y * zx;
   const re6 = z3x * z3x - z3y * z3y;
   const r2 = Math.max(x * x + y * y, 1e-6);
-  const c6 = re6 / (r2 * r2 * r2);
-  const pet = 0.5 + 0.5 * c6;
+  const r6 = r2 * r2 * r2; // |z|⁶ 单名暂存（014.10 修复轮——除式单一化）
+  const c6Raw = opts?.c6Override !== undefined ? opts.c6Override : re6 / r6;
+  const c6 = clamp(c6Raw, -1, 1); // cos6θ 显式界（014.10 修复轮——数学不变量显式化）
+  const pet = clamp(0.5 + 0.5 * c6, 0, 1); // 六瓣波显式界 [0,1]（pow 入参域 total 化）
   const kf = 0.10 + 0.04 * fract(hm * 8.53);
-  const rad = rb * (kf + (0.94 - kf) * Math.pow(Math.max(pet, 0), 0.72));
-  const rr = d / rb;
+  const rad = rb * (kf + (0.94 - kf) * Math.pow(pet, 0.72));
+  const rr = d / Math.max(rb, 0.0001);
   const sti = (1 - smoothstepJS(0.05, 0.09, rr)) * (1 - budOn);
   const valley = 1 - smoothstepJS(0.30, 0.62, pet);
   const cyxR = rb * (1.12 + 0.18 * fract(hm * 3.29));
@@ -565,6 +567,10 @@ describe('朵级高脚碟花卡 SDF——cos6θ 第三消费者 + convolute 径�
     expect(alpha).not.toContain('gardFZ5');
     expect(alpha).not.toContain('gardFRe5'); // 禁 z⁵ 错链命名位
     expect(alpha).toContain('gardFTw = gardFRot + 0.50 * gardFD / max(gardFRb, 0.0001);'); // convolute 扭转
+    expect(alpha).toContain('float gardFR6 = gardFR2 * gardFR2 * gardFR2;'); // |z|⁶ 单名暂存（014.10 修复轮——除式单一化：Re(z⁶)/(r²)³ 复合除式是 X4008 折叠除零的落点）
+    expect(alpha).toContain('gardFC6 = clamp(gardFRe6 / gardFR6, -1.0, 1.0);'); // cos6θ 显式界 [-1,1]（014.10 修复轮——IEEE 外求值路径越界防御）
+    expect(alpha).toContain('gardFPet = clamp(0.5 + 0.5 * gardFC6, 0.0, 1.0);'); // 六瓣波显式界 [0,1]（014.10 修复轮——**pow 入参域 total 化的根**：pet<0 时 pow 未定义 → NaN → D3D clamp(NaN)=0 整卡塌零）
+    expect(alpha).toContain('gardFRr = gardFD / max(gardFRb, 0.0001);'); // 裸径向下限守卫（014.10 修复轮——全链 total 化同类收口）
     expect(alpha).toContain('gardFKf = 0.10 + 0.04 * fract(gardFSi.z * 8.53);'); // 管基深谷 0.10–0.14
     expect(alpha).toContain('pow(gardFPet, 0.72)'); // 狭长倒卵瓣
     expect(alpha).toContain('gardFRb = 0.44 + 0.04 * fract(gardFSi.z * 6.11);'); // 朵半径带
@@ -746,6 +752,45 @@ describe('朵级高脚碟花卡 SDF——cos6θ 第三消费者 + convolute 径�
       const frag = assemble(track(createGardeniaCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
       expect(frag).toContain('vec3(1.00, 0.96, 0.88)');
     }
+  });
+
+  it('**014.10 修复轮回归——pet 波 pow 入参域 total 化（求值链域硬化锁，非产品零可见根因——真 GPU 复建实测 orig 健康）**：C6 求值越界（模拟编译器重写/折叠的越界路径）时 pow 输入仍 ∈ [0,1]、alpha 恒有限；界内输入与原数学逐位一致（clamp 恒等）；JS 锚覆盖带 [40%, 55%]（45.9% 均值不动——修复零视觉差）', () => {
+    // ① 越界 totality：c6 强制出界（大幅越界 + ±1/0 端点）→ pet 有界、pow 入参域 total、alpha 有限
+    for (const c6o of [-2.5, -1.5, -1.0000001, -1, 0, 1, 1.0000001, 3.7]) {
+      const f = gardeniaFlowerFieldJS(0.37, 0.18, 0.11, { c6Override: c6o });
+      expect(Number.isFinite(f.pet)).toBe(true);
+      expect(f.pet).toBeGreaterThanOrEqual(0); // pow 入参下界
+      expect(f.pet).toBeLessThanOrEqual(1); // pow 入参上界
+      expect(Number.isFinite(f.rad)).toBe(true); // pow(·, 0.72) total
+      expect(Number.isFinite(f.alpha)).toBe(true); // alpha 链恒有限（D3D11 clamp(NaN)=0 塌零路径封死）
+    }
+    // ② 界内 clamp 恒等：pet ≡ 0.5+0.5·c6（|c6| ≤ 1 时零差）
+    for (let i = 0; i <= 200; i++) {
+      const c6o = -1 + (2 * i) / 200;
+      const f = gardeniaFlowerFieldJS(0.37, 0.18, 0.11, { c6Override: c6o });
+      expect(f.pet).toBeCloseTo(0.5 + 0.5 * c6o, 12);
+    }
+    // ③ JS 锚覆盖带：位点阵折叠场全域扫描 α≥0.5 覆盖 ≈45.9%（真实链 clamp 恒等下不动——修复零视觉差）
+    let covered = 0;
+    let total = 0;
+    for (let i = 0; i < 200; i++) {
+      const r = fract(Math.sin(i * 12.9898) * 43758.5453);
+      for (let j = 0; j < 40; j++) {
+        for (let k = 0; k < 40; k++) {
+          const sVal = -10 + (20 * j) / 39;
+          const tVal = 3.0 + (2.95 * k) / 39;
+          const a = gardeniaFlowerCoreJS(r, sVal, tVal).alpha;
+          total++;
+          if (a >= 0.5) covered++;
+        }
+      }
+    }
+    const coverage = covered / total;
+    expect(coverage).toBeGreaterThan(0.4); // JS 锚 45.9% 带下沿
+    expect(coverage).toBeLessThan(0.55); // 带上沿（GPU 实测 45.91% 同带）
+    // ④ 守卫存在性：Rr 除法下限在位（柱头 smoothstep 入参 total 化）
+    const alphaFn = flowerAlphaOf(assemble(track(createGardeniaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader);
+    expect(alphaFn).not.toContain('gardFD / gardFRb;'); // 裸除 absence（守卫式在位由结构字面量测试锁）
   });
 });
 

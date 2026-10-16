@@ -596,13 +596,14 @@ float gardFlowerAlpha(vec2 gardFUv, float gardFS, float gardFRand, out float gar
   vec2 gardFZ3 = vec2(gardFZ2.x * gardFZ.x - gardFZ2.y * gardFZ.y, gardFZ2.x * gardFZ.y + gardFZ2.y * gardFZ.x); // z³ = z²·z
   float gardFRe6 = gardFZ3.x * gardFZ3.x - gardFZ3.y * gardFZ3.y; // Re(z⁶) = Re((z³)²)——正确链终点（非 z⁵/z³）
   float gardFR2 = max(dot(gardFBp, gardFBp), 0.000001);
-  float gardFC6 = gardFRe6 / (gardFR2 * gardFR2 * gardFR2); // cos6θ（六瓣角载波——|z|⁶ = (r²)³；朵心 0 除守卫）
-  float gardFPet = 0.5 + 0.5 * gardFC6; // 六瓣波（峰 = 瓣心 / 谷 = 瓣间）
+  float gardFR6 = gardFR2 * gardFR2 * gardFR2; // |z|⁶ = (r²)³ 单名暂存（014.10 修复轮：除式单一化——真 GPU 对照实测〔RTX 2080 Ti / ANGLE D3D11：minimal 44.4% / 产品程序重建 43.3% 原始 alpha 健康、X4008 不复现〕——本行与下列显式界为求值链 total 化硬化，界内输入数学零差；产品侧零可见分歧未在本轮静态重建中复现，活体取证归复验轮）
+  float gardFC6 = clamp(gardFRe6 / gardFR6, -1.0, 1.0); // cos6θ 显式界 [-1,1]（014.10 修复轮：越界即下游 pow 未定义域——真 GPU 实测 pow(负底,0.72)→NaN ∧ clamp(NaN,0,1)=0，界硬化封死该路径；界内 |cos6θ|≤1 恒等）
+  float gardFPet = clamp(0.5 + 0.5 * gardFC6, 0.0, 1.0); // 六瓣波显式界 [0,1]（峰 = 瓣心 / 谷 = 瓣间——014.10 修复轮：pow(·,0.72) 入参域 total 化，界内与原式逐位一致〔JS 锚 45.9% 覆盖带不变〕）
   // 合瓣管基深谷环（高脚碟狭圆筒冠管 3–5cm × 4–6mm → 管口 r/Rb ≈ 0.06–0.10——瓣间谷底直达管口的深谷星形端）+ 狭长倒卵瓣（pow0.72——裂片 1.5–4 × 0.6–2.8cm ≈ 2.4 纵比）+ 先端圆钝（无微凹——"obtuse to rounded" FOC，山茶 pow18 微凹 absence）
   float gardFKf = 0.10 + 0.04 * fract(gardFSi.z * 8.53); // 管基深谷环 0.10–0.14（vs 山茶离瓣浅环 0.20–0.25 / 杜鹃合瓣融合环 0.40–0.46——高脚碟狭管口最深谷端）
   float gardFRad = gardFRb * (gardFKf + (0.94 - gardFKf) * pow(gardFPet, 0.72)); // 狭长倒卵瓣场（峰 0.94 Rb 端圆钝——无 pow18 微凹项）
   // 黄柱头微露盘（「花柱粗厚约 4.5cm，柱头纺锤形，伸出」FRPS + fl2 黄柱头微露喉部双问——r/Rb < 0.09 心部黄点位，@2m 花构型帧蕊点可辨档〔裁定 8〕）
-  float gardFRr = gardFD / gardFRb; // 裸径向（Rb 归一——柱头/萼消费）
+  float gardFRr = gardFD / max(gardFRb, 0.0001); // 裸径向（Rb 归一——柱头/萼消费；014.10 修复轮：除法下限守卫——Rb 结构性 ≥0.44，守卫为全求值链 total 化的同类收口）
   gardFSti = (1.0 - smoothstep(0.05, 0.09, gardFRr)) * gardFSi.w * (1.0 - gardFBudOn); // 柱头盘（心部黄点——High only 近景位）
   gardFRdl = mix(0.5, clamp(gardFD / max(gardFRad, 0.0001), 0.0, 1.0), gardFSi.w); // 朵内径向 0→1（0 = 朵心 → 1 = 瓣缘——蜡质缘亮带消费；结构外 0.5 中性）
   // 白→乳黄转色人口层时序场（pittosporum age 场机制移植到朵级卡——白主谱 ≈70% 限幅 + 乳黄端 ≈30% 少数 + 深Cream端 ≈5%；卡上位新花白端弱富集项沿机制；不走单卡瓣内梯度——裁定 1：朵内转色无照片承重）

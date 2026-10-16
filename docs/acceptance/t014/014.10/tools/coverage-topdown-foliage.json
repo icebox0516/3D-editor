@@ -1,0 +1,201 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 59945,
+    "shadowBgExcluded": 87657,
+    "bbox": {
+      "minX": 704,
+      "minY": 208,
+      "maxX": 1186,
+      "maxY": 1073
+    },
+    "selfBoxPct": 14.3
+  },
+  "whiteAxisPct": 0.1,
+  "whiteAxisPx": 62,
+  "greenPct": 82.3,
+  "greenPx": 49334,
+  "branchPct": 17.6,
+  "greenMean": {
+    "rgb": [
+      71.5,
+      113.6,
+      86.3
+    ],
+    "gMinusR": 42.2,
+    "luma": 97.9
+  },
+  "whiteMean": {
+    "rgb": [
+      224.3,
+      221.9,
+      207.2
+    ],
+    "spread": 17.1,
+    "luma": 217.8
+  },
+  "bandProfile": [
+    {
+      "rows": "180-239",
+      "diff": 1615,
+      "greenPct": 89,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 11
+    },
+    {
+      "rows": "240-299",
+      "diff": 8112,
+      "greenPct": 86,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 14
+    },
+    {
+      "rows": "300-359",
+      "diff": 6277,
+      "greenPct": 83,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 17
+    },
+    {
+      "rows": "360-419",
+      "diff": 13620,
+      "greenPct": 84,
+      "whitePct": 0,
+      "whitePx": 1,
+      "otherPct": 16
+    },
+    {
+      "rows": "420-479",
+      "diff": 12856,
+      "greenPct": 80,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 20
+    },
+    {
+      "rows": "480-539",
+      "diff": 12420,
+      "greenPct": 86,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 14
+    },
+    {
+      "rows": "540-599",
+      "diff": 4038,
+      "greenPct": 83,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 17
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 1007,
+      "greenPct": 5,
+      "whitePct": 6,
+      "whitePx": 61,
+      "otherPct": 88
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#41723a",
+      "rgb": [
+        65,
+        114,
+        58
+      ],
+      "gMinusR": 49
+    },
+    "flowerWhite": {
+      "hex": "#f6f3ea",
+      "rgb": [
+        246,
+        243,
+        234
+      ],
+      "mean": 241,
+      "spread": 12
+    },
+    "flowerCream": {
+      "hex": "#e8d6a0",
+      "rgb": [
+        232,
+        214,
+        160
+      ],
+      "mean": 202,
+      "spread": 72
+    },
+    "bud": {
+      "hex": "#ecebe0",
+      "rgb": [
+        236,
+        235,
+        224
+      ],
+      "mean": 231.7,
+      "spread": 12
+    },
+    "calyx": {
+      "hex": "#3a5a33",
+      "rgb": [
+        58,
+        90,
+        51
+      ],
+      "gMinusR": 32
+    },
+    "stigma": {
+      "hex": "#d9b23f",
+      "rgb": [
+        217,
+        178,
+        63
+      ],
+      "mean": 152.7,
+      "spread": 154
+    },
+    "crownBlossom": {
+      "hex": "#74925e",
+      "rgb": [
+        116,
+        146,
+        94
+      ],
+      "gMinusR": 30
+    },
+    "crownFoliage": {
+      "hex": "#5c7f4b",
+      "rgb": [
+        92,
+        127,
+        75
+      ],
+      "gMinusR": 35
+    },
+    "twig": {
+      "hex": "#4d6e46",
+      "rgb": [
+        77,
+        110,
+        70
+      ],
+      "gMinusR": 33
+    },
+    "oldStem": {
+      "hex": "#7e7b74",
+      "rgb": [
+        126,
+        123,
+        116
+      ],
+      "mean": 121.7
+    }
+  },
+  "bands": null
+}

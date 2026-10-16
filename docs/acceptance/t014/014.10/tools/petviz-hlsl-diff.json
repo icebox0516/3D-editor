@@ -1,0 +1,33 @@
+{
+ "tool": "Phase A2 活体 HLSL 捕获（WEBGL_debug_shaders.getTranslatedShaderSource，compileShader 钩子于重挂载编译）",
+ "live": "tools/hlsl-live-fixed.txt（活体产品花程序 surface High default——i=7 40719B frag）",
+ "orig": "tools/hlsl-orig-product.txt（修复前产品程序基线）",
+ "guardPoints": [
+  {
+   "name": "R6 单名暂存",
+   "orig": "float _gardFR23170 = max(dot(_gardFBp3157, _gardFBp3157), 9.99999997e-07);",
+   "live": "float _gardFR63168 = ((_gardFR23167 * _gardFR23167) * _gardFR23167);"
+  },
+  {
+   "name": "c6 显式界",
+   "orig": "float _gardFC63171 = (_gardFRe63169 / ((_gardFR23170 * _gardFR23170) * _gardFR23170));",
+   "live": "float _gardFC63169 = clamp((_gardFRe63166 / _gardFR63168), -1.0, 1.0);"
+  },
+  {
+   "name": "pet 显式界",
+   "orig": "float _gardFPet3172 = (0.5 + (0.5 * _gardFC63171));",
+   "live": "float _gardFPet3170 = clamp((0.5 + (0.5 * _gardFC63169)), 0.0, 1.0);"
+  },
+  {
+   "name": "Rr 除法下限",
+   "orig": "float _gardFRr3175 = (_gardFD3158 / _gardFRb3159);",
+   "live": "float _gardFRr3173 = (_gardFD3155 / max(_gardFRb3156, 9.99999975e-05));"
+  },
+  {
+   "name": "pow 算子（未动）",
+   "orig": "float _gardFRad3174 = (_gardFRb3159 * (_gardFKf3173 + ((0.939999998 - _gardFKf3173) * pow(_gardFPet3172, 0.720000029))));",
+   "live": "float _gardFRad3172 = (_gardFRb3156 * (_gardFKf3171 + ((0.939999998 - _gardFKf3171) * pow(_gardFPet3170, 0.720000029))));"
+  }
+ ],
+ "conclusion": "活体编译产物 = 修复源逐字转译：四守卫全部在位、pow/位点阵/其余链零改写；无 X4008 类 warning（console 零输出）。修复已进活体渲染管线。"
+}

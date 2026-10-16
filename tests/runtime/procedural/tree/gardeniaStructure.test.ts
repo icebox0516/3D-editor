@@ -506,6 +506,48 @@ describe('枝顶单生花卡结构（挂点第六式断言面——本资产身�
       expect(mid.stats.clusters[ci]!.tip, `Mid 花卡簇 ${ci} 仍应 = 顶位簇`).toBe(true);
     }
   }, 30000);
+
+  it('High 花卡三角形绕向与法线一致：花卡两三角 winding·normal = +1（014.10 修复轮回归锁——terminalFlowerOf 基右手化 w×l = axis：发射序 (r0,r1,t1)/(r0,t1,t0) 几何法线 = 属性法线；活体探针「绕向反转 → 背面恒剔除 → 着色法线取反冷灰蓝」结论的测试侧镜像；对列叶卡同判对照全 +1）', () => {
+    const result = buildTracked(SEED0, GARDENIA_SLOT0_PROFILE, 'default');
+    const pos = result.geometry.getAttribute('position');
+    const nrm = result.geometry.getAttribute('normal');
+    const uv = result.geometry.getAttribute('uv');
+    const card = result.geometry.groups[1]!;
+    let flowerBlocks = 0;
+    let flowerBad = 0;
+    let leafBad = 0;
+    for (let base = card.start; base < card.start + card.count; base += 6) {
+      const isFlower = uv.array[base * 2 + 1]! >= 3.0; // 花域 v ∈ [3.0, 5.95]
+      if (isFlower) flowerBlocks++;
+      // emitCardSpatial 顶点流两三角 (r0,r1,t1) = (0,1,2) / (r0,t1,t0) = (3,4,5)：
+      // 发射序边叉积（几何绕向法线）应与属性法线同向（右手序——叶卡 side×cardDir 同惯例）
+      for (const [a, b, c] of [[0, 1, 2], [3, 4, 5]] as const) {
+        const ax = pos.array[(base + a) * 3]!;
+        const ay = pos.array[(base + a) * 3 + 1]!;
+        const az = pos.array[(base + a) * 3 + 2]!;
+        const e1x = pos.array[(base + b) * 3]! - ax;
+        const e1y = pos.array[(base + b) * 3 + 1]! - ay;
+        const e1z = pos.array[(base + b) * 3 + 2]! - az;
+        const e2x = pos.array[(base + c) * 3]! - ax;
+        const e2y = pos.array[(base + c) * 3 + 1]! - ay;
+        const e2z = pos.array[(base + c) * 3 + 2]! - az;
+        const wx = e1y * e2z - e1z * e2y;
+        const wy = e1z * e2x - e1x * e2z;
+        const wz = e1x * e2y - e1y * e2x;
+        const len = Math.hypot(wx, wy, wz) || 1;
+        const dot =
+          (wx * nrm.array[(base + a) * 3]! + wy * nrm.array[(base + a) * 3 + 1]! + wz * nrm.array[(base + a) * 3 + 2]!) / len;
+        if (dot <= 0.99) {
+          if (isFlower) flowerBad++;
+          else leafBad++;
+        }
+      }
+    }
+    expect(flowerBlocks, '花卡块计数应 = stats.flowerCards（v ≥ 3.0 域判据）').toBe(result.stats.flowerCards);
+    expect(flowerBlocks, '断言面非空防伪（slot-0 = 14 花）').toBeGreaterThan(0);
+    expect(flowerBad, 'High 花卡两三角 winding·normal 应恒 +1（绕向与法线一致——014.10 绕向反转缺陷的回归锁）').toBe(0);
+    expect(leafBad, '对列叶卡同判应全 +1（对照组——发射序与法线右手序惯例的校准位）').toBe(0);
+  }, 30000);
 });
 
 describe('对列卡组织（euonymus 同语言第三成员——decussate 对生对 + 顶位 j8 单叶；等 r̂ 相邻对 = 对生对口径 + 贴地平移自标定——euonymus/viburnum 测试同法）', () => {

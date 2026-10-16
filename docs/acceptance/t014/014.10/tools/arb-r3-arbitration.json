@@ -1,0 +1,35 @@
+{
+  "tool": "T014.10 修复轮 3（park-shader-agent，2026-10-16）env-off 范围仲裁 + 光照链机制定位——结论 B（公共面：canopy 花卡族渲染缺陷，非 gardenia 特有、非直射光链）",
+  "verdict": "PATH B：gardenia 与 camellia 花卡在产品视距下均渲染为『透空幽灵』（花卡像素 99% 读作背景天空族色），缺陷属 canopy 花卡族公共面。复验轮 2 终判『直射日光对花卡贡献系统性为零』被推翻——直射光链经逐因子数值读回证实完全健康；冷灰蓝的真实机制 = 花卡自身有效覆盖率崩塌 → 背景天空（+微弱蓝天 IBL）透过半覆盖/近零覆盖花卡象素成为主导色。白瓣暖锚 × 透空天空读向 = 冷灰蓝；红瓣暖锚 × 透空天空读向 = 淡粉幽灵（camellia 同判）。",
+  "light_chain_verification": {
+    "method": "lightviz/lightviz3 运行时覆写探针（onBeforeCompile 包 orig + opaque_fragment 位直写 + 四后处理 include 置空——petviz 同款零折叠），hug 卡 2（N·L 0.742）与 2m/3m 标准机位",
+    "reads": {
+      "光色": "chain 探针 R = directionalLights[0].color.r/2.4 → 240+/255 ≈ 1.0 ✓（DirectionalLight 白 2.4 上传正确）",
+      "光方向": "G = length(direction) ≈ 0.94–1.0 ✓ 单位向量",
+      "N·L": "B = saturate(dot(geometryNormal, direction)) ≈ 0.94–0.98（卡 2 区域）✓ 修复 2 绕向实效正确",
+      "直射漫射复算": "manual 模式（dotNL·color·BRDF_Lambert(diffuseColor.rgb·(1−metalness))）与 directDiffuse 读回一致 ✓",
+      "阴影": "castShadow 关断仲裁帧与开阴影帧 379,705px 差异（关断生效），花卡区直射读数不变 ⇒ 非阴影链",
+      "camellia 对照": "同构探针同健康（产品 vs 探针差分中花卡 directDiffuse 与公式一致）"
+    },
+    "reverify2_误判机制": "『直射零』读数为线性空间直读 + sRGB 阈值分类伪影：叶 albedo 线性值 (0.05–0.15) 直射后 8bit 均值 <30 被归 black 类；花卡可见象素由背景主导。a1keep『色路暖锚正确』当时读的也是背景混合色。"
+  },
+  "scope_arbitration": {
+    "gardenia_envoff": "hug 卡 2 真位置（几何投影 (1005,473)——lightvizHug 的 (954,422) 为四边形质心 vs 三角形质心 ~51px 偏差）：env-on 产品读暗绿 (48–79,80–110,64–79)（叶体色）；env-off 转暗中性 (13,24,12)/(67,67,64)——非暖白也非纯黑",
+    "gardenia_2m_product": "44,512 花域属性象素（uvraw B=step(3,attrV) 掩膜 + 空场差分）中 44,165（99.2%）冷相 b−r +36~+60，色值带 (129,154,189)→(202,216,238) ≈ 天空族（天空本征 b−r≈+41）——花卡象素 = 天空幽灵",
+    "camellia_3m_product": "50,070 花域属性象素中 49,512（99%）冷相；仅 138 红象素；VLM 目检：红花呈『faint pinkish specks, washed-out semi-transparent』——同构幽灵缺陷",
+    "camellia_prior_误判": "『camellia 渲染正常』先例读数中的整帧红类 (143,93,50)×16k px 实为地面/园路贴面（产品帧与探针帧逐位相同 = 非 canopy 象素），非红花"
+  },
+  "flower_card_pipeline_verification": {
+    "几何": "活体 14 花卡、84 花域顶点、uv 属性 v∈[3,5.95]（JS 直读 + 投影定位双验）✓",
+    "域路由": "uvraw 探针（顶点段直读 uv 属性 + 片元 step(3,·) 编码）：2m 视 44,512 花域象素（canopy 31.3%）、camellia 3m 50,070（42.9%）——花卡确实按花域分支渲染 ✓",
+    "色公式": "编译产物常量 vec3(0.92158,0.89627,0.82279) 暖白 ✓；reflower 末段逐式重算与 map_fragment 位读数一致（无中途覆写）",
+    "const 强制暖白探针": "整 canopy 写字面暖白 → 帧内无异常蓝化象素群 ⇒ 无片元后选择性蓝化通道（天空为 envGroup displaySky 网格非后处理）",
+    "结论": "SDF 数学/绕向/光照/色路四层全部健康；缺陷收敛于『花卡有效渲染覆盖率在产品视距下近零』——可见输出由背景主导"
+  },
+  "remaining_mechanism_candidates": {
+    "A2C_fwidth_距离侵蚀": "alphatest_fragment 的 smoothstep(0.5, 0.5+fwidth(a), a) 对软 SDF 场的远距侵蚀（在档次因读数：hug 满覆盖 24.4% vs 原始 44.9%；M8 净白差 12px 与近全蚀一致）——注：本轮 a1keep 复测因 mount 重建材质探针丢失而无效，未能终证",
+    "site_横向重建错位": "gardFSpread(vTreePos, vCardNrm)（方案 A 平移不变 lattice）与几何实际挂点位错位 ⇒ 卡窗落在 lattice 空位 ⇒ 整卡 α≈0——与 petviz『覆盖 44.8%』自洽（JS 移植用同 spread，锚与 GPU 同错；blob 掩膜循环论证）；fix-2 恰好动过该重建的基系（w/l/vCardNrm）",
+    "两候选均属公共面": "camellia 同构建同消费（花木族花卡契约/同 alphatest+A2C 路径）⇒ 无论何者为本体，修复面超出 gardenia 资产面"
+  },
+  "recommendation": "上收主代理：1) 缺陷重定性为 canopy 花卡族公共缺陷（影响 gardenia/camellia 至少两资产的白花/红花可见性）；2) 下一轮一步仲裁建议：site 重建对齐读数（geometric 挂点位 vs gardFSpread 输出的逐卡对照）先于 A2C 侵蚀实验——两者修复面（几何契约 vs 材质 alpha 策略）不同；3) 复验协议补盲：blob 掩膜 + 平移不变统计 + JS 同源移植锚均无法检测 spread 错位，需几何真位对照；4) 『camellia 正常』先例读数需重审（地面红类污染）。"
+}

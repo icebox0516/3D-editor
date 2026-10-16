@@ -1,0 +1,39 @@
+{
+  "tool": "T014.10 复验轮（2026-10-16）活体取证定位记录——Phase A + Phase B 汇总",
+  "verdict": "FAIL：缺陷未修复（四守卫已编译进活体但数学恒等零视觉差）；根因再定位至花卡三角形绕向反转（winding·normal = −1）→ 光照法线翻转 → 白瓣仅受蓝天 IBL 照明呈冷灰蓝（非暖白）→ 全部白轴检测窗判为天空。SDF α 链活体健康（修复前后皆然）。",
+  "phaseA_live_chain": {
+    "method": "petviz 八模式（siw/d/c6raw/pet/pow/rad/alpha）——运行时覆写式（onBeforeCompile 注入 + 末段直写 gl_FragColor 绕过光照/色调映射/色彩空间/雾/抖动），零字面量折叠；3m/35/8 冻结相位，mask 帧 blob 定位花卡真位（5/14 卡可见——余被叶幕遮挡），571 可读像素，通道完整率 100%",
+    "reads": {
+      "siw": "均值 0.9546（存在位 ~98% ✓）",
+      "d": "均值 0.434（距点心场正常）",
+      "c6raw": "均值 0.5057（原始除式复算无越界——复算值活体域内）",
+      "pet": "逐卡 min=0 max=1.000 med 0.45–0.58（六瓣波全域利用 ✓ 非零非 NaN）；锚（JS float64 移植同卡数据）逐卡 petMean 0.50–0.52 吻合",
+      "pow": "均值 0.571（pow(·,0.72) 活体健康——pet 0.5 → 0.605 理论吻合）",
+      "rad": "均值 0.5421×0.5=0.271 ≈ rb·(kf+(0.94−kf)·0.571)=0.27 理论值 ✓（pow 端到端）",
+      "alpha": "覆盖（≥0.5）44.8% ≈ JS 锚 45.9% 带 [40,55] ✓（逐卡 0.29–0.56 vs 锚 0.27–0.57）"
+    },
+    "conclusion": "活体求值链全环健康：pow 链无 NaN 无塌零；分歧不在 SDF 层"
+  },
+  "phaseA_hlsl": "见 petviz-hlsl-diff.json——活体产品程序（tools/hlsl-live-fixed.txt，40719B frag）四守卫全部在位（R6 单名/c6 clamp/pet clamp/Rr max 下限）、pow 与位点阵零改写、无 X4008；vs 修复前基线（tools/hlsl-orig-product.txt）差异恰为四守卫位",
+  "phaseB_pixels": {
+    "净白差（default−foliage 白轴）": { "M8": "5px（上轮 3px）", "3m": "19px（上轮 6px；白均值 (184,215,210)=天空青相）", "2m": "1px（上轮 4px）", "顶视80°": "19px（上轮 1px）" },
+    "卡间差分花位着色": { "M8": "diff 902 / warm 0 / cool 519 / green 302", "3m": "diff 1905 / warm 0 / cool 840 / green 860", "2m": "diff 2686 / warm 3 / cool 770 / green 981", "顶视": "diff 4251 / warm 2 / cool 2100 / green 1412" },
+    "结论": "与上轮读数同构——warmWhite 0–3px，白花信号未恢复"
+  },
+  "downstream_localization": {
+    "a1keep（仅强制 α=1 保真色路+全下游链）": "花卡位 2412px 差分：冷白 916 + 绿 1178 + 暖 4——花瓣渲染为冷灰蓝（样本 (188,208,222)/(122,145,145)/(153,209,225)），非暖白 (246,243,234)",
+    "a2coff（αToCoverage 关断）": "warm 0——排除 A2C 关断即恢复的可能；大 diff 27651 为叶缘硬裁切重分布",
+    "a2cviz（A2C 变换逐字复刻+读回）": "花卡真位：变换后 α≥0.99 占 24.4%（变换前 ≥0.5 占 44.9%）——fwidth 平滑侵蚀约半数覆盖（fw≥1 占 19%）为次因；满覆盖位产品帧与 a1keep 逐位同色（花瓣在产品帧确实在渲染）",
+    "same-phase 协议": "产品A−B−C 双帧 diff=0（冻结相位跨探针恒定）；满覆盖花瓣位产品帧 ≡ a1keep 参考帧（样本逐位同：(122,145,145)/(188,208,222)）",
+    "18cm 贴脸（正对法线 N·L=0.81 日照面）": "中心 60×60：warm 0 / cool 315 / green 2490——受光面仍冷灰蓝 ⇒ 非机位/背光解释",
+    "绕向检测（活体几何直读）": { "花卡三角": "winding·normal = −1 ×4/4（反转——几何前面=法线反侧）", "对列叶卡三角": "winding·normal = +1 ×4/4（正确）" },
+    "光照读数": "day 预设：单一 DirectionalLight 白 2.4（方向 (80,120,60) 高角度）+ 环境为 __envProbe 天空 IBL（蓝天）——法线翻转后 N·L<0 ⇒ 白瓣仅受蓝天 IBL ⇒ 冷灰蓝；萼/蕾绿锚在任意光下仍绿（上轮 34% 绿与 18cm 绿团块解释闭合）"
+  },
+  "root_cause": "花卡四边形三角形绕向与法线属性反转（叶卡正确——花卡发射路径特有）。three.js 以绕向定 gl_FrontFacing，从法线侧观察恒为背面 → 着色法线取反（指向丛内）→ 直射日光 N·L<0 零贡献 → 白瓣仅剩蓝天 IBL 冷灰蓝，白轴/暖白全检测窗失效（与「透空天空」混淆）。四守卫修复（c6/pet clamp + R6 单名 + Rr 下限）对该缺陷数学恒等——活体编译在位但零视觉差（复验轮逐位证实）。",
+  "fix_verdict": "四守卫确认为无害硬化（界内恒等、JS 锚覆盖带不动、活体零 X4008）——可保留为求值链 total 化；但不治本缺陷。修复方向（供 park-shader-agent 回炉）：花卡三角绕向翻转（几何发射侧）或花域双面光照修正；次因（可选跟进）：A2C fwidth 对小卡覆盖的侵蚀（M8 档放大）。",
+  "artifacts": {
+    "载荷": "flower-probes/petviz.js + hlsl-capture.js + a2coff.js + a1keep.js + a2cviz.js + same-phase.js（v2）",
+    "读数": "petviz-read.json + petviz-hlsl-diff.json + 本文件 + coverage-*.json（复验覆盖）+ cardsdiff-*.json（复验+定位）+ canary-recapture.json + console/errors-dump-recapture.txt（0 字节）+ console-dump-final.txt（仅含本会话取证工具自误 a1keep v1 报错——非资产代码）",
+    "帧": "probe-petviz-{mask,siw,d,c6raw,pet,pow,rad,alpha}.png + probe-a2coff/a1keep/a2cviz.png + sp-{product-a,product-b,product-c,a1keep,a2cviz}.png + probe-hug-flower-recapture.png + 四机位复验帧组（覆盖写）"
+  }
+}

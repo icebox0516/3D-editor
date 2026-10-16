@@ -2,8 +2,8 @@
   "frame": "1920x1080",
   "mode": "default",
   "diffMask": {
-    "materialPixels": 38608,
-    "shadowBgExcluded": 25309,
+    "materialPixels": 38624,
+    "shadowBgExcluded": 25247,
     "bbox": {
       "minX": 750,
       "minY": 252,
@@ -12,85 +12,85 @@
     },
     "selfBoxPct": 12.1
   },
-  "whiteAxisPct": 1.2,
-  "whiteAxisPx": 469,
-  "greenPct": 79,
-  "greenPx": 30497,
-  "branchPct": 19.8,
+  "whiteAxisPct": 1.3,
+  "whiteAxisPx": 494,
+  "greenPct": 78.6,
+  "greenPx": 30374,
+  "branchPct": 20.1,
   "greenMean": {
     "rgb": [
-      82.5,
+      82.3,
       127.5,
-      98.4
+      98.3
     ],
     "gMinusR": 45.1,
     "luma": 110.7
   },
   "whiteMean": {
     "rgb": [
-      184.1,
-      216,
-      210.7
+      187.2,
+      216.9,
+      211.8
     ],
-    "spread": 31.9,
-    "luma": 203.6
+    "spread": 29.7,
+    "luma": 205.3
   },
   "bandProfile": [
     {
       "rows": "240-299",
-      "diff": 1832,
-      "greenPct": 84,
+      "diff": 1876,
+      "greenPct": 83,
       "whitePct": 6,
-      "whitePx": 112,
-      "otherPct": 10
+      "whitePx": 114,
+      "otherPct": 11
     },
     {
       "rows": "300-359",
-      "diff": 12471,
+      "diff": 12486,
       "greenPct": 86,
       "whitePct": 2,
-      "whitePx": 289,
-      "otherPct": 12
+      "whitePx": 308,
+      "otherPct": 11
     },
     {
       "rows": "360-419",
-      "diff": 8954,
+      "diff": 8928,
       "greenPct": 81,
       "whitePct": 0,
-      "whitePx": 9,
-      "otherPct": 18
+      "whitePx": 11,
+      "otherPct": 19
     },
     {
       "rows": "420-479",
-      "diff": 5925,
-      "greenPct": 68,
+      "diff": 5913,
+      "greenPct": 69,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 32
+      "otherPct": 31
     },
     {
       "rows": "480-539",
-      "diff": 7200,
-      "greenPct": 83,
+      "diff": 7218,
+      "greenPct": 82,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 17
+      "otherPct": 18
     },
     {
       "rows": "540-599",
-      "diff": 1228,
-      "greenPct": 71,
+      "diff": 1196,
+      "greenPct": 69,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 29
+      "otherPct": 31
     },
     {
       "rows": "1020-1079",
-      "diff": 998,
-      "greenPct": 6,
+      "diff": 1007,
+      "greenPct": 5,
       "whitePct": 6,
-      "whitePx": 59,
-      "otherPct": 89
+      "whitePx": 61,
+      "otherPct": 88
     }
   ],
   "anchors": {

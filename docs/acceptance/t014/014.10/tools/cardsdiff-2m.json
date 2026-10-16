@@ -1,97 +1,113 @@
 {
  "frame": "1920x1080",
- "diffPixels": 2666,
+ "diffPixels": 2648,
  "bboxY": {
-  "minY": 183,
-  "maxY": 650
+  "minY": 173,
+  "maxY": 662
  },
  "split": {
   "warmWhite": {
-   "px": 4,
-   "pct": 0.2,
+   "px": 11,
+   "pct": 0.4,
    "meanRgb": [
-    189.5,
-    195.8,
-    180.3
+    222.7,
+    227.5,
+    207.5
    ]
   },
   "coolWhite": {
-   "px": 824,
-   "pct": 30.9
+   "px": 772,
+   "pct": 29.2
   },
   "green": {
-   "px": 963,
-   "pct": 36.1
+   "px": 997,
+   "pct": 37.7
   },
   "other": {
-   "px": 875,
+   "px": 868,
    "pct": 32.8
   }
  },
  "bandProfile": [
   {
+   "rows": "120-179",
+   "diff": 1,
+   "warm": 0,
+   "cool": 0,
+   "green": 0,
+   "other": 1
+  },
+  {
    "rows": "180-239",
-   "diff": 465,
-   "warm": 2,
-   "cool": 99,
-   "green": 92,
-   "other": 272
+   "diff": 462,
+   "warm": 0,
+   "cool": 93,
+   "green": 119,
+   "other": 250
   },
   {
    "rows": "240-299",
-   "diff": 1099,
-   "warm": 2,
-   "cool": 295,
-   "green": 317,
-   "other": 485
+   "diff": 1151,
+   "warm": 11,
+   "cool": 291,
+   "green": 358,
+   "other": 491
   },
   {
    "rows": "300-359",
-   "diff": 379,
+   "diff": 394,
    "warm": 0,
-   "cool": 114,
-   "green": 215,
-   "other": 50
+   "cool": 110,
+   "green": 250,
+   "other": 34
   },
   {
    "rows": "360-419",
-   "diff": 168,
+   "diff": 143,
    "warm": 0,
-   "cool": 97,
-   "green": 65,
-   "other": 6
-  },
-  {
-   "rows": "420-479",
-   "diff": 155,
-   "warm": 0,
-   "cool": 91,
-   "green": 60,
+   "cool": 73,
+   "green": 66,
    "other": 4
   },
   {
-   "rows": "480-539",
-   "diff": 194,
+   "rows": "420-479",
+   "diff": 122,
    "warm": 0,
-   "cool": 98,
-   "green": 90,
-   "other": 6
+   "cool": 74,
+   "green": 40,
+   "other": 8
+  },
+  {
+   "rows": "480-539",
+   "diff": 169,
+   "warm": 0,
+   "cool": 94,
+   "green": 70,
+   "other": 5
   },
   {
    "rows": "540-599",
-   "diff": 150,
+   "diff": 131,
    "warm": 0,
-   "cool": 25,
-   "green": 100,
-   "other": 25
+   "cool": 28,
+   "green": 74,
+   "other": 29
   },
   {
    "rows": "600-659",
-   "diff": 56,
+   "diff": 74,
    "warm": 0,
-   "cool": 5,
-   "green": 24,
-   "other": 27
+   "cool": 8,
+   "green": 20,
+   "other": 46
+  },
+  {
+   "rows": "660-719",
+   "diff": 1,
+   "warm": 0,
+   "cool": 1,
+   "green": 0,
+   "other": 0
   }
  ]
 }

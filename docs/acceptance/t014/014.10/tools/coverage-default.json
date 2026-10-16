@@ -2,7 +2,7 @@
   "frame": "1920x1080",
   "mode": "default",
   "diffMask": {
-    "materialPixels": 6880,
+    "materialPixels": 6908,
     "shadowBgExcluded": 5806,
     "bbox": {
       "minX": 750,
@@ -12,69 +12,69 @@
     },
     "selfBoxPct": 3.3
   },
-  "whiteAxisPct": 1,
-  "whiteAxisPx": 66,
-  "greenPct": 53,
+  "whiteAxisPct": 1.1,
+  "whiteAxisPx": 79,
+  "greenPct": 52.8,
   "greenPx": 3648,
   "branchPct": 46,
   "greenMean": {
     "rgb": [
-      88.8,
-      131.3,
-      105.7
+      89.6,
+      132,
+      106.6
     ],
-    "gMinusR": 42.5,
-    "luma": 115.7
+    "gMinusR": 42.3,
+    "luma": 116.4
   },
   "whiteMean": {
     "rgb": [
-      221.5,
-      222.7,
-      210.7
+      215.9,
+      218.4,
+      206.7
     ],
-    "spread": 12,
-    "luma": 218.3
+    "spread": 11.7,
+    "luma": 213.7
   },
   "bandProfile": [
     {
       "rows": "300-359",
-      "diff": 59,
-      "greenPct": 75,
+      "diff": 60,
+      "greenPct": 80,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 25
+      "otherPct": 20
     },
     {
       "rows": "360-419",
-      "diff": 3466,
-      "greenPct": 65,
+      "diff": 3487,
+      "greenPct": 64,
       "whitePct": 0,
-      "whitePx": 6,
+      "whitePx": 15,
       "otherPct": 35
     },
     {
       "rows": "420-479",
-      "diff": 2305,
+      "diff": 2299,
       "greenPct": 56,
       "whitePct": 0,
-      "whitePx": 1,
+      "whitePx": 3,
       "otherPct": 44
     },
     {
       "rows": "480-539",
-      "diff": 52,
-      "greenPct": 23,
+      "diff": 55,
+      "greenPct": 15,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 77
+      "otherPct": 85
     },
     {
       "rows": "1020-1079",
-      "diff": 998,
-      "greenPct": 6,
+      "diff": 1007,
+      "greenPct": 5,
       "whitePct": 6,
-      "whitePx": 59,
-      "otherPct": 89
+      "whitePx": 61,
+      "otherPct": 88
     }
   ],
   "anchors": {

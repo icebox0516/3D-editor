@@ -745,8 +745,16 @@ function terminalFlowerOf(
       .multiplyScalar(Math.cos(tilt))
       .addScaledVector(UP, Math.sin(tilt))
       .normalize();
-    const w = new THREE.Vector3(-facing.z, 0, facing.x).normalize(); // 面内水平宽轴
-    const l = w.clone().cross(axis).normalize(); // 面内上向长轴（v 根→尖沿之）
+    // 面内基（014.10 修复轮：**右手正交基 w×l = axis**）。旧构造 w = facing 左旋
+    // 90° 位 + l = w×axis ——由 w ⊥ facing、w ⊥ UP ⇒ w ⊥ axis，得 w×l = w×(w×axis)
+    // = −axis（左手基）：发射序几何法线与属性法线反向（winding·normal = −1）→
+    // 背面恒剔除 → 着色法线取反 → 白瓣仅受蓝天 IBL（冷灰蓝透空读向）。修复 =
+    // w 镜像为 facing 右旋 90° 位 + l 改由 axis×w 派生（axis×w = 旧 w×axis ⇒
+    // **l 方向逐位不变**，v 根→尖语义保持）；axis 外向仰语义不变，仅宽轴镜像
+    // 卡内横向布局（花卡 u = 逐卡常量相位、SDF s 由世界位置×法线重建——统计
+    // 语义不变）。
+    const w = new THREE.Vector3(facing.z, 0, -facing.x).normalize(); // 面内水平宽轴（右手基 w×l = axis 的宽向）
+    const l = axis.clone().cross(w).normalize(); // 面内上向长轴（v 根→尖沿之——与旧构造同向）
     placements.push({ pos, w, l, axis, tiltDeg });
   }
   return { count, placements };

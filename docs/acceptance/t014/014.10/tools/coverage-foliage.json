@@ -2,8 +2,8 @@
   "frame": "1920x1080",
   "mode": "foliage",
   "diffMask": {
-    "materialPixels": 6928,
-    "shadowBgExcluded": 5682,
+    "materialPixels": 6923,
+    "shadowBgExcluded": 5710,
     "bbox": {
       "minX": 750,
       "minY": 350,
@@ -12,69 +12,69 @@
     },
     "selfBoxPct": 3.3
   },
-  "whiteAxisPct": 0.9,
-  "whiteAxisPx": 63,
-  "greenPct": 52.7,
-  "greenPx": 3653,
-  "branchPct": 46.4,
+  "whiteAxisPct": 1,
+  "whiteAxisPx": 67,
+  "greenPct": 53,
+  "greenPx": 3668,
+  "branchPct": 46,
   "greenMean": {
     "rgb": [
-      88.6,
-      131.2,
-      105.4
+      89.3,
+      131.7,
+      106.2
     ],
-    "gMinusR": 42.6,
-    "luma": 115.5
+    "gMinusR": 42.4,
+    "luma": 116.1
   },
   "whiteMean": {
     "rgb": [
-      221.9,
-      222.6,
-      210
+      220.5,
+      220.2,
+      206.4
     ],
-    "spread": 12.7,
-    "luma": 218.2
+    "spread": 14.1,
+    "luma": 215.7
   },
   "bandProfile": [
     {
       "rows": "300-359",
-      "diff": 67,
-      "greenPct": 72,
+      "diff": 68,
+      "greenPct": 79,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 28
+      "otherPct": 21
     },
     {
       "rows": "360-419",
-      "diff": 3497,
+      "diff": 3489,
       "greenPct": 65,
       "whitePct": 0,
-      "whitePx": 4,
+      "whitePx": 6,
       "otherPct": 35
     },
     {
       "rows": "420-479",
-      "diff": 2313,
-      "greenPct": 55,
+      "diff": 2304,
+      "greenPct": 56,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 45
+      "otherPct": 44
     },
     {
       "rows": "480-539",
-      "diff": 53,
-      "greenPct": 21,
+      "diff": 55,
+      "greenPct": 20,
       "whitePct": 0,
       "whitePx": 0,
-      "otherPct": 79
+      "otherPct": 80
     },
     {
       "rows": "1020-1079",
-      "diff": 998,
-      "greenPct": 6,
+      "diff": 1007,
+      "greenPct": 5,
       "whitePct": 6,
-      "whitePx": 59,
-      "otherPct": 89
+      "whitePx": 61,
+      "otherPct": 88
     }
   ],
   "anchors": {

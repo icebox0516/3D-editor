@@ -1,0 +1,1062 @@
+// INITIAL HLSL BEGIN
+
+#pragma warning( disable: 3081 3556 3557 3571 )
+struct _IncidentLight
+{
+    float3 _color;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(row_major)
+struct rm__IncidentLight
+{
+    float3 _color;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(column_major)
+struct std__IncidentLight
+{
+    float3 _color;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(row_major)
+struct std_rm__IncidentLight
+{
+    float3 _color;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(column_major)
+struct std_fp__IncidentLight
+{
+    float3 _color;
+    float pad_0;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(row_major)
+struct std_rm_fp__IncidentLight
+{
+    float3 _color;
+    float pad_1;
+    float3 _direction;
+    bool _visible;
+};
+#pragma pack_matrix(column_major)
+struct _ReflectedLight
+{
+    float3 _directDiffuse;
+    float3 _directSpecular;
+    float3 _indirectDiffuse;
+    float3 _indirectSpecular;
+};
+#pragma pack_matrix(row_major)
+struct rm__ReflectedLight
+{
+    float3 _directDiffuse;
+    float3 _directSpecular;
+    float3 _indirectDiffuse;
+    float3 _indirectSpecular;
+};
+#pragma pack_matrix(column_major)
+struct std__ReflectedLight
+{
+    float3 _directDiffuse;
+    float3 _directSpecular;
+    float3 _indirectDiffuse;
+    float3 _indirectSpecular;
+};
+#pragma pack_matrix(row_major)
+struct std_rm__ReflectedLight
+{
+    float3 _directDiffuse;
+    float3 _directSpecular;
+    float3 _indirectDiffuse;
+    float3 _indirectSpecular;
+};
+#pragma pack_matrix(column_major)
+struct std_fp__ReflectedLight
+{
+    float3 _directDiffuse;
+    float pad_2;
+    float3 _directSpecular;
+    float pad_3;
+    float3 _indirectDiffuse;
+    float pad_4;
+    float3 _indirectSpecular;
+    float pad_5;
+};
+#pragma pack_matrix(row_major)
+struct std_rm_fp__ReflectedLight
+{
+    float3 _directDiffuse;
+    float pad_6;
+    float3 _directSpecular;
+    float pad_7;
+    float3 _indirectDiffuse;
+    float pad_8;
+    float3 _indirectSpecular;
+    float pad_9;
+};
+#pragma pack_matrix(column_major)
+struct _DirectionalLight
+{
+    float3 _direction;
+    float3 _color;
+};
+#pragma pack_matrix(row_major)
+struct rm__DirectionalLight
+{
+    float3 _direction;
+    float3 _color;
+};
+#pragma pack_matrix(column_major)
+struct std__DirectionalLight
+{
+    float3 _direction;
+    float3 _color;
+};
+#pragma pack_matrix(row_major)
+struct std_rm__DirectionalLight
+{
+    float3 _direction;
+    float3 _color;
+};
+#pragma pack_matrix(column_major)
+struct std_fp__DirectionalLight
+{
+    float3 _direction;
+    float pad_10;
+    float3 _color;
+    float pad_11;
+};
+#pragma pack_matrix(row_major)
+struct std_rm_fp__DirectionalLight
+{
+    float3 _direction;
+    float pad_12;
+    float3 _color;
+    float pad_13;
+};
+#pragma pack_matrix(column_major)
+struct _PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float3 _diffuseContribution;
+    float3 _specularColor;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float2 _dfg;
+    float3 _multiScatteringCompensation;
+};
+#pragma pack_matrix(row_major)
+struct rm__PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float3 _diffuseContribution;
+    float3 _specularColor;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float2 _dfg;
+    float3 _multiScatteringCompensation;
+};
+#pragma pack_matrix(column_major)
+struct std__PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float3 _diffuseContribution;
+    float3 _specularColor;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float2 _dfg;
+    float3 _multiScatteringCompensation;
+};
+#pragma pack_matrix(row_major)
+struct std_rm__PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float3 _diffuseContribution;
+    float3 _specularColor;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float2 _dfg;
+    float3 _multiScatteringCompensation;
+};
+#pragma pack_matrix(column_major)
+struct std_fp__PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float pad_14;
+    float3 _diffuseContribution;
+    float pad_15;
+    float3 _specularColor;
+    float pad_16;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float pad_17;
+    float2 _dfg;
+    float pad_18;
+    float pad_19;
+    float3 _multiScatteringCompensation;
+    float pad_20;
+};
+#pragma pack_matrix(row_major)
+struct std_rm_fp__PhysicalMaterial
+{
+    float3 _diffuseColor;
+    float pad_21;
+    float3 _diffuseContribution;
+    float pad_22;
+    float3 _specularColor;
+    float pad_23;
+    float3 _specularColorBlended;
+    float _roughness;
+    float _metalness;
+    float _specularF90;
+    float _dispersion;
+    float pad_24;
+    float2 _dfg;
+    float pad_25;
+    float pad_26;
+    float3 _multiScatteringCompensation;
+    float pad_27;
+};
+#pragma pack_matrix(column_major)
+struct _DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+};
+#pragma pack_matrix(row_major)
+struct rm__DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+};
+#pragma pack_matrix(column_major)
+struct std__DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+};
+#pragma pack_matrix(row_major)
+struct std_rm__DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+};
+#pragma pack_matrix(column_major)
+struct std_fp__DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+    float pad_28;
+    float pad_29;
+};
+#pragma pack_matrix(row_major)
+struct std_rm_fp__DirectionalLightShadow
+{
+    float _shadowIntensity;
+    float _shadowBias;
+    float _shadowNormalBias;
+    float _shadowRadius;
+    float2 _shadowMapSize;
+    float pad_30;
+    float pad_31;
+};
+#pragma pack_matrix(column_major)
+float float_ctor(bool x0)
+{
+    return float(x0);
+}
+float float_ctor_int(int x0)
+{
+    return float(x0);
+}
+float2 vec2_ctor(float x0, float x1)
+{
+    return float2(x0, x1);
+}
+float3 vec3_ctor(bool3 x0)
+{
+    return float3(x0);
+}
+float3 vec3_ctor(float x0)
+{
+    return float3(x0, x0, x0);
+}
+float3 vec3_ctor(float2 x0, float x1)
+{
+    return float3(x0, x1);
+}
+float4 vec4_ctor(float x0, float x1, float x2, float x3)
+{
+    return float4(x0, x1, x2, x3);
+}
+float4 vec4_ctor(float3 x0, float x1)
+{
+    return float4(x0, x1);
+}
+// Uniforms
+
+uniform float4x4 _viewMatrix : register(c0);
+uniform bool _isOrthographic : register(c4);
+uniform float3 _diffuse : register(c5);
+uniform float3 _emissive : register(c6);
+uniform float _roughness : register(c7);
+uniform float _metalness : register(c8);
+uniform float _opacity : register(c9);
+uniform float _alphaTest : register(c10);
+uniform float _envMapIntensity : register(c11);
+uniform float3x3 _envMapRotation : register(c12);
+uniform bool _receiveShadow : register(c15);
+uniform float3 _ambientLightColor : register(c16);
+uniform _DirectionalLight _directionalLights[1] : register(c17);
+uniform _DirectionalLightShadow _directionalLightShadows[1] : register(c19);
+static const uint _envMap = 0;
+static const uint _dfgLUT = 1;
+uniform Texture2D<float4> textures2D[2] : register(t0);
+uniform SamplerState samplers2D[2] : register(s0);
+static const uint _directionalShadowMap[1] = {2};
+static const uint textureIndexOffset2D_comparison = 2;
+static const uint samplerIndexOffset2D_comparison = 2;
+uniform Texture2D textures2D_comparison[1] : register(t2);
+uniform SamplerComparisonState samplers2D_comparison[1] : register(s2);
+#define ANGLE_USES_DISCARD_REWRITING
+#ifdef ANGLE_ENABLE_LOOP_FLATTEN
+#define LOOP [loop]
+#define FLATTEN [flatten]
+#else
+#define LOOP
+#define FLATTEN
+#endif
+// Varyings
+static  float3 _vViewPosition = {0, 0, 0};
+static  float _vFadeOut = {0};
+static  float _vLeafRand = {0};
+static  float3 _vTreePos = {0, 0, 0};
+static  float3 _vCardNrm = {0, 0, 0};
+static  float2 _vUv = {0, 0};
+static  float3 _vNormal = {0, 0, 0};
+static  float4 _vDirectionalShadowCoord[1] = {0, 0, 0, 0};
+
+static float4 out_pc_fragColor = {0, 0, 0, 0};
+static float4 gl_FragCoord = float4(0, 0, 0, 0);
+static bool gl_FrontFacing = false;
+
+cbuffer DriverConstants : register(b1)
+{
+    float4 dx_ViewCoords : packoffset(c1);
+    float2 dx_FragCoordOffset : packoffset(c3);
+    float3 dx_DepthFront : packoffset(c2);
+    float2 dx_ViewScale : packoffset(c3.z);
+    uint dx_Misc : packoffset(c2.w);
+    struct SamplerMetadata
+    {
+        int baseLevel;
+        int wrapModes;
+        int2 padding;
+        int4 intBorderColor;
+    };
+    SamplerMetadata samplerMetadata[3] : packoffset(c4);
+};
+
+float4 gl_texture2D(uint samplerIndex, float2 t)
+{
+    return textures2D[samplerIndex].Sample(samplers2D[samplerIndex], float2(t.x, t.y));
+}
+
+float4 gl_texture2DGrad(uint samplerIndex, float2 t, float2 ddx, float2 ddy)
+{
+    return textures2D[samplerIndex].SampleGrad(samplers2D[samplerIndex], float2(t.x, t.y), ddx, ddy);
+}
+
+float gl_texture2D_comparison(uint samplerIndex, float3 t)
+{
+    const uint textureIndex = samplerIndex - textureIndexOffset2D_comparison;
+    const uint samplerArrayIndex = samplerIndex - samplerIndexOffset2D_comparison;
+    return textures2D_comparison[textureIndex].SampleCmp(samplers2D_comparison[samplerArrayIndex], float2(t.x, t.y), t.z);
+}
+
+#define GL_USES_FRAG_COORD
+#define GL_USES_FRONT_FACING
+;
+;
+;
+;
+;
+float4 f_sRGBTransferOETF_float4(in float4 _value)
+{
+return vec4_ctor(lerp(((pow(_value.xyz, float3(0.416660011, 0.416660011, 0.416660011)) * 1.05499995) - float3(0.0549999997, 0.0549999997, 0.0549999997)), (_value.xyz * 12.9200001), vec3_ctor((_value.xyz <= float3(0.00313080009, 0.00313080009, 0.00313080009)))), _value.w);
+}
+float4 f_linearToOutputTexel_float4(in float4 _value)
+{
+return f_sRGBTransferOETF_float4(vec4_ctor(mul(_value.xyz, transpose(float3x3(1.0, -0.0, -0.0, -0.0, 1.0, 0.0, 0.0, 0.0, 1.0))), _value.w));
+}
+float f_pow2(const float _x)
+{
+return (_x * _x);
+}
+float f_pow4(const float _x)
+{
+float _x23030 = (_x * _x);
+return (_x23030 * _x23030);
+}
+float3 f_transformNormalByInverseViewMatrix(in float3 _normal, in float4x4 _viewMatrix)
+{
+return normalize(mul(vec4_ctor(_normal, 0.0), transpose(_viewMatrix)).xyz);
+}
+float3 f_transformDirectionByInverseViewMatrix(in float3 _dir, in float4x4 _viewMatrix)
+{
+return normalize(mul(vec4_ctor(_dir, 0.0), transpose(_viewMatrix)).xyz);
+}
+float3 f_BRDF_Lambert(const float3 _diffuseColor)
+{
+return (0.318309873 * _diffuseColor);
+}
+float3 f_F_Schlick(const float3 _f0, const float _f90, const float _dotVH)
+{
+float _fresnel3069 = exp2((((-5.55472994 * _dotVH) - 6.98316002) * _dotVH));
+return ((_f0 * (1.0 - _fresnel3069)) + (_f90 * _fresnel3069));
+}
+float f_facHash21(in float2 _p)
+{
+(_p = frac((_p * float2(234.339996, 435.345001))));
+(_p += dot(_p, (_p + 34.2299995)));
+return frac((_p.x * _p.y));
+}
+float f_facVnoise(in float2 _p)
+{
+float2 _i3083 = floor(_p);
+float2 _f3084 = frac(_p);
+float2 _u3085 = ((_f3084 * _f3084) * (3.0 - (2.0 * _f3084)));
+float _a3086 = f_facHash21(_i3083);
+float _b3087 = f_facHash21((_i3083 + float2(1.0, 0.0)));
+float _c3088 = f_facHash21((_i3083 + float2(0.0, 1.0)));
+float _d3089 = f_facHash21((_i3083 + float2(1.0, 1.0)));
+return lerp(lerp(_a3086, _b3087, _u3085.x), lerp(_c3088, _d3089, _u3085.x), _u3085.y);
+}
+float f_gardLeafAlpha(in float2 _gardUv, in float _gardR, inout float _gardLw, inout float _gardLv, inout float _gardLh, inout float _gardAx)
+{
+(_gardLw = 0.0);
+(_gardLv = 0.5);
+(_gardLh = 0.0);
+(_gardAx = 0.0);
+float _gardS3099 = (_gardUv.x - 0.5);
+float _gardT3100 = _gardUv.y;
+float _gardSig3101 = (0.360000014 + (0.100000001 * frac(((_gardR * 9.10000038) + 0.270000011))));
+float _gardT03102 = (frac((_gardR * 5.13000011)) * _gardSig3101);
+float _gardK3103 = floor((((_gardT3100 - _gardT03102) / _gardSig3101) + 0.5));
+float _gardTk3104 = ((_gardK3103 * _gardSig3101) + _gardT03102);
+float _gardH3105 = frac((sin((((_gardK3103 * 297.299988) + 23.1000004) + (_gardR * 9.10000038))) * 43758.5469));
+float _gardPresent3106 = step(0.0399999991, frac((_gardH3105 * 7.0999999)));
+float _gardAxW3107 = (0.0240000002 + (0.00800000038 * frac((_gardR * 7.17000008))));
+float _gardAxE3108 = (_gardAxW3107 - abs(_gardS3099));
+(_gardAx = step(0.0, _gardAxE3108));
+float _gardLean3109 = (0.419999987 + (0.360000014 * frac((_gardH3105 * 3.17000008))));
+float _gardLL3110 = (0.379999995 + (0.100000001 * frac((_gardH3105 * 5.30999994))));
+float _gardAsp3111 = (1.75 + (0.699999988 * frac((_gardH3105 * 4.71000004))));
+float _gardHw3112 = (_gardLL3110 / (2.0 * _gardAsp3111));
+float _gardPw3113 = lerp(0.920000017, 1.13999999, frac((_gardH3105 * 6.13000011)));
+float _gardEb3114 = lerp(0.819999993, 0.720000029, frac((_gardH3105 * 8.31000042)));
+float2 _gardDt3115 = vec2_ctor(abs(_gardS3099), ((_gardT3100 - _gardTk3104) * 1.17647004));
+float2 _gardA3116 = vec2_ctor(cos(_gardLean3109), sin(_gardLean3109));
+float _gardXp3117 = dot(_gardDt3115, _gardA3116);
+float _gardYp3118 = abs(dot(_gardDt3115, vec2_ctor((-_gardA3116.y), _gardA3116.x)));
+float _gardV3119 = clamp((_gardXp3117 / _gardLL3110), 0.00100000005, 0.999000013);
+float _gardApex3120 = (1.29999995 + (0.180000007 * frac((_gardH3105 * 7.38999987))));
+float _gardEnvSin3121 = sin((3.14159012 * pow(_gardV3119, _gardPw3113)));
+float _gardEnv3122 = (_gardHw3112 * pow(_gardEnvSin3121, lerp(_gardEb3114, _gardApex3120, smoothstep(0.300000012, 0.939999998, _gardV3119))));
+float _gardEdge3123 = lerp(-1.0, (_gardEnv3122 - _gardYp3118), _gardPresent3106);
+(_gardLw = lerp(0.0, clamp((_gardYp3118 / max(_gardHw3112, 9.99999975e-05)), 0.0, 1.5), _gardPresent3106));
+(_gardLv = lerp(0.5, _gardV3119, _gardPresent3106));
+(_gardLh = lerp(0.0, _gardH3105, _gardPresent3106));
+return clamp(((max(_gardAxE3108, _gardEdge3123) / 0.0219999999) + 0.5), 0.0, 1.0);
+}
+float f_gardFSpread(in float3 _gardFWPos, in float3 _gardFWNrm)
+{
+return (dot(_gardFWPos, normalize(cross(float3(0.0, 1.0, 0.0), _gardFWNrm))) / 0.0649999976);
+}
+float4 f_gardFSite(in float _gardFS, in float _gardFT, in float _gardFPh)
+{
+float _gardFSigT3131 = (0.899999976 + (0.0599999987 * frac(((_gardFPh * 7.30000019) + 0.409999996))));
+float _gardFSigS3132 = (0.930000007 + (0.0799999982 * frac(((_gardFPh * 6.0999999) + 0.230000004))));
+float _gardFKy3133 = floor(((_gardFT / _gardFSigT3131) + 0.5));
+float _gardFRh3134 = frac((sin((((_gardFKy3133 * 293.299988) + 37.9000015) + (_gardFPh * 7.30000019))) * 43758.5469));
+float _gardFTv3135 = (_gardFT - (_gardFKy3133 * _gardFSigT3131));
+float _gardFTc3136 = ((_gardFS - (_gardFRh3134 * _gardFSigS3132)) / _gardFSigS3132);
+float _gardFKm3137 = floor((_gardFTc3136 + 0.5));
+float _gardFL3138 = ((_gardFTc3136 - _gardFKm3137) * _gardFSigS3132);
+float _gardFHm3139 = frac((sin((((((_gardFKy3133 * 7.0) + _gardFKm3137) * 293.299988) + 37.9000015) + (_gardFPh * 6.0999999))) * 43758.5469));
+float _gardFPresent3140 = step(0.0199999996, frac((_gardFHm3139 * 7.30000019)));
+return vec4_ctor(_gardFL3138, (_gardFTv3135 * 1.17647004), _gardFHm3139, _gardFPresent3140);
+}
+float f_gardFlowerAlpha(in float2 _gardFUv, in float _gardFS, in float _gardFRand, inout float _gardFAge, inout float _gardFRdl, inout float _gardFTint, inout float _gardFBud, inout float _gardFCyx, inout float _gardFSti)
+{
+(_gardFAge = 0.0);
+(_gardFRdl = 0.5);
+(_gardFTint = 1.0);
+(_gardFBud = 0.0);
+(_gardFCyx = 0.0);
+(_gardFSti = 0.0);
+float _gardFT3151 = _gardFUv.y;
+float _gardFPh3152 = _gardFUv.x;
+float4 _gardFSi3153 = f_gardFSite(_gardFS, _gardFT3151, _gardFPh3152);
+float2 _gardFBp3154 = vec2_ctor(_gardFSi3153.x, _gardFSi3153.y);
+float _gardFD3155 = length(_gardFBp3154);
+float _gardFRb3156 = (0.439999998 + (0.0399999991 * frac((_gardFSi3153.z * 6.11000013))));
+float _gardFBudOn3157 = step(frac((_gardFSi3153.z * 5.71000004)), 0.180000007);
+float _gardFBudR3158 = (_gardFRb3156 * (0.319999993 + (0.0599999987 * frac((_gardFSi3153.z * 9.31000042)))));
+float _gardFRot3159 = (frac((_gardFSi3153.z * 7.61000013)) * 6.28318024);
+float _gardFTw3160 = (_gardFRot3159 + ((0.5 * _gardFD3155) / max(_gardFRb3156, 9.99999975e-05)));
+float _gardFCR3161 = cos(_gardFTw3160);
+float _gardFSR3162 = sin(_gardFTw3160);
+float2 _gardFZ3163 = vec2_ctor(((_gardFBp3154.x * _gardFCR3161) + (_gardFBp3154.y * _gardFSR3162)), ((_gardFBp3154.y * _gardFCR3161) - (_gardFBp3154.x * _gardFSR3162)));
+float2 _gardFZ23164 = vec2_ctor(((_gardFZ3163.x * _gardFZ3163.x) - (_gardFZ3163.y * _gardFZ3163.y)), ((2.0 * _gardFZ3163.x) * _gardFZ3163.y));
+float2 _gardFZ33165 = vec2_ctor(((_gardFZ23164.x * _gardFZ3163.x) - (_gardFZ23164.y * _gardFZ3163.y)), ((_gardFZ23164.x * _gardFZ3163.y) + (_gardFZ23164.y * _gardFZ3163.x)));
+float _gardFRe63166 = ((_gardFZ33165.x * _gardFZ33165.x) - (_gardFZ33165.y * _gardFZ33165.y));
+float _gardFR23167 = max(dot(_gardFBp3154, _gardFBp3154), 9.99999997e-07);
+float _gardFR63168 = ((_gardFR23167 * _gardFR23167) * _gardFR23167);
+float _gardFC63169 = clamp((_gardFRe63166 / _gardFR63168), -1.0, 1.0);
+float _gardFPet3170 = clamp((0.5 + (0.5 * _gardFC63169)), 0.0, 1.0);
+float _gardFKf3171 = (0.100000001 + (0.0399999991 * frac((_gardFSi3153.z * 8.52999973))));
+float _gardFRad3172 = (_gardFRb3156 * (_gardFKf3171 + ((0.939999998 - _gardFKf3171) * pow(_gardFPet3170, 0.720000029))));
+float _gardFRr3173 = (_gardFD3155 / max(_gardFRb3156, 9.99999975e-05));
+(_gardFSti = (((1.0 - smoothstep(0.0500000007, 0.0900000036, _gardFRr3173)) * _gardFSi3153.w) * (1.0 - _gardFBudOn3157)));
+(_gardFRdl = lerp(0.5, clamp((_gardFD3155 / max(_gardFRad3172, 9.99999975e-05)), 0.0, 1.0), _gardFSi3153.w));
+(_gardFAge = (_gardFSi3153.w * clamp(((3.0999999 * (frac((_gardFSi3153.z * 4.30999994)) - 0.699999988)) + ((0.5 - frac(_gardFT3151)) * 0.0599999987)), 0.0, 1.0)));
+float _gardFValley3174 = (1.0 - smoothstep(0.300000012, 0.620000005, _gardFPet3170));
+float _gardFCyxR3175 = (_gardFRb3156 * (1.12 + (0.180000007 * frac((_gardFSi3153.z * 3.28999996)))));
+(_gardFCyx = (((_gardFValley3174 * smoothstep(0.550000012, 0.850000024, (_gardFD3155 / max(_gardFRad3172, 9.99999975e-05)))) * _gardFSi3153.w) * (1.0 - _gardFBudOn3157)));
+float _gardFCyxE3176 = lerp(-1.0, (_gardFCyxR3175 - _gardFD3155), ((_gardFValley3174 * _gardFSi3153.w) * (1.0 - _gardFBudOn3157)));
+float _gardFMarg3177 = smoothstep(0.839999974, 0.980000019, _gardFRdl);
+(_gardFTint = (((lerp(0.899999976, 1.0, pow(_gardFPet3170, 0.550000012)) + (0.0500000007 * _gardFMarg3177)) * _gardFSi3153.w) + (1.0 - _gardFSi3153.w)));
+(_gardFBud = (((1.0 - smoothstep((_gardFBudR3158 * 0.860000014), _gardFBudR3158, _gardFD3155)) * _gardFSi3153.w) * _gardFBudOn3157));
+float _gardFDiscO3178 = lerp(-1.0, (_gardFRad3172 - _gardFD3155), (_gardFSi3153.w * (1.0 - _gardFBudOn3157)));
+float _gardFDiscB3179 = lerp(-1.0, (_gardFBudR3158 - _gardFD3155), (_gardFSi3153.w * _gardFBudOn3157));
+return clamp(((max(max(_gardFDiscO3178, _gardFCyxE3176), _gardFDiscB3179) / 0.0299999993) + 0.5), 0.0, 1.0);
+}
+float f_getFace(in float3 _direction)
+{
+float3 _absDirection3184 = abs(_direction);
+float _face3185 = {-1.0};
+if ((_absDirection3184.x > _absDirection3184.z))
+{
+if ((_absDirection3184.x > _absDirection3184.y))
+{
+float sdab = {0};
+if ((_direction.x > 0.0))
+{
+(sdab = 0.0);
+}
+else
+{
+(sdab = 3.0);
+}
+(_face3185 = sdab);
+}
+else
+{
+float sdac = {0};
+if ((_direction.y > 0.0))
+{
+(sdac = 1.0);
+}
+else
+{
+(sdac = 4.0);
+}
+(_face3185 = sdac);
+}
+}
+else
+{
+if ((_absDirection3184.z > _absDirection3184.y))
+{
+float sdad = {0};
+if ((_direction.z > 0.0))
+{
+(sdad = 2.0);
+}
+else
+{
+(sdad = 5.0);
+}
+(_face3185 = sdad);
+}
+else
+{
+float sdae = {0};
+if ((_direction.y > 0.0))
+{
+(sdae = 1.0);
+}
+else
+{
+(sdae = 4.0);
+}
+(_face3185 = sdae);
+}
+}
+return _face3185;
+}
+float2 f_getUV(in float3 _direction, in float _face)
+{
+float2 _uv3189 = {0, 0};
+if ((_face == 0.0))
+{
+(_uv3189 = (vec2_ctor(_direction.z, _direction.y) / abs(_direction.x)));
+}
+else
+{
+if ((_face == 1.0))
+{
+(_uv3189 = (vec2_ctor((-_direction.x), (-_direction.z)) / abs(_direction.y)));
+}
+else
+{
+if ((_face == 2.0))
+{
+(_uv3189 = (vec2_ctor((-_direction.x), _direction.y) / abs(_direction.z)));
+}
+else
+{
+if ((_face == 3.0))
+{
+(_uv3189 = (vec2_ctor((-_direction.z), _direction.y) / abs(_direction.x)));
+}
+else
+{
+if ((_face == 4.0))
+{
+(_uv3189 = (vec2_ctor((-_direction.x), _direction.z) / abs(_direction.y)));
+}
+else
+{
+(_uv3189 = (vec2_ctor(_direction.x, _direction.y) / abs(_direction.z)));
+}
+}
+}
+}
+}
+return (0.5 * (_uv3189 + 1.0));
+}
+float3 f_bilinearCubeUV(const uint _envMap, in float3 _direction, in float _mipInt)
+{
+float _face3194 = f_getFace(_direction);
+float _filterInt3195 = max((4.0 - _mipInt), 0.0);
+(_mipInt = max(_mipInt, 4.0));
+float _faceSize3196 = exp2(_mipInt);
+float2 _uv3197 = ((f_getUV(_direction, _face3194) * (_faceSize3196 - 2.0)) + 1.0);
+if ((_face3194 > 2.0))
+{
+(_uv3197.y += _faceSize3196);
+(_face3194 -= 3.0);
+}
+(_uv3197.x += (_face3194 * _faceSize3196));
+(_uv3197.x += ((_filterInt3195 * 3.0) * 16.0));
+(_uv3197.y += (4.0 * (256.0 - _faceSize3196)));
+(_uv3197.x *= 0.00130208337);
+(_uv3197.y *= 0.0009765625);
+return gl_texture2DGrad(_envMap, _uv3197, float2(0.0, 0.0), float2(0.0, 0.0)).xyz;
+}
+float f_roughnessToMip(in float _roughness)
+{
+float _mip3200 = {0.0};
+if ((_roughness >= 0.800000012))
+{
+(_mip3200 = ((((1.0 - _roughness) * 1.0) / 0.199999988) + -2.0));
+}
+else
+{
+if ((_roughness >= 0.400000006))
+{
+(_mip3200 = ((((0.800000012 - _roughness) * 3.0) / 0.400000006) + -1.0));
+}
+else
+{
+if ((_roughness >= 0.305000007))
+{
+(_mip3200 = ((((0.400000006 - _roughness) * 1.0) / 0.0949999988) + 2.0));
+}
+else
+{
+if ((_roughness >= 0.209999993))
+{
+(_mip3200 = ((((0.305000007 - _roughness) * 1.0) / 0.0950000137) + 3.0));
+}
+else
+{
+(_mip3200 = (-2.0 * log2((1.15999997 * _roughness))));
+}
+}
+}
+}
+return _mip3200;
+}
+float4 f_textureCubeUV(const uint _envMap, in float3 _sampleDir, in float _roughness)
+{
+float _mip3205 = clamp(f_roughnessToMip(_roughness), -2.0, 8.0);
+float _mipF3206 = frac(_mip3205);
+float _mipInt3207 = floor(_mip3205);
+float3 _color03208 = f_bilinearCubeUV(_envMap, _sampleDir, _mipInt3207);
+if ((_mipF3206 == 0.0))
+{
+return vec4_ctor(_color03208, 1.0);
+}
+else
+{
+float3 _color13209 = f_bilinearCubeUV(_envMap, _sampleDir, (_mipInt3207 + 1.0));
+return vec4_ctor(lerp(_color03208, _color13209, _mipF3206), 1.0);
+}
+return float4(0.0, 0.0, 0.0, 0.0);
+}
+float3 f_getIBLIrradiance(const float3 _normal)
+{
+float3 _worldNormal3215 = f_transformNormalByInverseViewMatrix(_normal, _viewMatrix);
+float4 _envMapColor3216 = f_textureCubeUV(_envMap, mul(transpose(_envMapRotation), _worldNormal3215), 1.0);
+return ((3.14159274 * _envMapColor3216.xyz) * _envMapIntensity);
+}
+float3 f_getIBLRadiance(const float3 _viewDir, const float3 _normal, const float _roughness)
+{
+float3 _reflectVec3221 = reflect((-_viewDir), _normal);
+(_reflectVec3221 = normalize(lerp(_reflectVec3221, _normal, f_pow4(_roughness))));
+(_reflectVec3221 = f_transformDirectionByInverseViewMatrix(_reflectVec3221, _viewMatrix));
+float4 _envMapColor3222 = f_textureCubeUV(_envMap, mul(transpose(_envMapRotation), _reflectVec3221), _roughness);
+return (_envMapColor3222.xyz * _envMapIntensity);
+}
+float3 f_getAmbientLightIrradiance(const float3 _ambientLightColor)
+{
+float3 _irradiance3239 = _ambientLightColor;
+return _irradiance3239;
+}
+void f_getDirectionalLightInfo__DirectionalLight__IncidentLight(const _DirectionalLight _directionalLight, inout _IncidentLight _light)
+{
+(_light._color = _directionalLight._color);
+(_light._direction = _directionalLight._direction);
+(_light._visible = true);
+}
+float f_V_GGX_SmithCorrelated(const float _alpha, const float _dotNL, const float _dotNV)
+{
+float _a23274 = f_pow2(_alpha);
+float _gv3275 = (_dotNL * sqrt((_a23274 + ((1.0 - _a23274) * f_pow2(_dotNV)))));
+float _gl3276 = (_dotNV * sqrt((_a23274 + ((1.0 - _a23274) * f_pow2(_dotNL)))));
+return (0.5 / max((_gv3275 + _gl3276), 9.99999997e-07));
+}
+float f_D_GGX(const float _alpha, const float _dotNH)
+{
+float _a23280 = f_pow2(_alpha);
+float _denom3281 = ((f_pow2(_dotNH) * (_a23280 - 1.0)) + 1.0);
+return ((0.318309873 * _a23280) / f_pow2(_denom3281));
+}
+float3 f_BRDF_GGX__PhysicalMaterial(const float3 _lightDir, const float3 _viewDir, const float3 _normal, const _PhysicalMaterial _material)
+{
+float3 _f03287 = _material._specularColorBlended;
+float _f903288 = _material._specularF90;
+float _roughness3289 = _material._roughness;
+float _alpha3290 = f_pow2(_roughness3289);
+float3 _halfDir3291 = normalize((_lightDir + _viewDir));
+float _dotNL3292 = clamp(dot(_normal, _lightDir), 0.0, 1.0);
+float _dotNV3293 = clamp(dot(_normal, _viewDir), 0.0, 1.0);
+float _dotNH3294 = clamp(dot(_normal, _halfDir3291), 0.0, 1.0);
+float _dotVH3295 = clamp(dot(_viewDir, _halfDir3291), 0.0, 1.0);
+float3 _F3296 = f_F_Schlick(_f03287, _f903288, _dotVH3295);
+float _V3297 = f_V_GGX_SmithCorrelated(_alpha3290, _dotNL3292, _dotNV3293);
+float _D3298 = f_D_GGX(_alpha3290, _dotNH3294);
+return (_F3296 * (_V3297 * _D3298));
+}
+void f_computeMultiscattering(const float2 _fab, const float3 _specularColor, const float _specularF90, inout float3 _singleScatter, inout float3 _multiScatter)
+{
+float3 _Fr3359 = _specularColor;
+float3 _FssEss3360 = ((_Fr3359 * _fab.x) + (_specularF90 * _fab.y));
+float _Ess3361 = (_fab.x + _fab.y);
+float _Ems3362 = (1.0 - _Ess3361);
+float3 _Favg3363 = (_Fr3359 + ((1.0 - _Fr3359) * 0.0476190001));
+float3 _Fms3364 = ((_FssEss3360 * _Favg3363) / (1.0 - (_Ems3362 * _Favg3363)));
+(_singleScatter += _FssEss3360);
+(_multiScatter += (_Fms3364 * _Ems3362));
+}
+void f_RE_Direct_Physical__IncidentLight__PhysicalMaterial__ReflectedLight(const _IncidentLight _directLight, const float3 _geometryPosition, const float3 _geometryNormal, const float3 _geometryViewDir, const float3 _geometryClearcoatNormal, const _PhysicalMaterial _material, inout _ReflectedLight _reflectedLight)
+{
+float _dotNL3373 = clamp(dot(_geometryNormal, _directLight._direction), 0.0, 1.0);
+float3 _irradiance3374 = (_dotNL3373 * _directLight._color);
+float3 _specularBRDF3375 = f_BRDF_GGX__PhysicalMaterial(_directLight._direction, _geometryViewDir, _geometryNormal, _material);
+(_reflectedLight._directSpecular += ((_irradiance3374 * _specularBRDF3375) * _material._multiScatteringCompensation));
+float3 _halfDir3376 = normalize((_directLight._direction + _geometryViewDir));
+float _dotVH3377 = clamp(dot(_geometryViewDir, _halfDir3376), 0.0, 1.0);
+float3 _F3378 = f_F_Schlick(_material._specularColor, _material._specularF90, _dotVH3377);
+(_reflectedLight._directDiffuse += ((_irradiance3374 * f_BRDF_Lambert(_material._diffuseContribution)) * (1.0 - _F3378)));
+}
+void f_RE_IndirectDiffuse_Physical__PhysicalMaterial__ReflectedLight(const float3 _irradiance, const float3 _geometryPosition, const float3 _geometryNormal, const float3 _geometryViewDir, const float3 _geometryClearcoatNormal, const _PhysicalMaterial _material, inout _ReflectedLight _reflectedLight)
+{
+float3 _singleScattering3387 = {0.0, 0.0, 0.0};
+float3 _multiScattering3388 = {0.0, 0.0, 0.0};
+f_computeMultiscattering(_material._dfg, _material._specularColor, _material._specularF90, _singleScattering3387, _multiScattering3388);
+float3 _diffuse3389 = ((_irradiance * f_BRDF_Lambert(_material._diffuseContribution)) * ((1.0 - _singleScattering3387) - _multiScattering3388));
+(_reflectedLight._indirectDiffuse += _diffuse3389);
+}
+void f_RE_IndirectSpecular_Physical__PhysicalMaterial__ReflectedLight(const float3 _radiance, const float3 _irradiance, const float3 _clearcoatRadiance, const float3 _geometryPosition, const float3 _geometryNormal, const float3 _geometryViewDir, const float3 _geometryClearcoatNormal, const _PhysicalMaterial _material, inout _ReflectedLight _reflectedLight)
+{
+float3 _singleScatteringDielectric3400 = {0.0, 0.0, 0.0};
+float3 _multiScatteringDielectric3401 = {0.0, 0.0, 0.0};
+float3 _singleScatteringMetallic3402 = {0.0, 0.0, 0.0};
+float3 _multiScatteringMetallic3403 = {0.0, 0.0, 0.0};
+f_computeMultiscattering(_material._dfg, _material._specularColor, _material._specularF90, _singleScatteringDielectric3400, _multiScatteringDielectric3401);
+f_computeMultiscattering(_material._dfg, _material._diffuseColor, _material._specularF90, _singleScatteringMetallic3402, _multiScatteringMetallic3403);
+float3 _singleScattering3404 = lerp(_singleScatteringDielectric3400, _singleScatteringMetallic3402, _material._metalness);
+float3 _multiScattering3405 = lerp(_multiScatteringDielectric3401, _multiScatteringMetallic3403, _material._metalness);
+float3 _totalScatteringDielectric3406 = (_singleScatteringDielectric3400 + _multiScatteringDielectric3401);
+float3 _diffuse3407 = (_material._diffuseContribution * (1.0 - _totalScatteringDielectric3406));
+float3 _cosineWeightedIrradiance3408 = (_irradiance * 0.318309873);
+float3 _indirectSpecular3409 = (_radiance * _singleScattering3404);
+(_indirectSpecular3409 += (_multiScattering3405 * _cosineWeightedIrradiance3408));
+float3 _indirectDiffuse3410 = (_diffuse3407 * _cosineWeightedIrradiance3408);
+(_reflectedLight._indirectSpecular += _indirectSpecular3409);
+(_reflectedLight._indirectDiffuse += _indirectDiffuse3410);
+}
+float f_interleavedGradientNoise(in float2 _position)
+{
+return frac((52.9829178 * frac(dot(_position, float2(0.0671105608, 0.00583714992)))));
+}
+float2 f_vogelDiskSample_int_int(in int _sampleIndex, in int _samplesCount, in float _phi)
+{
+float _r3427 = sqrt(((float_ctor_int(_sampleIndex) + 0.5) / float_ctor_int(_samplesCount)));
+float _theta3428 = ((float_ctor_int(_sampleIndex) * 2.39996314) + _phi);
+return (vec2_ctor(cos(_theta3428), sin(_theta3428)) * _r3427);
+}
+float f_getShadow_float4(const uint _shadowMap, in float2 _shadowMapSize, in float _shadowIntensity, in float _shadowBias, in float _shadowRadius, in float4 _shadowCoord)
+{
+float _shadow3436 = {1.0};
+(_shadowCoord.xyz /= _shadowCoord.w);
+(_shadowCoord.z += _shadowBias);
+bool sdb1 = (_shadowCoord.x >= 0.0);
+if (sdb1)
+{
+(sdb1 = (_shadowCoord.x <= 1.0));
+}
+bool sdb0 = sdb1;
+if (sdb0)
+{
+(sdb0 = (_shadowCoord.y >= 0.0));
+}
+bool sdaf = sdb0;
+if (sdaf)
+{
+(sdaf = (_shadowCoord.y <= 1.0));
+}
+bool _inFrustum3437 = sdaf;
+bool sdb2 = _inFrustum3437;
+if (sdb2)
+{
+(sdb2 = (_shadowCoord.z <= 1.0));
+}
+bool _frustumTest3438 = sdb2;
+if (_frustumTest3438)
+{
+float2 _texelSize3439 = (float2(1.0, 1.0) / _shadowMapSize);
+float _radius3440 = (_shadowRadius * _texelSize3439.x);
+float _phi3441 = (f_interleavedGradientNoise(gl_FragCoord.xy) * 6.28318548);
+(_shadow3436 = (((((gl_texture2D_comparison(_shadowMap, vec3_ctor((_shadowCoord.xy + (f_vogelDiskSample_int_int(0, 5, _phi3441) * _radius3440)), _shadowCoord.z)) + gl_texture2D_comparison(_shadowMap, vec3_ctor((_shadowCoord.xy + (f_vogelDiskSample_int_int(1, 5, _phi3441) * _radius3440)), _shadowCoord.z))) + gl_texture2D_comparison(_shadowMap, vec3_ctor((_shadowCoord.xy + (f_vogelDiskSample_int_int(2, 5, _phi3441) * _radius3440)), _shadowCoord.z))) + gl_texture2D_comparison(_shadowMap, vec3_ctor((_shadowCoord.xy + (f_vogelDiskSample_int_int(3, 5, _phi3441) * _radius3440)), _shadowCoord.z))) + gl_texture2D_comparison(_shadowMap, vec3_ctor((_shadowCoord.xy + (f_vogelDiskSample_int_int(4, 5, _phi3441) * _radius3440)), _shadowCoord.z))) * 0.200000003));
+}
+return lerp(1.0, _shadow3436, _shadowIntensity);
+}
+@@ PIXEL OUTPUT @@
+
+PS_OUTPUT main(@@ PIXEL MAIN PARAMETERS @@){
+@@ MAIN PROLOGUE @@
+float4 _diffuseColor3443 = vec4_ctor(_diffuse, _opacity);
+_ReflectedLight _reflectedLight3444 = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+float3 _totalEmissiveRadiance3445 = _emissive;
+float _gardCardAlpha3446 = {1.0};
+float _gardClumpR3447 = {0.5};
+if ((_vUv.y >= 3.0))
+{
+float _gardFAge3448 = {0};
+float _gardFRdl3449 = {0};
+float _gardFTint3450 = {0};
+float _gardFBud3451 = {0};
+float _gardFCyx3452 = {0};
+float _gardFSti3453 = {0};
+float _gardFAlpha3454 = f_gardFlowerAlpha(_vUv, f_gardFSpread(_vTreePos, _vCardNrm), _vLeafRand, _gardFAge3448, _gardFRdl3449, _gardFTint3450, _gardFBud3451, _gardFCyx3452, _gardFSti3453);
+(_diffuseColor3443.w = _gardFAlpha3454);
+(_gardCardAlpha3446 = _gardFAlpha3454);
+float3 _gardFCol3455 = lerp(float3(0.921580017, 0.896269977, 0.822790027), float3(0.806949973, 0.672439992, 0.351529986), _gardFAge3448);
+(_gardFCol3455 *= vec3_ctor(_gardFTint3450));
+(_gardFCol3455 = lerp(_gardFCol3455, float3(0.693870008, 0.445199996, 0.0497100018), (_gardFSti3453 * 0.920000017)));
+(_gardFCol3455 = lerp(_gardFCol3455, float3(0.0423099995, 0.102240004, 0.0331000015), (_gardFCyx3452 * 0.879999995)));
+float3 _gardBudCol3456 = lerp(float3(0.838800013, 0.830770016, 0.745400012), float3(0.0423099995, 0.102240004, 0.0331000015), smoothstep(0.119999997, 0.300000012, _gardFRdl3449));
+(_gardFCol3455 = lerp(_gardFCol3455, _gardBudCol3456, (_gardFBud3451 * 0.920000017)));
+(_diffuseColor3443.xyz = _gardFCol3455);
+}
+else
+{
+float _gardLw3457 = {0};
+float _gardLv3458 = {0};
+float _gardLh3459 = {0};
+float _gardAx3460 = {0};
+float _gardAlpha3461 = f_gardLeafAlpha(_vUv, _vLeafRand, _gardLw3457, _gardLv3458, _gardLh3459, _gardAx3460);
+(_diffuseColor3443.w = _gardAlpha3461);
+(_gardCardAlpha3446 = _gardAlpha3461);
+(_diffuseColor3443.xyz = float3(0.0528599992, 0.168270007, 0.0423099995));
+float _gardHueT3462 = (0.5 + (frac(((_gardLh3459 * 6.11299992) + 0.430000007)) - 0.5));
+float3 _gardHue3463 = lerp(float3(0.949999988, 1.0, 1.04999995), float3(1.05999994, 1.03999996, 0.910000026), _gardHueT3462);
+float _gardLuma3464 = (0.930000007 + (0.129999995 * frac(((_gardLh3459 * 4.31699991) + 0.289999992))));
+(_gardClumpR3447 = f_facVnoise(((vec2_ctor((_vTreePos.x + (_vTreePos.z * 0.629999995)), (_vTreePos.y - (_vTreePos.z * 0.610000014))) * 4.80000019) + float2(53.2999992, 47.9000015))));
+float _gardShade3465 = clamp(((_vTreePos.y - 0.209999993) / 0.800000012), 0.0, 1.0);
+float _gardBack3466 = (1.0 - float_ctor(gl_FrontFacing));
+float _gardVMid3467 = (1.0 - smoothstep(0.00999999978, 0.0419999994, _gardLw3457));
+float _gardVLatLane3468 = (_gardLw3457 - min((1.89999998 * _gardLv3458), 1.25));
+float _gardVLat3469 = (((1.0 - smoothstep(0.0219999999, 0.0850000009, abs(_gardVLatLane3468))) * smoothstep(0.0500000007, 0.129999995, _gardLv3458)) * (1.0 - smoothstep(0.550000012, 0.74000001, _gardLv3458)));
+float3 _gardMul3470 = (((_gardHue3463 * _gardLuma3464) * (0.800000012 + (0.200000003 * _gardShade3465))) * (0.939999998 + (0.100000001 * _gardClumpR3447)));
+(_gardMul3470 = lerp(_gardMul3470, (_gardMul3470 * float3(1.12, 1.10000002, 1.0)), (_gardVMid3467 * 0.0799999982)));
+(_gardMul3470 = lerp(_gardMul3470, (_gardMul3470 * float3(1.13999999, 1.12, 1.0)), (_gardVLat3469 * lerp(0.100000001, 0.159999996, _gardBack3466))));
+(_gardMul3470 = lerp(_gardMul3470, float3(0.074210003, 0.155929998, 0.0612500012), (_gardAx3460 * 0.550000012)));
+(_diffuseColor3443.xyz *= _gardMul3470);
+(_diffuseColor3443.xyz *= lerp(float3(0.860000014, 0.889999986, 0.920000017), float3(1.0, 1.0, 1.0), float_ctor(gl_FrontFacing)));
+}
+(_diffuseColor3443.w = smoothstep(_alphaTest, (_alphaTest + fwidth(_diffuseColor3443.w)), _diffuseColor3443.w));
+if ((_diffuseColor3443.w == 0.0))
+{
+discard;
+}
+float _tfdNoise3471 = frac((52.9829178 * frac(((0.0671105608 * gl_FragCoord.x) + (0.00583714992 * gl_FragCoord.y)))));
+if ((_tfdNoise3471 < _vFadeOut))
+{
+discard;
+}
+float _roughnessFactor3472 = _roughness;
+if ((_vUv.y >= 3.0))
+{
+(_roughnessFactor3472 = 0.409999996);
+}
+else
+{
+(_roughnessFactor3472 = clamp(((0.439999998 + ((_gardClumpR3447 - 0.5) * 0.0500000007)) + ((1.0 - float_ctor(gl_FrontFacing)) * 0.0700000003)), 0.0500000007, 1.0));
+}
+float _metalnessFactor3473 = _metalness;
+float sdb3 = {0};
+if (gl_FrontFacing)
+{
+(sdb3 = 1.0);
+}
+else
+{
+(sdb3 = -1.0);
+}
+float _faceDirection3474 = sdb3;
+float3 _normal3475 = normalize(_vNormal);
+(_normal3475 *= _faceDirection3474);
+float3 _nonPerturbedNormal3476 = _normal3475;
+_PhysicalMaterial _material3477 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+(_material3477._diffuseColor = _diffuseColor3443.xyz);
+(_material3477._diffuseContribution = (_diffuseColor3443.xyz * (1.0 - _metalnessFactor3473)));
+(_material3477._metalness = _metalnessFactor3473);
+float3 _dxy3478 = max(abs(ddx(_nonPerturbedNormal3476)), abs(ddy(_nonPerturbedNormal3476)));
+float _geometryRoughness3479 = max(max(_dxy3478.x, _dxy3478.y), _dxy3478.z);
+(_material3477._roughness = max(_roughnessFactor3472, 0.0524999984));
+(_material3477._roughness += _geometryRoughness3479);
+(_material3477._roughness = min(_material3477._roughness, 1.0));
+(_material3477._specularColor = float3(0.0399999991, 0.0399999991, 0.0399999991));
+(_material3477._specularColorBlended = lerp(_material3477._specularColor, _diffuseColor3443.xyz, _metalnessFactor3473));
+(_material3477._specularF90 = 1.0);
+float3 _geometryPosition3480 = (-_vViewPosition);
+float3 _geometryNormal3481 = _normal3475;
+float3 sdb4 = {0, 0, 0};
+if (_isOrthographic)
+{
+(sdb4 = float3(0.0, 0.0, 1.0));
+}
+else
+{
+(sdb4 = normalize(_vViewPosition));
+}
+float3 _geometryViewDir3482 = sdb4;
+float3 _geometryClearcoatNormal3483 = {0.0, 0.0, 0.0};
+float _dotNVms3484 = clamp(dot(_geometryNormal3481, _geometryViewDir3482), 0.0, 1.0);
+(_material3477._dfg = gl_texture2D(_dfgLUT, vec2_ctor(_material3477._roughness, _dotNVms3484)).xy);
+float _EssMs3485 = (_material3477._dfg.x + _material3477._dfg.y);
+(_material3477._multiScatteringCompensation = (1.0 + (_material3477._specularColorBlended * ((1.0 / _EssMs3485) - 1.0))));
+_IncidentLight _directLight3486 = {0, 0, 0, 0, 0, 0, 0};
+_DirectionalLight _directionalLight3487 = {0, 0, 0, 0, 0, 0};
+_DirectionalLightShadow _directionalLightShadow3488 = {0, 0, 0, 0, 0, 0};
+(_directionalLight3487 = _directionalLights[0]);
+f_getDirectionalLightInfo__DirectionalLight__IncidentLight(_directionalLight3487, _directLight3486);
+(_directionalLightShadow3488 = _directionalLightShadows[0]);
+float sdb5 = {0};
+if ((_directLight3486._visible && _receiveShadow))
+{
+(sdb5 = f_getShadow_float4(_directionalShadowMap[0], _directionalLightShadow3488._shadowMapSize, _directionalLightShadow3488._shadowIntensity, _directionalLightShadow3488._shadowBias, _directionalLightShadow3488._shadowRadius, _vDirectionalShadowCoord[0]));
+}
+else
+{
+(sdb5 = 1.0);
+}
+(_directLight3486._color *= sdb5);
+f_RE_Direct_Physical__IncidentLight__PhysicalMaterial__ReflectedLight(_directLight3486, _geometryPosition3480, _geometryNormal3481, _geometryViewDir3482, _geometryClearcoatNormal3483, _material3477, _reflectedLight3444);
+float3 _iblIrradiance3489 = {0.0, 0.0, 0.0};
+float3 _irradiance3490 = f_getAmbientLightIrradiance(_ambientLightColor);
+float3 _radiance3491 = {0.0, 0.0, 0.0};
+float3 _clearcoatRadiance3492 = {0.0, 0.0, 0.0};
+(_iblIrradiance3489 += f_getIBLIrradiance(_geometryNormal3481));
+float3 _iblRadiance3493 = f_getIBLRadiance(_geometryViewDir3482, _geometryNormal3481, _material3477._roughness);
+(_radiance3491 += _iblRadiance3493);
+f_RE_IndirectDiffuse_Physical__PhysicalMaterial__ReflectedLight(_irradiance3490, _geometryPosition3480, _geometryNormal3481, _geometryViewDir3482, _geometryClearcoatNormal3483, _material3477, _reflectedLight3444);
+f_RE_IndirectSpecular_Physical__PhysicalMaterial__ReflectedLight(_radiance3491, _iblIrradiance3489, _clearcoatRadiance3492, _geometryPosition3480, _geometryNormal3481, _geometryViewDir3482, _geometryClearcoatNormal3483, _material3477, _reflectedLight3444);
+float3 _totalDiffuse3494 = (_reflectedLight3444._directDiffuse + _reflectedLight3444._indirectDiffuse);
+float3 _totalSpecular3495 = (_reflectedLight3444._directSpecular + _reflectedLight3444._indirectSpecular);
+float3 _outgoingLight3496 = ((_totalDiffuse3494 + _totalSpecular3495) + _totalEmissiveRadiance3445);
+float _gardBackF3497 = clamp(dot(normalize(_vViewPosition), (-_directionalLights[0]._direction)), 0.0, 1.0);
+float _gardTransVar3498 = (0.550000012 + (0.449999988 * frac(((_vLeafRand * 7.73099995) + 0.409999996))));
+if ((_vUv.y >= 3.0))
+{
+float sdb6 = _gardBackF3497;
+(_outgoingLight3496 += ((((float3(1.0, 0.959999979, 0.879999995) * _directionalLights[0]._color) * ((sdb6 * sdb6) * sdb6)) * _gardCardAlpha3446) * 0.200000003));
+}
+else
+{
+float sdb7 = _gardBackF3497;
+(_outgoingLight3496 += (((((float3(0.479999989, 0.819999993, 0.330000013) * _directionalLights[0]._color) * ((sdb7 * sdb7) * sdb7)) * _gardTransVar3498) * _gardCardAlpha3446) * 0.189999998));
+}
+(out_pc_fragColor = vec4_ctor(_outgoingLight3496, _diffuseColor3443.w));
+(out_pc_fragColor = f_linearToOutputTexel_float4(out_pc_fragColor));
+return generateOutput();
+}
+
+// INITIAL HLSL END
+
+
+
+// FRAGMENT SHADER END
+ 
