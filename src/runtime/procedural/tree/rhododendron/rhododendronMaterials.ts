@@ -341,8 +341,17 @@ const fmt = (x: number): string => {
  */
 export { RHODODENDRON_FLOWER_CARD_W_MID };
 
-/** 花卡各向同性比（t 域单位→s 卡宽单位折算）：卡长/卡宽 = 1/0.85（家族花卡冻结比——cerasifera/persica/yedoensis/mume/hibiscus/rosa 一致） */
-const RHO_FLOWER_ASP = 1 / 0.85;
+/** 花卡 v 域卡心（T014.10R Step 3b-2 单朵卡心锚定）：(3.0 + 5.95) / 2 = 4.475——朵位
+ *  锚定卡 uv 中心的纵向锚（**v 域 [3.0,5.95] 数值不动**——域路由判定 v ≥ 3 依赖，
+ *  族冻结契约；gardenia GARD_FLOWER_V_CENTER 同值直搬）。旧 RHO_FLOWER_ASP =
+ *  1/0.85 常量随位点阵废止移除（gardenia/rosa 同判）。 */
+const RHO_FLOWER_V_CENTER = (3.0 + 5.95) / 2;
+
+/** 花卡纵向折算 ASP2（v 单位 → 卡宽单位）：名义 1/2.95 ≈ 0.33898（v 跨度 2.95 ↔
+ *  名义卡长 1×W_MID——名义常量 + 公差记档口径。旧位点阵 ASP = 1/0.85 折算隐含
+ *  1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽——错配 ~3.4× 即 Step 1 仲裁确证的
+ *  squeeze 根因〔gardenia/rosa 同值直搬〕） */
+const RHO_FLOWER_V_TO_S = 1 / 2.95;
 
 /** 树高锚（风动摆幅归一 / 冠基带参考）：**1.50m profile 域中值同源直读**
  *  （RHODODENDRON_SLOT0_PROFILE.heightDomain [1.44, 0.12] → 1.50——合并对账③已
@@ -520,34 +529,33 @@ float rhoLeafAlpha(vec2 rhoUv, float rhoR, out float rhoLw, out float rhoLv, out
 // ── 朵级合瓣漏斗花卡 SDF（表面材质与深度材质共用——单一来源，禁复制粘贴）────────────
 
 /**
- * 花卡结构核心（方案 A 平移不变——rosa/hibiscus 朵位点阵复制源 + 参数域去相关）：
- * rhoFSpread = 横向坐标重建（**朵级离散卡周期前提成立**：瓣图案以卡心为周期单元
- * ——位点阵任取最近点自然折叠任意 s）；**零 facVnoise**（inline sin-hash ALU
- * ——深度同源红线）。v 采原始域坐标（平移不变场——卡内任意 v 窗口统计等价，
- * 对 3a 卡 v 基位稳健）。
- */
-const RHO_FLOWER_SITE = /* glsl */ `
-// 横向坐标重建（方案 A）：花卡 uv.u = 逐卡相位（序内同值，非空间坐标——花木族花卡契约），
+ * 花卡结构核心（**T014.10R Step 3b-2：单朵卡心锚定**——gardenia Step 2 首例的
+ * 观花族铺开，原「方案 A 平移不变位点阵」废止。Step 1 仲裁确证：花几何发射单朵
+ * 近方卡〔ratio 0.9–1.1〕而位点阵从叶卡族「每卡多结构」语义冻结继承——ASP=1/0.85
+ * 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽错配 ~3.4× ⇒ 朵被纵向压扁成
+ * 横带 + 每卡 ~3 位点 vs「1 卡 = 1 朵」设计叙事）：rhoFSpread = 横向坐标重建保留
+ * （s 仍为位心绝对坐标——表面/深度两材质同名同值）；**rhoFSite = 朵位锚定卡 uv
+ * 中心**——bx = s − s_c（卡内横向坐标；s_c = uv.x 卡心横向锚，几何侧 placement.w
+ * 与重建轴逐位同向〔Step 3b-2 右手基修复〕⇒ 卡心处 s = s_c 精确）、by = (t −
+ * 4.475)·ASP2（名义折算 1/2.95）、变奏 hash 源 = 散列预处理 fract(s_c·4093.7)
+ * （s_c 为 |值| ~5 的 signed 实数——乘大系数散列后进族内 fract(hm·k) 链，乘法
+ * 散列 CPU/GPU 逐位一致）、present 恒 1（**株级花人口归 3a 挂点路由**——卡级
+ * 缺席语义废止：几何每卡一朵已保证，卡级缺席 = 空卡与「1 卡 = 1 朵」叙事冲突
+ * ——Step 2 裁定记档）。**零 facVnoise**（inline ALU——深度同源红线）。v 采原始
+ * 域坐标（v 域 [3.0,5.95] 数值不动——族冻结契约）。
+ */const RHO_FLOWER_SITE = /* glsl */ `
+// 横向坐标重建（方案 A 保留）：花卡 uv.u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——原逐卡相位废止；signed 实数，与 aLeafRand 同值双消费），
 // 取绝对横向量 s = dot(风前位置, 卡水平轴)/花卡宽域中值（卡水平轴 = normalize(cross(UP, 卡法线))
-// ——卡法线与 UP 非共线为几何侧卡姿态前提；±号对 |s| 结构无关；归一分母单源 = RHODODENDRON_FLOWER_CARD_W_MID）。
-// 表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
+// ——卡法线与 UP 非共线为几何侧卡姿态前提；几何 placement.w 与本轴逐位同向〔Step 3b-2 右手基〕；
+// 归一分母单源 = RHODODENDRON_FLOWER_CARD_W_MID）。表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
 float rhoFSpread(vec3 rhoFWPos, vec3 rhoFWNrm) {
   return dot(rhoFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), rhoFWNrm))) / ${fmt(RHODODENDRON_FLOWER_CARD_W_MID)};
 }
-// 朵位点阵（顶生簇 2–3(–6) 朵的簇内多朵归几何侧多卡顶位挂点——卡窗单朵真比例约束；rosa/hibiscus/mume 点阵复制 + 参数域去相关）：
-// 行距 0.91–0.96 + 行内点距 0.94–1.02 + 行错位逐行 hash → 1×1 卡窗期望 ≈1 朵；95% 点有花（缺席 = 花间空隙——满丛花被覆下的簇间透隙）。
+// 朵位锚定（T014.10R Step 3b-2 单朵卡心锚定——平移不变位点阵折叠废止）：1 卡 = 1 朵（朵人 = 3a 挂点路由）⇒ 位心 = 卡 uv 中心；
+// bx = s − s_c（卡内横向坐标）/ by = (t − 4.475)·ASP2（卡心纵向锚 + 名义折算 1/2.95）/ hash 源 = fract(s_c·4093.7) 散列预处理 / present 恒 1（株级花人口归 3a 挂点路由——卡级缺席语义废止）。
 vec4 rhoFSite(float rhoFS, float rhoFT, float rhoFPh) {
-  float rhoFSigT = 0.91 + 0.05 * fract(rhoFPh * 7.9 + 0.37); // 行距（逐卡相位键控——卡间统计差异）
-  float rhoFSigS = 0.94 + 0.08 * fract(rhoFPh * 6.7 + 0.19); // 行内点距
-  float rhoFKy = floor(rhoFT / rhoFSigT + 0.5);
-  float rhoFRh = fract(sin(rhoFKy * 287.9 + 35.3 + rhoFPh * 7.9) * 43758.5453); // 逐行 hash（错位去相关）
-  float rhoFTv = rhoFT - rhoFKy * rhoFSigT; // 距最近点行有符号纵距
-  float rhoFTc = (rhoFS - rhoFRh * rhoFSigS) / rhoFSigS;
-  float rhoFKm = floor(rhoFTc + 0.5);
-  float rhoFL = (rhoFTc - rhoFKm) * rhoFSigS; // 距最近点心有符号横距
-  float rhoFHm = fract(sin((rhoFKy * 7.0 + rhoFKm) * 287.9 + 35.3 + rhoFPh * 6.7) * 43758.5453); // 逐点 hash（u 相位通道——每卡花位差异）
-  float rhoFPresent = step(0.05, fract(rhoFHm * 7.9)); // 95% 点有花
-  return vec4(rhoFL, rhoFTv * ${fmt(RHO_FLOWER_ASP)}, rhoFHm, rhoFPresent);
+  float rhoFHm = fract(rhoFPh * 4093.7); // 散列预处理（s_c signed 实数 → [0,1) 变奏 hash 源；乘法散列 CPU/GPU 逐位一致）
+  return vec4(rhoFS - rhoFPh, (rhoFT - ${fmt(RHO_FLOWER_V_CENTER)}) * ${fmt(RHO_FLOWER_V_TO_S)}, rhoFHm, 1.0);
 }
 `;
 
@@ -596,7 +604,7 @@ float rhoFlowerAlpha(vec2 rhoFUv, float rhoFS, float rhoFRand, out float rhoFCen
   rhoFDot = pow(max(rhoFRip, 0.0), 3.0) * rhoFCen; // 药点（10 点环 pow3 锐化——可辨中档）
   rhoFRdl = mix(0.5, clamp(rhoFD / max(rhoFRad, 0.0001), 0.0, 1.0), rhoFSi.w); // 朵内径向 0→1（0 = 朵心 → 1 = 裂片缘——纸质缘亮带消费；结构外 0.5 中性）
   // 花色统计谱四端点谱位（鲜红主「映山红」/ 深红 / 玫红 / 粉白稀——FOC 花色域 + var. simsii 主域 bright to dark red：卡偏置 vLeafRand 同卡窗聚邻 + 朵 hash 混合变奏 → 红带 [0.36,0.80) 主导 ≈66% + 深红 ≈17% + 玫红 ≈15% + 粉白稀 ≈1.5%）
-  rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFRand * 6.31) - 0.5) * 0.36, 0.0, 1.0);
+  rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFSi.z * 6.31) - 0.5) * 0.36, 0.0, 1.0);
   // 上部裂片深红斑域（"with dark red flecks on upper lobes" FOC 直句——朵级 3.5–6cm @3m ≈40–70px 可辨档）：角向上一扇区（卡上向半域 bp.y/D——卡姿态前提〔花卡上向 ≈ 世界上向，3a 挂点姿态契约项〕）+ 径向中带门控 + 裂片域
   float rhoFUp = pow(clamp(rhoFBp.y / max(rhoFD, 0.0001), 0.0, 1.0), 2.0); // 上扇区（半域 pow2——上半 2–3 裂片）
   rhoFFlk = rhoFUp * pow(rhoFPet, 0.5) * smoothstep(0.44, 0.54, rhoFRr) * (1.0 - smoothstep(0.78, 0.90, rhoFRr)) * rhoFSi.w * (1.0 - rhoFBudOn); // 斑域（裂片上 × 径向中带核 [0.54, 0.78] Rb——speckle 色层消费）
@@ -631,7 +639,7 @@ float rhoFlowerAlpha(vec2 rhoFUv, float rhoFS, float rhoFRand, out float rhoFCen
   float rhoFBudR = rhoFRb * (0.34 + 0.06 * fract(rhoFSi.z * 9.17));
   float rhoFDiscR = rhoFRb * 0.88; // 盘级 alpha（五裂场随档去——影 texel 下不可辨）
   float rhoFDr = rhoFD / max(rhoFDiscR, 0.0001); // 盘级径向归一
-  rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFRand * 6.31) - 0.5) * 0.36, 0.0, 1.0); // 谱位统计（与 High 逐式）
+  rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFSi.z * 6.31) - 0.5) * 0.36, 0.0, 1.0); // 谱位统计（与 High 逐式）
   rhoFRdl = mix(0.5, clamp(rhoFDr, 0.0, 1.0), rhoFSi.w); // 盘级径向
   rhoFCen = (1.0 - smoothstep(0.10, 0.20, rhoFDr)) * rhoFSi.w * (1.0 - rhoFBudOn); // 盘级深喉（红盘深心中距色征——管部收缩的盘级残读）
   float rhoFUp = pow(clamp(rhoFBp.y / max(rhoFD, 0.0001), 0.0, 1.0), 2.0);
@@ -660,7 +668,7 @@ float rhoDepthAlpha(vec2 rhoUv, float rhoRand) {
     rhoD = mix(1.0, rhoLeafAlpha(vec2(rhoUv.x, rhoUv.y), rhoRand, rhoDLw, rhoDLv, rhoDLh), step(0.0001, rhoRand)); // 单叶卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   } else if (rhoUv.y < 6.0) {
     float rhoDCen = 0.0; float rhoDDot = 0.0; float rhoDRdl = 0.5; float rhoDVar = 0.5; float rhoDTint = 1.0; float rhoDFlk = 0.0; float rhoDBud = 0.0; // 哑元 out 参（色通道哑元——影 pass 不吃裂片账）
-    rhoD = mix(1.0, rhoFlowerAlpha(vec2(rhoUv.x, rhoUv.y), rhoFSpread(vTreePos, vCardNrm), rhoRand, rhoDCen, rhoDDot, rhoDRdl, rhoDVar, rhoDTint, rhoDFlk, rhoDBud), step(0.0001, rhoRand)); // 花卡裁切（SIMPLE 三档同体）
+    rhoD = mix(1.0, rhoFlowerAlpha(vec2(rhoUv.x, rhoUv.y), rhoFSpread(vTreePos, vCardNrm), rhoRand, rhoDCen, rhoDDot, rhoDRdl, rhoDVar, rhoDTint, rhoDFlk, rhoDBud), step(0.0001, abs(rhoRand))); // 花卡裁切（SIMPLE 三档同体；T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c 为 signed 实数——abs 判零保持皮组 ≡0 双守卫语义，负锚卡不误判实心）
   }
   return rhoD;
 }
@@ -735,7 +743,7 @@ diffuseColor.rgb *= mix(vec3(1.09, 1.11, 1.05), vec3(1.0), float(gl_FrontFacing)
 
 /** 花域头（alpha 调用——方案 A 横向重建；High/Mid/Low 同体——档差在 rhoFlowerAlpha 变体） */
 const RHO_FLOWER_HEAD = /* glsl */ `
-// rhododendron:flower —— 朵级合瓣漏斗花卡 SDF 裁切（方案 A 平移不变——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 逐卡相位·花木族花卡契约）
+// rhododendron:flower —— 朵级合瓣漏斗花卡 SDF 裁切（方案 A 横向重建 + 卡心锚定〔T014.10R Step 3b-2〕——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 卡心横向锚 s_c）
 float rhoFCen; float rhoFDot; float rhoFRdl; float rhoFVar; float rhoFTint; float rhoFFlk; float rhoFBud;
 float rhoFAlpha = rhoFlowerAlpha(vUv, rhoFSpread(vTreePos, vCardNrm), vLeafRand, rhoFCen, rhoFDot, rhoFRdl, rhoFVar, rhoFTint, rhoFFlk, rhoFBud);
 diffuseColor.a = rhoFAlpha;
@@ -800,6 +808,47 @@ const RHO_TRANSLUCENCY_FOLIAGE = /* glsl */ `
 #endif
 `;
 
+
+// ── 花域 alphatest fwidth 距离侵蚀补偿（T014.10R Step 3a→3b-2 观花族铺开——default canopy 专属）────
+
+/**
+ * alphatest_fragment 花域补偿替换块（A2C 分支域限定改写——gardenia
+ * GARD_ALPHATEST_FLOWER_COMP 直搬）：three r0.186 原式 smoothstep(alphaTest,
+ * alphaTest + fwidth(α), α) 的窗以 0.5 为下阈、随 fwidth 上展——小花（M8/2m
+ * 花径 8–37px）时 2×2 quad 跨越整个 SDF 坡（坡宽 0.03 卡内单位 ≈ 0.4–1.1px）
+ * ⇒ quad 级 w = fwidth(α) ≈ 1–2 ⇒ 瓣内平区 α=1 的输出覆盖率被压到 0.16–0.26
+ * ——α_out 作为 MSAA 覆盖率 resolve 后花色被背景稀释 = 天空幽灵（红瓣 × 透空
+ * = 淡粉幽灵——camellia 014.8 红轴证伪读向的机制面）。
+ *
+ * 补偿（**花域 vUv.y ≥ 3.0 域限定**——冻结 v 契约）：**对称窗 + 窗宽钳 1**
+ * smoothstep(0.5−0.5·w', 0.5+0.5·w', α)，w' = min(w, 1.0)——① 平区 α=1 恒满
+ * 覆盖（远距恢复）；② 边缘 α=0.5 恒窗中心 = 影 pass 硬阈中心；③ AA 带屏宽
+ * ≤1px。叶域（vUv.y < 3.0）保持 r0.186 原式逐位。fwidth 在顶层均匀控制流求值
+ * （域路由用 mix/step 非 if）；`#else` 硬阈分支 = 原版逐位。注入方式：
+ * applyTreeFadeDither 之后的第三层 hook 包装（fade 注入锚 alphatest_fragment 行
+ * append-only 先行保留，本层随后替换——顺序结构性）。**default 三档专属**
+ * （foliage 花域分支不编译；bark 无 alphaTest；深度材质走 #else 硬阈零改动）。
+ * 缓存键追加 +fat。**无 warm 层记档**（T014.10R Step 3b-2：红/粉/紫红主导
+ * albedo 对天空蓝谱结构性免疫——白端短波吸收仅 rosa 白稀端铺开，本资产不铺）。
+ */
+const RHO_ALPHATEST_FLOWER_COMP = /* glsl */ `
+#ifdef USE_ALPHATEST
+  #ifdef ALPHA_TO_COVERAGE
+    float rhoFwRaw = fwidth(diffuseColor.a);
+    float rhoFwAA = min(rhoFwRaw, 1.0); // 窗宽钳 1（AA 带屏宽 ≤1px 的物理上界——w>1 仅远距亚像素花）
+    diffuseColor.a = mix(
+      smoothstep(alphaTest, alphaTest + rhoFwRaw, diffuseColor.a), // 叶域：r0.186 原式逐位（vUv.y < 3.0——叶卡 AA 零影响）
+      smoothstep(alphaTest - 0.5 * rhoFwAA, alphaTest + 0.5 * rhoFwAA, diffuseColor.a), // 花域：对称窗（vUv.y ≥ 3.0——平区恒满覆盖 + 边缘恒半覆盖）
+      step(3.0, vUv.y)); // 冻结 v 契约域路由（非 if——fwidth 顶层均匀控制流）
+    if (diffuseColor.a == 0.0) discard;
+  #else
+    if (diffuseColor.a < alphaTest) discard;
+  #endif
+#endif
+`;
+
+/** 花域补偿缓存键后缀（T014.10R Step 3b-2——program 内容变化即键变） */
+const RHO_ALPHATEST_COMP_KEY = '+fat';
 // ── 枝干（组 0）配方主体（<map_fragment> 后注入）──────────────────────────────────
 
 /** 枝干域：平滑低纹理微变 ±4%（High/Mid 共用——皮语言不立号第八例的工程处理：
@@ -973,6 +1022,23 @@ ${roughness}`,
   const presetKeySuffix = presetId === 'default' ? '' : `:${presetId}`;
   material.customProgramCacheKey = () => `rhododendron:canopy${levelKeySuffix(level)}${presetKeySuffix}`;
   applyTreeFadeDither(material); // T021.3 dither fade（direct 侧；aFadeOut 缺省 0 = 行为逐位不变，键 +dither）
+  if (isDefault) {
+    // T014.10R Step 3b-2：花域 A2C fwidth 距离侵蚀补偿（第三层 hook——fade append-only
+    // 先行保留 include 行，本层随后替换为 RHO_ALPHATEST_FLOWER_COMP；见该块头注的
+    // 顺序论证与域限定。default 三档全注入〔Mid/Low 花域 SIMPLE 同 0.03 坡宽同侵蚀〕）
+    const fadeHook = material.onBeforeCompile;
+    const fadeKeyFn = material.customProgramCacheKey as () => string;
+    const fadeBaseKey = fadeKeyFn.call(material); // rhododendron:canopy[:level]+dither
+    material.onBeforeCompile = (shader, renderer) => {
+      fadeHook.call(material, shader, renderer); // fade 注入先行（append-only——本层替换目标因此存在）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <alphatest_fragment>',
+        RHO_ALPHATEST_FLOWER_COMP,
+      );
+    };
+    material.customProgramCacheKey = () => `${fadeBaseKey}${RHO_ALPHATEST_COMP_KEY}`;
+  }
   return material;
 }
 

@@ -1,0 +1,241 @@
+{
+  "tool": "T014.10R Step 3a 静态推演（三案公式 × 场景 w × α 采样 → 输出覆盖率）",
+  "note": "覆盖率 = resolve 后花色权重；平区目标 = 1.0（满覆盖），边缘 0.5 目标 ≈ 0.5（半覆盖 AA）",
+  "scenarios": {
+    "M8": {
+      "w=1.2": {
+        "flat_a=1.0": {
+          "original": 0.376,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 1
+        },
+        "near-flat_a=0.95": {
+          "original": 0.316,
+          "a_symclamp": 0.993,
+          "b_hard": 0.95,
+          "c_slope3": 1
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.005,
+          "a_symclamp": 0.575,
+          "b_hard": 0.55,
+          "c_slope3": 0.043
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0.216,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      },
+      "w=1.6": {
+        "flat_a=1.0": {
+          "original": 0.232,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 0.989
+        },
+        "near-flat_a=0.95": {
+          "original": 0.193,
+          "a_symclamp": 0.993,
+          "b_hard": 0.95,
+          "c_slope3": 0.934
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.003,
+          "a_symclamp": 0.575,
+          "b_hard": 0.55,
+          "c_slope3": 0.025
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0.216,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      },
+      "w=2": {
+        "flat_a=1.0": {
+          "original": 0.156,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 0.844
+        },
+        "near-flat_a=0.95": {
+          "original": 0.129,
+          "a_symclamp": 0.993,
+          "b_hard": 0.95,
+          "c_slope3": 0.752
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.002,
+          "a_symclamp": 0.575,
+          "b_hard": 0.55,
+          "c_slope3": 0.016
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0.216,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      }
+    },
+    "2m": {
+      "w=0.9": {
+        "flat_a=1.0": {
+          "original": 0.583,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 1
+        },
+        "near-flat_a=0.95": {
+          "original": 0.5,
+          "a_symclamp": 1,
+          "b_hard": 0.95,
+          "c_slope3": 1
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.009,
+          "a_symclamp": 0.583,
+          "b_hard": 0.55,
+          "c_slope3": 0.074
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0.189,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      },
+      "w=1.4": {
+        "flat_a=1.0": {
+          "original": 0.292,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 1
+        },
+        "near-flat_a=0.95": {
+          "original": 0.244,
+          "a_symclamp": 0.993,
+          "b_hard": 0.95,
+          "c_slope3": 0.996
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.004,
+          "a_symclamp": 0.575,
+          "b_hard": 0.55,
+          "c_slope3": 0.032
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0.216,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      }
+    },
+    "18cm": {
+      "w=0.17": {
+        "flat_a=1.0": {
+          "original": 1,
+          "a_symclamp": 1,
+          "b_hard": 1,
+          "c_slope3": 1
+        },
+        "near-flat_a=0.95": {
+          "original": 1,
+          "a_symclamp": 1,
+          "b_hard": 0.95,
+          "c_slope3": 1
+        },
+        "edge_a=0.5": {
+          "original": 0,
+          "a_symclamp": 0.5,
+          "b_hard": 0.5,
+          "c_slope3": 0
+        },
+        "aa_a=0.55": {
+          "original": 0.209,
+          "a_symclamp": 0.89,
+          "b_hard": 0.55,
+          "c_slope3": 0.962
+        },
+        "outer_a=0.3": {
+          "original": 0,
+          "a_symclamp": 0,
+          "b_hard": 0,
+          "c_slope3": 0
+        }
+      }
+    }
+  },
+  "whiteAxisEstimate": {
+    "note": "平区 α=1 像素 mean 估算 = 241·cov + 193·(1−cov)（背景近似天空 mean 193）",
+    "rows": {
+      "original": {
+        "M8_cov": 0.232,
+        "M8_mean": 204.1,
+        "2m_cov": 0.292,
+        "2m_mean": 207,
+        "18cm_cov": 1,
+        "18cm_mean": 241
+      },
+      "a_symclamp": {
+        "M8_cov": 1,
+        "M8_mean": 241,
+        "2m_cov": 1,
+        "2m_mean": 241,
+        "18cm_cov": 1,
+        "18cm_mean": 241
+      },
+      "b_hard": {
+        "M8_cov": 1,
+        "M8_mean": 241,
+        "2m_cov": 1,
+        "2m_mean": 241,
+        "18cm_cov": 1,
+        "18cm_mean": 241
+      },
+      "c_slope3": {
+        "M8_cov": 0.989,
+        "M8_mean": 240.5,
+        "2m_cov": 1,
+        "2m_mean": 241,
+        "18cm_cov": 1,
+        "18cm_mean": 241
+      }
+    }
+  }
+}

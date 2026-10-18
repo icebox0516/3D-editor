@@ -322,8 +322,17 @@ const fmt = (x: number): string => {
  */
 export { CAMELLIA_FLOWER_CARD_W_MID };
 
-/** 花卡各向同性比（t 域单位→s 卡宽单位折算）：卡长/卡宽 = 1/0.85（家族花卡冻结比——cerasifera/persica/yedoensis/mume/hibiscus/rosa/rhododendron 一致） */
-const CAM_FLOWER_ASP = 1 / 0.85;
+/** 花卡 v 域卡心（T014.10R Step 3b-2 单朵卡心锚定）：(3.0 + 5.95) / 2 = 4.475——朵位
+ *  锚定卡 uv 中心的纵向锚（**v 域 [3.0,5.95] 数值不动**——域路由判定 v ≥ 3 依赖，
+ *  族冻结契约；gardenia GARD_FLOWER_V_CENTER 同值直搬）。旧 CAM_FLOWER_ASP =
+ *  1/0.85 常量随位点阵废止移除（gardenia/rosa 同判）。 */
+const CAM_FLOWER_V_CENTER = (3.0 + 5.95) / 2;
+
+/** 花卡纵向折算 ASP2（v 单位 → 卡宽单位）：名义 1/2.95 ≈ 0.33898（v 跨度 2.95 ↔
+ *  名义卡长 1×W_MID——名义常量 + 公差记档口径。旧位点阵 ASP = 1/0.85 折算隐含
+ *  1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽——错配 ~3.4× 即 Step 1 仲裁确证的
+ *  squeeze 根因〔gardenia/rosa 同值直搬〕） */
+const CAM_FLOWER_V_TO_S = 1 / 2.95;
 
 /**
  * 树高锚（风动摆幅归一 / 冠基带参考）：**2.5m 本地单源**（任务书裁定 8 体量
@@ -497,34 +506,33 @@ float camLeafAlpha(vec2 camUv, float camR, out float camLw, out float camLv, out
 // ── 朵级单瓣六瓣花卡 SDF（表面材质与深度材质共用——单一来源，禁复制粘贴）────────────
 
 /**
- * 花卡结构核心（方案 A 平移不变——rosa/rhododendron 朵位点阵复制源 + 参数域
- * 去相关）：camFSpread = 横向坐标重建（**朵级离散卡周期前提成立**：瓣图案以
- * 卡心为周期单元——位点阵任取最近点自然折叠任意 s）；**零 facVnoise**（inline
- * sin-hash ALU——深度同源红线）。v 采原始域坐标（平移不变场——卡内任意 v 窗口
- * 统计等价，对 3a 卡 v 基位稳健）。
- */
-const CAM_FLOWER_SITE = /* glsl */ `
-// 横向坐标重建（方案 A）：花卡 uv.u = 逐卡相位（序内同值，非空间坐标——花木族花卡契约；与 aLeafRand 同值双消费——3a 冻结接口③），
+ * 花卡结构核心（**T014.10R Step 3b-2：单朵卡心锚定**——gardenia Step 2 首例的
+ * 观花族铺开，原「方案 A 平移不变位点阵」废止。Step 1 仲裁确证：花几何发射单朵
+ * 近方卡〔ratio 0.9–1.1〕而位点阵从叶卡族「每卡多结构」语义冻结继承——ASP=1/0.85
+ * 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽错配 ~3.4× ⇒ 朵被纵向压扁成
+ * 横带 + 每卡 ~3 位点 vs「1 卡 = 1 朵」设计叙事）：camFSpread = 横向坐标重建保留
+ * （s 仍为位心绝对坐标——表面/深度两材质同名同值）；**camFSite = 朵位锚定卡 uv
+ * 中心**——bx = s − s_c（卡内横向坐标；s_c = uv.x 卡心横向锚，几何侧 placement.w
+ * 与重建轴逐位同向〔Step 3b-2 右手基修复〕⇒ 卡心处 s = s_c 精确）、by = (t −
+ * 4.475)·ASP2（名义折算 1/2.95）、变奏 hash 源 = 散列预处理 fract(s_c·4093.7)
+ * （s_c 为 |值| ~5 的 signed 实数——乘大系数散列后进族内 fract(hm·k) 链，乘法
+ * 散列 CPU/GPU 逐位一致）、present 恒 1（**株级花人口归 3a 挂点路由**——卡级
+ * 缺席语义废止：几何每卡一朵已保证，卡级缺席 = 空卡与「1 卡 = 1 朵」叙事冲突
+ * ——Step 2 裁定记档）。**零 facVnoise**（inline ALU——深度同源红线）。v 采原始
+ * 域坐标（v 域 [3.0,5.95] 数值不动——族冻结契约）。
+ */const CAM_FLOWER_SITE = /* glsl */ `
+// 横向坐标重建（方案 A 保留）：花卡 uv.u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——原逐卡相位废止；signed 实数，与 aLeafRand 同值双消费），
 // 取绝对横向量 s = dot(风前位置, 卡水平轴)/花卡宽域中值（卡水平轴 = normalize(cross(UP, 卡法线))
-// ——卡法线与 UP 非共线为几何侧卡姿态前提；±号对 |s| 结构无关；归一分母单源 = CAMELLIA_FLOWER_CARD_W_MID）。
-// 表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
+// ——卡法线与 UP 非共线为几何侧卡姿态前提；几何 placement.w 与本轴逐位同向〔Step 3b-2 右手基〕；
+// 归一分母单源 = CAMELLIA_FLOWER_CARD_W_MID）。表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
 float camFSpread(vec3 camFWPos, vec3 camFWNrm) {
   return dot(camFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), camFWNrm))) / ${fmt(CAMELLIA_FLOWER_CARD_W_MID)};
 }
-// 朵位点阵（「单生或成对」统计实现——簇内多朵归几何侧挂点 n∈{1,2}，卡窗单朵真比例约束；疏花大朵读向）：
-// 行距 0.90–0.96 + 行内点距 0.93–1.01 + 行错位逐行 hash → 1×1 卡窗期望 ≈1 朵；96% 点有花（缺席 = 花间空隙）。
+// 朵位锚定（T014.10R Step 3b-2 单朵卡心锚定——平移不变位点阵折叠废止）：1 卡 = 1 朵（朵人 = 3a 挂点路由）⇒ 位心 = 卡 uv 中心；
+// bx = s − s_c（卡内横向坐标）/ by = (t − 4.475)·ASP2（卡心纵向锚 + 名义折算 1/2.95）/ hash 源 = fract(s_c·4093.7) 散列预处理 / present 恒 1（株级花人口归 3a 挂点路由——卡级缺席语义废止）。
 vec4 camFSite(float camFS, float camFT, float camFPh) {
-  float camFSigT = 0.90 + 0.06 * fract(camFPh * 7.3 + 0.41); // 行距（逐卡相位键控——卡间统计差异）
-  float camFSigS = 0.93 + 0.08 * fract(camFPh * 6.1 + 0.23); // 行内点距
-  float camFKy = floor(camFT / camFSigT + 0.5);
-  float camFRh = fract(sin(camFKy * 293.3 + 37.9 + camFPh * 7.3) * 43758.5453); // 逐行 hash（错位去相关）
-  float camFTv = camFT - camFKy * camFSigT; // 距最近点行有符号纵距
-  float camFTc = (camFS - camFRh * camFSigS) / camFSigS;
-  float camFKm = floor(camFTc + 0.5);
-  float camFL = (camFTc - camFKm) * camFSigS; // 距最近点心有符号横距
-  float camFHm = fract(sin((camFKy * 7.0 + camFKm) * 293.3 + 37.9 + camFPh * 6.1) * 43758.5453); // 逐点 hash（u 相位通道——每卡花位差异）
-  float camFPresent = step(0.04, fract(camFHm * 7.3)); // 96% 点有花
-  return vec4(camFL, camFTv * ${fmt(CAM_FLOWER_ASP)}, camFHm, camFPresent);
+  float camFHm = fract(camFPh * 4093.7); // 散列预处理（s_c signed 实数 → [0,1) 变奏 hash 源；乘法散列 CPU/GPU 逐位一致）
+  return vec4(camFS - camFPh, (camFT - ${fmt(CAM_FLOWER_V_CENTER)}) * ${fmt(CAM_FLOWER_V_TO_S)}, camFHm, 1.0);
 }
 `;
 
@@ -572,7 +580,7 @@ float camFlowerAlpha(vec2 camFUv, float camFS, float camFRand, out float camFCup
   camFDot = pow(max(camFRip, 0.0), 3.0) * smoothstep(0.14, 0.20, camFRr) * (1.0 - smoothstep(0.34, 0.46, camFRr)) * camFSi.w * (1.0 - camFBudOn); // 药点环（12 点 pow3 锐化——可辨中档）
   camFRdl = mix(0.5, clamp(camFD / max(camFRad, 0.0001), 0.0, 1.0), camFSi.w); // 朵内径向 0→1（0 = 朵心 → 1 = 瓣缘——厚瓣缘亮带消费；结构外 0.5 中性）
   // 花色统计谱四端点谱位（红主「山茶」名锚 / 玫红 / 粉 / 白稀——FOC "rose or white" 种级域 + NC State 园艺全域：卡偏置 vLeafRand 同卡窗聚邻 + 朵 hash 混合变奏 → 红带 [0.64,1] 主导 ≈45% + 玫过渡带 ≈37% + 粉 ≈17% + 白稀 ≈1.5%）
-  camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFRand * 6.17) - 0.5) * 0.44, 0.0, 1.0);
+  camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFSi.z * 6.17) - 0.5) * 0.44, 0.0, 1.0);
   // 苞萼两轮弱表达（朵基身份位近景弱表达——族内首例苞萼建账位）：瓣间谷角向门 × 径向缘带绿鳞外露 + 谷角 alpha 外扩（外 4 小片 + 内大片轮数亚像素不分辨——两轮合并弱表达记档）
   float camFValley = 1.0 - smoothstep(0.30, 0.62, camFPet); // 瓣间谷角向门（谷 = 苞萼外露位）
   float camFCyxFr = (camFRad + camFRb * 0.07 * camFValley) - camFD; // 谷角苞萼缘外扩（0.07 Rb——绿鳞尖外露弱表达）
@@ -607,7 +615,7 @@ float camFlowerAlpha(vec2 camFUv, float camFS, float camFRand, out float camFCup
   float camFBudR = camFRb * (0.30 + 0.07 * fract(camFSi.z * 9.31));
   float camFDiscR = camFRb * 0.88; // 盘级 alpha（六瓣场随档去——影 texel 下不可辨）
   float camFDr = camFD / max(camFDiscR, 0.0001); // 盘级径向归一
-  camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFRand * 6.17) - 0.5) * 0.44, 0.0, 1.0); // 谱位统计（与 High 逐式）
+  camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFSi.z * 6.17) - 0.5) * 0.44, 0.0, 1.0); // 谱位统计（与 High 逐式）
   camFRdl = mix(0.5, clamp(camFDr, 0.0, 1.0), camFSi.w); // 盘级径向
   camFCup = (1.0 - smoothstep(0.12, 0.24, camFDr)) * camFSi.w * (1.0 - camFBudOn); // 盘级黄心（红盘黄心中距色征——连杯的盘级残读）
   camFBud = (1.0 - smoothstep(camFBudR * 0.86, camFBudR, camFD)) * camFSi.w * camFBudOn;
@@ -634,7 +642,7 @@ float camDepthAlpha(vec2 camUv, float camRand) {
     camD = mix(1.0, camLeafAlpha(vec2(camUv.x, camUv.y), camRand, camDLw, camDLv, camDLh), step(0.0001, camRand)); // 单叶卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   } else if (camUv.y < 6.0) {
     float camDCup = 0.0; float camDDot = 0.0; float camDRdl = 0.5; float camDVar = 0.5; float camDTint = 1.0; float camDBud = 0.0; float camDCyx = 0.0; // 哑元 out 参（色通道哑元——影 pass 不吃瓣级账）
-    camD = mix(1.0, camFlowerAlpha(vec2(camUv.x, camUv.y), camFSpread(vTreePos, vCardNrm), camRand, camDCup, camDDot, camDRdl, camDVar, camDTint, camDBud, camDCyx), step(0.0001, camRand)); // 花卡裁切（SIMPLE 三档同体）
+    camD = mix(1.0, camFlowerAlpha(vec2(camUv.x, camUv.y), camFSpread(vTreePos, vCardNrm), camRand, camDCup, camDDot, camDRdl, camDVar, camDTint, camDBud, camDCyx), step(0.0001, abs(camRand))); // 花卡裁切（SIMPLE 三档同体；T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c 为 signed 实数——abs 判零保持皮组 ≡0 双守卫语义，负锚卡不误判实心）
   }
   return camD;
 }
@@ -707,7 +715,7 @@ diffuseColor.rgb *= mix(vec3(1.12, 1.15, 1.02), vec3(1.0), float(gl_FrontFacing)
 
 /** 花域头（alpha 调用——方案 A 横向重建；High/Mid/Low 同体——档差在 camFlowerAlpha 变体） */
 const CAM_FLOWER_HEAD = /* glsl */ `
-// camellia:flower —— 朵级单瓣六瓣花卡 SDF 裁切（方案 A 平移不变——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 逐卡相位·花木族花卡契约）
+// camellia:flower —— 朵级单瓣六瓣花卡 SDF 裁切（方案 A 横向重建 + 卡心锚定〔T014.10R Step 3b-2〕——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 卡心横向锚 s_c）
 float camFCup; float camFDot; float camFRdl; float camFVar; float camFTint; float camFBud; float camFCyx;
 float camFAlpha = camFlowerAlpha(vUv, camFSpread(vTreePos, vCardNrm), vLeafRand, camFCup, camFDot, camFRdl, camFVar, camFTint, camFBud, camFCyx);
 diffuseColor.a = camFAlpha;
@@ -767,6 +775,47 @@ const CAM_TRANSLUCENCY_FOLIAGE = /* glsl */ `
 #endif
 `;
 
+
+// ── 花域 alphatest fwidth 距离侵蚀补偿（T014.10R Step 3a→3b-2 观花族铺开——default canopy 专属）────
+
+/**
+ * alphatest_fragment 花域补偿替换块（A2C 分支域限定改写——gardenia
+ * GARD_ALPHATEST_FLOWER_COMP 直搬）：three r0.186 原式 smoothstep(alphaTest,
+ * alphaTest + fwidth(α), α) 的窗以 0.5 为下阈、随 fwidth 上展——小花（M8/2m
+ * 花径 8–37px）时 2×2 quad 跨越整个 SDF 坡（坡宽 0.03 卡内单位 ≈ 0.4–1.1px）
+ * ⇒ quad 级 w = fwidth(α) ≈ 1–2 ⇒ 瓣内平区 α=1 的输出覆盖率被压到 0.16–0.26
+ * ——α_out 作为 MSAA 覆盖率 resolve 后花色被背景稀释 = 天空幽灵（红瓣 × 透空
+ * = 淡粉幽灵——camellia 014.8 红轴证伪读向的机制面）。
+ *
+ * 补偿（**花域 vUv.y ≥ 3.0 域限定**——冻结 v 契约）：**对称窗 + 窗宽钳 1**
+ * smoothstep(0.5−0.5·w', 0.5+0.5·w', α)，w' = min(w, 1.0)——① 平区 α=1 恒满
+ * 覆盖（远距恢复）；② 边缘 α=0.5 恒窗中心 = 影 pass 硬阈中心；③ AA 带屏宽
+ * ≤1px。叶域（vUv.y < 3.0）保持 r0.186 原式逐位。fwidth 在顶层均匀控制流求值
+ * （域路由用 mix/step 非 if）；`#else` 硬阈分支 = 原版逐位。注入方式：
+ * applyTreeFadeDither 之后的第三层 hook 包装（fade 注入锚 alphatest_fragment 行
+ * append-only 先行保留，本层随后替换——顺序结构性）。**default 三档专属**
+ * （foliage 花域分支不编译；bark 无 alphaTest；深度材质走 #else 硬阈零改动）。
+ * 缓存键追加 +fat。**无 warm 层记档**（T014.10R Step 3b-2：红/粉/紫红主导
+ * albedo 对天空蓝谱结构性免疫——白端短波吸收仅 rosa 白稀端铺开，本资产不铺）。
+ */
+const CAM_ALPHATEST_FLOWER_COMP = /* glsl */ `
+#ifdef USE_ALPHATEST
+  #ifdef ALPHA_TO_COVERAGE
+    float camFwRaw = fwidth(diffuseColor.a);
+    float camFwAA = min(camFwRaw, 1.0); // 窗宽钳 1（AA 带屏宽 ≤1px 的物理上界——w>1 仅远距亚像素花）
+    diffuseColor.a = mix(
+      smoothstep(alphaTest, alphaTest + camFwRaw, diffuseColor.a), // 叶域：r0.186 原式逐位（vUv.y < 3.0——叶卡 AA 零影响）
+      smoothstep(alphaTest - 0.5 * camFwAA, alphaTest + 0.5 * camFwAA, diffuseColor.a), // 花域：对称窗（vUv.y ≥ 3.0——平区恒满覆盖 + 边缘恒半覆盖）
+      step(3.0, vUv.y)); // 冻结 v 契约域路由（非 if——fwidth 顶层均匀控制流）
+    if (diffuseColor.a == 0.0) discard;
+  #else
+    if (diffuseColor.a < alphaTest) discard;
+  #endif
+#endif
+`;
+
+/** 花域补偿缓存键后缀（T014.10R Step 3b-2——program 内容变化即键变） */
+const CAM_ALPHATEST_COMP_KEY = '+fat';
 // ── 枝干（组 0）配方主体（<map_fragment> 后注入）──────────────────────────────────
 
 /** 枝干域：平滑低纹理微变 ±4%（High/Mid 共用——皮语言不立号第九例的工程处理：
@@ -952,6 +1001,23 @@ ${roughness}`,
   const presetKeySuffix = presetId === 'default' ? '' : `:${presetId}`;
   material.customProgramCacheKey = () => `camellia:canopy${levelKeySuffix(level)}${presetKeySuffix}`;
   applyTreeFadeDither(material); // T021.3 dither fade（direct 侧；aFadeOut 缺省 0 = 行为逐位不变，键 +dither）
+  if (isDefault) {
+    // T014.10R Step 3b-2：花域 A2C fwidth 距离侵蚀补偿（第三层 hook——fade append-only
+    // 先行保留 include 行，本层随后替换为 CAM_ALPHATEST_FLOWER_COMP；见该块头注的
+    // 顺序论证与域限定。default 三档全注入〔Mid/Low 花域 SIMPLE 同 0.03 坡宽同侵蚀〕）
+    const fadeHook = material.onBeforeCompile;
+    const fadeKeyFn = material.customProgramCacheKey as () => string;
+    const fadeBaseKey = fadeKeyFn.call(material); // camellia:canopy[:level]+dither
+    material.onBeforeCompile = (shader, renderer) => {
+      fadeHook.call(material, shader, renderer); // fade 注入先行（append-only——本层替换目标因此存在）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <alphatest_fragment>',
+        CAM_ALPHATEST_FLOWER_COMP,
+      );
+    };
+    material.customProgramCacheKey = () => `${fadeBaseKey}${CAM_ALPHATEST_COMP_KEY}`;
+  }
   return material;
 }
 

@@ -86,9 +86,13 @@ const smoothstepJS = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** 冻结接口派生数（与材质侧同式：花卡/叶卡 ASP = 家族冻结比 1/0.85；卡宽 = 本地单源 0.065） */
+/** 冻结接口派生数（与材质侧同式：叶卡 ASP = 家族冻结比 1/0.85；**花卡卡心锚定
+ *  ASP2 = 1/2.95〔GLSL 字面 0.33898〕+ 卡心 v 4.475 + hash 散列 4093.7——
+ *  T014.10R Step 3b-2 位点阵废止**；卡宽 = 本地单源 0.065） */
 const CARD_ASP = 1 / 0.85;
-const FLOWER_ASP = 1 / 0.85;
+const FLOWER_V_TO_S_GLSL = 0.33898; // fmt(1/2.95) 五位截断——GLSL 实际字面量
+const FLOWER_V_CENTER = 4.475; // (3.0 + 5.95) / 2 卡心 v
+const HASH_SCATTER = 4093.7; // s_c 散列预处理系数
 const CARD_W_MID = HIBISCUS_FLOWER_CARD_W_MID;
 
 /** GLSL float 字面量复算（与材质侧同式——五位有效截断） */
@@ -159,24 +163,18 @@ function hibLeafAlphaJS(r: number, u: number, v: number, variant: 'high' | 'mid'
 }
 
 /**
- * 朵级腋生花卡 JS 镜像（与 HIB_FLOWER_ALPHA 逐式对应）：ph = 逐卡相位；
- * (s, t) = 方案 A 重建横向量 + 原始域 v；r = vLeafRand（卡级谱偏置）。
+ * 朵级腋生花卡 JS 镜像（与 HIB_FLOWER_ALPHA 逐式对应）：ph = 卡心横向锚 s_c
+ * （T014.10R Step 3b-2——signed 实数）；(s, t) = 方案 A 重建横向量 + 原始域 v；
+ * r 形参保留但不再消费（谱偏置随位点阵废止换散列源——签名稳定调用面不变）。
  */
-function hibFlowerJS(ph: number, s: number, t: number, r: number): {
+function hibFlowerJS(ph: number, s: number, t: number, _r: number): {
   a: number; d: number; rad: number; rb: number; colR: number; cen: number; stg: number; rdl: number; fvar: number; pet: number; present: number; c5: number; bx: number; by: number; rot: number; siteX: number; siteT: number;
 } {
-  const sigT = 0.92 + 0.08 * fract(ph * 7.3 + 0.31);
-  const sigS = 0.94 + 0.08 * fract(ph * 6.1 + 0.53);
-  const ky = Math.floor(t / sigT + 0.5);
-  const rh = fract(Math.sin(ky * 293.7 + 31.7 + ph * 7.3) * 43758.5453);
-  const tv = t - ky * sigT;
-  const tc = (s - rh * sigS) / sigS;
-  const km = Math.floor(tc + 0.5);
-  const l = (tc - km) * sigS;
-  const hm = fract(Math.sin((ky * 7.0 + km) * 293.7 + 31.7 + ph * 6.1) * 43758.5453);
-  const present = fract(hm * 7.7) >= 0.05 ? 1 : 0;
-  const bx = l;
-  const by = tv * FLOWER_ASP;
+  // 卡心锚定展开（与 HIB_FLOWER_SITE 镜像同式——T014.10R Step 3b-2：位点阵废止）
+  const hm = fract(ph * HASH_SCATTER); // 散列预处理（s_c signed → [0,1) 变奏源）
+  const present = 1; // 株级花人口归 3a 挂点路由——卡级缺席语义废止（Step 3b-2）
+  const bx = s - ph;
+  const by = (t - FLOWER_V_CENTER) * FLOWER_V_TO_S_GLSL;
   const d = Math.hypot(bx, by);
   const rb = 0.40 + 0.05 * fract(hm * 6.31);
   const rot = fract(hm * 7.91) * 6.28318;
@@ -197,9 +195,9 @@ function hibFlowerJS(ph: number, s: number, t: number, r: number): {
   const cen = (1 - smoothstepJS(colR * 0.8, colR, d)) * present;
   const stg = (1 - smoothstepJS(colR * 0.24, colR * 0.4, d)) * present;
   const rdl = present ? clamp(d / Math.max(rad, 1e-4), 0, 1) : 0.5;
-  const fvar = present * clamp(0.5 + (fract(hm * 4.71) - 0.5) * 0.85 + (fract(r * 6.31) - 0.5) * 0.5, 0, 1);
+  const fvar = present * clamp(0.5 + (fract(hm * 4.71) - 0.5) * 0.85 + (fract(hm * 6.31) - 0.5) * 0.5, 0, 1); // 谱位（朵 hash 双通道——与 GLSL 逐式；Step 3b-2 卡偏置通道换散列源）
   const disc = -1 + present * (rad - d + 1);
-  return { a: clamp(disc / 0.03 + 0.5, 0, 1), d, rad, rb, colR, cen, stg, rdl, fvar, pet, present, c5, bx, by, rot, siteX: rh * sigS + km * sigS, siteT: ky * sigT };
+  return { a: clamp(disc / 0.03 + 0.5, 0, 1), d, rad, rb, colR, cen, stg, rdl, fvar, pet, present, c5, bx, by, rot, siteX: ph, siteT: FLOWER_V_CENTER };
 }
 
 /** 瓣基洋红径向双色权重 JS 镜像（与 HIB_FLOWER_COLOR 逐式对应） */
@@ -324,7 +322,7 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(HIBISCUS_FLOWER_CARD_W_MID).toBeLessThan(0.08);
   });
 
-  it('**两卡种 uv 契约分立**：叶卡 u = 卡内横向空间坐标（s = u−0.5 卡心居中——族级契约；**零方案 A 重建零世界投影零 cross**）+ v 原始域平移不变（列卡周期场）+ 花卡 u = 逐卡相位（花木族契约）+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP 各向同性折算（家族冻结比 1/0.85）', () => {
+  it('**两卡种 uv 契约分立**：叶卡 u = 卡内横向空间坐标（s = u−0.5 卡心居中——族级契约；**零方案 A 重建零世界投影零 cross**）+ v 原始域平移不变（列卡周期场）+ **花卡 u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——hibFPh = vUv.x，单朵卡心锚定位点阵废止）**+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP2 各向同性折算（花卡名义折算 1/2.95——位点阵家族冻结比 1/0.85 废止）', () => {
     const def = assemble(track(createHibiscusCanopyMaterial()), THREE.ShaderLib.physical);
     expect(def.fragmentShader).toContain('hibLeafAlpha(vUv, vLeafRand'); // 叶卡直通（u = 卡内空间坐标 / vLeafRand = 逐卡 hash 源）
     expect(def.fragmentShader).toContain('float hibS = hibUv.x - 0.5;'); // 卡心居中（族级契约）
@@ -334,10 +332,15 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(leafSdf).not.toContain('cross(');
     expect(leafSdf).toContain(`(hibT - hibTk) * ${fmtT(CARD_ASP)}`); // 列卡各向同性折算（家族冻结比）
     expect(def.fragmentShader).toContain('if (vUv.y >= 3.0) {'); // default 双域分支（盛花身份卡）
-    expect(def.fragmentShader).toContain('float hibFPh = hibFUv.x;'); // 花卡 u = 逐卡相位（花木族契约）
-    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), hibFWNrm))'); // 方案 A 横向重建（朵级离散卡周期前提成立）
-    expect(def.fragmentShader).toContain(`hibFSite(hibFS, hibFT, hibFPh`); // 朵位点阵核
-    expect(def.fragmentShader).toContain(`hibFTv * ${fmtT(FLOWER_ASP)}`); // 花卡 ASP 折算
+    expect(def.fragmentShader).toContain('float hibFPh = hibFUv.x;'); // 花卡 u = 卡心横向锚（Step 3b-2 语义升级——signed 实数）
+    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), hibFWNrm))'); // 方案 A 横向重建（保留——卡心处 s = s_c 精确的重建前提）
+    expect(def.fragmentShader).toContain(`hibFSite(hibFS, hibFT, hibFPh`); // 朵位锚定核
+    const site = siteOf(def.fragmentShader);
+    expect(site).toContain('return vec4(hibFS - hibFPh, (hibFT - 4.475) * 0.33898, hibFHm, 1.0);'); // 单朵卡心锚定：bx = s − s_c / by = (t − 卡心 v)·ASP2 / present 恒 1
+    expect(site).toContain('hibFHm = fract(hibFPh * 4093.7);'); // 散列预处理 hash 源（s_c signed 实数）
+    expect(site).not.toContain('hibFSigT'); // 位点阵折叠废止（T014.10R Step 3b-2）
+    expect(site).not.toContain('hibFKy'); // 行折叠废止
+    expect(site).not.toContain('293.7'); // 逐行/逐点 sin-hash 链废止
     expect(def.fragmentShader).toContain('varying vec3 vCardNrm;'); // 重建 varying 仅 default 编译
     const foliage = assemble(track(createHibiscusCanopyMaterial('high', 'foliage')), THREE.ShaderLib.physical);
     expect(foliage.fragmentShader).not.toContain('hibFSpread'); // foliage 无花卡代码（花域分支不编译）
@@ -355,7 +358,8 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(shader.fragmentShader).toContain('if (hibUv.y < 3.0) {'); // 叶卡域（第一路）
     expect(shader.fragmentShader).toContain('} else if (hibUv.y < 6.0) {'); // 花卡域（第二路）+ 皮实心（守卫初值方向）
     expect(shader.fragmentShader).toContain('float hibD = 1.0;'); // 守卫初值（X4000 口径——v≥6.0 皮组域 → 实心）
-    expect(shader.fragmentShader).toContain('step(0.0001, hibRand)'); // rand 守卫（皮组 aLeafRand 恒 0——platanus 先例；与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, hibRand)'); // rand 守卫（叶卡域原式——叶卡 rand ∈ [0,1)；皮组 aLeafRand 恒 0 与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, abs(hibRand))'); // 花卡域 abs 判零（T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c signed 实数——皮组 ≡0 双守卫语义保持，负锚卡不误判实心）
     expect(shader.fragmentShader).toContain('hibLeafAlpha(vec2(hibUv.x, hibUv.y), hibRand'); // 叶卡深度同 hash 源
     expect(shader.fragmentShader).toContain('hibFlowerAlpha(vec2(hibUv.x, hibUv.y), hibFSpread(vTreePos, vCardNrm), hibRand'); // 花卡深度（方案 A 同式同名）
     expect(shader.fragmentShader).toContain('varying float vLeafRand;'); // SDF 输入面 = 卡 uv + vLeafRand（表面/深度同名同值）
@@ -578,12 +582,13 @@ describe('互生单叶列卡 SDF——菱形 3 裂新差分位 + 互生选边 + 
 });
 
 describe('朵级腋生花卡 SDF——族内观花子域首例·朵级大花 5–8cm（钟形五瓣场 + 蕊柱 + 瓣基洋红 + 四端点色谱）', () => {
-  it('结构字面量：朵位点阵（行距 0.92–0.98 + 点距 0.94–1.02 + 95% 点有花）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（hibFZ2/hibFZ4/hibFRe5——禁 Re(z³) 缺陷式）+ 倒卵瓣场（谷 0.48 + pow0.60——钟形喇叭平展读向）+ 朵半径 0.40–0.45 + 蕊柱 0.24–0.27 Rb + 径向双色 smoothstep(0.10, 0.48) + 四端点谱三段链 + 纸质缘（微皱 8P²−8P+1 + 缘亮带）+ 坡宽 0.03', () => {
+  it('结构字面量：**朵位卡心锚定（T014.10R Step 3b-2——位点阵废止）**（bx = s − s_c + by = (t − 4.475)·ASP2 名义折算 1/2.95 + hash 源 = fract(s_c·4093.7) 散列 + present 恒 1〔株级花人口归 3a 挂点路由〕）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（hibFZ2/hibFZ4/hibFRe5——禁 Re(z³) 缺陷式）+ 倒卵瓣场（谷 0.48 + pow0.60——钟形喇叭平展读向）+ 朵半径 0.40–0.45 + 蕊柱 0.24–0.27 Rb + 径向双色 smoothstep(0.10, 0.48) + 四端点谱三段链 + 纸质缘（微皱 8P²−8P+1 + 缘亮带）+ 坡宽 0.03', () => {
     const { fragmentShader } = assemble(track(createHibiscusCanopyMaterial()), THREE.ShaderLib.physical);
     const site = siteOf(fragmentShader);
-    expect(site).toContain('float hibFSigT = 0.92 + 0.08 * fract(hibFPh * 7.3 + 0.31);'); // 行距
-    expect(site).toContain('float hibFSigS = 0.94 + 0.08 * fract(hibFPh * 6.1 + 0.53);'); // 点距
-    expect(site).toContain('step(0.05, fract(hibFHm * 7.7))'); // 95% 点有花
+    expect(site).toContain('hibFHm = fract(hibFPh * 4093.7);'); // 散列预处理（s_c signed → [0,1) 变奏源）
+    expect(site).toContain('return vec4(hibFS - hibFPh, (hibFT - 4.475) * 0.33898, hibFHm, 1.0);'); // 卡心锚定三件 + present 恒 1
+    expect(site).not.toContain('hibFSigT'); // 位点阵废止（行距键控 absence）
+    expect(site).not.toContain('sin(hibFKy'); // 逐行 sin-hash 链废止
     const flower = flowerAlphaOf(fragmentShader);
     // 正确链（z² → z⁴ → Re(z⁵)——viburnum/micromalus 修正链字面）
     expect(flower).toContain('vec2 hibFZ2 = vec2(hibFZ.x * hibFZ.x - hibFZ.y * hibFZ.y, 2.0 * hibFZ.x * hibFZ.y);');
@@ -634,7 +639,7 @@ describe('朵级腋生花卡 SDF——族内观花子域首例·朵级大花 5�
     let rising = false;
     for (let i = 1; i <= 360; i++) {
       const ang = (i / 360) * 6.28318;
-      const cur = hibFlowerJS(ph, center.siteX + Math.cos(ang) * 0.18, center.siteT + Math.sin(ang) * 0.18 / FLOWER_ASP, 0.5).pet;
+      const cur = hibFlowerJS(ph, center.siteX + Math.cos(ang) * 0.18, center.siteT + Math.sin(ang) * 0.18 / FLOWER_V_TO_S_GLSL, 0.5).pet;
       if (cur > prev && !rising) rising = true;
       if (cur < prev && rising) { peaks++; rising = false; }
       prev = cur;
@@ -817,7 +822,7 @@ describe('双卡 preset 路由（default 盛花双域/foliage 叶域——缺省
     ];
     for (const material of variants) {
       expect(material.color.getHex()).toBe(HIBISCUS_FLOWER_LILAC_COLOR); // 回退 default（盛花主读向）
-      expect(material.customProgramCacheKey()).toBe('hibiscus:canopy+dither');
+      expect(material.customProgramCacheKey()).toBe('hibiscus:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加
     }
     const base = assemble(variants[0]!, THREE.ShaderLib.physical);
     for (const material of variants.slice(1)) {
@@ -868,9 +873,9 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
       expect(material.customProgramCacheKey()).toBe(key);
       keys.add(material.customProgramCacheKey());
     };
-    expectKey(track(createHibiscusCanopyMaterial()), 'hibiscus:canopy+dither');
-    expectKey(track(createHibiscusCanopyMaterial('mid')), 'hibiscus:canopy:mid+dither');
-    expectKey(track(createHibiscusCanopyMaterial('low')), 'hibiscus:canopy:low+dither');
+    expectKey(track(createHibiscusCanopyMaterial()), 'hibiscus:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加（default 三档）
+    expectKey(track(createHibiscusCanopyMaterial('mid')), 'hibiscus:canopy:mid+dither+fat');
+    expectKey(track(createHibiscusCanopyMaterial('low')), 'hibiscus:canopy:low+dither+fat');
     expectKey(track(createHibiscusCanopyMaterial('high', 'foliage')), 'hibiscus:canopy:foliage+dither');
     expectKey(track(createHibiscusCanopyMaterial('mid', 'foliage')), 'hibiscus:canopy:mid:foliage+dither');
     expectKey(track(createHibiscusCanopyMaterial('low', 'foliage')), 'hibiscus:canopy:low:foliage+dither');
@@ -1248,5 +1253,89 @@ describe('TimeUniformService 兼容（冻结风相位——固定机位取证纪
     const scene = new THREE.Scene().add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material));
     clock.apply(scene);
     expect(materialUniformsOf(material).uTime!.value).toBeCloseTo(0.5, 10); // 静止在冻结帧
+  });
+});
+
+describe('T014.10R Step 3a→3b-2 花域 A2C fwidth 距离侵蚀补偿（a_symclamp 对称窗 + 窗宽钳 1——default canopy 第三层 hook 专属；gardenia Step 3a 首例的观花族铺开实施锁。紫粉主导 albedo 对天空蓝谱结构性免疫——本资产无 warm 层）', () => {
+  /** a_symclamp / original 的 JS 镜像（与 gardenia 同式——static 推演锚） */
+  const sstepT = (a: number, b: number, x: number): number => {
+    const t = clamp((x - a) / (b - a || 1e-12), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const symClampJS = (alpha: number, w: number): number => sstepT(0.5 - 0.5 * Math.min(w, 1), 0.5 + 0.5 * Math.min(w, 1), alpha);
+  const originalJS = (alpha: number, w: number): number => sstepT(0.5, 0.5 + w, alpha);
+
+  it('注入在位 + 域限定：default 三档 fragmentShader 含补偿块（fwidth 捕获 + min(w,1) 钳 + mix 域路由 + 对称窗分支 + 叶域原式分支 + 双 discard 分支）；default 无 alphatest_fragment 原句（include 行已被补偿块替换）；foliage/bark/深度零补偿块（hibFw absence）且原句恰一次', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createHibiscusCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).toContain('float hibFwRaw = fwidth(diffuseColor.a);');
+      expect(frag).toContain('float hibFwAA = min(hibFwRaw, 1.0);'); // 窗宽钳 1（AA 带屏宽 ≤1px 物理上界）
+      expect(frag).toContain('smoothstep(alphaTest - 0.5 * hibFwAA, alphaTest + 0.5 * hibFwAA, diffuseColor.a)'); // 花域对称窗
+      expect(frag).toContain('smoothstep(alphaTest, alphaTest + hibFwRaw, diffuseColor.a)'); // 叶域：r0.186 原式逐位（w 未钳）
+      expect(frag).toContain('step(3.0, vUv.y)'); // 冻结 v 契约域路由（mix/step 非 if——quad 导数均匀控制流）
+      expect(frag).toContain('if (diffuseColor.a == 0.0) discard;'); // A2C 分支 discard 原语义
+      expect(frag).toContain('if (diffuseColor.a < alphaTest) discard;'); // 非 MSAA 硬阈回退分支原句
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(0); // include 行已被补偿块替换
+    }
+    for (const material of [
+      track(createHibiscusCanopyMaterial('high', 'foliage')),
+      track(createHibiscusCanopyMaterial('mid', 'foliage')),
+      track(createHibiscusCanopyMaterial('low', 'foliage')),
+      track(createHibiscusBarkMaterial()),
+    ]) {
+      const frag = assemble(material, THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).not.toContain('hibFw'); // 非花域材质零补偿块（叶卡 AA 零影响的结构性保证）
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1); // 原句保留
+    }
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createHibiscusCanopyDepthMaterial(level)), THREE.ShaderLib.depth).fragmentShader;
+      expect(frag).not.toContain('hibFw'); // 深度链零补偿
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1);
+    }
+  });
+
+  it('hook 顺序：补偿块先于 fade dither discardBody（两门 AND——fade append-only 锚 include 行后，补偿替换该行后 discardBody 落位其后顶层）', () => {
+    const frag = assemble(track(createHibiscusCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    const compIdx = frag.indexOf('float hibFwRaw = fwidth(diffuseColor.a);');
+    const fadeIdx = frag.indexOf('float tfdNoise =');
+    expect(compIdx).toBeGreaterThan(0);
+    expect(fadeIdx).toBeGreaterThan(compIdx);
+  });
+
+  it('键纪律：default 三档键以 +dither+fat 结尾（fade 键之上 3b-2 补偿追加——配方变即键变）；foliage 键不含 +fat；补偿注入点缺失即抛（alphatest include 摘除 → 「注入点缺失」）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const key = (track(createHibiscusCanopyMaterial(level)).customProgramCacheKey as () => string)();
+      expect(key.endsWith('+dither+fat')).toBe(true);
+    }
+    expect((track(createHibiscusCanopyMaterial('high', 'foliage')).customProgramCacheKey as () => string)()).not.toContain('+fat');
+    const material = track(createHibiscusCanopyMaterial());
+    const shader = {
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader.replace('#include <alphatest_fragment>', ''),
+      uniforms: {},
+    };
+    expect(() => material.onBeforeCompile(shader as unknown as WebGLProgramParametersWithUniforms, {} as unknown as THREE.WebGLRenderer)).toThrow('注入点缺失');
+  });
+
+  it('公式数值镜像（gardenia Step 3a static 推演锚同式）：平区 α=1 恒恢复 1.0（w 任意）/ 边缘 α=0.5 恰 0.5（AA 半覆盖语义）/ 近平区 α=0.95 w=1.6 ≈ 0.993 / AA 带 α=0.55 w=0.17 ≈ 0.89 / 外区 α=0.3 w=1.2 ≈ 0.216 vs original 0 + original 平区 α=1 w=1.6 ≈ 0.232（侵蚀对照）', () => {
+    for (const w of [0.17, 0.9, 1.2, 1.4, 1.6, 2.0]) {
+      expect(symClampJS(1.0, w)).toBeCloseTo(1.0, 12); // 平区恒满覆盖（远距恢复——M8/2m 判据核心）
+      expect(symClampJS(0.5, w)).toBeCloseTo(0.5, 12); // 边缘恒半覆盖（对称窗中心性质）
+    }
+    expect(symClampJS(0.95, 1.6)).toBeCloseTo(0.993, 2);
+    expect(symClampJS(0.55, 0.17)).toBeCloseTo(0.89, 2);
+    expect(symClampJS(0.3, 1.2)).toBeCloseTo(0.216, 2);
+    expect(originalJS(0.3, 1.2)).toBe(0);
+    expect(originalJS(1.0, 1.6)).toBeCloseTo(0.232, 2);
+  });
+
+  it('深度链同步核验（零改动面记录）：深度材质零 hibFw（影 pass 走 #else 硬阈无 fwidth 平滑无侵蚀）+ 补偿后花域颜色链 AA 中心 = alphaTest 与影链硬阈中心 0.5 一致', () => {
+    const depth = track(createHibiscusCanopyDepthMaterial());
+    expect(depth.alphaTest).toBe(0.5);
+    const depthFrag = assemble(depth, THREE.ShaderLib.depth).fragmentShader;
+    expect(depthFrag).not.toContain('hibFw');
+    expect(count(depthFrag, '#include <alphatest_fragment>')).toBe(1);
+    const frag = assemble(track(createHibiscusCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag).toContain('smoothstep(alphaTest - 0.5 * hibFwAA, alphaTest + 0.5 * hibFwAA, diffuseColor.a)');
   });
 });

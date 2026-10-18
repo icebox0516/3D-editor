@@ -1,0 +1,94 @@
+{
+ "label": "camellia",
+ "frame": "1920x1080",
+ "diffPixels": 289,
+ "bboxY": {
+  "minY": 353,
+  "maxY": 463
+ },
+ "split": {
+  "warmWhite": {
+   "px": 3,
+   "pct": 1,
+   "meanRgb": [
+    201.3,
+    193.3,
+    168.3
+   ],
+   "spanY": [
+    365,
+    378
+   ]
+  },
+  "red": {
+   "px": 69,
+   "pct": 23.9,
+   "meanRgb": [
+    187.5,
+    115.8,
+    129
+   ],
+   "spanY": [
+    354,
+    398
+   ]
+  },
+  "purple": {
+   "px": 49,
+   "pct": 17,
+   "meanRgb": [
+    189,
+    156.3,
+    182
+   ],
+   "spanY": [
+    353,
+    408
+   ]
+  },
+  "coolWhite": {
+   "px": 91,
+   "pct": 31.5
+  },
+  "green": {
+   "px": 19,
+   "pct": 6.6
+  },
+  "other": {
+   "px": 58,
+   "pct": 20.1
+  }
+ },
+ "bandProfile": [
+  {
+   "rows": "300-359",
+   "diff": 35,
+   "warm": 0,
+   "red": 11,
+   "purple": 6,
+   "cool": 10,
+   "green": 3,
+   "other": 5
+  },
+  {
+   "rows": "360-419",
+   "diff": 245,
+   "warm": 3,
+   "red": 58,
+   "purple": 43,
+   "cool": 77,
+   "green": 15,
+   "other": 49
+  },
+  {
+   "rows": "420-479",
+   "diff": 9,
+   "warm": 0,
+   "red": 0,
+   "purple": 0,
+   "cool": 4,
+   "green": 1,
+   "other": 4
+  }
+ ]
+}

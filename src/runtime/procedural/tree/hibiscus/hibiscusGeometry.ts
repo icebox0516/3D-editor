@@ -70,9 +70,10 @@
  *   posHash 确定性散列〔零 rng〕逐卡派生，测试锁带）；方位 = 簇切向水平投影
  *   （近铅垂回退 posHash 方位——mume 腋生列「方位公式零 rng」纪律）；卡宽 =
  *   花卡宽域 **0.05–0.08m**（花径 5–8cm 近 1:1——朵级已是质量单元）× 近圆比
- *   0.9–1.1（5 瓣辐射对称冠面；蕊柱/瓣基洋红双色/纸质瓣缘归 3b SDF）；u = 逐卡
- *   相位（花木族花卡契约——横向空间坐标由 3b 方案 A 位置投影重建，3b import
- *   HIBISCUS_FLOWER_CARD_W_MID 归一）。
+ *   0.9–1.1（5 瓣辐射对称冠面；蕊柱/瓣基洋红双色/纸质瓣缘归 3b SDF）；u = 卡心
+ *   横向锚 s_c（T014.10R Step 3b-2 语义升级——花木族花卡 u「逐卡相位」的观花
+ *   族铺开〔gardenia Step 2 首例后直搬〕：s_c = dot(卡心, 右手基宽轴)/
+ *   HIBISCUS_FLOWER_CARD_W_MID，3b SDF 朵位锚定卡 uv 中心〔单朵卡心锚定〕）。
  *
  * ── uv 契约（冻结接口 2——族内三域卡组规范第四→第五数据点：域阈值 3.0 / 6.0
  *    承 pittosporum/viburnum/nandina 终态；两卡种 u 语义分域承载）──
@@ -81,11 +82,14 @@
  *     族契约，材质叶 SDF 卡心居中消费；**u 不当逐卡相位用**）；逐卡相位/变奏
  *     宿主 = aLeafRand；
  *   - **花域 v ∈ [3.0, 5.95]**（卡根〔冠面下缘〕3.0 → 卡尖〔冠面上缘〕5.95，
- *     <6.0 守卫）：u = **逐卡相位**（候选 rand 卡内 6 顶点同值——花木族花/果卡
- *     契约〔yedoensis/koe/lagerstroemia/pittosporum/viburnum/nandina 同契约〕；
- *     横向空间坐标由 3b 方案 A 位置投影重建〔s = dot(position, normalize(cross(
- *     UP, 花面法线))) / HIBISCUS_FLOWER_CARD_W_MID〕）；**u 不当横向空间坐标用**
- *     ——两卡种 u 语义分域双契约，材质按 v 域路由；
+ *     <6.0 守卫）：u = **卡心横向锚 s_c**（候选 6 顶点同值——**T014.10R
+ *     Step 3b-2 语义升级**：原「逐卡相位」〔花木族花/果卡契约〕换为卡心横向锚
+ *     s_c = dot(卡心, 右手基宽轴)/HIBISCUS_FLOWER_CARD_W_MID〔gardenia Step 2
+ *     首例演化的观花族铺开〕——3b SDF 朵位锚定卡 uv 中心〔单朵卡心锚定，
+ *     平移不变位点阵折叠废止〕；宽轴 = normalize(cross(UP, 花面法线)) 逐位
+ *     同向〔右手基修复——本例原 w = axis×UP 恰反向，镜像为 UP×axis〕⇒ 方案 A
+ *     横向重建在卡心处 = u 精确）；**u 为 signed 实数**（消费面 hash 式安全）；
+ *     两卡种 u 语义分域双契约，材质按 v 域路由；
  *   - **皮域 v ∈ [6.0, 6.97]**（逐管归一弧长，底盖 6.485——族先例同法）：全网格
  *     v 域身份标记单调可分（v<3 ⇔ 叶卡 / 3≤v<6 ⇔ 花卡 / v≥6 ⇔ 皮），深度材质可
  *     纯 v 域路由，皮材质按归一弧长做**枝龄 v 域门控 v = 6.0 + ageNorm·0.97**
@@ -93,9 +97,12 @@
  *     ——Spec Unknown 端工程设定记档〕——两段谱系的 3b 消费面，色值 import
  *     HIBISCUS_PRESET_COLOR_ANCHORS.twig/oldStem 单源禁手写〔冻结接口 6——
  *     色锚在 profile，几何侧零色值〕）；
- *   - **aLeafRand = 逐卡变奏宿主（两卡种共用契约）**：逐卡 ∈ [0,1) 同卡 6 顶点同值
- *     （组 1 全卡真实值；皮组恒 0）——花卡 uv.u 与 aLeafRand 同值双消费（相位 +
- *     变奏一源；花色谱统计谱〔白/淡粉/淡紫/紫红——3b aLeafRand 消费〕同宿主）；
+ *   - **aLeafRand = 逐卡变奏宿主（两卡种共用契约）**：同卡 6 顶点同值（组 1
+ *     全卡真实值；皮组恒 0）——**单叶卡 ∈ [0,1)；花卡 = 卡心横向锚 s_c**
+ *     （T014.10R Step 3b-2——signed 实数，与 uv.u 同值双消费〔锚定 + 变奏
+ *     一源〕；深度材质花卡域守卫取 abs 判零〔皮组 ≡ 0 双守卫语义保持〕）；
+ *     花色谱统计谱〔白/淡粉/淡紫/紫红〕变奏 hash 源 = 散列预处理
+ *     fract(s_c·4093.7)〔3b 消费〕；
  *     aBend 卡内根→尖非降（根 0.12·hw / 尖 0.52+0.44·hw——两卡种同公式同常数；
  *     **花卡面卡的顶点契约实值**〔分档在 3b 材质侧消费——花面自由度弱于叶面〕）；
  *     aSeed = 实例级个体相位（Runtime/D20.4 注入，几何零提供）。
@@ -448,9 +455,10 @@ export const HIBISCUS_FLOWER_CARD_W_MID = (FLOWER_CARD_W_MIN + (FLOWER_CARD_W_MI
 const LEAF_UV_V_BASE = 0.0;
 const LEAF_UV_V_TIP = 2.97;
 /** 花域 uv 常量（三域之二：花域 v ∈ [3.0, 5.95]）：卡根（冠面下缘）3.0 → 卡尖
- *  （冠面上缘）5.95（<6.0 守卫——与皮域 v ≥ 6.0 严格隔离）；**u = 逐卡相位**
- *  （候选 rand 卡内 6 顶点同值——花木族花/果卡契约；横向空间坐标由 3b 方案 A
- *  位置投影重建——与叶卡 u 分立双契约） */
+ *  （冠面上缘）5.95（<6.0 守卫——与皮域 v ≥ 6.0 严格隔离）；**u = 卡心横向锚
+ *  s_c**（候选 6 顶点同值——T014.10R Step 3b-2 语义升级：原逐卡相位换为
+ *  dot(卡心, 右手基宽轴)/HIBISCUS_FLOWER_CARD_W_MID；3b SDF 朵位锚定卡 uv
+ *  中心〔卡心 v = 4.475〕——与叶卡 u 分立双契约） */
 const FLOWER_UV_V_BASE = 3.0;
 const FLOWER_UV_V_TIP = 5.95;
 
@@ -589,8 +597,8 @@ function flowerPlacementOf(
   const pos = new THREE.Vector3(cluster.cx, cluster.cy, cluster.cz)
     .addScaledVector(outward, Math.min(FLOWER_AXIL_OUT * cluster.radius, FLOWER_AXIL_OUT_CAP))
     .addScaledVector(UP, FLOWER_AXIL_LIFT);
-  const w = axis.clone().cross(UP).normalize(); // 面内水平宽轴（axis 非铅垂 ⇒ 稳定）
-  const l = w.clone().cross(axis).normalize(); // 面内上向长轴（v 根→尖沿之）
+  const w = UP.clone().cross(axis).normalize(); // 面内水平宽轴（T014.10R Step 3b-2 右手基：原 axis×UP 与重建轴 normalize(cross(UP, axis)) 恰反向〔dot=−1〕——镜像为 UP×axis 同向，w×l = axis 绕向 winding·normal −1→+1）
+  const l = axis.clone().cross(w).normalize(); // 面内上向长轴（axis×w = 旧 w×axis ⇒ l 方向逐位不变，v 根→尖语义保持）
   return { pos, w, l, axis, tiltDeg };
 }
 
@@ -756,7 +764,7 @@ function growBranch(
         // 落域——两卡源共用同消费流（叶/花尺寸域在烘焙阶段按角色键控映射）
         const widthU = rng(); // 1 次
         const aspectU = rng(); // 1 次
-        const rand = rng(); // 1 次（aLeafRand 逐卡相位/变奏——花卡 uv.u 同值双消费）
+        const rand = rng(); // 1 次（单叶卡 aLeafRand 相位/变奏——花卡 rand 不再消费此流〔T014.10R Step 3b-2 锚定换源〕，但消费次数不变保 rng 流稳定）
         if (kept) {
           ctx.candidates.push({
             center: cardCenter,
@@ -1148,9 +1156,13 @@ export function buildHibiscusGeometry(
         const r1 = placement.pos.clone().addScaledVector(placement.l, -len / 2).addScaledVector(placement.w, halfW);
         const t0 = r0.clone().addScaledVector(placement.l, len);
         const t1 = r1.clone().addScaledVector(placement.l, len);
+        // 卡心横向锚 s_c 同式换源（Low 花面壳卡——High 花卡同派生源同锚定；原
+        // shellCardRandOf 随机相位废止，T014.10R Step 3b-2；placement.w 水平 ⇒
+        // minY 贴地平移〔纯 y 向〕不改 dot 值）
+        const anchorS = placement.pos.dot(placement.w) / HIBISCUS_FLOWER_CARD_W_MID;
         emitCardSpatial(
           cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis,
-          shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 2), true,
+          anchorS, true,
           FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw,
         );
         flowerCards++;
@@ -1178,7 +1190,8 @@ export function buildHibiscusGeometry(
         //    花面法线 = 外向方位 × 仰角 30°–55°（posHash 散列——喇叭口外向仰展）；
         //    宽轴 = 外向水平垂直、长轴 = 面内上向（v 根→尖沿之）、法线 = 长轴×宽轴
         //    （= 花面外向仰法线——方案 A 位置投影重建前提，3b import
-        //    HIBISCUS_FLOWER_CARD_W_MID 归一）；u = 逐卡相位 ──
+        //    HIBISCUS_FLOWER_CARD_W_MID 归一）；u = 卡心横向锚 s_c（T014.10R
+        //    Step 3b-2）──
         const placement = flowerPlacementOf(
           {
             cx: cluster.center.x,
@@ -1199,7 +1212,15 @@ export function buildHibiscusGeometry(
         const r1 = placement.pos.clone().addScaledVector(placement.l, -len / 2).addScaledVector(placement.w, halfW);
         const t0 = r0.clone().addScaledVector(placement.l, len);
         const t1 = r1.clone().addScaledVector(placement.l, len);
-        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis, card.rand, true, FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw);
+        // 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级：花卡 u 从逐卡随机相位换为
+        // dot(卡心, 宽轴)/HIBISCUS_FLOWER_CARD_W_MID——placement.w = 右手基水平宽轴 =
+        // normalize(cross(UP, 花面法线)) 逐位同向〔Step 3b-2 右手基修复——本例
+        // 原 w = axis×UP 恰与重建轴反向，镜像为 UP×axis〕⇒ 材质 hibFSpread 重建
+        // 的 s 在卡心处 = s_c 精确，SDF 朵位锚定卡 uv 中心；w 水平 ⇒ minY 贴地
+        // 平移（纯 y 向）不改 dot 值。aLeafRand 与 uv.u 同源双消费随换（变奏
+        // hash 源 + 风颤相位宿主——signed 实数，消费面均 hash 式安全）。
+        const anchorS = placement.pos.dot(placement.w) / HIBISCUS_FLOWER_CARD_W_MID;
+        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis, anchorS, true, FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw);
         flowerCards++;
         clusterLeaves[card.clusterIndex]!++;
         cardRhat.push(card.rhat);

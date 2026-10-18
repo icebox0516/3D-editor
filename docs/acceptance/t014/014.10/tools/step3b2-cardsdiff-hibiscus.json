@@ -1,0 +1,104 @@
+{
+ "label": "hibiscus",
+ "frame": "1920x1080",
+ "diffPixels": 751,
+ "bboxY": {
+  "minY": 346,
+  "maxY": 496
+ },
+ "split": {
+  "warmWhite": {
+   "px": 11,
+   "pct": 1.5,
+   "meanRgb": [
+    198.9,
+    196.5,
+    183.5
+   ],
+   "spanY": [
+    348,
+    439
+   ]
+  },
+  "red": {
+   "px": 3,
+   "pct": 0.4,
+   "meanRgb": [
+    165.3,
+    130,
+    135
+   ],
+   "spanY": [
+    365,
+    430
+   ]
+  },
+  "purple": {
+   "px": 83,
+   "pct": 11.1,
+   "meanRgb": [
+    169.1,
+    141.8,
+    191.9
+   ],
+   "spanY": [
+    350,
+    443
+   ]
+  },
+  "coolWhite": {
+   "px": 538,
+   "pct": 71.6
+  },
+  "green": {
+   "px": 48,
+   "pct": 6.4
+  },
+  "other": {
+   "px": 68,
+   "pct": 9.1
+  }
+ },
+ "bandProfile": [
+  {
+   "rows": "300-359",
+   "diff": 47,
+   "warm": 1,
+   "red": 0,
+   "purple": 13,
+   "cool": 26,
+   "green": 2,
+   "other": 5
+  },
+  {
+   "rows": "360-419",
+   "diff": 295,
+   "warm": 4,
+   "red": 2,
+   "purple": 40,
+   "cool": 196,
+   "green": 26,
+   "other": 27
+  },
+  {
+   "rows": "420-479",
+   "diff": 308,
+   "warm": 6,
+   "red": 1,
+   "purple": 30,
+   "cool": 217,
+   "green": 20,
+   "other": 34
+  },
+  {
+   "rows": "480-539",
+   "diff": 101,
+   "warm": 0,
+   "red": 0,
+   "purple": 0,
+   "cool": 99,
+   "green": 0,
+   "other": 2
+  }
+ ]
+}

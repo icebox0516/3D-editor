@@ -1,0 +1,39 @@
+{
+ "frame": "step3b1-hug-card1-18cm.png",
+ "centerCrop": "600x600@(660,240)",
+ "whiteWindow": {
+  "n": 131479,
+  "mean": [
+   200.3,
+   210.5,
+   223.9
+  ],
+  "meanLuma": 211.6,
+  "bMinusR": 23.6
+ },
+ "brightZone": {
+  "n": 181637,
+  "mean": [
+   184.2,
+   197.9,
+   215.8
+  ],
+  "bMinusR": 31.6,
+  "warm": 25356,
+  "cool": 156281
+ },
+ "step3a_ref": {
+  "whiteWindow": {
+   "n": 169464,
+   "mean": [
+    192,
+    208,
+    230
+   ],
+   "meanLuma": 210,
+   "bMinusR": 38.4
+  },
+  "warm": 0,
+  "cool": "全量"
+ }
+}

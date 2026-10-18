@@ -37,10 +37,15 @@
  *     〔014.1 修复轮〕；SDF 消费 s = u−0.5 卡心居中 + v 归一 t = v/2.97 ∈ [0,1]
  *     〔顶边 0.03 安全边——nandina 复叶卡同款归一窗口〕；**1 卡 = 1 复叶连叶柄，
  *     卡内坐标即全部结构信息，零方案 A 重建零世界投影——nandina 复叶卡同判记档**）；
- *     v∈[3.0, 5.95] = **朵级半重瓣花卡**（**u = 逐卡相位——花木族花卡契约**；横向
- *     重建走**方案 A 平移不变**〔011.6〕：s = dot(风前 position, normalize(cross(UP,
- *     卡法线)))/ROSA_FLOWER_CARD_W_MID——方案 A 前提成立：瓣图案以卡心为周期单元
- *     〔朵级离散卡，mume/hibiscus 同判〕）；v ≥ 6.0 = 皮组实心（域 + rand 双守卫）。
+ *     v∈[3.0, 5.95] = **朵级半重瓣花卡**（**u = 卡心横向锚 s_c——T014.10R
+ *     Step 3b-2 语义升级**〔花木族花卡 u「逐卡相位」的观花族铺开，gardenia
+ *     Step 2 首例演化〕：s_c = dot(卡心, 右手基宽轴)/ROSA_FLOWER_CARD_W_MID
+ *     〔3a emitCardSpatial uPhase=true 六顶点同值，与 aLeafRand 同值双消费
+ *     ——signed 实数〕；横向重建 s = dot(风前 position, normalize(cross(UP,
+ *     卡法线)))/ROSA_FLOWER_CARD_W_MID〔方案 A 保留〕——几何 placement.w 与
+ *     重建轴逐位同向〔Step 3b-2 右手基〕⇒ **卡心处 s = s_c 精确，SDF 朵位
+ *     锚定卡 uv 中心〔单朵卡心锚定——平移不变位点阵折叠废止〕**）；v ≥ 6.0 =
+ *     皮组实心（域 + rand **abs 判零**双守卫——花卡 rand = s_c signed）。
  *     [2.97,3.0) ∪ [5.95,6.0) = 安全隔离带（几何不产出）。
  *   - **ROSA_FLOWER_CARD_W_MID（冻结名——3a 几何侧单源导出目标；3a 并行交付中
  *     尚未落地 → 本文件按消费摘要花径 4–5cm〔FRPS+FOC 双志书〕带中值假设 0.045
@@ -206,8 +211,10 @@
  *     花卡 SIMPLE 三档同体 + 皮组实心守卫（aLeafRand ≡ 0 → step(0.0001) mix +
  *     v≥6.0 域守卫双保险——platanus 恒等 attribute 先例）；不随 preset 分叉。
  *   - customProgramCacheKey：'rosa:canopy'[:level][:foliage] / 'rosa:bark'
- *     [:level] / 'rosa:canopy-depth'[:level]（canopy 6 键 × '+dither' 后缀 +
- *     bark 3 键 +dither + depth 3 键裸 = 12 键全异；rosa 前缀不与先例混缓存）。
+ *     [:level] / 'rosa:canopy-depth'[:level]（canopy default 三档 × '+dither+fat+
+ *     warm'〔fade + Step 3b-2 花域 A2C 补偿 + 白端短波吸收三层追加〕+ canopy
+ *     foliage 三键 × '+dither' + bark 3 键 +dither + depth 3 键裸 = 12 键全异；
+ *     rosa 前缀不与先例混缓存）。
  *
  * 【成本记账（10 万实例每像素纪律，hash21=1× / vnoise=3× 口径）】
  *   - canopy High default 片元（域互斥取最重）：叶路径 = 1× vnoise（叶团）3× +
@@ -335,8 +342,18 @@ const fmt = (x: number): string => {
  */
 export { ROSA_FLOWER_CARD_W_MID };
 
-/** 花卡各向同性比（t 域单位→s 卡宽单位折算）：卡长/卡宽 = 1/0.85（家族花卡冻结比——cerasifera/persica/yedoensis/mume/hibiscus 一致） */
-const ROS_FLOWER_ASP = 1 / 0.85;
+/** 花卡 v 域卡心（T014.10R Step 3b-2 单朵卡心锚定）：(3.0 + 5.95) / 2 = 4.475——朵位
+ *  锚定卡 uv 中心的纵向锚（**v 域 [3.0,5.95] 数值不动**——域路由判定 v ≥ 3 依赖，
+ *  族冻结契约；gardenia GARD_FLOWER_V_CENTER 同值直搬）。旧 ROS_FLOWER_ASP =
+ *  1/0.85 常量随位点阵废止移除（gardenia GARD_FLOWER_ASP 同判）。 */
+const ROS_FLOWER_V_CENTER = (3.0 + 5.95) / 2;
+
+/** 花卡纵向折算 ASP2（v 单位 → 卡宽单位）：名义 1/2.95 ≈ 0.33898（v 跨度 2.95 ↔
+ *  名义卡长 1×W_MID——几何 width 0.04–0.05 × ratio 0.9–1.1 逐卡变化 ⇒ 名义外各向
+ *  异性公差记档口径；不引入每卡 attribute——名义常量 + 公差记档。旧位点阵 ASP =
+ *  1/0.85 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽——错配 ~3.4× 即 Step 1
+ *  仲裁确证的 squeeze 根因〔gardenia GARD_FLOWER_V_TO_S 同值直搬〕） */
+const ROS_FLOWER_V_TO_S = 1 / 2.95;
 
 /**
  * 复叶卡各向同性折算（t 卡长单位→s 卡宽单位）：**profile 域中值单源派生** =
@@ -621,34 +638,35 @@ float rosLeafAlpha(vec2 rosUv, float rosR, out float rosLw, out float rosLv, out
 // ── 朵级半重瓣花卡 SDF（表面材质与深度材质共用——单一来源，禁复制粘贴）────────────
 
 /**
- * 花卡结构核心（方案 A 平移不变——hibiscus/mume 朵位点阵复制源 + 参数域去相关）：
- * rosFSpread = 横向坐标重建（**朵级离散卡周期前提成立**：瓣图案以卡心为周期单元
- * ——位点阵任取最近点自然折叠任意 s）；**零 facVnoise**（inline sin-hash ALU
- * ——深度同源红线）。v 采原始域坐标（平移不变场——卡内任意 v 窗口统计等价，
- * 对 3a 卡 v 基位稳健）。
+ * 花卡结构核心（**T014.10R Step 3b-2：单朵卡心锚定**——gardenia Step 2 首例的
+ * 观花族铺开，原「方案 A 平移不变位点阵」废止。Step 1 仲裁确证：花几何发射单朵
+ * 近方卡〔ratio 0.9–1.1〕而位点阵从叶卡族「每卡多结构」语义冻结继承——ASP=1/0.85
+ * 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽错配 ~3.4× ⇒ 朵被纵向压扁成
+ * 横带 + 每卡 ~3 位点 vs「1 卡 = 1 朵」设计叙事）：rosFSpread = 横向坐标重建保留
+ * （s 仍为位心绝对坐标——表面/深度两材质同名同值）；**rosFSite = 朵位锚定卡 uv
+ * 中心**——bx = s − s_c（卡内横向坐标；s_c = uv.x 卡心横向锚，几何侧 placement.w
+ * 与重建轴逐位同向〔Step 3b-2 右手基修复〕⇒ 卡心处 s = s_c 精确）、by = (t −
+ * 4.475)·ASP2（名义折算 1/2.95）、变奏 hash 源 = 散列预处理 fract(s_c·4093.7)
+ * （s_c 为 |值| ~5 的 signed 实数——直入 fract(s_c·k) 小系数链分布质量不足；
+ * 乘大系数散列后进族内 fract(hm·k) 链，且乘法散列 CPU/GPU 逐位一致无 sin 大参数
+ * 差）、present 恒 1（**株级花人口归 3a 挂点路由**〔L4 顶位簇候选末 n 位段〕
+ * ——卡级 5% 缺席语义废止：几何每卡一朵已保证，卡级缺席 = 空卡与「1 卡 = 1 朵」
+ * 叙事冲突——Step 2 裁定记档）。**零 facVnoise**（inline ALU——深度同源红线）。
+ * v 采原始域坐标（v 域 [3.0,5.95] 数值不动——族冻结契约）。
  */
 const ROS_FLOWER_SITE = /* glsl */ `
-// 横向坐标重建（方案 A）：花卡 uv.u = 逐卡相位（序内同值，非空间坐标——花木族花卡契约），
+// 横向坐标重建（方案 A 保留）：花卡 uv.u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——原逐卡相位废止；signed 实数，与 aLeafRand 同值双消费），
 // 取绝对横向量 s = dot(风前位置, 卡水平轴)/花卡宽域中值（卡水平轴 = normalize(cross(UP, 卡法线))
-// ——卡法线与 UP 非共线为几何侧卡姿态前提；±号对 |s| 结构无关；归一分母单源 = ROSA_FLOWER_CARD_W_MID）。
-// 表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
+// ——卡法线与 UP 非共线为几何侧卡姿态前提；几何 placement.w 与本轴逐位同向〔Step 3b-2 右手基〕；
+// 归一分母单源 = ROSA_FLOWER_CARD_W_MID）。表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
 float rosFSpread(vec3 rosFWPos, vec3 rosFWNrm) {
   return dot(rosFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), rosFWNrm))) / ${fmt(ROSA_FLOWER_CARD_W_MID)};
 }
-// 朵位点阵（「花几朵集生，稀单生」统计实现——簇内多朵归几何侧多卡同腋，卡窗单朵真比例约束）：
-// 行距 0.90–0.96 + 行内点距 0.95–1.03 + 行错位逐行 hash → 1×1 卡窗期望 ≈1 朵；95% 点有花（缺席 = 花间空隙）。
+// 朵位锚定（T014.10R Step 3b-2 单朵卡心锚定——平移不变位点阵折叠废止）：1 卡 = 1 朵（朵人 = 3a 挂点路由〔L4 顶位簇候选末 n 位段〕）⇒ 位心 = 卡 uv 中心；
+// bx = s − s_c（卡内横向坐标）/ by = (t − 4.475)·ASP2（卡心纵向锚 + 名义折算 1/2.95）/ hash 源 = fract(s_c·4093.7) 散列预处理 / present 恒 1（株级花人口归 3a 挂点路由——卡级缺席语义废止）。
 vec4 rosFSite(float rosFS, float rosFT, float rosFPh) {
-  float rosFSigT = 0.90 + 0.06 * fract(rosFPh * 7.7 + 0.31); // 行距（逐卡相位键控——卡间统计差异）
-  float rosFSigS = 0.95 + 0.08 * fract(rosFPh * 6.3 + 0.53); // 行内点距
-  float rosFKy = floor(rosFT / rosFSigT + 0.5);
-  float rosFRh = fract(sin(rosFKy * 289.7 + 33.1 + rosFPh * 7.7) * 43758.5453); // 逐行 hash（错位去相关）
-  float rosFTv = rosFT - rosFKy * rosFSigT; // 距最近点行有符号纵距
-  float rosFTc = (rosFS - rosFRh * rosFSigS) / rosFSigS;
-  float rosFKm = floor(rosFTc + 0.5);
-  float rosFL = (rosFTc - rosFKm) * rosFSigS; // 距最近点心有符号横距
-  float rosFHm = fract(sin((rosFKy * 7.0 + rosFKm) * 289.7 + 33.1 + rosFPh * 6.3) * 43758.5453); // 逐点 hash（u 相位通道——每卡花位差异）
-  float rosFPresent = step(0.05, fract(rosFHm * 7.7)); // 95% 点有花
-  return vec4(rosFL, rosFTv * ${fmt(ROS_FLOWER_ASP)}, rosFHm, rosFPresent);
+  float rosFHm = fract(rosFPh * 4093.7); // 散列预处理（s_c signed 实数 → [0,1) 变奏 hash 源；乘法散列 CPU/GPU 逐位一致）
+  return vec4(rosFS - rosFPh, (rosFT - ${fmt(ROS_FLOWER_V_CENTER)}) * ${fmt(ROS_FLOWER_V_TO_S)}, rosFHm, 1.0);
 }
 `;
 
@@ -698,8 +716,8 @@ float rosFlowerAlpha(vec2 rosFUv, float rosFS, float rosFRand, out float rosFCen
   float rosFRip = 8.0 * rosFPet * rosFPet - 8.0 * rosFPet + 1.0; // cos10θ（P = (1+cos5θ)/2 → 8P²−8P+1 恒等）
   rosFDot = pow(max(rosFRip, 0.0), 3.0) * rosFSi.w; // 蕊点锐化（色层深金点消费）
   rosFRdl = mix(0.5, clamp(rosFD / max(rosFRad, 0.0001), 0.0, 1.0), rosFSi.w); // 朵内径向 0→1（0 = 朵心 → 1 = 瓣缘——纸质缘亮带消费；结构外 0.5 中性）
-  // 花色谱四端点谱位（红/粉红/白稀/紫端原种谱——红主读向「月月红」：卡偏置 vLeafRand 同卡窗聚邻 + 朵 hash 混合变奏 → 红带 [0.34,0.78) 主导 ≈54% / 白稀 ≈0.6% / 紫端 ≈27%）
-  rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFRand * 6.31) - 0.5) * 0.40, 0.0, 1.0);
+  // 花色谱四端点谱位（红/粉红/白稀/紫端原种谱——红主读向「月月红」：朵 hash 双通道变奏 → 红带 [0.34,0.78) 主导 ≈56% / 白稀 ≈1.8%〔Step 3b-2 卡偏置通道换散列源后人口微升——原双独立通道 ≈0.6%，同源多系数链为 gardenia 已验收族内范式〕/ 紫端 ≈23%）
+  rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFSi.z * 6.31) - 0.5) * 0.40, 0.0, 1.0);
   // 纸质瓣缘（paper-like——hibiscus 谱位延续）：瓣谷微暗（双轮任一瓣峰即亮）+ 缘轻透亮带 + 微皱 cos10θ ±0.03 + 盘外留白深一档
   float rosFMarg = smoothstep(0.78, 0.98, rosFRdl); // 瓣缘轻透亮带（薄纸缘透光读向）
   rosFTint = (mix(0.86, 1.0, pow(max(rosFPet, rosFPin), 0.55)) + 0.06 * rosFMarg + (rosFRip - 0.5) * 0.06 - 0.08 * step(rosFRad, rosFD)) * rosFSi.w + (1.0 - rosFSi.w); // 结构外中性 1.0
@@ -726,8 +744,8 @@ float rosFlowerAlpha(vec2 rosFUv, float rosFS, float rosFRand, out float rosFCen
   float rosFRb = 0.44 + 0.04 * fract(rosFSi.z * 6.31);
   float rosFDiscR = rosFRb * 0.90;
   float rosFDisc = mix(-1.0, rosFDiscR - rosFD, rosFSi.w); // 盘级 alpha（双轮场随档去——影 texel 下不可辨）
-  // 盘级色通道（谱位 + 盘级蕊心黄——红盘黄心中距色征；蕊点近景子域随档去）
-  rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFRand * 6.31) - 0.5) * 0.40, 0.0, 1.0);
+  // 盘级色通道（谱位 + 盘级蕊心黄——红盘黄心中距色征；蕊点近景子域随档去；Step 3b-2：卡级偏置通道同式换散列 hash 源）
+  rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFSi.z * 6.31) - 0.5) * 0.40, 0.0, 1.0);
   rosFRdl = mix(0.5, clamp(rosFD / max(rosFDiscR, 0.0001), 0.0, 1.0), rosFSi.w);
   rosFCen = (1.0 - smoothstep(rosFDiscR * 0.20, rosFDiscR * 0.34, rosFD)) * rosFSi.w; // 盘级蕊心黄（中距色征——红盘黄心）
   return clamp(rosFDisc / 0.03 + 0.5, 0.0, 1.0);
@@ -751,7 +769,7 @@ float rosDepthAlpha(vec2 rosUv, float rosRand) {
     rosD = mix(1.0, rosLeafAlpha(vec2(rosUv.x, rosUv.y), rosRand, rosDLw, rosDLv, rosDLh, rosDAx), step(0.0001, rosRand)); // 复叶卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   } else if (rosUv.y < 6.0) {
     float rosDCen = 0.0; float rosDDot = 0.0; float rosDRdl = 0.5; float rosDVar = 0.5; float rosDTint = 1.0; float rosDInr = 0.0; // 哑元 out 参（色通道哑元——影 pass 不吃瓣级账）
-    rosD = mix(1.0, rosFlowerAlpha(vec2(rosUv.x, rosUv.y), rosFSpread(vTreePos, vCardNrm), rosRand, rosDCen, rosDDot, rosDRdl, rosDVar, rosDTint, rosDInr), step(0.0001, rosRand)); // 花卡裁切（SIMPLE 三档同体）
+    rosD = mix(1.0, rosFlowerAlpha(vec2(rosUv.x, rosUv.y), rosFSpread(vTreePos, vCardNrm), rosRand, rosDCen, rosDDot, rosDRdl, rosDVar, rosDTint, rosDInr), step(0.0001, abs(rosRand))); // 花卡裁切（SIMPLE 三档同体；T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c 为 signed 实数——abs 判零保持皮组 ≡0 双守卫语义，负锚卡不误判实心）
   }
   return rosD;
 }
@@ -824,11 +842,12 @@ diffuseColor.rgb *= rosMul;
 
 /** 花域头（alpha 调用——方案 A 横向重建；High/Mid/Low 同体——档差在 rosFlowerAlpha 变体） */
 const ROS_FLOWER_HEAD = /* glsl */ `
-// rosa:flower —— 朵级半重瓣花卡 SDF 裁切（方案 A 平移不变——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 逐卡相位·花木族花卡契约）
+// rosa:flower —— 朵级半重瓣花卡 SDF 裁切（方案 A 横向重建 + 卡心锚定〔T014.10R Step 3b-2〕——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 卡心横向锚 s_c）
 float rosFCen; float rosFDot; float rosFRdl; float rosFVar; float rosFTint; float rosFInr;
 float rosFAlpha = rosFlowerAlpha(vUv, rosFSpread(vTreePos, vCardNrm), vLeafRand, rosFCen, rosFDot, rosFRdl, rosFVar, rosFTint, rosFInr);
 diffuseColor.a = rosFAlpha;
 rosCardAlpha = rosFAlpha; // 跨 include 域变量（透光消费）
+rosFWarmM = (1.0 - rosFCen) * (1.0 - smoothstep(0.06, 0.34, rosFVar)); // 白端短波吸收罩（T014.10R Step 3b-2——跨 include 域变量）：瓣面全量 × 谱位白端权重——白稀端〔var<0.06〕满幅 + 粉端〔0.06–0.34〕弱权渐消 + 红/紫端零染〔结构性免疫：红/紫 albedo 掩盖天空蓝谱〕；蕊心黄域〔rosFCen〕不经此路；叶域不进本分支恒 0
 `;
 
 /** 花域色合成（**四端点花色谱红主导 → 内轮深化 → 纸质缘 tint → 蕊心黄域+蕊点**
@@ -870,6 +889,71 @@ const ROS_TRANSLUCENCY_FOLIAGE = /* glsl */ `
   outgoingLight += vec3(0.50, 0.86, 0.34) * directionalLights[0].color * pow(rosBackF, 3.0) * rosTransVar * rosCardAlpha * 0.27;
 #endif
 `;
+
+// ── 花域 alphatest fwidth 距离侵蚀补偿（T014.10R Step 3a→3b-2 观花族铺开——default canopy 专属）────
+
+/**
+ * alphatest_fragment 花域补偿替换块（A2C 分支域限定改写——gardenia
+ * GARD_ALPHATEST_FLOWER_COMP 直搬）：three r0.186 原式 smoothstep(alphaTest,
+ * alphaTest + fwidth(α), α) 的窗以 0.5 为下阈、随 fwidth 上展——小花（M8/2m
+ * 花径 8–37px）时 2×2 quad 跨越整个 SDF 坡（坡宽 0.03 卡内单位 ≈ 0.4–1.1px）
+ * ⇒ quad 级 w = fwidth(α) ≈ 1–2 ⇒ 瓣内平区 α=1 的输出覆盖率被压到 0.16–0.26
+ * ——α_out 作为 MSAA 覆盖率 resolve 后花色被背景稀释 = 天空幽灵。
+ *
+ * 补偿（**花域 vUv.y ≥ 3.0 域限定**——冻结 v 契约）：**对称窗 + 窗宽钳 1**
+ * smoothstep(0.5−0.5·w', 0.5+0.5·w', α)，w' = min(w, 1.0)——① 平区 α=1 恒满
+ * 覆盖（远距恢复）；② 边缘 α=0.5 恒窗中心 = 影 pass 硬阈中心（Color/Depth 裁切
+ * 语义一致性改善）；③ AA 带屏宽 ≤1px（钳位只作用于 w>1 的远距亚像素花）。叶域
+ * （vUv.y < 3.0）保持 r0.186 原式逐位。fwidth 在顶层均匀控制流求值（域路由用
+ * mix/step 非 if）；`#else` 硬阈分支 = 原版逐位。注入方式：applyTreeFadeDither
+ * 之后的第三层 hook 包装（fade 注入锚 alphatest_fragment 行 append-only 先行
+ * 保留，本层随后替换——顺序结构性；详见 gardenia 同名块）。**default 三档专属**
+ * （foliage 花域分支不编译、vUv.y 恒 < 3.0；bark 无 alphaTest；深度材质走 #else
+ * 硬阈——影 pass 无 A2C 无侵蚀零改动）。缓存键追加 +fat。
+ */
+const ROS_ALPHATEST_FLOWER_COMP = /* glsl */ `
+#ifdef USE_ALPHATEST
+  #ifdef ALPHA_TO_COVERAGE
+    float rosFwRaw = fwidth(diffuseColor.a);
+    float rosFwAA = min(rosFwRaw, 1.0); // 窗宽钳 1（AA 带屏宽 ≤1px 的物理上界——w>1 仅远距亚像素花）
+    diffuseColor.a = mix(
+      smoothstep(alphaTest, alphaTest + rosFwRaw, diffuseColor.a), // 叶域：r0.186 原式逐位（vUv.y < 3.0——叶卡 AA 零影响）
+      smoothstep(alphaTest - 0.5 * rosFwAA, alphaTest + 0.5 * rosFwAA, diffuseColor.a), // 花域：对称窗（vUv.y ≥ 3.0——平区恒满覆盖 + 边缘恒半覆盖）
+      step(3.0, vUv.y)); // 冻结 v 契约域路由（非 if——fwidth 顶层均匀控制流）
+    if (diffuseColor.a == 0.0) discard;
+  #else
+    if (diffuseColor.a < alphaTest) discard;
+  #endif
+#endif
+`;
+
+/** 花域补偿缓存键后缀（T014.10R Step 3b-2——program 内容变化即键变） */
+const ROS_ALPHATEST_COMP_KEY = '+fat';
+
+// ── 花域白端短波吸收（T014.10R Step 3b-2——default canopy 专属第四层 hook）────
+
+/**
+ * 白瓣短波吸收注入块（gardenia GARD_FLOWER_WARM_ABSORB 同式直搬——`<lights_fragment_end>`
+ * 行后 append，include 行保留）：花域白端罩 rosFWarmM（ROS_FLOWER_HEAD 赋值——
+ * 跨 include 域变量）上对 reflectedLight.**indirectDiffuse + indirectSpecular**
+ * （镜面同罩）施短波吸收/暖白环境响应 ramp **vec3(1.8, 0.7, 0.16)**（day 天空
+ * IBL 蓝谱的白花资产材质面暖白恢复——幅度依据 = gardenia Step 3b-1 会话实测
+ * 〔间接 linear b 分量 4× 直射——暖白化必须同时补 r/g〕，族内同一天空基线同
+ * ramp；物理叙事：纸质薄瓣透光散射的短波吸收端）。**rosa 域限定**：罩 =
+ * 瓣面 × 谱位白端权重（ROS_FLOWER_HEAD 行注释）——白稀端满幅 + 粉端弱权 +
+ * **红/紫端零染**（红/粉深/紫 albedo 对蓝谱吸收掩盖同问题，结构性免疫——不铺
+ * 记档）；蕊心黄域不经此路；叶域罩恒 0。**default 三档专属**（foliage 花域
+ * 分支不编译 + rosFWarmM 声明不进 foliage 程序；bark/深度纯色路零涉——深度链
+ * 零改动）。直射两项零触碰。缓存键 '+warm'（default 三档 → +dither+fat+warm）。
+ */
+const ROS_FLOWER_WARM_ABSORB = /* glsl */ `
+// rosa 白端短波吸收（T014.10R Step 3b-2）——花域白端罩 rosFWarmM 上间接光（漫射主账 + 镜面同罩）短波衰减（day 天空 IBL 蓝谱的白/粉端暖化恢复；红/紫端罩恒 0 零影响）
+reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, reflectedLight.indirectDiffuse * vec3(1.8, 0.7, 0.16), rosFWarmM);
+reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, reflectedLight.indirectSpecular * vec3(1.8, 0.7, 0.16), rosFWarmM);
+`;
+
+/** 白端短波吸收缓存键后缀（T014.10R Step 3b-2——program 内容变化即键变） */
+const ROS_WARM_ABSORB_KEY = '+warm';
 
 // ── 枝干（组 0）配方主体（<map_fragment> 后注入）──────────────────────────────────
 
@@ -960,8 +1044,12 @@ export function createRosaCanopyMaterial(
   const leafBody = level === 'high'
     ? ROS_LEAF_HEAD + ROS_LEAF_AXIS + ROS_LEAF_VAR + ROS_LEAF_CLUMP + ROS_LEAF_SHADE + ROS_LEAF_VEIN + ROS_LEAF_MUL_HIGH
     : ROS_LEAF_HEAD + ROS_LEAF_AXIS + ROS_LEAF_VAR + ROS_LEAF_SHADE + ROS_LEAF_MUL_SIMPLE; // Mid/Low 同体（档差在 SDF / 透光注入；背面 tint 两体均保留）
-  // 跨 include 域变量预声明（map 域分支内赋值 / transl·roughness 消费——块外声明防作用域遮蔽）
-  const domainVars = 'float rosCardAlpha = 1.0; float rosClumpR = 0.5; // 透光 alpha / 叶团（跨 include 域变量——域分支外预声明）\n';
+  // 跨 include 域变量预声明（map 域分支内赋值 / transl·roughness·lights 消费——块外声明防作用域遮蔽）；
+  // rosFWarmM 仅 default（T014.10R Step 3b-2 白端短波吸收罩——花域分支赋值 / lights_fragment_end 后消费；
+  // foliage 无花域分支零消费零声明 = 程序零花域痕迹）
+  const domainVars = isDefault
+    ? 'float rosCardAlpha = 1.0; float rosClumpR = 0.5; float rosFWarmM = 0.0; // 透光 alpha / 叶团 / 白端短波吸收罩（Step 3b-2——叶域恒 0）\n'
+    : 'float rosCardAlpha = 1.0; float rosClumpR = 0.5; // 透光 alpha / 叶团（跨 include 域变量——域分支外预声明）\n';
   const body = isDefault
     ? /* glsl */ `
 // rosa:canopy —— 双域 v 路由（花卡域 v∈[3.0,5.95] + 复叶卡域 v∈[0,2.97]——冻结 v 契约消费；盛花绿叶同放身份卡〔连续花期盛花统计态——朵级时相零承诺〕；花卡 u = 逐卡相位〔花木族契约〕+ 方案 A 横向重建 / 复叶卡 u = 卡内空间坐标〔族级契约〕——两卡种 uv 契约分立）
@@ -1049,6 +1137,39 @@ ${roughness}`,
   const presetKeySuffix = presetId === 'default' ? '' : `:${presetId}`;
   material.customProgramCacheKey = () => `rosa:canopy${levelKeySuffix(level)}${presetKeySuffix}`;
   applyTreeFadeDither(material); // T021.3 dither fade（direct 侧；aFadeOut 缺省 0 = 行为逐位不变，键 +dither）
+  if (isDefault) {
+    // T014.10R Step 3b-2：花域 A2C fwidth 距离侵蚀补偿（第三层 hook——fade append-only
+    // 先行保留 include 行，本层随后替换为 ROS_ALPHATEST_FLOWER_COMP；见该块头注的
+    // 顺序论证与域限定。default 三档全注入〔Mid/Low 花域 SIMPLE 同 0.03 坡宽同侵蚀〕）
+    const fadeHook = material.onBeforeCompile;
+    const fadeKeyFn = material.customProgramCacheKey as () => string;
+    const fadeBaseKey = fadeKeyFn.call(material); // rosa:canopy[:level]+dither
+    material.onBeforeCompile = (shader, renderer) => {
+      fadeHook.call(material, shader, renderer); // fade 注入先行（append-only——本层替换目标因此存在）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <alphatest_fragment>',
+        ROS_ALPHATEST_FLOWER_COMP,
+      );
+    };
+    material.customProgramCacheKey = () => `${fadeBaseKey}${ROS_ALPHATEST_COMP_KEY}`;
+    // T014.10R Step 3b-2：白端短波吸收（第四层 hook——lights 注入 + 键 +warm；见
+    // ROS_FLOWER_WARM_ABSORB 块头注。default 三档全注入：Mid/Low 花域 SIMPLE 同一
+    // 天空 IBL 蓝谱暴露——白端罩在 ROS_FLOWER_HEAD 层三档同式）
+    const fatHook = material.onBeforeCompile;
+    const fatKeyFn = material.customProgramCacheKey as () => string;
+    const fatBaseKey = fatKeyFn.call(material); // rosa:canopy[:level]+dither+fat
+    material.onBeforeCompile = (shader, renderer) => {
+      fatHook.call(material, shader, renderer); // 前层注入先行（各层锚点独立——append 无序依赖）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+${ROS_FLOWER_WARM_ABSORB}`,
+      );
+    };
+    material.customProgramCacheKey = () => `${fatBaseKey}${ROS_WARM_ABSORB_KEY}`;
+  }
   return material;
 }
 

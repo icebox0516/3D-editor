@@ -1,0 +1,456 @@
+{
+ "tool": "step2-anchor-verify.mjs (T014.10R Step 2)",
+ "asset": "asset_shrub_gardenia",
+ "seed": 956730303,
+ "level": "high",
+ "preset": "default",
+ "statsFlowerCards": 14,
+ "extracted": 14,
+ "constants": {
+  "W_MID": 0.065,
+  "ASP2": 0.33898,
+  "ASP2_GLSL": 0.33898,
+  "VC": 4.475,
+  "hashScatter": "fract(s_c * 4093.7)",
+  "present": 1
+ },
+ "summary": {
+  "cardCount": 14,
+  "anchorExactMaxErr": 3.99e-7,
+  "absAnchorMin": 0.08352,
+  "componentsAll": [
+   1
+  ],
+  "centroidOffMax": 0,
+  "cov05": {
+   "mean": 0.5726,
+   "min": 0.083,
+   "max": 0.665
+  },
+  "cov05_simple_mean": 0.4782,
+  "momentRatioM": {
+   "min": 0.835,
+   "max": 1.256
+  },
+  "extentRatioM": {
+   "min": 0.818,
+   "max": 1.19
+  },
+  "lenOverMid": {
+   "min": 0.821,
+   "max": 1.293
+  },
+  "budCount14": 1,
+  "creamCount14": 5,
+  "hashSweep": {
+   "samples": 16000,
+   "chi2Uniform20": 0.1,
+   "bucketMin": 797,
+   "bucketMax": 802,
+   "directSmallChainBucketMin": 794,
+   "directSmallChainBucketMax": 803,
+   "rbBand": [
+    "0.4400",
+    "0.4800"
+   ],
+   "budFrac": 0.1892,
+   "creamFrac": 0.2634,
+   "deepFrac": 0.0389,
+   "hmMinPairDist14": 0.0008
+  }
+ },
+ "cards": [
+  {
+   "card": 0,
+   "anchorS": -4.491844,
+   "sCenterShader": -4.491844,
+   "anchorErr": 2.72e-8,
+   "widthM": 0.078,
+   "lenM": 0.084,
+   "lenOverMid": 1.293,
+   "hm": 0.73944,
+   "rb": 0.4607,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 4.491844,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5264,
+    "cov05_simple": 0.4297,
+    "alphaMean": 0.5269,
+    "alphaPeak": 1,
+    "extentRatioM": 1.19,
+    "momentRatioM": 1.256,
+    "physSizeM": {
+     "width": 0.0599,
+     "height": 0.0774
+    }
+   }
+  },
+  {
+   "card": 1,
+   "anchorS": -3.568929,
+   "sCenterShader": -3.568929,
+   "anchorErr": 3.99e-7,
+   "widthM": 0.0721,
+   "lenM": 0.0728,
+   "lenOverMid": 1.12,
+   "hm": 0.87455,
+   "rb": 0.4537,
+   "budOn": false,
+   "age01": 0.215,
+   "absAnchor": 3.568929,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5913,
+    "cov05_simple": 0.4531,
+    "alphaMean": 0.5907,
+    "alphaPeak": 1,
+    "extentRatioM": 1.01,
+    "momentRatioM": 1.122,
+    "physSizeM": {
+     "width": 0.059,
+     "height": 0.0661
+    }
+   }
+  },
+  {
+   "card": 2,
+   "anchorS": 1.908902,
+   "sCenterShader": 1.908902,
+   "anchorErr": 7.4e-8,
+   "widthM": 0.0629,
+   "lenM": 0.0645,
+   "lenOverMid": 0.993,
+   "hm": 0.47183,
+   "rb": 0.4753,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 1.908902,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.665,
+    "cov05_simple": 0.5684,
+    "alphaMean": 0.6641,
+    "alphaPeak": 1,
+    "extentRatioM": 1.027,
+    "momentRatioM": 0.94,
+    "physSizeM": {
+     "width": 0.0618,
+     "height": 0.0613
+    }
+   }
+  },
+  {
+   "card": 3,
+   "anchorS": 0.819642,
+   "sCenterShader": 0.819642,
+   "anchorErr": 6.87e-9,
+   "widthM": 0.0601,
+   "lenM": 0.0543,
+   "lenOverMid": 0.836,
+   "hm": 0.36751,
+   "rb": 0.4498,
+   "budOn": true,
+   "age01": 0,
+   "absAnchor": 0.819642,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.083,
+    "cov05_simple": 0.083,
+    "alphaMean": 0.0822,
+    "alphaPeak": 1,
+    "extentRatioM": 0.818,
+    "momentRatioM": 0.835,
+    "physSizeM": {
+     "width": 0.0585,
+     "height": 0.0489
+    }
+   }
+  },
+  {
+   "card": 4,
+   "anchorS": 0.362664,
+   "sCenterShader": 0.362664,
+   "anchorErr": 2.23e-8,
+   "widthM": 0.0639,
+   "lenM": 0.0643,
+   "lenOverMid": 0.989,
+   "hm": 0.63682,
+   "rb": 0.4756,
+   "budOn": false,
+   "age01": 0.139,
+   "absAnchor": 0.362664,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6372,
+    "cov05_simple": 0.5605,
+    "alphaMean": 0.6358,
+    "alphaPeak": 1,
+    "extentRatioM": 1.006,
+    "momentRatioM": 1.051,
+    "physSizeM": {
+     "width": 0.0618,
+     "height": 0.0611
+    }
+   }
+  },
+  {
+   "card": 5,
+   "anchorS": 0.126515,
+   "sCenterShader": 0.126515,
+   "anchorErr": 3.2e-9,
+   "widthM": 0.065,
+   "lenM": 0.0664,
+   "lenOverMid": 1.022,
+   "hm": 0.91275,
+   "rb": 0.4631,
+   "budOn": false,
+   "age01": 0.725,
+   "absAnchor": 0.126515,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5977,
+    "cov05_simple": 0.5195,
+    "alphaMean": 0.5965,
+    "alphaPeak": 1,
+    "extentRatioM": 1.021,
+    "momentRatioM": 1.018,
+    "physSizeM": {
+     "width": 0.0602,
+     "height": 0.0615
+    }
+   }
+  },
+  {
+   "card": 6,
+   "anchorS": 2.351243,
+   "sCenterShader": 2.351243,
+   "anchorErr": 1.35e-7,
+   "widthM": 0.0642,
+   "lenM": 0.0636,
+   "lenOverMid": 0.978,
+   "hm": 0.28355,
+   "rb": 0.4693,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 2.351243,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6646,
+    "cov05_simple": 0.543,
+    "alphaMean": 0.6667,
+    "alphaPeak": 1,
+    "extentRatioM": 0.99,
+    "momentRatioM": 1.092,
+    "physSizeM": {
+     "width": 0.061,
+     "height": 0.0597
+    }
+   }
+  },
+  {
+   "card": 7,
+   "anchorS": 1.208638,
+   "sCenterShader": 1.208638,
+   "anchorErr": 1e-7,
+   "widthM": 0.0665,
+   "lenM": 0.0676,
+   "lenOverMid": 1.039,
+   "hm": 0.80021,
+   "rb": 0.4756,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 1.208638,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6499,
+    "cov05_simple": 0.54,
+    "alphaMean": 0.6504,
+    "alphaPeak": 1,
+    "extentRatioM": 1.016,
+    "momentRatioM": 0.948,
+    "physSizeM": {
+     "width": 0.0618,
+     "height": 0.0643
+    }
+   }
+  },
+  {
+   "card": 8,
+   "anchorS": -1.101414,
+   "sCenterShader": -1.101414,
+   "anchorErr": 1.66e-7,
+   "widthM": 0.0729,
+   "lenM": 0.0718,
+   "lenOverMid": 1.105,
+   "hm": 0.14019,
+   "rb": 0.4743,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 1.101414,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5835,
+    "cov05_simple": 0.4873,
+    "alphaMean": 0.5841,
+    "alphaPeak": 1,
+    "extentRatioM": 1.018,
+    "momentRatioM": 1,
+    "physSizeM": {
+     "width": 0.0617,
+     "height": 0.0681
+    }
+   }
+  },
+  {
+   "card": 9,
+   "anchorS": 2.551581,
+   "sCenterShader": 2.551581,
+   "anchorErr": 3.81e-8,
+   "widthM": 0.0688,
+   "lenM": 0.0635,
+   "lenOverMid": 0.976,
+   "hm": 0.40578,
+   "rb": 0.4592,
+   "budOn": false,
+   "age01": 0.152,
+   "absAnchor": 2.551581,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5811,
+    "cov05_simple": 0.4844,
+    "alphaMean": 0.5802,
+    "alphaPeak": 1,
+    "extentRatioM": 0.922,
+    "momentRatioM": 0.918,
+    "physSizeM": {
+     "width": 0.0597,
+     "height": 0.0583
+    }
+   }
+  },
+  {
+   "card": 10,
+   "anchorS": 2.847376,
+   "sCenterShader": 2.847376,
+   "anchorErr": 1.5e-7,
+   "widthM": 0.0764,
+   "lenM": 0.0789,
+   "lenOverMid": 1.213,
+   "hm": 0.3026,
+   "rb": 0.474,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 2.847376,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6035,
+    "cov05_simple": 0.4668,
+    "alphaMean": 0.6029,
+    "alphaPeak": 1,
+    "extentRatioM": 1.032,
+    "momentRatioM": 1.141,
+    "physSizeM": {
+     "width": 0.0616,
+     "height": 0.0748
+    }
+   }
+  },
+  {
+   "card": 11,
+   "anchorS": 1.21758,
+   "sCenterShader": 1.21758,
+   "anchorErr": 7.8e-8,
+   "widthM": 0.0741,
+   "lenM": 0.0696,
+   "lenOverMid": 1.07,
+   "hm": 0.4066,
+   "rb": 0.4594,
+   "budOn": false,
+   "age01": 0.163,
+   "absAnchor": 1.21758,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.5391,
+    "cov05_simple": 0.4502,
+    "alphaMean": 0.5385,
+    "alphaPeak": 1,
+    "extentRatioM": 1.002,
+    "momentRatioM": 1.01,
+    "physSizeM": {
+     "width": 0.0597,
+     "height": 0.0639
+    }
+   }
+  },
+  {
+   "card": 12,
+   "anchorS": -0.08352,
+   "sCenterShader": -0.083521,
+   "anchorErr": 1.54e-7,
+   "widthM": 0.0572,
+   "lenM": 0.0533,
+   "lenOverMid": 0.821,
+   "hm": 0.09252,
+   "rb": 0.4626,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 0.08352,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6646,
+    "cov05_simple": 0.5938,
+    "alphaMean": 0.666,
+    "alphaPeak": 1,
+    "extentRatioM": 0.933,
+    "momentRatioM": 0.895,
+    "physSizeM": {
+     "width": 0.0601,
+     "height": 0.0493
+    }
+   }
+  },
+  {
+   "card": 13,
+   "anchorS": -0.178374,
+   "sCenterShader": -0.178374,
+   "anchorErr": 1.11e-10,
+   "widthM": 0.0689,
+   "lenM": 0.0683,
+   "lenOverMid": 1.05,
+   "hm": 0.7921,
+   "rb": 0.4736,
+   "budOn": false,
+   "age01": 0,
+   "absAnchor": 0.178374,
+   "bloom": {
+    "components": 1,
+    "centroidOff": 0,
+    "cov05": 0.6289,
+    "cov05_simple": 0.5146,
+    "alphaMean": 0.6284,
+    "alphaPeak": 1,
+    "extentRatioM": 0.99,
+    "momentRatioM": 1.023,
+    "physSizeM": {
+     "width": 0.0616,
+     "height": 0.0647
+    }
+   }
+  }
+ ]
+}

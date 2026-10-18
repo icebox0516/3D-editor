@@ -61,9 +61,10 @@
  *   基干+L1+L2〔L3/L4 不发射 + 隔 1 抽 1〕/ Low = 基盖+基干+L1）+ 组账守恒；
  * - **uv 三域契约（冻结接口 2）**（族规范第九→第十数据点——域阈值 3.0 / 6.0
  *   ）：卡组按 v 分流——对列叶卡块 v ⊂ [0.0, 2.97] 且 u = 横向空间坐标 {0,1}
- *   布局（014.1 修复轮族契约——禁相位式）；花卡块 v ⊂ [3.0, 5.95] 且 u =
- *   逐卡相位（6 顶点同值 = aLeafRand——花木族花卡契约，横向空间坐标由 3b
- *   方案 A 位置投影重建）；域间隙 (2.97,3.0)/(5.95,6.0) 零几何；卡内 v 根→尖
+ *   布局（014.1 修复轮族契约——禁相位式）；**花卡块 v ⊂ [3.0, 5.95] 且 u =
+ *   卡心横向锚 s_c（T014.10R Step 2 语义升级——原逐卡相位废止；6 顶点同值 =
+ *   aLeafRand〔signed 实数〕，锚定 = dot(卡心, 右手基宽轴)/W_MID 与 3b 方案 A
+ *   重建轴逐位对账）**；域间隙 (2.97,3.0)/(5.95,6.0) 零几何；卡内 v 根→尖
  *   单调；皮组 v ⊂ [6.0, 6.97]（逐管归一弧长——**枝龄 v 域门控两段谱第十式
  *   **：嫩端绿 ↔ 老端灰-灰白，色锚 ANCHORS.twig/oldStem 单源、段点阈值归 3b
  *   + 底盖带中位）；顶点属性 aLeafRand/aBend 契约 + aSeed 零提供 + 属性集恰五；
@@ -711,17 +712,19 @@ describe('组序与结构计数（D15 恰 2 组 + 三档皮拓扑快照——4 �
   }, 60000);
 });
 
-describe('uv 三域契约与顶点属性（冻结接口 2——对列叶卡 [0.0,2.97] ∥ 花卡 [3.0,5.95] ∥ 皮 [6.0,6.97]，域阈值 3.0 / 6.0 族规范第九→第十数据点；对列叶卡 u = 横向空间坐标 ∥ 花卡 u = 逐卡相位——两卡种 u 语义分域双契约）', () => {
+describe('uv 三域契约与顶点属性（冻结接口 2——对列叶卡 [0.0,2.97] ∥ 花卡 [3.0,5.95] ∥ 皮 [6.0,6.97]，域阈值 3.0 / 6.0 族规范第九→第十数据点；对列叶卡 u = 横向空间坐标 ∥ **花卡 u = 卡心横向锚 s_c〔T014.10R Step 2 语义升级〕**——两卡种 u 语义分域双契约）', () => {
   /** 6 顶点卡横向空间坐标期望布局（emitCardSpatial 顶点流 r0 r1 t1 | r0 t1 t0——r0/t0 左缘 0 / r1·t1 右缘 1） */
   const U_LAYOUT = [0, 1, 1, 0, 1, 0] as const;
-  it('default High 卡组按 v 分流：对列叶卡块 v ⊂ [0.0, 2.97] + u = 横向空间坐标 {0,1} 布局（014.1 修复轮族契约——禁相位式）；花卡块 v ⊂ [3.0, 5.95] + u = 逐卡相位（6 顶点同值 = aLeafRand——花木族花卡契约，横向空间坐标由 3b 方案 A 位置投影重建）；域间隙 (2.97,3.0)/(5.95,6.0) 零几何；卡内 v 根→尖单调；块计数 = 两卡种分项；皮组 v ⊂ [6.0, 6.97]', () => {
+  it('default High 卡组按 v 分流：对列叶卡块 v ⊂ [0.0, 2.97] + u = 横向空间坐标 {0,1} 布局（014.1 修复轮族契约——禁相位式）；花卡块 v ⊂ [3.0, 5.95] + **u = 卡心横向锚 s_c（T014.10R Step 2 语义升级——逐卡相位废止；6 顶点同值 = aLeafRand，signed 实数）且锚定精确（uv.x === dot(卡心, normalize(cross(UP, 卡法线)))/GARDENIA_FLOWER_CARD_W_MID——shader 方案 A 重建轴逐位对账）+ |s_c| > 0.0001（深度 abs 守卫安全）**；域间隙 (2.97,3.0)/(5.95,6.0) 零几何；卡内 v 根→尖单调；块计数 = 两卡种分项；皮组 v ⊂ [6.0, 6.97]', () => {
     const result = buildTracked(SEED0, GARDENIA_SLOT0_PROFILE, 'default');
+    const pos = result.geometry.getAttribute('position');
     const uv = result.geometry.getAttribute('uv');
     const rand = result.geometry.getAttribute('aLeafRand');
     const card = result.geometry.groups[1]!;
     let leafBlocks = 0;
     let flowerBlocks = 0;
     let bad = 0;
+    let anchorBad = 0;
     for (let base = card.start; base < card.start + card.count; base += 6) {
       const vRoot = uv.array[base * 2 + 1]!;
       const vTip = uv.array[(base + 2) * 2 + 1]!;
@@ -731,19 +734,34 @@ describe('uv 三域契约与顶点属性（冻结接口 2——对列叶卡 [0.0
       for (let k = 0; k < 6; k++) {
         const u = uv.array[(base + k) * 2]!;
         const v = uv.array[(base + k) * 2 + 1]!;
-        if (rand.array[base + k]! !== cardRand || cardRand < 0 || cardRand >= 1) bad++; // aLeafRand 同卡同值 ∈ [0,1)
+        if (rand.array[base + k]! !== cardRand) bad++; // aLeafRand 同卡同值
         if (isFlower) {
           if (v < 3.0 - 1e-6 || v > 5.95 + 1e-6) bad++; // 花域
-          if (Math.abs(u - cardRand) > 1e-9) bad++; // u = 逐卡相位（与 aLeafRand 同源）
+          if (Math.abs(u - cardRand) > 1e-9) bad++; // u = 卡心横向锚（与 aLeafRand 同源——signed 实数合法）
         } else {
+          if (cardRand < 0 || cardRand >= 1) bad++; // 对列叶卡 rand ∈ [0,1)（壳卡同）
           if (v < 0.0 - 1e-6 || v > 2.97 + 1e-6) bad++; // 叶域
           if (Math.abs(u - U_LAYOUT[k]) > 1e-9) bad++; // u = 横向空间坐标布局
         }
       }
-      if (isFlower) flowerBlocks++;
-      else leafBlocks++;
+      if (isFlower) {
+        flowerBlocks++;
+        // 卡心横向锚对账：卡心（四角均值）投影到 shader 重建轴 = uv.x（Step 1 dot=+1 仲裁的修复后逐位锁）
+        // 重建轴水平（y 分量恒 0）——卡心 y 坐标不入投影（minY 贴地平移不改 dot 值的同一结构）
+        const cx = (pos.array[base * 3]! + pos.array[(base + 1) * 3]! + pos.array[(base + 2) * 3]! + pos.array[(base + 5) * 3]!) / 4;
+        const cz = (pos.array[base * 3 + 2]! + pos.array[(base + 1) * 3 + 2]! + pos.array[(base + 2) * 3 + 2]! + pos.array[(base + 5) * 3 + 2]!) / 4;
+        const n0x = result.geometry.getAttribute('normal').array[base * 3]!;
+        const n0z = result.geometry.getAttribute('normal').array[base * 3 + 2]!;
+        // w = normalize(cross(UP, n))——GLSL 逐式（cross((0,1,0),(nx,ny,nz)) = (nz, 0, -nx)，y 分量恒 0）
+        let wx = n0z, wz = -n0x;
+        const wl = Math.hypot(wx, wz) || 1;
+        wx /= wl; wz /= wl;
+        const sCenter = (cx * wx + cz * wz) / GARDENIA_FLOWER_CARD_W_MID;
+        if (Math.abs(sCenter - cardRand) > 1e-5 || Math.abs(cardRand) <= 0.0001) anchorBad++;
+      } else leafBlocks++;
     }
     expect(bad, '卡组三域/u 语义/aLeafRand 契约应全量成立（任何域间隙或语义混用即红）').toBe(0);
+    expect(anchorBad, '花卡卡心锚逐位对账（uv.x = 卡心 shader 轴投影 + |s_c| > 0.0001）应全量成立').toBe(0);
     expect(leafBlocks, '对列叶卡块计数应 = stats.leafCards').toBe(result.stats.leafCards);
     expect(flowerBlocks, '花卡块计数应 = stats.flowerCards').toBe(result.stats.flowerCards);
     const bark = result.geometry.groups[0]!;
@@ -772,10 +790,11 @@ describe('uv 三域契约与顶点属性（冻结接口 2——对列叶卡 [0.0
     expect(bad, 'foliage 卡组应全 ⊂ 叶域 [0.0, 2.97]').toBe(0);
   }, 30000);
 
-  it('aLeafRand ∈ [0,1) / aBend 卡内根→尖非降（两卡种同公式同常数——**花卡面卡的顶点契约实值**，分档在 3b 材质侧消费）/ 皮组恒 0；aSeed 几何零提供（实例级归 Runtime/D20.4）+ 无 aCrownQ（3c 域）+ 属性集恰五属性（merge 一致性）', () => {
+  it('aLeafRand：对列叶卡/壳卡 ∈ [0,1) + **花卡 = 卡心横向锚 s_c（T014.10R Step 2——signed 实数 |s_c| ⊂ (0.0001, 20)，与 uv.u 同值）**/ aBend 卡内根→尖非降（两卡种同公式同常数——**花卡面卡的顶点契约实值**，分档在 3b 材质侧消费）/ 皮组恒 0；aSeed 几何零提供（实例级归 Runtime/D20.4）+ 无 aCrownQ（3c 域）+ 属性集恰五属性（merge 一致性）', () => {
     const result = buildTracked(SEED0, GARDENIA_SLOT0_PROFILE, 'default');
     const bend = result.geometry.getAttribute('aBend');
     const rand = result.geometry.getAttribute('aLeafRand');
+    const uvAttr = result.geometry.getAttribute('uv');
     const card = result.geometry.groups[1]!;
     let badBend = 0;
     for (let base = card.start; base < card.start + card.count; base += 6) {
@@ -785,9 +804,13 @@ describe('uv 三域契约与顶点属性（冻结接口 2——对列叶卡 [0.0
     const count = result.geometry.getAttribute('position').count;
     let badRand = 0;
     for (let i = 0; i < count; i++) {
-      if (rand.array[i]! < 0 || rand.array[i]! >= 1) badRand++;
+      const isFlowerVert = uvAttr.array[i * 2 + 1]! >= 3.0 && uvAttr.array[i * 2 + 1]! < 6.0;
+      if (isFlowerVert) {
+        // 花卡 rand = 卡心横向锚（signed 实数——abs 判零守卫安全带 (0.0001, 20)）
+        if (Math.abs(rand.array[i]!) <= 0.0001 || Math.abs(rand.array[i]!) >= 20) badRand++;
+      } else if (rand.array[i]! < 0 || rand.array[i]! >= 1) badRand++; // 叶/壳/皮域 ∈ [0,1)
     }
-    expect(badRand, 'aLeafRand 应 ∈ [0,1)').toBe(0);
+    expect(badRand, 'aLeafRand 分域契约（花卡 signed 锚 / 其余 ∈ [0,1)）').toBe(0);
     const bark = result.geometry.groups[0]!;
     let badZero = 0;
     for (let i = bark.start; i < bark.start + bark.count; i++) {

@@ -85,9 +85,13 @@ const smoothstepJS = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** 冻结接口派生数（与材质侧同式：花卡 ASP = 家族冻结比 1/0.85；花卡宽 = 几何单源
- *  0.08——族内最大花档；单叶卡归一坐标零 ASP 项） */
-const FLOWER_ASP = 1 / 0.85;
+/** 冻结接口派生数（与材质侧同式：花卡卡心锚定 ASP2 = 1/2.95〔GLSL 字面
+ *  0.33898〕+ 卡心 v 4.475 + hash 散列 4093.7——T014.10R Step 3b-2 位点阵废止；
+ *  花卡宽 = 几何单源 0.08——族内最大花档；单叶卡归一坐标零 ASP 项——旧花卡
+ *  ASP 1/0.85 随位点阵废止移除） */
+const FLOWER_V_TO_S_GLSL = 0.33898; // fmt(1/2.95) 五位截断——GLSL 实际字面量
+const FLOWER_V_CENTER = 4.475; // (3.0 + 5.95) / 2 卡心 v
+const HASH_SCATTER = 4093.7; // s_c 散列预处理系数
 const CARD_W_MID = CAMELLIA_FLOWER_CARD_W_MID;
 
 /** GLSL float 字面量复算（与材质侧同式——五位有效截断） */
@@ -134,26 +138,20 @@ function camelliaLeafAlphaJS(r: number, u: number, v: number, variant: 'high' | 
 }
 
 /**
- * 朵级单瓣六瓣花卡 JS 镜像（与 CAM_FLOWER_ALPHA 逐式对应）：ph = 逐卡相位；
- * (s, t) = 方案 A 重建横向量 + 原始域 v；r = vLeafRand（卡级谱偏置）。
+ * 朵级单瓣六瓣花卡 JS 镜像（与 CAM_FLOWER_ALPHA 逐式对应）：ph = 卡心横向锚
+ * s_c（T014.10R Step 3b-2——signed 实数）；(s, t) = 方案 A 重建横向量 + 原始
+ * 域 v；r 形参保留但不再消费（谱偏置随位点阵废止换散列源——签名稳定调用面不变）。
  */
-function camelliaFlowerJS(ph: number, s: number, t: number, r: number): {
+function camelliaFlowerJS(ph: number, s: number, t: number, _r: number): {
   a: number; d: number; rb: number; kf: number; budR: number; budOn: number; rad: number;
   cup: number; dot: number; present: number; c6: number; rot: number; fvar: number;
   bx: number; by: number; valley: number; cyx: number; bud: number;
 } {
-  const sigT = 0.90 + 0.06 * fract(ph * 7.3 + 0.41);
-  const sigS = 0.93 + 0.08 * fract(ph * 6.1 + 0.23);
-  const ky = Math.floor(t / sigT + 0.5);
-  const rh = fract(Math.sin(ky * 293.3 + 37.9 + ph * 7.3) * 43758.5453);
-  const tv = t - ky * sigT;
-  const tc = (s - rh * sigS) / sigS;
-  const km = Math.floor(tc + 0.5);
-  const l = (tc - km) * sigS;
-  const hm = fract(Math.sin((ky * 7 + km) * 293.3 + 37.9 + ph * 6.1) * 43758.5453);
-  const present = fract(hm * 7.3) >= 0.04 ? 1 : 0;
-  const bx = l;
-  const by = tv * FLOWER_ASP;
+  // 卡心锚定展开（与 CAM_FLOWER_SITE 镜像同式——T014.10R Step 3b-2：位点阵废止）
+  const hm = fract(ph * HASH_SCATTER); // 散列预处理（s_c signed → [0,1) 变奏源）
+  const present = 1; // 株级花人口归 3a 挂点路由——卡级缺席语义废止（Step 3b-2）
+  const bx = s - ph;
+  const by = (t - FLOWER_V_CENTER) * FLOWER_V_TO_S_GLSL;
   const d = Math.hypot(bx, by);
   const rb = 0.44 + 0.04 * fract(hm * 6.11);
   const budOn = fract(hm * 5.71) < 0.16 ? 1 : 0;
@@ -177,7 +175,7 @@ function camelliaFlowerJS(ph: number, s: number, t: number, r: number): {
   const rr = d / rb;
   const cup = (1 - smoothstepJS(0.22, 0.34, rr)) * present * (1 - budOn);
   const dot = Math.pow(Math.max(rip, 0), 3) * smoothstepJS(0.14, 0.20, rr) * (1 - smoothstepJS(0.34, 0.46, rr)) * present * (1 - budOn);
-  const fvar = present * clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(r * 6.17) - 0.5) * 0.44, 0, 1);
+  const fvar = present * clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(hm * 6.17) - 0.5) * 0.44, 0, 1); // 谱位（朵 hash 双通道——与 GLSL 逐式；Step 3b-2 卡偏置通道换散列源）
   const valley = 1 - smoothstepJS(0.30, 0.62, pet);
   const cyx = valley * smoothstepJS(0.80, 0.94, d / Math.max(rad, 0.0001)) * present * (1 - budOn);
   const cyxFr = (rad + rb * 0.07 * valley) - d;
@@ -311,7 +309,7 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(CAMELLIA_FLOWER_CARD_W_MID).toBeLessThan(0.10);
   });
 
-  it('**两卡种 uv 契约分立**：单叶卡 u = 卡内横向空间坐标（s = u−0.5 叶中脉居中——族级契约 + v/2.97 叶基 0 → 叶尖 1 归一〔3a 单叶卡契约：1 卡 = 1 叶、卡幅即叶幅——SDF 归一坐标零 ASP 项；**SDF 零方案 A 零世界投影零 cross 零 atan**〕）+ 花卡 u = 逐卡相位（花木族契约）+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP 各向同性折算（花卡家族冻结比 1/0.85）', () => {
+  it('**两卡种 uv 契约分立**：单叶卡 u = 卡内横向空间坐标（s = u−0.5 叶中脉居中——族级契约 + v/2.97 叶基 0 → 叶尖 1 归一〔3a 单叶卡契约：1 卡 = 1 叶、卡幅即叶幅——SDF 归一坐标零 ASP 项；**SDF 零方案 A 零世界投影零 cross 零 atan**〕）+ **花卡 u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——camFPh = vUv.x，单朵卡心锚定位点阵废止）**+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP2 各向同性折算（花卡名义折算 1/2.95——位点阵家族冻结比 1/0.85 废止）', () => {
     const def = assemble(track(createCamelliaCanopyMaterial()), THREE.ShaderLib.physical);
     expect(def.fragmentShader).toContain('camLeafAlpha(vUv, vLeafRand'); // 单叶卡直通（u = 卡内空间坐标 / vLeafRand = 逐叶 hash 源）
     expect(def.fragmentShader).toContain('float camS = camUv.x - 0.5;'); // 叶中脉居中（族级契约）
@@ -322,11 +320,16 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(leafSdf).not.toContain('cross(');
     expect(leafSdf).not.toContain('atan('); // 单叶 |s| 对称包络免极坐标（全资产零 atan）
     expect(def.fragmentShader).toContain('if (vUv.y >= 3.0) {'); // default 双域分支（盛花身份卡）
-    expect(def.fragmentShader).toContain('float camFPh = camFUv.x;'); // 花卡 u = 逐卡相位（花木族契约）
-    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), camFWNrm))'); // 方案 A 横向重建（朵级离散卡周期前提成立）
+    expect(def.fragmentShader).toContain('float camFPh = camFUv.x;'); // 花卡 u = 卡心横向锚（Step 3b-2 语义升级——signed 实数）
+    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), camFWNrm))'); // 方案 A 横向重建（保留——卡心处 s = s_c 精确的重建前提）
     expect(def.fragmentShader).toContain(`dot(camFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), camFWNrm))) / ${fmtT(CARD_W_MID)}`); // 归一分母单源 = CAMELLIA_FLOWER_CARD_W_MID
     expect(def.fragmentShader).toContain(`camFSite(camFS, camFT, camFPh`);
-    expect(def.fragmentShader).toContain(`camFTv * ${fmtT(FLOWER_ASP)}`); // 花卡 ASP 折算（家族冻结比）
+    const site = siteOf(def.fragmentShader);
+    expect(site).toContain('return vec4(camFS - camFPh, (camFT - 4.475) * 0.33898, camFHm, 1.0);'); // 单朵卡心锚定：bx = s − s_c / by = (t − 卡心 v)·ASP2 / present 恒 1
+    expect(site).toContain('camFHm = fract(camFPh * 4093.7);'); // 散列预处理 hash 源（s_c signed 实数）
+    expect(site).not.toContain('camFSigT'); // 位点阵折叠废止（T014.10R Step 3b-2）
+    expect(site).not.toContain('camFKy'); // 行折叠废止
+    expect(site).not.toContain('293.3'); // 逐行/逐点 sin-hash 链废止
     expect(def.fragmentShader).toContain('varying vec3 vCardNrm;'); // 重建 varying 仅 default 编译
     const foliage = assemble(track(createCamelliaCanopyMaterial('high', 'foliage')), THREE.ShaderLib.physical);
     expect(foliage.fragmentShader).not.toContain('camFSpread'); // foliage 无花卡代码（花域分支不编译——材质键控兜底）
@@ -344,7 +347,8 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(shader.fragmentShader).toContain('if (camUv.y < 3.0) {'); // 单叶卡域（第一路）
     expect(shader.fragmentShader).toContain('} else if (camUv.y < 6.0) {'); // 花卡域（第二路）+ 皮实心（守卫初值方向）
     expect(shader.fragmentShader).toContain('float camD = 1.0;'); // 守卫初值（X4000 口径——v≥6.0 皮组域 → 实心）
-    expect(shader.fragmentShader).toContain('step(0.0001, camRand)'); // rand 守卫（皮组 aLeafRand 恒 0——platanus 先例；与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, camRand)'); // rand 守卫（叶卡域原式——叶卡 rand ∈ [0,1)；皮组 aLeafRand 恒 0 与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, abs(camRand))'); // 花卡域 abs 判零（T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c signed 实数——皮组 ≡0 双守卫语义保持，负锚卡不误判实心）
     expect(shader.fragmentShader).toContain('camLeafAlpha(vec2(camUv.x, camUv.y), camRand'); // 单叶卡深度同 hash 源
     expect(shader.fragmentShader).toContain('camFlowerAlpha(vec2(camUv.x, camUv.y), camFSpread(vTreePos, vCardNrm), camRand'); // 花卡深度（方案 A 同式同名）
     expect(shader.fragmentShader).toContain('varying float vLeafRand;'); // SDF 输入面 = 卡 uv + vLeafRand（表面/深度同名同值）
@@ -564,12 +568,13 @@ describe('互生单叶卡 SDF——3a 单叶卡契约（椭圆中峰 + 短渐尖
 });
 
 describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连生环 + 蕊环连杯 12 药点 + 苞萼两轮弱表达 + 四端点谱红主导）', () => {
-  it('结构字面量：朵位点阵（行距 0.90–0.96 + 点距 0.93–1.01 + 96% 点有花）+ **cos6θ 正确链 z→z²→z³→z⁶ 字面**（camFZ2/camFZ3/camFRe6 = Re((z³)²)——禁 z⁵/z³ 错链）+ **瓣基连生环 camFKf 0.20–0.25**（离瓣浅环端）+ 倒卵阔瓣 pow0.58 + **先端微凹 pow18** + **蕊环连杯（连杯盘 smoothstep(0.22,0.34) + 药点环带 [0.14,0.46] + cos12θ 恒等式 8P²−8P+1 pow3）** + **苞萼两轮弱表达（谷角门 0.30–0.62 + 绿缘带 [0.80,0.94] + 外扩 0.07 Rb）** + 蕾子域 16% + 四端点谱三段链 + 坡宽 0.03', () => {
+  it('结构字面量：**朵位卡心锚定（T014.10R Step 3b-2——位点阵废止）**（bx = s − s_c + by = (t − 4.475)·ASP2 名义折算 1/2.95 + hash 源 = fract(s_c·4093.7) 散列 + present 恒 1〔株级花人口归 3a 挂点路由〕）+ **cos6θ 正确链 z→z²→z³→z⁶ 字面**（camFZ2/camFZ3/camFRe6 = Re((z³)²)——禁 z⁵/z³ 错链）+ **瓣基连生环 camFKf 0.20–0.25**（离瓣浅环端）+ 倒卵阔瓣 pow0.58 + **先端微凹 pow18** + **蕊环连杯（连杯盘 smoothstep(0.22,0.34) + 药点环带 [0.14,0.46] + cos12θ 恒等式 8P²−8P+1 pow3）** + **苞萼两轮弱表达（谷角门 0.30–0.62 + 绿缘带 [0.80,0.94] + 外扩 0.07 Rb）** + 蕾子域 16% + 四端点谱三段链 + 坡宽 0.03', () => {
     const { fragmentShader } = assemble(track(createCamelliaCanopyMaterial()), THREE.ShaderLib.physical);
     const site = siteOf(fragmentShader);
-    expect(site).toContain('float camFSigT = 0.90 + 0.06 * fract(camFPh * 7.3 + 0.41);'); // 行距
-    expect(site).toContain('float camFSigS = 0.93 + 0.08 * fract(camFPh * 6.1 + 0.23);'); // 点距
-    expect(site).toContain('step(0.04, fract(camFHm * 7.3))'); // 96% 点有花
+    expect(site).toContain('camFHm = fract(camFPh * 4093.7);'); // 散列预处理（s_c signed → [0,1) 变奏源）
+    expect(site).toContain('return vec4(camFS - camFPh, (camFT - 4.475) * 0.33898, camFHm, 1.0);'); // 卡心锚定三件 + present 恒 1
+    expect(site).not.toContain('camFSigT'); // 位点阵废止（行距键控 absence）
+    expect(site).not.toContain('sin(camFKy'); // 逐行 sin-hash 链废止
     const flower = flowerAlphaOf(fragmentShader);
     // 正确链（z² → z³ = z²·z → Re((z³)²)——六瓣正确链字面）
     expect(flower).toContain('vec2 camFZ2 = vec2(camFZ.x * camFZ.x - camFZ.y * camFZ.y, 2.0 * camFZ.x * camFZ.y);');
@@ -614,7 +619,7 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
       expect(res.rad / res.rb).toBeGreaterThanOrEqual(res.kf - 0.001); // 谷 = 连生环
       // 中心连生盘无切穿：朵心精确位（同格心）alpha ≥ 0.5 + rad/rb 全角下限 ≥ 0.19（> kf 下限 0.20 的谷底容差——瓣间谷不切穿连生盘）
       const cx = 0 - res.bx; // 朵心 s 坐标（同格采样点回推）
-      const ct = t - res.by / FLOWER_ASP; // 朵心 t 坐标
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL; // 朵心 t 坐标
       expect(camelliaFlowerJS(ph, cx, ct, r).a, `flower#${i} 朵心`).toBeGreaterThanOrEqual(0.5);
       let minRel = 2;
       let trans = 0;
@@ -623,7 +628,7 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
       for (let k = 0; k < 1440; k++) {
         const ang = (k / 1440) * 6.28318;
         const rad = 0.2; // 采样圈半径（s 单位——0.70 Rb 圈 ≈ 0.32；取格内安全圈 0.2 < 半格距 0.45）
-        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * rad, ct + Math.sin(ang) * rad / FLOWER_ASP, r);
+        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * rad, ct + Math.sin(ang) * rad / FLOWER_V_TO_S_GLSL, r);
         minRel = Math.min(minRel, at.rad / at.rb);
         const above = at.rad > 0.7 * at.rb;
         if (prevAbove !== null && above !== prevAbove) trans++;
@@ -648,14 +653,14 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
       checked++;
       // 12 弧计数（rr = 0.30 环带圈上 dot 场跨越——朵心相对采样：cx/ct 同格回推，格内偏移 < 半格距 0.45）
       const cx = 0 - res.bx;
-      const ct = t - res.by / FLOWER_ASP;
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL;
       let trans = 0;
       let prevAbove: boolean | null = null;
       let firstAbove: boolean | null = null;
       for (let k = 0; k < 1440; k++) {
         const ang = (k / 1440) * 6.28318;
         const rr = 0.30;
-        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * rr * res.rb, ct + Math.sin(ang) * rr * res.rb / FLOWER_ASP, r);
+        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * rr * res.rb, ct + Math.sin(ang) * rr * res.rb / FLOWER_V_TO_S_GLSL, r);
         const above = at.dot > 0.02;
         if (prevAbove !== null && above !== prevAbove) trans++;
         if (k === 0) firstAbove = above;
@@ -667,7 +672,7 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
       let innerMax = 0;
       for (let k = 0; k < 24; k++) {
         const ang = (k / 24) * 6.28318;
-        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * 0.30 * res.rb, ct + Math.sin(ang) * 0.30 * res.rb / FLOWER_ASP, r);
+        const at = camelliaFlowerJS(ph, cx + Math.cos(ang) * 0.30 * res.rb, ct + Math.sin(ang) * 0.30 * res.rb / FLOWER_V_TO_S_GLSL, r);
         innerMax = Math.max(innerMax, at.dot);
       }
       expect(innerMax, `flower#${i} 环带内药点在场`).toBeGreaterThan(0);
@@ -689,7 +694,7 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
       const res = camelliaFlowerJS(ph, 0, t, r);
       if (res.present !== 1 || res.budOn === 1) continue;
       const cx = 0 - res.bx;
-      const ct = t - res.by / FLOWER_ASP;
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL;
       // 瓣峰区点（朵心横偏 0.30——近瓣心区）：cyx = 0（valley 精确 0 = pet ≥ 0.62 端）
       const peak = camelliaFlowerJS(ph, cx + 0.30, ct, r);
       if (peak.present === 1 && peak.budOn === 0 && peak.valley === 0) {
@@ -742,9 +747,9 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
     }
   });
 
-  it('**花色统计谱四端点 JS 镜像**（红主「山茶」名锚 / 玫红 / 粉 / 白稀）：红带 [0.64,1] 主导 ≈38–52% + 玫过渡带 [0.34,0.64) ≈30–44% + 粉 [0.06,0.34) ≈10–26% + 白稀端 < 5% + **红 > 玫带（红主读向权重）** + 同卡偏置带内朵级变奏有效（±0.40 跨幅）+ 谱位中心 0.60（GLSL 字面一致）', () => {
+  it('**花色统计谱四端点 JS 镜像**（红主「山茶」名锚 / 玫红 / 粉 / 白稀）：红带 [0.64,1] 主导 ≈38–52% + 玫过渡带 [0.34,0.64) ≈30–44% + 粉 [0.06,0.34) ≈10–26% + 白稀端 < 5%（Step 3b-2 卡偏置通道换散列源后带内维持——实测红 ≈42% / 玫 ≈36% / 粉 ≈20% / 白 ≈2.5%）+ **红 > 玫带（红主读向权重）** + 朵 hash 双通道变奏有效（±0.40 跨幅）+ 谱位中心 0.60（GLSL 字面一致）', () => {
     const { fragmentShader } = assemble(track(createCamelliaCanopyMaterial()), THREE.ShaderLib.physical);
-    expect(flowerAlphaOf(fragmentShader)).toContain('camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFRand * 6.17) - 0.5) * 0.44, 0.0, 1.0);'); // 谱位式（中心 0.60 红主位）
+    expect(flowerAlphaOf(fragmentShader)).toContain('camFVar = camFSi.w * clamp(0.60 + (fract(camFSi.z * 4.53) - 0.5) * 0.84 + (fract(camFSi.z * 6.17) - 0.5) * 0.44, 0.0, 1.0);'); // 谱位式（中心 0.60 红主位；双通道均散列 hash 源——s_c 直入小系数链分布质量不足）
     let red = 0;
     let rose = 0;
     let pink = 0;
@@ -752,31 +757,30 @@ describe('朵级单瓣六瓣花卡 SDF——cos6θ 族内第二例（瓣基连�
     const N = 40000;
     for (let i = 0; i < N; i++) {
       const hm = fract(i * 0.754877);
-      const card = fract(i * 0.381966);
-      const w = clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(card * 6.17) - 0.5) * 0.44, 0, 1);
+      const w = clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(hm * 6.17) - 0.5) * 0.44, 0, 1);
       if (w < 0.06) white++;
       else if (w < 0.34) pink++;
       else if (w < 0.64) rose++;
       else red++;
     }
-    expect(red / N, '红带主导 ≈45%').toBeGreaterThan(0.38);
+    expect(red / N, '红带主导 ≈42%').toBeGreaterThan(0.38);
     expect(red / N).toBeLessThan(0.52);
-    expect(rose / N, '玫过渡带 ≈37%').toBeGreaterThan(0.30);
+    expect(rose / N, '玫过渡带 ≈36%').toBeGreaterThan(0.30);
     expect(rose / N).toBeLessThan(0.44);
-    expect(pink / N, '粉 ≈17%').toBeGreaterThan(0.10);
+    expect(pink / N, '粉 ≈20%').toBeGreaterThan(0.10);
     expect(pink / N).toBeLessThan(0.26);
-    expect(white / N, '白稀端 ≈1.5%').toBeLessThan(0.05);
+    expect(white / N, '白稀端 ≈2.5%').toBeLessThan(0.05);
     expect(red / N).toBeGreaterThan(rose / N); // 红主读向权重（红 > 玫带）
-    // 同卡偏置（card 固定）下朵级变奏跨幅
+    // 朵 hash 双通道（同源不同系数）下谱位变奏跨幅
     let minW = 1;
     let maxW = 0;
     for (let i = 0; i < 4000; i++) {
       const hm = fract(i * 0.61803);
-      const w = clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(0.42 * 6.17) - 0.5) * 0.44, 0, 1);
+      const w = clamp(0.60 + (fract(hm * 4.53) - 0.5) * 0.84 + (fract(hm * 6.17) - 0.5) * 0.44, 0, 1);
       minW = Math.min(minW, w);
       maxW = Math.max(maxW, w);
     }
-    expect(maxW - minW).toBeGreaterThan(0.40); // 同卡窗内朵级谱位变奏有效
+    expect(maxW - minW).toBeGreaterThan(0.40); // 朵级谱位变奏有效
   });
 
   it('**absence 锁**：无重瓣内轮层（persica——单瓣单轮）+ 无喉部深化（杜鹃漏斗喉——平展碟形）+ 无蕊柱（hibiscus 合生柱——连杯为环盘非柱）+ 无瓣基洋红眼（hibiscus f. amplissimus）+ 花梗带不建（subsessile 近无梗——挂点读向归 3a）+ 无波缘重瓣载波', () => {
@@ -954,7 +958,7 @@ describe('双卡 preset 路由（default 盛花双域 / foliage 叶域——卡�
     ];
     for (const material of variants) {
       expect(material.color.getHex()).toBe(CAMELLIA_FLOWER_RED_COLOR); // 回退 default（盛花红主读向）
-      expect(material.customProgramCacheKey()).toBe('camellia:canopy+dither');
+      expect(material.customProgramCacheKey()).toBe('camellia:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加
     }
     const base = assemble(variants[0]!, THREE.ShaderLib.physical);
     for (const material of variants.slice(1)) {
@@ -1015,9 +1019,9 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
       expect(material.customProgramCacheKey()).toBe(key);
       keys.add(material.customProgramCacheKey());
     };
-    expectKey(track(createCamelliaCanopyMaterial()), 'camellia:canopy+dither');
-    expectKey(track(createCamelliaCanopyMaterial('mid')), 'camellia:canopy:mid+dither');
-    expectKey(track(createCamelliaCanopyMaterial('low')), 'camellia:canopy:low+dither');
+    expectKey(track(createCamelliaCanopyMaterial()), 'camellia:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加（default 三档）
+    expectKey(track(createCamelliaCanopyMaterial('mid')), 'camellia:canopy:mid+dither+fat');
+    expectKey(track(createCamelliaCanopyMaterial('low')), 'camellia:canopy:low+dither+fat');
     expectKey(track(createCamelliaCanopyMaterial('high', 'foliage')), 'camellia:canopy:foliage+dither');
     expectKey(track(createCamelliaCanopyMaterial('mid', 'foliage')), 'camellia:canopy:mid:foliage+dither');
     expectKey(track(createCamelliaCanopyMaterial('low', 'foliage')), 'camellia:canopy:low:foliage+dither');
@@ -1388,5 +1392,89 @@ describe('TimeUniformService 兼容（冻结风相位——固定机位取证纪
     const scene = new THREE.Scene().add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material));
     clock.apply(scene);
     expect(materialUniformsOf(material).uTime!.value).toBeCloseTo(0.5, 10); // 静止在冻结帧
+  });
+});
+
+describe('T014.10R Step 3a→3b-2 花域 A2C fwidth 距离侵蚀补偿（a_symclamp 对称窗 + 窗宽钳 1——default canopy 第三层 hook 专属；gardenia Step 3a 首例的观花族铺开实施锁。红主导 albedo 对天空蓝谱结构性免疫——本资产无 warm 层〔014.8 红轴幽灵态的机制面〕）', () => {
+  /** a_symclamp / original 的 JS 镜像（与 gardenia 同式——static 推演锚） */
+  const sstepT = (a: number, b: number, x: number): number => {
+    const t = clamp((x - a) / (b - a || 1e-12), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const symClampJS = (alpha: number, w: number): number => sstepT(0.5 - 0.5 * Math.min(w, 1), 0.5 + 0.5 * Math.min(w, 1), alpha);
+  const originalJS = (alpha: number, w: number): number => sstepT(0.5, 0.5 + w, alpha);
+
+  it('注入在位 + 域限定：default 三档 fragmentShader 含补偿块（fwidth 捕获 + min(w,1) 钳 + mix 域路由 + 对称窗分支 + 叶域原式分支 + 双 discard 分支）；default 无 alphatest_fragment 原句（include 行已被补偿块替换）；foliage/bark/深度零补偿块（camFw absence）且原句恰一次', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createCamelliaCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).toContain('float camFwRaw = fwidth(diffuseColor.a);');
+      expect(frag).toContain('float camFwAA = min(camFwRaw, 1.0);'); // 窗宽钳 1（AA 带屏宽 ≤1px 物理上界）
+      expect(frag).toContain('smoothstep(alphaTest - 0.5 * camFwAA, alphaTest + 0.5 * camFwAA, diffuseColor.a)'); // 花域对称窗
+      expect(frag).toContain('smoothstep(alphaTest, alphaTest + camFwRaw, diffuseColor.a)'); // 叶域：r0.186 原式逐位（w 未钳）
+      expect(frag).toContain('step(3.0, vUv.y)'); // 冻结 v 契约域路由（mix/step 非 if——quad 导数均匀控制流）
+      expect(frag).toContain('if (diffuseColor.a == 0.0) discard;'); // A2C 分支 discard 原语义
+      expect(frag).toContain('if (diffuseColor.a < alphaTest) discard;'); // 非 MSAA 硬阈回退分支原句
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(0); // include 行已被补偿块替换
+    }
+    for (const material of [
+      track(createCamelliaCanopyMaterial('high', 'foliage')),
+      track(createCamelliaCanopyMaterial('mid', 'foliage')),
+      track(createCamelliaCanopyMaterial('low', 'foliage')),
+      track(createCamelliaBarkMaterial()),
+    ]) {
+      const frag = assemble(material, THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).not.toContain('camFw'); // 非花域材质零补偿块（叶卡 AA 零影响的结构性保证）
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1); // 原句保留
+    }
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createCamelliaCanopyDepthMaterial(level)), THREE.ShaderLib.depth).fragmentShader;
+      expect(frag).not.toContain('camFw'); // 深度链零补偿
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1);
+    }
+  });
+
+  it('hook 顺序：补偿块先于 fade dither discardBody（两门 AND——fade append-only 锚 include 行后，补偿替换该行后 discardBody 落位其后顶层）', () => {
+    const frag = assemble(track(createCamelliaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    const compIdx = frag.indexOf('float camFwRaw = fwidth(diffuseColor.a);');
+    const fadeIdx = frag.indexOf('float tfdNoise =');
+    expect(compIdx).toBeGreaterThan(0);
+    expect(fadeIdx).toBeGreaterThan(compIdx);
+  });
+
+  it('键纪律：default 三档键以 +dither+fat 结尾（fade 键之上 3b-2 补偿追加——配方变即键变）；foliage 键不含 +fat；补偿注入点缺失即抛（alphatest include 摘除 → 「注入点缺失」）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const key = (track(createCamelliaCanopyMaterial(level)).customProgramCacheKey as () => string)();
+      expect(key.endsWith('+dither+fat')).toBe(true);
+    }
+    expect((track(createCamelliaCanopyMaterial('high', 'foliage')).customProgramCacheKey as () => string)()).not.toContain('+fat');
+    const material = track(createCamelliaCanopyMaterial());
+    const shader = {
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader.replace('#include <alphatest_fragment>', ''),
+      uniforms: {},
+    };
+    expect(() => material.onBeforeCompile(shader as unknown as WebGLProgramParametersWithUniforms, {} as unknown as THREE.WebGLRenderer)).toThrow('注入点缺失');
+  });
+
+  it('公式数值镜像（gardenia Step 3a static 推演锚同式）：平区 α=1 恒恢复 1.0（w 任意）/ 边缘 α=0.5 恰 0.5（AA 半覆盖语义）/ 近平区 α=0.95 w=1.6 ≈ 0.993 / AA 带 α=0.55 w=0.17 ≈ 0.89 / 外区 α=0.3 w=1.2 ≈ 0.216 vs original 0 + original 平区 α=1 w=1.6 ≈ 0.232（侵蚀对照）', () => {
+    for (const w of [0.17, 0.9, 1.2, 1.4, 1.6, 2.0]) {
+      expect(symClampJS(1.0, w)).toBeCloseTo(1.0, 12); // 平区恒满覆盖（远距恢复——M8/2m 判据核心）
+      expect(symClampJS(0.5, w)).toBeCloseTo(0.5, 12); // 边缘恒半覆盖（对称窗中心性质）
+    }
+    expect(symClampJS(0.95, 1.6)).toBeCloseTo(0.993, 2);
+    expect(symClampJS(0.55, 0.17)).toBeCloseTo(0.89, 2);
+    expect(symClampJS(0.3, 1.2)).toBeCloseTo(0.216, 2);
+    expect(originalJS(0.3, 1.2)).toBe(0);
+    expect(originalJS(1.0, 1.6)).toBeCloseTo(0.232, 2);
+  });
+
+  it('深度链同步核验（零改动面记录）：深度材质零 camFw（影 pass 走 #else 硬阈无 fwidth 平滑无侵蚀）+ 补偿后花域颜色链 AA 中心 = alphaTest 与影链硬阈中心 0.5 一致', () => {
+    const depth = track(createCamelliaCanopyDepthMaterial());
+    expect(depth.alphaTest).toBe(0.5);
+    const depthFrag = assemble(depth, THREE.ShaderLib.depth).fragmentShader;
+    expect(depthFrag).not.toContain('camFw');
+    expect(count(depthFrag, '#include <alphatest_fragment>')).toBe(1);
+    const frag = assemble(track(createCamelliaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag).toContain('smoothstep(alphaTest - 0.5 * camFwAA, alphaTest + 0.5 * camFwAA, diffuseColor.a)');
   });
 });

@@ -1,0 +1,45 @@
+{
+  "tool": "T014.10R Step 3b-1 汇总读数（白瓣蜡质短波吸收——中断续派遣收口轮：写回终值 + 复测重拍 + 18cm 拍摄协议缺陷修复）",
+  "date": "2026-10-17",
+  "interruption_recovery": {
+    "interrupt_point": "前次会话中断于 diag-card13-identity 对照实验（10:14）——GLSL ramp 被临时置 vec3(1.0,1.0,1.0)（identity 探针态）未写回；测试断言已按终值 vec3(1.8, 0.7, 0.16) 写就（中断前最后意图）；step3b1-summary.json 未落盘",
+    "restoration": "工作树 GLSL 两处 + 模块头/块头注释同步写回 vec3(1.8, 0.7, 0.16)——gardenia 98/98 全绿证实与测试锁定值逐位一致；头注释『×1.8 在总输出 ≈ r +8% 档』文字残留为终值 r=1.8 的旁证",
+    "prior_frames_validity": "前次会话 09:50 轮复测帧（cardsdiff warm 36/120/191）与本次重拍（33/120/183）在会话漂移带内一致——该轮部分 ramp 态读数与本轮互证；18cm hug 帧两轮均无效（见 hug_protocol_defect）",
+    "hug_protocol_defect": "18cm 帧拍摄链存在协议缺陷（收口轮诊断闭合）：产品相机 camera.near=1m 近剪面吞掉 0.18m 定位卡——hug3 定位生效（__gardHugInfo camDist=0.180）但卡在近剪面内，视野=天空+远处叶幕（ASCII 色块图取证 tools/step3b1-final-AB-product-crop.png）；历史『18cm』帧（含 step3a 轮）实为相机弹回稳态位 ≥1m 帧。修复 = near 临时降 0.05 拍后恢复 1（recapture.sh 已回补同步）；活体验证 killwarm A/B：18cm 伪帧 diff 5px（视野无瓣面）vs 2m 真帧 diff 389px（warm 实际生效）——注入位置有效性经 redprobe 同 mount 对照 117,768px 证实"
+  },
+  "impl": {
+    "inject": "createGardeniaCanopyMaterial 尾部第四层 hook（fade→fat→warm 包装链）——`#include <lights_fragment_end>` 行后 append（include 行保留恰一次）；default 三档全注入，foliage/bark/depth 零涉",
+    "formula": "reflectedLight.indirectDiffuse / indirectSpecular = mix(自身, 自身 × vec3(1.8, 0.7, 0.16), gardFWarmM)——r 暖白补偿 ×1.8（间接 r 份额小，总输出 ≈ r+8% 档）/ g 温和衰减 ×0.7 / b 强衰减 ×0.16（蜡质短波吸收随频率单调物理序）；镜面同罩（蜡面天空镜反不读冷蓝）；直射两项零触碰（day 白 2.4 直射实测中性微暖 (150,149,145)）",
+    "mask": "gardFWarmM = 开朵瓣面 (1−bud)(1−cyx)(1−sti) + 蕾盘白芯 bud·(1−smoothstep(0.12,0.30,rdl))——萼绿谷角带/黄柱头盘/蕾盘萼绿外环各色锚不经此路；叶域不进花域分支恒 0（GARD_FLOWER_HEAD 层三档同式）",
+    "amplitude_basis": "两轮实测：同位像素 envon/envoff 干净分解（tools/step3b1-envsplit.mjs）——间接 linear ≈ (0.13, 0.35, 1.14)，天空 b 分量 4× 直射；简报幅度带 b×0.65–0.75 与首轮 (1.24,0.78,0.40) 均远不足以收敛（花瓣亮度由蓝谱环境承载，暖白化必须同时补 r/g）→ 终值 (1.8, 0.7, 0.16) 落 18cm 亮瓣投影 ≈ (194,194,181) r−b +13（白锚 r−b +12 方向带）",
+    "cacheKey": "default 三档 → gardenia:canopy[:level]+dither+fat+warm（活体清场核验确认）；foliage/bark/depth 键不变；深度链零改动（影 pass 不吃色账）",
+    "tests": "gardeniaMaterials.test.ts 新增 describe（注入在位+域限定 / 白端罩域限定〔红谱资产不染〕/ JS 镜像 ramp 单调序）+ broadleafCanopyMaterials.test.ts inject 假 shader 骨架补 lights_fragment_end 锚（warm 新锚位的消费者声明适配——深度零注入断言期望串同步）"
+  },
+  "criteria": {
+    "M8_netWhite_ge100": "未达——28px（default 89 − foliage 61）；归因：foliage 侧白轴高光残值跨会话漂移 16→61 吞净差（3a 轮已记档同口径污染——『foliage 侧白轴为高光残值，跨会话漂移 63→16 污染净差口径』），default 侧 73→89 实升；cardsdiff M8 warm 33 vs 3a 29（亚像素花人口本小）",
+    "cardsdiff_warm_recovery": "2m 183px / 3m 120px 达标（3a 基线 1/2——≥100px 量级恢复）；warmMean 2m (243.3,230.7,199.1) r−b +44 / 3m (245.5,231.7,200.3) r−b +45 暖白带；warm 像素空间聚类与 2m 帧 14 花卡投影带（y 236–341）吻合——真花暖化非伪影；M8 warm 33 未达（远距亚像素花）",
+    "petal_18cm_bMinusR": "卡 2（3a 对账同卡位）：白轴窗 b−r 38.4 → 16.4（收敛 22 点，距 ≤+15 目标 1.4 点——方向带达成）；卡 1：38.4 → 23.6；白轴 mean 210.8/211.6 ≥185 不降 ✓；亮带 warm 支 0 → 31,720（卡 2）/ 25,356（卡 1）px——冷支仍主导（131k/156k）为瓣间天空透空与萼绿混入 population；真 18cm 帧（near 临时降 0.05 + hug3 风补偿定位 camDist 0.180 验证）",
+    "white_3m_2m_meandirft": "3m default 白窗均值 b−r 24.6（3a）→ 11.4；2m → 10.6；foliage 侧 +26.1/+29.2 不动——叶域零影响负对照成立（域限定结构性证据）",
+    "camellia_control": "PASS——step3b1 vs step3a mounted 帧 diff 7,410px = 0.357% ≤ 跨会话基线漂移 0.36%（3a 轮在档）——未修资产零变化",
+    "gates": "PASS——gardenia 三套 98/98 + broadleaf 41/41（锚适配后）+ 全量 npm test 7,507/7,507（404 文件，无竞争环境）+ check:layers + typecheck 全绿；首轮全量的 bungeana/assetTaxonomy/camelliaProbeDist 失败为资源竞争性超时（单跑全绿复核）"
+  },
+  "vlm_reading": {
+    "status": "降级记档——MCP 图像分析通道 5 次尝试全部 400（多种 URL 形态：原始/百分编码签名/纯英文路径/裁剪放大图），通道级故障",
+    "fallback_pixel_reading": "以像素量化读向替代（复验协议『结论冲突以像素为准』既定纪律）：花位差分像素 warmMean r−b +44~+45（暖白 cream/ivory 读向）+ 18cm 瓣区暖白簇（ASCII 色块图瓣区 w 类成簇）+ 白窗 b−r 38.4→16.4——白花读向 = 暖白可辨（非冷灰蓝）",
+    "frame": "step3b1-near-3m.png / step3b1-hug-card2-18cm.png（tools/step3b1-final-AB-product-crop.png 为 18cm 伪帧对照取证）"
+  },
+  "live_evidence_chain": {
+    "injection_validity": "redprobe（indirectDiffuse += vec3(0.3,0,0.3)）同 mount A/B = 117,768px 差——lights_fragment_end 后 reflectedLight 有消费者，注入位置有效",
+    "warm_effect_2m": "killwarm（ramp→identity）同 mount A/B @2m = 389px 差（maxDelta 217）——warm 在产品机位真实生效",
+    "warm_effect_18cm_pseudoframe": "同法 @18cm 伪帧 = 5px——视野无瓣面（近剪面缺陷，非 warm 失效）；maskviz2 品红罩可视化伪帧全帧仅 19px 罩=1 区（视野空卡的直接证据）",
+    "card_scan": "14 卡 near=1m 下逐卡扫描（step3b1-cardscan-*.png ×14）全无罩区——近剪面缺陷全体卡一致，排除单卡相位异常"
+  },
+  "environment": "金丝雀 tools/step3b1-canary.json 主视口 1292×712 ✓ / 清场核验 cache key gardenia:canopy+dither+fat+warm + camera.near=1 + minDistance=2.0 + 页面 eval 残留变量清除 / console·errors dump 0 字节（产品态 default+foliage 双段转台冒烟后复采）/ dev server 与浏览器用后即停（含前次会话残留 :5173/:5174 双 server 清杀）",
+  "frames": "主帧组 step3b1-{empty,baseline,baseline-foliage,near-3m(-empty,-foliage),near-2m(-empty,-foliage),camellia(-mounted)}.png 重拍（终值态）+ step3b1-hug-card{1,2}-18cm.png（真 18cm 重拍）+ 诊断帧 tools/step3b1-{cardscan-*,final-envon,final-envoff,final-AB-*,final-redprobe,final-unred,final-maskviz2,step3b1-distsweep-*}.png（取证在档）+ 读数 step3b1-{coverage-×6,cardsdiff-×3,purezone-×2,hug-info-×2}.json 全部终值态重出",
+  "residual_risks": [
+    "M8 净白差口径受 foliage 侧白轴高光残值会话漂移污染（结构性——foliage 无花帧白窗本为叶面高光残值，漂移幅度可覆写净差）；建议族门横向验收时改用 cardsdiff warm/cool 支为主读数（本步已按此口径达标）",
+    "18cm 冷支仍主导 population（131k vs 31k）——瓣间天空透空与萼绿混入为 600×600 固定几何窗的 population 构成，非花色残留冷相；如需更纯瓣区读数需 SDF 同源窗（遗留观察项）",
+    "VLM 原话判读因 MCP 图像通道故障降级为像素读向（5 次 400 记档）——如需 VLM 复核可在通道恢复后对 step3b1-hug-card2-18cm.png 补判",
+    "hug3.js 的开朵镜像判定（fract(hm·5.71)）与 GLSL 同式但顶点分块取 b[0] randA——本轮 camDist/targetCard 读数自证定位在位；若后续资产改 emit 序需同步审 hug3 分块假设"
+  ]
+}

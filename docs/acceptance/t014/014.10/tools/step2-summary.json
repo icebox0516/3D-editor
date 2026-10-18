@@ -1,0 +1,45 @@
+{
+  "tool": "T014.10R Step 2 汇总读数（修复即仲裁——site 修复生效 + 两项独立残余缺陷定位）",
+  "date": "2026-10-17",
+  "part1_site_fix": {
+    "cpu": "tools/step2-anchor-gardenia.json——14 卡全过：锚定精确 maxErr 3.99e-7 / 每卡 α≥0.5 单连通（位点数=1）/ 朵心偏移 0（点对称精确）/ cov05 均值 0.5726（蕾卡 0.083）/ extent 各向同性 [0.818,1.19] ⊂ [0.8,1.25] / moment [0.835,1.256] / |s_c| min 0.0835 > 0.0001（深度 abs 守卫安全）/ hash 链 chi2(20)=0.1、budFrac 0.189、creamFrac 0.263、deepFrac 0.039",
+    "gpu": "petviz alpha 探针（3m，强制 α=1 绕过裁切）：可见花域像素 α≥0.5 覆盖 43.6%（R 均值 0.571）——GPU 求值链与 CPU 锚一致",
+    "stats": "皮 3180 / 卡 1905（花 14 + 叶 1891）——与测试锁逐位一致（统计面零变化）"
+  },
+  "part2_product_pixels": {
+    "coverage_gardenia_mjs": {
+      "M8": { "default_whitePx": 69, "foliage_whitePx": 63, "net": 6 },
+      "3m": { "default_whitePx": 487, "foliage_whitePx": 432, "net": 55 },
+      "2m": { "default_whitePx": 598, "foliage_whitePx": 494, "net": 104 }
+    },
+    "cardsdiff": {
+      "M8": { "diffPx": 513, "warm": 1, "cool": 315 },
+      "3m": { "diffPx": 1478, "warm": 3, "cool": 693 },
+      "2m": { "diffPx": 2518, "warm": 0, "cool": 854 }
+    },
+    "note": "花位差分像素较修复前恢复 100–200×（2m 卡间差分 2518 vs 复验轮2 的 11；3m 1478 vs 7）——覆盖量级恢复；但 WARM 像素未恢复（0–3）——花位现存像素读冷白（2m 均值 (147,173,196) b−r +49）"
+  },
+  "part3_residual_A": {
+    "name": "alphatest_fragment smoothstep(0.5, 0.5+fwidth(α), α) 距离侵蚀（候选②——本轮确证为主导残余并精确量化；注意：alphaToCoverage 本体经关断仲裁排除）",
+    "evidence": {
+      "a2c_off_2m": "alphaToCoverage=false 关断帧花位数 1335→ 与产品帧同量级（warm 1 vs 2）——A2C 非主因",
+      "alphatest0_2m": "alphaTest=0（无裁切）帧花位亮像素 8684 → 产品（αTest 0.5 + A2C）1335 = 存活率 15.4%——alphatest 阶段吞噬 ~85% 花位像素（2m）",
+      "mechanism": "SDF 坡宽 0.03 bp（族花卡同档）≈ 1px @2m ⇒ fwidth(α) ≈ 1–2 ⇒ smoothstep 输出 α' = smoothstep(0.5, 0.5+w, α)，α=1 且 w>1 时 α' ≈ 0.08–0.3 < 0.5 → discard——瓣内平区同灭；M8 档 fwidth 更大 → 净白差 6px（<50px 判据线）"
+    },
+    "scope": "公共面（camellia/rosa/杜鹃/木槿同构建同 0.03 坡宽）——处置（阈值/坡宽/坡宽距离补偿）属 Step 3 横向修复线决策，本步记档不修"
+  },
+  "part4_residual_B": {
+    "name": "花色冷相第二机制（Step 1 两候选均未覆盖的新发现）：天空 IBL 环境漫射与直射项近等强 + 蓝谱主导",
+    "evidence": {
+      "lit_probe_2m": "花域片段 directDiffuse.r 均值 0.67 vs indirectDiffuse.g 均值 0.74（n=23802）——白瓣 albedo ~5× 叶 albedo ⇒ 同环境辐照下花吸收的环境漫射远强于叶；天空 IBL 蓝谱 ⇒ 花瓣合成冷白",
+      "shadow_off": "castShadow 关断帧花色不变冷——非阴影链",
+      "leaf_control": "叶域 direct.g 0.047 + indirect.g 0.09（绿 albedo 0.17）→ 叶绿不受蓝谱污染（g 主导）——冷相为白/亮 albedo 特有"
+    },
+    "scope": "环境灯光配置面（day 预设 DirectionalLight 强度 vs __envProbe IBL 强度平衡）——归主代理/renderer 配置决策，本步记档不修"
+  },
+  "part5_camellia_control": {
+    "code": "git diff 仅 gardenia 两文件 + cardEmit 注释 + 3 测试文件——camellia/rosa/rhododendron/hibiscus 零代码变化（结构性保证）",
+    "pixels": "step2-camellia-diff.json——mounted vs 历史 probe-camellia.png 差 7416px（0.36%），empty 基线自身差 4561px（0.22%）——历史帧跨会话环境漂移在档，差值与基线漂移同量级（非渲染变化）；代码级零变化为保证面"
+  },
+  "part6_environment": "金丝雀 tools/step2-canary.json 主视口 1292×712 ✓ / console·errors dump 0 字节 ✓ / 诊断探针（petviz/lit/ndl/noatest/noshadow）拍摄后已 dispose 清场"
+}

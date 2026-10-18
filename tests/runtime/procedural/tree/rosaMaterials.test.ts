@@ -88,10 +88,13 @@ const smoothstepJS = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** 冻结接口派生数（与材质侧同式：花卡 ASP = 家族冻结比 1/0.85；复叶卡 ASP =
- *  profile leafAspect 域中值 1.3 + 0.6/2 = 1.60——合并对账项④ 恢复验证轮裁定；
- *  花卡宽 = 几何单源派生 0.045——合并对账项①） */
-const FLOWER_ASP = 1 / 0.85;
+/** 冻结接口派生数（与材质侧同式：花卡卡心锚定 ASP2 = 1/2.95〔GLSL 字面
+ *  0.33898〕+ 卡心 v 4.475 + hash 散列 4093.7——T014.10R Step 3b-2 位点阵废止；
+ *  复叶卡 ASP = profile leafAspect 域中值 1.3 + 0.6/2 = 1.60——合并对账项④
+ *  恢复验证轮裁定；花卡宽 = 几何单源派生 0.045——合并对账项①） */
+const FLOWER_V_TO_S_GLSL = 0.33898; // fmt(1/2.95) 五位截断——GLSL 实际字面量
+const FLOWER_V_CENTER = 4.475; // (3.0 + 5.95) / 2 卡心 v
+const HASH_SCATTER = 4093.7; // s_c 散列预处理系数
 const LEAF_ASP = 1.3 + 0.6 / 2;
 const CARD_W_MID = ROSA_FLOWER_CARD_W_MID;
 
@@ -179,25 +182,18 @@ function rosaLeafAlphaJS(r: number, u: number, v: number, variant: 'high' | 'mid
 }
 
 /**
- * 朵级半重瓣花卡 JS 镜像（与 ROS_FLOWER_ALPHA 逐式对应）：ph = 逐卡相位；
- * (s, t) = 方案 A 重建横向量 + 原始域 v；r = vLeafRand（卡级谱偏置）。
+ * 朵级半重瓣花卡 JS 镜像（与 ROS_FLOWER_ALPHA 逐式对应）：ph = 卡心横向锚 s_c
+ * （T014.10R Step 3b-2——signed 实数）；(s, t) = 方案 A 重建横向量 + 原始域 v。
  */
-function rosaFlowerJS(ph: number, s: number, t: number, r: number): {
+function rosaFlowerJS(ph: number, s: number, t: number): {
   a: number; d: number; rb: number; kin: number; stR: number; radO: number; radI: number; rad: number;
   pet: number; pin: number; present: number; c5: number; rot: number; fvar: number; bx: number; by: number; siteX: number; siteT: number;
 } {
-  const sigT = 0.9 + 0.06 * fract(ph * 7.7 + 0.31);
-  const sigS = 0.95 + 0.08 * fract(ph * 6.3 + 0.53);
-  const ky = Math.floor(t / sigT + 0.5);
-  const rh = fract(Math.sin(ky * 289.7 + 33.1 + ph * 7.7) * 43758.5453);
-  const tv = t - ky * sigT;
-  const tc = (s - rh * sigS) / sigS;
-  const km = Math.floor(tc + 0.5);
-  const l = (tc - km) * sigS;
-  const hm = fract(Math.sin((ky * 7 + km) * 289.7 + 33.1 + ph * 6.3) * 43758.5453);
-  const present = fract(hm * 7.7) >= 0.05 ? 1 : 0;
-  const bx = l;
-  const by = tv * FLOWER_ASP;
+  // 卡心锚定展开（与 ROS_FLOWER_SITE 镜像同式——T014.10R Step 3b-2：位点阵废止）
+  const hm = fract(ph * HASH_SCATTER); // 散列预处理（s_c signed → [0,1) 变奏源）
+  const present = 1; // 株级花人口归 3a 挂点路由——卡级缺席语义废止（Step 3b-2）
+  const bx = s - ph;
+  const by = (t - FLOWER_V_CENTER) * FLOWER_V_TO_S_GLSL;
   const d = Math.hypot(bx, by);
   const rb = 0.44 + 0.04 * fract(hm * 6.31);
   const rot = fract(hm * 7.91) * 6.28318;
@@ -219,9 +215,9 @@ function rosaFlowerJS(ph: number, s: number, t: number, r: number): {
   const radI = rb * kin * (0.5 + 0.5 * Math.pow(Math.max(pin, 0), 0.62)) - rb * kin * 0.05 * Math.pow(Math.max(pin, 0), 20);
   const rad = Math.max(radO, radI);
   const stR = rb * (0.155 + 0.025 * fract(hm * 9.13));
-  const fvar = present * clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(r * 6.31) - 0.5) * 0.4, 0, 1); // 谱位（卡偏置 + 朵 hash——与 GLSL 逐式）
+  const fvar = present * clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(hm * 6.31) - 0.5) * 0.4, 0, 1); // 谱位（朵 hash 双通道——与 GLSL 逐式；Step 3b-2 卡偏置通道换散列源）
   const disc = -1 + present * (rad - d + 1);
-  return { a: clamp(disc / 0.03 + 0.5, 0, 1), d, rb, kin, stR, radO, radI, rad, pet, pin, present, c5, rot, fvar, bx, by, siteX: rh * sigS + km * sigS, siteT: ky * sigT };
+  return { a: clamp(disc / 0.03 + 0.5, 0, 1), d, rb, kin, stR, radO, radI, rad, pet, pin, present, c5, rot, fvar, bx, by, siteX: ph, siteT: FLOWER_V_CENTER };
 }
 
 afterEach(() => {
@@ -347,7 +343,7 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(ROSA_FLOWER_CARD_W_MID).toBeLessThan(0.05);
   });
 
-  it('**两卡种 uv 契约分立**：复叶卡 u = 卡内横向空间坐标（s = u−0.5 卡心居中——族级契约；v/2.97 归一窗口〔nandina 复叶卡同款〕；**SDF 零方案 A 零世界投影零 cross**）+ 花卡 u = 逐卡相位（花木族契约）+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP 各向同性折算（花卡家族冻结比 1/0.85 / **复叶卡 1.60 profile 域中值——合并对账项④ 恢复验证轮裁定**）', () => {
+  it('**两卡种 uv 契约分立**：复叶卡 u = 卡内横向空间坐标（s = u−0.5 卡心居中——族级契约；v/2.97 归一窗口〔nandina 复叶卡同款〕；**SDF 零方案 A 零世界投影零 cross**）+ **花卡 u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——rosFPh = vUv.x，单朵卡心锚定位点阵废止）**+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP 各向同性折算（复叶卡 1.60 profile 域中值——合并对账项④ 恢复验证轮裁定；花卡 ASP2 = 1/2.95 名义折算）', () => {
     const def = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical);
     expect(def.fragmentShader).toContain('rosLeafAlpha(vUv, vLeafRand'); // 复叶卡直通（u = 卡内空间坐标 / vLeafRand = 逐卡 hash 源）
     expect(def.fragmentShader).toContain('float rosS = rosUv.x - 0.5;'); // 卡心居中（族级契约）
@@ -361,11 +357,15 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(fmtT(LEAF_ASP)).toBe('1.6'); // 五位截断字面
     expect(LEAF_ASP).toBe((1.3 + 1.9) / 2); // = profile leafAspect 域 [min, min+span] 中值（无偏估计——nandina 同式裁定）
     expect(def.fragmentShader).toContain('if (vUv.y >= 3.0) {'); // default 双域分支（盛花身份卡）
-    expect(def.fragmentShader).toContain('float rosFPh = rosFUv.x;'); // 花卡 u = 逐卡相位（花木族契约）
-    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), rosFWNrm))'); // 方案 A 横向重建（朵级离散卡周期前提成立）
+    expect(def.fragmentShader).toContain('float rosFPh = rosFUv.x;'); // 花卡 u = 卡心横向锚（Step 3b-2 语义升级）
+    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), rosFWNrm))'); // 方案 A 横向重建（保留——卡心处 s = s_c 精确的重建前提）
     expect(def.fragmentShader).toContain(`dot(rosFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), rosFWNrm))) / ${fmtT(CARD_W_MID)}`); // 归一分母单源 = ROSA_FLOWER_CARD_W_MID
-    expect(def.fragmentShader).toContain(`rosFSite(rosFS, rosFT, rosFPh`); // 朵位点阵核
-    expect(def.fragmentShader).toContain(`rosFTv * ${fmtT(FLOWER_ASP)}`); // 花卡 ASP 折算（家族冻结比）
+    const site = siteOf(def.fragmentShader);
+    expect(site).toContain('return vec4(rosFS - rosFPh, (rosFT - 4.475) * 0.33898, rosFHm, 1.0);'); // 单朵卡心锚定：bx = s − s_c / by = (t − 卡心 v)·ASP2 / present 恒 1
+    expect(site).toContain('rosFHm = fract(rosFPh * 4093.7);'); // 散列预处理 hash 源（s_c signed 实数）
+    expect(site).not.toContain('rosFSigT'); // 位点阵折叠废止（T014.10R Step 3b-2）
+    expect(site).not.toContain('rosFKy'); // 行折叠废止
+    expect(site).not.toContain('289.7'); // 逐行/逐点 sin-hash 链废止
     expect(def.fragmentShader).toContain('varying vec3 vCardNrm;'); // 重建 varying 仅 default 编译
     const foliage = assemble(track(createRosaCanopyMaterial('high', 'foliage')), THREE.ShaderLib.physical);
     expect(foliage.fragmentShader).not.toContain('rosFSpread'); // foliage 无花卡代码（花域分支不编译——材质键控兜底）
@@ -383,7 +383,8 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(shader.fragmentShader).toContain('if (rosUv.y < 3.0) {'); // 复叶卡域（第一路）
     expect(shader.fragmentShader).toContain('} else if (rosUv.y < 6.0) {'); // 花卡域（第二路）+ 皮实心（守卫初值方向）
     expect(shader.fragmentShader).toContain('float rosD = 1.0;'); // 守卫初值（X4000 口径——v≥6.0 皮组域 → 实心）
-    expect(shader.fragmentShader).toContain('step(0.0001, rosRand)'); // rand 守卫（皮组 aLeafRand 恒 0——platanus 先例；与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, rosRand)'); // rand 守卫（叶卡域原式——复叶 rand ∈ [0,1)；皮组 aLeafRand 恒 0 与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, abs(rosRand))'); // 花卡域 abs 判零（T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c signed 实数——皮组 ≡0 双守卫语义保持，负锚卡不误判实心）
     expect(shader.fragmentShader).toContain('rosLeafAlpha(vec2(rosUv.x, rosUv.y), rosRand'); // 复叶卡深度同 hash 源
     expect(shader.fragmentShader).toContain('rosFlowerAlpha(vec2(rosUv.x, rosUv.y), rosFSpread(vTreePos, vCardNrm), rosRand'); // 花卡深度（方案 A 同式同名）
     expect(shader.fragmentShader).toContain('varying float vLeafRand;'); // SDF 输入面 = 卡 uv + vLeafRand（表面/深度同名同值）
@@ -636,12 +637,13 @@ describe('奇数羽状复叶整叶卡 SDF——复叶第二例（3–5 稀 7 对
 });
 
 describe('朵级半重瓣花卡 SDF——族内首例半重瓣档（双轮 10 瓣 + 蕊心残存 + 四端点谱红主导）', () => {
-  it('结构字面量：朵位点阵（行距 0.90–0.96 + 点距 0.95–1.03 + 95% 点有花）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（rosFZ2/rosFZ4/rosFRe5——禁 Re(z³) 缺陷式）+ **内轮反相波 Pin = 1.0 − Pet**（错 π/5 相位零第二套复乘）+ 径向缩 kIn 0.55–0.65 + 外轮倒卵瓣场（谷 0.50 + pow0.62 瓣端宽圆）+ 瓣先端凹缺 pow20 双轮独立 + 蕊域 0.155–0.180 + 蕊点 cos10θ 恒等式 8P²−8P+1 pow3 + 四端点谱三段链 + 纸质缘 + 坡宽 0.03', () => {
+  it('结构字面量：**朵位卡心锚定（T014.10R Step 3b-2——位点阵废止）**（bx = s − s_c + by = (t − 4.475)·ASP2 名义折算 1/2.95 + hash 源 = fract(s_c·4093.7) 散列 + present 恒 1〔株级花人口归 3a 挂点路由〕）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（rosFZ2/rosFZ4/rosFRe5——禁 Re(z³) 缺陷式）+ **内轮反相波 Pin = 1.0 − Pet**（错 π/5 相位零第二套复乘）+ 径向缩 kIn 0.55–0.65 + 外轮倒卵瓣场（谷 0.50 + pow0.62 瓣端宽圆）+ 瓣先端凹缺 pow20 双轮独立 + 蕊域 0.155–0.180 + 蕊点 cos10θ 恒等式 8P²−8P+1 pow3 + 四端点谱三段链 + 纸质缘 + 坡宽 0.03', () => {
     const { fragmentShader } = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical);
     const site = siteOf(fragmentShader);
-    expect(site).toContain('float rosFSigT = 0.90 + 0.06 * fract(rosFPh * 7.7 + 0.31);'); // 行距
-    expect(site).toContain('float rosFSigS = 0.95 + 0.08 * fract(rosFPh * 6.3 + 0.53);'); // 点距
-    expect(site).toContain('step(0.05, fract(rosFHm * 7.7))'); // 95% 点有花
+    expect(site).toContain('rosFHm = fract(rosFPh * 4093.7);'); // 散列预处理（s_c signed → [0,1) 变奏源）
+    expect(site).toContain('return vec4(rosFS - rosFPh, (rosFT - 4.475) * 0.33898, rosFHm, 1.0);'); // 卡心锚定三件 + present 恒 1
+    expect(site).not.toContain('rosFSigT'); // 位点阵废止（行距键控 absence）
+    expect(site).not.toContain('sin(rosFKy'); // 逐行 sin-hash 链废止
     const flower = flowerAlphaOf(fragmentShader);
     // 正确链（z² → z⁴ → Re(z⁵)——viburnum/micromalus 修正链字面）
     expect(flower).toContain('vec2 rosFZ2 = vec2(rosFZ.x * rosFZ.x - rosFZ.y * rosFZ.y, 2.0 * rosFZ.x * rosFZ.y);');
@@ -680,8 +682,7 @@ describe('朵级半重瓣花卡 SDF——族内首例半重瓣档（双轮 10 �
     for (let i = 0; i < 1200 && checked < 80; i++) {
       const ph = fract(i * 0.754877);
       const t = 3.05 + fract(i * 0.381966) * 2.8;
-      const r = fract(i * 0.61803);
-      const res = rosaFlowerJS(ph, 0, t, r);
+      const res = rosaFlowerJS(ph, 0, t);
       if (res.present !== 1) continue;
       checked++;
       const petAt = (ang: number): number => 0.5 + 0.5 * Math.cos(5 * (ang - res.rot));
@@ -714,8 +715,7 @@ describe('朵级半重瓣花卡 SDF——族内首例半重瓣档（双轮 10 �
     for (let i = 0; i < 800 && checked < 120; i++) {
       const ph = fract(i * 0.754877);
       const t = 3.05 + fract(i * 0.381966) * 2.8;
-      const r = fract(i * 0.61803);
-      const res = rosaFlowerJS(ph, 0, t, r);
+      const res = rosaFlowerJS(ph, 0, t);
       if (res.present !== 1) continue;
       checked++;
       expect(res.stR / res.rb).toBeGreaterThanOrEqual(0.155); // 蕊域带下沿
@@ -730,44 +730,43 @@ describe('朵级半重瓣花卡 SDF——族内首例半重瓣档（双轮 10 �
     // cos5θ 数值验证（正确链代数恒等——朵内各向同性坐标真极角下 c5 = cos(5(θ − rot))；错链如 Re(z³) 即失配）
     for (let i = 0; i < 24; i++) {
       const ang = (i / 24) * 6.28318;
-      const res = rosaFlowerJS(0.37, Math.cos(ang) * 0.18, 3.05 + Math.sin(ang) * 0.18, 0.5);
+      const res = rosaFlowerJS(0.37, Math.cos(ang) * 0.18, 3.05 + Math.sin(ang) * 0.18);
       if (res.d < 1e-4) continue;
       expect(res.c5).toBeCloseTo(Math.cos(5 * (Math.atan2(res.by, res.bx) - res.rot)), 4);
     }
   });
 
-  it('**花色谱四端点 JS 镜像**（红/粉红/白稀/紫端原种谱——红主读向「月月红」）：红带 [0.34,0.78) 主导 ≈54% + 白稀端 < 1.5% + 紫端 ≈24% + 同卡偏置带内朵级变奏有效（±0.20 跨幅）+ 谱位中心 0.60（红带主位——GLSL 字面一致）', () => {
+  it('**花色谱四端点 JS 镜像**（红/粉红/白稀/紫端原种谱——红主读向「月月红」）：红带 [0.34,0.78) 主导 ≈56% + 白稀端 < 3%（Step 3b-2 卡偏置通道换散列源后人口微升 0.6%→≈1.8%——同源多系数链 gardenia 族内范式）+ 紫端 ≈23% + 朵 hash 双通道变奏有效（±0.20 跨幅）+ 谱位中心 0.60（红带主位——GLSL 字面一致）', () => {
     const { fragmentShader } = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical);
-    expect(flowerAlphaOf(fragmentShader)).toContain('rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFRand * 6.31) - 0.5) * 0.40, 0.0, 1.0);'); // 谱位式（中心 0.60 红带主位）
+    expect(flowerAlphaOf(fragmentShader)).toContain('rosFVar = rosFSi.w * clamp(0.60 + (fract(rosFSi.z * 4.71) - 0.5) * 0.80 + (fract(rosFSi.z * 6.31) - 0.5) * 0.40, 0.0, 1.0);'); // 谱位式（中心 0.60 红带主位；双通道均散列 hash 源——s_c 直入小系数链分布质量不足）
     let red = 0;
     let white = 0;
     let purple = 0;
     const N = 40000;
     for (let i = 0; i < N; i++) {
       const hm = fract(i * 0.754877);
-      const card = fract(i * 0.381966);
-      const w = clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(card * 6.31) - 0.5) * 0.4, 0, 1);
+      const w = clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(hm * 6.31) - 0.5) * 0.4, 0, 1);
       if (w < 0.34) {
         if (w < 0.06) white++;
       } else if (w < 0.78) red++;
       else purple++;
     }
-    expect(red / N, '红带主导 ≈54%').toBeGreaterThan(0.5);
+    expect(red / N, '红带主导 ≈56%').toBeGreaterThan(0.5);
     expect(red / N).toBeLessThan(0.62);
-    expect(white / N, '白稀端 ≈0.6%').toBeGreaterThan(0.002);
-    expect(white / N).toBeLessThan(0.015);
-    expect(purple / N, '紫端 ≈24–27%').toBeGreaterThan(0.18);
+    expect(white / N, '白稀端 ≈1.8%（散列源换轨后带）').toBeGreaterThan(0.005);
+    expect(white / N).toBeLessThan(0.03);
+    expect(purple / N, '紫端 ≈23–25%').toBeGreaterThan(0.18);
     expect(purple / N).toBeLessThan(0.3);
-    // 同卡偏置（card 固定）下朵级变奏跨幅
+    // 朵 hash 双通道（同源不同系数）下谱位变奏跨幅
     let minW = 1;
     let maxW = 0;
     for (let i = 0; i < 4000; i++) {
       const hm = fract(i * 0.61803);
-      const w = clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(0.42 * 6.31) - 0.5) * 0.4, 0, 1);
+      const w = clamp(0.6 + (fract(hm * 4.71) - 0.5) * 0.8 + (fract(hm * 6.31) - 0.5) * 0.4, 0, 1);
       minW = Math.min(minW, w);
       maxW = Math.max(maxW, w);
     }
-    expect(maxW - minW).toBeGreaterThan(0.4); // 同卡窗内朵级谱位变奏有效
+    expect(maxW - minW).toBeGreaterThan(0.4); // 朵级谱位变奏有效
   });
 
   it('**absence 锁**：瓣基无洋红眼（vs hibiscus f. amplissimus——本种无直句）+ 重瓣满填内轮层不建（vs persica——半重瓣双轮离生）+ 蕾态不建（连续盛花统计态）+ 花萼绿筒/花梗带不建 + 内轮深化为独立层（rosFInr——非满填）', () => {
@@ -954,7 +953,7 @@ describe('双卡 preset 路由（default 盛花双域 / foliage 叶域——卡�
     ];
     for (const material of variants) {
       expect(material.color.getHex()).toBe(ROSA_FLOWER_RED_COLOR); // 回退 default（盛花红主读向）
-      expect(material.customProgramCacheKey()).toBe('rosa:canopy+dither');
+      expect(material.customProgramCacheKey()).toBe('rosa:canopy+dither+fat+warm'); // Step 3b-2 两层追加（fat + warm）
     }
     const base = assemble(variants[0]!, THREE.ShaderLib.physical);
     for (const material of variants.slice(1)) {
@@ -1015,9 +1014,9 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
       expect(material.customProgramCacheKey()).toBe(key);
       keys.add(material.customProgramCacheKey());
     };
-    expectKey(track(createRosaCanopyMaterial()), 'rosa:canopy+dither');
-    expectKey(track(createRosaCanopyMaterial('mid')), 'rosa:canopy:mid+dither');
-    expectKey(track(createRosaCanopyMaterial('low')), 'rosa:canopy:low+dither');
+    expectKey(track(createRosaCanopyMaterial()), 'rosa:canopy+dither+fat+warm');
+    expectKey(track(createRosaCanopyMaterial('mid')), 'rosa:canopy:mid+dither+fat+warm');
+    expectKey(track(createRosaCanopyMaterial('low')), 'rosa:canopy:low+dither+fat+warm');
     expectKey(track(createRosaCanopyMaterial('high', 'foliage')), 'rosa:canopy:foliage+dither');
     expectKey(track(createRosaCanopyMaterial('mid', 'foliage')), 'rosa:canopy:mid:foliage+dither');
     expectKey(track(createRosaCanopyMaterial('low', 'foliage')), 'rosa:canopy:low:foliage+dither');
@@ -1386,5 +1385,191 @@ describe('TimeUniformService 兼容（冻结风相位——固定机位取证纪
     const scene = new THREE.Scene().add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material));
     clock.apply(scene);
     expect(materialUniformsOf(material).uTime!.value).toBeCloseTo(0.5, 10); // 静止在冻结帧
+  });
+});
+
+
+// ── T014.10R Step 3b-2 花域 A2C fwidth 侵蚀补偿 + 白端短波吸收（观花族铺开）──────
+
+describe('T014.10R Step 3b-2 花域 A2C fwidth 距离侵蚀补偿（a_symclamp 对称窗 + 窗宽钳 1——default canopy 第三层 hook 专属；gardenia Step 3a 首例的观花族铺开实施锁）', () => {
+  /** a_symclamp / original 的 JS 镜像（与 gardenia 同式——static 推演锚） */
+  const sstepT = (a: number, b: number, x: number): number => {
+    const t = clamp((x - a) / (b - a || 1e-12), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const symClampJS = (alpha: number, w: number): number => sstepT(0.5 - 0.5 * Math.min(w, 1), 0.5 + 0.5 * Math.min(w, 1), alpha);
+  const originalJS = (alpha: number, w: number): number => sstepT(0.5, 0.5 + w, alpha);
+
+  it('注入在位 + 域限定：default 三档 fragmentShader 含补偿块（fwidth 捕获 + min(w,1) 钳 + mix 域路由 + 对称窗分支 + 叶域原式分支 + 双 discard 分支）；default 无 alphatest_fragment 原句（include 行已被补偿块替换）；foliage/bark/深度零补偿块（rosFw absence）且原句恰一次', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createRosaCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).toContain('float rosFwRaw = fwidth(diffuseColor.a);');
+      expect(frag).toContain('float rosFwAA = min(rosFwRaw, 1.0);'); // 窗宽钳 1（AA 带屏宽 ≤1px 物理上界）
+      expect(frag).toContain('smoothstep(alphaTest - 0.5 * rosFwAA, alphaTest + 0.5 * rosFwAA, diffuseColor.a)'); // 花域对称窗
+      expect(frag).toContain('smoothstep(alphaTest, alphaTest + rosFwRaw, diffuseColor.a)'); // 叶域：r0.186 原式逐位（w 未钳）
+      expect(frag).toContain('step(3.0, vUv.y)'); // 冻结 v 契约域路由（mix/step 非 if——quad 导数均匀控制流）
+      expect(frag).toContain('if (diffuseColor.a == 0.0) discard;'); // A2C 分支 discard 原语义
+      expect(frag).toContain('if (diffuseColor.a < alphaTest) discard;'); // 非 MSAA 硬阈回退分支原句
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(0); // include 行已被补偿块替换
+    }
+    for (const material of [
+      track(createRosaCanopyMaterial('high', 'foliage')),
+      track(createRosaCanopyMaterial('mid', 'foliage')),
+      track(createRosaCanopyMaterial('low', 'foliage')),
+      track(createRosaBarkMaterial()),
+    ]) {
+      const frag = assemble(material, THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).not.toContain('rosFw'); // 非花域材质零补偿块（叶卡 AA 零影响的结构性保证）
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1); // 原句保留
+    }
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createRosaCanopyDepthMaterial(level)), THREE.ShaderLib.depth).fragmentShader;
+      expect(frag).not.toContain('rosFw'); // 深度链零补偿
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1);
+    }
+  });
+
+  it('hook 顺序：补偿块先于 fade dither discardBody（两门 AND——fade append-only 锚 include 行后，补偿替换该行后 discardBody 落位其后顶层）', () => {
+    const frag = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    const compIdx = frag.indexOf('float rosFwRaw = fwidth(diffuseColor.a);');
+    const fadeIdx = frag.indexOf('float tfdNoise =');
+    expect(compIdx).toBeGreaterThan(0);
+    expect(fadeIdx).toBeGreaterThan(compIdx);
+  });
+
+  it('键纪律：default 三档键以 +dither+fat+warm 结尾（fade 键之上 3b-2 两层追加——配方变即键变；warm 见专属 describe）；foliage 键不含 +fat；补偿注入点缺失即抛（alphatest include 摘除 → 「注入点缺失」）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const key = (track(createRosaCanopyMaterial(level)).customProgramCacheKey as () => string)();
+      expect(key.endsWith('+dither+fat+warm')).toBe(true);
+    }
+    expect((track(createRosaCanopyMaterial('high', 'foliage')).customProgramCacheKey as () => string)()).not.toContain('+fat');
+    const material = track(createRosaCanopyMaterial());
+    const shader = {
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader.replace('#include <alphatest_fragment>', ''),
+      uniforms: {},
+    };
+    expect(() => material.onBeforeCompile(shader as unknown as WebGLProgramParametersWithUniforms, {} as unknown as THREE.WebGLRenderer)).toThrow('注入点缺失');
+  });
+
+  it('公式数值镜像（gardenia Step 3a static 推演锚同式）：平区 α=1 恒恢复 1.0（w 任意）/ 边缘 α=0.5 恰 0.5（AA 半覆盖语义）/ 近平区 α=0.95 w=1.6 ≈ 0.993 / AA 带 α=0.55 w=0.17 ≈ 0.89 / 外区 α=0.3 w=1.2 ≈ 0.216 vs original 0 + original 平区 α=1 w=1.6 ≈ 0.232（侵蚀对照）', () => {
+    for (const w of [0.17, 0.9, 1.2, 1.4, 1.6, 2.0]) {
+      expect(symClampJS(1.0, w)).toBeCloseTo(1.0, 12); // 平区恒满覆盖（远距恢复——M8/2m 判据核心）
+      expect(symClampJS(0.5, w)).toBeCloseTo(0.5, 12); // 边缘恒半覆盖（对称窗中心性质）
+    }
+    expect(symClampJS(0.95, 1.6)).toBeCloseTo(0.993, 2);
+    expect(symClampJS(0.55, 0.17)).toBeCloseTo(0.89, 2);
+    expect(symClampJS(0.3, 1.2)).toBeCloseTo(0.216, 2);
+    expect(originalJS(0.3, 1.2)).toBe(0);
+    expect(originalJS(1.0, 1.6)).toBeCloseTo(0.232, 2);
+  });
+
+  it('深度链同步核验（零改动面记录）：深度材质零 rosFw（影 pass 走 #else 硬阈无 fwidth 平滑无侵蚀）+ 补偿后花域颜色链 AA 中心 = alphaTest 与影链硬阈中心 0.5 一致', () => {
+    const depth = track(createRosaCanopyDepthMaterial());
+    expect(depth.alphaTest).toBe(0.5);
+    const depthFrag = assemble(depth, THREE.ShaderLib.depth).fragmentShader;
+    expect(depthFrag).not.toContain('rosFw');
+    expect(count(depthFrag, '#include <alphatest_fragment>')).toBe(1);
+    const frag = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag).toContain('smoothstep(alphaTest - 0.5 * rosFwAA, alphaTest + 0.5 * rosFwAA, diffuseColor.a)');
+  });
+});
+
+describe('T014.10R Step 3b-2 白端短波吸收（day 天空 IBL 蓝谱的白花端材质面暖化恢复——default canopy 专属第四层 hook；gardenia 3b-1 首例的 rosa 白端限定铺开——红/紫端结构性免疫零染）', () => {
+  /** main 起点到指定位置的净 brace 深度（跨 include 作用域守卫） */
+  const braceDepthFromMain = (source: string, at: number): number => {
+    const mainIdx = source.indexOf('void main() {');
+    expect(mainIdx).toBeGreaterThanOrEqual(0);
+    let depth = 0;
+    for (let i = mainIdx; i < at; i++) {
+      if (source[i] === '{') depth++;
+      else if (source[i] === '}') depth--;
+    }
+    return depth;
+  };
+
+  it('注入在位 + 域限定：default 三档 fragmentShader 含吸收块（lights_fragment_end 行后 append〔include 行保留恰一次〕+ indirectDiffuse mix + 短波吸收 ramp vec3(1.8, 0.7, 0.16)——gardenia 实测幅度同 ramp）+ rosFWarmM main 顶层唯一声明；foliage/bark/深度零吸收块（零 rosFWarmM 痕迹）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createRosaCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).toContain('reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, reflectedLight.indirectDiffuse * vec3(1.8, 0.7, 0.16), rosFWarmM);');
+      expect(frag).toContain('reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, reflectedLight.indirectSpecular * vec3(1.8, 0.7, 0.16), rosFWarmM);'); // 镜面同罩
+      expect(count(frag, '#include <lights_fragment_end>')).toBe(1); // include 行保留（append 注入——原生 chunk 原句纪律）
+      expect(frag.indexOf('reflectedLight.indirectDiffuse = mix(')).toBeGreaterThan(frag.indexOf('#include <lights_fragment_end>')); // 注入在 include 行后（lights 段内）
+      expect(count(frag, 'float rosFWarmM')).toBe(1); // 唯一声明（跨 include 作用域——domainVars 预声明）
+      const declIdx = frag.indexOf('float rosFWarmM');
+      expect(braceDepthFromMain(frag, declIdx)).toBe(1); // main 顶层（块外声明防作用域遮蔽）
+    }
+    for (const material of [
+      track(createRosaCanopyMaterial('high', 'foliage')),
+      track(createRosaCanopyMaterial('mid', 'foliage')),
+      track(createRosaCanopyMaterial('low', 'foliage')),
+      track(createRosaBarkMaterial()),
+    ]) {
+      const frag = assemble(material, THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).not.toContain('rosFWarmM'); // 非花域材质零吸收（叶/皮间接漫射逐位不变的结构性保证）
+      expect(frag).not.toContain('indirectDiffuse = mix(');
+      expect(count(frag, '#include <lights_fragment_end>')).toBe(1);
+    }
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const depthFrag = assemble(track(createRosaCanopyDepthMaterial(level)), THREE.ShaderLib.depth).fragmentShader;
+      expect(depthFrag).not.toContain('rosFWarmM'); // 深度链零涉（纯色路——影 pass 不吃色账）
+      expect(depthFrag).not.toContain('indirectDiffuse');
+    }
+  });
+
+  it('白端罩域限定（红/紫端零染——红谱资产结构性免疫）：罩式唯一赋值在花域分支内（瓣面 (1−cen 蕊域) × 谱位白端权重 1−smoothstep(0.06, 0.34, var)——白稀端 var<0.06 满幅 + 粉端 0.06–0.34 弱权渐消 + 红/紫端 var≥0.34 零罩）；叶域体（leafBody 段）零 rosFWarmM——叶域罩恒 0 负向对照；蕊心黄域经 (1−cen) 排除（蕊黄锚不经此路）', () => {
+    const frag = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag).toContain('rosFWarmM = (1.0 - rosFCen) * (1.0 - smoothstep(0.06, 0.34, rosFVar));');
+    expect(count(frag, 'rosFWarmM = (1.0 - rosFCen)')).toBe(1); // 唯一赋值（花域 HEAD——叶域分支零赋值 ⇒ 恒 0；声明式 float rosFWarmM = 0.0 不在计数内）
+    const branchIdx = frag.indexOf('if (vUv.y >= 3.0) {');
+    const assignIdx = frag.indexOf('rosFWarmM = (1.0 - rosFCen)');
+    const leafIdx = frag.indexOf('// rosa:leaf ——');
+    expect(branchIdx).toBeGreaterThan(0);
+    expect(assignIdx).toBeGreaterThan(branchIdx); // 赋值在花域分支内
+    expect(assignIdx).toBeLessThan(leafIdx); // 叶域体（else 分支）之前——leafBody 段零 rosFWarmM
+  });
+
+  it('JS 镜像：白端罩数值（白稀端瓣心 var=0.02 = 1 / 粉端中位 var=0.2 弱权带 / 红带 var=0.5 ≈ 0 零染 / 紫端 var=0.9 = 0 零染 / 蕊心域 cen=1 → 0）+ 短波吸收 ramp 物理单调序（r 补偿 > 1 > g 温和衰减 > b 强衰减）', () => {
+    const warmMaskJS = (cen: number, fvar: number): number => (1 - cen) * (1 - smoothstepJS(0.06, 0.34, fvar));
+    expect(warmMaskJS(0, 0.02)).toBeCloseTo(1, 10); // 白稀端瓣心：满幅（≈0.6% 人口——白花身份端全量恢复）
+    expect(warmMaskJS(0, 0.2)).toBeGreaterThan(0.2); // 粉端中位：弱权渐消（粉端酌情弱权）
+    expect(warmMaskJS(0, 0.2)).toBeLessThan(0.8);
+    expect(warmMaskJS(0, 0.5)).toBeCloseTo(0, 10); // 红带主位：零染（albedo 结构性免疫）
+    expect(warmMaskJS(0, 0.9)).toBeCloseTo(0, 10); // 紫端：零染
+    expect(warmMaskJS(1, 0.02)).toBeCloseTo(0, 10); // 蕊心黄域：蕊黄锚不经此路
+    // ramp 单调序（从 GLSL 字面解析——配方锁）
+    const frag = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    const m = frag.match(/indirectDiffuse \* vec3\(([\d.]+), ([\d.]+), ([\d.]+)\), rosFWarmM/);
+    expect(m).not.toBeNull();
+    const tr = Number(m![1]);
+    const tg = Number(m![2]);
+    const tb = Number(m![3]);
+    expect(tr).toBeGreaterThan(1); // r 暖白补偿（gardenia 3b-1 实测同 ramp）
+    expect(tg).toBeGreaterThan(0);
+    expect(tg).toBeLessThan(1); // g 温和衰减
+    expect(tb).toBeGreaterThan(0);
+    expect(tb).toBeLessThan(tg); // b 强衰减（短波末端）
+  });
+
+  it('键纪律：default 三档键以 +dither+fat+warm 结尾（warm 在 fade/fat 两层之上追加）；foliage 键不含 +warm；吸收注入点缺失即抛（lights_fragment_end 摘除 → 「注入点缺失」）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const key = (track(createRosaCanopyMaterial(level)).customProgramCacheKey as () => string)();
+      expect(key.endsWith('+dither+fat+warm')).toBe(true);
+    }
+    expect((track(createRosaCanopyMaterial('high', 'foliage')).customProgramCacheKey as () => string)()).not.toContain('+warm');
+    const material = track(createRosaCanopyMaterial());
+    const shader = {
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader.replace('#include <lights_fragment_end>', ''),
+      uniforms: {},
+    };
+    expect(() => material.onBeforeCompile(shader as unknown as WebGLProgramParametersWithUniforms, {} as unknown as THREE.WebGLRenderer)).toThrow('注入点缺失');
+  });
+
+  it('跨 include 域序守卫 + 直射零触碰：rosFWarmM 赋值（map 域花域 HEAD）先于 lights 消费（absorb 块）；吸收块仅写间接两项，直射两项零触碰', () => {
+    const frag = assemble(track(createRosaCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag.indexOf('rosFWarmM = (1.0 - rosFCen)')).toBeLessThan(frag.indexOf('reflectedLight.indirectDiffuse = mix('));
+    expect(frag).not.toContain('reflectedLight.directDiffuse = mix('); // 直射漫射零触碰
+    expect(frag).not.toContain('reflectedLight.directSpecular = mix('); // 直射镜面零触碰
   });
 });

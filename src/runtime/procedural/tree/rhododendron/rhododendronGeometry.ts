@@ -87,8 +87,10 @@
  *   rng〕逐卡派生，测试锁带）；卡宽 = 花卡宽域 **0.035–0.06m**（真花径 3.5–6cm
  *   近 1:1——朵级已是质量单元）× 近圆比 0.9–1.1（合瓣漏斗宽口冠面辐射对称）；
  *   漏斗细节（短管〔管长 ≈ 全长 1/3、口径 ≫ 管〕+ 端部 5 裂展开 + 上瓣深红斑域
- *   + 蕊环 10 药点外伸）归 3b SDF；u = 逐卡相位（花木族花卡契约——横向空间坐标
- *   由 3b 方案 A 位置投影重建，3b import RHODODENDRON_FLOWER_CARD_W_MID 归一）。
+ *   + 蕊环 10 药点外伸）归 3b SDF；u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义
+ *   升级——花木族花卡 u「逐卡相位」的观花族铺开〔gardenia Step 2 首例后直搬〕：
+ *   s_c = dot(卡心, 右手基宽轴)/RHODODENDRON_FLOWER_CARD_W_MID，3b SDF 朵位
+ *   锚定卡 uv 中心〔单朵卡心锚定〕）。
  *
  * ── uv 契约（冻结接口 2——族内三域卡组规范第六→第七数据点：域阈值 3.0 / 6.0
  *    承 pittosporum/viburnum/nandina/hibiscus/rosa 终态；两卡种 u 语义分域承载）──
@@ -97,11 +99,14 @@
  *     终态族契约，材质叶 SDF 卡心居中消费；**u 不当逐卡相位用**）；逐卡相位/
  *     变奏宿主 = aLeafRand；
  *   - **花域 v ∈ [3.0, 5.95]**（卡根〔冠面下缘〕3.0 → 卡尖〔冠面上缘〕5.95，
- *     <6.0 守卫）：u = **逐卡相位**（候选 rand 卡内 6 顶点同值——花木族花/果卡
- *     契约〔yedoensis/koe/lagerstroemia/pittosporum/viburnum/nandina/hibiscus/
- *     rosa 同契约〕；横向空间坐标由 3b 方案 A 位置投影重建〔s = dot(position,
- *     normalize(cross(UP, 花面法线))) / RHODODENDRON_FLOWER_CARD_W_MID〕）；
- *     **u 不当横向空间坐标用**——两卡种 u 语义分域双契约，材质按 v 域路由；
+ *     <6.0 守卫）：u = **卡心横向锚 s_c**（候选 6 顶点同值——**T014.10R
+ *     Step 3b-2 语义升级**：原「逐卡相位」〔花木族花/果卡契约〕换为卡心横向锚
+ *     s_c = dot(卡心, 右手基宽轴)/RHODODENDRON_FLOWER_CARD_W_MID〔gardenia
+ *     Step 2 首例演化的观花族铺开〕——3b SDF 朵位锚定卡 uv 中心〔单朵卡心
+ *     锚定，平移不变位点阵折叠废止〕；宽轴 = normalize(cross(UP, 花面法线))
+ *     逐位同向〔右手基修复〕⇒ 方案 A 横向重建〔s = dot(position, 同轴)/
+ *     RHODODENDRON_FLOWER_CARD_W_MID〕在卡心处 = u 精确）；**u 为 signed
+ *     实数**（消费面 hash 式安全）；两卡种 u 语义分域双契约，材质按 v 域路由；
  *   - **皮域 v ∈ [6.0, 6.97]**（逐管归一弧长，底盖 6.485——族先例同法）：全网格
  *     v 域身份标记单调可分（v<3 ⇔ 单叶卡 / 3≤v<6 ⇔ 花卡 / v≥6 ⇔ 皮），深度材质
  *     可纯 v 域路由，皮材质按归一弧长做**枝龄 v 域门控 v = 6.0 + ageNorm·0.97
@@ -111,10 +116,12 @@
  *     ；**段点阈值归 3b 定**，几何只保证 v 域单调可分；色值 import
  *     RHODODENDRON_PRESET_COLOR_ANCHORS.stemYoung/stemOld 单源禁手写〔冻结
  *     接口 6——色锚在 profile，几何侧零色值〕）；
- *   - **aLeafRand = 逐卡变奏宿主（两卡种共用契约）**：逐卡 ∈ [0,1) 同卡 6 顶点
- *     同值（组 1 全卡真实值；皮组恒 0）——花卡 uv.u 与 aLeafRand 同值双消费
- *     （相位 + 变奏一源；花色谱统计谱〔鲜红主/深红/玫红/粉白稀——3b aLeafRand
- *     消费〕同宿主）；aBend 卡内根→尖非降（根 0.12·hw / 尖 0.52+0.44·hw——两
+ *   - **aLeafRand = 逐卡变奏宿主（两卡种共用契约）**：同卡 6 顶点同值（组 1
+ *     全卡真实值；皮组恒 0）——**单叶卡 ∈ [0,1)；花卡 = 卡心横向锚 s_c**
+ *     （T014.10R Step 3b-2——signed 实数，与 uv.u 同值双消费〔锚定 + 变奏
+ *     一源〕；深度材质花卡域守卫取 abs 判零〔皮组 ≡ 0 双守卫语义保持〕）；
+ *     花色谱统计谱〔鲜红主/深红/玫红/粉白稀〕变奏 hash 源 = 散列预处理
+ *     fract(s_c·4093.7)〔3b 消费〕；aBend 卡内根→尖非降（根 0.12·hw / 尖 0.52+0.44·hw——两
  *     卡种同公式同常数；**花卡面卡的顶点契约实值**〔分档在 3b 材质侧消费〕）；
  *     aSeed = 实例级个体相位（Runtime/D20.4 注入，几何零提供）。
  *
@@ -531,9 +538,10 @@ export const RHODODENDRON_FLOWER_SHELL_Q = FLOWER_SHELL_Q;
 const LEAF_UV_V_BASE = 0.0;
 const LEAF_UV_V_TIP = 2.97;
 /** 花域 uv 常量（三域之二：花域 v ∈ [3.0, 5.95]）：卡根（冠面下缘）3.0 → 卡尖
- *  （冠面上缘）5.95（<6.0 守卫——与皮域 v ≥ 6.0 严格隔离）；**u = 逐卡相位**
- *  （候选 rand 卡内 6 顶点同值——花木族花/果卡契约；横向空间坐标由 3b 方案 A
- *  位置投影重建——与单叶卡 u 分立双契约） */
+ *  （冠面上缘）5.95（<6.0 守卫——与皮域 v ≥ 6.0 严格隔离）；**u = 卡心横向锚
+ *  s_c**（候选 6 顶点同值——T014.10R Step 3b-2 语义升级：原逐卡相位换为
+ *  dot(卡心, 右手基宽轴)/RHODODENDRON_FLOWER_CARD_W_MID；3b SDF 朵位锚定卡 uv
+ *  中心〔卡心 v = 4.475〕——与单叶卡 u 分立双契约） */
 const FLOWER_UV_V_BASE = 3.0;
 const FLOWER_UV_V_TIP = 5.95;
 
@@ -722,8 +730,8 @@ function flowerFascicleOf(
       .multiplyScalar(Math.cos(tilt))
       .addScaledVector(UP, Math.sin(tilt))
       .normalize();
-    const w = new THREE.Vector3(-facing.z, 0, facing.x).normalize(); // 面内水平宽轴
-    const l = w.clone().cross(axis).normalize(); // 面内上向长轴（v 根→尖沿之）
+    const w = new THREE.Vector3(facing.z, 0, -facing.x).normalize(); // 面内水平宽轴（T014.10R Step 3b-2 右手基：宽轴镜像 = normalize(cross(UP, axis)) 同向〔重建轴逐位同向〕，w×l = axis 绕向 winding·normal −1→+1——gardenia 014.10 修复轮 2 同式）
+    const l = axis.clone().cross(w).normalize(); // 面内上向长轴（axis×w = 旧 w×axis ⇒ l 方向逐位不变，v 根→尖语义保持）
     placements.push({ pos, w, l, axis, tiltDeg });
   }
   return { count, placements };
@@ -896,7 +904,7 @@ function growBranch(
         // 落域——两卡源共用同消费流（单叶/花尺寸域在烘焙阶段按角色键控映射）
         const widthU = rng(); // 1 次
         const aspectU = rng(); // 1 次
-        const rand = rng(); // 1 次（aLeafRand 逐卡相位/变奏——花卡 uv.u 同值双消费）
+        const rand = rng(); // 1 次（单叶卡 aLeafRand 相位/变奏——花卡 rand 不再消费此流〔T014.10R Step 3b-2 锚定换源〕，但消费次数不变保 rng 流稳定）
         if (kept) {
           ctx.candidates.push({
             center: cardCenter,
@@ -1366,9 +1374,13 @@ export function buildRhododendronGeometry(
         const r1 = placement.pos.clone().addScaledVector(placement.l, -len / 2).addScaledVector(placement.w, halfW);
         const t0 = r0.clone().addScaledVector(placement.l, len);
         const t1 = r1.clone().addScaledVector(placement.l, len);
+        // 卡心横向锚 s_c 同式换源（Low 花面壳卡——High 花卡同派生源同锚定；原
+        // shellCardRandOf 随机相位废止，T014.10R Step 3b-2；placement.w 水平 ⇒
+        // minY 贴地平移〔纯 y 向〕不改 dot 值）
+        const anchorS = placement.pos.dot(placement.w) / RHODODENDRON_FLOWER_CARD_W_MID;
         emitCardSpatial(
           cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis,
-          shellCardRandOf(cluster.center.x, cluster.center.y, cluster.center.z, 2), true,
+          anchorS, true,
           FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw,
         );
         flowerCards++;
@@ -1397,7 +1409,8 @@ export function buildRhododendronGeometry(
         //    方位 × 仰角 +5°–+30°（posHash 散列——外向微仰谱）；宽轴 = 环方位
         //    水平垂直、长轴 = 面内上向（v 根→尖沿之）、法线 = 宽×长合成（=
         //    花面外向仰法线——方案 A 位置投影重建前提，3b import
-        //    RHODODENDRON_FLOWER_CARD_W_MID 归一）；u = 逐卡相位 ──
+        //    RHODODENDRON_FLOWER_CARD_W_MID 归一）；u = 卡心横向锚 s_c（T014.10R
+        //    Step 3b-2）──
         const placement = fascicleOf(card.clusterIndex).placements[flowerK]!;
         const width = FLOWER_CARD_W_MIN + card.widthU * FLOWER_CARD_W_SPAN;
         const ratio = FLOWER_RATIO_MIN + card.aspectU * FLOWER_RATIO_SPAN;
@@ -1407,7 +1420,14 @@ export function buildRhododendronGeometry(
         const r1 = placement.pos.clone().addScaledVector(placement.l, -len / 2).addScaledVector(placement.w, halfW);
         const t0 = r0.clone().addScaledVector(placement.l, len);
         const t1 = r1.clone().addScaledVector(placement.l, len);
-        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis, card.rand, true, FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw);
+        // 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级：花卡 u 从逐卡随机相位换为
+        // dot(卡心, 宽轴)/RHODODENDRON_FLOWER_CARD_W_MID——placement.w = 右手基水平宽轴 =
+        // normalize(cross(UP, 花面法线)) 逐位同向〔Step 3b-2 右手基修复〕⇒ 材质
+        // rhoFSpread 重建的 s 在卡心处 = s_c 精确，SDF 朵位锚定卡 uv 中心；w 水平
+        // ⇒ minY 贴地平移（纯 y 向）不改 dot 值。aLeafRand 与 uv.u 同源双消费随换
+        // （变奏 hash 源 + 风颤相位宿主——signed 实数，消费面均 hash 式安全）。
+        const anchorS = placement.pos.dot(placement.w) / RHODODENDRON_FLOWER_CARD_W_MID;
+        emitCardSpatial(cardPos, cardNrm, cardUv, cardRand, cardBend, r0, r1, t0, t1, placement.axis, anchorS, true, FLOWER_UV_V_BASE, FLOWER_UV_V_TIP, hw);
         flowerCards++;
         clusterLeaves[card.clusterIndex]!++;
         cardRhat.push(card.rhat);

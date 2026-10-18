@@ -1,0 +1,18 @@
+{
+  "tool": "step2-camellia-diff.mjs (T014.10R Step 2)",
+  "note": "camellia 本步零改动（gardenia 两文件 + cardEmit 注释）——对照帧应逐位一致；差值非零时先看 empty 环境一致性",
+  "emptyVsHistorical": {
+    "totalPx": 2073600,
+    "diffPx": 4561,
+    "diffPct": 0.22,
+    "maxDelta": 467,
+    "meanDeltaPerPixel": 0.359993
+  },
+  "mountedVsHistorical": {
+    "totalPx": 2073600,
+    "diffPx": 7416,
+    "diffPct": 0.3576,
+    "maxDelta": 467,
+    "meanDeltaPerPixel": 0.448523
+  }
+}

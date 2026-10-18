@@ -200,8 +200,7 @@
  *     花卡 SIMPLE 三档同体 + 皮组实心守卫（aLeafRand ≡ 0 → step(0.0001) mix +
  *     v≥6.0 域守卫双保险——platanus 恒等 attribute 先例）；不随 preset 分叉。
  *   - customProgramCacheKey：'hibiscus:canopy'[:level][:foliage] /
- *     'hibiscus:bark'[:level] / 'hibiscus:canopy-depth'[:level]（canopy 6 键 ×
- *     '+dither' 后缀 + bark 3 键 +dither + depth 3 键裸 = 12 键全异；hibiscus
+ *     'hibiscus:bark'[:level] / 'hibiscus:canopy-depth'[:level]（canopy default 三档 × '+dither+fat'〔Step 3b-2 花域 A2C 补偿〕+ foliage 三键 × '+dither' + bark 3 键 +dither + depth 3 键裸 = 12 键全异；hibiscus
  *     前缀不与先例混缓存）。
  *
  * 【成本记账（10 万实例每像素纪律，hash21=1× / vnoise=3× 口径）】
@@ -308,8 +307,17 @@ const fmt = (x: number): string => {
 // billboard 放大记档差分）。
 export { HIBISCUS_FLOWER_CARD_W_MID };
 
-/** 花卡各向同性比（t 域单位→s 卡宽单位折算）：卡长/卡宽 = 1/0.85（家族花卡冻结比——cerasifera/persica/yedoensis/mume/spectabilis/pittosporum 一致） */
-const HIB_FLOWER_ASP = 1 / 0.85;
+/** 花卡 v 域卡心（T014.10R Step 3b-2 单朵卡心锚定）：(3.0 + 5.95) / 2 = 4.475——朵位
+ *  锚定卡 uv 中心的纵向锚（**v 域 [3.0,5.95] 数值不动**——域路由判定 v ≥ 3 依赖，
+ *  族冻结契约；gardenia GARD_FLOWER_V_CENTER 同值直搬）。旧 HIB_FLOWER_ASP =
+ *  1/0.85 常量随位点阵废止移除（gardenia/rosa 同判）。 */
+const HIB_FLOWER_V_CENTER = (3.0 + 5.95) / 2;
+
+/** 花卡纵向折算 ASP2（v 单位 → 卡宽单位）：名义 1/2.95 ≈ 0.33898（v 跨度 2.95 ↔
+ *  名义卡长 1×W_MID——名义常量 + 公差记档口径。旧位点阵 ASP = 1/0.85 折算隐含
+ *  1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽——错配 ~3.4× 即 Step 1 仲裁确证的
+ *  squeeze 根因〔gardenia/rosa 同值直搬〕） */
+const HIB_FLOWER_V_TO_S = 1 / 2.95;
 
 /** 叶卡各向同性比（列卡 t 单位→s 单位物理折算）：1/0.85（对列卡家族冻结比——viburnum 同语言沿用） */
 const HIB_CARD_ASP = 1 / 0.85;
@@ -553,35 +561,33 @@ float hibLeafAlpha(vec2 hibUv, float hibR, out float hibLw, out float hibLv, out
 // ── 朵级腋生花卡 SDF（表面材质与深度材质共用——单一来源，禁复制粘贴）────────────────
 
 /**
- * 花卡结构核心（方案 A 平移不变——mume 单生朵卡复制源 + 参数域去相关）：
- * hibFSpread = 横向坐标重建（**朵级离散卡周期前提成立**：瓣图案以卡心为周期
- * 单元——位点阵任取最近点自然折叠任意 s，mume/cerasifera 同判）；**零
- * facVnoise**（inline sin-hash ALU——深度同源红线）。v 采原始域坐标（平移不变
- * 场——卡内任意 v 窗口统计等价，对 3a 卡 v 基位稳健）。
- */
-const HIB_FLOWER_SITE = /* glsl */ `
-// 横向坐标重建（方案 A）：花卡 uv.u = 逐卡相位（序内同值，非空间坐标——花木族契约），
+ * 花卡结构核心（**T014.10R Step 3b-2：单朵卡心锚定**——gardenia Step 2 首例的
+ * 观花族铺开，原「方案 A 平移不变位点阵」废止。Step 1 仲裁确证：花几何发射单朵
+ * 近方卡〔ratio 0.9–1.1〕而位点阵从叶卡族「每卡多结构」语义冻结继承——ASP=1/0.85
+ * 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽错配 ~3.4× ⇒ 朵被纵向压扁成
+ * 横带 + 每卡 ~3 位点 vs「1 卡 = 1 朵」设计叙事）：hibFSpread = 横向坐标重建保留
+ * （s 仍为位心绝对坐标——表面/深度两材质同名同值）；**hibFSite = 朵位锚定卡 uv
+ * 中心**——bx = s − s_c（卡内横向坐标；s_c = uv.x 卡心横向锚，几何侧 placement.w
+ * 与重建轴逐位同向〔Step 3b-2 右手基修复〕⇒ 卡心处 s = s_c 精确）、by = (t −
+ * 4.475)·ASP2（名义折算 1/2.95）、变奏 hash 源 = 散列预处理 fract(s_c·4093.7)
+ * （s_c 为 |值| ~5 的 signed 实数——乘大系数散列后进族内 fract(hm·k) 链，乘法
+ * 散列 CPU/GPU 逐位一致）、present 恒 1（**株级花人口归 3a 挂点路由**——卡级
+ * 缺席语义废止：几何每卡一朵已保证，卡级缺席 = 空卡与「1 卡 = 1 朵」叙事冲突
+ * ——Step 2 裁定记档）。**零 facVnoise**（inline ALU——深度同源红线）。v 采原始
+ * 域坐标（v 域 [3.0,5.95] 数值不动——族冻结契约）。
+ */const HIB_FLOWER_SITE = /* glsl */ `
+// 横向坐标重建（方案 A 保留）：花卡 uv.u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——原逐卡相位废止；signed 实数，与 aLeafRand 同值双消费），
 // 取绝对横向量 s = dot(风前位置, 卡水平轴)/花卡宽域中值（卡水平轴 = normalize(cross(UP, 卡法线))
-// ——卡法线与 UP 非共线为几何侧卡姿态前提；±号对 |s| 结构无关；归一分母单源 = HIBISCUS_FLOWER_CARD_W_MID）。
-// 表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
+// ——卡法线与 UP 非共线为几何侧卡姿态前提；几何 placement.w 与本轴逐位同向〔Step 3b-2 右手基〕；
+// 归一分母单源 = HIBISCUS_FLOWER_CARD_W_MID）。表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
 float hibFSpread(vec3 hibFWPos, vec3 hibFWNrm) {
   return dot(hibFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), hibFWNrm))) / ${fmt(HIBISCUS_FLOWER_CARD_W_MID)};
 }
-// 朵位点阵（单生枝端叶腋间——FRPS 直句统计实现；mume 点阵复制 + 参数域去相关）：
-// 行距 0.92–0.98 + 行内点距 0.94–1.02 + 行错位逐行 hash → 1×1 卡窗期望 ≈1 朵；
-// 95% 点有花（缺席 = 花间空隙——朵级离散分布透隙读向）。
+// 朵位锚定（T014.10R Step 3b-2 单朵卡心锚定——平移不变位点阵折叠废止）：1 卡 = 1 朵（朵人 = 3a 挂点路由）⇒ 位心 = 卡 uv 中心；
+// bx = s − s_c（卡内横向坐标）/ by = (t − 4.475)·ASP2（卡心纵向锚 + 名义折算 1/2.95）/ hash 源 = fract(s_c·4093.7) 散列预处理 / present 恒 1（株级花人口归 3a 挂点路由——卡级缺席语义废止）。
 vec4 hibFSite(float hibFS, float hibFT, float hibFPh) {
-  float hibFSigT = 0.92 + 0.08 * fract(hibFPh * 7.3 + 0.31); // 行距（逐卡相位键控——卡间统计差异）
-  float hibFSigS = 0.94 + 0.08 * fract(hibFPh * 6.1 + 0.53); // 行内点距
-  float hibFKy = floor(hibFT / hibFSigT + 0.5);
-  float hibFRh = fract(sin(hibFKy * 293.7 + 31.7 + hibFPh * 7.3) * 43758.5453); // 逐行 hash（错位去相关）
-  float hibFTv = hibFT - hibFKy * hibFSigT; // 距最近点行有符号纵距
-  float hibFTc = (hibFS - hibFRh * hibFSigS) / hibFSigS;
-  float hibFKm = floor(hibFTc + 0.5);
-  float hibFL = (hibFTc - hibFKm) * hibFSigS; // 距最近点心有符号横距
-  float hibFHm = fract(sin((hibFKy * 7.0 + hibFKm) * 293.7 + 31.7 + hibFPh * 6.1) * 43758.5453); // 逐点 hash（u 相位通道——每卡花位差异）
-  float hibFPresent = step(0.05, fract(hibFHm * 7.7)); // 95% 点有花
-  return vec4(hibFL, hibFTv * ${fmt(HIB_FLOWER_ASP)}, hibFHm, hibFPresent);
+  float hibFHm = fract(hibFPh * 4093.7); // 散列预处理（s_c signed 实数 → [0,1) 变奏 hash 源；乘法散列 CPU/GPU 逐位一致）
+  return vec4(hibFS - hibFPh, (hibFT - ${fmt(HIB_FLOWER_V_CENTER)}) * ${fmt(HIB_FLOWER_V_TO_S)}, hibFHm, 1.0);
 }
 `;
 
@@ -624,7 +630,7 @@ float hibFlowerAlpha(vec2 hibFUv, float hibFS, float hibFRand, out float hibFCen
   hibFStg = (1.0 - smoothstep(hibFColR * 0.24, hibFColR * 0.40, hibFD)) * hibFSi.w; // 顶柱头位（柱心深红点——柱头 5 裂缩读；色层消费）
   hibFRdl = mix(0.5, clamp(hibFD / max(hibFRad, 0.0001), 0.0, 1.0), hibFSi.w); // 朵内径向 0→1（0 = 朵心 → 1 = 瓣缘——瓣基洋红径向双色消费；结构外 0.5 中性）
   // 花色谱四端点谱位（白/淡粉红/淡紫/紫红原种谱——卡级/朵级混合变奏：卡偏置 vLeafRand 同卡窗聚邻 + 朵 hash ±0.42）
-  hibFVar = hibFSi.w * clamp(0.5 + (fract(hibFSi.z * 4.71) - 0.5) * 0.85 + (fract(hibFRand * 6.31) - 0.5) * 0.50, 0.0, 1.0);
+  hibFVar = hibFSi.w * clamp(0.5 + (fract(hibFSi.z * 4.71) - 0.5) * 0.85 + (fract(hibFSi.z * 6.31) - 0.5) * 0.50, 0.0, 1.0);
   // 纸质瓣缘（paper-like）：瓣谷微暗 + 缘轻透亮带 + 微皱 cos10θ（每瓣 2 皱——8P²−8P+1 恒等式自 cos5θ 谐波，零第二套复乘）
   float hibFRip = 8.0 * hibFPet * hibFPet - 8.0 * hibFPet + 1.0; // cos10θ（P = (1+cos5θ)/2 → 8P²−8P+1 恒等——每瓣 2 皱微皱载波）
   float hibFMarg = smoothstep(0.78, 0.98, hibFRdl); // 瓣缘轻透亮带（薄纸缘透光读向——非肉质厚瓣）
@@ -652,7 +658,7 @@ float hibFlowerAlpha(vec2 hibFUv, float hibFS, float hibFRand, out float hibFCen
   float hibFDiscR = hibFRb * 0.90;
   float hibFDisc = mix(-1.0, hibFDiscR - hibFD, hibFSi.w); // 盘级 alpha（瓣场随档去——影 texel ~16cm 下不可辨）
   // 盘级色通道（谱位 + 盘级径向双色——洋红眼中距色征读向保留；蕊柱/微皱近景子域随档去）
-  hibFVar = hibFSi.w * clamp(0.5 + (fract(hibFSi.z * 4.71) - 0.5) * 0.85 + (fract(hibFRand * 6.31) - 0.5) * 0.50, 0.0, 1.0);
+  hibFVar = hibFSi.w * clamp(0.5 + (fract(hibFSi.z * 4.71) - 0.5) * 0.85 + (fract(hibFSi.z * 6.31) - 0.5) * 0.50, 0.0, 1.0);
   hibFRdl = mix(0.5, clamp(hibFD / max(hibFDiscR, 0.0001), 0.0, 1.0), hibFSi.w);
   return clamp(hibFDisc / 0.03 + 0.5, 0.0, 1.0);
 }
@@ -675,7 +681,7 @@ float hibDepthAlpha(vec2 hibUv, float hibRand) {
     hibD = mix(1.0, hibLeafAlpha(vec2(hibUv.x, hibUv.y), hibRand, hibDLw, hibDLv, hibDLh, hibDAx), step(0.0001, hibRand)); // 叶卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   } else if (hibUv.y < 6.0) {
     float hibDCen = 0.0; float hibDStg = 0.0; float hibDRdl = 0.5; float hibDVar = 0.5; float hibDTint = 1.0; // 哑元 out 参（色通道哑元——影 pass 不吃瓣级账）
-    hibD = mix(1.0, hibFlowerAlpha(vec2(hibUv.x, hibUv.y), hibFSpread(vTreePos, vCardNrm), hibRand, hibDCen, hibDStg, hibDRdl, hibDVar, hibDTint), step(0.0001, hibRand)); // 花卡裁切（SIMPLE 三档同体）
+    hibD = mix(1.0, hibFlowerAlpha(vec2(hibUv.x, hibUv.y), hibFSpread(vTreePos, vCardNrm), hibRand, hibDCen, hibDStg, hibDRdl, hibDVar, hibDTint), step(0.0001, abs(hibRand))); // 花卡裁切（SIMPLE 三档同体；T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c 为 signed 实数——abs 判零保持皮组 ≡0 双守卫语义，负锚卡不误判实心）
   }
   return hibD;
 }
@@ -743,7 +749,7 @@ diffuseColor.rgb *= hibMul;
 
 /** 花域头（alpha 调用——方案 A 横向重建；High/Mid/Low 同体——档差在 hibFlowerAlpha 变体） */
 const HIB_FLOWER_HEAD = /* glsl */ `
-// hibiscus:flower —— 朵级腋生花卡 SDF 裁切（方案 A 平移不变——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 逐卡相位·花木族花卡契约）
+// hibiscus:flower —— 朵级腋生花卡 SDF 裁切（方案 A 横向重建 + 卡心锚定〔T014.10R Step 3b-2〕——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 卡心横向锚 s_c）
 float hibFCen; float hibFStg; float hibFRdl; float hibFVar; float hibFTint;
 float hibFAlpha = hibFlowerAlpha(vUv, hibFSpread(vTreePos, vCardNrm), vLeafRand, hibFCen, hibFStg, hibFRdl, hibFVar, hibFTint);
 diffuseColor.a = hibFAlpha;
@@ -792,6 +798,47 @@ const HIB_TRANSLUCENCY_FOLIAGE = /* glsl */ `
 #endif
 `;
 
+
+// ── 花域 alphatest fwidth 距离侵蚀补偿（T014.10R Step 3a→3b-2 观花族铺开——default canopy 专属）────
+
+/**
+ * alphatest_fragment 花域补偿替换块（A2C 分支域限定改写——gardenia
+ * GARD_ALPHATEST_FLOWER_COMP 直搬）：three r0.186 原式 smoothstep(alphaTest,
+ * alphaTest + fwidth(α), α) 的窗以 0.5 为下阈、随 fwidth 上展——小花（M8/2m
+ * 花径 8–37px）时 2×2 quad 跨越整个 SDF 坡（坡宽 0.03 卡内单位 ≈ 0.4–1.1px）
+ * ⇒ quad 级 w = fwidth(α) ≈ 1–2 ⇒ 瓣内平区 α=1 的输出覆盖率被压到 0.16–0.26
+ * ——α_out 作为 MSAA 覆盖率 resolve 后花色被背景稀释 = 天空幽灵（红瓣 × 透空
+ * = 淡粉幽灵——camellia 014.8 红轴证伪读向的机制面）。
+ *
+ * 补偿（**花域 vUv.y ≥ 3.0 域限定**——冻结 v 契约）：**对称窗 + 窗宽钳 1**
+ * smoothstep(0.5−0.5·w', 0.5+0.5·w', α)，w' = min(w, 1.0)——① 平区 α=1 恒满
+ * 覆盖（远距恢复）；② 边缘 α=0.5 恒窗中心 = 影 pass 硬阈中心；③ AA 带屏宽
+ * ≤1px。叶域（vUv.y < 3.0）保持 r0.186 原式逐位。fwidth 在顶层均匀控制流求值
+ * （域路由用 mix/step 非 if）；`#else` 硬阈分支 = 原版逐位。注入方式：
+ * applyTreeFadeDither 之后的第三层 hook 包装（fade 注入锚 alphatest_fragment 行
+ * append-only 先行保留，本层随后替换——顺序结构性）。**default 三档专属**
+ * （foliage 花域分支不编译；bark 无 alphaTest；深度材质走 #else 硬阈零改动）。
+ * 缓存键追加 +fat。**无 warm 层记档**（T014.10R Step 3b-2：红/粉/紫红主导
+ * albedo 对天空蓝谱结构性免疫——白端短波吸收仅 rosa 白稀端铺开，本资产不铺）。
+ */
+const HIB_ALPHATEST_FLOWER_COMP = /* glsl */ `
+#ifdef USE_ALPHATEST
+  #ifdef ALPHA_TO_COVERAGE
+    float hibFwRaw = fwidth(diffuseColor.a);
+    float hibFwAA = min(hibFwRaw, 1.0); // 窗宽钳 1（AA 带屏宽 ≤1px 的物理上界——w>1 仅远距亚像素花）
+    diffuseColor.a = mix(
+      smoothstep(alphaTest, alphaTest + hibFwRaw, diffuseColor.a), // 叶域：r0.186 原式逐位（vUv.y < 3.0——叶卡 AA 零影响）
+      smoothstep(alphaTest - 0.5 * hibFwAA, alphaTest + 0.5 * hibFwAA, diffuseColor.a), // 花域：对称窗（vUv.y ≥ 3.0——平区恒满覆盖 + 边缘恒半覆盖）
+      step(3.0, vUv.y)); // 冻结 v 契约域路由（非 if——fwidth 顶层均匀控制流）
+    if (diffuseColor.a == 0.0) discard;
+  #else
+    if (diffuseColor.a < alphaTest) discard;
+  #endif
+#endif
+`;
+
+/** 花域补偿缓存键后缀（T014.10R Step 3b-2——program 内容变化即键变） */
+const HIB_ALPHATEST_COMP_KEY = '+fat';
 // ── 枝干（组 0）配方主体（<map_fragment> 后注入）──────────────────────────────────
 
 /** 枝干域：平滑低纹理微变 ±4%（High/Mid 共用——皮语言不立号第五例的工程处理：
@@ -964,6 +1011,23 @@ ${roughness}`,
   const presetKeySuffix = presetId === 'default' ? '' : `:${presetId}`;
   material.customProgramCacheKey = () => `hibiscus:canopy${levelKeySuffix(level)}${presetKeySuffix}`;
   applyTreeFadeDither(material); // T021.3 dither fade（direct 侧；aFadeOut 缺省 0 = 行为逐位不变，键 +dither）
+  if (isDefault) {
+    // T014.10R Step 3b-2：花域 A2C fwidth 距离侵蚀补偿（第三层 hook——fade append-only
+    // 先行保留 include 行，本层随后替换为 HIB_ALPHATEST_FLOWER_COMP；见该块头注的
+    // 顺序论证与域限定。default 三档全注入〔Mid/Low 花域 SIMPLE 同 0.03 坡宽同侵蚀〕）
+    const fadeHook = material.onBeforeCompile;
+    const fadeKeyFn = material.customProgramCacheKey as () => string;
+    const fadeBaseKey = fadeKeyFn.call(material); // hibiscus:canopy[:level]+dither
+    material.onBeforeCompile = (shader, renderer) => {
+      fadeHook.call(material, shader, renderer); // fade 注入先行（append-only——本层替换目标因此存在）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <alphatest_fragment>',
+        HIB_ALPHATEST_FLOWER_COMP,
+      );
+    };
+    material.customProgramCacheKey = () => `${fadeBaseKey}${HIB_ALPHATEST_COMP_KEY}`;
+  }
   return material;
 }
 

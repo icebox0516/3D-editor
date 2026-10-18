@@ -1,0 +1,2777 @@
+{
+ "tool": "arb-siter.mjs (T014.10R Step 1)",
+ "asset": "asset_shrub_gardenia",
+ "seed": 956730303,
+ "level": "high",
+ "preset": "default",
+ "statsFlowerCards": 14,
+ "extracted": 14,
+ "precision": "JS double；常量按 fmt() 五位字面量（ASP=1.17647, W_MID=0.065）",
+ "crossCheck": {
+  "petvizGpuAlphaCov": 0.448,
+  "petvizJsAnchorCov": 0.459,
+  "thisToolCov": 0.4334
+ },
+ "summary": {
+  "label": "gardenia",
+  "cardCount": 14,
+  "wMid": 0.065,
+  "cov05": {
+   "mean": 0.4334,
+   "min": 0.2625,
+   "max": 0.6018,
+   "cardsBelow005": 0,
+   "cardsBelow02": 0
+  },
+  "cov05_simple_mean": 0.3591,
+  "cov05_mirrorW_mean": 0.5135,
+  "alphaPeakMin": 1,
+  "dotW": {
+   "min": 1,
+   "max": 1
+  },
+  "sitesPerCard": {
+   "meanInWindow": 3.14,
+   "meanPresent": 3.14,
+   "min": 2,
+   "max": 4
+  },
+  "nearestSite": {
+   "meanDist_bp": 0.353,
+   "maxDist_bp": 0.518,
+   "inWindowFrac": 1,
+   "coversCenterFrac": 0.429,
+   "meanAbsDS": 0.243
+  },
+  "sCenter": {
+   "min": -4.49,
+   "max": 2.85,
+   "absMean": 1.63
+  },
+  "squeezeVsASP": {
+   "mean": 0.298,
+   "min": 0.236,
+   "max": 0.372
+  },
+  "flowerPhys": {
+   "widthMeanM": 0.0592,
+   "heightMeanM": 0.0177
+  },
+  "centerAlphaMean": 0.411,
+  "centerAlphaAbove05": 6,
+  "coversCenterEffFrac": 0.429,
+  "rowPitchM": 0.0212
+ },
+ "cards": [
+  {
+   "card": 0,
+   "phase": 0.2519,
+   "uvX": 0.2519,
+   "tiltDeg": 38.1,
+   "widthM": 0.078,
+   "lenM": 0.084,
+   "ratio": 1.077,
+   "mPerV": 0.02848,
+   "vUnitToS": 0.4382,
+   "squeezeVsASP": 0.372,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 51.9,
+   "sCorners": {
+    "r0": -5.0922,
+    "r1": -3.8915,
+    "t1": -3.8915,
+    "t0": -5.0922
+   },
+   "sCenter": -4.4918,
+   "sHalf": 0.6004,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -5,
+     "sSite": -4.4696,
+     "tSite": 3.6597,
+     "dS": 0.0222,
+     "dT_bp": -0.9591,
+     "hm": 0.4028,
+     "present": 1,
+     "Rb": 0.4584,
+     "budOn": 0,
+     "maxReach": 0.5403,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": -6,
+     "sSite": -5.0443,
+     "tSite": 4.5747,
+     "dS": -0.5525,
+     "dT_bp": 0.1172,
+     "hm": 0.2112,
+     "present": 1,
+     "Rb": 0.4516,
+     "budOn": 0,
+     "maxReach": 0.5623,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": -5,
+     "sSite": -4.053,
+     "tSite": 4.5747,
+     "dS": 0.4388,
+     "dT_bp": 0.1172,
+     "hm": 0.9033,
+     "present": 1,
+     "Rb": 0.4608,
+     "budOn": 1,
+     "maxReach": 0.1588,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": -5,
+     "sSite": -4.4449,
+     "tSite": 5.4896,
+     "dS": 0.0469,
+     "dT_bp": 1.1936,
+     "hm": 0.1098,
+     "present": 1,
+     "Rb": 0.4668,
+     "budOn": 0,
+     "maxReach": 0.5532,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -6,
+     "dS": -1.1053,
+     "dT_bp": -2.0355,
+     "present": 1,
+     "rectDist_bp": 0.5874
+    },
+    {
+     "ky": 3,
+     "km": -5,
+     "dS": -0.114,
+     "dT_bp": -2.0355,
+     "present": 1,
+     "rectDist_bp": 0.3002
+    },
+    {
+     "ky": 3,
+     "km": -4,
+     "dS": 0.8774,
+     "dT_bp": -2.0355,
+     "present": 1,
+     "rectDist_bp": 0.4085
+    },
+    {
+     "ky": 4,
+     "km": -6,
+     "dS": -0.9691,
+     "dT_bp": -0.9591,
+     "present": 1,
+     "rectDist_bp": 0.3687
+    },
+    {
+     "ky": 4,
+     "km": -4,
+     "dS": 1.0136,
+     "dT_bp": -0.9591,
+     "present": 1,
+     "rectDist_bp": 0.4132
+    },
+    {
+     "ky": 6,
+     "km": -6,
+     "dS": -0.9444,
+     "dT_bp": 1.1936,
+     "present": 1,
+     "rectDist_bp": 0.3441
+    },
+    {
+     "ky": 6,
+     "km": -4,
+     "dS": 1.0382,
+     "dT_bp": 1.1936,
+     "present": 1,
+     "rectDist_bp": 0.4379
+    },
+    {
+     "ky": 7,
+     "km": -6,
+     "dS": -0.5029,
+     "dT_bp": 2.27,
+     "present": 1,
+     "rectDist_bp": 0.5347
+    }
+   ],
+   "nSitesInWindow": 4,
+   "nSitesPresentInWindow": 4,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": -5,
+    "dS": 0.4388,
+    "dT_bp": 0.1172,
+    "dist_bp": 0.4542,
+    "present": 1,
+    "Rb": 0.4608,
+    "budOn": 1,
+    "budR": 0.1588,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.447,
+    "alphaMean": 0.4472,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.102,
+     "b": 0.008,
+     "s": -4.9703,
+     "v": 3.023,
+     "site": "3/-5",
+     "d_bp": 0.49
+    },
+    "cov05_simple": 0.353,
+    "cov05_mirrorW": 0.5339,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "6/-5",
+      "px": 619
+     },
+     {
+      "site": "4/-5",
+      "px": 613
+     },
+     {
+      "site": "5/-6",
+      "px": 354
+     },
+     {
+      "site": "5/-5",
+      "px": 80
+     },
+     {
+      "site": "3/-5",
+      "px": 56
+     },
+     {
+      "site": "4/-6",
+      "px": 35
+     },
+     {
+      "site": "6/-6",
+      "px": 34
+     },
+     {
+      "site": "6/-4",
+      "px": 18
+     },
+     {
+      "site": "4/-4",
+      "px": 15
+     },
+     {
+      "site": "3/-4",
+      "px": 7
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0599,
+    "height": 0.0223
+   }
+  },
+  {
+   "card": 1,
+   "phase": 0.58616,
+   "uvX": 0.58616,
+   "tiltDeg": 37,
+   "widthM": 0.0721,
+   "lenM": 0.0728,
+   "ratio": 1.01,
+   "mPerV": 0.02468,
+   "vUnitToS": 0.3797,
+   "squeezeVsASP": 0.323,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 53,
+   "sCorners": {
+    "r0": -4.1236,
+    "r1": -3.0143,
+    "t1": -3.0143,
+    "t0": -4.1236
+   },
+   "sCenter": -3.5689,
+   "sHalf": 0.5547,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -4,
+     "sSite": -3.4593,
+     "tSite": 3.7653,
+     "dS": 0.1096,
+     "dT_bp": -0.8349,
+     "hm": 0.3997,
+     "present": 1,
+     "Rb": 0.4577,
+     "budOn": 0,
+     "maxReach": 0.5385,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": -4,
+     "sSite": -3.5762,
+     "tSite": 4.7067,
+     "dS": -0.0073,
+     "dT_bp": 0.2726,
+     "hm": 0.8507,
+     "present": 1,
+     "Rb": 0.4479,
+     "budOn": 0,
+     "maxReach": 0.566,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": -4,
+     "sSite": -3.6624,
+     "tSite": 5.648,
+     "dS": -0.0934,
+     "dT_bp": 1.38,
+     "hm": 0.9176,
+     "present": 1,
+     "Rb": 0.4643,
+     "budOn": 0,
+     "maxReach": 0.5215,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -5,
+     "dS": -0.837,
+     "dT_bp": -1.9423,
+     "present": 1,
+     "rectDist_bp": 0.3501
+    },
+    {
+     "ky": 3,
+     "km": -4,
+     "dS": 0.1575,
+     "dT_bp": -1.9423,
+     "present": 1,
+     "rectDist_bp": 0.207
+    },
+    {
+     "ky": 4,
+     "km": -5,
+     "dS": -0.8849,
+     "dT_bp": -0.8349,
+     "present": 1,
+     "rectDist_bp": 0.3302
+    },
+    {
+     "ky": 4,
+     "km": -3,
+     "dS": 1.104,
+     "dT_bp": -0.8349,
+     "present": 1,
+     "rectDist_bp": 0.5494
+    },
+    {
+     "ky": 5,
+     "km": -5,
+     "dS": -1.0017,
+     "dT_bp": 0.2726,
+     "present": 1,
+     "rectDist_bp": 0.447
+    },
+    {
+     "ky": 5,
+     "km": -3,
+     "dS": 0.9872,
+     "dT_bp": 0.2726,
+     "present": 0,
+     "rectDist_bp": 0.4325
+    },
+    {
+     "ky": 6,
+     "km": -5,
+     "dS": -1.0879,
+     "dT_bp": 1.38,
+     "present": 1,
+     "rectDist_bp": 0.5332
+    },
+    {
+     "ky": 6,
+     "km": -3,
+     "dS": 0.901,
+     "dT_bp": 1.38,
+     "present": 1,
+     "rectDist_bp": 0.3463
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": -4,
+    "dS": -0.0073,
+    "dT_bp": 0.2726,
+    "dist_bp": 0.2727,
+    "present": 1,
+    "Rb": 0.4479,
+    "budOn": 0,
+    "budR": 0.1681,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 1,
+   "coverage": {
+    "cov05": 0.5237,
+    "alphaMean": 0.5234,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.008,
+     "b": 0.008,
+     "s": -4.1149,
+     "v": 3.023,
+     "site": "3/-5",
+     "d_bp": 0.373
+    },
+    "cov05_simple": 0.4297,
+    "cov05_mirrorW": 0.4375,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "5/-4",
+      "px": 658
+     },
+     {
+      "site": "4/-4",
+      "px": 637
+     },
+     {
+      "site": "6/-4",
+      "px": 575
+     },
+     {
+      "site": "3/-4",
+      "px": 159
+     },
+     {
+      "site": "6/-3",
+      "px": 48
+     },
+     {
+      "site": "4/-5",
+      "px": 43
+     },
+     {
+      "site": "3/-5",
+      "px": 13
+     },
+     {
+      "site": "5/-5",
+      "px": 12
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0582,
+    "height": 0.0188
+   }
+  },
+  {
+   "card": 2,
+   "phase": 0.4661,
+   "uvX": 0.4661,
+   "tiltDeg": 35.5,
+   "widthM": 0.0629,
+   "lenM": 0.0645,
+   "ratio": 1.027,
+   "mPerV": 0.02187,
+   "vUnitToS": 0.3365,
+   "squeezeVsASP": 0.286,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 54.5,
+   "sCorners": {
+    "r0": 1.4254,
+    "r1": 2.3924,
+    "t1": 2.3924,
+    "t0": 1.4254
+   },
+   "sCenter": 1.9089,
+   "sHalf": 0.4835,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 2,
+     "sSite": 1.9027,
+     "tSite": 3.795,
+     "dS": -0.0062,
+     "dT_bp": -0.8,
+     "hm": 0.1858,
+     "present": 1,
+     "Rb": 0.4454,
+     "budOn": 1,
+     "maxReach": 0.162,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "sSite": 1.7113,
+     "tSite": 4.7438,
+     "dS": -0.1976,
+     "dT_bp": 0.3162,
+     "hm": 0.9154,
+     "present": 1,
+     "Rb": 0.4637,
+     "budOn": 0,
+     "maxReach": 0.5203,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 2,
+     "sSite": 1.9555,
+     "tSite": 5.6925,
+     "dS": 0.0466,
+     "dT_bp": 1.4324,
+     "hm": 0.7055,
+     "present": 1,
+     "Rb": 0.4524,
+     "budOn": 1,
+     "maxReach": 0.1602,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 2,
+     "dS": 0.4401,
+     "dT_bp": -1.9162,
+     "present": 1,
+     "rectDist_bp": 0.1809
+    },
+    {
+     "ky": 4,
+     "km": 1,
+     "dS": -0.9421,
+     "dT_bp": -0.8,
+     "present": 1,
+     "rectDist_bp": 0.4586
+    },
+    {
+     "ky": 4,
+     "km": 3,
+     "dS": 0.9296,
+     "dT_bp": -0.8,
+     "present": 1,
+     "rectDist_bp": 0.4462
+    },
+    {
+     "ky": 5,
+     "km": 2,
+     "dS": 0.7382,
+     "dT_bp": 0.3162,
+     "present": 1,
+     "rectDist_bp": 0.2548
+    },
+    {
+     "ky": 6,
+     "km": 3,
+     "dS": 0.9825,
+     "dT_bp": 1.4324,
+     "present": 1,
+     "rectDist_bp": 0.499
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 1,
+    "dS": -0.1976,
+    "dT_bp": 0.3162,
+    "dist_bp": 0.3729,
+    "present": 1,
+    "Rb": 0.4637,
+    "budOn": 0,
+    "budR": 0.1629,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 0.7493,
+   "coverage": {
+    "cov05": 0.2625,
+    "alphaMean": 0.2625,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.477,
+     "b": 0.008,
+     "s": 1.8862,
+     "v": 3.023,
+     "site": "3/2",
+     "d_bp": 0.507
+    },
+    "cov05_simple": 0.2322,
+    "cov05_mirrorW": 0.4832,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "5/1",
+      "px": 634
+     },
+     {
+      "site": "3/2",
+      "px": 128
+     },
+     {
+      "site": "5/2",
+      "px": 106
+     },
+     {
+      "site": "4/2",
+      "px": 101
+     },
+     {
+      "site": "6/2",
+      "px": 97
+     },
+     {
+      "site": "4/1",
+      "px": 5
+     },
+     {
+      "site": "4/3",
+      "px": 4
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0603,
+    "height": 0.0172
+   }
+  },
+  {
+   "card": 3,
+   "phase": 0.87806,
+   "uvX": 0.87806,
+   "tiltDeg": 56.7,
+   "widthM": 0.0601,
+   "lenM": 0.0543,
+   "ratio": 0.904,
+   "mPerV": 0.01842,
+   "vUnitToS": 0.2833,
+   "squeezeVsASP": 0.241,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 33.3,
+   "sCorners": {
+    "r0": 0.3574,
+    "r1": 1.2818,
+    "t1": 1.2818,
+    "t0": 0.3574
+   },
+   "sCenter": 0.8196,
+   "sHalf": 0.4622,
+   "sitesInWindow": [
+    {
+     "ky": 5,
+     "km": 0,
+     "sSite": 0.4564,
+     "tSite": 4.746,
+     "dS": -0.3632,
+     "dT_bp": 0.3188,
+     "hm": 0.6208,
+     "present": 1,
+     "Rb": 0.4717,
+     "budOn": 0,
+     "maxReach": 0.5319,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 1,
+     "sSite": 1.1707,
+     "tSite": 5.6952,
+     "dS": 0.351,
+     "dT_bp": 1.4355,
+     "hm": 0.2204,
+     "present": 1,
+     "Rb": 0.4539,
+     "budOn": 0,
+     "maxReach": 0.5676,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 1,
+     "dS": 0.4753,
+     "dT_bp": -1.9146,
+     "present": 1,
+     "rectDist_bp": 0.1798
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": -0.495,
+     "dT_bp": -0.7979,
+     "present": 1,
+     "rectDist_bp": 0.0328
+    },
+    {
+     "ky": 4,
+     "km": 1,
+     "dS": 0.4819,
+     "dT_bp": -0.7979,
+     "present": 1,
+     "rectDist_bp": 0.0197
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "dS": 0.6137,
+     "dT_bp": 0.3188,
+     "present": 1,
+     "rectDist_bp": 0.1515
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "dS": -0.6259,
+     "dT_bp": 1.4355,
+     "present": 1,
+     "rectDist_bp": 0.1637
+    }
+   ],
+   "nSitesInWindow": 2,
+   "nSitesPresentInWindow": 2,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 0,
+    "dS": -0.3632,
+    "dT_bp": 0.3188,
+    "dist_bp": 0.4833,
+    "present": 1,
+    "Rb": 0.4717,
+    "budOn": 0,
+    "budR": 0.173,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 1,
+   "coverage": {
+    "cov05": 0.4521,
+    "alphaMean": 0.4507,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.695,
+     "b": 0.008,
+     "s": 1.0002,
+     "v": 3.023,
+     "site": "3/1",
+     "d_bp": 0.36
+    },
+    "cov05_simple": 0.3875,
+    "cov05_mirrorW": 0.375,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "5/0",
+      "px": 515
+     },
+     {
+      "site": "6/1",
+      "px": 434
+     },
+     {
+      "site": "4/0",
+      "px": 347
+     },
+     {
+      "site": "5/1",
+      "px": 238
+     },
+     {
+      "site": "6/0",
+      "px": 186
+     },
+     {
+      "site": "3/1",
+      "px": 88
+     },
+     {
+      "site": "4/1",
+      "px": 44
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0613,
+    "height": 0.0148
+   }
+  },
+  {
+   "card": 4,
+   "phase": 0.27391,
+   "uvX": 0.27391,
+   "tiltDeg": 40.1,
+   "widthM": 0.0639,
+   "lenM": 0.0643,
+   "ratio": 1.006,
+   "mPerV": 0.02179,
+   "vUnitToS": 0.3352,
+   "squeezeVsASP": 0.285,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 49.9,
+   "sCorners": {
+    "r0": -0.1287,
+    "r1": 0.8541,
+    "t1": 0.8541,
+    "t0": -0.1287
+   },
+   "sCenter": 0.3627,
+   "sHalf": 0.4914,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -1,
+     "sSite": -0.1013,
+     "tSite": 3.6983,
+     "dS": -0.464,
+     "dT_bp": -0.9138,
+     "hm": 0.9829,
+     "present": 1,
+     "Rb": 0.4402,
+     "budOn": 0,
+     "maxReach": 0.5116,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "sSite": 0.2042,
+     "tSite": 4.6229,
+     "dS": -0.1585,
+     "dT_bp": 0.174,
+     "hm": 0.1868,
+     "present": 1,
+     "Rb": 0.4456,
+     "budOn": 1,
+     "maxReach": 0.1624,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "sSite": 0.3648,
+     "tSite": 5.5474,
+     "dS": 0.0021,
+     "dT_bp": 1.2617,
+     "hm": 0.8307,
+     "present": 1,
+     "Rb": 0.443,
+     "budOn": 0,
+     "maxReach": 0.5546,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -1,
+     "dS": -0.7688,
+     "dT_bp": -2.0015,
+     "present": 1,
+     "rectDist_bp": 0.3845
+    },
+    {
+     "ky": 3,
+     "km": 0,
+     "dS": 0.2332,
+     "dT_bp": -2.0015,
+     "present": 1,
+     "rectDist_bp": 0.2662
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": 0.5381,
+     "dT_bp": -0.9138,
+     "present": 1,
+     "rectDist_bp": 0.0467
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "dS": 0.8436,
+     "dT_bp": 0.174,
+     "present": 1,
+     "rectDist_bp": 0.3522
+    },
+    {
+     "ky": 6,
+     "km": -1,
+     "dS": -1,
+     "dT_bp": 1.2617,
+     "present": 1,
+     "rectDist_bp": 0.5086
+    },
+    {
+     "ky": 6,
+     "km": 1,
+     "dS": 1.0042,
+     "dT_bp": 1.2617,
+     "present": 1,
+     "rectDist_bp": 0.5128
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 0,
+    "dS": -0.1585,
+    "dT_bp": 0.174,
+    "dist_bp": 0.2354,
+    "present": 1,
+    "Rb": 0.4456,
+    "budOn": 1,
+    "budR": 0.1624,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.408,
+    "alphaMean": 0.4091,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.008,
+     "b": 0.008,
+     "s": -0.1211,
+     "v": 3.023,
+     "site": "3/-1",
+     "d_bp": 0.409
+    },
+    "cov05_simple": 0.3274,
+    "cov05_mirrorW": 0.5054,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "6/0",
+      "px": 709
+     },
+     {
+      "site": "4/-1",
+      "px": 361
+     },
+     {
+      "site": "4/0",
+      "px": 329
+     },
+     {
+      "site": "3/0",
+      "px": 104
+     },
+     {
+      "site": "5/0",
+      "px": 100
+     },
+     {
+      "site": "5/1",
+      "px": 37
+     },
+     {
+      "site": "3/-1",
+      "px": 31
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0579,
+    "height": 0.0165
+   }
+  },
+  {
+   "card": 5,
+   "phase": 0.605,
+   "uvX": 0.605,
+   "tiltDeg": 58.2,
+   "widthM": 0.065,
+   "lenM": 0.0664,
+   "ratio": 1.021,
+   "mPerV": 0.02251,
+   "vUnitToS": 0.3463,
+   "squeezeVsASP": 0.294,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 31.8,
+   "sCorners": {
+    "r0": -0.3737,
+    "r1": 0.6268,
+    "t1": 0.6268,
+    "t0": -0.3737
+   },
+   "sCenter": 0.1265,
+   "sHalf": 0.5003,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -1,
+     "sSite": -0.2366,
+     "tSite": 3.7984,
+     "dS": -0.3631,
+     "dT_bp": -0.796,
+     "hm": 0.4094,
+     "present": 1,
+     "Rb": 0.4601,
+     "budOn": 0,
+     "maxReach": 0.544,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "sSite": 0.1707,
+     "tSite": 4.748,
+     "dS": 0.0442,
+     "dT_bp": 0.3211,
+     "hm": 0.4444,
+     "present": 1,
+     "Rb": 0.4686,
+     "budOn": 0,
+     "maxReach": 0.5638,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "sSite": 0.0997,
+     "tSite": 5.6975,
+     "dS": -0.0269,
+     "dT_bp": 1.4383,
+     "hm": 0.2459,
+     "present": 1,
+     "Rb": 0.4601,
+     "budOn": 0,
+     "maxReach": 0.5823,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -1,
+     "dS": -0.1291,
+     "dT_bp": -1.9132,
+     "present": 1,
+     "rectDist_bp": 0.1779
+    },
+    {
+     "ky": 3,
+     "km": 0,
+     "dS": 0.8746,
+     "dT_bp": -1.9132,
+     "present": 1,
+     "rectDist_bp": 0.4145
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": 0.6406,
+     "dT_bp": -0.796,
+     "present": 1,
+     "rectDist_bp": 0.1403
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "dS": 1.0478,
+     "dT_bp": 0.3211,
+     "present": 1,
+     "rectDist_bp": 0.5476
+    },
+    {
+     "ky": 6,
+     "km": -1,
+     "dS": -1.0305,
+     "dT_bp": 1.4383,
+     "present": 1,
+     "rectDist_bp": 0.5302
+    },
+    {
+     "ky": 6,
+     "km": 1,
+     "dS": 0.9768,
+     "dT_bp": 1.4383,
+     "present": 1,
+     "rectDist_bp": 0.4765
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 0,
+    "dS": 0.0442,
+    "dT_bp": 0.3211,
+    "dist_bp": 0.3241,
+    "present": 1,
+    "Rb": 0.4686,
+    "budOn": 0,
+    "budR": 0.1538,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.5828,
+    "alphaMean": 0.5823,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.164,
+     "b": 0.008,
+     "s": -0.2096,
+     "v": 3.023,
+     "site": "3/-1",
+     "d_bp": 0.291
+    },
+    "cov05_simple": 0.48,
+    "cov05_mirrorW": 0.5442,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "5/0",
+      "px": 758
+     },
+     {
+      "site": "6/0",
+      "px": 649
+     },
+     {
+      "site": "4/-1",
+      "px": 513
+     },
+     {
+      "site": "4/0",
+      "px": 240
+     },
+     {
+      "site": "3/-1",
+      "px": 198
+     },
+     {
+      "site": "3/0",
+      "px": 27
+     },
+     {
+      "site": "6/1",
+      "px": 2
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0609,
+    "height": 0.0179
+   }
+  },
+  {
+   "card": 6,
+   "phase": 0.52102,
+   "uvX": 0.52102,
+   "tiltDeg": 41.1,
+   "widthM": 0.0642,
+   "lenM": 0.0636,
+   "ratio": 0.99,
+   "mPerV": 0.02156,
+   "vUnitToS": 0.3316,
+   "squeezeVsASP": 0.282,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 48.9,
+   "sCorners": {
+    "r0": 1.8573,
+    "r1": 2.8452,
+    "t1": 2.8452,
+    "t0": 1.8573
+   },
+   "sCenter": 2.3512,
+   "sHalf": 0.494,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 2,
+     "sSite": 2.6939,
+     "tSite": 3.6512,
+     "dS": 0.3427,
+     "dT_bp": -0.9691,
+     "hm": 0.2382,
+     "present": 1,
+     "Rb": 0.4582,
+     "budOn": 0,
+     "maxReach": 0.5778,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 2,
+     "sSite": 2.3696,
+     "tSite": 4.564,
+     "dS": 0.0183,
+     "dT_bp": 0.1047,
+     "hm": 0.9823,
+     "present": 1,
+     "Rb": 0.4401,
+     "budOn": 0,
+     "maxReach": 0.5112,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 2,
+     "sSite": 2.189,
+     "tSite": 5.4768,
+     "dS": -0.1623,
+     "dT_bp": 1.1786,
+     "hm": 0.5337,
+     "present": 1,
+     "Rb": 0.4504,
+     "budOn": 1,
+     "maxReach": 0.1703,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 3,
+     "dS": 0.8443,
+     "dT_bp": -2.043,
+     "present": 1,
+     "rectDist_bp": 0.4663
+    },
+    {
+     "ky": 4,
+     "km": 1,
+     "dS": -0.62,
+     "dT_bp": -0.9691,
+     "present": 1,
+     "rectDist_bp": 0.126
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "dS": -0.9443,
+     "dT_bp": 0.1047,
+     "present": 1,
+     "rectDist_bp": 0.4504
+    },
+    {
+     "ky": 5,
+     "km": 3,
+     "dS": 0.981,
+     "dT_bp": 0.1047,
+     "present": 1,
+     "rectDist_bp": 0.487
+    },
+    {
+     "ky": 6,
+     "km": 3,
+     "dS": 0.8004,
+     "dT_bp": 1.1786,
+     "present": 1,
+     "rectDist_bp": 0.3064
+    },
+    {
+     "ky": 7,
+     "km": 2,
+     "dS": 0.0252,
+     "dT_bp": 2.2525,
+     "present": 1,
+     "rectDist_bp": 0.5172
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 2,
+    "dS": 0.0183,
+    "dT_bp": 0.1047,
+    "dist_bp": 0.1063,
+    "present": 1,
+    "Rb": 0.4401,
+    "budOn": 0,
+    "budR": 0.1447,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 1,
+   "coverage": {
+    "cov05": 0.3975,
+    "alphaMean": 0.3955,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.914,
+     "b": 0.008,
+     "s": 2.7603,
+     "v": 3.023,
+     "site": "3/3",
+     "d_bp": 0.549
+    },
+    "cov05_simple": 0.3252,
+    "cov05_mirrorW": 0.5378,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "5/2",
+      "px": 661
+     },
+     {
+      "site": "4/2",
+      "px": 536
+     },
+     {
+      "site": "4/1",
+      "px": 247
+     },
+     {
+      "site": "6/2",
+      "px": 109
+     },
+     {
+      "site": "6/3",
+      "px": 61
+     },
+     {
+      "site": "3/3",
+      "px": 7
+     },
+     {
+      "site": "5/1",
+      "px": 7
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0572,
+    "height": 0.0161
+   }
+  },
+  {
+   "card": 7,
+   "phase": 0.85596,
+   "uvX": 0.85596,
+   "tiltDeg": 39,
+   "widthM": 0.0665,
+   "lenM": 0.0676,
+   "ratio": 1.016,
+   "mPerV": 0.0229,
+   "vUnitToS": 0.3523,
+   "squeezeVsASP": 0.299,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 51,
+   "sCorners": {
+    "r0": 0.6973,
+    "r1": 1.7199,
+    "t1": 1.7199,
+    "t0": 0.6973
+   },
+   "sCenter": 1.2086,
+   "sHalf": 0.5113,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 1,
+     "sSite": 1.0226,
+     "tSite": 3.758,
+     "dS": -0.186,
+     "dT_bp": -0.8435,
+     "hm": 0.0427,
+     "present": 1,
+     "Rb": 0.4504,
+     "budOn": 0,
+     "maxReach": 0.5159,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "sSite": 1.5688,
+     "tSite": 4.6976,
+     "dS": 0.3602,
+     "dT_bp": 0.2618,
+     "hm": 0.5512,
+     "present": 1,
+     "Rb": 0.4547,
+     "budOn": 1,
+     "maxReach": 0.1491,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 1,
+     "sSite": 1.5633,
+     "tSite": 5.6371,
+     "dS": 0.3547,
+     "dT_bp": 1.3671,
+     "hm": 0.7891,
+     "present": 1,
+     "Rb": 0.4728,
+     "budOn": 0,
+     "maxReach": 0.5803,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 0,
+     "dS": -0.4231,
+     "dT_bp": -1.9488,
+     "present": 1,
+     "rectDist_bp": 0.2135
+    },
+    {
+     "ky": 3,
+     "km": 1,
+     "dS": 0.543,
+     "dT_bp": -1.9488,
+     "present": 1,
+     "rectDist_bp": 0.2158
+    },
+    {
+     "ky": 4,
+     "km": 2,
+     "dS": 0.7801,
+     "dT_bp": -0.8435,
+     "present": 1,
+     "rectDist_bp": 0.2688
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "dS": -0.606,
+     "dT_bp": 0.2618,
+     "present": 1,
+     "rectDist_bp": 0.0947
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "dS": -0.6114,
+     "dT_bp": 1.3671,
+     "present": 1,
+     "rectDist_bp": 0.1001
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 1,
+    "dS": 0.3602,
+    "dT_bp": 0.2618,
+    "dist_bp": 0.4453,
+    "present": 1,
+    "Rb": 0.4547,
+    "budOn": 1,
+    "budR": 0.1491,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.4182,
+    "alphaMean": 0.4165,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.008,
+     "b": 0.008,
+     "s": 0.7053,
+     "v": 3.023,
+     "site": "3/0",
+     "d_bp": 0.254
+    },
+    "cov05_simple": 0.3613,
+    "cov05_mirrorW": 0.584,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "4/1",
+      "px": 618
+     },
+     {
+      "site": "6/1",
+      "px": 472
+     },
+     {
+      "site": "5/0",
+      "px": 253
+     },
+     {
+      "site": "4/2",
+      "px": 106
+     },
+     {
+      "site": "3/0",
+      "px": 96
+     },
+     {
+      "site": "5/1",
+      "px": 85
+     },
+     {
+      "site": "3/1",
+      "px": 71
+     },
+     {
+      "site": "6/0",
+      "px": 12
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0591,
+    "height": 0.0177
+   }
+  },
+  {
+   "card": 8,
+   "phase": 0.97805,
+   "uvX": 0.97805,
+   "tiltDeg": 56.7,
+   "widthM": 0.0729,
+   "lenM": 0.0718,
+   "ratio": 0.985,
+   "mPerV": 0.02435,
+   "vUnitToS": 0.3746,
+   "squeezeVsASP": 0.318,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 33.3,
+   "sCorners": {
+    "r0": -1.6622,
+    "r1": -0.5406,
+    "t1": -0.5406,
+    "t0": -1.6622
+   },
+   "sCenter": -1.1014,
+   "sHalf": 0.5608,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -2,
+     "sSite": -1.6139,
+     "tSite": 3.7319,
+     "dS": -0.5125,
+     "dT_bp": -0.8742,
+     "hm": 0.3687,
+     "present": 1,
+     "Rb": 0.4501,
+     "budOn": 1,
+     "maxReach": 0.1557,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 4,
+     "km": -1,
+     "sSite": -0.6682,
+     "tSite": 3.7319,
+     "dS": 0.4332,
+     "dT_bp": -0.8742,
+     "hm": 0.5282,
+     "present": 1,
+     "Rb": 0.4491,
+     "budOn": 1,
+     "maxReach": 0.1684,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": -2,
+     "sSite": -1.0172,
+     "tSite": 4.6649,
+     "dS": 0.0843,
+     "dT_bp": 0.2234,
+     "hm": 0.7171,
+     "present": 1,
+     "Rb": 0.4553,
+     "budOn": 1,
+     "maxReach": 0.1642,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": -2,
+     "sSite": -0.9957,
+     "tSite": 5.5979,
+     "dS": 0.1057,
+     "dT_bp": 1.3211,
+     "hm": 0.3258,
+     "present": 1,
+     "Rb": 0.4796,
+     "budOn": 0,
+     "maxReach": 0.5434,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -3,
+     "dS": -0.9392,
+     "dT_bp": -1.9718,
+     "present": 1,
+     "rectDist_bp": 0.4462
+    },
+    {
+     "ky": 3,
+     "km": -2,
+     "dS": 0.0065,
+     "dT_bp": -1.9718,
+     "present": 1,
+     "rectDist_bp": 0.2365
+    },
+    {
+     "ky": 3,
+     "km": -1,
+     "dS": 0.9522,
+     "dT_bp": -1.9718,
+     "present": 1,
+     "rectDist_bp": 0.4573
+    },
+    {
+     "ky": 5,
+     "km": -3,
+     "dS": -0.8614,
+     "dT_bp": 0.2234,
+     "present": 1,
+     "rectDist_bp": 0.3006
+    },
+    {
+     "ky": 5,
+     "km": -1,
+     "dS": 1.0299,
+     "dT_bp": 0.2234,
+     "present": 1,
+     "rectDist_bp": 0.4691
+    },
+    {
+     "ky": 6,
+     "km": -3,
+     "dS": -0.84,
+     "dT_bp": 1.3211,
+     "present": 1,
+     "rectDist_bp": 0.2792
+    },
+    {
+     "ky": 6,
+     "km": -1,
+     "dS": 1.0514,
+     "dT_bp": 1.3211,
+     "present": 1,
+     "rectDist_bp": 0.4905
+    }
+   ],
+   "nSitesInWindow": 4,
+   "nSitesPresentInWindow": 4,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": -2,
+    "dS": 0.0843,
+    "dT_bp": 0.2234,
+    "dist_bp": 0.2388,
+    "present": 1,
+    "Rb": 0.4553,
+    "budOn": 1,
+    "budR": 0.1642,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.2693,
+    "alphaMean": 0.2702,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.148,
+     "b": 0.008,
+     "s": -1.4957,
+     "v": 3.023,
+     "site": "3/-2",
+     "d_bp": 0.48
+    },
+    "cov05_simple": 0.2402,
+    "cov05_mirrorW": 0.5867,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "6/-2",
+      "px": 628
+     },
+     {
+      "site": "3/-2",
+      "px": 103
+     },
+     {
+      "site": "6/-3",
+      "px": 93
+     },
+     {
+      "site": "5/-2",
+      "px": 90
+     },
+     {
+      "site": "4/-1",
+      "px": 87
+     },
+     {
+      "site": "4/-2",
+      "px": 58
+     },
+     {
+      "site": "5/-3",
+      "px": 43
+     },
+     {
+      "site": "3/-1",
+      "px": 1
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0592,
+    "height": 0.0188
+   }
+  },
+  {
+   "card": 9,
+   "phase": 0.90444,
+   "uvX": 0.90444,
+   "tiltDeg": 41.3,
+   "widthM": 0.0688,
+   "lenM": 0.0635,
+   "ratio": 0.922,
+   "mPerV": 0.02151,
+   "vUnitToS": 0.3309,
+   "squeezeVsASP": 0.281,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 48.7,
+   "sCorners": {
+    "r0": 2.022,
+    "r1": 3.0811,
+    "t1": 3.0811,
+    "t0": 2.022
+   },
+   "sCenter": 2.5516,
+   "sHalf": 0.5296,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 2,
+     "sSite": 2.7972,
+     "tSite": 3.603,
+     "dS": 0.2456,
+     "dT_bp": -1.0259,
+     "hm": 0.0345,
+     "present": 1,
+     "Rb": 0.4484,
+     "budOn": 0,
+     "maxReach": 0.5114,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 2,
+     "sSite": 2.2494,
+     "tSite": 4.5037,
+     "dS": -0.3022,
+     "dT_bp": 0.0338,
+     "hm": 0.5286,
+     "present": 1,
+     "Rb": 0.4492,
+     "budOn": 1,
+     "maxReach": 0.1686,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 2,
+     "sSite": 2.3674,
+     "tSite": 5.4045,
+     "dS": -0.1842,
+     "dT_bp": 1.0935,
+     "hm": 0.8866,
+     "present": 1,
+     "Rb": 0.4567,
+     "budOn": 1,
+     "maxReach": 0.1531,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 1,
+     "dS": -0.645,
+     "dT_bp": -2.0856,
+     "present": 1,
+     "rectDist_bp": 0.3688
+    },
+    {
+     "ky": 3,
+     "km": 2,
+     "dS": 0.3448,
+     "dT_bp": -2.0856,
+     "present": 1,
+     "rectDist_bp": 0.3503
+    },
+    {
+     "ky": 4,
+     "km": 1,
+     "dS": -0.7441,
+     "dT_bp": -1.0259,
+     "present": 1,
+     "rectDist_bp": 0.2146
+    },
+    {
+     "ky": 5,
+     "km": 3,
+     "dS": 0.6876,
+     "dT_bp": 0.0338,
+     "present": 1,
+     "rectDist_bp": 0.158
+    },
+    {
+     "ky": 6,
+     "km": 3,
+     "dS": 0.8056,
+     "dT_bp": 1.0935,
+     "present": 1,
+     "rectDist_bp": 0.276
+    },
+    {
+     "ky": 7,
+     "km": 1,
+     "dS": -0.7667,
+     "dT_bp": 2.1532,
+     "present": 1,
+     "rectDist_bp": 0.4805
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 2,
+    "dS": -0.3022,
+    "dT_bp": 0.0338,
+    "dist_bp": 0.3041,
+    "present": 1,
+    "Rb": 0.4492,
+    "budOn": 1,
+    "budR": 0.1686,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.2957,
+    "alphaMean": 0.296,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.039,
+     "b": 0.008,
+     "s": 2.0634,
+     "v": 3.023,
+     "site": "3/1",
+     "d_bp": 0.409
+    },
+    "cov05_simple": 0.2385,
+    "cov05_mirrorW": 0.561,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "4/2",
+      "px": 558
+     },
+     {
+      "site": "5/3",
+      "px": 176
+     },
+     {
+      "site": "4/1",
+      "px": 132
+     },
+     {
+      "site": "6/3",
+      "px": 109
+     },
+     {
+      "site": "5/2",
+      "px": 98
+     },
+     {
+      "site": "6/2",
+      "px": 83
+     },
+     {
+      "site": "3/2",
+      "px": 38
+     },
+     {
+      "site": "7/1",
+      "px": 9
+     },
+     {
+      "site": "3/1",
+      "px": 8
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0584,
+    "height": 0.0164
+   }
+  },
+  {
+   "card": 10,
+   "phase": 0.98597,
+   "uvX": 0.98597,
+   "tiltDeg": 55.5,
+   "widthM": 0.0764,
+   "lenM": 0.0789,
+   "ratio": 1.032,
+   "mPerV": 0.02674,
+   "vUnitToS": 0.4113,
+   "squeezeVsASP": 0.35,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 34.5,
+   "sCorners": {
+    "r0": 2.2596,
+    "r1": 3.4351,
+    "t1": 3.4351,
+    "t0": 2.2596
+   },
+   "sCenter": 2.8474,
+   "sHalf": 0.5877,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 2,
+     "sSite": 2.6331,
+     "tSite": 3.7458,
+     "dS": -0.2143,
+     "dT_bp": -0.8579,
+     "hm": 0.7046,
+     "present": 1,
+     "Rb": 0.4522,
+     "budOn": 1,
+     "maxReach": 0.1599,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 2,
+     "sSite": 2.3902,
+     "tSite": 4.6823,
+     "dS": -0.4572,
+     "dT_bp": 0.2439,
+     "hm": 0.9138,
+     "present": 1,
+     "Rb": 0.4633,
+     "budOn": 0,
+     "maxReach": 0.5194,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 3,
+     "sSite": 3.3397,
+     "tSite": 4.6823,
+     "dS": 0.4924,
+     "dT_bp": 0.2439,
+     "hm": 0.2188,
+     "present": 1,
+     "Rb": 0.4535,
+     "budOn": 0,
+     "maxReach": 0.5667,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 3,
+     "sSite": 2.8617,
+     "tSite": 5.6187,
+     "dS": 0.0143,
+     "dT_bp": 1.3456,
+     "hm": 0.0782,
+     "present": 1,
+     "Rb": 0.4591,
+     "budOn": 0,
+     "maxReach": 0.5354,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 3,
+     "dS": 0.5872,
+     "dT_bp": -1.9596,
+     "present": 1,
+     "rectDist_bp": 0.2243
+    },
+    {
+     "ky": 4,
+     "km": 3,
+     "dS": 0.7353,
+     "dT_bp": -0.8579,
+     "present": 1,
+     "rectDist_bp": 0.1475
+    },
+    {
+     "ky": 6,
+     "km": 2,
+     "dS": -0.9352,
+     "dT_bp": 1.3456,
+     "present": 1,
+     "rectDist_bp": 0.3475
+    },
+    {
+     "ky": 6,
+     "km": 4,
+     "dS": 0.9639,
+     "dT_bp": 1.3456,
+     "present": 1,
+     "rectDist_bp": 0.3761
+    }
+   ],
+   "nSitesInWindow": 4,
+   "nSitesPresentInWindow": 4,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 2,
+    "dS": -0.4572,
+    "dT_bp": 0.2439,
+    "dist_bp": 0.5182,
+    "present": 1,
+    "Rb": 0.4633,
+    "budOn": 0,
+    "budR": 0.1624,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.4392,
+    "alphaMean": 0.4393,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.789,
+     "b": 0.008,
+     "s": 3.1872,
+     "v": 3.023,
+     "site": "3/3",
+     "d_bp": 0.353
+    },
+    "cov05_simple": 0.3687,
+    "cov05_mirrorW": 0.5776,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "6/3",
+      "px": 595
+     },
+     {
+      "site": "5/2",
+      "px": 410
+     },
+     {
+      "site": "5/3",
+      "px": 383
+     },
+     {
+      "site": "4/3",
+      "px": 173
+     },
+     {
+      "site": "4/2",
+      "px": 81
+     },
+     {
+      "site": "3/3",
+      "px": 75
+     },
+     {
+      "site": "6/2",
+      "px": 53
+     },
+     {
+      "site": "6/4",
+      "px": 29
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0602,
+    "height": 0.0211
+   }
+  },
+  {
+   "card": 11,
+   "phase": 0.15326,
+   "uvX": 0.15326,
+   "tiltDeg": 52.5,
+   "widthM": 0.0741,
+   "lenM": 0.0696,
+   "ratio": 0.938,
+   "mPerV": 0.02358,
+   "vUnitToS": 0.3628,
+   "squeezeVsASP": 0.308,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 37.5,
+   "sCorners": {
+    "r0": 0.6473,
+    "r1": 1.7878,
+    "t1": 1.7878,
+    "t0": 0.6473
+   },
+   "sCenter": 1.2176,
+   "sHalf": 0.5702,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": 1,
+     "sSite": 1.3562,
+     "tSite": 3.7269,
+     "dS": 0.1387,
+     "dT_bp": -0.8801,
+     "hm": 0.5799,
+     "present": 1,
+     "Rb": 0.4617,
+     "budOn": 0,
+     "maxReach": 0.5926,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "sSite": 0.8907,
+     "tSite": 4.6586,
+     "dS": -0.3269,
+     "dT_bp": 0.2161,
+     "hm": 0.8466,
+     "present": 1,
+     "Rb": 0.4469,
+     "budOn": 0,
+     "maxReach": 0.5637,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 1,
+     "sSite": 0.9735,
+     "tSite": 5.5904,
+     "dS": -0.2441,
+     "dT_bp": 1.3122,
+     "hm": 0.8179,
+     "present": 1,
+     "Rb": 0.4799,
+     "budOn": 0,
+     "maxReach": 0.5972,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": 1,
+     "dS": 0.0574,
+     "dT_bp": -1.9762,
+     "present": 1,
+     "rectDist_bp": 0.241
+    },
+    {
+     "ky": 3,
+     "km": 2,
+     "dS": 1.0006,
+     "dT_bp": -1.9762,
+     "present": 1,
+     "rectDist_bp": 0.4932
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": -0.8045,
+     "dT_bp": -0.8801,
+     "present": 1,
+     "rectDist_bp": 0.2343
+    },
+    {
+     "ky": 4,
+     "km": 2,
+     "dS": 1.0819,
+     "dT_bp": -0.8801,
+     "present": 1,
+     "rectDist_bp": 0.5116
+    },
+    {
+     "ky": 5,
+     "km": 1,
+     "dS": 0.6163,
+     "dT_bp": 0.2161,
+     "present": 1,
+     "rectDist_bp": 0.0461
+    },
+    {
+     "ky": 6,
+     "km": 2,
+     "dS": 0.6991,
+     "dT_bp": 1.3122,
+     "present": 1,
+     "rectDist_bp": 0.1288
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 0,
+    "dS": -0.3269,
+    "dT_bp": 0.2161,
+    "dist_bp": 0.3919,
+    "present": 1,
+    "Rb": 0.4469,
+    "budOn": 0,
+    "budR": 0.1667,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 1,
+   "coverage": {
+    "cov05": 0.6018,
+    "alphaMean": 0.6033,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.32,
+     "b": 0.008,
+     "s": 1.0126,
+     "v": 3.023,
+     "site": "3/1",
+     "d_bp": 0.375
+    },
+    "cov05_simple": 0.51,
+    "cov05_mirrorW": 0.45,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "4/1",
+      "px": 648
+     },
+     {
+      "site": "6/1",
+      "px": 590
+     },
+     {
+      "site": "5/0",
+      "px": 523
+     },
+     {
+      "site": "5/1",
+      "px": 270
+     },
+     {
+      "site": "6/2",
+      "px": 199
+     },
+     {
+      "site": "4/0",
+      "px": 121
+     },
+     {
+      "site": "3/1",
+      "px": 114
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0581,
+    "height": 0.0179
+   }
+  },
+  {
+   "card": 12,
+   "phase": 0.34933,
+   "uvX": 0.34933,
+   "tiltDeg": 52.3,
+   "widthM": 0.0572,
+   "lenM": 0.0533,
+   "ratio": 0.933,
+   "mPerV": 0.01808,
+   "vUnitToS": 0.2781,
+   "squeezeVsASP": 0.236,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 37.7,
+   "sCorners": {
+    "r0": -0.5232,
+    "r1": 0.3562,
+    "t1": 0.3562,
+    "t0": -0.5232
+   },
+   "sCenter": -0.0835,
+   "sHalf": 0.4397,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -1,
+     "sSite": -0.2664,
+     "tSite": 3.8304,
+     "dS": -0.1829,
+     "dT_bp": -0.7583,
+     "hm": 0.9974,
+     "present": 1,
+     "Rb": 0.4438,
+     "budOn": 0,
+     "maxReach": 0.5195,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "sSite": 0.2789,
+     "tSite": 4.788,
+     "dS": 0.3624,
+     "dT_bp": 0.3683,
+     "hm": 0.8544,
+     "present": 1,
+     "Rb": 0.4488,
+     "budOn": 0,
+     "maxReach": 0.5682,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "sSite": 0.0474,
+     "tSite": 5.7456,
+     "dS": 0.131,
+     "dT_bp": 1.4949,
+     "hm": 0.5549,
+     "present": 1,
+     "Rb": 0.4556,
+     "budOn": 1,
+     "maxReach": 0.1503,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -1,
+     "dS": -0.0728,
+     "dT_bp": -1.8849,
+     "present": 1,
+     "rectDist_bp": 0.1496
+    },
+    {
+     "ky": 3,
+     "km": 0,
+     "dS": 0.886,
+     "dT_bp": -1.8849,
+     "present": 1,
+     "rectDist_bp": 0.4707
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": 0.776,
+     "dT_bp": -0.7583,
+     "present": 1,
+     "rectDist_bp": 0.3363
+    },
+    {
+     "ky": 6,
+     "km": -1,
+     "dS": -0.8279,
+     "dT_bp": 1.4949,
+     "present": 1,
+     "rectDist_bp": 0.3882
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": 0,
+    "dS": 0.3624,
+    "dT_bp": 0.3683,
+    "dist_bp": 0.5167,
+    "present": 1,
+    "Rb": 0.4488,
+    "budOn": 0,
+    "budR": 0.1693,
+    "inWindow": true
+   },
+   "nearestCoversCenter": false,
+   "centerAlpha": 0,
+   "coverage": {
+    "cov05": 0.3916,
+    "alphaMean": 0.3892,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.148,
+     "b": 0.008,
+     "s": -0.3927,
+     "v": 3.023,
+     "site": "3/-1",
+     "d_bp": 0.295
+    },
+    "cov05_simple": 0.3171,
+    "cov05_mirrorW": 0.4414,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "4/-1",
+      "px": 666
+     },
+     {
+      "site": "5/0",
+      "px": 497
+     },
+     {
+      "site": "3/-1",
+      "px": 253
+     },
+     {
+      "site": "6/0",
+      "px": 93
+     },
+     {
+      "site": "4/0",
+      "px": 67
+     },
+     {
+      "site": "6/-1",
+      "px": 25
+     },
+     {
+      "site": "3/0",
+      "px": 3
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0583,
+    "height": 0.0138
+   }
+  },
+  {
+   "card": 13,
+   "phase": 0.35993,
+   "uvX": 0.35993,
+   "tiltDeg": 41.6,
+   "widthM": 0.0689,
+   "lenM": 0.0683,
+   "ratio": 0.99,
+   "mPerV": 0.02315,
+   "vUnitToS": 0.3561,
+   "squeezeVsASP": 0.303,
+   "dotW_geo_vs_shader": 1,
+   "lTiltDeg": 48.4,
+   "sCorners": {
+    "r0": -0.7087,
+    "r1": 0.3519,
+    "t1": 0.3519,
+    "t0": -0.7087
+   },
+   "sCenter": -0.1784,
+   "sHalf": 0.5303,
+   "sitesInWindow": [
+    {
+     "ky": 4,
+     "km": -1,
+     "sSite": -0.5754,
+     "tSite": 3.609,
+     "dS": -0.397,
+     "dT_bp": -1.0188,
+     "hm": 0.421,
+     "present": 1,
+     "Rb": 0.4629,
+     "budOn": 0,
+     "maxReach": 0.5505,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 5,
+     "km": -1,
+     "sSite": -0.4601,
+     "tSite": 4.5112,
+     "dS": -0.2817,
+     "dT_bp": 0.0426,
+     "hm": 0.735,
+     "present": 1,
+     "Rb": 0.4596,
+     "budOn": 0,
+     "maxReach": 0.5494,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    },
+    {
+     "ky": 6,
+     "km": -1,
+     "sSite": -0.1071,
+     "tSite": 5.4135,
+     "dS": 0.0713,
+     "dT_bp": 1.1041,
+     "hm": 0.0538,
+     "present": 1,
+     "Rb": 0.4531,
+     "budOn": 0,
+     "maxReach": 0.522,
+     "inWindow": true,
+     "rectDist_bp": 0,
+     "reach": true
+    }
+   ],
+   "sitesReach": [
+    {
+     "ky": 3,
+     "km": -1,
+     "dS": -0.131,
+     "dT_bp": -2.0803,
+     "present": 1,
+     "rectDist_bp": 0.345
+    },
+    {
+     "ky": 3,
+     "km": 0,
+     "dS": 0.833,
+     "dT_bp": -2.0803,
+     "present": 1,
+     "rectDist_bp": 0.459
+    },
+    {
+     "ky": 4,
+     "km": 0,
+     "dS": 0.567,
+     "dT_bp": -1.0188,
+     "present": 1,
+     "rectDist_bp": 0.0367
+    },
+    {
+     "ky": 5,
+     "km": 0,
+     "dS": 0.6823,
+     "dT_bp": 0.0426,
+     "present": 1,
+     "rectDist_bp": 0.152
+    },
+    {
+     "ky": 6,
+     "km": -2,
+     "dS": -0.8927,
+     "dT_bp": 1.1041,
+     "present": 1,
+     "rectDist_bp": 0.3624
+    },
+    {
+     "ky": 6,
+     "km": 0,
+     "dS": 1.0353,
+     "dT_bp": 1.1041,
+     "present": 1,
+     "rectDist_bp": 0.505
+    },
+    {
+     "ky": 7,
+     "km": -1,
+     "dS": 0.0564,
+     "dT_bp": 2.1656,
+     "present": 1,
+     "rectDist_bp": 0.4303
+    }
+   ],
+   "nSitesInWindow": 3,
+   "nSitesPresentInWindow": 3,
+   "nearestToCenter": {
+    "ky": 5,
+    "km": -1,
+    "dS": -0.2817,
+    "dT_bp": 0.0426,
+    "dist_bp": 0.2849,
+    "present": 1,
+    "Rb": 0.4596,
+    "budOn": 0,
+    "budR": 0.1703,
+    "inWindow": true
+   },
+   "nearestCoversCenter": true,
+   "centerAlpha": 1,
+   "coverage": {
+    "cov05": 0.5776,
+    "alphaMean": 0.577,
+    "alphaPeak": 1,
+    "argmax": {
+     "a": 0.008,
+     "b": 0.008,
+     "s": -0.7004,
+     "v": 3.023,
+     "site": "3/-1",
+     "d_bp": 0.54
+    },
+    "cov05_simple": 0.4565,
+    "cov05_mirrorW": 0.571,
+    "petOutOfDomain": 0,
+    "powNegBase": 0,
+    "covBySite": [
+     {
+      "site": "6/-1",
+      "px": 659
+     },
+     {
+      "site": "5/-1",
+      "px": 570
+     },
+     {
+      "site": "4/-1",
+      "px": 475
+     },
+     {
+      "site": "4/0",
+      "px": 302
+     },
+     {
+      "site": "5/0",
+      "px": 180
+     },
+     {
+      "site": "3/-1",
+      "px": 87
+     },
+     {
+      "site": "6/-2",
+      "px": 52
+     },
+     {
+      "site": "7/-1",
+      "px": 41
+     }
+    ]
+   },
+   "flowerPhysM": {
+    "width": 0.0598,
+    "height": 0.0181
+   }
+  }
+ ]
+}

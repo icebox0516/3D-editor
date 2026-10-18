@@ -1,0 +1,185 @@
+{
+ "frame": "1920x1080",
+ "crownWindow": {
+  "bbox": {
+   "minX": 750,
+   "minY": 349,
+   "maxX": 1037,
+   "maxY": 1073
+  },
+  "crownMaxYInclusive": 831,
+  "rowsBands": "rows 349-831 (上2/3) ∥ 832-1073 (下1/3)",
+  "xRange": "750-1037"
+ },
+ "crown": {
+  "default": {
+   "materialPx": 6001,
+   "whitePx": 39,
+   "whitePct": 0.65,
+   "whiteMean": {
+    "rgb": [
+     232.2,
+     221.7,
+     195.8
+    ],
+    "mean": 216.6,
+    "gMinusR": -10.5
+   },
+   "greenPx": 3607,
+   "greenMean": {
+    "rgb": [
+     87.9,
+     130.5,
+     104.7
+    ],
+    "mean": 107.7,
+    "gMinusR": 42.6
+   },
+   "mixMean": {
+    "rgb": [
+     107.4,
+     144.5,
+     126.7
+    ],
+    "mean": 126.2,
+    "gMinusR": 37.1
+   }
+  },
+  "foliage": {
+   "materialPx": 5991,
+   "whitePx": 6,
+   "whitePct": 0.1,
+   "whiteMean": {
+    "rgb": [
+     173.2,
+     197.5,
+     196
+    ],
+    "mean": 188.9,
+    "gMinusR": 24.3
+   },
+   "greenPx": 3670,
+   "greenMean": {
+    "rgb": [
+     88,
+     130.7,
+     105
+    ],
+    "mean": 107.9,
+    "gMinusR": 42.7
+   },
+   "mixMean": {
+    "rgb": [
+     106.4,
+     144.1,
+     126.5
+    ],
+    "mean": 125.6,
+    "gMinusR": 37.7
+   }
+  },
+  "netWhiteDiff": 33,
+  "mixLift": {
+   "dMinusFRgb": [
+    1,
+    0.4,
+    0.2
+   ],
+   "dMinusFMean": 0.6,
+   "gMinusRShift": -0.6
+  }
+ },
+ "fullBbox": {
+  "default": {
+   "materialPx": 6999,
+   "whitePx": 122,
+   "whitePct": 1.74,
+   "whiteMean": {
+    "rgb": [
+     220.2,
+     223,
+     203.9
+    ],
+    "mean": 215.7,
+    "gMinusR": 2.8
+   },
+   "greenPx": 3638,
+   "greenMean": {
+    "rgb": [
+     88,
+     130.5,
+     104.8
+    ],
+    "mean": 107.8,
+    "gMinusR": 42.5
+   },
+   "mixMean": {
+    "rgb": [
+     102.7,
+     133.3,
+     117
+    ],
+    "mean": 117.7,
+    "gMinusR": 30.7
+   }
+  },
+  "foliage": {
+   "materialPx": 6989,
+   "whitePx": 89,
+   "whitePct": 1.27,
+   "whiteMean": {
+    "rgb": [
+     211.7,
+     221.8,
+     206.9
+    ],
+    "mean": 213.5,
+    "gMinusR": 10.1
+   },
+   "greenPx": 3701,
+   "greenMean": {
+    "rgb": [
+     88.1,
+     130.7,
+     105.1
+    ],
+    "mean": 107.9,
+    "gMinusR": 42.6
+   },
+   "mixMean": {
+    "rgb": [
+     101.7,
+     132.9,
+     116.7
+    ],
+    "mean": 117.1,
+    "gMinusR": 31.2
+   }
+  },
+  "netWhiteDiff": 33
+ },
+ "anchors": {
+  "crownBlossom": {
+   "rgb": [
+    116,
+    146,
+    94
+   ],
+   "mean": 118.7,
+   "gMinusR": 30
+  },
+  "crownFoliage": {
+   "rgb": [
+    92,
+    127,
+    75
+   ],
+   "mean": 98,
+   "gMinusR": 35
+  },
+  "anchorDelta": {
+   "mean": 20.7,
+   "gMinusR": -5
+  }
+ }
+}

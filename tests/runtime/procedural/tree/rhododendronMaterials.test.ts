@@ -82,9 +82,13 @@ const smoothstepJS = (a: number, b: number, x: number): number => {
   return t * t * (3 - 2 * t);
 };
 
-/** 冻结接口派生数（与材质侧同式：花卡 ASP = 家族冻结比 1/0.85；花卡宽 = 几何单源
- *  0.0475〔合并对账①——单叶卡归一坐标零 ASP 项，合并对账④消解〕） */
-const FLOWER_ASP = 1 / 0.85;
+/** 冻结接口派生数（与材质侧同式：花卡卡心锚定 ASP2 = 1/2.95〔GLSL 字面
+ *  0.33898〕+ 卡心 v 4.475 + hash 散列 4093.7——T014.10R Step 3b-2 位点阵废止；
+ *  花卡宽 = 几何单源 0.0475〔合并对账①——单叶卡归一坐标零 ASP 项，合并对账④
+ *  消解——旧花卡家族 ASP 1/0.85 随位点阵废止移除〕） */
+const FLOWER_V_TO_S_GLSL = 0.33898; // fmt(1/2.95) 五位截断——GLSL 实际字面量
+const FLOWER_V_CENTER = 4.475; // (3.0 + 5.95) / 2 卡心 v
+const HASH_SCATTER = 4093.7; // s_c 散列预处理系数
 const CARD_W_MID = RHODODENDRON_FLOWER_CARD_W_MID;
 
 /** GLSL float 字面量复算（与材质侧同式——五位有效截断） */
@@ -131,26 +135,20 @@ function rhododendronLeafAlphaJS(r: number, u: number, v: number, variant: 'high
 }
 
 /**
- * 朵级合瓣漏斗花卡 JS 镜像（与 RHO_FLOWER_ALPHA 逐式对应）：ph = 逐卡相位；
- * (s, t) = 方案 A 重建横向量 + 原始域 v；r = vLeafRand（卡级谱偏置）。
+ * 朵级合瓣漏斗花卡 JS 镜像（与 RHO_FLOWER_ALPHA 逐式对应）：ph = 卡心横向锚
+ * s_c（T014.10R Step 3b-2——signed 实数）；(s, t) = 方案 A 重建横向量 + 原始
+ * 域 v；r 形参保留但不再消费（谱偏置随位点阵废止换散列源——签名稳定调用面不变）。
  */
-function rhododendronFlowerJS(ph: number, s: number, t: number, r: number): {
+function rhododendronFlowerJS(ph: number, s: number, t: number, _r: number): {
   a: number; d: number; rb: number; kf: number; budR: number; budOn: number; rad: number; ring: number;
   pet: number; rip: number; flk: number; cen: number; dot: number; present: number; c5: number; rot: number;
   fvar: number; bx: number; by: number;
 } {
-  const sigT = 0.91 + 0.05 * fract(ph * 7.9 + 0.37);
-  const sigS = 0.94 + 0.08 * fract(ph * 6.7 + 0.19);
-  const ky = Math.floor(t / sigT + 0.5);
-  const rh = fract(Math.sin(ky * 287.9 + 35.3 + ph * 7.9) * 43758.5453);
-  const tv = t - ky * sigT;
-  const tc = (s - rh * sigS) / sigS;
-  const km = Math.floor(tc + 0.5);
-  const l = (tc - km) * sigS;
-  const hm = fract(Math.sin((ky * 7 + km) * 287.9 + 35.3 + ph * 6.7) * 43758.5453);
-  const present = fract(hm * 7.9) >= 0.05 ? 1 : 0;
-  const bx = l;
-  const by = tv * FLOWER_ASP;
+  // 卡心锚定展开（与 RHO_FLOWER_SITE 镜像同式——T014.10R Step 3b-2：位点阵废止）
+  const hm = fract(ph * HASH_SCATTER); // 散列预处理（s_c signed → [0,1) 变奏源）
+  const present = 1; // 株级花人口归 3a 挂点路由——卡级缺席语义废止（Step 3b-2）
+  const bx = s - ph;
+  const by = (t - FLOWER_V_CENTER) * FLOWER_V_TO_S_GLSL;
   const d = Math.hypot(bx, by);
   const rb = 0.44 + 0.04 * fract(hm * 6.37);
   const budOn = fract(hm * 5.17) < 0.14 ? 1 : 0;
@@ -177,7 +175,7 @@ function rhododendronFlowerJS(ph: number, s: number, t: number, r: number): {
   const dot = Math.pow(Math.max(rip, 0), 3) * cen;
   const flk = Math.pow(clamp(by / Math.max(d, 0.0001), 0, 1), 2) * Math.pow(Math.max(pet, 0), 0.5)
     * smoothstepJS(0.44, 0.54, rr) * (1 - smoothstepJS(0.78, 0.9, rr)) * present * (1 - budOn);
-  const fvar = present * clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(r * 6.31) - 0.5) * 0.36, 0, 1);
+  const fvar = present * clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(hm * 6.31) - 0.5) * 0.36, 0, 1); // 谱位（朵 hash 双通道——与 GLSL 逐式；Step 3b-2 卡偏置通道换散列源）
   const discO = -1 + present * (1 - budOn) * (rad - d + 1);
   const discB = -1 + present * budOn * (budR - d + 1);
   const a = clamp(Math.max(discO, discB) / 0.03 + 0.5, 0, 1);
@@ -307,7 +305,7 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(RHODODENDRON_FLOWER_CARD_W_MID).toBeLessThan(0.06);
   });
 
-  it('**两卡种 uv 契约分立**：单叶卡 u = 卡内横向空间坐标（s = u−0.5 叶中脉居中——族级契约 + v/2.97 叶基 0 → 叶尖 1 归一〔3a 单叶卡契约：1 卡 = 1 叶、卡幅即叶幅——SDF 归一坐标零 ASP 项，合并对账④消解〕；**SDF 零方案 A 零世界投影零 cross 零 atan**）+ 花卡 u = 逐卡相位（花木族契约）+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP 各向同性折算（花卡家族冻结比 1/0.85）', () => {
+  it('**两卡种 uv 契约分立**：单叶卡 u = 卡内横向空间坐标（s = u−0.5 叶中脉居中——族级契约 + v/2.97 叶基 0 → 叶尖 1 归一〔3a 单叶卡契约：1 卡 = 1 叶、卡幅即叶幅——SDF 归一坐标零 ASP 项，合并对账④消解〕；**SDF 零方案 A 零世界投影零 cross 零 atan**）+ **花卡 u = 卡心横向锚 s_c（T014.10R Step 3b-2 语义升级——rhoFPh = vUv.x，单朵卡心锚定位点阵废止）**+ 方案 A 横向重建仅 default 编译（foliage 零重建链）+ ×ASP2 各向同性折算（花卡名义折算 1/2.95——位点阵家族冻结比 1/0.85 废止）', () => {
     const def = assemble(track(createRhododendronCanopyMaterial()), THREE.ShaderLib.physical);
     expect(def.fragmentShader).toContain('rhoLeafAlpha(vUv, vLeafRand'); // 单叶卡直通（u = 卡内空间坐标 / vLeafRand = 逐叶 hash 源）
     expect(def.fragmentShader).toContain('float rhoS = rhoUv.x - 0.5;'); // 叶中脉居中（族级契约）
@@ -318,11 +316,16 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(leafSdf).not.toContain('cross(');
     expect(leafSdf).not.toContain('atan('); // 单叶 |s| 对称包络免极坐标（全资产零 atan）
     expect(def.fragmentShader).toContain('if (vUv.y >= 3.0) {'); // default 双域分支（盛花身份卡）
-    expect(def.fragmentShader).toContain('float rhoFPh = rhoFUv.x;'); // 花卡 u = 逐卡相位（花木族契约）
-    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), rhoFWNrm))'); // 方案 A 横向重建（朵级离散卡周期前提成立）
+    expect(def.fragmentShader).toContain('float rhoFPh = rhoFUv.x;'); // 花卡 u = 卡心横向锚（Step 3b-2 语义升级——signed 实数）
+    expect(def.fragmentShader).toContain('normalize(cross(vec3(0.0, 1.0, 0.0), rhoFWNrm))'); // 方案 A 横向重建（保留——卡心处 s = s_c 精确的重建前提）
     expect(def.fragmentShader).toContain(`dot(rhoFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), rhoFWNrm))) / ${fmtT(CARD_W_MID)}`); // 归一分母单源 = RHODODENDRON_FLOWER_CARD_W_MID
     expect(def.fragmentShader).toContain(`rhoFSite(rhoFS, rhoFT, rhoFPh`);
-    expect(def.fragmentShader).toContain(`rhoFTv * ${fmtT(FLOWER_ASP)}`); // 花卡 ASP 折算（家族冻结比）
+    const site = siteOf(def.fragmentShader);
+    expect(site).toContain('return vec4(rhoFS - rhoFPh, (rhoFT - 4.475) * 0.33898, rhoFHm, 1.0);'); // 单朵卡心锚定：bx = s − s_c / by = (t − 卡心 v)·ASP2 / present 恒 1
+    expect(site).toContain('rhoFHm = fract(rhoFPh * 4093.7);'); // 散列预处理 hash 源（s_c signed 实数）
+    expect(site).not.toContain('rhoFSigT'); // 位点阵折叠废止（T014.10R Step 3b-2）
+    expect(site).not.toContain('rhoFKy'); // 行折叠废止
+    expect(site).not.toContain('287.9'); // 逐行/逐点 sin-hash 链废止
     expect(def.fragmentShader).toContain('varying vec3 vCardNrm;'); // 重建 varying 仅 default 编译
     const foliage = assemble(track(createRhododendronCanopyMaterial('high', 'foliage')), THREE.ShaderLib.physical);
     expect(foliage.fragmentShader).not.toContain('rhoFSpread'); // foliage 无花卡代码（花域分支不编译——材质键控兜底）
@@ -340,7 +343,8 @@ describe('卡 uv 契约与深度材质（冻结 v 契约——**两卡种 uv 契
     expect(shader.fragmentShader).toContain('if (rhoUv.y < 3.0) {'); // 单叶卡域（第一路）
     expect(shader.fragmentShader).toContain('} else if (rhoUv.y < 6.0) {'); // 花卡域（第二路）+ 皮实心（守卫初值方向）
     expect(shader.fragmentShader).toContain('float rhoD = 1.0;'); // 守卫初值（X4000 口径——v≥6.0 皮组域 → 实心）
-    expect(shader.fragmentShader).toContain('step(0.0001, rhoRand)'); // rand 守卫（皮组 aLeafRand 恒 0——platanus 先例；与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, rhoRand)'); // rand 守卫（叶卡域原式——叶卡 rand ∈ [0,1)；皮组 aLeafRand 恒 0 与 v 域双保险）
+    expect(shader.fragmentShader).toContain('step(0.0001, abs(rhoRand))'); // 花卡域 abs 判零（T014.10R Step 3b-2：花卡 rand = 卡心横向锚 s_c signed 实数——皮组 ≡0 双守卫语义保持，负锚卡不误判实心）
     expect(shader.fragmentShader).toContain('rhoLeafAlpha(vec2(rhoUv.x, rhoUv.y), rhoRand'); // 单叶卡深度同 hash 源
     expect(shader.fragmentShader).toContain('rhoFlowerAlpha(vec2(rhoUv.x, rhoUv.y), rhoFSpread(vTreePos, vCardNrm), rhoRand'); // 花卡深度（方案 A 同式同名）
     expect(shader.fragmentShader).toContain('varying float vLeafRand;'); // SDF 输入面 = 卡 uv + vLeafRand（表面/深度同名同值）
@@ -554,12 +558,13 @@ describe('互生单叶卡 SDF——3a 单叶卡契约（1 卡 = 1 叶；椭圆-�
 });
 
 describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环 + 蕊环 10 药点 + 上瓣深红斑 + 四端点谱鲜红主导）', () => {
-  it('结构字面量：朵位点阵（行距 0.91–0.96 + 点距 0.94–1.02 + 95% 点有花）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（rhoFZ2/rhoFZ4/rhoFRe5——禁 Re(z³) 缺陷式）+ **合瓣融合环 rhoFKf 0.40–0.46**（管部收缩）+ 倒卵裂片 pow0.60 峰 0.94 + **蕊环带 [0.16,0.64] + cos10θ 恒等式 8P²−8P+1 pow3 + 瓣谷富集** + **上瓣斑域（上扇区 pow2 + 径向中带 [0.54,0.78] + 裂片域 pow0.5）** + 蕾子域 14% + 四端点谱三段链 + 喉部深化折入 tint + 坡宽 0.03', () => {
+  it('结构字面量：**朵位卡心锚定（T014.10R Step 3b-2——位点阵废止）**（bx = s − s_c + by = (t − 4.475)·ASP2 名义折算 1/2.95 + hash 源 = fract(s_c·4093.7) 散列 + present 恒 1〔株级花人口归 3a 挂点路由〕）+ **cos5θ 正确链 z→z²→z⁴→z⁵ 字面**（rhoFZ2/rhoFZ4/rhoFRe5——禁 Re(z³) 缺陷式）+ **合瓣融合环 rhoFKf 0.40–0.46**（管部收缩）+ 倒卵裂片 pow0.60 峰 0.94 + **蕊环带 [0.16,0.64] + cos10θ 恒等式 8P²−8P+1 pow3 + 瓣谷富集** + **上瓣斑域（上扇区 pow2 + 径向中带 [0.54,0.78] + 裂片域 pow0.5）** + 蕾子域 14% + 四端点谱三段链 + 喉部深化折入 tint + 坡宽 0.03', () => {
     const { fragmentShader } = assemble(track(createRhododendronCanopyMaterial()), THREE.ShaderLib.physical);
     const site = siteOf(fragmentShader);
-    expect(site).toContain('float rhoFSigT = 0.91 + 0.05 * fract(rhoFPh * 7.9 + 0.37);'); // 行距
-    expect(site).toContain('float rhoFSigS = 0.94 + 0.08 * fract(rhoFPh * 6.7 + 0.19);'); // 点距
-    expect(site).toContain('step(0.05, fract(rhoFHm * 7.9))'); // 95% 点有花
+    expect(site).toContain('rhoFHm = fract(rhoFPh * 4093.7);'); // 散列预处理（s_c signed → [0,1) 变奏源）
+    expect(site).toContain('return vec4(rhoFS - rhoFPh, (rhoFT - 4.475) * 0.33898, rhoFHm, 1.0);'); // 卡心锚定三件 + present 恒 1
+    expect(site).not.toContain('rhoFSigT'); // 位点阵废止（行距键控 absence）
+    expect(site).not.toContain('sin(rhoFKy'); // 逐行 sin-hash 链废止
     const flower = flowerAlphaOf(fragmentShader);
     // 正确链（z² → z⁴ → Re(z⁵)——viburnum/micromalus 修正链字面）
     expect(flower).toContain('vec2 rhoFZ2 = vec2(rhoFZ.x * rhoFZ.x - rhoFZ.y * rhoFZ.y, 2.0 * rhoFZ.x * rhoFZ.y);');
@@ -607,15 +612,15 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
       expect(res.rad / res.rb).toBeGreaterThanOrEqual(res.kf - 0.001); // 谷 = 融合环
       // 中心融合盘无切穿：朵心精确位（同格心）alpha ≥ 0.5 + rad/rb 全角下限 ≥ 0.39（> kF 下限 0.40 的谷底——瓣间谷不切穿融合盘）
       const cx = 0 - res.bx; // 朵心 s 坐标（同格采样点回推）
-      const ct = t - res.by / FLOWER_ASP; // 朵心 t 坐标
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL; // 朵心 t 坐标
       expect(rhododendronFlowerJS(ph, cx, ct, r).a, `flower#${i} 朵心`).toBeGreaterThanOrEqual(0.5);
       let minRel = 2;
       let trans = 0;
       let prevAbove: boolean | null = null;
       for (let k = 0; k < 1440; k++) {
         const ang = (k / 1440) * 6.28318;
-        const rad = 0.2; // 采样圈半径（s 单位——0.70 Rb 圈 ≈ 0.32；取格内安全圈 0.2 < 半格距 0.45）
-        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * rad, ct + Math.sin(ang) * rad / FLOWER_ASP, r);
+        const rad = 0.2; // 采样圈半径（s 单位——0.70 Rb 圈 ≈ 0.32；取朵内安全圈 0.2 < Rb 下界 0.44）
+        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * rad, ct + Math.sin(ang) * rad / FLOWER_V_TO_S_GLSL, r);
         minRel = Math.min(minRel, at.rad / at.rb);
         const above = at.rad > 0.7 * at.rb;
         if (prevAbove !== null && above !== prevAbove) trans++;
@@ -636,16 +641,16 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
       const res = rhododendronFlowerJS(ph, 0, t, r);
       if (res.present !== 1 || res.budOn === 1) continue;
       checked++;
-      // 10 弧计数（rr = 0.34 环带圈上 dot 场跨越——朵心相对采样：cx/ct 同格回推，格内偏移 < 半格距 0.45）
+      // 10 弧计数（rr = 0.34 环带圈上 dot 场跨越——朵心相对采样：cx/ct 朵心回推，朵内偏移 < Rb 下界 0.44）
       const cx = 0 - res.bx;
-      const ct = t - res.by / FLOWER_ASP;
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL;
       let trans = 0;
       let prevAbove: boolean | null = null;
       let firstAbove: boolean | null = null;
       for (let k = 0; k < 1440; k++) {
         const ang = (k / 1440) * 6.28318;
         const rr = 0.34;
-        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * rr * res.rb, ct + Math.sin(ang) * rr * res.rb / FLOWER_ASP, r);
+        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * rr * res.rb, ct + Math.sin(ang) * rr * res.rb / FLOWER_V_TO_S_GLSL, r);
         const above = at.dot > 0.02;
         if (prevAbove !== null && above !== prevAbove) trans++;
         if (k === 0) firstAbove = above;
@@ -657,7 +662,7 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
       let innerMax = 0;
       for (let k = 0; k < 24; k++) {
         const ang = (k / 24) * 6.28318;
-        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * 0.34 * res.rb, ct + Math.sin(ang) * 0.34 * res.rb / FLOWER_ASP, r);
+        const at = rhododendronFlowerJS(ph, cx + Math.cos(ang) * 0.34 * res.rb, ct + Math.sin(ang) * 0.34 * res.rb / FLOWER_V_TO_S_GLSL, r);
         innerMax = Math.max(innerMax, at.dot);
       }
       expect(innerMax, `flower#${i} 环带内药点在场`).toBeGreaterThan(0);
@@ -675,17 +680,17 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
       const r = fract(i * 0.61803);
       const res = rhododendronFlowerJS(ph, 0, t, r);
       if (res.present !== 1 || res.budOn === 1) continue;
-      // 朵心相对格内采样（偏移 < 半格距 0.45——不越格）
+      // 朵心相对采样（Step 3b-2 ASP2 折算——纵向偏移以等效卡宽单位换算：旧 v 单位偏移 × 1/0.85 的几何位置逐位保持）
       const cx = 0 - res.bx;
-      const ct = t - res.by / FLOWER_ASP;
-      // 下半点（朵心下 0.40——rr ≈ 0.87 径向带外 + 下半域）：flk = 0
-      const below = rhododendronFlowerJS(ph, cx + 0.05, ct - 0.40, r);
+      const ct = t - res.by / FLOWER_V_TO_S_GLSL;
+      // 下半点（朵心下偏 0.47 卡宽单位——rr ≈ 0.87 径向带外 + 下半域）：flk = 0
+      const below = rhododendronFlowerJS(ph, cx + 0.05, ct - 0.47 / FLOWER_V_TO_S_GLSL, r);
       if (below.present === 1 && below.budOn === 0 && below.d > 0.6 * below.rb) {
         expect(below.flk, `flower#${i} 下半无斑`).toBe(0);
         expect(below.by, `flower#${i} 下半点局部 y < 0`).toBeLessThan(0);
       }
-      // 上半中带点（朵心上 0.35——rr ≈ 0.76 径向中带核内）：flk > 0 采样存在
-      const above = rhododendronFlowerJS(ph, cx, ct + 0.35, r);
+      // 上半中带点（朵心上偏 0.41 卡宽单位——rr ≈ 0.76 径向中带核内）：flk > 0 采样存在
+      const above = rhododendronFlowerJS(ph, cx, ct + 0.41 / FLOWER_V_TO_S_GLSL, r);
       if (above.present === 1 && above.budOn === 0 && above.flk > 0) upperHit++;
       // 缘外无斑（朵心横偏 0.42——rr ≈ 0.91 带外）
       const rim = rhododendronFlowerJS(ph, cx + 0.42, ct, r);
@@ -729,9 +734,9 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
     }
   });
 
-  it('**花色统计谱四端点 JS 镜像**（鲜红主「映山红」/ 深红 / 玫红 / 粉白稀）：红带 [0.36,0.80) 主导 ≈60–70% + 深红端 ≈12–22% + 玫红 ≈10–20% + 粉白稀端 < 4% + 同卡偏置带内朵级变奏有效（±0.36 跨幅）+ 谱位中心 0.58（GLSL 字面一致）', () => {
+  it('**花色统计谱四端点 JS 镜像**（鲜红主「映山红」/ 深红 / 玫红 / 粉白稀）：红带 [0.36,0.80) 主导 ≈60–70% + 深红端 ≈12–22% + 玫红 ≈10–20% + 粉白稀端 < 4%（Step 3b-2 卡偏置通道换散列源后带内维持——实测红 ≈61% / 深红 ≈17% / 玫 ≈21% / 粉白 ≈1.3%）+ 朵 hash 双通道变奏有效（±0.36 跨幅）+ 谱位中心 0.58（GLSL 字面一致）', () => {
     const { fragmentShader } = assemble(track(createRhododendronCanopyMaterial()), THREE.ShaderLib.physical);
-    expect(flowerAlphaOf(fragmentShader)).toContain('rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFRand * 6.31) - 0.5) * 0.36, 0.0, 1.0);'); // 谱位式（中心 0.58 红带主位）
+    expect(flowerAlphaOf(fragmentShader)).toContain('rhoFVar = rhoFSi.w * clamp(0.58 + (fract(rhoFSi.z * 4.71) - 0.5) * 0.72 + (fract(rhoFSi.z * 6.31) - 0.5) * 0.36, 0.0, 1.0);'); // 谱位式（中心 0.58 红带主位；双通道均散列 hash 源——s_c 直入小系数链分布质量不足）
     let red = 0;
     let dark = 0;
     let rose = 0;
@@ -739,30 +744,29 @@ describe('朵级合瓣漏斗花卡 SDF——族内首例合瓣构型（融合环
     const N = 40000;
     for (let i = 0; i < N; i++) {
       const hm = fract(i * 0.754877);
-      const card = fract(i * 0.381966);
-      const w = clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(card * 6.31) - 0.5) * 0.36, 0, 1);
+      const w = clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(hm * 6.31) - 0.5) * 0.36, 0, 1);
       if (w < 0.08) pink++;
       else if (w < 0.36) rose++;
       else if (w < 0.8) red++;
       else dark++;
     }
-    expect(red / N, '红带主导 ≈66%').toBeGreaterThan(0.6);
+    expect(red / N, '红带主导 ≈61%').toBeGreaterThan(0.6);
     expect(red / N).toBeLessThan(0.7);
     expect(dark / N, '深红端 ≈17%').toBeGreaterThan(0.12);
     expect(dark / N).toBeLessThan(0.22);
-    expect(rose / N, '玫红 ≈15%').toBeGreaterThan(0.1);
-    expect(rose / N).toBeLessThan(0.24); // 名义 ≈15.6% + 拟随机采样相关偏差带
-    expect(pink / N, '粉白稀端 ≈1.5%').toBeLessThan(0.04);
-    // 同卡偏置（card 固定）下朵级变奏跨幅
+    expect(rose / N, '玫红 ≈21%').toBeGreaterThan(0.1);
+    expect(rose / N).toBeLessThan(0.24); // 名义 ≈20.7% + 拟随机采样相关偏差带
+    expect(pink / N, '粉白稀端 ≈1.3%').toBeLessThan(0.04);
+    // 朵 hash 双通道（同源不同系数）下谱位变奏跨幅
     let minW = 1;
     let maxW = 0;
     for (let i = 0; i < 4000; i++) {
       const hm = fract(i * 0.61803);
-      const w = clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(0.42 * 6.31) - 0.5) * 0.36, 0, 1);
+      const w = clamp(0.58 + (fract(hm * 4.71) - 0.5) * 0.72 + (fract(hm * 6.31) - 0.5) * 0.36, 0, 1);
       minW = Math.min(minW, w);
       maxW = Math.max(maxW, w);
     }
-    expect(maxW - minW).toBeGreaterThan(0.36); // 同卡窗内朵级谱位变奏有效
+    expect(maxW - minW).toBeGreaterThan(0.36); // 朵级谱位变奏有效
   });
 
   it('**absence 锁**：瓣基无眼（vs hibiscus f. amplissimus——本种无直句）+ 花萼绿筒/花梗带不建 + 无重瓣内轮层命名位 + 蕊环为环带型非蕊柱（vs hibiscus 合生柱）', () => {
@@ -931,7 +935,7 @@ describe('双卡 preset 路由（default 盛花双域 / foliage 叶域——卡�
     ];
     for (const material of variants) {
       expect(material.color.getHex()).toBe(RHODODENDRON_FLOWER_RED_COLOR); // 回退 default（盛花鲜红主读向）
-      expect(material.customProgramCacheKey()).toBe('rhododendron:canopy+dither');
+      expect(material.customProgramCacheKey()).toBe('rhododendron:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加
     }
     const base = assemble(variants[0]!, THREE.ShaderLib.physical);
     for (const material of variants.slice(1)) {
@@ -992,9 +996,9 @@ describe('分档实装（level 参数；缺省 high = 显式 high）', () => {
       expect(material.customProgramCacheKey()).toBe(key);
       keys.add(material.customProgramCacheKey());
     };
-    expectKey(track(createRhododendronCanopyMaterial()), 'rhododendron:canopy+dither');
-    expectKey(track(createRhododendronCanopyMaterial('mid')), 'rhododendron:canopy:mid+dither');
-    expectKey(track(createRhododendronCanopyMaterial('low')), 'rhododendron:canopy:low+dither');
+    expectKey(track(createRhododendronCanopyMaterial()), 'rhododendron:canopy+dither+fat'); // Step 3b-2 花域 A2C 补偿追加（default 三档）
+    expectKey(track(createRhododendronCanopyMaterial('mid')), 'rhododendron:canopy:mid+dither+fat');
+    expectKey(track(createRhododendronCanopyMaterial('low')), 'rhododendron:canopy:low+dither+fat');
     expectKey(track(createRhododendronCanopyMaterial('high', 'foliage')), 'rhododendron:canopy:foliage+dither');
     expectKey(track(createRhododendronCanopyMaterial('mid', 'foliage')), 'rhododendron:canopy:mid:foliage+dither');
     expectKey(track(createRhododendronCanopyMaterial('low', 'foliage')), 'rhododendron:canopy:low:foliage+dither');
@@ -1363,5 +1367,89 @@ describe('TimeUniformService 兼容（冻结风相位——固定机位取证纪
     const scene = new THREE.Scene().add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), material));
     clock.apply(scene);
     expect(materialUniformsOf(material).uTime!.value).toBeCloseTo(0.5, 10); // 静止在冻结帧
+  });
+});
+
+describe('T014.10R Step 3a→3b-2 花域 A2C fwidth 距离侵蚀补偿（a_symclamp 对称窗 + 窗宽钳 1——default canopy 第三层 hook 专属；gardenia Step 3a 首例的观花族铺开实施锁。红主导 albedo 对天空蓝谱结构性免疫——本资产无 warm 层）', () => {
+  /** a_symclamp / original 的 JS 镜像（与 gardenia 同式——static 推演锚） */
+  const sstepT = (a: number, b: number, x: number): number => {
+    const t = clamp((x - a) / (b - a || 1e-12), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const symClampJS = (alpha: number, w: number): number => sstepT(0.5 - 0.5 * Math.min(w, 1), 0.5 + 0.5 * Math.min(w, 1), alpha);
+  const originalJS = (alpha: number, w: number): number => sstepT(0.5, 0.5 + w, alpha);
+
+  it('注入在位 + 域限定：default 三档 fragmentShader 含补偿块（fwidth 捕获 + min(w,1) 钳 + mix 域路由 + 对称窗分支 + 叶域原式分支 + 双 discard 分支）；default 无 alphatest_fragment 原句（include 行已被补偿块替换）；foliage/bark/深度零补偿块（rhoFw absence）且原句恰一次', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createRhododendronCanopyMaterial(level)), THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).toContain('float rhoFwRaw = fwidth(diffuseColor.a);');
+      expect(frag).toContain('float rhoFwAA = min(rhoFwRaw, 1.0);'); // 窗宽钳 1（AA 带屏宽 ≤1px 物理上界）
+      expect(frag).toContain('smoothstep(alphaTest - 0.5 * rhoFwAA, alphaTest + 0.5 * rhoFwAA, diffuseColor.a)'); // 花域对称窗
+      expect(frag).toContain('smoothstep(alphaTest, alphaTest + rhoFwRaw, diffuseColor.a)'); // 叶域：r0.186 原式逐位（w 未钳）
+      expect(frag).toContain('step(3.0, vUv.y)'); // 冻结 v 契约域路由（mix/step 非 if——quad 导数均匀控制流）
+      expect(frag).toContain('if (diffuseColor.a == 0.0) discard;'); // A2C 分支 discard 原语义
+      expect(frag).toContain('if (diffuseColor.a < alphaTest) discard;'); // 非 MSAA 硬阈回退分支原句
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(0); // include 行已被补偿块替换
+    }
+    for (const material of [
+      track(createRhododendronCanopyMaterial('high', 'foliage')),
+      track(createRhododendronCanopyMaterial('mid', 'foliage')),
+      track(createRhododendronCanopyMaterial('low', 'foliage')),
+      track(createRhododendronBarkMaterial()),
+    ]) {
+      const frag = assemble(material, THREE.ShaderLib.physical).fragmentShader;
+      expect(frag).not.toContain('rhoFw'); // 非花域材质零补偿块（叶卡 AA 零影响的结构性保证）
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1); // 原句保留
+    }
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const frag = assemble(track(createRhododendronCanopyDepthMaterial(level)), THREE.ShaderLib.depth).fragmentShader;
+      expect(frag).not.toContain('rhoFw'); // 深度链零补偿
+      expect(count(frag, '#include <alphatest_fragment>')).toBe(1);
+    }
+  });
+
+  it('hook 顺序：补偿块先于 fade dither discardBody（两门 AND——fade append-only 锚 include 行后，补偿替换该行后 discardBody 落位其后顶层）', () => {
+    const frag = assemble(track(createRhododendronCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    const compIdx = frag.indexOf('float rhoFwRaw = fwidth(diffuseColor.a);');
+    const fadeIdx = frag.indexOf('float tfdNoise =');
+    expect(compIdx).toBeGreaterThan(0);
+    expect(fadeIdx).toBeGreaterThan(compIdx);
+  });
+
+  it('键纪律：default 三档键以 +dither+fat 结尾（fade 键之上 3b-2 补偿追加——配方变即键变）；foliage 键不含 +fat；补偿注入点缺失即抛（alphatest include 摘除 → 「注入点缺失」）', () => {
+    for (const level of ['high', 'mid', 'low'] as const) {
+      const key = (track(createRhododendronCanopyMaterial(level)).customProgramCacheKey as () => string)();
+      expect(key.endsWith('+dither+fat')).toBe(true);
+    }
+    expect((track(createRhododendronCanopyMaterial('high', 'foliage')).customProgramCacheKey as () => string)()).not.toContain('+fat');
+    const material = track(createRhododendronCanopyMaterial());
+    const shader = {
+      vertexShader: THREE.ShaderLib.physical.vertexShader,
+      fragmentShader: THREE.ShaderLib.physical.fragmentShader.replace('#include <alphatest_fragment>', ''),
+      uniforms: {},
+    };
+    expect(() => material.onBeforeCompile(shader as unknown as WebGLProgramParametersWithUniforms, {} as unknown as THREE.WebGLRenderer)).toThrow('注入点缺失');
+  });
+
+  it('公式数值镜像（gardenia Step 3a static 推演锚同式）：平区 α=1 恒恢复 1.0（w 任意）/ 边缘 α=0.5 恰 0.5（AA 半覆盖语义）/ 近平区 α=0.95 w=1.6 ≈ 0.993 / AA 带 α=0.55 w=0.17 ≈ 0.89 / 外区 α=0.3 w=1.2 ≈ 0.216 vs original 0 + original 平区 α=1 w=1.6 ≈ 0.232（侵蚀对照）', () => {
+    for (const w of [0.17, 0.9, 1.2, 1.4, 1.6, 2.0]) {
+      expect(symClampJS(1.0, w)).toBeCloseTo(1.0, 12); // 平区恒满覆盖（远距恢复——M8/2m 判据核心）
+      expect(symClampJS(0.5, w)).toBeCloseTo(0.5, 12); // 边缘恒半覆盖（对称窗中心性质）
+    }
+    expect(symClampJS(0.95, 1.6)).toBeCloseTo(0.993, 2);
+    expect(symClampJS(0.55, 0.17)).toBeCloseTo(0.89, 2);
+    expect(symClampJS(0.3, 1.2)).toBeCloseTo(0.216, 2);
+    expect(originalJS(0.3, 1.2)).toBe(0);
+    expect(originalJS(1.0, 1.6)).toBeCloseTo(0.232, 2);
+  });
+
+  it('深度链同步核验（零改动面记录）：深度材质零 rhoFw（影 pass 走 #else 硬阈无 fwidth 平滑无侵蚀）+ 补偿后花域颜色链 AA 中心 = alphaTest 与影链硬阈中心 0.5 一致', () => {
+    const depth = track(createRhododendronCanopyDepthMaterial());
+    expect(depth.alphaTest).toBe(0.5);
+    const depthFrag = assemble(depth, THREE.ShaderLib.depth).fragmentShader;
+    expect(depthFrag).not.toContain('rhoFw');
+    expect(count(depthFrag, '#include <alphatest_fragment>')).toBe(1);
+    const frag = assemble(track(createRhododendronCanopyMaterial()), THREE.ShaderLib.physical).fragmentShader;
+    expect(frag).toContain('smoothstep(alphaTest - 0.5 * rhoFwAA, alphaTest + 0.5 * rhoFwAA, diffuseColor.a)');
   });
 });

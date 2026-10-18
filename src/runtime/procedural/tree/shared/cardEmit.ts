@@ -8,7 +8,8 @@
  *     「逐卡相位」契约），rand 宿主 = 同一 phase 值；
  *   - emitCardSpatial（灌木族 6 文件：5 文件同构 + euonymus 以 uPhase=false 消费）：
  *     u = 卡内横向空间坐标（U_SPATIAL_LAYOUT [0,1,1,0,1,0]——osmanthus 修复轮冻结
- *     契约）或逐卡相位（uPhase=true 的花卡），rand 宿主 = cardRand；
+ *     契约）或逐卡相位（uPhase=true 的花卡；观花五资产 T014.10R Step 2→3b-2 起换为
+ *     卡心横向锚 s_c——见 emitCardSpatial 文档注释），rand 宿主 = cardRand；
  *   - emitShellCard（内联顶点族 14 文件）：bend = hw 家族公式（根 0.12·hw / 尖
  *     0.52+0.44·hw）；ratio/v 域参数化吸收 6 个宽度比常量变体与 cedrus 双帧域
  *     [2,3]（7 文件 ratio=1、v∈[0,1] 原样）；
@@ -91,8 +92,18 @@ export const U_SPATIAL_LAYOUT = [0, 1, 1, 0, 1, 0] as const;
 /**
  * 单卡发射（灌木族空间卡，6 顶点 2 tri 四边形；根边 → 尖边）。uv 契约：uPhase=false
  * （叶卡）→ u = 卡内横向空间坐标（U_SPATIAL_LAYOUT——材质 SDF 横向包络 |u−0.5|
- * 直接消费零重建）；uPhase=true（花卡）→ u = 逐卡相位 cardRand；v = vBase → vTip
+ * 直接消费零重建）；uPhase=true（花卡）→ u = cardRand；v = vBase → vTip
  * （调用方传域常量）；aLeafRand = cardRand（逐卡相位/变奏宿主）；aBend 同家族公式。
+ *
+ * **uPhase=true 的 cardRand 语义演化记档（T014.10R Step 2 gardenia 首例 →
+ * Step 3b-2 观花族铺开完成：rosa/rhododendron/hibiscus/camellia 四资产同判换源）**：
+ * cardRand 原为 [0,1) 逐卡随机相位（花木族花卡契约）；观花五资产（gardenia/rosa/
+ * rhododendron/hibiscus/camellia）花卡换源为**卡心横向锚 s_c = dot(placement.pos,
+ * placement.w) / 花卡宽域中值**（signed 实数——SDF 朵位锚定卡 uv 中心，与材质
+ * fSpread 重建轴逐位同向〔Step 3b-2 右手基〕）。
+ * aLeafRand 与 uv.u 仍同值双消费（变奏 hash 源 + 风颤相位宿主均 hash 式安全）；
+ * 深度材质花卡域 rand 守卫取 abs 判零（皮组 ≡0 双守卫语义保持）。emitCard 本体
+ * 与本函数零改动——语义升级只在调用侧传参。
  */
 export function emitCardSpatial(
   pos: number[],

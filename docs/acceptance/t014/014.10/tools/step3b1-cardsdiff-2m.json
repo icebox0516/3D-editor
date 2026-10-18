@@ -1,0 +1,97 @@
+{
+ "frame": "1920x1080",
+ "diffPixels": 2505,
+ "bboxY": {
+  "minY": 189,
+  "maxY": 650
+ },
+ "split": {
+  "warmWhite": {
+   "px": 183,
+   "pct": 7.3,
+   "meanRgb": [
+    243.3,
+    230.7,
+    199.1
+   ]
+  },
+  "coolWhite": {
+   "px": 511,
+   "pct": 20.4
+  },
+  "green": {
+   "px": 812,
+   "pct": 32.4
+  },
+  "other": {
+   "px": 999,
+   "pct": 39.9
+  }
+ },
+ "bandProfile": [
+  {
+   "rows": "180-239",
+   "diff": 405,
+   "warm": 6,
+   "cool": 57,
+   "green": 122,
+   "other": 220
+  },
+  {
+   "rows": "240-299",
+   "diff": 1160,
+   "warm": 161,
+   "cool": 108,
+   "green": 273,
+   "other": 618
+  },
+  {
+   "rows": "300-359",
+   "diff": 394,
+   "warm": 16,
+   "cool": 91,
+   "green": 201,
+   "other": 86
+  },
+  {
+   "rows": "360-419",
+   "diff": 141,
+   "warm": 0,
+   "cool": 71,
+   "green": 67,
+   "other": 3
+  },
+  {
+   "rows": "420-479",
+   "diff": 90,
+   "warm": 0,
+   "cool": 62,
+   "green": 23,
+   "other": 5
+  },
+  {
+   "rows": "480-539",
+   "diff": 174,
+   "warm": 0,
+   "cool": 96,
+   "green": 66,
+   "other": 12
+  },
+  {
+   "rows": "540-599",
+   "diff": 86,
+   "warm": 0,
+   "cool": 17,
+   "green": 42,
+   "other": 27
+  },
+  {
+   "rows": "600-659",
+   "diff": 55,
+   "warm": 0,
+   "cool": 9,
+   "green": 18,
+   "other": 28
+  }
+ ]
+}

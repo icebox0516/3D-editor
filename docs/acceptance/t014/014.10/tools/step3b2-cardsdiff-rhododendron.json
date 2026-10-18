@@ -1,0 +1,94 @@
+{
+ "label": "rhododendron",
+ "frame": "1920x1080",
+ "diffPixels": 821,
+ "bboxY": {
+  "minY": 353,
+  "maxY": 473
+ },
+ "split": {
+  "warmWhite": {
+   "px": 2,
+   "pct": 0.2,
+   "meanRgb": [
+    192,
+    182,
+    193
+   ],
+   "spanY": [
+    375,
+    381
+   ]
+  },
+  "red": {
+   "px": 250,
+   "pct": 30.5,
+   "meanRgb": [
+    180.4,
+    102.6,
+    116
+   ],
+   "spanY": [
+    354,
+    395
+   ]
+  },
+  "purple": {
+   "px": 36,
+   "pct": 4.4,
+   "meanRgb": [
+    188.4,
+    163.9,
+    187.3
+   ],
+   "spanY": [
+    355,
+    381
+   ]
+  },
+  "coolWhite": {
+   "px": 398,
+   "pct": 48.5
+  },
+  "green": {
+   "px": 93,
+   "pct": 11.3
+  },
+  "other": {
+   "px": 42,
+   "pct": 5.1
+  }
+ },
+ "bandProfile": [
+  {
+   "rows": "300-359",
+   "diff": 70,
+   "warm": 0,
+   "red": 21,
+   "purple": 3,
+   "cool": 28,
+   "green": 14,
+   "other": 4
+  },
+  {
+   "rows": "360-419",
+   "diff": 501,
+   "warm": 2,
+   "red": 229,
+   "purple": 33,
+   "cool": 120,
+   "green": 79,
+   "other": 38
+  },
+  {
+   "rows": "420-479",
+   "diff": 250,
+   "warm": 0,
+   "red": 0,
+   "purple": 0,
+   "cool": 250,
+   "green": 0,
+   "other": 0
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "tool": "step3b2 收口汇总（T014.10R Step 3b-2 续派遣——四资产横铺收口）",
+  "date": "2026-10-18",
+  "scope": "缺口 1-5 收口：三资产测试锚适配 + rosa warm 确认 + CPU 锚定验证 + 五资产复测 + 三门槛（src 铺开系前次会话完成，本轮零 src 代码逻辑变化——cardEmit.ts 仅注释升级）",
+  "srcRolloutAudit": {
+    "rosa": { "site": "单朵卡心锚定 ✓（ROS_FLOWER_SITE = vec4(s−s_c, (t−4.475)·ASP2, fract(s_c·4093.7), 1)）", "rightHandBase": "w 镜像 + l = axis×w ✓", "fat": "ROS_ALPHATEST_FLOWER_COMP +fat ✓", "warm": "ROS_FLOWER_WARM_ABSORB +warm ✓（缺口 2 结论：白端短波吸收层已铺——rosa 白稀端专属，default 三档 +dither+fat+warm）" },
+    "rhododendron": { "site": "锚定 ✓", "rightHandBase": "flowerFascicleOf w 镜像 + axis×w ✓", "fat": "RHO_ALPHATEST_FLOWER_COMP +fat ✓", "warm": "不铺（红主导 albedo 结构性免疫——src 注释记档 ✓）" },
+    "hibiscus": { "site": "锚定 ✓", "rightHandBase": "✓", "fat": "+fat ✓", "warm": "不铺（紫粉主导免疫）" },
+    "camellia": { "site": "锚定 ✓", "rightHandBase": "✓", "fat": "+fat ✓（014.8 红轴幽灵态机制面）", "warm": "不铺（红主导免疫）" },
+    "gardenia": "零改动（Step 2/3a/3b-1 完成态维持）"
+  },
+  "testAdaptation": {
+    "before": "14 failed（三资产 Materials——旧锚预期红：uv 契约 ASP/位点阵字面量/Site 结构/花色谱 JS 镜像/preset 与分档缓存键）+ 9 failed（三资产 Structure uv 三域 + aLeafRand + Lod Low 壳卡——u/aLeafRand signed 旧 [0,1) 断言）",
+    "materialsTests": {
+      "rhododendronMaterials": "56 passed（含新增 fat describe 5 it：注入在位+域限定/hook 顺序/键纪律/公式数值镜像/深度链核验；JS 镜像换卡心锚定展开 + fvar 双散列通道；谱统计双 hm 通道实测 红61.3/玫20.7/深红16.7/粉白1.26% 带内维持；上瓣斑纵向偏移换算等效卡宽单位修正）",
+      "hibiscusMaterials": "55 passed（含 fat describe 5 it；镜像 siteX/siteT 换 s_c/卡心 v）",
+      "camelliaMaterials": "56 passed（含 fat describe 5 it；谱统计实测 红42.1/玫35.8/粉19.6/白2.5% 带内维持）"
+    },
+    "structureLodTests": {
+      "pattern": "三资产同款（rosa 模板）：uv 三域 it 花卡 u = signed 锚 + 卡心投影逐位对账（uv.x === dot(卡心, normalize(cross(UP, 法线)))/W_MID，容差 1e-5）+ |s_c|>0.0001 深度 abs 守卫安全；aLeafRand 分域契约（花卡 signed (0.0001,20) / 其余 [0,1)）；Low 壳卡同款分域",
+      "winding": "三资产 Structure 新增右手基绕向 it（gardenia 模式——花卡两三角 winding·normal 恒 +1 回归锁 + 叶卡对照）",
+      "results": "rho/hib/cam Structure+Lod 各 37 passed"
+    }
+  },
+  "cpuAnchorVerification": {
+    "tool": "step3b2-anchor-verify.mjs（几何真值锚——Step 1 arb-siter.mjs 同法提取，判据换 Step 3b-2 锚定语义；产物 step3b2-anchor-{rosa,rhododendron,hibiscus,camellia}.json）",
+    "criteria": "每卡 1 朵（blobs=1）/ 朵心偏移 0（centerAlpha≥0.5 ∧ centroidOff≤0.05）/ 几何近方 [0.9,1.1]（cardRatio 主判据）/ 朵主体在窗（radPeak≤半幅+坡宽余量）",
+    "rosa": { "cards": 189, "oneBlob": "189/189", "centroidMax": 0.0025, "centerCovered": "189/189", "geoAspect": "189/189 in [0.9,1.1]", "renderAspect": "189/189 in [0.8,1.3]", "majorInWindow": "189/189", "anchorErrMax": 6.98e-7, "cov05Mean": 0.4447, "CORE_PASS": true },
+    "rhododendron": { "cards": 212, "oneBlob": "212/212", "centroidMax": 0.0087, "centerCovered": "212/212", "geoAspect": "212/212", "renderAspect": "180/212 in [0.8,1.3]（出带 = 卡宽域 0.035–0.06 随机 ±26% 叠名义 ASP2 常量公差——src 记档口径，非锚定缺陷）", "majorInWindow": "211/212（卡 92 radPeak/halfT = 1.075——ratio 上端 + 宽域下限 + Rb 上限 + 峰瓣垂直最坏况，朵峰瓣出纵向半幅 7.5%、扣坡宽后实际裁切 ~1.5% 朵径）", "anchorErrMax": 9.86e-7, "cov05Mean": 0.3241, "CORE_PASS": "true 除单卡 92 窗内最坏况（边缘效应记档）" },
+    "hibiscus": { "cards": 197, "oneBlob": "197/197", "centroidMax": 0.0063, "centerCovered": "197/197", "geoAspect": "197/197", "renderAspect": "171/197（同上公差归因）", "majorInWindow": "197/197", "anchorErrMax": 9.51e-7, "cov05Mean": 0.3807, "CORE_PASS": true },
+    "camellia": { "cards": 103, "oneBlob": "103/103", "centroidMax": 0.0002, "centerCovered": "103/103", "geoAspect": "103/103", "renderAspect": "91/103（同上公差归因）", "majorInWindow": "103/103", "anchorErrMax": 5.89e-7, "cov05Mean": 0.2932, "CORE_PASS": true },
+    "edgeClipSecondary": "瓣尖贴边卡（次级记档）：rosa 17 / rho 41 / hib 43 / cam 12（各 ≤24px/4096 = <0.6% 窗面；贴边卡 cov05 均 >0.38 健康带——非位点阵错位形态）"
+  },
+  "browserRecheck": {
+    "env": "同会话五资产（agent-browser CLI / day 预设固定灯光 / freezeTime）；金丝雀主视口 1292×712 ✓（step3b2-canary.json）；帧 step3b2-<sp>-default ∥ -foliage.png ×10（机位 = 各 Stage VIEW_DISTANCE 主判读位：gardenia 7m M8 / rosa 8m M8 / rhododendron 8m M8 / hibiscus 14m M14 / camellia 14m M14，az 35°/el 8°）；VLM 通道故障中——像素量化为准",
+    "cacheKeys": { "gardenia": "gardenia:canopy+dither+fat+warm", "rosa": "rosa:canopy+dither+fat+warm", "rhododendron": "rhododendron:canopy+dither+fat", "hibiscus": "hibiscus:canopy+dither+fat", "camellia": "camellia:canopy+dither+fat", "probeResidue": "零（petviz/magenta/rawalpha 全无）" },
+    "cardsdiff": {
+      "tool": "step3b2-cardsdiff.mjs（arb-cards-diff 多资产色轴扩展：warmWhite/red/purple 三花轴支 + 60px 行带 + 垂直跨度聚类）",
+      "gardenia_7m": { "diff": 557, "warmWhite": 18, "red_蕾黄端": 18, "vs_3b1_M8": "33→36px 同量级——花轴信号不劣化（Step 2 已修资产稳定维持）" },
+      "rosa_8m": { "diff": 1012, "red": "338px mean(185,116,133)——红主读向成主导差分（33.4%）", "purple": "167px mean(170,131,164)——紫端支在位（16.5%）", "verdict": "花轴恢复（505px 合计；红+紫双支与『月月红』红主谱一致）" },
+      "rhododendron_8m": { "diff": 821, "red": "250px mean(180,103,116)（30.5%）", "purple": "36px", "verdict": "鲜红主读向恢复（映山红轴）" },
+      "hibiscus_14m": { "diff": 751, "purple": "83px mean(169,142,192)（11.1%）", "warmWhite": 11, "verdict": "淡紫粉轴恢复（M14 淡色花读数弱于红主资产——与 014.5 验收量级谱一致）" },
+      "camellia_14m": { "diff": 289, "red": "69px mean(187.5,115.8,129) spanY[354,398] ⊂ 植株带 bboxY[353,463]（23.9%）", "purple": "49px spanY[353,408]", "verdict": "红轴重拉成功——从幽灵态（014.10 README：花域 99% 天空族色 + 仅 138 红象素散布）恢复为真实红像素成片：红+紫 118px 全部限于花卡投影带内空间聚类（行带 353-408 = 植株冠面上段），与 014.8 历史『红轴 16k px 地面贴面伪影』（全帧散布、帧位相同即地面/园路非 canopy）双重对照成立——真花像素判据满足" }
+    },
+    "consoleErrors": "step3b2-console-dump.txt + step3b2-errors-dump.txt 均 0 字节（五资产 default/foliage 转台 GLSL 冒烟全覆盖）"
+  },
+  "gates": {
+    "npmTest": "两轮全量：7533/7535 + 7534/7535 passed——唯一失败均为重负载枚举测试 120s 超时（轮 1 camelliaProbeDist 预算横扫 / 轮 2 assetTaxonomy 实测落带+程序键全局唯一；失败集合漂移 + 全 timeout 类 = 负载敏感特征）；单跑复核 camelliaProbeDist 1.6s 4/4 全绿、assetTaxonomy 29.4s 5/5 全绿——按「重量级测试超时负载敏感先例」处置，无断言红",
+    "checkLayers": "OK（892 文件分层 DAG + three 白名单全过）",
+    "typecheck": "OK（tsc --noEmit 零错误）"
+  },
+  "leftovers": [
+    "卡宽域随机（0.035–0.06 档资产）叠名义 ASP2 常量的渲染公差：出参考带 [0.8,1.3] 卡 12–41 张/资产（瓣尖贴边 <0.6% 窗面 + rho 单卡 92 朵峰瓣出纵向半幅 7.5% 最坏况）——几何公差边界效应记档，非锚定缺陷；归族门可选跟进（卡宽域收窄或 ASP2 按卡实测宽参数化均为几何侧变更，超出本步授权）",
+    "cardEmit.ts uPhase 语义演化注释已升族级记档（Step 2 首例 → 3b-2 五资产铺开完成）——本轮唯一 src 变化（注释级，零逻辑）"
+  ]
+}

@@ -50,18 +50,23 @@
  *     枝顶单生朵级花卡〔朵级时相零承诺——裁定 2〕）；'foliage' → 无花绿叶态
  *     （**叶域 only 配方——花域分支不编译 = 材质键控兜底**；叶色两卡同源——
  *     叶域 GLSL 与 default 逐字同源，测试锁）。
- *   - **卡 uv 契约（冻结——两卡种分立双契约，3a 落地契约逐位一致）**：
+ *   - **卡 uv 契约（Step 2 契约 + T014.10R Step 2 花卡 u 域语义升级——两卡种
+ *     分立双契约，3a 落地契约逐位一致）**：
  *     v∈[0.0, 2.97] = **对列革质叶卡**（**u = 卡内横向空间坐标 [0,1]——族级
  *     契约〔014.1 修复轮〕；s = u − 0.5 卡心居中，对生 ±s 镜像语义直接承载；
  *     v 采原始域坐标——对列周期场平移不变，卡内任意 v 基位统计等价**；逐对/
  *     逐卡 hash 源 = aLeafRand〔3a emitCardSpatial uPhase=false——六顶点
- *     U_SPATIAL_LAYOUT〕）；v∈[3.0, 5.95] = **枝顶单生朵级花卡**（**u = 逐卡
- *     相位——花木族花卡契约**〔与 aLeafRand 同值双消费——3a emitCardSpatial
- *     uPhase=true〕；横向重建走**方案 A 平移不变**〔011.6〕：s = dot(风前
- *     position, normalize(cross(UP, 卡法线)))/花卡宽域中值——3a 外向仰面卡
- *     法线恒与 UP 非共线〔仰角 +30°–+55°〕，前提结构性成立）；v ≥ 6.0 = 皮组
- *     实心（域 + rand 双守卫）。[2.97,3.0) ∪ [5.95,6.0) = 安全隔离带（几何
- *     不产出）。
+ *     U_SPATIAL_LAYOUT〕）；v∈[3.0, 5.95] = **枝顶单生朵级花卡**（**u = 卡心
+ *     横向锚 s_c——T014.10R Step 2 语义升级〔花木族花卡 u「逐卡相位」的
+ *     gardenia 首例演化，观花族横向铺开归 Step 3〕**：s_c = dot(卡心, 右手基
+ *     宽轴)/GARDENIA_FLOWER_CARD_W_MID〔3a emitCardSpatial uPhase=true 六顶点
+ *     同值，与 aLeafRand 同值双消费——signed 实数〕；横向重建 s = dot(风前
+ *     position, normalize(cross(UP, 卡法线)))/花卡宽域中值〔方案 A 保留〕——
+ *     3a 外向仰面卡法线恒与 UP 非共线〔仰角 +30°–+55°〕且几何 placement.w
+ *     与重建轴逐位同向〔Step 1 仲裁 dot=+1 ×14/14〕⇒ **卡心处 s = s_c 精确，
+ *     SDF 朵位锚定卡 uv 中心〔单朵卡心锚定——平移不变位点阵折叠废止〕**）；
+ *     v ≥ 6.0 = 皮组实心（域 + rand abs 判零双守卫——花卡 rand = s_c signed）。
+ *     [2.97,3.0) ∪ [5.95,6.0) = 安全隔离带（几何不产出）。
  *   - **GARDENIA_FLOWER_CARD_W_MID（冻结名——几何单源 import 再导出）**：
  *     3a gardeniaGeometry 派生 (FLOWER_CARD_W_MIN 0.05 + 上界 0.08)/2 =
  *     **0.065**（真花径工程主域 5–8cm〔NC State 2–3 in 直句 + 构件展开推导
@@ -137,18 +142,20 @@
  *   色相，vs 山茶「中脉黄绿」tint absence）+ 对列轴带小枝绿细位。
  *
  * 【朵级高脚碟花卡 SDF——花型谱系第六式（salverform 高脚碟 + convolute 旋转
- *   6 裂；限定文件内最小扩展）】结构 = **朵位点阵 + 高脚碟 6 裂旋转平展场**
- *   两层平移不变 SDF（花路径纯 ALU 零噪声零 atan——convolute 扭转经 φ(r)
- *   旋转合成非极坐标）：
- *   ① 横向重建 gardFSpread（方案 A）：s = dot(风前 position, 卡水平轴)/
+ *   6 裂；限定文件内最小扩展）】结构 = **朵位卡心锚定 + 高脚碟 6 裂旋转平展场**
+ *   两层 SDF（花路径纯 ALU 零噪声零 atan——convolute 扭转经 φ(r)
+ *   旋转合成非极坐标；**T014.10R Step 2：位心锚定卡 uv 中心——平移不变位点阵
+ *   废止**）：
+ *   ① 横向重建 gardFSpread（方案 A 保留）：s = dot(风前 position, 卡水平轴)/
  *      0.065（归一分母单源 = GARDENIA_FLOWER_CARD_W_MID）。表面/深度两材质
  *      同名同值。
- *   ② 朵位点阵（rosa/hibiscus/rhododendron/camellia 点阵复制 + 参数域去
- *      相关）：行距 0.90–0.96 + 行内点距 0.93–1.01 + 行错位逐行 hash → 1×1
- *      卡窗期望 ≈1 朵（朵级真比例 1 卡 = 1 朵约束——朵人恒 1 归 3a 挂点路由
- *      〔顶位簇末 1 位零 rng〕）；**98% 点有花**（**株级疏布归 3a 人口层**
- *      〔入门 L4 顶位簇 × q≥0.72 外冠壳路由门——疏布主承载在人口不在卡级
- *      缺席〕，卡级缺席 2% 微差 vs 先例 96% 记档差分）。
+ *   ② **朵位锚定（T014.10R Step 2：单朵卡心锚定——原「位点阵复制 + 参数域去
+ *      相关」废止）**：1 卡 = 1 朵（朵人恒 1 归 3a 挂点路由〔顶位簇末 1 位零
+ *      rng〕）⇒ 位心 = 卡 uv 中心——bx = s − s_c / by = (t − 4.475)·ASP2〔名义
+ *      1/2.95，逐卡 ±公差记档〕；变奏 hash 源 = fract(s_c·4093.7) 散列预处
+ *      理（signed 实数散列）；present 恒 1（株级疏布归 3a 人口层〔入门 L4 顶
+ *      位簇 × q≥0.72 外冠壳路由门〕——卡级缺席语义废止，与「1 卡 = 1 朵」
+ *      叙事对齐）。
  *   ③ **高脚碟 6 裂场 cos6θ 复数幂正确链 z→z²→z³→z⁶**（Re(z⁶) = Re((z³)²)
  *      ——禁 z⁵/z³ 错链；瓣数 6 = FRPS「顶部5至8裂，通常6裂，裂片广展」＝
  *      FOC "(5 or)6(-8)" 双志书 + fl1/fl2 六裂双问——重瓣白蟾域外记档归族门
@@ -192,6 +199,34 @@
  *      场/柱头点/萼尖随档去〔影 pass 同判〕；Low 花面壳卡同源消费——3a 花身份
  *      Low 保留判例第五例）。
  *
+ * 【白瓣蜡质短波吸收（T014.10R Step 3b-1——day 天空 IBL 蓝谱的白花资产材质
+ *   面暖白恢复；default canopy 专属第四层 hook）】**物理叙事**：真实白花花瓣
+ *   的蜡质角质层与皮下细胞组织对短波（蓝紫端）的散射吸收强于长波——白花
+ *   照片呈暖白的物理基础（**资产材质语义非调色作弊**：waxy 花被片蓝端表观
+ *   反照偏低是栀子白花摄影共识读向）。**工程触发**（Step 2/3a 证据链）：day
+ *   预设天空 IBL 间接漫射蓝谱与直射近等强（花域 directDiffuse.r 0.67 vs
+ *   indirectDiffuse.g 0.74，n=23,802）——白 albedo (0.92,0.90,0.82) 对环境谱
+ *   全谱吸收而叶绿 albedo 掩盖同问题，gardenia 白花首例暴露；18cm 瓣内纯区
+ *   b−r +38.4 ≈ 天空族色 +41（白花与天空几乎同谱仅亮度差——远读混辨；主代理
+ *   裁定 day 预设不动〔全局基线，记档上卷〕，走资产材质面修复）。**实施**：
+ *   间接漫射消费点（`<lights_fragment_end>` 行后 append——reflectedLight.
+ *   indirectDiffuse 在 main 作用域完整就绪的最小侵入点）花域白端罩 gardFWarmM
+ *   上短波吸收/暖白环境响应 ramp **vec3(1.8, 0.7, 0.16)**（r 暖白补偿——间接
+ *   r 份额小，×1.8 在总输出 ≈ r +8% 档；g 温和衰减 / b 强衰减——蜡质短波吸收
+ *   随频率单调的物理序；**镜面同罩**〔indirectSpecular 同式——蜡面天空镜反
+ *   不读冷蓝〕）。**幅度依据**（Step 3b-1 会话两轮实测：①arb-envoff 对帧旧
+ *   读数受修复轮 3 透空混入污染；②本会话同位像素 envon/envoff 干净分解——
+ *   18cm 卡 2 亮瓣直射基 (150,149,145)〔中性微暖，暖白基础不在直射侧〕、
+ *   吸收前间接 linear ≈ (0.13, 0.35, 1.14)〔**天空 b 分量 4× 直射**——简报
+ *   幅度带 b×0.65–0.75 与首轮 (1.24,0.78,0.40) 均远不足以收敛，花瓣亮度本身
+ *   由蓝谱环境承载，暖白化必须同时补 r/g〕）：ramp 落 18cm 亮瓣 ≈ (194,194,
+ *   181)——r−b +13〔白锚 r−b +12 方向带命中〕/ mean 190 白轴窗内）。**域限定**：
+ *   白端罩 = 开朵瓣面 (1−bud)(1−cyx)(1−sti) + 蕾盘白芯（rdl < 0.12 内盘）
+ *   ——萼绿谷角带/黄柱头盘/蕾盘萼绿外环各色锚不经此路；叶域（v<3）与
+ *   foliage/bark/深度材质零涉（纯色路——深度链零改动，影 pass 不吃色账）。
+ *   直射两项零触碰。缓存键 '+warm' 追加（default 三档 → +dither+fat+warm
+ *   ——见 GARD_FLOWER_WARM_ABSORB 块注）。
+ *
  * 【皮语言不立号第十例维持（裁定 6）——枝龄 v 域门控第十式·绿嫩端档】
  *   - **枝龄 v 域门控两段色分置（euonymus 首例法第十消费者）**：v∈[6.0,6.5)
  *     老灰-灰白 ↔ v∈[6.5,6.97] 嫩绿，smoothstep(6.42, 6.58) 中带过渡；3a
@@ -234,7 +269,7 @@
  *
  * 【分档记档（3+1 工厂；canopy 键维度 = level × preset = 6 键，bark/depth =
  *   level 各 3 键——全 12 键互异）】
- *   - canopy default：花域 High = 朵级高脚碟 6 裂场（位点阵 + cos6θ 正确链
+ *   - canopy default：花域 High = 朵级高脚碟 6 裂场（卡心锚定 + cos6θ 正确链
  *     + convolute 扭转 + 合瓣管基深谷 0.10–0.14 + 狭长倒卵瓣 + 黄柱头盘 +
  *     长绿萼谷角尖 + 转色时序场 + 纺锤白蕾 + 蜡质质感）/ Mid/Low 花域
  *     SIMPLE（盘级 + 蕾盘 + 谱位统计）；叶域三档同体 SDF（全缘零齿 ⇒ 无
@@ -249,14 +284,15 @@
  *     实心守卫（aLeafRand ≡ 0 → step(0.0001) mix + v≥6.0 域守卫双保险
  *     ——platanus 恒等 attribute 先例）；不随 preset 分叉。
  *   - customProgramCacheKey：'gardenia:canopy'[:level][:preset] /
- *     'gardenia:bark'[:level] / 'gardenia:canopy-depth'[:level]（canopy
- *     6 键 × '+dither' 后缀 + bark 3 键 +dither + depth 3 键裸 = 12 键全异；
- *     gardenia 前缀不与先例混缓存）。
+ *     'gardenia:bark'[:level] / 'gardenia:canopy-depth'[:level]（canopy default
+ *     三档 × '+dither+fat+warm'〔fade + 3a 补偿 + 3b-1 短波吸收三层追加〕/
+ *     canopy foliage 三键 × '+dither' + bark 3 键 +dither + depth 3 键裸 =
+ *     12 键全异；gardenia 前缀不与先例混缓存）。
  *
  * 【成本记账（10 万实例每像素纪律，hash21=1× / vnoise=3× 口径）】
  *   - canopy High default 片元（域互斥取最重）：叶路径 = 1× vnoise（叶团）3×
  *     + 对列 SDF（lattice + 包络 pow×2 + |s| 镜像 ≈ 3×）+ 色合成（变奏/侧脉/
- *     两面差/透射 ≈ 2×）≈ **8×**；花路径 = 朵位点阵 ≈ 1.5× + 高脚碟 6 裂场
+ *     两面差/透射 ≈ 2×）≈ **8×**；花路径 = 朵位锚定 ≈ 1× + 高脚碟 6 裂场
  *     （z²/z³ 复乘 + twist sincos + pow×2 + 萼/蕾 ALU ≈ 2.5×）+ 色合成
  *     （转色场 + 柱头 + 萼绿 + 蜡质 ≈ 2×）≈ **6×** → 取 **8×**（叶路径）；
  *     Mid ≈ 4.5× / Low ≈ 3×；
@@ -314,7 +350,8 @@
  *   ② 三域 v 域表：3a LEAF_UV_V 0.0→2.97 / FLOWER_UV_V 3.0→5.95 / 皮
  *      6.0+ageNorm·0.97 ✓ 与 Step 2 契约逐位一致；
  *   ③ 卡种 u 语义：对列叶 emitCardSpatial uPhase=false（横向空间坐标）/
- *      花卡 uPhase=true（逐卡相位）+ aLeafRand = cardRand 同值双消费 ✓；
+ *      花卡 uPhase=true（**T014.10R Step 2 后 = 卡心横向锚 s_c**——原逐卡相
+ *      位语义废止）+ aLeafRand = cardRand 同值双消费 ✓；
  *   ④ 花卡外向仰面（+30°–+55° 仰角）——方案 A cross(UP, 法线) 非共线前提
  *      结构性成立 ✓；
  *   ⑤ 皮组 aBend/aLeafRand 恒 0 ✓（3a emitCardSpatial 皮路不写 rand——
@@ -373,8 +410,19 @@ const fmt = (x: number): string => {
  */
 export { GARDENIA_FLOWER_CARD_W_MID };
 
-/** 花卡各向同性比（t 域单位→s 卡宽单位折算）：卡长/卡宽 = 1/0.85（家族花卡冻结比——cerasifera/persica/yedoensis/mume/hibiscus/rosa/rhododendron/camellia 一致） */
-const GARD_FLOWER_ASP = 1 / 0.85;
+/** 花卡 v 域卡心（T014.10R Step 2 单朵卡心锚定）：(3.0 + 5.95) / 2 = 4.475——朵位
+ *  锚定卡 uv 中心的纵向锚（**v 域 [3.0,5.95] 数值不动**——域路由判定 v ≥ 3 依赖，
+ *  族冻结契约） */
+const GARD_FLOWER_V_CENTER = (3.0 + 5.95) / 2;
+
+/** 花卡纵向折算 ASP2（v 单位 → 卡宽单位）：名义 1/2.95 ≈ 0.33898（v 跨度 2.95 ↔
+ *  名义卡长 1×W_MID——几何 width 0.05–0.08 × ratio 0.9–1.1 逐卡变化 ⇒ 名义外各向
+ *  异性公差 |L/W_MID − 1| 极端 ~±30%〔slot-0 实测带 ~[0.82, 1.29]——T014.10R
+ *  Step 2 CPU 复算记档〕；不引入每卡 attribute——名义常量 + 公差记档口径。旧
+ *  位点阵 ASP = 1/0.85 折算隐含 1 v ≈ 0.85 卡宽 vs 实测 1 v ≈ 0.34 卡宽——错配
+ *  ~3.4× 即 Step 1 仲裁确证的 squeeze 根因〔旧 GARD_FLOWER_ASP 常量随位点阵
+ *  废止移除——对列叶卡 GARD_CARD_ASP = 1/0.85 消费不变〕） */
+const GARD_FLOWER_V_TO_S = 1 / 2.95;
 
 /** 对列叶卡各向同性比（t 单位→卡内横向单位折算）：卡长/卡宽 = 1/0.85（对列卡
  *  家族冻结比——euonymus 首例 + viburnum 第二例沿用，本例第三消费者；卡物理
@@ -527,41 +575,42 @@ float gardLeafAlpha(vec2 gardUv, float gardR, out float gardLw, out float gardLv
 // ── 枝顶单生朵级花卡 SDF（表面材质与深度材质共用——单一来源，禁复制粘贴）────────────
 
 /**
- * 花卡结构核心（方案 A 平移不变——rosa/hibiscus/rhododendron/camellia 点阵
- * 复制源 + 参数域去相关）：gardFSpread = 横向坐标重建（**朵级离散卡周期前提
- * 成立**：花图案以卡心为周期单元——位点阵任取最近点自然折叠任意 s）；**零
- * facVnoise**（inline sin-hash ALU——深度同源红线）。v 采原始域坐标（平移
- * 不变场——卡内任意 v 窗口统计等价，对 3a 卡 v 基位稳健）。**98% 点有花**
- * （株级疏布归 3a 人口层〔q≥0.72 外冠壳路由门〕——卡级缺席 2% 微差记档）。
+ * 花卡结构核心（**T014.10R Step 2：单朵卡心锚定**——原「方案 A 平移不变位点阵」
+ * 废止。Step 1 仲裁确证：花几何发射单朵近方卡〔ratio 0.9–1.1〕而位点阵从叶卡族
+ * 「每卡多结构」语义冻结继承——ASP=1/0.85 折算隐含 1 v ≈ 0.85 卡宽 vs 实测
+ * 1 v ≈ 0.34 卡宽错配 ~3.4× ⇒ 朵被纵向压扁成横带 + 每卡 ~3.1 位点 vs「1 卡 =
+ * 1 朵」设计叙事）：gardFSpread = 横向坐标重建保留（s 仍为位心绝对坐标——表面/
+ * 深度两材质同名同值）；**gardFSite = 朵位锚定卡 uv 中心**——bx = s − s_c（卡内
+ * 横向坐标；s_c = uv.x 卡心横向锚，几何侧 placement.w 与重建轴逐位同向 ⇒ 卡心处
+ * s = s_c 精确）、by = (t − 4.475)·ASP2（名义折算 1/2.95）、变奏 hash 源 = 散列
+ * 预处理 fract(s_c·4093.7)（s_c 为 |值| ~5 的 signed 实数——直入 fract(s_c·k)
+ * 小系数链分布质量不足；乘大系数散列后进族内 fract(hm·k) 链，且乘法散列
+ * CPU/GPU 逐位一致无 sin 大参数差）、present 恒 1（**株级疏布归 3a 人口层**
+ * 〔q≥0.72 外冠壳路由门——疏布主承载在人口不在卡级缺席〕；卡级 2% 缺席语义
+ * 废止：几何每卡一朵已保证，卡级缺席 = 空卡与「1 卡 = 1 朵（朵人恒 1）」叙事
+ * 冲突——T014.10R Step 2 裁定记档）。**零 facVnoise**（inline ALU——深度同源
+ * 红线）。v 采原始域坐标（v 域 [3.0,5.95] 数值不动——族冻结契约）。
  */
 const GARD_FLOWER_SITE = /* glsl */ `
-// 横向坐标重建（方案 A）：花卡 uv.u = 逐卡相位（序内同值，非空间坐标——花木族花卡契约；与 aLeafRand 同值双消费——3a emitCardSpatial uPhase=true），
+// 横向坐标重建（方案 A 保留）：花卡 uv.u = 卡心横向锚 s_c（T014.10R Step 2 语义升级——原逐卡相位废止；signed 实数，与 aLeafRand 同值双消费），
 // 取绝对横向量 s = dot(风前位置, 卡水平轴)/花卡宽域中值（卡水平轴 = normalize(cross(UP, 卡法线))
-// ——3a 外向仰面卡〔仰角 +30°–+55°〕法线恒与 UP 非共线，前提结构性成立；±号对 |s| 结构无关；归一分母单源 = GARDENIA_FLOWER_CARD_W_MID）。
-// 表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
+// ——3a 外向仰面卡〔仰角 +30°–+55°〕法线恒与 UP 非共线，前提结构性成立；几何 placement.w 与本轴逐位同向〔Step 1 仲裁 dot=+1 ×14/14〕；
+// 归一分母单源 = GARDENIA_FLOWER_CARD_W_MID）。表面/深度两材质同名同值（vTreePos = 风前 position / vCardNrm = 原始 normal attribute）。
 float gardFSpread(vec3 gardFWPos, vec3 gardFWNrm) {
   return dot(gardFWPos, normalize(cross(vec3(0.0, 1.0, 0.0), gardFWNrm))) / ${fmt(GARDENIA_FLOWER_CARD_W_MID)};
 }
-// 朵位点阵（朵级真比例 1 卡 = 1 朵约束——朵人恒 1 归 3a 挂点路由〔顶位簇末 1 位零 rng〕）：行距 0.90–0.96 + 行内点距 0.93–1.01 + 行错位逐行 hash → 1×1 卡窗期望 ≈1 朵；
-// 98% 点有花（株级疏布归 3a 人口层——卡级缺席 2% 微差 vs 先例 96% 记档差分）。
+// 朵位锚定（T014.10R Step 2 单朵卡心锚定——平移不变位点阵折叠废止）：1 卡 = 1 朵（朵人恒 1 归 3a 挂点路由〔顶位簇末 1 位零 rng〕）⇒ 位心 = 卡 uv 中心；
+// bx = s − s_c（卡内横向坐标）/ by = (t − 4.475)·ASP2（卡心纵向锚 + 名义折算 1/2.95）/ hash 源 = fract(s_c·4093.7) 散列预处理 / present 恒 1（株级疏布归 3a 人口层——卡级缺席语义废止）。
 vec4 gardFSite(float gardFS, float gardFT, float gardFPh) {
-  float gardFSigT = 0.90 + 0.06 * fract(gardFPh * 7.3 + 0.41); // 行距（逐卡相位键控——卡间统计差异）
-  float gardFSigS = 0.93 + 0.08 * fract(gardFPh * 6.1 + 0.23); // 行内点距
-  float gardFKy = floor(gardFT / gardFSigT + 0.5);
-  float gardFRh = fract(sin(gardFKy * 293.3 + 37.9 + gardFPh * 7.3) * 43758.5453); // 逐行 hash（错位去相关）
-  float gardFTv = gardFT - gardFKy * gardFSigT; // 距最近点行有符号纵距
-  float gardFTc = (gardFS - gardFRh * gardFSigS) / gardFSigS;
-  float gardFKm = floor(gardFTc + 0.5);
-  float gardFL = (gardFTc - gardFKm) * gardFSigS; // 距最近点心有符号横距
-  float gardFHm = fract(sin((gardFKy * 7.0 + gardFKm) * 293.3 + 37.9 + gardFPh * 6.1) * 43758.5453); // 逐点 hash（u 相位通道——每卡花位差异）
-  float gardFPresent = step(0.02, fract(gardFHm * 7.3)); // 98% 点有花（株级疏布归 3a 人口层——卡级 2% 微差）
-  return vec4(gardFL, gardFTv * ${fmt(GARD_FLOWER_ASP)}, gardFHm, gardFPresent);
+  float gardFHm = fract(gardFPh * 4093.7); // 散列预处理（s_c signed 实数 → [0,1) 变奏 hash 源；乘法散列 CPU/GPU 逐位一致）
+  return vec4(gardFS - gardFPh, (gardFT - ${fmt(GARD_FLOWER_V_CENTER)}) * ${fmt(GARD_FLOWER_V_TO_S)}, gardFHm, 1.0);
 }
 `;
 
 /**
  * 花卡覆盖率（High 全形——**朵级高脚碟 6 裂旋转平展场直接驱动 alpha**）：
- * alpha = 蕾盘 ∪ 开朵 limb ∪ 萼谷角绿尖（位点阵单一来源 gardFSite）；
+ * alpha = 蕾盘 ∪ 开朵 limb ∪ 萼谷角绿尖（朵位锚定单一来源 gardFSite——卡心
+ * 锚定 bx/by）；
  * **6 裂场 cos6θ 复数幂正确链 z→z²→z³→z⁶**（Re(z⁶) = Re((z³)²)——禁
  * z⁵/z³ 错链）+ **convolute 径向扭转 φ(r)**（「裂片旋转排列」FOC 属句
  * convolute in bud 的开花残影——φ = 逐朵旋转 + 0.50·(r/Rb) 径向剪切，
@@ -579,7 +628,7 @@ const GARD_FLOWER_ALPHA = /* glsl */ `
 float gardFlowerAlpha(vec2 gardFUv, float gardFS, float gardFRand, out float gardFAge, out float gardFRdl, out float gardFTint, out float gardFBud, out float gardFCyx, out float gardFSti) {
   gardFAge = 0.0; gardFRdl = 0.5; gardFTint = 1.0; gardFBud = 0.0; gardFCyx = 0.0; gardFSti = 0.0; // 无条件覆写基线（X4000 口径——结构外哑值 = 中性）
   float gardFT = gardFUv.y; // 原始域坐标（平移不变场——卡内任意 v 窗口统计等价）
-  float gardFPh = gardFUv.x; // 逐卡相位（几何冻结契约——花木族花卡契约）
+  float gardFPh = gardFUv.x; // 卡心横向锚 s_c（T014.10R Step 2 语义升级——几何冻结契约；signed 实数）
   vec4 gardFSi = gardFSite(gardFS, gardFT, gardFPh);
   vec2 gardFBp = vec2(gardFSi.x, gardFSi.y); // 朵内坐标（各向同性折算）
   float gardFD = length(gardFBp); // 距点心
@@ -669,7 +718,7 @@ float gardDepthAlpha(vec2 gardUv, float gardRand) {
     gardD = mix(1.0, gardLeafAlpha(vec2(gardUv.x, gardUv.y), gardRand, gardDLw, gardDLv, gardDLh, gardDAx), step(0.0001, gardRand)); // 对列叶卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   } else if (gardUv.y < 6.0) {
     float gardDAge = 0.0; float gardDRdl = 0.5; float gardDTint = 1.0; float gardDBud = 0.0; float gardDCyx = 0.0; float gardDSti = 0.0; // 哑元 out 参（色通道哑元——影 pass 不吃瓣级账）
-    gardD = mix(1.0, gardFlowerAlpha(vec2(gardUv.x, gardUv.y), gardFSpread(vTreePos, vCardNrm), gardRand, gardDAge, gardDRdl, gardDTint, gardDBud, gardDCyx, gardDSti), step(0.0001, gardRand)); // 花卡裁切（SIMPLE 三档同体）
+    gardD = mix(1.0, gardFlowerAlpha(vec2(gardUv.x, gardUv.y), gardFSpread(vTreePos, vCardNrm), gardRand, gardDAge, gardDRdl, gardDTint, gardDBud, gardDCyx, gardDSti), step(0.0001, abs(gardRand))); // 花卡裁切（SIMPLE 三档同体；T014.10R Step 2：花卡 rand = 卡心横向锚 s_c 为 signed 实数——abs 判零保持皮组 ≡0 双守卫语义，负锚卡不误判实心）
   }
   return gardD;
 }
@@ -747,11 +796,12 @@ diffuseColor.rgb *= mix(vec3(0.86, 0.89, 0.92), vec3(1.0), float(gl_FrontFacing)
 
 /** 花域头（alpha 调用——方案 A 横向重建；High/Mid/Low 同体——档差在 gardFlowerAlpha 变体） */
 const GARD_FLOWER_HEAD = /* glsl */ `
-// gardenia:flower —— 枝顶单生朵级高脚碟花卡 SDF 裁切（方案 A 平移不变——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 逐卡相位·花木族花卡契约）
+// gardenia:flower —— 枝顶单生朵级高脚碟花卡 SDF 裁切（方案 A 横向重建 + 卡心锚定〔T014.10R Step 2〕——v∈[3.0,5.95] 花卡域，冻结 v 契约消费；u = 卡心横向锚 s_c）
 float gardFAge; float gardFRdl; float gardFTint; float gardFBud; float gardFCyx; float gardFSti;
 float gardFAlpha = gardFlowerAlpha(vUv, gardFSpread(vTreePos, vCardNrm), vLeafRand, gardFAge, gardFRdl, gardFTint, gardFBud, gardFCyx, gardFSti);
 diffuseColor.a = gardFAlpha;
 gardCardAlpha = gardFAlpha; // 跨 include 域变量（透光消费）
+gardFWarmM = (1.0 - gardFBud) * (1.0 - gardFCyx) * (1.0 - gardFSti) + gardFBud * (1.0 - smoothstep(0.12, 0.30, gardFRdl)); // 白端短波吸收罩（T014.10R Step 3b-1——跨 include 域变量）：开朵瓣面全量 + 蕾盘白芯（rdl<0.12 内盘，与蕾两层色同径向式）；萼绿谷角带/黄柱头盘/蕾盘萼绿外环各色锚不经此路；叶域不进本分支恒 0
 `;
 
 /** 花域色合成·High（**白主谱 → 转色 age 场 → 黄柱头盘 → 长绿萼谷角尖 → 纺锤
@@ -806,6 +856,87 @@ const GARD_TRANSLUCENCY_FOLIAGE = /* glsl */ `
 #endif
 `;
 
+// ── 花域 alphatest fwidth 距离侵蚀补偿（T014.10R Step 3a——default canopy 专属）────
+
+/**
+ * alphatest_fragment 花域补偿替换块（A2C 分支域限定改写）：three r0.186 原式
+ * `smoothstep(alphaTest, alphaTest + fwidth(α), α)` 的窗以 0.5 为下阈、随
+ * fwidth 上展——小花（M8/2m 花径 8–37px）时 2×2 quad 跨越整个 SDF 坡
+ * （坡宽 0.03 卡内单位 ≈ 0.4–1.1px）⇒ quad 级 w = fwidth(α) ≈ 1–2 ⇒ 窗
+ * 覆盖整个 α 值域，**瓣内平区 α=1 的输出覆盖率被压到 0.16–0.26**——
+ * α_out 作为 MSAA 覆盖率（GL_SAMPLE_ALPHA_TO_COVERAGE）resolve 后花色被
+ * 背景稀释 74–84% = 天空幽灵（Step 2 读数：2m 花位存活率 15.4%）。
+ *
+ * 补偿（**花域 vUv.y ≥ 3.0 域限定**——冻结 v 契约）：**对称窗 + 窗宽钳 1**
+ * `smoothstep(0.5−0.5·w', 0.5+0.5·w', α)`，w' = min(w, 1.0)——数学性质：
+ * ① 平区 α=1 ≥ 窗上端 0.5+0.5w'（w'≤1）⇒ 恒满覆盖（远距恢复）；② 边缘
+ * α=0.5 恒窗中心 ⇒ 恒半覆盖（AA 判定中心 = 硬阈中心 = 影 pass 中心——
+ * Color/Depth 裁切语义一致性反而改善，原版中心 0.5+w/2 与影 pass 0.5 偏移）；
+ * ③ AA 带屏宽 = 窗 α 宽/w = ≤1px（钳位只作用于 w>1 的远距亚像素花，AA 带
+ * 变窄不可辨）；近景 18cm w≈0.17 不触钳——花缘 1px AA 质量与原版同档
+ * （窗中心由 0.585 归 0.5 = 边界亚像素内移，不可辨）。**叶域
+ * （vUv.y < 3.0）保持 r0.186 原式逐位**（叶卡大、平区 quad 占比高，侵蚀
+ * 轻——域限定不伤叶卡 AA；族级铺开归 Step 3b）。fwidth 在顶层均匀控制流
+ * 求值（域路由用 mix/step 非 if——quad 导数语义安全，helper invocation
+ * 不被非均匀分支剔除）；`#else` 硬阈分支 = 原版逐位（非 MSAA 目标回退
+ * 语义不变——硬阈下平区 α=1 本就存活）。
+ *
+ * 注入方式：**applyTreeFadeDither 之后的第三层 hook 包装**（工厂第一层 →
+ * fade 第二层 → 补偿第三层）——fade 注入锚 `#include <alphatest_fragment>`
+ * 行 append-only（include 行保留），本层随后执行将该 include 行替换为本块
+ * （fade discardBody 自然落位本块之后顶层，两门 AND 语义保持；若补偿先行
+ * 替换则 fade 的 appendOnce 锚缺失即抛——顺序是结构性的）；块内 `#else`
+ * 硬阈分支与原 chunk 逐句一致（非 MSAA 目标回退语义不变）。**default 三档
+ * 专属**（foliage 花域分支不编译、vUv.y 恒 < 3.0——注入 = 恒选原式的死码
+ * + 无谓程序分叉，不注入；bark 无 alphaTest；深度材质走 `#else` 硬阈——
+ * WebGLShadowMap 不向 depth material 传播 alphaToCoverage，影 pass 无
+ * fwidth 平滑无侵蚀零改动，且补偿后花域颜色链 AA 中心 = alphaTest 与影
+ * 链硬阈中心一致〔原版中心 0.5+w/2 的偏移反而消除〕）。缓存键追加
+ * `+fat`（flower alphaTest——配方变即键变纪律）。
+ */
+const GARD_ALPHATEST_FLOWER_COMP = /* glsl */ `
+#ifdef USE_ALPHATEST
+  #ifdef ALPHA_TO_COVERAGE
+    float gardFwRaw = fwidth(diffuseColor.a);
+    float gardFwAA = min(gardFwRaw, 1.0); // 窗宽钳 1（AA 带屏宽 ≤1px 的物理上界——w>1 仅远距亚像素花）
+    diffuseColor.a = mix(
+      smoothstep(alphaTest, alphaTest + gardFwRaw, diffuseColor.a), // 叶域：r0.186 原式逐位（vUv.y < 3.0——叶卡 AA 零影响）
+      smoothstep(alphaTest - 0.5 * gardFwAA, alphaTest + 0.5 * gardFwAA, diffuseColor.a), // 花域：对称窗（vUv.y ≥ 3.0——平区恒满覆盖 + 边缘恒半覆盖）
+      step(3.0, vUv.y)); // 冻结 v 契约域路由（非 if——fwidth 顶层均匀控制流）
+    if (diffuseColor.a == 0.0) discard;
+  #else
+    if (diffuseColor.a < alphaTest) discard;
+  #endif
+#endif
+`;
+
+/** 花域补偿缓存键后缀（T014.10R Step 3a——program 内容变化即键变） */
+const GARD_ALPHATEST_COMP_KEY = '+fat';
+
+// ── 花域白端蜡质短波吸收（T014.10R Step 3b-1——default canopy 专属第四层 hook）────
+
+/**
+ * 白瓣短波吸收注入块（`<lights_fragment_end>` 行后 append——include 行保留）：
+ * 花域白端罩 gardFWarmM（GARD_FLOWER_HEAD 赋值——跨 include 域变量）上对
+ * reflectedLight.**indirectDiffuse（主账）+ indirectSpecular（镜面同罩——蜡面
+ * 天空镜反不读冷蓝）** 施短波吸收/暖白环境响应 ramp **vec3(1.8, 0.7, 0.16)**
+ * （r 暖白补偿 / g 温和衰减 / b 强衰减——短波吸收随频率单调的蜡质物理序；
+ * mix 平滑罩缘无接缝）。物理叙事 + 实测幅度依据 + 域限定见模块头【白瓣蜡质
+ * 短波吸收】节。**default 三档专属**（foliage 花域分支不编译 + gardFWarmM
+ * 声明不进 foliage 程序——注入 = 恒等死码，不注入；bark/深度纯色路零涉
+ * ——**深度链零改动**〔影 pass 不吃色账〕）。直射两项零触碰（day 白 2.4
+ * 直射实测中性微暖——暖白基础不在直射侧）。缓存键 '+warm'（default 三档 →
+ * +dither+fat+warm）。
+ */
+const GARD_FLOWER_WARM_ABSORB = /* glsl */ `
+// gardenia 白瓣蜡质短波吸收（T014.10R Step 3b-1）——花域白端罩 gardFWarmM 上间接光（漫射主账 + 镜面同罩）短波衰减（day 天空 IBL 蓝谱的资产材质面暖白恢复；叶域罩恒 0 零影响）
+reflectedLight.indirectDiffuse = mix(reflectedLight.indirectDiffuse, reflectedLight.indirectDiffuse * vec3(1.8, 0.7, 0.16), gardFWarmM);
+reflectedLight.indirectSpecular = mix(reflectedLight.indirectSpecular, reflectedLight.indirectSpecular * vec3(1.8, 0.7, 0.16), gardFWarmM);
+`;
+
+/** 白瓣短波吸收缓存键后缀（T014.10R Step 3b-1——program 内容变化即键变） */
+const GARD_WARM_ABSORB_KEY = '+warm';
+
 // ── 枝干（组 0）配方主体（<map_fragment> 后注入）──────────────────────────────────
 
 /** 枝干域：平滑低纹理微变 ±4%（High/Mid 共用——皮语言不立号第十例的工程处理：
@@ -852,7 +983,7 @@ diffuseColor.rgb *= gardBarkMul;
  * 冠卡材质（对列革质叶卡 + 枝顶单生朵级高脚碟花卡双域 v 路由——**观花子域
  * 白花首例 + 转色时序场首例**）。preset 双路由（冻结接口）：缺省/'default'/
  * 未知 id = default **盛花身份卡**（初夏 5–7 月身份季盛花统计态——双域全
- * 配方：v∈[3.0,5.95] 花卡〔朵位点阵 + 高脚碟 6 裂场 cos6θ 正确链 + convolute
+ * 配方：v∈[3.0,5.95] 花卡〔朵位卡心锚定 + 高脚碟 6 裂场 cos6θ 正确链 + convolute
  * 径向扭转 + 合瓣管基深谷 0.10–0.14 + 黄柱头盘 + 长绿萼谷角尖 + 白主谱转色
  * 时序场 + 纺锤白蕾 + 蜡质质感〕+ v∈[0,2.97] 对列叶卡〔与 foliage 逐字同源
  * ——叶色两卡同源〕）；'foliage' = 无花绿叶态（叶域 only——花域分支不编译
@@ -892,11 +1023,15 @@ export function createGardeniaCanopyMaterial(
   const leafBody = level === 'high'
     ? GARD_LEAF_HEAD + GARD_LEAF_VAR + GARD_LEAF_CLUMP + GARD_LEAF_SHADE + GARD_LEAF_VEIN + GARD_LEAF_MUL_HIGH + GARD_LEAF_BACK
     : GARD_LEAF_HEAD + GARD_LEAF_VAR + GARD_LEAF_SHADE + GARD_LEAF_MUL_SIMPLE + GARD_LEAF_BACK; // Mid/Low 同体（档差在透光注入 + 色层；背面 tint 两体均保留）
-  // 跨 include 域变量预声明（map 域分支内赋值 / transl·roughness 消费——块外声明防作用域遮蔽）
-  const domainVars = 'float gardCardAlpha = 1.0; float gardClumpR = 0.5; // 透光 alpha / 叶团（跨 include 域变量——域分支外预声明）\n';
+  // 跨 include 域变量预声明（map 域分支内赋值 / transl·roughness·lights 消费——块外声明防作用域遮蔽）；
+  // gardFWarmM 仅 default（T014.10R Step 3b-1 白端短波吸收罩——花域分支赋值 / lights_fragment_end 后消费；
+  // foliage 无花域分支零消费零声明 = 程序零花域痕迹）
+  const domainVars = isDefault
+    ? 'float gardCardAlpha = 1.0; float gardClumpR = 0.5; float gardFWarmM = 0.0; // 透光 alpha / 叶团 / 白端短波吸收罩（Step 3b-1——叶域恒 0）\n'
+    : 'float gardCardAlpha = 1.0; float gardClumpR = 0.5; // 透光 alpha / 叶团（跨 include 域变量——域分支外预声明）\n';
   const body = isDefault
     ? /* glsl */ `
-// gardenia:canopy —— 双域 v 路由（花卡域 v∈[3.0,5.95] + 对列叶卡域 v∈[0,2.97]——冻结 v 契约消费；盛花身份卡〔初夏 5–7 月身份季盛花统计态——朵级时相零承诺〕；花卡 u = 逐卡相位〔花木族契约〕+ 方案 A 横向重建 / 对列叶卡 u = 卡内空间坐标〔族级契约〕——两卡种 uv 契约分立）
+// gardenia:canopy —— 双域 v 路由（花卡域 v∈[3.0,5.95] + 对列叶卡域 v∈[0,2.97]——冻结 v 契约消费；盛花身份卡〔初夏 5–7 月身份季盛花统计态——朵级时相零承诺〕；花卡 u = 卡心横向锚 s_c〔T014.10R Step 2〕+ 方案 A 横向重建 / 对列叶卡 u = 卡内空间坐标〔族级契约〕——两卡种 uv 契约分立）
 ${domainVars}if (vUv.y >= 3.0) {
 ${GARD_FLOWER_HEAD}${flowerColor}
 } else {
@@ -973,6 +1108,39 @@ ${roughness}`,
   const presetKeySuffix = presetId === 'default' ? '' : `:${presetId}`;
   material.customProgramCacheKey = () => `gardenia:canopy${levelKeySuffix(level)}${presetKeySuffix}`;
   applyTreeFadeDither(material); // T021.3 dither fade（direct 侧；aFadeOut 缺省 0 = 行为逐位不变，键 +dither）
+  if (isDefault) {
+    // T014.10R Step 3a：花域 A2C fwidth 距离侵蚀补偿（第三层 hook——fade append-only
+    // 先行保留 include 行，本层随后替换为 GARD_ALPHATEST_FLOWER_COMP；见该块头注的
+    // 顺序论证与域限定。default 三档全注入（Mid/Low 花域 SIMPLE 同 0.03 坡宽同侵蚀））
+    const fadeHook = material.onBeforeCompile;
+    const fadeKeyFn = material.customProgramCacheKey as () => string;
+    const fadeBaseKey = fadeKeyFn.call(material); // gardenia:canopy[:level]+dither
+    material.onBeforeCompile = (shader, renderer) => {
+      fadeHook.call(material, shader, renderer); // fade 注入先行（append-only——本层替换目标因此存在）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <alphatest_fragment>',
+        GARD_ALPHATEST_FLOWER_COMP,
+      );
+    };
+    material.customProgramCacheKey = () => `${fadeBaseKey}${GARD_ALPHATEST_COMP_KEY}`;
+    // T014.10R Step 3b-1：白瓣蜡质短波吸收（第四层 hook——lights 注入 + 键 +warm；
+    // 见 GARD_FLOWER_WARM_ABSORB 块头注。default 三档全注入：Mid/Low 花域 SIMPLE
+    // 同一天空 IBL 蓝谱暴露——白端罩在 GARD_FLOWER_HEAD 层三档同式）
+    const fatHook = material.onBeforeCompile;
+    const fatKeyFn = material.customProgramCacheKey as () => string;
+    const fatBaseKey = fatKeyFn.call(material); // gardenia:canopy[:level]+dither+fat
+    material.onBeforeCompile = (shader, renderer) => {
+      fatHook.call(material, shader, renderer); // 前层注入先行（各层锚点独立——append 无序依赖）
+      shader.fragmentShader = replaceOnce(
+        shader.fragmentShader,
+        '#include <lights_fragment_end>',
+        `#include <lights_fragment_end>
+${GARD_FLOWER_WARM_ABSORB}`,
+      );
+    };
+    material.customProgramCacheKey = () => `${fatBaseKey}${GARD_WARM_ABSORB_KEY}`;
+  }
   return material;
 }
 

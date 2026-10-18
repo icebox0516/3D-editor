@@ -1,0 +1,46 @@
+{
+  "tool": "T014.10R Step 4 白花身份轴终判补拍汇总（park-shader-agent 轻量取证——零 src 改动）",
+  "date": "2026-10-18",
+  "env": "agent-browser CLI / day 预设固定灯光 / freezeTime；金丝雀主视口 1292×712 ✓（step4-canary.json）；cache key 产品态核验 gardenia:canopy+dither+fat+warm ✓ + rosa:canopy+dither+fat+warm ✓（零探针残留）；console·errors dump 均 0 字节（step4-console·errors-dump.txt，覆盖 gardenia default/foliage + rosa default 转台 GLSL 冒烟）",
+  "topdown80": {
+    "frames": "step4-topdown{,-foliage,-empty}.png（2.5/35/80——判读表疑点位，原「顶视净白差 36px」为修复前复验轮 2 数据）",
+    "coverageNetWhite": "default 498 − foliage 59 = 439px（修复前 36px → 12.2×，达数百级物理预期）",
+    "whiteMean": "default 白轴均值 (239.7,224.2,194.5) r−bl +45.2——暖白转相（修复前 3m 白均值 (187.2,216.9,211.8) 青相 bl−r 24.6 对照）",
+    "cardsdiff": "diff 4189px；warmWhite 239px mean (240.7,229.3,201) r−bl +39.7 spanY [212,577] 限于植株投影带；coolWhite 1190（AA/天混结构位）；green 1244 / other 1155",
+    "vlm": "白花清晰可辨 10-14 朵、六瓣形碟状花轮廓可辨（顶部大朵）、暖白（米黄白）、空间分布外冠壳位",
+    "readings": ["tools/step4-coverage-topdown-default.json", "tools/step4-coverage-topdown-foliage.json", "tools/step4-cardsdiff-topdown.json"]
+  },
+  "crownBlossomFarRead": {
+    "frames": "step4-baseline{,-foliage}.png + step4-empty.png（M8 7/35/8——014.10 遗留观察项③复验）",
+    "tool": "step4-crowndiff.mjs（冠区 = default 差分掩膜 bbox 上 2/3 rows 349-831 × x 750-1037；白轴窗 = 位 9 口径逐字 mean≥185 ∧ spread≤75；蓝主导护栏同 coverage）",
+    "crownWhiteAxis": "default 39px (0.65%) mean (232.2,221.7,195.8) r−bl +36.4 ∥ foliage 同位 6px (0.1%) 冷白 (173.2,197.5,196)——净差 33px 6.5:1，暖白读向",
+    "spatialClustering": "M8 cardsdiff warmWhite 19px mean (238,227.4,196.4) spanY [370,397] ⊂ 冠区上段（bbox 349-1073）；净白差全部落冠区、下 1/3 净差 0——外冠壳位花分布与 14 花卡几何账一致",
+    "mixLift": "冠区混相绿均值位移 default−foliage = mean +0.6 / g−r −0.6（方向 = crownFoliage #5c7f4b → crownBlossom #74925e 锚位移方向〔mean +20.7 / g−r −5〕但幅度 3% 量级——14 朵疏布混相比 0.65% 的物理结果）",
+    "vlm": {
+      "m8Full": "单帧人眼级不可辨——「均匀浅绿-灰绿叶幕、无白点白斑、与纯绿叶灌木不可区分」",
+      "m8CrownCrop3x": "step4-crown-crop-3x.png（冠区 3× 放大）：白点确实存在 8-10 个、暖白/米白圆点状、零星分布冠面（上下截断——完整判读「白点存在且非叶面高光」）",
+      "foliageCrop3x": "step4-crown-crop-foliage-3x.png 同位对照：完全缺失花状白点，仅微弱灰绿线状叶面高光——白点为真实花朵非高光伪影（双卡对照成立）"
+    },
+    "carrying": "crownBlossom #74925e 冠色行承载位 = 注册面 swatch / CROWN_PRESETS 登账行（asset_shrub_gardenia.asset.ts 单源 import profile 锚——数据承载位在位不受渲染缺陷影响；「因缺陷未验证」= 远帧读不出白花信号的 FAIL 路径）",
+    "verdict": "复验通过（分层承载口径）：①FAIL 路径解除——修复前 M8 净白差 12px 冷相近噪声底 → 修复后冠区净差 33px 暖白 6.5:1 + 顶视 439px，机器级远档白花信号恢复且方向与 crownBlossom 混相端一致（提亮 + g−r 回落 + 暖白核）；②远近分层语义与先例一致——朵级判读归 3m/2m/18cm 近帧（VLM 3m 12-15 朵暖白可辨 ✓），远读花身份由 crownBlossom 冠色行承载 + M8 机器级白核佐证；③人眼级 M8 单帧白雾不可辨 = 14 朵疏布 @7m 冠覆盖 0.65% 的物理天花板（对照 hibiscus/cercis M14 亚像素衰减→近帧+冠色行分层判读纪律——gardenia 疏花档为同纪律又一位实例，非缺陷；混相端锚语义本即『G 主相高明度绿端』非白相）；归族门判读纪律记档"
+  },
+  "vlmChannel": {
+    "direct": "直连本地路径仍故障——400 code 1210 图片输入格式/解析错误（与 3b-1 时 5×400 同型）",
+    "recovered": "两步法恢复：Read 工具上传帧 → CDN 远程 URL → 4.5v VLM 通道正常（后续取证可复用此法）",
+    "frames": ["step3b1-hug-card2-18cm.png（3b-1 真 18cm 帧有效——near 协议修复后拍摄，gardenia 3b-2 零改动状态等同当前产品态）", "step4-near-3m.png（本轮补拍 3m 主判读帧）"]
+  },
+  "vlmReadings": {
+    "hug18cm_card2": "暖白（偏米黄/奶油色）非冷白；白花清晰可辨（对比度好）；花型判读为「风车状/螺旋状排列、约 7-9 瓣、未见高脚碟状花冠」——正对位（face-on）径向六瓣 SDF 读作风车合理、瓣数过计为次朵混叠 + 高脚碟侧 profile 正对位不可评（记档）；中心黄色盘状柱头可辨 ✓；绿萼读向不明确（未在描述中辨出——近帧萼读向维持记档档位）；花色贴近真实栀子花",
+    "near3m": "白花清晰可辨 12-15 朵（与 14 朵几何账吻合）、外冠壳位星点分布未全朝向相机；花色暖白（乳白至浅奶油、花心白度更高、边缘绿背景 AA 混叠略偏绿）非冷白；花色接近真实栀子",
+    "topdown80": "白花清晰可辨 10-14 朵、六瓣形碟状花（顶部大朵轮廓清晰）、暖白米黄白、外冠分布",
+    "m8": "不可辨（单帧）——均匀浅绿灰绿叶幕、无白点、与纯绿叶灌木不可区分",
+    "m8CrownCrop": "8-10 个暖白圆点存在 + foliage 同位对照缺失——真实花朵",
+    "rosaM8WhiteEnd": "白稀端仅 1 朵可见（中下部偏右、部分遮挡、勉强可辨），读向暖白（米黄/奶油）非冷白——warm 吸收层读向正确；红主人口深玫红/酒红簇状分布正常；白端稀薄 = 谱端稀有人口物理（近档白端复核归 014.13 族门口径）"
+  },
+  "m8Reference": {
+    "coverage": "default 98 / foliage 65 = 净差 33px（foliage 侧跨会话漂移已知污染项 ±50px 量级——3a 轮 73/16=57；default 侧 69→73→98 单调修复轨迹）；whiteMean (228,223.3,204.9) r−bl +23.1 暖白（3a warm 层前 (220.8,224.5,213.1) bl−r −7.7 微冷）",
+    "cardsdiff": "warmWhite 19px mean (238,227.4,196.4) spanY [370,397]（3a 29px / 3b1 36px 同量级）；cool 281px",
+    "readings": ["tools/step4-coverage-m8-default.json", "tools/step4-coverage-m8-foliage.json", "tools/step4-cardsdiff-m8.json", "tools/step4-crown-m8.json"]
+  },
+  "zeroCodeChange": "本轮零 src/tests 改动（纯取证）；新增 tools/step4-recapture.sh + step4-crowndiff.mjs + step4-*.{png,json} 读数档（docs/acceptance 续档）"
+}

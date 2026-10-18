@@ -1,0 +1,47 @@
+{
+  "tool": "T014.10R Step 3a 汇总读数（a_symclamp 花域 A2C fwidth 侵蚀补偿——实施 + 浏览器复测）",
+  "date": "2026-10-17",
+  "impl": {
+    "inject": "createGardeniaCanopyMaterial 尾部第三层 hook（applyTreeFadeDither 之后包装）——fade append-only 先行保留 `#include <alphatest_fragment>` 行，本层随后将该行整体替换为 GARD_ALPHATEST_FLOWER_COMP；default 三档全注入，foliage/bark/depth 零改动",
+    "formula": "花域（vUv.y ≥ 3.0 冻结 v 契约域路由 mix/step 非 if）：w' = min(fwidth(α), 1.0)，α_out = smoothstep(0.5 − 0.5w', 0.5 + 0.5w', α)——与 tools/step3a-static.mjs a_symclamp 逐位；叶域分支 = r0.186 原式逐位（w 未钳）；#else 硬阈分支原句；discard 语义保持（A2C: ==0 / 硬阈: <alphaTest）",
+    "cacheKey": "default 三档 → gardenia:canopy[:level]+dither+fat（活体清场核验确认）；foliage 键不变（无花域分支不注入）",
+    "depth": "零代码改动（WebGLShadowMap 不向 depth material 传播 alphaToCoverage——影 pass 走 #else 硬阈无 fwidth 平滑无侵蚀；alphaTest 覆写 0.5 与本值一致；补偿后花域颜色链 AA 中心 = alphaTest 与影链硬阈中心一致——原版 0.5+w/2 偏移消除，语义一致性改善）——测试锚记录",
+    "tests": "gardeniaMaterials.test.ts 新增 describe 5 项（注入在位+域限定 / hook 顺序 / 键纪律+注入点缺失即抛 / static 数值镜像 / 深度链同步核验）——定向 54/54 全绿"
+  },
+  "readings_coverage": {
+    "M8": { "default_whitePx": 73, "foliage_whitePx": 16, "net": 57, "step2_ref": "net 6（default 69 / foliage 63——foliage 侧白轴为高光残值，跨会话漂移 63→16 污染净差口径，default 侧 69→73）" },
+    "3m": { "default_whitePx": 548, "foliage_whitePx": 491, "net": 57, "step2_ref": "net 55" },
+    "2m": { "default_whitePx": 602, "foliage_whitePx": 489, "net": 113, "step2_ref": "net 104" },
+    "whiteMean": {
+      "M8": "(220.8,224.5,213.1) spread 11.3——接近锚 mean 241",
+      "2m": "(192,223.3,219.2) spread 31.3——冷白 b−r +27"
+    }
+  },
+  "readings_cardsdiff": {
+    "M8": { "diffPx": 2064, "warm": 29, "cool": 378, "step2": "warm 1 / cool 315" },
+    "3m": { "diffPx": 1540, "warm": 2, "cool": 655, "step2": "warm 3 / cool 693" },
+    "2m": { "diffPx": 2513, "warm": 1, "cool": 794, "step2": "warm 0 / cool 854" }
+  },
+  "live_evidence": {
+    "at0_vs_product_2m": "同会话 alphaTest=0 对照：被压制像素仅 694px（Step 2 修复前同型实验 8684→1335 = 吞噬 ~85%）——覆盖率存活大幅恢复",
+    "noa2c_vs_product_2m": "同会话 alphaToCoverage=false（硬阈=理想覆盖）对照：产品帧比硬阈帧暗的像素仅 183–432px（≈花缘 AA 半覆盖带）——产品渲染已接近硬阈理想覆盖；硬阈帧白花点目检清晰（VLM）",
+    "prefix_crosscheck": "修复前后跨会话「产品 vs 硬阈」对照逐位同构：step2 轮 22286px / step3a 轮 21931px，产品侧 (134,172,174) / 硬阈侧 (69,114,84) 双轮一致——叶幕面零回归；跨会话 default 帧间 diff 36132px 中 35840px 为会话漂移（foliage 帧双轮均零补偿块仍 diff 35840）——补偿净视觉差 ~300px 量级"
+  },
+  "criteria": {
+    "M8_netWhite_ge100": "未达——57px（default 侧 69→73：恢复覆盖的花像素被残余 B 压出白轴窗 mean≥185，落 coolWhite/other 支——M8 cardsdiff cool 315→378 / warm 1→29 证实恢复像素为冷色）",
+    "2m3m_warm_hundreds": "未达——warm 29/2/1px（修复前 1/3/0）；瓶颈同上（残余 B 花色冷相）",
+    "18cm_edge_quality": "PASS——step3a-hug-card2-18cm.png（卡 2 与复验轮 2 同卡同法，minDistance 临时降 0.05 拍后恢复）：VLM 目检六瓣高脚碟形完整、瓣缘平滑圆润无锯齿无破碎无半透明糊化、黄柱头盘可见、绿萼谷角尖外伸在位（近景 w≈0.17 不触钳——与静态推演一致）",
+    "camellia_control": "PASS——step3a vs step2 mounted 帧 diff 5913px = 0.29% < 跨会话基线漂移 0.36%（step2 轮在档）——未修资产零变化"
+  },
+  "residual_B_readings": {
+    "18cm_card2_petal_pure": "瓣内纯区（600x600 中心白轴窗 169464px）：mean (192,208,230) = 210【≥185 达标记档 ✓——修复前同卡 (150,176,177) mean 168 不达标】、b−r +38.4、warm 0 / cool 全量 = 纯冷支",
+    "2m_flower_slot": "花位亮区（mean≥150）1256px：mean (164,199,219) b−r +55.2、warm 2 / cool 1254（修复前 Step 2 同口径 (147,173,196) b−r +49——亮度 +17 冷相不变偏移更显现）",
+    "verdict": "覆盖率恢复后花色读向 = 冷白（b−r +38~+55）——day 预设天空 IBL 蓝谱与直射近等强（Step 2 part4 证据）使白瓣暖锚 #f6f3ea（r−b +12）未呈现；暖白 vs 冷白 = 冷白。day 预设 IBL 平衡调整归主代理/renderer 配置裁定（本步记档不修——任务书口径）"
+  },
+  "new_observation": {
+    "name": "A2C 叶幕低覆盖 resolve 灰白（固有表现记档——修复前后同构零回归）",
+    "evidence": "产品帧（A2C on）vs 硬阈帧（A2C off）在 2m 帧 ~22k px 叶幕呈灰白半透 resolve（产品侧 (134,172,174) vs 硬阈侧 (69,114,84)）——海量亚像素叶卡（1891 张）低覆盖边缘像素的 A2C 固有 resolve；step2（修复前）与 step3a（修复后）双轮逐位同构（22286 vs 21931px 同均值）",
+    "scope": "canopy 叶幕公共面（camellia 等同构建同表现）——非本次改动引入；Step 3b 横向铺开时的观察项（若族级处置需权衡叶幕 A2C 策略——本步不扩权）"
+  },
+  "environment": "金丝雀 tools/step3a-canary.json 主视口 ✓ / console·errors dump 0 错误（step3a-console·errors-dump + final 复核仅 vite/DevTools 常规项）/ 清场核验 key gardenia:canopy+dither+fat + alphaTest 0.5 + a2c true + minDistance 2.0 全恢复 / 探针帧 step3a-probe-*（product/noatest/noa2c/sidebyside×2/hug-center-crop）与 hug 卡 1 帧为诊断产物在档 tools/"
+}

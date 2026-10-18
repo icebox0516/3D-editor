@@ -264,7 +264,7 @@ describe('Low 壳卡（隔簇叶壳 stride 3——3a 修复轮 2→3 簇位 648 
     }
   }, 60000);
 
-  it('Low 壳卡 uv 双域契约：叶壳 v ⊂ [0.0, 2.97] + u = 卡内横向空间坐标 {0,1}（与 High 单叶烘焙卡同契约——档间 SDF 同消费）；花壳 v ⊂ [3.0, 5.95] + u = 逐卡相位（与 High 花卡同契约——花色谱 SDF 档间同消费）+ aLeafRand 同卡 6 顶点同值 ∈ [0,1) + aBend 根→尖非降 + 皮组 rand/bend 恒 0', () => {
+  it('Low 壳卡 uv 双域契约：叶壳 v ⊂ [0.0, 2.97] + u = 卡内横向空间坐标 {0,1}（与 High 单叶烘焙卡同契约——档间 SDF 同消费）；**花壳 v ⊂ [3.0, 5.95] + u = 卡心横向锚 s_c（T014.10R Step 3b-2——与 High 花卡同派生源同锚定契约，signed 实数 |s| ⊂ (0.0001, 20)；花色谱 SDF 档间同消费）** + aLeafRand 同卡 6 顶点同值（叶壳 ∈ [0,1) / 花壳 = s_c）+ aBend 根→尖非降 + 皮组 rand/bend 恒 0', () => {
     const r = buildSlot(0, 'low', 'default');
     const uv = r.geometry.getAttribute('uv');
     const rand = r.geometry.getAttribute('aLeafRand');
@@ -279,13 +279,15 @@ describe('Low 壳卡（隔簇叶壳 stride 3——3a 修复轮 2→3 簇位 648 
       const isFlowerShell = uv.array[base * 2 + 1]! >= 3.0;
       if (isFlowerShell) flowerShells++;
       const cardRand = rand.array[base]!;
-      if (cardRand < 0 || cardRand >= 1) uBad++;
+      if (isFlowerShell) {
+        if (Math.abs(cardRand) <= 0.0001 || Math.abs(cardRand) >= 20) uBad++; // 花壳 rand = 卡心横向锚（signed——深度 abs 守卫安全带）
+      } else if (cardRand < 0 || cardRand >= 1) uBad++; // 叶壳 ∈ [0,1)
       for (let k = 0; k < 6; k++) {
         const v = uv.array[(base + k) * 2 + 1]!;
         const u = uv.array[(base + k) * 2]!;
         if (isFlowerShell) {
           if (v < 3.0 - 1e-6 || v > 5.95 + 1e-6) domainBad++; // 花壳 = 花域（花身份 Low 承载位）
-          if (Math.abs(u - cardRand) > 1e-9) uBad++; // 花壳 u = 逐卡相位（花卡契约）
+          if (Math.abs(u - cardRand) > 1e-9) uBad++; // 花壳 u = 卡心横向锚（与 aLeafRand 同源——T014.10R Step 3b-2）
         } else {
           if (v < 0.0 - 1e-6 || v > 2.97 + 1e-6) domainBad++; // 叶壳 = 叶域
           if (Math.abs(u - uLayout[k]) > 1e-9) uBad++; // 叶壳 u = 横向空间坐标
@@ -295,7 +297,7 @@ describe('Low 壳卡（隔簇叶壳 stride 3——3a 修复轮 2→3 簇位 648 
       if (bend.array[base]! > bend.array[base + 2]! + 1e-9) bendBad++;
     }
     expect(domainBad, 'Low 壳卡 v 域应双域各归（叶壳叶域 / 花壳花域——无域间隙混用）').toBe(0);
-    expect(uBad, 'Low 壳卡 u 语义应按域分契（叶 = 横向空间坐标 / 花 = 逐卡相位）+ aLeafRand 同卡同值').toBe(0);
+    expect(uBad, 'Low 壳卡 u 语义应按域分契（叶 = 横向空间坐标 / 花 = 卡心横向锚）+ aLeafRand 同卡同值').toBe(0);
     expect(bendBad, 'Low 壳卡 aBend 应根→尖非降（同公式同常数——档间/卡源间一致面）').toBe(0);
     expect(flowerShells, 'Low default 花壳块计数应 = stats.flowerCards').toBe(r.stats.flowerCards);
     const bark = r.geometry.groups[0]!;
