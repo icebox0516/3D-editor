@@ -447,6 +447,7 @@ describe('registerAssets', () => {
       'asset_shrub_pittosporum', // T014.2 海桐（灌木族第二成员——shrub family 第二例·taxonomy 1→2：多干丛生 + 灌木族首例观花常绿灌木〔blossom 花位置换 presetSplitsGeometry〕+ variegata 银边材质级变体卡）
       'asset_shrub_rhododendron', // T014.7 杜鹃（灌木族第七成员——shrub family 第七例·taxonomy 6→7：族内观花子域第三例〔惯例首个纯消费验证〕+ 杜鹃花科首例 + 春花轴首例〔合瓣漏斗朵级花卡 3.5–6cm 真比例第三例 + 上瓣深红斑 + 蕊环 10 药点〕+ 花海承载语义〔远读 crownBlossom 冠色行〕+ 外冠壳路由 q≥0.72 校准〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）
       'asset_shrub_rosa', // T014.6 月季（灌木族第六成员——shrub family 第六例·taxonomy 5→6：族内观花子域第二例〔朵级半重瓣花卡 4–5cm 真比例第二例 + 连续花期「月月红」〕+ 蔷薇科灌木首例 + 奇数羽状复叶族内第二例〔双卡 default 盛花 ∥ foliage 无花——卡序反转第二例 presetSplitsGeometry〕）
+      'asset_shrub_syringa', // T014.11 紫丁香（灌木族第十一成员——shrub 第十一例：族内观花子域第七例〔圆锥序卡第三消费者——1 卡 = 1 序统计档 + cos4θ 4 裂瓣基数灌木族首例 + 蕾-开-末色变链序内 tl 蕾顶富集〕+ 木犀科灌木首例〔族内第十一科〕+ 紫花色谱位〔首蓝紫主导〕+ 侧芽大序挂点第七式 + 对列卡第四例〔sub-1.0 宽>长单叶卡〕+ 契约纯消费第九例）——字典序插入 shrub_rosa < shrub_syringa < shrub_viburnum
       'asset_shrub_viburnum', // T014.3 珊瑚树（灌木族第三成员——shrub family 第三例·taxonomy 2→3：多干丛生 + 荚蒾属首例 + 3–6m 大体量宽幅首例〔双卡 blossom = L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry〕+ 对生大叶对列卡同语言第二成员 + 果不建模〔Non-showy 权威〕）
       'asset_speedbump',
       'asset_trafficcone',
