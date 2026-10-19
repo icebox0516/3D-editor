@@ -115,13 +115,16 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     // 置换守恒型双卡）；**T014.11 紫丁香双卡 +2 → 55**（灌木 20→22——11 物种 ×2
     // 卡——观花紫花色谱位首例〔族内首蓝紫主导 crownBlossom #6d7a7f〕+ 木犀科族
     // 内首例〔第十一科〕+ 春花轴第二例 + 侧芽圆锥序挂点第七式 + 置换守恒型双卡
-    // 第五例）。行级/值级
+    // 第五例）；**T014.12 夹竹桃双卡 +2 → 57**（灌木 22→24——12 物种 ×2
+    // 卡——观花红粉双主混相冠色行〔crownBlossom #966a6f——rosa 红单主对位、
+    // 双主混相谱位差分〕+ 夹竹桃科族内首例〔第十二科——项目级新科〕+ 单种属
+    // + 连续花轴第二例 + 常绿观花第二例 + 置换守恒型双卡第六例）。行级/值级
     // 判别力另由三道独立锁链式保持：①下行 metasequoia 冻结锚
     // （手维期望 ↔ 单源表数据）②containment 对账（覆写行 ↔ *.asset.ts meta 卡声明——见下）
     // ③各物种 Structure 测试逐行手维色值锚
     expect(
       Object.values(BROADLEAF_CANOPY_CROWN_PRESETS).reduce((n, cards) => n + Object.keys(cards).length, 0),
-    ).toBe(55);
+    ).toBe(57);
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     // T032 阶段三判别力裁决：containment 对账的「已声明」侧改取 **meta.presets（*.asset.ts
     // 声明面）**——EXPECTED_PRESETS 物种行已自单源表派生，若沿用会与覆写表（同源）对账
