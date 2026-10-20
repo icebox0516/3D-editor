@@ -1,0 +1,29 @@
+{
+  "stats": {
+    "hedge-clipped-row": {
+      "drawCalls": 19,
+      "triangles": 66806,
+      "geometries": 22,
+      "textures": 5,
+      "programs": 16,
+      "objects": 5
+    },
+    "hedge-viburnum-row": {
+      "drawCalls": 19,
+      "triangles": 54110,
+      "geometries": 26,
+      "textures": 5,
+      "programs": 20,
+      "objects": 5
+    },
+    "colorbed-mix": {
+      "drawCalls": 51,
+      "triangles": 150906,
+      "geometries": 44,
+      "textures": 5,
+      "programs": 34,
+      "objects": 15
+    }
+  },
+  "consoleNoise": []
+}

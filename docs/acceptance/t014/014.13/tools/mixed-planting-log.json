@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "24": {
+      "drawCalls": 105,
+      "triangles": 419357,
+      "geometries": 73,
+      "textures": 5,
+      "programs": 149,
+      "objects": 24
+    },
+    "46": {
+      "drawCalls": 103,
+      "triangles": 361737,
+      "geometries": 83,
+      "textures": 5,
+      "programs": 160,
+      "objects": 24
+    }
+  },
+  "consoleNoise": []
+}

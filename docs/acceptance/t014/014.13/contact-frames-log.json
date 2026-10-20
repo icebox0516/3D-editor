@@ -1,0 +1,281 @@
+{
+  "canary": {
+    "handlesReady": true,
+    "canvasCount": 3,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "frames": {
+    "euonymus": {
+      "distance": 8,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3710,
+        "cardTriangles": 6660,
+        "cardCount": 3330
+      },
+      "clipped": {
+        "mounted": true,
+        "barkTriangles": 3710,
+        "cardTriangles": 6090,
+        "cardCount": 3045
+      }
+    },
+    "pittosporum": {
+      "distance": 8,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 4454,
+        "flowerTriangles": 0,
+        "leafCards": 2227,
+        "flowerCards": 0,
+        "cardTriangles": 4454,
+        "cardCount": 2227
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 2722,
+        "flowerTriangles": 1170,
+        "leafCards": 1361,
+        "flowerCards": 585,
+        "cardTriangles": 3892,
+        "cardCount": 1946
+      }
+    },
+    "viburnum": {
+      "distance": 25,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 2296,
+        "leafTriangles": 3092,
+        "flowerTriangles": 0,
+        "leafCards": 1546,
+        "flowerCards": 0,
+        "cardTriangles": 3092,
+        "cardCount": 1546
+      },
+      "blossom": {
+        "mounted": true,
+        "barkTriangles": 2296,
+        "leafTriangles": 1572,
+        "flowerTriangles": 1494,
+        "leafCards": 786,
+        "flowerCards": 747,
+        "cardTriangles": 3066,
+        "cardCount": 1533
+      }
+    },
+    "nandina": {
+      "distance": 8,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 1116,
+        "leafTriangles": 158,
+        "fruitTriangles": 0,
+        "leafCards": 79,
+        "fruitCards": 0,
+        "cardTriangles": 158,
+        "cardCount": 79
+      },
+      "autumn": {
+        "mounted": true,
+        "barkTriangles": 1116,
+        "leafTriangles": 150,
+        "fruitTriangles": 8,
+        "leafCards": 75,
+        "fruitCards": 4,
+        "cardTriangles": 158,
+        "cardCount": 79
+      }
+    },
+    "hibiscus": {
+      "distance": 14,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 5146,
+        "flowerTriangles": 394,
+        "leafCards": 2573,
+        "flowerCards": 197,
+        "cardTriangles": 5540,
+        "cardCount": 2770
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 5540,
+        "flowerTriangles": 0,
+        "leafCards": 2770,
+        "flowerCards": 0,
+        "cardTriangles": 5540,
+        "cardCount": 2770
+      }
+    },
+    "rosa": {
+      "distance": 8,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 2650,
+        "leafTriangles": 2652,
+        "flowerTriangles": 378,
+        "leafCards": 1326,
+        "flowerCards": 189,
+        "cardTriangles": 3030,
+        "cardCount": 1515
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 2650,
+        "leafTriangles": 3030,
+        "flowerTriangles": 0,
+        "leafCards": 1515,
+        "flowerCards": 0,
+        "cardTriangles": 3030,
+        "cardCount": 1515
+      }
+    },
+    "rhododendron": {
+      "distance": 8,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 4144,
+        "flowerTriangles": 424,
+        "leafCards": 2072,
+        "flowerCards": 212,
+        "cardTriangles": 4568,
+        "cardCount": 2284
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 4568,
+        "flowerTriangles": 0,
+        "leafCards": 2284,
+        "flowerCards": 0,
+        "cardTriangles": 4568,
+        "cardCount": 2284
+      }
+    },
+    "camellia": {
+      "distance": 14,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 4572,
+        "leafTriangles": 8394,
+        "flowerTriangles": 206,
+        "leafCards": 4197,
+        "flowerCards": 103,
+        "cardTriangles": 8600,
+        "cardCount": 4300
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 4572,
+        "leafTriangles": 8600,
+        "flowerTriangles": 0,
+        "leafCards": 4300,
+        "flowerCards": 0,
+        "cardTriangles": 8600,
+        "cardCount": 4300
+      }
+    },
+    "cercis": {
+      "distance": 17,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 4644,
+        "leafTriangles": 562,
+        "flowerTriangles": 1022,
+        "leafCards": 281,
+        "flowerCards": 511,
+        "cardTriangles": 1584,
+        "cardCount": 792
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 4644,
+        "leafTriangles": 7848,
+        "flowerTriangles": 0,
+        "leafCards": 3924,
+        "flowerCards": 0,
+        "cardTriangles": 7848,
+        "cardCount": 3924
+      }
+    },
+    "gardenia": {
+      "distance": 7,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 3782,
+        "flowerTriangles": 28,
+        "leafCards": 1891,
+        "flowerCards": 14,
+        "cardTriangles": 3810,
+        "cardCount": 1905
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 3180,
+        "leafTriangles": 3810,
+        "flowerTriangles": 0,
+        "leafCards": 1905,
+        "flowerCards": 0,
+        "cardTriangles": 3810,
+        "cardCount": 1905
+      }
+    },
+    "syringa": {
+      "distance": 14.5,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 5560,
+        "flowerTriangles": 50,
+        "leafCards": 2780,
+        "flowerCards": 25,
+        "cardTriangles": 5610,
+        "cardCount": 2805
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 5610,
+        "flowerTriangles": 0,
+        "leafCards": 2805,
+        "flowerCards": 0,
+        "cardTriangles": 5610,
+        "cardCount": 2805
+      }
+    },
+    "nerium": {
+      "distance": 14.5,
+      "default": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 4064,
+        "flowerTriangles": 434,
+        "leafCards": 2032,
+        "flowerCards": 217,
+        "cardTriangles": 4498,
+        "cardCount": 2249
+      },
+      "foliage": {
+        "mounted": true,
+        "barkTriangles": 3252,
+        "leafTriangles": 4498,
+        "flowerTriangles": 0,
+        "leafCards": 2249,
+        "flowerCards": 0,
+        "cardTriangles": 4498,
+        "cardCount": 2249
+      }
+    }
+  },
+  "console": []
+}

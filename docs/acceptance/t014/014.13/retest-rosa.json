@@ -1,0 +1,263 @@
+{
+  "asset": "rosa",
+  "axisName": "红粉轴",
+  "distance": 8,
+  "frame": "1920x1080",
+  "default": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 3460,
+      "shadowBgExcluded": 6284,
+      "bbox": {
+        "minX": 743,
+        "minY": 440,
+        "maxX": 1046,
+        "maxY": 1073
+      },
+      "selfBoxPct": 1.8
+    },
+    "axisPct": 24.3,
+    "axisPx": 842,
+    "axisSplit": {
+      "deepEnd": 22,
+      "pinkEnd": 2.3
+    },
+    "greenPct": 10.2,
+    "branchPct": 65.5,
+    "greenMean": {
+      "rgb": [
+        77.2,
+        108.5,
+        92.4
+      ],
+      "gMinusR": 31.3,
+      "luma": 97.3
+    },
+    "axisMean": {
+      "rgb": [
+        177.9,
+        115.5,
+        140
+      ],
+      "rMinusG": 62.4,
+      "luma": 144.5
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 471,
+        "greenPct": 16,
+        "axisPct": 43,
+        "axisPx": 204,
+        "otherPct": 41
+      },
+      {
+        "rows": "480-539",
+        "diff": 727,
+        "greenPct": 10,
+        "axisPct": 40,
+        "axisPx": 292,
+        "otherPct": 49
+      },
+      {
+        "rows": "540-599",
+        "diff": 1035,
+        "greenPct": 15,
+        "axisPct": 30,
+        "axisPx": 311,
+        "otherPct": 55
+      },
+      {
+        "rows": "600-659",
+        "diff": 166,
+        "greenPct": 0,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 100
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1061,
+        "greenPct": 4,
+        "axisPct": 3,
+        "axisPx": 35,
+        "otherPct": 92
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 36.9,
+      "maxBandRows": "540-599"
+    }
+  },
+  "foliage": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 2797,
+      "shadowBgExcluded": 6856,
+      "bbox": {
+        "minX": 743,
+        "minY": 440,
+        "maxX": 1046,
+        "maxY": 1073
+      },
+      "selfBoxPct": 1.5
+    },
+    "axisPct": 1.6,
+    "axisPx": 46,
+    "axisSplit": {
+      "pinkEnd": 0.4,
+      "deepEnd": 1.2
+    },
+    "greenPct": 14.8,
+    "branchPct": 83.6,
+    "greenMean": {
+      "rgb": [
+        75.6,
+        107.6,
+        91.7
+      ],
+      "gMinusR": 32,
+      "luma": 96.2
+    },
+    "axisMean": {
+      "rgb": [
+        135.8,
+        48,
+        55.4
+      ],
+      "rMinusG": 87.8,
+      "luma": 79.7
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 326,
+        "greenPct": 31,
+        "axisPct": 0,
+        "axisPx": 1,
+        "otherPct": 69
+      },
+      {
+        "rows": "480-539",
+        "diff": 472,
+        "greenPct": 19,
+        "axisPct": 1,
+        "axisPx": 7,
+        "otherPct": 79
+      },
+      {
+        "rows": "540-599",
+        "diff": 764,
+        "greenPct": 23,
+        "axisPct": 0,
+        "axisPx": 3,
+        "otherPct": 76
+      },
+      {
+        "rows": "600-659",
+        "diff": 166,
+        "greenPct": 0,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 100
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1069,
+        "greenPct": 4,
+        "axisPct": 3,
+        "axisPx": 35,
+        "otherPct": 93
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 76.1,
+      "maxBandRows": "1020-1079"
+    }
+  },
+  "net": {
+    "axisPctDeltaPp": 22.7,
+    "axisPx": 796,
+    "greenPctDeltaPp": -4.6
+  },
+  "anchorCheck": {
+    "leaf": {
+      "hex": "#2f5a37",
+      "rgb": [
+        47,
+        90,
+        55
+      ],
+      "classified": "green",
+      "expect": "green",
+      "pass": true
+    },
+    "crownFoliage": {
+      "hex": "#40704a",
+      "rgb": [
+        64,
+        112,
+        74
+      ],
+      "classified": "green",
+      "expect": "green",
+      "pass": true
+    },
+    "flowerRed": {
+      "hex": "#c03040",
+      "rgb": [
+        192,
+        48,
+        64
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerPink": {
+      "hex": "#efa8b8",
+      "rgb": [
+        239,
+        168,
+        184
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerPurple": {
+      "hex": "#93487b",
+      "rgb": [
+        147,
+        72,
+        123
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerWhite": {
+      "hex": "#f6f3ee",
+      "rgb": [
+        246,
+        243,
+        238
+      ],
+      "classified": "branch",
+      "expect": "branch",
+      "pass": true
+    },
+    "crownBlossom": {
+      "hex": "#a05855",
+      "rgb": [
+        160,
+        88,
+        85
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    }
+  },
+  "bands": null
+}

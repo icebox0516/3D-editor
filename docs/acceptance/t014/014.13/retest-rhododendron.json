@@ -1,0 +1,246 @@
+{
+  "asset": "rhododendron",
+  "axisName": "红轴",
+  "distance": 8,
+  "frame": "1920x1080",
+  "default": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 6591,
+      "shadowBgExcluded": 6783,
+      "bbox": {
+        "minX": 743,
+        "minY": 442,
+        "maxX": 1092,
+        "maxY": 1073
+      },
+      "selfBoxPct": 3
+    },
+    "axisPct": 8.4,
+    "axisPx": 553,
+    "axisSplit": null,
+    "greenPct": 45.5,
+    "branchPct": 46.1,
+    "greenMean": {
+      "rgb": [
+        66.3,
+        108.3,
+        96.2
+      ],
+      "gMinusR": 42,
+      "luma": 94.3
+    },
+    "axisMean": {
+      "rgb": [
+        177.9,
+        100.4,
+        104.3
+      ],
+      "rMinusG": 77.5,
+      "luma": 127.5
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 2197,
+        "greenPct": 65,
+        "axisPct": 15,
+        "axisPx": 332,
+        "otherPct": 20
+      },
+      {
+        "rows": "480-539",
+        "diff": 936,
+        "greenPct": 39,
+        "axisPct": 10,
+        "axisPx": 96,
+        "otherPct": 51
+      },
+      {
+        "rows": "540-599",
+        "diff": 2187,
+        "greenPct": 53,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 47
+      },
+      {
+        "rows": "600-659",
+        "diff": 198,
+        "greenPct": 0,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 100
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1073,
+        "greenPct": 5,
+        "axisPct": 12,
+        "axisPx": 125,
+        "otherPct": 84
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 60,
+      "maxBandRows": "420-479"
+    }
+  },
+  "foliage": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 6392,
+      "shadowBgExcluded": 7028,
+      "bbox": {
+        "minX": 743,
+        "minY": 442,
+        "maxX": 1087,
+        "maxY": 1073
+      },
+      "selfBoxPct": 2.9
+    },
+    "axisPct": 2.1,
+    "axisPx": 132,
+    "axisSplit": null,
+    "greenPct": 50.2,
+    "branchPct": 47.8,
+    "greenMean": {
+      "rgb": [
+        66,
+        108.1,
+        96
+      ],
+      "gMinusR": 42.1,
+      "luma": 94.1
+    },
+    "axisMean": {
+      "rgb": [
+        166.3,
+        103.5,
+        63.9
+      ],
+      "rMinusG": 62.8,
+      "luma": 111.2
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 2033,
+        "greenPct": 78,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 22
+      },
+      {
+        "rows": "480-539",
+        "diff": 905,
+        "greenPct": 46,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 54
+      },
+      {
+        "rows": "540-599",
+        "diff": 2187,
+        "greenPct": 53,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 47
+      },
+      {
+        "rows": "600-659",
+        "diff": 198,
+        "greenPct": 0,
+        "axisPct": 0,
+        "axisPx": 0,
+        "otherPct": 100
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1069,
+        "greenPct": 4,
+        "axisPct": 12,
+        "axisPx": 132,
+        "otherPct": 83
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 100,
+      "maxBandRows": "1020-1079"
+    }
+  },
+  "net": {
+    "axisPctDeltaPp": 6.3,
+    "axisPx": 421,
+    "greenPctDeltaPp": -4.7
+  },
+  "anchorCheck": {
+    "leaf": {
+      "hex": "#335c46",
+      "rgb": [
+        51,
+        92,
+        70
+      ],
+      "classified": "green",
+      "expect": "green",
+      "pass": true
+    },
+    "crownFoliage": {
+      "hex": "#417050",
+      "rgb": [
+        65,
+        112,
+        80
+      ],
+      "classified": "green",
+      "expect": "green",
+      "pass": true
+    },
+    "flowerRed": {
+      "hex": "#d0342a",
+      "rgb": [
+        208,
+        52,
+        42
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerDark": {
+      "hex": "#9c1f2e",
+      "rgb": [
+        156,
+        31,
+        46
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerRose": {
+      "hex": "#c75b78",
+      "rgb": [
+        199,
+        91,
+        120
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "crownBlossom": {
+      "hex": "#a45748",
+      "rgb": [
+        164,
+        87,
+        72
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    }
+  },
+  "bands": null
+}

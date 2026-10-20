@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "task": "T014.13 件② 密度谱系同法 A/B（观花覆盖/花轴口径横向）",
+    "method": "各成员既有取证 JSON / README 读数同法汇编（不重拍）+ 014.10R 修复后重测值回填（见 retest 标记）",
+    "gateDecisionInputs": ["A3 观花覆盖带重估", "A7 crownBlossom 远读横谱"],
+    "bandVerdictContext": "观花覆盖带 [0.25,0.55] 已判失效（014.7 主代理裁定 2026-10-13：rosa 35.6% = 白端伪影 30.9 + 真红 4.7）；014.10R 后历史红轴读数为压扁形态所读（五资产横铺清单 rosa/rhododendron/hibiscus/camellia/gardenia）——本表区分 valid / stale-pressed / retest-pending 三态"
+  },
+  "flowerAxis": [
+    { "member": "hibiscus", "flowerSize": "5.2-5.9cm 真比例第一例", "rig": "M14 中大档首例", "reading": "coverage 花支 32.3%（起步带 [0.25,0.55] 首测）", "state": "retest-pending（单朵锚定修横铺资产）" },
+    { "member": "rosa", "flowerSize": "4-5cm 真比例第二例", "rig": "M8 小丛档", "reading": "名义 35.6% = 真红 4.7 + 白端伪影 30.9（014.7 复核拆账）", "state": "retest-pending（单朵锚定修横铺资产 + 白端 warm + 右手基补铺）" },
+    { "member": "rhododendron", "flowerSize": "3.5-6cm 真比例第三例", "rig": "M8 小丛档", "reading": "校准后真红 2.3%（初版 0.4——外冠壳路由门+包络投影校准）", "state": "retest-pending（单朵锚定修横铺资产）" },
+    { "member": "camellia", "flowerSize": "6-10cm 真比例第四例上端·族内最大花档", "rig": "M14 中大档第二例", "reading": "红轴 3.1% 主体帧底污染（植株真红≈0 暗红衰减）；014.10R 红轴重拉成功（真花像素空间聚类）", "state": "retest-pending（单朵锚定修横铺资产；重拉读数入族门复核）" },
+    { "member": "gardenia", "flowerSize": "5-8cm 真比例第五例（白花）", "rig": "M8 小丛档", "reading": "cardsdiff warm 3m/2m 120/183px + crownBlossom 冠区暖白净差 33px 6.5:1 + 顶视净白差 439px 12.2x", "state": "valid（014.10R 修复后读数——白轴口径）" },
+    { "member": "cercis", "flowerSize": "1-1.3cm 统计档（真比例链下界外 3x）", "rig": "M14 中大档第三例", "reading": "红轴 2.8 ∥ foliage 同源 1.5；宽口径花支 31.5（白端 28.7 = AA/高光不入读数）；三分账 绿 17.2/裸枝 51.3", "state": "valid（统计卡族不受单朵锚定修）" },
+    { "member": "syringa", "flowerSize": "1.1-2cm 统计档", "rig": "M14 中大档第四例", "reading": "净紫轴 2.4pp（29px）+ purpleMean B-R +9.8（锚 +11）+ 行带紫轴冠中带集中", "state": "valid（fat 对称阈补偿消费后）" },
+    { "member": "nerium", "flowerSize": "3-3.8cm 真比例第六例·带下端贴边档", "rig": "M14 中大档第五例", "reading": "净红粉轴 1.9pp（54px）+ 深红端 4.5pp 主导", "state": "valid（单朵卡心锚定修第六资产——修复后读数）" }
+  ],
+  "crownBlossomSpectrum": [
+    { "member": "camellia", "color": "#8f4a44 暗红", "note": "远近分层第三例（M14 朵级暗红衰减 → 远读冠色行承载）" },
+    { "member": "cercis", "color": "#9c5a72 紫红花雾", "note": "分层第四例——default 远读 = 花雾 × 灰白裸枝混相（先花后叶减载端）" },
+    { "member": "syringa", "color": "#6d7a7f B-R +18 蓝紫首例", "note": "远帧分层验证归族门横向（族门件③ 拼图远帧复核）" },
+    { "member": "nerium", "color": "红粉双主四端点", "note": "远帧分层验证归族门横向（族门件③ 拼图远帧复核）" },
+    { "member": "gardenia", "color": "白花键首例（暖白 6.5:1）", "note": "014.10R 复验通过已关闭——@7m 人眼白雾不可辨 = 14 朵疏布物理天花板记档" },
+    { "member": "viburnum", "color": "白点层带第二实测点 41.4%", "note": "blossom 白花远读对位（014.3）" }
+  ],
+  "retest20261021": {
+    "_note": "T014.13 族门 A3 五资产重测（014.10R 修复后同法：empty→default→foliage 三帧组 + 双帧净差 + 行带分离——tools/coverage-gate-retest.mjs，锚色 profile 源码复核 29 锚全 pass）",
+    "rosa": { "axis": "红粉轴 r−g≥20∧mean>60∧bl>0.8g", "default": 24.3, "foliage": 1.6, "net_pp": 22.7, "net_px": 796, "bandFocus": "冠带 y420-599 全量", "historyPressed": "真红 4.7%（014.7）" },
+    "rhododendron": { "axis": "红轴 r−g≥30", "default": 8.4, "foliage": 2.1, "net_pp": 6.3, "net_px": 421, "bandFocus": "+428/−7 文字带", "historyPressed": "宽口径 19.8（白端伪影 17.5）" },
+    "camellia": { "axis": "暗红轴 r−g≥25", "default": 7.7, "foliage": 4.5, "net_pp": 3.2, "net_px": 155, "bandFocus": "+161/−6 文字带", "historyPressed": "红支 3.1 但真读数≈0（帧底污染）" },
+    "hibiscus": { "axis": "紫粉轴 (r−g≥20∨bl−r≥8)∧mean>110（窗宽记档——淡紫端天空混相残值经净差消解）", "default": 33.5, "foliage": 30.5, "net_pp": 3.0, "net_px": 130, "bandFocus": "+127/−3 文字带", "historyPressed": "32.3 原始口径（含亮支）" },
+    "gardenia": { "axis": "白轴 mean≥185∧spread≤75（高亮低饱双阈）", "default": 1.2, "foliage": 0.7, "net_pp": 0.5, "net_px": 58, "bandFocus": "+50/+8 文字带", "historyPressed": "M8 净白差 12px（修复前）" },
+    "validExisting": { "cercis": "红轴 2.8", "syringa": "净紫轴 2.4", "nerium": "净红粉 1.9（深红端 4.5）" }
+  },
+  "finalVerdict": {
+    "numericBand": "正式退役——修复后八点（rosa 22.7 / 杜鹃 6.3 / 山茶 3.2 / 木槿 3.0 / 栀子 0.5 + 有效三 cercis 2.8 / syringa 2.4 / nerium 1.9）跨两个数量级，数字带不成带",
+    "replacementReading": "三层读法族级常轨：①双帧净差主读数（花色轴信号窗 + 行带分离护栏——A4 机制化实证：五资产净花人口全集中冠带 y420-599、帧底文字带净差 |≤8px| 双帧相消）②近帧朵级判读（按 A1/A2 协议）③crownBlossom 远读冠色行承载（A7 横谱）",
+    "rosaRecovery": "rosa 真红 4.7%→22.7pp 修复后大幅恢复 = 朵压扁解除直接证据（014.10R 修复线功效终验）"
+  },
+  "coverageVerdictHistory": {
+    "band_025_055": "判失效（014.7 裁定）——白端伪影 + 帧底污染两机制否决数字带",
+    "gardenia_位9_口径": "覆盖率数值不作身份判据主读数（014.10 定档）：default ∥ foliage 双帧白轴差分 + cardsdiff warm/cool 为主读数",
+    "gate_retest_list": "已重测完成（见 retest20261021 节）——hibiscus/rosa/rhododendron/camellia/gardenia 五资产 014.10R 修复后同法读数全回",
+    "valid_points_for_new_band": "并入 finalVerdict——数字带退役，三层读法替代"
+  }
+}

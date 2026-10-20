@@ -1,0 +1,1400 @@
+{
+  "canary": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "canvases": [
+      {
+        "w": 1292,
+        "h": 932,
+        "client": [
+          1292,
+          932
+        ]
+      },
+      {
+        "w": 200,
+        "h": 140,
+        "client": [
+          198,
+          138
+        ]
+      },
+      {
+        "w": 88,
+        "h": 88,
+        "client": [
+          88,
+          88
+        ]
+      }
+    ],
+    "mainCanvasAreaPct": 58.1,
+    "mainCanvasIsDominant": false
+  },
+  "env": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "baseline": {
+    "sample": {
+      "fps": 2237.5920802639907,
+      "mean": 0.4469089825711307,
+      "p50": 0.4000000000005457,
+      "p95": 0.6999999999998181,
+      "max": 5.399999999999636,
+      "frames": 6713
+    },
+    "stats": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 14,
+      "textures": 5,
+      "programs": 5,
+      "objects": 0
+    }
+  },
+  "perAsset": [
+    {
+      "assetId": "asset_shrub_euonymus",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2297.4162067034636,
+            "mean": 0.43527158774373265,
+            "p50": 0.4000000000005457,
+            "p95": 0.7000000000007276,
+            "max": 3.699999999999818,
+            "frames": 11488
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 988,
+            "geometries": 16,
+            "textures": 5,
+            "programs": 12,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 2002.759668839739,
+            "mean": 0.4993110334498253,
+            "p50": 0.5,
+            "p95": 0.7999999999992724,
+            "max": 5.200000000000728,
+            "frames": 10015
+          },
+          "stats": {
+            "drawCalls": 31,
+            "triangles": 18520,
+            "geometries": 28,
+            "textures": 5,
+            "programs": 12,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1843.4525237980956,
+            "mean": 0.5424604035582558,
+            "p50": 0.5,
+            "p95": 0.9000000000014552,
+            "max": 3.7999999999992724,
+            "frames": 9218
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 26312,
+            "geometries": 30,
+            "textures": 5,
+            "programs": 12,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1736.2263773622637,
+            "mean": 0.5759617599631421,
+            "p50": 0.5999999999985448,
+            "p95": 1,
+            "max": 4,
+            "frames": 8682
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 3910,
+            "geometries": 30,
+            "textures": 5,
+            "programs": 12,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1564.8748100151984,
+            "mean": 0.6390287539936104,
+            "p50": 0.5,
+            "p95": 1.1000000000058208,
+            "max": 3,
+            "frames": 7825
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 1962,
+            "geometries": 30,
+            "textures": 5,
+            "programs": 12,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_pittosporum",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2086.0331173506115,
+            "mean": 0.47937877480586727,
+            "p50": 0.5,
+            "p95": 0.7000000000043656,
+            "max": 4.19999999999709,
+            "frames": 10431
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 5686,
+            "geometries": 32,
+            "textures": 5,
+            "programs": 20,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1884.886906785592,
+            "mean": 0.5305358090185679,
+            "p50": 0.5,
+            "p95": 0.9000000000014552,
+            "max": 2.5,
+            "frames": 9425
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 25264,
+            "geometries": 46,
+            "textures": 5,
+            "programs": 23,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1846.0892346459227,
+            "mean": 0.5416856245260531,
+            "p50": 0.5,
+            "p95": 0.9000000000014552,
+            "max": 2.400000000001455,
+            "frames": 9231
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 45792,
+            "geometries": 48,
+            "textures": 5,
+            "programs": 23,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1688.3662326753445,
+            "mean": 0.592288557213931,
+            "p50": 0.5999999999985448,
+            "p95": 1,
+            "max": 3.5,
+            "frames": 8442
+          },
+          "stats": {
+            "drawCalls": 19,
+            "triangles": 17546,
+            "geometries": 48,
+            "textures": 5,
+            "programs": 23,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1428.371432571347,
+            "mean": 0.7000980117614122,
+            "p50": 0.5999999999985448,
+            "p95": 1.2000000000043656,
+            "max": 3.1000000000058208,
+            "frames": 7142
+          },
+          "stats": {
+            "drawCalls": 11,
+            "triangles": 5858,
+            "geometries": 48,
+            "textures": 5,
+            "programs": 23,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_viburnum",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2014.8791072535635,
+            "mean": 0.4963076923076926,
+            "p50": 0.5,
+            "p95": 0.7999999999883585,
+            "max": 3.6000000000058208,
+            "frames": 10075
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 8522,
+            "geometries": 49,
+            "textures": 5,
+            "programs": 27,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1510.618725752908,
+            "mean": 0.6619804077310042,
+            "p50": 0.6000000000058208,
+            "p95": 1.1000000000058208,
+            "max": 2.6000000000058208,
+            "frames": 7554
+          },
+          "stats": {
+            "drawCalls": 39,
+            "triangles": 150528,
+            "geometries": 63,
+            "textures": 5,
+            "programs": 34,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1316.0947124230076,
+            "mean": 0.7598237349946808,
+            "p50": 0.6000000000058208,
+            "p95": 1.3999999999941792,
+            "max": 3.3999999999941792,
+            "frames": 6581
+          },
+          "stats": {
+            "drawCalls": 67,
+            "triangles": 317392,
+            "geometries": 72,
+            "textures": 5,
+            "programs": 34,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1418.8013678085033,
+            "mean": 0.7048202959830884,
+            "p50": 0.6999999999970896,
+            "p95": 1.1999999999970896,
+            "max": 3,
+            "frames": 7095
+          },
+          "stats": {
+            "drawCalls": 39,
+            "triangles": 420452,
+            "geometries": 72,
+            "textures": 5,
+            "programs": 34,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1383.1723365532673,
+            "mean": 0.7229757085020251,
+            "p50": 0.6000000000058208,
+            "p95": 1.3000000000029104,
+            "max": 14.5,
+            "frames": 6916
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 660386,
+            "geometries": 72,
+            "textures": 5,
+            "programs": 34,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_nandina",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2141.514339426424,
+            "mean": 0.4669592827792302,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 2.3000000000029104,
+            "frames": 10708
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 1118,
+            "geometries": 74,
+            "textures": 5,
+            "programs": 42,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1788.2,
+            "mean": 0.5592215635834917,
+            "p50": 0.5,
+            "p95": 0.9000000000087311,
+            "max": 2.6000000000058208,
+            "frames": 8941
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 8400,
+            "geometries": 88,
+            "textures": 5,
+            "programs": 45,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1979.7208111675545,
+            "mean": 0.5051217294676227,
+            "p50": 0.5,
+            "p95": 0.8999999999941792,
+            "max": 2.6000000000058208,
+            "frames": 9899
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 16814,
+            "geometries": 90,
+            "textures": 5,
+            "programs": 45,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1612.870970322376,
+            "mean": 0.6200123992560439,
+            "p50": 0.6000000000058208,
+            "p95": 1,
+            "max": 3.6000000000058208,
+            "frames": 8065
+          },
+          "stats": {
+            "drawCalls": 11,
+            "triangles": 4152,
+            "geometries": 90,
+            "textures": 5,
+            "programs": 45,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1481.111133331999,
+            "mean": 0.6751687820685934,
+            "p50": 0.5999999999912689,
+            "p95": 1.1999999999970896,
+            "max": 3.6000000000058208,
+            "frames": 7406
+          },
+          "stats": {
+            "drawCalls": 11,
+            "triangles": 1128,
+            "geometries": 90,
+            "textures": 5,
+            "programs": 45,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_hibiscus",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2053.1178752849837,
+            "mean": 0.48706409507110965,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 2.6000000000058208,
+            "frames": 10266
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 6578,
+            "geometries": 92,
+            "textures": 5,
+            "programs": 53,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1829.0902545847293,
+            "mean": 0.5467198775420936,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 3.6000000000058208,
+            "frames": 9146
+          },
+          "stats": {
+            "drawCalls": 47,
+            "triangles": 101390,
+            "geometries": 108,
+            "textures": 5,
+            "programs": 56,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1700.8,
+            "mean": 0.587958607714017,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 2.1000000000058208,
+            "frames": 8504
+          },
+          "stats": {
+            "drawCalls": 47,
+            "triangles": 153486,
+            "geometries": 113,
+            "textures": 5,
+            "programs": 56,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1787.892726436418,
+            "mean": 0.5593176733780748,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 3.3000000000174623,
+            "frames": 8940
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 185074,
+            "geometries": 113,
+            "textures": 5,
+            "programs": 56,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1255.999040153571,
+            "mean": 0.796178952396118,
+            "p50": 0.6999999999825377,
+            "p95": 1.3999999999941792,
+            "max": 4.7999999999883585,
+            "frames": 6281
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 238644,
+            "geometries": 113,
+            "textures": 5,
+            "programs": 56,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_rosa",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2041.7183312667564,
+            "mean": 0.4897835243412658,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 4,
+            "frames": 10209
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 4146,
+            "geometries": 115,
+            "textures": 5,
+            "programs": 64,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1789.4210578942107,
+            "mean": 0.5588399642378185,
+            "p50": 0.5999999999767169,
+            "p95": 0.8999999999941792,
+            "max": 3.5,
+            "frames": 8948
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 23128,
+            "geometries": 129,
+            "textures": 5,
+            "programs": 67,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1961.8430525557978,
+            "mean": 0.5097247706422012,
+            "p50": 0.5,
+            "p95": 0.8999999999941792,
+            "max": 15.5,
+            "frames": 9810
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 57480,
+            "geometries": 131,
+            "textures": 5,
+            "programs": 67,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1704.3318267269367,
+            "mean": 0.5867402018305542,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 3.7000000000116415,
+            "frames": 8522
+          },
+          "stats": {
+            "drawCalls": 23,
+            "triangles": 13650,
+            "geometries": 131,
+            "textures": 5,
+            "programs": 67,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1500.789889415487,
+            "mean": 0.6663157894736819,
+            "p50": 0.5999999999767169,
+            "p95": 1.2000000000116415,
+            "max": 3.1999999999825377,
+            "frames": 7505
+          },
+          "stats": {
+            "drawCalls": 15,
+            "triangles": 4884,
+            "geometries": 131,
+            "textures": 5,
+            "programs": 67,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_rhododendron",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 1975.6814591124462,
+            "mean": 0.5061544690758192,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 3.5,
+            "frames": 9879
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 5390,
+            "geometries": 133,
+            "textures": 5,
+            "programs": 75,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1801.8918864868044,
+            "mean": 0.5549722530521662,
+            "p50": 0.5,
+            "p95": 0.8999999999941792,
+            "max": 2.3999999999941792,
+            "frames": 9010
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 24820,
+            "geometries": 147,
+            "textures": 5,
+            "programs": 78,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1752.2,
+            "mean": 0.5707111060381235,
+            "p50": 0.5999999999767169,
+            "p95": 0.8999999999941792,
+            "max": 2.3999999999941792,
+            "frames": 8761
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 65272,
+            "geometries": 149,
+            "textures": 5,
+            "programs": 78,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1577.1999999999998,
+            "mean": 0.63403499873193,
+            "p50": 0.6000000000058208,
+            "p95": 1,
+            "max": 18.10000000000582,
+            "frames": 7886
+          },
+          "stats": {
+            "drawCalls": 27,
+            "triangles": 23390,
+            "geometries": 149,
+            "textures": 5,
+            "programs": 78,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1274.094217387824,
+            "mean": 0.7848713119899579,
+            "p50": 0.7000000000116415,
+            "p95": 1.3000000000174623,
+            "max": 3.8000000000174623,
+            "frames": 6372
+          },
+          "stats": {
+            "drawCalls": 23,
+            "triangles": 13650,
+            "geometries": 149,
+            "textures": 5,
+            "programs": 78,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_camellia",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2032.8,
+            "mean": 0.4919323101141283,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 3.599999999976717,
+            "frames": 10164
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 6658,
+            "geometries": 151,
+            "textures": 5,
+            "programs": 86,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1484.3625019996834,
+            "mean": 0.6736898827967114,
+            "p50": 0.6999999999825377,
+            "p95": 1.1000000000058208,
+            "max": 2.8999999999941792,
+            "frames": 7423
+          },
+          "stats": {
+            "drawCalls": 47,
+            "triangles": 100760,
+            "geometries": 167,
+            "textures": 5,
+            "programs": 89,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1755.189377274735,
+            "mean": 0.5697390908055118,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 2.7999999999883585,
+            "frames": 8777
+          },
+          "stats": {
+            "drawCalls": 43,
+            "triangles": 137544,
+            "geometries": 171,
+            "textures": 5,
+            "programs": 89,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1569.2,
+            "mean": 0.637267397399949,
+            "p50": 0.6000000000058208,
+            "p95": 1.1000000000058208,
+            "max": 2.7999999999883585,
+            "frames": 7846
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 156828,
+            "geometries": 171,
+            "textures": 5,
+            "programs": 89,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1274.7490100395953,
+            "mean": 0.7844681518669614,
+            "p50": 0.7000000000116415,
+            "p95": 1.3000000000174623,
+            "max": 5.7000000000116415,
+            "frames": 6374
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 180204,
+            "geometries": 171,
+            "textures": 5,
+            "programs": 89,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_cercis",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2060.358792824141,
+            "mean": 0.48535235876528887,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 2.2999999999883585,
+            "frames": 10302
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 12186,
+            "geometries": 172,
+            "textures": 5,
+            "programs": 93,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1407.2311322641349,
+            "mean": 0.7106153190279916,
+            "p50": 0.7000000000116415,
+            "p95": 1.2000000000116415,
+            "max": 3.400000000023283,
+            "frames": 7037
+          },
+          "stats": {
+            "drawCalls": 39,
+            "triangles": 113472,
+            "geometries": 186,
+            "textures": 5,
+            "programs": 100,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1393.3442662293476,
+            "mean": 0.7176977178125465,
+            "p50": 0.5999999999767169,
+            "p95": 1.3000000000465661,
+            "max": 4.600000000034925,
+            "frames": 6967
+          },
+          "stats": {
+            "drawCalls": 67,
+            "triangles": 195760,
+            "geometries": 195,
+            "textures": 5,
+            "programs": 100,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1613.1677366452748,
+            "mean": 0.6198983387056752,
+            "p50": 0.5999999999767169,
+            "p95": 1,
+            "max": 3.2999999999883585,
+            "frames": 8066
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 340914,
+            "geometries": 195,
+            "textures": 5,
+            "programs": 100,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1284.1743165136606,
+            "mean": 0.7787104812334582,
+            "p50": 0.6999999999534339,
+            "p95": 1.400000000023283,
+            "max": 4.600000000034925,
+            "frames": 6421
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 495780,
+            "geometries": 195,
+            "textures": 5,
+            "programs": 100,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_gardenia",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2131.429485641139,
+            "mean": 0.4691686995684015,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 2.3999999999650754,
+            "frames": 10658
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 5026,
+            "geometries": 197,
+            "textures": 5,
+            "programs": 108,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1853.851691864642,
+            "mean": 0.5394174757281579,
+            "p50": 0.5,
+            "p95": 0.8000000000465661,
+            "max": 2.599999999976717,
+            "frames": 9270
+          },
+          "stats": {
+            "drawCalls": 31,
+            "triangles": 19494,
+            "geometries": 210,
+            "textures": 5,
+            "programs": 111,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1710.2,
+            "mean": 0.584726932522512,
+            "p50": 0.5999999999767169,
+            "p95": 0.9000000000232831,
+            "max": 12,
+            "frames": 8551
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 40922,
+            "geometries": 212,
+            "textures": 5,
+            "programs": 111,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1616.5030098194147,
+            "mean": 0.6186193245082257,
+            "p50": 0.6000000000349246,
+            "p95": 1,
+            "max": 12.799999999988358,
+            "frames": 8083
+          },
+          "stats": {
+            "drawCalls": 11,
+            "triangles": 4884,
+            "geometries": 212,
+            "textures": 5,
+            "programs": 111,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1466.2826973842025,
+            "mean": 0.6819967266775809,
+            "p50": 0.5999999999767169,
+            "p95": 1.2000000000116415,
+            "max": 3.2999999999883585,
+            "frames": 7332
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 1962,
+            "geometries": 212,
+            "textures": 5,
+            "programs": 111,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_syringa",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2062.0350371970385,
+            "mean": 0.484957812045385,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 4.400000000023283,
+            "frames": 10311
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 14430,
+            "geometries": 213,
+            "textures": 5,
+            "programs": 115,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1671.4328567143286,
+            "mean": 0.5982890643694664,
+            "p50": 0.5,
+            "p95": 1.1000000000349246,
+            "max": 2.900000000023283,
+            "frames": 8358
+          },
+          "stats": {
+            "drawCalls": 51,
+            "triangles": 103790,
+            "geometries": 231,
+            "textures": 5,
+            "programs": 122,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1637.1345146194305,
+            "mean": 0.6108233569508861,
+            "p50": 0.5,
+            "p95": 1.1000000000349246,
+            "max": 3.8999999999650754,
+            "frames": 8186
+          },
+          "stats": {
+            "drawCalls": 51,
+            "triangles": 146994,
+            "geometries": 235,
+            "textures": 5,
+            "programs": 122,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1616.7736516887599,
+            "mean": 0.6185157699443428,
+            "p50": 0.5,
+            "p95": 1.099999999976717,
+            "max": 3.1000000000349246,
+            "frames": 8085
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 164620,
+            "geometries": 235,
+            "textures": 5,
+            "programs": 122,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1490.9403623855012,
+            "mean": 0.6707176391683449,
+            "p50": 0.5999999999767169,
+            "p95": 1.2000000000116415,
+            "max": 10.799999999988358,
+            "frames": 7455
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 203580,
+            "geometries": 235,
+            "textures": 5,
+            "programs": 122,
+            "objects": 1000
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shrub_nerium",
+      "tiers": [
+        {
+          "count": 1,
+          "sample": {
+            "fps": 2176.025917926556,
+            "mean": 0.45955334987593266,
+            "p50": 0.5,
+            "p95": 0.7000000000116415,
+            "max": 4.400000000023283,
+            "frames": 10881
+          },
+          "stats": {
+            "drawCalls": 7,
+            "triangles": 13554,
+            "geometries": 236,
+            "textures": 5,
+            "programs": 126,
+            "objects": 1
+          }
+        },
+        {
+          "count": 20,
+          "sample": {
+            "fps": 1761.3886333639841,
+            "mean": 0.5677338782924654,
+            "p50": 0.5,
+            "p95": 1.099999999976717,
+            "max": 2.2000000000116415,
+            "frames": 8808
+          },
+          "stats": {
+            "drawCalls": 47,
+            "triangles": 91386,
+            "geometries": 253,
+            "textures": 5,
+            "programs": 133,
+            "objects": 20
+          }
+        },
+        {
+          "count": 100,
+          "sample": {
+            "fps": 1626.5674686506156,
+            "mean": 0.6147915898192592,
+            "p50": 0.5999999999767169,
+            "p95": 1,
+            "max": 3,
+            "frames": 8133
+          },
+          "stats": {
+            "drawCalls": 47,
+            "triangles": 129856,
+            "geometries": 258,
+            "textures": 5,
+            "programs": 133,
+            "objects": 100
+          }
+        },
+        {
+          "count": 500,
+          "sample": {
+            "fps": 1754.9894012718353,
+            "mean": 0.5698040109389283,
+            "p50": 0.5,
+            "p95": 1,
+            "max": 3.3999999999650754,
+            "frames": 8776
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 190918,
+            "geometries": 258,
+            "textures": 5,
+            "programs": 133,
+            "objects": 500
+          }
+        },
+        {
+          "count": 1000,
+          "sample": {
+            "fps": 1401.2,
+            "mean": 0.7136739937196689,
+            "p50": 0.5999999999767169,
+            "p95": 1.2999999999883585,
+            "max": 3.1000000000349246,
+            "frames": 7006
+          },
+          "stats": {
+            "drawCalls": 35,
+            "triangles": 231826,
+            "geometries": 258,
+            "textures": 5,
+            "programs": 133,
+            "objects": 1000
+          }
+        }
+      ]
+    }
+  ],
+  "resourceContract": {
+    "asset_shrub_camellia": {
+      "draws": [
+        {
+          "count": 20,
+          "drawCalls": 43,
+          "geometries": 259
+        },
+        {
+          "count": 500,
+          "drawCalls": 35,
+          "geometries": 259
+        },
+        {
+          "count": 1000,
+          "drawCalls": 35,
+          "geometries": 259
+        }
+      ],
+      "cleared": true,
+      "afterClearObjects": 0,
+      "cycles10": {
+        "first": {
+          "drawCalls": 7,
+          "geometries": 259,
+          "textures": 5,
+          "programs": 133,
+          "objects": 100
+        },
+        "last": {
+          "drawCalls": 7,
+          "geometries": 259,
+          "textures": 5,
+          "programs": 133,
+          "objects": 100
+        },
+        "stable": true
+      }
+    },
+    "asset_shrub_euonymus": {
+      "draws": [
+        {
+          "count": 20,
+          "drawCalls": 35,
+          "geometries": 260
+        },
+        {
+          "count": 500,
+          "drawCalls": 11,
+          "geometries": 260
+        },
+        {
+          "count": 1000,
+          "drawCalls": 7,
+          "geometries": 260
+        }
+      ],
+      "cleared": true,
+      "afterClearObjects": 0,
+      "cycles10": {
+        "first": {
+          "drawCalls": 3,
+          "geometries": 260,
+          "textures": 5,
+          "programs": 137,
+          "objects": 100
+        },
+        "last": {
+          "drawCalls": 3,
+          "geometries": 260,
+          "textures": 5,
+          "programs": 137,
+          "objects": 100
+        },
+        "stable": true
+      }
+    },
+    "asset_shrub_nandina": {
+      "draws": [
+        {
+          "count": 20,
+          "drawCalls": 35,
+          "geometries": 260
+        },
+        {
+          "count": 500,
+          "drawCalls": 19,
+          "geometries": 260
+        },
+        {
+          "count": 1000,
+          "drawCalls": 11,
+          "geometries": 260
+        }
+      ],
+      "cleared": true,
+      "afterClearObjects": 0,
+      "cycles10": {
+        "first": {
+          "drawCalls": 3,
+          "geometries": 260,
+          "textures": 5,
+          "programs": 137,
+          "objects": 100
+        },
+        "last": {
+          "drawCalls": 3,
+          "geometries": 260,
+          "textures": 5,
+          "programs": 137,
+          "objects": 100
+        },
+        "stable": true
+      }
+    }
+  },
+  "shadowAB": {
+    "sunShadowOff": {
+      "fps": 1486.4256787160598,
+      "mean": 0.6727547931382462,
+      "p50": 0.5999999999767169,
+      "p95": 1.2000000000116415,
+      "max": 3,
+      "frames": 5946
+    },
+    "sunShadowOn": {
+      "fps": 1423.1788410579636,
+      "mean": 0.7026523801159237,
+      "p50": 0.5999999999767169,
+      "p95": 1.2999999999883585,
+      "max": 2.400000000023283,
+      "frames": 5693
+    }
+  },
+  "consoleNoise": []
+}

@@ -1,0 +1,252 @@
+{
+  "asset": "hibiscus",
+  "axisName": "紫粉轴",
+  "distance": 14,
+  "frame": "1920x1080",
+  "default": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 3585,
+      "shadowBgExcluded": 6652,
+      "bbox": {
+        "minX": 743,
+        "minY": 433,
+        "maxX": 1053,
+        "maxY": 1073
+      },
+      "selfBoxPct": 1.8
+    },
+    "axisPct": 33.5,
+    "axisPx": 1201,
+    "axisSplit": {
+      "lilacEnd": 29.8,
+      "roseEnd": 3.7
+    },
+    "greenPct": 22,
+    "branchPct": 44.5,
+    "greenMean": {
+      "rgb": [
+        86.5,
+        123.2,
+        104.3
+      ],
+      "gMinusR": 36.7,
+      "luma": 110.1
+    },
+    "axisMean": {
+      "rgb": [
+        151.4,
+        160.9,
+        163.1
+      ],
+      "rMinusG": -9.5,
+      "luma": 158.5
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 801,
+        "greenPct": 44,
+        "axisPct": 54,
+        "axisPx": 429,
+        "otherPct": 2
+      },
+      {
+        "rows": "480-539",
+        "diff": 552,
+        "greenPct": 22,
+        "axisPct": 52,
+        "axisPx": 289,
+        "otherPct": 25
+      },
+      {
+        "rows": "540-599",
+        "diff": 992,
+        "greenPct": 27,
+        "axisPct": 36,
+        "axisPx": 361,
+        "otherPct": 37
+      },
+      {
+        "rows": "600-659",
+        "diff": 168,
+        "greenPct": 0,
+        "axisPct": 7,
+        "axisPx": 11,
+        "otherPct": 93
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1072,
+        "greenPct": 4,
+        "axisPct": 10,
+        "axisPx": 111,
+        "otherPct": 85
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 35.7,
+      "maxBandRows": "420-479"
+    }
+  },
+  "foliage": {
+    "frame": "1920x1080",
+    "diffMask": {
+      "materialPixels": 3507,
+      "shadowBgExcluded": 6692,
+      "bbox": {
+        "minX": 743,
+        "minY": 433,
+        "maxX": 1056,
+        "maxY": 1073
+      },
+      "selfBoxPct": 1.7
+    },
+    "axisPct": 30.5,
+    "axisPx": 1071,
+    "axisSplit": {
+      "lilacEnd": 28.8,
+      "roseEnd": 1.7
+    },
+    "greenPct": 25.2,
+    "branchPct": 44.3,
+    "greenMean": {
+      "rgb": [
+        85.2,
+        122.1,
+        103.4
+      ],
+      "gMinusR": 36.9,
+      "luma": 108.9
+    },
+    "axisMean": {
+      "rgb": [
+        145.8,
+        160.3,
+        157.3
+      ],
+      "rMinusG": -14.5,
+      "luma": 154.5
+    },
+    "bandProfile": [
+      {
+        "rows": "420-479",
+        "diff": 757,
+        "greenPct": 52,
+        "axisPct": 47,
+        "axisPx": 358,
+        "otherPct": 1
+      },
+      {
+        "rows": "480-539",
+        "diff": 548,
+        "greenPct": 28,
+        "axisPct": 48,
+        "axisPx": 264,
+        "otherPct": 24
+      },
+      {
+        "rows": "540-599",
+        "diff": 964,
+        "greenPct": 30,
+        "axisPct": 34,
+        "axisPx": 330,
+        "otherPct": 36
+      },
+      {
+        "rows": "600-659",
+        "diff": 168,
+        "greenPct": 0,
+        "axisPct": 7,
+        "axisPx": 11,
+        "otherPct": 93
+      },
+      {
+        "rows": "1020-1079",
+        "diff": 1070,
+        "greenPct": 4,
+        "axisPct": 10,
+        "axisPx": 108,
+        "otherPct": 86
+      }
+    ],
+    "bandConcentration": {
+      "maxBandSharePct": 33.4,
+      "maxBandRows": "420-479"
+    }
+  },
+  "net": {
+    "axisPctDeltaPp": 3,
+    "axisPx": 130,
+    "greenPctDeltaPp": -3.2
+  },
+  "anchorCheck": {
+    "leaf": {
+      "hex": "#3a6344",
+      "rgb": [
+        58,
+        99,
+        68
+      ],
+      "classified": "green",
+      "expect": "green",
+      "pass": true
+    },
+    "flowerWhite": {
+      "hex": "#f5f2ec",
+      "rgb": [
+        245,
+        242,
+        236
+      ],
+      "classified": "branch",
+      "expect": "branch",
+      "pass": true
+    },
+    "flowerPink": {
+      "hex": "#f0c4cd",
+      "rgb": [
+        240,
+        196,
+        205
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerLilac": {
+      "hex": "#c9b7dd",
+      "rgb": [
+        201,
+        183,
+        221
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "flowerRose": {
+      "hex": "#ab5f92",
+      "rgb": [
+        171,
+        95,
+        146
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    },
+    "crownBlossom": {
+      "hex": "#c9bdd1",
+      "rgb": [
+        201,
+        189,
+        209
+      ],
+      "classified": "axis",
+      "expect": "axis",
+      "pass": true
+    }
+  },
+  "bands": null
+}

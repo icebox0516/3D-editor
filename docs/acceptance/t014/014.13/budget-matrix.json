@@ -1,0 +1,3091 @@
+{
+  "canary": {
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "budget": {
+    "rows": [
+      {
+        "member": "euonymus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3710,
+        "cardTriangles": 6660,
+        "groupSum": 10370,
+        "indexTriangles": 10370,
+        "total": 10370,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "euonymus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1386,
+        "cardTriangles": 3332,
+        "groupSum": 4718,
+        "indexTriangles": 4718,
+        "total": 4718,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "euonymus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 490,
+        "cardTriangles": 884,
+        "groupSum": 1374,
+        "indexTriangles": 1374,
+        "total": 1374,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "euonymus",
+        "card": "clipped",
+        "geometryPreset": "clipped",
+        "level": "high",
+        "groups": 2,
+        "bark": 3710,
+        "cardTriangles": 6090,
+        "groupSum": 9800,
+        "indexTriangles": 9800,
+        "total": 9800,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "euonymus",
+        "card": "clipped",
+        "geometryPreset": "clipped",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1386,
+        "cardTriangles": 3028,
+        "groupSum": 4414,
+        "indexTriangles": 4414,
+        "total": 4414,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "euonymus",
+        "card": "clipped",
+        "geometryPreset": "clipped",
+        "level": "low",
+        "groups": 2,
+        "bark": 490,
+        "cardTriangles": 884,
+        "groupSum": 1374,
+        "indexTriangles": 1374,
+        "total": 1374,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "aurea",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3710,
+        "cardTriangles": 6660,
+        "groupSum": 10370,
+        "indexTriangles": 10370,
+        "total": 10370,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "aurea",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1386,
+        "cardTriangles": 3332,
+        "groupSum": 4718,
+        "indexTriangles": 4718,
+        "total": 4718,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "aurea",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 490,
+        "cardTriangles": 884,
+        "groupSum": 1374,
+        "indexTriangles": 1374,
+        "total": 1374,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "albo",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3710,
+        "cardTriangles": 6660,
+        "groupSum": 10370,
+        "indexTriangles": 10370,
+        "total": 10370,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "albo",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1386,
+        "cardTriangles": 3332,
+        "groupSum": 4718,
+        "indexTriangles": 4718,
+        "total": 4718,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "euonymus",
+        "card": "albo",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 490,
+        "cardTriangles": 884,
+        "groupSum": 1374,
+        "indexTriangles": 1374,
+        "total": 1374,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 4454,
+        "groupSum": 7634,
+        "indexTriangles": 7634,
+        "total": 7634,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 2234,
+        "groupSum": 3422,
+        "indexTriangles": 3422,
+        "total": 3422,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 420,
+        "cardTriangles": 424,
+        "groupSum": 844,
+        "indexTriangles": 844,
+        "total": 844,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 3892,
+        "groupSum": 7072,
+        "indexTriangles": 7072,
+        "total": 7072,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "pittosporum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 2234,
+        "groupSum": 3422,
+        "indexTriangles": 3422,
+        "total": 3422,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "low",
+        "groups": 2,
+        "bark": 420,
+        "cardTriangles": 424,
+        "groupSum": 844,
+        "indexTriangles": 844,
+        "total": 844,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "variegata",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 4454,
+        "groupSum": 7634,
+        "indexTriangles": 7634,
+        "total": 7634,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "variegata",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 2234,
+        "groupSum": 3422,
+        "indexTriangles": 3422,
+        "total": 3422,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "pittosporum",
+        "card": "variegata",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 420,
+        "cardTriangles": 424,
+        "groupSum": 844,
+        "indexTriangles": 844,
+        "total": 844,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "sharedGeometryWithDefault": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "viburnum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 2296,
+        "cardTriangles": 3092,
+        "groupSum": 5388,
+        "indexTriangles": 5388,
+        "total": 5388,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "viburnum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 840,
+        "cardTriangles": 3092,
+        "groupSum": 3932,
+        "indexTriangles": 3932,
+        "total": 3932,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "viburnum",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 328,
+        "cardTriangles": 1000,
+        "groupSum": 1328,
+        "indexTriangles": 1328,
+        "total": 1328,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "viburnum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "high",
+        "groups": 2,
+        "bark": 2296,
+        "cardTriangles": 3066,
+        "groupSum": 5362,
+        "indexTriangles": 5362,
+        "total": 5362,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "viburnum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "mid",
+        "groups": 2,
+        "bark": 840,
+        "cardTriangles": 3066,
+        "groupSum": 3906,
+        "indexTriangles": 3906,
+        "total": 3906,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "viburnum",
+        "card": "blossom",
+        "geometryPreset": "blossom",
+        "level": "low",
+        "groups": 2,
+        "bark": 328,
+        "cardTriangles": 1000,
+        "groupSum": 1328,
+        "indexTriangles": 1328,
+        "total": 1328,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "nandina",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 1116,
+        "cardTriangles": 158,
+        "groupSum": 1274,
+        "indexTriangles": 1274,
+        "total": 1274,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nandina",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 106,
+        "groupSum": 598,
+        "indexTriangles": 598,
+        "total": 598,
+        "band": "UNDER",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nandina",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 148,
+        "groupSum": 640,
+        "indexTriangles": 640,
+        "total": 640,
+        "band": "UNDER",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nandina",
+        "card": "autumn",
+        "geometryPreset": "autumn",
+        "level": "high",
+        "groups": 2,
+        "bark": 1116,
+        "cardTriangles": 158,
+        "groupSum": 1274,
+        "indexTriangles": 1274,
+        "total": 1274,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "nandina",
+        "card": "autumn",
+        "geometryPreset": "autumn",
+        "level": "mid",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 106,
+        "groupSum": 598,
+        "indexTriangles": 598,
+        "total": 598,
+        "band": "UNDER",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "nandina",
+        "card": "autumn",
+        "geometryPreset": "autumn",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 148,
+        "groupSum": 640,
+        "indexTriangles": 640,
+        "total": 640,
+        "band": "UNDER",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 5540,
+        "groupSum": 8792,
+        "indexTriangles": 8792,
+        "total": 8792,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 3040,
+        "groupSum": 3916,
+        "indexTriangles": 3916,
+        "total": 3916,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 974,
+        "groupSum": 1466,
+        "indexTriangles": 1466,
+        "total": 1466,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 5540,
+        "groupSum": 8792,
+        "indexTriangles": 8792,
+        "total": 8792,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 3040,
+        "groupSum": 3916,
+        "indexTriangles": 3916,
+        "total": 3916,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "hibiscus",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 744,
+        "groupSum": 1236,
+        "indexTriangles": 1236,
+        "total": 1236,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "rosa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 2650,
+        "cardTriangles": 3030,
+        "groupSum": 5680,
+        "indexTriangles": 5680,
+        "total": 5680,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rosa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 730,
+        "cardTriangles": 1732,
+        "groupSum": 2462,
+        "indexTriangles": 2462,
+        "total": 2462,
+        "band": "UNDER",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rosa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 410,
+        "cardTriangles": 632,
+        "groupSum": 1042,
+        "indexTriangles": 1042,
+        "total": 1042,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rosa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 2650,
+        "cardTriangles": 3030,
+        "groupSum": 5680,
+        "indexTriangles": 5680,
+        "total": 5680,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "rosa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 730,
+        "cardTriangles": 1732,
+        "groupSum": 2462,
+        "indexTriangles": 2462,
+        "total": 2462,
+        "band": "UNDER",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "rosa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 410,
+        "cardTriangles": 560,
+        "groupSum": 970,
+        "indexTriangles": 970,
+        "total": 970,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "rhododendron",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 4568,
+        "groupSum": 7748,
+        "indexTriangles": 7748,
+        "total": 7748,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rhododendron",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2504,
+        "groupSum": 3380,
+        "indexTriangles": 3380,
+        "total": 3380,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rhododendron",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 778,
+        "groupSum": 1270,
+        "indexTriangles": 1270,
+        "total": 1270,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "rhododendron",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 4568,
+        "groupSum": 7748,
+        "indexTriangles": 7748,
+        "total": 7748,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "rhododendron",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2504,
+        "groupSum": 3380,
+        "indexTriangles": 3380,
+        "total": 3380,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "rhododendron",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 688,
+        "groupSum": 1180,
+        "indexTriangles": 1180,
+        "total": 1180,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "camellia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 4572,
+        "cardTriangles": 8600,
+        "groupSum": 13172,
+        "indexTriangles": 13172,
+        "total": 13172,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "camellia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 3182,
+        "groupSum": 4370,
+        "indexTriangles": 4370,
+        "total": 4370,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "camellia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 612,
+        "cardTriangles": 662,
+        "groupSum": 1274,
+        "indexTriangles": 1274,
+        "total": 1274,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "camellia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 4572,
+        "cardTriangles": 8600,
+        "groupSum": 13172,
+        "indexTriangles": 13172,
+        "total": 13172,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "camellia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 3182,
+        "groupSum": 4370,
+        "indexTriangles": 4370,
+        "total": 4370,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "camellia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 612,
+        "cardTriangles": 608,
+        "groupSum": 1220,
+        "indexTriangles": 1220,
+        "total": 1220,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "cercis",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 4644,
+        "cardTriangles": 1584,
+        "groupSum": 6228,
+        "indexTriangles": 6228,
+        "total": 6228,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "cercis",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 1584,
+        "groupSum": 2772,
+        "indexTriangles": 2772,
+        "total": 2772,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "cercis",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 612,
+        "cardTriangles": 622,
+        "groupSum": 1234,
+        "indexTriangles": 1234,
+        "total": 1234,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "cercis",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 4644,
+        "cardTriangles": 7848,
+        "groupSum": 12492,
+        "indexTriangles": 12492,
+        "total": 12492,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "cercis",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 1188,
+        "cardTriangles": 2592,
+        "groupSum": 3780,
+        "indexTriangles": 3780,
+        "total": 3780,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "cercis",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 612,
+        "cardTriangles": 632,
+        "groupSum": 1244,
+        "indexTriangles": 1244,
+        "total": 1244,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "gardenia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 3810,
+        "groupSum": 6990,
+        "indexTriangles": 6990,
+        "total": 6990,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "gardenia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2152,
+        "groupSum": 3028,
+        "indexTriangles": 3028,
+        "total": 3028,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "gardenia",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 642,
+        "groupSum": 1134,
+        "indexTriangles": 1134,
+        "total": 1134,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "gardenia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 3180,
+        "cardTriangles": 3810,
+        "groupSum": 6990,
+        "indexTriangles": 6990,
+        "total": 6990,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "gardenia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2152,
+        "groupSum": 3028,
+        "indexTriangles": 3028,
+        "total": 3028,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "gardenia",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 624,
+        "groupSum": 1116,
+        "indexTriangles": 1116,
+        "total": 1116,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "syringa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 5610,
+        "groupSum": 8862,
+        "indexTriangles": 8862,
+        "total": 8862,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "syringa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2774,
+        "groupSum": 3650,
+        "indexTriangles": 3650,
+        "total": 3650,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "syringa",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 748,
+        "groupSum": 1240,
+        "indexTriangles": 1240,
+        "total": 1240,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "syringa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 5610,
+        "groupSum": 8862,
+        "indexTriangles": 8862,
+        "total": 8862,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "syringa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2774,
+        "groupSum": 3650,
+        "indexTriangles": 3650,
+        "total": 3650,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "syringa",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 720,
+        "groupSum": 1212,
+        "indexTriangles": 1212,
+        "total": 1212,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      },
+      {
+        "member": "nerium",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 4498,
+        "groupSum": 7750,
+        "indexTriangles": 7750,
+        "total": 7750,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nerium",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2500,
+        "groupSum": 3376,
+        "indexTriangles": 3376,
+        "total": 3376,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nerium",
+        "card": "default",
+        "geometryPreset": "default",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 748,
+        "groupSum": 1240,
+        "indexTriangles": 1240,
+        "total": 1240,
+        "band": "in-band",
+        "groupSumEqIndex": true
+      },
+      {
+        "member": "nerium",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "high",
+        "groups": 2,
+        "bark": 3252,
+        "cardTriangles": 4498,
+        "groupSum": 7750,
+        "indexTriangles": 7750,
+        "total": 7750,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "nerium",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "mid",
+        "groups": 2,
+        "bark": 876,
+        "cardTriangles": 2500,
+        "groupSum": 3376,
+        "indexTriangles": 3376,
+        "total": 3376,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": true
+      },
+      {
+        "member": "nerium",
+        "card": "foliage",
+        "geometryPreset": "foliage",
+        "level": "low",
+        "groups": 2,
+        "bark": 492,
+        "cardTriangles": 712,
+        "groupSum": 1204,
+        "indexTriangles": 1204,
+        "total": 1204,
+        "band": "in-band",
+        "groupSumEqIndex": true,
+        "eqDefaultCard": false
+      }
+    ],
+    "summary": {
+      "combos": 81,
+      "inBand": 75,
+      "over": 0,
+      "under": 6,
+      "metaMismatch": []
+    },
+    "metaAudit": [
+      {
+        "member": "euonymus",
+        "metaTriangleCount": 10370,
+        "highDefaultTotal": 10370,
+        "eq": true
+      },
+      {
+        "member": "pittosporum",
+        "metaTriangleCount": 7634,
+        "highDefaultTotal": 7634,
+        "eq": true
+      },
+      {
+        "member": "viburnum",
+        "metaTriangleCount": 5388,
+        "highDefaultTotal": 5388,
+        "eq": true
+      },
+      {
+        "member": "nandina",
+        "metaTriangleCount": 1274,
+        "highDefaultTotal": 1274,
+        "eq": true
+      },
+      {
+        "member": "hibiscus",
+        "metaTriangleCount": 8792,
+        "highDefaultTotal": 8792,
+        "eq": true
+      },
+      {
+        "member": "rosa",
+        "metaTriangleCount": 5680,
+        "highDefaultTotal": 5680,
+        "eq": true
+      },
+      {
+        "member": "rhododendron",
+        "metaTriangleCount": 7748,
+        "highDefaultTotal": 7748,
+        "eq": true
+      },
+      {
+        "member": "camellia",
+        "metaTriangleCount": 13172,
+        "highDefaultTotal": 13172,
+        "eq": true
+      },
+      {
+        "member": "cercis",
+        "metaTriangleCount": 6228,
+        "highDefaultTotal": 6228,
+        "eq": true
+      },
+      {
+        "member": "gardenia",
+        "metaTriangleCount": 6990,
+        "highDefaultTotal": 6990,
+        "eq": true
+      },
+      {
+        "member": "syringa",
+        "metaTriangleCount": 8862,
+        "highDefaultTotal": 8862,
+        "eq": true
+      },
+      {
+        "member": "nerium",
+        "metaTriangleCount": 7750,
+        "highDefaultTotal": 7750,
+        "eq": true
+      }
+    ],
+    "knownChecks": [
+      {
+        "item": "nandina Mid 越下界（少大卡构型——B2 分带重估）",
+        "total": 598,
+        "band": "UNDER",
+        "eqDefaultCard": null
+      },
+      {
+        "item": "nandina Low 越下界（少大卡构型——B2 分带重估）",
+        "total": 640,
+        "band": "UNDER",
+        "eqDefaultCard": null
+      },
+      {
+        "item": "rosa Mid 微越下界（预期 2462 vs 2500——B2 第三数据点）",
+        "total": 2462,
+        "band": "UNDER",
+        "eqDefaultCard": null
+      },
+      {
+        "item": "syringa High 带内上区（预期 9282 ≤ 20000）",
+        "total": 8862,
+        "band": "in-band",
+        "eqDefaultCard": null
+      },
+      {
+        "item": "euonymus aurea ≡ default（材质级变体共享几何——三档恒等）",
+        "rows": [
+          {
+            "total": 10370,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 4718,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 1374,
+            "band": "in-band",
+            "eqDefaultCard": true
+          }
+        ]
+      },
+      {
+        "item": "euonymus albo ≡ default（材质级变体共享几何——三档恒等）",
+        "rows": [
+          {
+            "total": 10370,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 4718,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 1374,
+            "band": "in-band",
+            "eqDefaultCard": true
+          }
+        ]
+      },
+      {
+        "item": "pittosporum variegata ≡ default（材质级变体共享几何——三档恒等）",
+        "rows": [
+          {
+            "total": 7634,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 3422,
+            "band": "in-band",
+            "eqDefaultCard": true
+          },
+          {
+            "total": 844,
+            "band": "in-band",
+            "eqDefaultCard": true
+          }
+        ]
+      }
+    ]
+  },
+  "slots": {
+    "rows": [
+      {
+        "member": "euonymus",
+        "slot": 0,
+        "seed": 3514753436,
+        "height": 1.13,
+        "xExtent": 1.005,
+        "zExtent": 1.16,
+        "width": 1.16,
+        "wh": 1.027,
+        "whMean": 0.958,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 1,
+        "seed": 2930019680,
+        "height": 1.072,
+        "xExtent": 1.194,
+        "zExtent": 1.109,
+        "width": 1.194,
+        "wh": 1.114,
+        "whMean": 1.074,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 2,
+        "seed": 113077607,
+        "height": 1.129,
+        "xExtent": 1.129,
+        "zExtent": 0.933,
+        "width": 1.129,
+        "wh": 1,
+        "whMean": 0.913,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 3,
+        "seed": 1012326139,
+        "height": 1.047,
+        "xExtent": 1.038,
+        "zExtent": 0.909,
+        "width": 1.038,
+        "wh": 0.991,
+        "whMean": 0.93,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 4,
+        "seed": 829061706,
+        "height": 1.062,
+        "xExtent": 1.197,
+        "zExtent": 0.982,
+        "width": 1.197,
+        "wh": 1.127,
+        "whMean": 1.026,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 5,
+        "seed": 2026986302,
+        "height": 1.063,
+        "xExtent": 1.029,
+        "zExtent": 0.935,
+        "width": 1.029,
+        "wh": 0.968,
+        "whMean": 0.924,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 6,
+        "seed": 3607751344,
+        "height": 1.065,
+        "xExtent": 1.022,
+        "zExtent": 1.025,
+        "width": 1.025,
+        "wh": 0.962,
+        "whMean": 0.961,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "euonymus",
+        "slot": 7,
+        "seed": 2215140626,
+        "height": 1.084,
+        "xExtent": 1.105,
+        "zExtent": 0.815,
+        "width": 1.105,
+        "wh": 1.019,
+        "whMean": 0.886,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.2,
+          "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 0,
+        "seed": 1165403304,
+        "height": 1.488,
+        "xExtent": 1.233,
+        "zExtent": 1.514,
+        "width": 1.514,
+        "wh": 1.017,
+        "whMean": 0.923,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 1,
+        "seed": 826170780,
+        "height": 1.465,
+        "xExtent": 1.34,
+        "zExtent": 1.344,
+        "width": 1.344,
+        "wh": 0.917,
+        "whMean": 0.916,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 2,
+        "seed": 3623361163,
+        "height": 1.416,
+        "xExtent": 1.295,
+        "zExtent": 1.435,
+        "width": 1.435,
+        "wh": 1.013,
+        "whMean": 0.964,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 3,
+        "seed": 601070143,
+        "height": 1.675,
+        "xExtent": 1.379,
+        "zExtent": 1.718,
+        "width": 1.718,
+        "wh": 1.026,
+        "whMean": 0.924,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 4,
+        "seed": 756121682,
+        "height": 1.523,
+        "xExtent": 1.22,
+        "zExtent": 1.062,
+        "width": 1.22,
+        "wh": 0.801,
+        "whMean": 0.749,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 5,
+        "seed": 1136802194,
+        "height": 1.431,
+        "xExtent": 1.527,
+        "zExtent": 1.469,
+        "width": 1.527,
+        "wh": 1.067,
+        "whMean": 1.047,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 6,
+        "seed": 1721418534,
+        "height": 1.611,
+        "xExtent": 1.264,
+        "zExtent": 1.524,
+        "width": 1.524,
+        "wh": 0.946,
+        "whMean": 0.865,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "pittosporum",
+        "slot": 7,
+        "seed": 2911633016,
+        "height": 1.564,
+        "xExtent": 1.298,
+        "zExtent": 1.349,
+        "width": 1.349,
+        "wh": 0.863,
+        "whMean": 0.846,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2.3,
+          "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 0,
+        "seed": 1853356058,
+        "height": 4.627,
+        "xExtent": 3.893,
+        "zExtent": 4.344,
+        "width": 4.344,
+        "wh": 0.939,
+        "whMean": 0.89,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 1,
+        "seed": 1644862483,
+        "height": 4.681,
+        "xExtent": 3.444,
+        "zExtent": 3.805,
+        "width": 3.805,
+        "wh": 0.813,
+        "whMean": 0.774,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 2,
+        "seed": 2502839670,
+        "height": 4.33,
+        "xExtent": 3.119,
+        "zExtent": 4.114,
+        "width": 4.114,
+        "wh": 0.95,
+        "whMean": 0.835,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 3,
+        "seed": 3669623947,
+        "height": 4.408,
+        "xExtent": 4.285,
+        "zExtent": 3.447,
+        "width": 4.285,
+        "wh": 0.972,
+        "whMean": 0.877,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 4,
+        "seed": 450743497,
+        "height": 4.698,
+        "xExtent": 3.805,
+        "zExtent": 4.523,
+        "width": 4.523,
+        "wh": 0.963,
+        "whMean": 0.886,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 5,
+        "seed": 501071889,
+        "height": 4.583,
+        "xExtent": 4.104,
+        "zExtent": 3.83,
+        "width": 4.104,
+        "wh": 0.895,
+        "whMean": 0.866,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 6,
+        "seed": 145180761,
+        "height": 4.634,
+        "xExtent": 4.152,
+        "zExtent": 4.187,
+        "width": 4.187,
+        "wh": 0.904,
+        "whMean": 0.9,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "viburnum",
+        "slot": 7,
+        "seed": 836510507,
+        "height": 4.465,
+        "xExtent": 3.791,
+        "zExtent": 4.295,
+        "width": 4.295,
+        "wh": 0.962,
+        "whMean": 0.905,
+        "heightWindow": {
+          "min": 3,
+          "max": 6,
+          "src": "precedents「体量 3–6m 大灌木首例」"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 0,
+        "seed": 3140460123,
+        "height": 1.335,
+        "xExtent": 1.307,
+        "zExtent": 1.297,
+        "width": 1.307,
+        "wh": 0.979,
+        "whMean": 0.975,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 1,
+        "seed": 424633268,
+        "height": 1.436,
+        "xExtent": 1.254,
+        "zExtent": 1.34,
+        "width": 1.34,
+        "wh": 0.933,
+        "whMean": 0.903,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 2,
+        "seed": 1426136718,
+        "height": 1.401,
+        "xExtent": 1.291,
+        "zExtent": 1.176,
+        "width": 1.291,
+        "wh": 0.921,
+        "whMean": 0.88,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 3,
+        "seed": 1166141298,
+        "height": 1.555,
+        "xExtent": 1.369,
+        "zExtent": 1.519,
+        "width": 1.519,
+        "wh": 0.977,
+        "whMean": 0.929,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 4,
+        "seed": 1615115873,
+        "height": 1.517,
+        "xExtent": 1.285,
+        "zExtent": 1.279,
+        "width": 1.285,
+        "wh": 0.847,
+        "whMean": 0.845,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 5,
+        "seed": 3592713316,
+        "height": 1.482,
+        "xExtent": 1.278,
+        "zExtent": 1.242,
+        "width": 1.278,
+        "wh": 0.862,
+        "whMean": 0.85,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 6,
+        "seed": 878291246,
+        "height": 1.505,
+        "xExtent": 1.294,
+        "zExtent": 1.135,
+        "width": 1.294,
+        "wh": 0.86,
+        "whMean": 0.807,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "nandina",
+        "slot": 7,
+        "seed": 2534698188,
+        "height": 1.505,
+        "xExtent": 1.307,
+        "zExtent": 1.314,
+        "width": 1.314,
+        "wh": 0.873,
+        "whMean": 0.871,
+        "heightWindow": {
+          "min": 0.9,
+          "max": 2.4,
+          "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 0,
+        "seed": 4267197243,
+        "height": 2.695,
+        "xExtent": 2.432,
+        "zExtent": 2.448,
+        "width": 2.448,
+        "wh": 0.908,
+        "whMean": 0.905,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 1,
+        "seed": 1879406462,
+        "height": 2.906,
+        "xExtent": 2.351,
+        "zExtent": 2.502,
+        "width": 2.502,
+        "wh": 0.861,
+        "whMean": 0.835,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 2,
+        "seed": 2551397641,
+        "height": 3.039,
+        "xExtent": 2.621,
+        "zExtent": 2.122,
+        "width": 2.621,
+        "wh": 0.862,
+        "whMean": 0.78,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 3,
+        "seed": 93433348,
+        "height": 2.845,
+        "xExtent": 2.381,
+        "zExtent": 2.209,
+        "width": 2.381,
+        "wh": 0.837,
+        "whMean": 0.807,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 4,
+        "seed": 2058162298,
+        "height": 2.988,
+        "xExtent": 2.56,
+        "zExtent": 2.053,
+        "width": 2.56,
+        "wh": 0.857,
+        "whMean": 0.772,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 5,
+        "seed": 4170801943,
+        "height": 2.785,
+        "xExtent": 2.711,
+        "zExtent": 2.527,
+        "width": 2.711,
+        "wh": 0.973,
+        "whMean": 0.94,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 6,
+        "seed": 3100803489,
+        "height": 2.807,
+        "xExtent": 2.121,
+        "zExtent": 2.615,
+        "width": 2.615,
+        "wh": 0.932,
+        "whMean": 0.844,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "hibiscus",
+        "slot": 7,
+        "seed": 2660010929,
+        "height": 3.238,
+        "xExtent": 2.251,
+        "zExtent": 2.622,
+        "width": 2.622,
+        "wh": 0.81,
+        "whMean": 0.752,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4,
+          "src": "reference spec 五源一致 2.4–4m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 0,
+        "seed": 2542499694,
+        "height": 1.515,
+        "xExtent": 1.303,
+        "zExtent": 1.334,
+        "width": 1.334,
+        "wh": 0.881,
+        "whMean": 0.87,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 1,
+        "seed": 482379593,
+        "height": 1.424,
+        "xExtent": 1.526,
+        "zExtent": 1.352,
+        "width": 1.526,
+        "wh": 1.072,
+        "whMean": 1.011,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 2,
+        "seed": 391027236,
+        "height": 1.554,
+        "xExtent": 1.584,
+        "zExtent": 1.326,
+        "width": 1.584,
+        "wh": 1.019,
+        "whMean": 0.936,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 3,
+        "seed": 2192599734,
+        "height": 1.464,
+        "xExtent": 1.485,
+        "zExtent": 1.2,
+        "width": 1.485,
+        "wh": 1.014,
+        "whMean": 0.917,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 4,
+        "seed": 4030092572,
+        "height": 1.476,
+        "xExtent": 1.247,
+        "zExtent": 1.3,
+        "width": 1.3,
+        "wh": 0.881,
+        "whMean": 0.863,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 5,
+        "seed": 289678814,
+        "height": 1.545,
+        "xExtent": 1.158,
+        "zExtent": 1.389,
+        "width": 1.389,
+        "wh": 0.899,
+        "whMean": 0.824,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 6,
+        "seed": 1678212042,
+        "height": 1.438,
+        "xExtent": 1.45,
+        "zExtent": 1.304,
+        "width": 1.45,
+        "wh": 1.008,
+        "whMean": 0.958,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rosa",
+        "slot": 7,
+        "seed": 1786164784,
+        "height": 1.425,
+        "xExtent": 1.146,
+        "zExtent": 1.404,
+        "width": 1.404,
+        "wh": 0.985,
+        "whMean": 0.895,
+        "heightWindow": {
+          "min": 1,
+          "max": 2,
+          "src": "FRPS/FOC 双志书 1–2m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 0,
+        "seed": 2421309327,
+        "height": 1.488,
+        "xExtent": 1.332,
+        "zExtent": 1.781,
+        "width": 1.781,
+        "wh": 1.197,
+        "whMean": 1.046,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 1,
+        "seed": 2391202630,
+        "height": 1.566,
+        "xExtent": 1.62,
+        "zExtent": 1.538,
+        "width": 1.62,
+        "wh": 1.034,
+        "whMean": 1.008,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 2,
+        "seed": 134320066,
+        "height": 1.586,
+        "xExtent": 1.441,
+        "zExtent": 1.544,
+        "width": 1.544,
+        "wh": 0.974,
+        "whMean": 0.941,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 3,
+        "seed": 3468356465,
+        "height": 1.426,
+        "xExtent": 1.517,
+        "zExtent": 1.542,
+        "width": 1.542,
+        "wh": 1.081,
+        "whMean": 1.073,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 4,
+        "seed": 1891424380,
+        "height": 1.58,
+        "xExtent": 1.66,
+        "zExtent": 1.68,
+        "width": 1.68,
+        "wh": 1.063,
+        "whMean": 1.057,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 5,
+        "seed": 3522007460,
+        "height": 1.463,
+        "xExtent": 1.602,
+        "zExtent": 1.671,
+        "width": 1.671,
+        "wh": 1.142,
+        "whMean": 1.119,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 6,
+        "seed": 2297052719,
+        "height": 1.5,
+        "xExtent": 1.397,
+        "zExtent": 1.313,
+        "width": 1.397,
+        "wh": 0.931,
+        "whMean": 0.903,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "rhododendron",
+        "slot": 7,
+        "seed": 4071849352,
+        "height": 1.556,
+        "xExtent": 1.45,
+        "zExtent": 1.532,
+        "width": 1.532,
+        "wh": 0.985,
+        "whMean": 0.958,
+        "heightWindow": {
+          "min": 1,
+          "max": 2.5,
+          "src": "spec 工程主域 1–2(–2.5)m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 0,
+        "seed": 1234178157,
+        "height": 2.54,
+        "xExtent": 2.663,
+        "zExtent": 2.275,
+        "width": 2.663,
+        "wh": 1.048,
+        "whMean": 0.972,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 1,
+        "seed": 337021133,
+        "height": 2.468,
+        "xExtent": 2.414,
+        "zExtent": 2.502,
+        "width": 2.502,
+        "wh": 1.014,
+        "whMean": 0.996,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 2,
+        "seed": 936729586,
+        "height": 2.595,
+        "xExtent": 2.393,
+        "zExtent": 2.654,
+        "width": 2.654,
+        "wh": 1.023,
+        "whMean": 0.972,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 3,
+        "seed": 2577546801,
+        "height": 2.66,
+        "xExtent": 2.142,
+        "zExtent": 2.556,
+        "width": 2.556,
+        "wh": 0.961,
+        "whMean": 0.883,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 4,
+        "seed": 88889373,
+        "height": 2.752,
+        "xExtent": 2.621,
+        "zExtent": 2.503,
+        "width": 2.621,
+        "wh": 0.952,
+        "whMean": 0.931,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 5,
+        "seed": 2544011780,
+        "height": 2.435,
+        "xExtent": 2.624,
+        "zExtent": 2.117,
+        "width": 2.624,
+        "wh": 1.078,
+        "whMean": 0.974,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 6,
+        "seed": 747202796,
+        "height": 2.516,
+        "xExtent": 2.288,
+        "zExtent": 2.431,
+        "width": 2.431,
+        "wh": 0.966,
+        "whMean": 0.938,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "camellia",
+        "slot": 7,
+        "seed": 3316828038,
+        "height": 2.434,
+        "xExtent": 2.347,
+        "zExtent": 2.511,
+        "width": 2.511,
+        "wh": 1.032,
+        "whMean": 0.998,
+        "heightWindow": {
+          "min": 1.5,
+          "max": 4,
+          "src": "spec 工程主域 1.5–4m"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 0,
+        "seed": 3953025374,
+        "height": 3.319,
+        "xExtent": 3.743,
+        "zExtent": 3.115,
+        "width": 3.743,
+        "wh": 1.128,
+        "whMean": 1.033,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 1,
+        "seed": 3437223948,
+        "height": 3.721,
+        "xExtent": 3.447,
+        "zExtent": 3.71,
+        "width": 3.71,
+        "wh": 0.997,
+        "whMean": 0.962,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 2,
+        "seed": 193818101,
+        "height": 3.339,
+        "xExtent": 3.314,
+        "zExtent": 3.399,
+        "width": 3.399,
+        "wh": 1.018,
+        "whMean": 1.005,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 3,
+        "seed": 2537188585,
+        "height": 3.43,
+        "xExtent": 2.749,
+        "zExtent": 3.469,
+        "width": 3.469,
+        "wh": 1.011,
+        "whMean": 0.906,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 4,
+        "seed": 2336566226,
+        "height": 3.888,
+        "xExtent": 3.431,
+        "zExtent": 3.331,
+        "width": 3.431,
+        "wh": 0.882,
+        "whMean": 0.87,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 5,
+        "seed": 120946849,
+        "height": 3.33,
+        "xExtent": 3.61,
+        "zExtent": 3.508,
+        "width": 3.61,
+        "wh": 1.084,
+        "whMean": 1.069,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 6,
+        "seed": 1830087507,
+        "height": 3.315,
+        "xExtent": 3.491,
+        "zExtent": 3.947,
+        "width": 3.947,
+        "wh": 1.191,
+        "whMean": 1.122,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "cercis",
+        "slot": 7,
+        "seed": 2491245585,
+        "height": 3.401,
+        "xExtent": 3.643,
+        "zExtent": 3.897,
+        "width": 3.897,
+        "wh": 1.146,
+        "whMean": 1.108,
+        "heightWindow": {
+          "min": 2.4,
+          "max": 4.6,
+          "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 0,
+        "seed": 956730303,
+        "height": 1.326,
+        "xExtent": 1.362,
+        "zExtent": 1.185,
+        "width": 1.362,
+        "wh": 1.027,
+        "whMean": 0.96,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 1,
+        "seed": 1933796352,
+        "height": 1.343,
+        "xExtent": 1.294,
+        "zExtent": 1.417,
+        "width": 1.417,
+        "wh": 1.055,
+        "whMean": 1.009,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 2,
+        "seed": 1708796525,
+        "height": 1.309,
+        "xExtent": 1.047,
+        "zExtent": 1.322,
+        "width": 1.322,
+        "wh": 1.01,
+        "whMean": 0.905,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 3,
+        "seed": 1419849729,
+        "height": 1.389,
+        "xExtent": 1.357,
+        "zExtent": 1.291,
+        "width": 1.357,
+        "wh": 0.977,
+        "whMean": 0.953,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 4,
+        "seed": 180543147,
+        "height": 1.393,
+        "xExtent": 1.376,
+        "zExtent": 1.432,
+        "width": 1.432,
+        "wh": 1.028,
+        "whMean": 1.008,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 5,
+        "seed": 2575784242,
+        "height": 1.431,
+        "xExtent": 1.46,
+        "zExtent": 1.382,
+        "width": 1.46,
+        "wh": 1.02,
+        "whMean": 0.993,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 6,
+        "seed": 663705256,
+        "height": 1.342,
+        "xExtent": 1.286,
+        "zExtent": 1.32,
+        "width": 1.32,
+        "wh": 0.984,
+        "whMean": 0.971,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "gardenia",
+        "slot": 7,
+        "seed": 3997294853,
+        "height": 1.435,
+        "xExtent": 1.524,
+        "zExtent": 1.289,
+        "width": 1.524,
+        "wh": 1.062,
+        "whMean": 0.98,
+        "heightWindow": {
+          "min": 0.6,
+          "max": 2,
+          "src": "spec 工程主窗候选 0.6–2m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 0,
+        "seed": 2927129063,
+        "height": 2.814,
+        "xExtent": 2.578,
+        "zExtent": 3.078,
+        "width": 3.078,
+        "wh": 1.094,
+        "whMean": 1.005,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 1,
+        "seed": 416621295,
+        "height": 2.698,
+        "xExtent": 2.677,
+        "zExtent": 2.404,
+        "width": 2.677,
+        "wh": 0.992,
+        "whMean": 0.942,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 2,
+        "seed": 2656853398,
+        "height": 2.818,
+        "xExtent": 2.432,
+        "zExtent": 2.348,
+        "width": 2.432,
+        "wh": 0.863,
+        "whMean": 0.848,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 3,
+        "seed": 453453986,
+        "height": 2.856,
+        "xExtent": 2.458,
+        "zExtent": 2.452,
+        "width": 2.458,
+        "wh": 0.861,
+        "whMean": 0.86,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 4,
+        "seed": 4070365235,
+        "height": 2.59,
+        "xExtent": 2.084,
+        "zExtent": 2.692,
+        "width": 2.692,
+        "wh": 1.039,
+        "whMean": 0.922,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 5,
+        "seed": 1888228685,
+        "height": 2.634,
+        "xExtent": 2.56,
+        "zExtent": 3.04,
+        "width": 3.04,
+        "wh": 1.154,
+        "whMean": 1.063,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 6,
+        "seed": 575768024,
+        "height": 2.797,
+        "xExtent": 2.938,
+        "zExtent": 2.779,
+        "width": 2.938,
+        "wh": 1.05,
+        "whMean": 1.022,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "syringa",
+        "slot": 7,
+        "seed": 3344896973,
+        "height": 2.642,
+        "xExtent": 2.486,
+        "zExtent": 2.381,
+        "width": 2.486,
+        "wh": 0.941,
+        "whMean": 0.921,
+        "heightWindow": {
+          "min": 2,
+          "max": 4,
+          "src": "spec 工程主窗候选 2–4m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 0,
+        "seed": 2222279671,
+        "height": 2.75,
+        "xExtent": 3.033,
+        "zExtent": 2.571,
+        "width": 3.033,
+        "wh": 1.103,
+        "whMean": 1.019,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 1,
+        "seed": 1003655605,
+        "height": 3.167,
+        "xExtent": 2.333,
+        "zExtent": 2.864,
+        "width": 2.864,
+        "wh": 0.904,
+        "whMean": 0.82,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 2,
+        "seed": 1379887626,
+        "height": 2.923,
+        "xExtent": 2.725,
+        "zExtent": 2.418,
+        "width": 2.725,
+        "wh": 0.932,
+        "whMean": 0.88,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 3,
+        "seed": 2790643575,
+        "height": 2.884,
+        "xExtent": 2.723,
+        "zExtent": 2.801,
+        "width": 2.801,
+        "wh": 0.971,
+        "whMean": 0.958,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 4,
+        "seed": 3464128321,
+        "height": 3.067,
+        "xExtent": 3.06,
+        "zExtent": 2.623,
+        "width": 3.06,
+        "wh": 0.998,
+        "whMean": 0.926,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      },
+      {
+        "member": "nerium",
+        "slot": 5,
+        "seed": 3366518934,
+        "height": 3.415,
+        "xExtent": 2.791,
+        "zExtent": 2.922,
+        "width": 2.922,
+        "wh": 0.856,
+        "whMean": 0.836,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        },
+        "heightOutOfWindow": "OVER"
+      },
+      {
+        "member": "nerium",
+        "slot": 6,
+        "seed": 3497817703,
+        "height": 3.211,
+        "xExtent": 2.646,
+        "zExtent": 2.542,
+        "width": 2.646,
+        "wh": 0.824,
+        "whMean": 0.808,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        },
+        "heightOutOfWindow": "OVER"
+      },
+      {
+        "member": "nerium",
+        "slot": 7,
+        "seed": 574477514,
+        "height": 2.963,
+        "xExtent": 3.582,
+        "zExtent": 2.85,
+        "width": 3.582,
+        "wh": 1.209,
+        "whMean": 1.085,
+        "heightWindow": {
+          "min": 2.5,
+          "max": 3.2,
+          "src": "precedents 工程主窗 2.5–3.2m"
+        }
+      }
+    ],
+    "summary": {
+      "widthDefinition": "w = max(xExtent, zExtent)（euonymus 资产注释「细模包围盒实测带」同口径；whMean = ((xExt+zExt)/2)/h 参考值同记）",
+      "candidateWhBand": [
+        0.6,
+        1.22
+      ],
+      "familyWhMin": 0.801,
+      "familyWhMax": 1.209,
+      "familyWhMeanDefMin": 0.749,
+      "familyWhMeanDefMax": 1.122,
+      "familyHeightMin": 1.047,
+      "familyHeightMax": 4.698,
+      "whOutOfCandidateBand": [],
+      "heightOutOfWindow": [
+        "nerium:slot-5(3.415m,OVER)",
+        "nerium:slot-6(3.211m,OVER)"
+      ],
+      "perMemberWh": {
+        "euonymus": [
+          0.962,
+          1.127
+        ],
+        "pittosporum": [
+          0.801,
+          1.067
+        ],
+        "viburnum": [
+          0.813,
+          0.972
+        ],
+        "nandina": [
+          0.847,
+          0.979
+        ],
+        "hibiscus": [
+          0.81,
+          0.973
+        ],
+        "rosa": [
+          0.881,
+          1.072
+        ],
+        "rhododendron": [
+          0.931,
+          1.197
+        ],
+        "camellia": [
+          0.952,
+          1.078
+        ],
+        "cercis": [
+          0.882,
+          1.191
+        ],
+        "gardenia": [
+          0.977,
+          1.062
+        ],
+        "syringa": [
+          0.861,
+          1.154
+        ],
+        "nerium": [
+          0.824,
+          1.209
+        ]
+      },
+      "perMemberHeight": {
+        "euonymus": [
+          1.047,
+          1.13
+        ],
+        "pittosporum": [
+          1.416,
+          1.675
+        ],
+        "viburnum": [
+          4.33,
+          4.698
+        ],
+        "nandina": [
+          1.335,
+          1.555
+        ],
+        "hibiscus": [
+          2.695,
+          3.238
+        ],
+        "rosa": [
+          1.424,
+          1.554
+        ],
+        "rhododendron": [
+          1.426,
+          1.586
+        ],
+        "camellia": [
+          2.434,
+          2.752
+        ],
+        "cercis": [
+          3.315,
+          3.888
+        ],
+        "gardenia": [
+          1.309,
+          1.435
+        ],
+        "syringa": [
+          2.59,
+          2.856
+        ],
+        "nerium": [
+          2.75,
+          3.415
+        ]
+      }
+    },
+    "heightWindows": {
+      "euonymus": {
+        "min": 0.6,
+        "max": 2.2,
+        "src": "geometry 模块注释灌木域 [0.6,2.2]（志书 3m 放任态域外）"
+      },
+      "pittosporum": {
+        "min": 0.6,
+        "max": 2.3,
+        "src": "spec 裁定 heightDomain 灌木带 [0.6,2.2] + 上探端（灌丛态典型 1.5–4m、registry 涌现带 1.05–2.3）"
+      },
+      "viburnum": {
+        "min": 3,
+        "max": 6,
+        "src": "precedents「体量 3–6m 大灌木首例」"
+      },
+      "nandina": {
+        "min": 0.9,
+        "max": 2.4,
+        "src": "NC State 0.9–2.4m Verified（precedents nandina 行）"
+      },
+      "hibiscus": {
+        "min": 2.4,
+        "max": 4,
+        "src": "reference spec 五源一致 2.4–4m"
+      },
+      "rosa": {
+        "min": 1,
+        "max": 2,
+        "src": "FRPS/FOC 双志书 1–2m"
+      },
+      "rhododendron": {
+        "min": 1,
+        "max": 2.5,
+        "src": "spec 工程主域 1–2(–2.5)m"
+      },
+      "camellia": {
+        "min": 1.5,
+        "max": 4,
+        "src": "spec 工程主域 1.5–4m"
+      },
+      "cercis": {
+        "min": 2.4,
+        "max": 4.6,
+        "src": "NC State multi-stemmed 2.4–4.6m（precedents 主体带）"
+      },
+      "gardenia": {
+        "min": 0.6,
+        "max": 2,
+        "src": "spec 工程主窗候选 0.6–2m"
+      },
+      "syringa": {
+        "min": 2,
+        "max": 4,
+        "src": "spec 工程主窗候选 2–4m"
+      },
+      "nerium": {
+        "min": 2.5,
+        "max": 3.2,
+        "src": "precedents 工程主窗 2.5–3.2m"
+      }
+    }
+  },
+  "consoleNoise": []
+}
