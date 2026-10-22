@@ -46,6 +46,9 @@ export const ASSET_TAXONOMY_FAMILIES = [
   'broadleaf',
   'conifer',
   'shrub',
+  // 草本（T015.1 鸢尾首消费者——地被/草本族首成员 taxonomy.family = 'herb'；
+  // 配对约束同植物族：仅配 plant）
+  'herb',
   // 设施（细分粒度 = GLB models 目录既有三目录，大类归并 family 保留）
   'public-facility',
   'road-facility',

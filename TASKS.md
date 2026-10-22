@@ -4,7 +4,7 @@
 
 ## Current
 
-- [ ] T015 地被/草本族（**立项 2026-10-01；前置 013.1 ✅ + T014 ✅ 已满足——下一执行 epic**：池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；**首成员书已立 [015.1 鸢尾](tasks/015.1-iris.md)**，规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表；**新族立项须登记族级基建计划——第二例前 Harness 就位，D49**）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
+- [ ] T015 地被/草本族（**立项 2026-10-01；in progress——首成员 015.1 鸢尾 done 2026-10-23〔族首例：草本株型首证 + tree+herb 列第三次同型加列 + 花卡跨域承接首证 + M3/LOD/w-h 三带首锁 + 白花 f. alba 承载机制否决；两次 [1308] 中断恢复零损失；7924 全绿〕；**下一成员 015.2 萱草立项前 herbFamilyHarness 须就位〔D49 #2——epic 待裁决位 7 已登记〕**；池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)

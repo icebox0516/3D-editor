@@ -110,6 +110,9 @@ import { SYRINGA_SHAPE_PROFILES, SYRINGA_PRESET_COLOR_ANCHORS } from './syringa/
 import { buildNeriumGeometry } from './nerium/neriumGeometry';
 import { NERIUM_SHAPE_PROFILES, NERIUM_PRESET_COLOR_ANCHORS } from './nerium/neriumShapeProfile';
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
+import { buildIrisGeometry } from './iris/irisGeometry';
+import { IRIS_SHAPE_PROFILES, IRIS_PRESET_COLOR_ANCHORS } from './iris/irisShapeProfile';
+import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
 import { MICROMALUS_PRESET_COLOR_ANCHORS } from './micromalus/micromalusShapeProfile';
@@ -161,6 +164,7 @@ import { createCercisHandle } from './cercis/cercisStage';
 import { createGardeniaHandle } from './gardenia/gardeniaStage';
 import { createSyringaHandle } from './syringa/syringaStage';
 import { createNeriumHandle } from './nerium/neriumStage';
+import { createIrisHandle } from './iris/irisStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -199,6 +203,7 @@ import { createCercisCanopyMaterial, createCercisBarkMaterial } from './cercis/c
 import { createGardeniaCanopyMaterial, createGardeniaBarkMaterial } from './gardenia/gardeniaMaterials';
 import { createSyringaCanopyMaterial, createSyringaBarkMaterial } from './syringa/syringaMaterials';
 import { createNeriumCanopyMaterial, createNeriumBarkMaterial } from './nerium/neriumMaterials';
+import { createIrisCanopyMaterial, createIrisScapeMaterial } from './iris/irisMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -284,7 +289,7 @@ export interface SpeciesRow {
   /** 资产 id（须与 *.asset.ts meta.id 一致——taxonomy/treeCanopyChain 双向对账锁） */
   readonly assetId: string;
   /** 形态族（taxonomy family——与 meta.taxonomy.family 对账锁） */
-  readonly family: 'broadleaf' | 'conifer' | 'shrub';
+  readonly family: 'broadleaf' | 'conifer' | 'shrub' | 'herb';
   /** meta 色卡 id 序（与 meta.presets 逐 id 全等——assetColorPresets 整表锁） */
   readonly presets: readonly string[];
   /** canopy 链接入（← broadleafCanopyProxy CANOPY_SPECIES 行） */
@@ -3050,6 +3055,112 @@ export const SPECIES_REGISTRY = {
     },
     stage: createNeriumHandle,
     materials: { leaf: createNeriumCanopyMaterial, bark: createNeriumBarkMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  iris: {
+    assetId: 'asset_herb_iris',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: IRIS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildIrisGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 葶管轴竖直位（nerium 干柱轴同款第十三消费例——近等高直立葶的 groundShift 账目
+      // 不变量结构性保证；38 行为逐位不变）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // **herb family 首例行（T015.1 Step 3c 物种表回填——3b 先锁色〔profile 锚表
+      // 单源——色锚冻结表续例〕、本行收口风动/变奏/葶管色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第十三例）**：**快颤三档经 uv.y 3.0/7.0 卡种域路由**
+      // （spectabilis 域开关语法第十三消费者 + **草本三档首例**：**fan 叶卡大摆幅
+      // 0.026/7+4**〔薄叶草本铰接摆——aBend 高值域契约实值〕∥ 葶系统卡挺直微摆
+      // 0.010/6+3 ∥ 花卡高频低幅 0.0045/13+6），canopy 单式取**多数档 = fan 叶卡档**
+      // （default 卡位 fan 叶卡面 70 ⊂ 卡面 142 ≈ 49% 多数位〔mix 第一参数——nerium
+      // 叶档先例续例〕；**快颤取档裁定 = 叶档〔fan 叶卡〕非花档**：①herb canopy 语义
+      // 读丛簇绿——远景代理卡 = 丛簇剪影体量主体 fan 叶扇（0.4m 等径丛簇的 fan 即结构
+      // ，观花资产散布恒 default 但远景代理读绿）②花点远读经 crownBlossom 色行承载
+      // （色不进风动——蓝紫花点 × 黄绿叶扇混相远读归冠色行非风动档；vs yedoensis 花档
+      // = 花期花壳满冠花卡主导的体量位差分——iris fan 叶仍多数位）③另两档差
+      // ≤21.5mm/≤6 rad/s 基频在 canopy 观距亚像素不可辨——记档取舍（nerium 同款）〕）
+      // 。缓摆/相位逐数直录 IRI_WIND（hash 103.719/4.7 与 71.843/6.3 与先例相位流去
+      // 相关；高度锚 **2.5641 = 1/0.39 本地单源直读**——profile slot-0 heightDomain
+      // [0.35,0.08] 域中值 0.39 的锚同步轮口径〔**3c Stage 探针实测：slot-0 default
+      // 涌现 0.4458 = 葶顶+花位上探整株包络——体量主体 fan ≈0.35–0.4 域涌现侧，
+      // 锚维持「域中值」口径记档**——草本葶顶上探属域上段包络非锚漂移，偏差不触发
+      // 2% 校准回调记档；asset 入口合并对账项〕〕；摆幅 0.020 / 频率 1.60 为绝对
+      // 物理量不随锚联动——**草本档**：绝对值随体量缩〔vs 灌木 0.024/2.8m〕而相对
+      // 摆幅 5.1% 显著放大〔vs 灌木 0.86%〕=「草薄叶无木质刚度」+ 频率草本轻质量
+      // 高频档〔vs 灌木 1.30〕）。冠色 = **default 卡（盛花蓝紫花簇）远距混相
+      // IRIS_PRESET_COLOR_ANCHORS.crownBlossom 0x798579**〔三处同源之一——经
+      // profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；蓝紫花点 ×
+      // 黄绿叶扇远距混相端 (121,133,121)——**RGB 近衡的蓝紫-黄绿混相远读**
+      // 〔flowerViolet ×0.32 + flowerDeep ×0.13 + leaf ×0.55 派生锚——18 朵 ×
+      // 10cm 花径 on 0.39m 丛簇的花盖度高位读向〕；**观花资产物种表值 = default
+      // 花相混色**〔yedoensis 花相兜底/nerium 混相分层同型第十三例〕：朵级三层
+      // 花被大花卡 @canopy 观距亚像素 ⇒ 花色冠混相远读身份位经冠色行承载——
+      // **族内蓝紫花冠色行的人口（蓝紫键登账承载行——键级计数对账 3c 实数回填）**〕
+      // ；undefined-preset〔散布恒 default 卡〕兜底位 = 盛花蓝紫花点混相——**无花
+      // 纯叶态经 foliage 覆写行 crownFoliage 0x8baf54 表达〔rosa/nerium 系
+      // crownFoliage 同构链——观花资产无花态冠色 = 远距读向端非近景记账位；键名沿
+      // rosa crownFoliage 系（nerium 同判）〕〕；皮语言组不设（草本无皮——器官
+      // 账目判定）⇒ trunkColor = **葶管色 IRIS_PRESET_COLOR_ANCHORS.scape
+      // 0x6e9450**（葶绿单色「花茎光滑」——canopy 干柱列的草本位 = 葶竖线剪影，
+      // species 皮参照工厂 = createIrisScapeMaterial 构造色同源对账；无枝龄门控
+      // 〔葶单轴无老化段〕）；variation = 叶域转录（iriLh 域——SDF 域内逐卡 hash =
+      // fract(vLeafRand·7.31)——**hue 中心阻尼式 ∥ luma 单边式直录的混合形态
+      // 第九例**（camellia…nerium 链沿承）/ trans vLeafRand 单边式直录——随机源
+      // 结构性简化记档同款：canopy 卡换 vLeafRand 逐卡〔十三先例同位简化〕）；
+      // 透射 **0.30 草质薄叶高透端** × 黄绿透光色 (0.62,0.88,0.28)——IRI_
+      // TRANSLUCENCY fan 叶域分支（**三域三值首例**：花域 0.12 蓝紫微透 ∥ 葶系统
+      // 卡 0.26 草质 ∥ fan 叶域 0.30 高透——canopy 单式取 fan 叶域值；值域链：
+      // camellia 0.18 < nerium 0.185 < syringa 0.192 < **本例 0.30** 首破 0.2 档
+      // ——「草质薄叶」FOC/NC State 高透带草本首值）。
+
+        wind: { heightScale: 2.5641, swayPhaseK: 103.719, swayPhaseC: 4.7, swayAmplitude: 0.02, swayFrequency: 1.6, flutterPhaseK: 71.843, flutterPhaseC: 6.3, flutterAmplitude: 0.026, flutterFrequencyBase: 7, flutterFrequencySpan: 4 },
+        crownColor: IRIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: IRIS_PRESET_COLOR_ANCHORS.scape,
+        variation: { hueCold: [0.96, 1.0, 1.04], hueWarm: [1.06, 1.03, 0.92], hueK: 5.317, hueC: 0.37, lumaBase: 0.94, lumaSpan: 0.12, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 7.731, transC: 0.41, transColor: [0.62, 0.88, 0.28], transPeak: 0.3 },
+
+    },
+    crownPresets: {
+      // herb family 首键（T015.1 Step 3c——**双卡 default+foliage 两行〔卡序惯例跨族
+      // 第七例——春花 4–5 月盛花统计态；无 autumn 行（常绿宿存 + 花身份资产键控无
+      // 先例——nerium 位同判〕/ 无 clipped（草本无修剪几何语义）/ 无变体行（白花
+      // f. alba 花色全域翻转——承载机制否决记档归族门变体线，syringa var. alba
+      // 同型判例）〕；**色值经 IRIS_PRESET_COLOR_ANCHORS import 消费——三处同源
+      // 之三，禁手写字面量；单源在 profile〔色锚冻结表续例——nerium 后 profile
+      // 单源 DAG〕**）：default = ANCHORS.crownBlossom **0x798579 蓝紫花点 ×
+      // 黄绿叶扇远距混相**（(121,133,121)——**RGB 近衡的蓝紫-黄绿混相远读**
+      // 〔flowerViolet ×0.32 + flowerDeep ×0.13 + leaf ×0.55 派生锚；FRPS「花蓝
+      // 紫色」主读向 + 同花深浅双谱的远读统计混相主位——盛花窗株级统计态（18 朵
+      // × 10cm on 0.39m 丛簇——花盖度高位）〕；**观花资产远读身份位**：朵级三层
+      // 花被大花卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行承载〔default 命中 = 物种
+      // 表 crownColor 同值——yedoensis 花相兜底/nerium 混相分层同型第十三例〕；
+      // **族内蓝紫花冠色行首人口（蓝紫键登账）——vs syringa 紫花 #6d7a7f 蓝灰雾
+      // 端 / lagerstroemia 紫粉 #cbbfd4 粉端的蓝紫谱位差分**；**冠变管不变**：
+      // 两卡 fan 叶/骨架相同渲〔presetSplitsGeometry 只关葶系统——总面互异型：
+      // default 502 ∥ foliage 70〕）/ foliage = ANCHORS.crownFoliage
+      // **0x8baf54 黄绿丛**（无花纯叶态——营养株/花后读向的常绿叶扇丛；**族内
+      // 既有冠色绿全列最亮黄绿端**：叶黄绿锚 leaf #7a9a48 的远距提亮派生端
+      // (139,175,84)——G−R 36 绿主相 + R−B 55 黄绿尾；**同绿对教训锁：≠ rosa
+      // #40704a / ≠ camellia #3a5f4c / ≠ rhododendron #417050 / ≠ gardenia
+      // #5c7f4b / ≠ cercis #517548 / ≠ syringa #3c765f / ≠ osmanthus #496b4b
+      // / ≠ nerium #377b4d 逐位**〔既有冠色绿全列核验——最亮黄绿端〕；叶色两卡
+      // 同源〔材质叶域 GLSL 逐字同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: IRIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: IRIS_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createIrisHandle,
+    materials: { leaf: createIrisCanopyMaterial, bark: createIrisScapeMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

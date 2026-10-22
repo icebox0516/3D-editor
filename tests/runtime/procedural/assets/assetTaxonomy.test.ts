@@ -66,6 +66,7 @@ const FAMILY_MAJOR: Record<AssetTaxonomyFamily, AssetTaxonomyCategory> = {
   broadleaf: 'plant',
   conifer: 'plant',
   shrub: 'plant',
+  herb: 'plant', // T015.1 鸢尾首消费者（地被/草本族——taxonomy 值域 herb 新增的最小配对行，3a 补缺轮加）
   'public-facility': 'facility',
   'road-facility': 'facility',
   'fire-safety': 'facility',

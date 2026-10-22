@@ -80,13 +80,14 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `broadleaf` | 阔叶乔木 | plant | tree_3a（家族契约第一实例，`tree/broadleaf/`）+ T011 十二树种 | —（T022 后家族现役 13 实例） |
 | `conifer` | 针叶 | plant | tree_cedrus（T012.1 雪松——**conifer 家族契约第一实例** `tree/conifer/`，D37.2 草案首证；层状轮生骨架 + 长短枝双挂点 + 常绿 default 单卡）+ tree_metasequoia（T012.2 水杉——**契约转正例**，族 1→2：对生轮生挂点 + 羽状小枝卡 + 密连续锥 + 双器官账目 + 落叶 default/autumn 双卡） | T012 针叶族（后续树种） |
 | `shrub` | 灌木 | plant | shrub_euonymus（T014.1 冬青卫矛——**shrub 家族契约第一实例** `tree/shrub/`，D37.2 草案首证；多干基盘丛发射骨架 + 近地面密生地板 + default 自然圆丛∥clipped 修剪几何球双形〔presetSplitsGeometry〕） | T014 灌木族（规划 12 成员） |
+| `herb` | 草本 | plant | herb_iris（T015.1 鸢尾——**herb 家族契约第一实例** `tree/iris/`，HerbShapeProfile 草案首证〔草本株型第四参考系：叶扇丛 fan 即结构 + 直立花葶单轴——无木质骨架/无分枝递归/葶轴 sequential 着花/体量中心在基部四轴差异〕+ 花卡跨域承接首证〔T013 树冠花壳 → 花葶着花——朵级真比例花卡 10cm + 垂瓣/旗瓣双层异姿态新语言位〕+ 双卡 default 盛花蓝紫 ∥ foliage 纯叶〔presetSplitsGeometry〕；Workflow = tree+herb 列——tree.md §1 Family 参数位第三次同型加列〔conifer→shrub→herb〕不立新剖面） | T015 地被/草本族（成员清单在 epic 维护） |
 | `public-facility` | 公共设施 | facility | parkbench、trashbin、T025.2 批 B 四件（planter/leisure_table/parasol/bike_rack） | GLB public-facility 目录（bench） |
 | `road-facility` | 道路设施 | facility | streetlamp、signpost、T025.1 批 A 六件（bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump） | GLB road-facility 目录（streetlight） |
 | `fire-safety` | 消防设施 | facility | hydrant | GLB fire-safety 目录（extinguisher） |
 
 - 设施三 family 的粒度 = GLB models 目录既有粒度（`scripts/scan-assets.mjs` CATEGORY_LABELS 同源）：大类层归并为 `facility`，family 层保住细分（原 T016 三级浏览依据；T016 取消后为纯元数据粒度）。
 - 配对约束锁在契约测试 `FAMILY_MAJOR` 表（`Record<AssetTaxonomyFamily, AssetTaxonomyCategory>` 完整性 = 新增 family 不同步配对即编译红）。
-- 植物族值与家族契约层目录名对齐（`broadleaf` ↔ `tree/broadleaf/`）；T013 花木族、T015 地被/草本族落地时各自新增 family 值（原 v1 花卉资产已随 T022 删除）。
+- 植物族值与家族契约层目录名对齐（`broadleaf` ↔ `tree/broadleaf/`）；T013 花木族未新增 family 值（花木 = broadleaf 乔木谱内子域）；**T015 地被/草本族已落地 `herb` 值（T015.1 鸢尾首消费者——目录 `tree/iris/`〔生产方法组织 D22，Family 参数位承载 herb 列〕）**。
 
 ## 5. 程序化资产归类映射（含实测尺寸声明）
 
@@ -95,6 +96,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | 资产 id | 大类 | family | heightRange | widthRange | 备注 |
 |---|---|---|---|---|---|
 | asset_tree_3a | plant | broadleaf | 7.39–9.12 | 4.44–9.80 | 跨 8 槽实测带；模块头 7.4–8.5/5.4–6.6 为 slot-0 锚点描述（T008.2 口径），slot-3 展开型宽 9.80 如实入带 |
+| asset_herb_iris | plant | herb | 0.32–0.47 | 0.26–0.53 | T015.1 鸢尾——**herb family 首例**（地被/草本族首成员：叶丛高 15–50cm × 花葶高 20–40cm 双口径近等高的园艺整株带 0.3–0.45m ≈ 宽等径丛簇〔Spec @1.0 差异面①〕）；跨槽实测带〔slot-0 High 实测 0.45 高/0.47 宽——叶扇丛+葶顶花位上探整株包络〕；单株资产 = 丛簇单元〔多 fan 3–6 + 花葶 2–4〕 |
 | asset_signpost | facility | road-facility | 2.04 | 0.60 | 宽 = 牌面 |
 | asset_trashbin | facility | public-facility | 0.90 | 0.68 | 宽含投口翻盖前伸 |
 | asset_streetlamp | facility | road-facility | 4.21 | 0.89 | 宽含悬臂外伸与灯头 |
