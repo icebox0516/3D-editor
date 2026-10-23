@@ -1,9 +1,10 @@
 /**
  * tests/runtime/procedural/tree/iris/irisLod.test.ts —— 鸢尾 LOD 三档几何不变量
- * 测试（T015.1 Step 3a 补缺轮——分件组织对称 nerium/syringa Lod 先例；**草本
- * 家族首例 = 无 herbFamilyHarness**〔D49 #2〕——预算带/档间容差语义本件裸断言
- * 承载，数值锁待 harness 升档）。本地快照 = Step 3a 探针实测 2026-10-22；规范
- * 种子 morphSeedOf。
+ * 测试（T015.1 Step 3a 补缺轮——分件组织对称 nerium/syringa Lod 先例；**族级
+ * 断言走 herbFamilyHarness（T015.1h）**〔D49 #4：预算带 / 档间比率带 / 结构
+ * 均匀性 / 组合健康 / meta 声明面由 harness 承载（期望值唯一源 =
+ * herb-engineering-baseline.json），本件保留 iris 档间资产语义面〕）。本地
+ * 快照 = Step 3a 探针实测 2026-10-22；规范种子 morphSeedOf。
  *
  * **LOD 发射计划（irisGeometry 模块头——档位只改「发射」，骨架/fan/葶系统
  * 决策与 rng 消费序全档同源）**：High = 全结构（缺省档）；Mid = **非花卡奇偶
@@ -64,6 +65,14 @@ import type { IrisGeometryResult } from '../../../../../src/runtime/procedural/t
 import { IRIS_SHAPE_PROFILES } from '../../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
 import type { IrisCardPresetId } from '../../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
 import { createGeometryTracker, leafCardXZ, spanOf } from '../../../../support/procedural-tree/geometryHarness';
+import {
+  assertBuildDeterminism,
+  assertSpanRatioBandAgainstBaseline,
+  assertStructuralUniformityAgainstBaseline,
+  assertSweepComboHealth,
+  assertTriSweepAgainstBaseline,
+} from '../../../../support/procedural-tree/herbFamilyHarness';
+import type { HerbTotalsMap } from '../../../../support/procedural-tree/herbFamilyHarness';
 import { meta } from '../../../../../src/runtime/procedural/assets/asset_herb_iris.asset';
 
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
@@ -88,15 +97,11 @@ const LOW_FAN_SHELLS = 10; // 5 fan × 交叉双竖壳 2
 const LOW_FLOWER_SHELLS = 12; // 每苞首位花（ordinal%10 = 0——4/葶 × 3）
 const TOTAL_LOW_DEFAULT = 188;
 const TOTAL_LOW_FOLIAGE = 20;
-/** 档间轮廓连续相对带（Step 3a 探针实测 2026-10-22——8 槽 × 双卡 16 组合：
- *  midH/h max 1.0000 / midW/w min 0.8194 / lowH/h 1.0309–1.0955 / lowW/w
- *  0.9948–1.5227〔slot-6 foliage 窄丛正交体量壳端〕——外沿留余量锁） */
-const MID_SPAN_MIN = 0.80;
-const MID_SPAN_MAX = 1.001;
-const LOW_H_MIN = 1.0;
-const LOW_H_MAX = 1.11;
-const LOW_W_MIN = 0.98;
-const LOW_W_MAX = 1.55;
+/** 档间轮廓连续相对带 = herbFamilyHarness spanRatio 消费（T015.1h 迁移——期望值
+ *  唯一源 = herb-engineering-baseline.json spanRatio.members.iris：mid/high 比
+ *  [0.80, 1.001] / low/high 高比 [1.0, 1.11] / 宽比 [0.98, 1.55]，Step 3a 探针
+ *  实测带外沿留余量锁——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] /
+ *  low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523]） */
 
 const { track, disposeAll } = createGeometryTracker<IrisGeometryResult>();
 
@@ -308,84 +313,71 @@ describe('Low 壳卡（双卡分源壳模式——per fan 交叉双竖壳 ∥ de
 });
 
 describe('Mid/Low 确定性（同 seed 同档同卡源逐位复现）', () => {
-  it('mid/low × 双卡两次构建 position/aBend/aLeafRand 逐位相等、stats 全等', () => {
+  it('mid/low × 双卡两次构建 position/aBend/aLeafRand 逐位相等、stats 全等（assertBuildDeterminism 承载）', () => {
     for (const level of ['mid', 'low'] as ProceduralLevel[]) {
       for (const preset of ['default', 'foliage'] as const) {
         const a = buildSlot(0, level, preset);
         const b = buildSlot(0, level, preset);
-        expect(a.geometry.getAttribute('position').array).toEqual(b.geometry.getAttribute('position').array);
-        expect(a.geometry.getAttribute('aBend').array).toEqual(b.geometry.getAttribute('aBend').array);
-        expect(a.geometry.getAttribute('aLeafRand').array).toEqual(b.geometry.getAttribute('aLeafRand').array);
-        expect(a.stats).toEqual(b.stats);
+        assertBuildDeterminism('iris', {
+          attrArrays: {
+            position: a.geometry.getAttribute('position').array as ArrayLike<number>,
+            aBend: a.geometry.getAttribute('aBend').array as ArrayLike<number>,
+            aLeafRand: a.geometry.getAttribute('aLeafRand').array as ArrayLike<number>,
+          },
+          stats: a.stats,
+        }, {
+          attrArrays: {
+            position: b.geometry.getAttribute('position').array as ArrayLike<number>,
+            aBend: b.geometry.getAttribute('aBend').array as ArrayLike<number>,
+            aLeafRand: b.geometry.getAttribute('aLeafRand').array as ArrayLike<number>,
+          },
+          stats: b.stats,
+        });
       }
     }
   }, 60000);
 });
 
-describe('8 槽 × 3 档 × 双卡横扫（48 组合——结构计数跨槽恒等 ⇒ 全组合同值；预算带对账〔越下界记档〕/ 组合结构健康 / 档间轮廓连续相对带 / meta 声明面自洽）', () => {
-  it(`总面全组合同值断言：High default ${TOTAL_HIGH_DEFAULT} ∥ foliage ${TOTAL_HIGH_FOLIAGE} / Mid ${TOTAL_MID_DEFAULT} ∥ ${TOTAL_MID_FOLIAGE} / Low ${TOTAL_LOW_DEFAULT} ∥ ${TOTAL_LOW_FOLIAGE}（**High default 结构性越候选带下界 ~3300 记档**——少大卡构型〔nandina 同型〕，断言实值不断言带报主代理；Mid 454 ⊆ [400, 1700] / Low 188 ⊆ [130, 530] 带内；foliage 70/40/20 越下界结构性记档）；恰 2 组 + 组账守恒 + minY 贴地 + 法线有限；档间轮廓连续（mid span 比 ⊆ [${MID_SPAN_MIN}, ${MID_SPAN_MAX}] / low h 比 ⊆ [${LOW_H_MIN}, ${LOW_H_MAX}] / low w 比 ⊆ [${LOW_W_MIN}, ${LOW_W_MAX}]——实测带外沿留余量）；meta.triangleCount = slot-0 High default`, () => {
+describe('8 槽 × 3 档 × 双卡横扫（48 组合——结构计数跨槽恒等 ⇒ 全组合同值；herbFamilyHarness 承载：预算带对账〔bandPolicy 按卡分〕/ 组合结构健康 / 档间轮廓连续比率带 / 结构均匀性 / meta 声明面自洽）', () => {
+  it(`总面全表基线对账（16 键实测 vs herb-engineering-baseline——期望值唯一源；iris default 全键 [${TOTAL_HIGH_DEFAULT}, ${TOTAL_MID_DEFAULT}, ${TOTAL_LOW_DEFAULT}] ∥ foliage [${TOTAL_HIGH_FOLIAGE}, ${TOTAL_MID_FOLIAGE}, ${TOTAL_LOW_FOLIAGE}]；**High default 502 结构性远低于 2000 上限**〔少大卡构型——nandina 同型〕，Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300] 带内；foliage 70/40/20 measured-only 越下界记档）+ 每组合每档 assertSweepComboHealth（恰 2 组 + 组账守恒 + minY 贴地 + 法线有限）+ 档间比率带（assertSpanRatioBandAgainstBaseline）+ 结构均匀性（assertStructuralUniformityAgainstBaseline）；meta.triangleCount = slot-0 High default`, () => {
     const combos: string[] = [];
+    const measuredTotals: HerbTotalsMap = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'foliage'] as const) {
         const key = `${slot}/${preset}`;
+        const row: [number, number, number] = [0, 0, 0];
         const spans = {} as Record<ProceduralLevel, { xz: number; y: number; minY: number }>;
         for (const level of LEVELS) {
           const r = buildSlot(slot, level, preset);
           const cardTris = r.geometry.groups[1]!.count / 3;
-          const total = r.stats.tubeTriangles + cardTris;
-          const expected =
-            level === 'high'
-              ? preset === 'default'
-                ? TOTAL_HIGH_DEFAULT
-                : TOTAL_HIGH_FOLIAGE
-              : level === 'mid'
-                ? preset === 'default'
-                  ? TOTAL_MID_DEFAULT
-                  : TOTAL_MID_FOLIAGE
-                : preset === 'default'
-                  ? TOTAL_LOW_DEFAULT
-                  : TOTAL_LOW_FOLIAGE;
-          expect(total, `${key} ${level} 总面应 = 结构计数跨槽恒等值 ${expected}（High default 502 结构性越候选带下界记档——报主代理不自行调带）`).toBe(expected);
-          expect(r.geometry.groups, `${key} ${level} 应恰 2 组（D15）`).toHaveLength(2);
-          expect(r.geometry.groups[0]!.materialIndex).toBe(0);
-          expect(r.geometry.groups[1]!.materialIndex).toBe(1);
-          expect(r.geometry.groups[0]!.count / 3, `${key} ${level} 组 0 = 纯管拓扑`).toBe(r.stats.tubeTriangles);
-          expect(
-            r.geometry.groups[1]!.count / 3,
-            `${key} ${level} 组 1 = 卡账 × 2（组账守恒）`,
-          ).toBe((r.stats.fanLeafCards + r.stats.caulineLeafCards + r.stats.bractCards + r.stats.flowerCards) * 2);
+          row[LEVELS.indexOf(level)] = r.stats.tubeTriangles + cardTris;
           const nrm = r.geometry.getAttribute('normal');
           let nonFinite = 0;
           for (let i = 0; i < nrm.array.length; i++) if (!Number.isFinite(nrm.array[i])) nonFinite++;
-          expect(nonFinite, `${key} ${level} 法线应全有限`).toBe(0);
           spans[level] = spanOf(r);
-          expect(Math.abs(spans[level]!.minY), `${key} ${level} minY 应为 0`).toBeLessThanOrEqual(0.001);
+          assertSweepComboHealth({
+            tag: `${key} ${level}/${preset}`,
+            groupCount: r.geometry.groups.length,
+            group0MaterialIndex: r.geometry.groups[0]!.materialIndex,
+            group1MaterialIndex: r.geometry.groups[1]!.materialIndex,
+            group0Tris: r.geometry.groups[0]!.count / 3,
+            tubeTris: r.stats.tubeTriangles,
+            group1Tris: cardTris,
+            cardCount: r.stats.fanLeafCards + r.stats.caulineLeafCards + r.stats.bractCards + r.stats.flowerCards,
+            minY: spans[level]!.minY,
+            nonFiniteNormals: nonFinite,
+          });
         }
+        measuredTotals[key] = row;
         combos.push(key);
-        // 档间轮廓连续（相对带——档间身份一致「同一丛远近都是那丛」；Low 壳卡
-        // 吞并代表域的 ±外探属设计带，绝对 Δ ≤ cm 级 ⊂ M3 草本 3m 机位帧容差）
-        for (const [level, bound] of [
-          ['mid', [MID_SPAN_MIN, MID_SPAN_MAX] as const],
-          ['low', null],
-        ] as const) {
-          if (level === 'mid') {
-            for (const axis of ['y', 'xz'] as const) {
-              const ratio = spans.mid![axis] / spans.high![axis];
-              expect(ratio, `${key} mid/high ${axis} span 比应 ⊂ [${bound[0]}, ${bound[1]}]（奇偶位掩码可削极值卡——Mid 不涨出 High）`).toBeGreaterThanOrEqual(bound[0]);
-              expect(ratio).toBeLessThanOrEqual(bound[1]);
-            }
-          } else {
-            const hr = spans.low!.y / spans.high!.y;
-            const wr = spans.low!.xz / spans.high!.xz;
-            expect(hr, `${key} low/high 高 span 比应 ⊂ [${LOW_H_MIN}, ${LOW_H_MAX}]（壳卡半幅 = fan 包络 × 1.05 吞并叶长 + 外弓代表域）`).toBeGreaterThanOrEqual(LOW_H_MIN);
-            expect(hr).toBeLessThanOrEqual(LOW_H_MAX);
-            expect(wr, `${key} low/high 宽 span 比应 ⊂ [${LOW_W_MIN}, ${LOW_W_MAX}]（正交位体量壳宽侧——窄丛槽相对比大，绝对 ΔW ≤ ~0.14m）`).toBeGreaterThanOrEqual(LOW_W_MIN);
-            expect(wr).toBeLessThanOrEqual(LOW_W_MAX);
-          }
-        }
+        // 档间轮廓连续（比率带——档间身份一致「同一丛远近都是那丛」；Low 壳卡吞并
+        // 代表域的 ±外探属设计带，绝对 Δ ≤ cm 级 ⊂ M3 草本 3m 机位帧容差）
+        assertSpanRatioBandAgainstBaseline('iris', { high: spans.high!, mid: spans.mid!, low: spans.low! }, key);
       }
     }
     expect(combos, '横扫断言面非空（8 槽 × 双卡 16 组合每组合均已断言）').toHaveLength(16);
+    assertStructuralUniformityAgainstBaseline('iris', measuredTotals);
+    assertTriSweepAgainstBaseline('iris', measuredTotals, meta.triangleCount);
     expect(meta.triangleCount, 'meta.triangleCount 应 = slot-0 High default 实数 502（细档声明面——资产入口 meta 对账）').toBe(TOTAL_HIGH_DEFAULT);
   }, 300000);
 });

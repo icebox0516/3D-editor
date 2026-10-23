@@ -5,7 +5,7 @@
 > 维护：每资产完成时同步（workflow §6——至少一条资产入口，新先例补项，不灌水）。
 > 收录边界：只收「资产怎么做出来」的导航（形态 / 材质 / 结构 / 组织先例）；工程事故与流程纪律经 workflow §6 四问分流归完成记录 / DECISIONS，不入本索引。
 > **族内无先例时（T015.1 立项时点）：跨族方法复制经 [shrub.md](shrub.md)（最近族——几何/材质/测试/Stage 管线）与 [broadleaf.md](broadleaf.md) 导航**；观花语言沿 [flowering.md](flowering.md) 跨族索引承接；契约草案范式 = shrubShapeProfile（T014.1 草案→T014.2 转正同构）。
-> 族级基建（D49 #2 计划登记）：无（首例不预建 D20.3）——**第二例〔015.2 萱草〕立项前共享 Harness〔herbFamilyHarness〕须就位**，Baseline / Probe 随第二例消费需要补齐；计划见 `tasks/015-groundcover-herbs.md` 待裁决位 7。
+> 族级基建（D49 #2）：**herbFamilyHarness 已就位（T015.1h done 2026-10-23——015.2 立项门解除）**：`tests/support/procedural-tree/herbFamilyHarness.ts`（九断言——tri 预算带〔bandPolicy 按卡分〕/ rng 全组合恒等 / 管拓扑 per-preset〔管读 preset：跨卡恒等不成立〕/ w-h 族带 / 档间**比率带**〔体量跨成员差大绝对容差不迁移〕/ 结构计数跨槽恒等〔herb 新增〕/ 组合健康〔管组可空 D15〕/ 双卡〔scapeClosesAtAlt 葶系统全链路由关闭型声明〕/ presets + 确定性）+ 期望值唯一源 `docs/procedural-assets/baselines/herb-engineering-baseline.json`（schema 1.0-herb）+ mutation 判别力锁四类 28 it + iris 四分件消费迁移；Baseline / Probe 常驻件随第二例消费需要补齐，第三例起轻轨（D46）；新成员消费指引见 harness 文件头。
 
 ## 资产总表
 

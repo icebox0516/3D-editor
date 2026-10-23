@@ -1,0 +1,221 @@
+{
+  "schemaVersion": "1.0-herb",
+  "baselineVersion": "1.0",
+  "generator": "green 测试字面量誊写（T015.1h：iris 四分件既有 green 锁——16 键 totals / rng 393 / 管拓扑双卡三档 / w-h 带外沿 / 档间比率带外沿——零发明）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）",
+  "family": "herb",
+  "familyLabel": "地被/草本族",
+  "scope": "T015.1 鸢尾（唯一成员——herb 族首例）全链收官工程数值；T015.1h 建 herbFamilyHarness 时 green 字面量誊写落盘（2026-10-23——单成员起步，015.2 萱草〔第二成员〕立项门解除后轻轨消费回填成员行〔数据先行、资格随回填升档——D46/D49 #2〕）。消费方 = herbFamilyHarness（T015.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub 基线（schema 1.0-shrub）同构但字段面按草本族断言面适配：管拓扑读 preset（草本无皮）/ 档间轮廓连续用比率带（体量跨成员差大）/ bandPolicy 按卡分 / 结构计数跨槽恒等账目为草本特有——schema 版本注明 1.0-herb。",
+  "sources": {
+    "taskRecords": {
+      "iris": "tasks/015.1-iris.md 完成记录"
+    },
+    "precedents": "docs/procedural-assets/precedents/herb.md",
+    "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300 / Canopy ≤ 200——真比例大卡构型带，与灌木密丛卡带分立；本基线断言面只消费几何三档带）",
+    "decision": "DECISIONS.md D49（轻轨基建推广——本基线的决策锚）+ D49 #2（herb 族级 Harness 前置 = 本基线落盘动因）"
+  },
+  "members": [
+    "iris"
+  ],
+  "budgetRow": {
+    "unit": "三角形实数（多材质组之和：管面 + 卡面 × 2〔fan 叶 + 茎生叶 + 苞片 + 花 器官和〕）；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方",
+    "high": {
+      "min": null,
+      "max": 2000
+    },
+    "mid": {
+      "min": 400,
+      "max": 600
+    },
+    "low": {
+      "min": 130,
+      "max": 300
+    },
+    "bandPolicy": {
+      "unit": "成员级 × 卡级带策略（herb 按卡分——同一成员不同卡可异策略：葶系统全链路由关闭型 alt 卡结构性越下界记档 measured-only；vs shrub 成员级单策略）",
+      "members": {
+        "iris": {
+          "mid": {
+            "default": "band",
+            "foliage": "measured-only"
+          },
+          "low": {
+            "default": "band",
+            "foliage": "measured-only"
+          }
+        }
+      },
+      "note": "high 恒为硬上限（成员全卡恒检——bandPolicy 按卡分不豁免 High）；mid/low 按卡分——iris default 全带断言（Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300]）；iris foliage 70/40/20 结构性越 Mid/Low 下界 = measured-only（葶系统全链路由关闭的结构性结果非密度缺陷，见 notes.note-band-policy-iris-foliage）",
+      "source": "docs/procedural-assets/lod-spec.md §5.2 草本行 + T015.1 主代理锁定轮（2026-10-22——§5.3 候选带流程探针实测锁定回写）"
+    },
+    "source": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300——草本大卡真比例构型带：卡少面少 vs 灌木密丛卡多数量，nandina 少大卡构型同型先例承重）"
+  },
+  "triSweep": {
+    "unit": "总面三角形实数 [high, mid, low] × 16 键（8 槽 × 双卡——确定性下同 seed 同面数，全表逐位锁；结构计数跨槽恒等 ⇒ 16 键两组同值）",
+    "members": {
+      "iris": {
+        "totals": {
+          "0/default": [502, 454, 188],
+          "0/foliage": [70, 40, 20],
+          "1/default": [502, 454, 188],
+          "1/foliage": [70, 40, 20],
+          "2/default": [502, 454, 188],
+          "2/foliage": [70, 40, 20],
+          "3/default": [502, 454, 188],
+          "3/foliage": [70, 40, 20],
+          "4/default": [502, 454, 188],
+          "4/foliage": [70, 40, 20],
+          "5/default": [502, 454, 188],
+          "5/foliage": [70, 40, 20],
+          "6/default": [502, 454, 188],
+          "6/foliage": [70, 40, 20],
+          "7/default": [502, 454, 188],
+          "7/foliage": [70, 40, 20]
+        },
+        "metaTriangleCount": 502,
+        "metaEqualsSlot0HighDefault": true
+      }
+    },
+    "source": "irisLod 48 组合横扫全组合同值锁（结构计数跨槽恒等 ⇒ default 全键 [502, 454, 188] / foliage 全键 [70, 40, 20]）+ green 字面量逐位一致（双法收口）"
+  },
+  "rngLedger": {
+    "constraint": "rng 流全组合恒等（8 槽 × 双卡 × 三档 48 组合——herb 最强形式：结构计数跨槽恒等 × 葶系统全链路由关闭型〔候选足额消费 rng 后不发射〕× 档位只改发射省略不省略消费；葶分配 rank 错位选取零 rng + 花位 posHash 零 rng；任何条件跳过消费都违约）",
+    "members": {
+      "iris": {
+        "rngConstantAcrossCombos": 393
+      }
+    },
+    "newMemberRule": "第二成员起（015.2 起）rng 全组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面——组合数不限于六，跨槽 × 跨卡 × 跨档全恒等）",
+    "source": "irisStructure 六组合锁 393 + irisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6] = 393）三承证，见 notes.note-rng-393"
+  },
+  "tubeTopology": {
+    "constraint": "管拓扑三档快照（葶系统发射计划派生账）**读 preset**（vs shrub bark 不读 preset——草本 herb 差异：foliage 葶系统全链路由关闭 ⇒ 管面恒 0；跨卡恒等不成立，恒等面 = default High 跨槽恒等〔radial/segs 结构计数类〕；管组空 count 0 组仍在 D15）",
+    "members": {
+      "iris": {
+        "default": {
+          "high": 360,
+          "mid": 360,
+          "low": 144
+        },
+        "foliage": {
+          "high": 0,
+          "mid": 0,
+          "low": 0
+        }
+      }
+    },
+    "source": "irisStructure 管面 360（9 管 × radial 5 × segs 4 × 2）+ irisLod 管拓扑派生账 360 → 360 → 144（Mid 不降近景圆度下限档 / Low radial 4 + 隔站抽稀 2）+ foliage 恒 0（管组空 count 0 组仍在——D15）"
+  },
+  "whBand": {
+    "unit": "High 档涌现 w/h（8 槽 × 双卡合读）",
+    "familyBand": [
+      0.756,
+      1.235
+    ],
+    "familyBandSource": "irisShapeSlots 8 槽双卡实测 0.757–1.234 的外沿留余量锁（T015.1 主代理锁定轮 + lod-spec §5.2 草本行记档——herb 族带首定义：等径主锚〔clumpWidthRatio ≈ 1〕± 疏密轴展开，不套灌木带 [0.74, 1.22]）",
+    "members": {
+      "iris": {
+        "band": [
+          0.756,
+          1.235
+        ],
+        "kind": "family-band"
+      }
+    },
+    "rule": "族带成员（kind=family-band）实测 ⊆ 族带；记档带成员（kind=recorded-band）实测 ⊆ 各自记档带（涌现记档带——越族带边沿例外结构化于基线 notes，whBand.members.exception 索引）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
+    "source": "irisShapeSlots WH_MIN/WH_MAX 外沿锁值 + 实测范围 0.757–1.234（slot-7 default 1.234 丰满端自然上沿——曾以灌木带对照记档微越 +0.014 属异族带不适用，herb 族带首定义后带内，历史引文不回改）"
+  },
+  "spanRatio": {
+    "unit": "档间 bbox 轮廓连续比率带（mid/high span 比〔xz ∥ y 同带〕/ low/high 高比 / low/high 宽比——herb 用比率带：体量跨成员差大〔0.1m 麦冬 ↔ 1.5m 芒草〕，绝对容差不迁移；vs shrub spanContinuity 绝对容差）",
+    "members": {
+      "iris": {
+        "mid": [
+          0.8,
+          1.001
+        ],
+        "lowH": [
+          1.0,
+          1.11
+        ],
+        "lowW": [
+          0.98,
+          1.55
+        ]
+      }
+    },
+    "familyEnvelope": {
+      "mid": [
+        0.8,
+        1.001
+      ],
+      "lowH": [
+        1.0,
+        1.11
+      ],
+      "lowW": [
+        0.98,
+        1.55
+      ]
+    },
+    "rule": "成员行 = 各自实测带外沿值（iris 单成员起步——包络与成员带同形；第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub 先例更新）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）",
+    "source": "irisLod 档间轮廓连续相对带锁定值（MID_SPAN [0.80, 1.001] / LOW_H [1.0, 1.11] / LOW_W [0.98, 1.55]——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] / low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523] 的外沿留余量锁：Mid 奇偶位掩码可削极值卡不涨出 High；Low 壳卡吞并代表域 ± 外探属设计带）"
+  },
+  "structuralUniformity": {
+    "constraint": "结构计数跨槽恒等（HerbShapeProfile 槽间恒等纪律的账目面：结构计数类字段〔fanCount/fanLeafCount/scape 计数组/radial·segs〕跨槽恒定 ⇒ 同卡种 8 键总面三档逐位同值——伪差异禁止；面数与 rng 消费次数恒等的结构性保证）",
+    "members": {
+      "iris": {
+        "uniformAcrossSlots": true
+      }
+    },
+    "rule": "uniformAcrossSlots=true 时 harness 断言同卡种 8 键跨槽同值；未来成员结构性破恒等（槽间差异化计数）走 false 记档 + 基线 notes 例外说明；新成员无行 = 恒等语义必测",
+    "source": "irisShapeSlots 结构计数跨槽恒等（fan 35 / 茎生叶 6 / 苞片 12 / 花 18 / 管面 360 逐槽同值）+ irisLod 48 组合全组合同值（16 键两组同值的全表实证）"
+  },
+  "dualCard": {
+    "constraint": "双卡几何互异守恒（D19.2 presetSplitsGeometry）：两卡 position 数组互异（分源/内容路由真实生效——同几何即伪分源）+ parity（totalEqualAtSlot0High）+ scapeClosesAtAlt（葶系统全链路由关闭型——alt 卡管面恒 0 + 花卡恒 0 的结构性声明，替代 shrub「皮面跨卡恒等」的 herb 结构性保证）",
+    "members": {
+      "iris": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": false,
+        "scapeClosesAtAlt": true
+      }
+    },
+    "note": "totalEqualAtSlot0High：false = 总面互异型（iris default 502 vs foliage 70——葶系统全链路由关闭的差分，vs 灌木置换守恒型同值）；true = 器官卡 1:1 置换守恒（未来对等型成员）。scapeClosesAtAlt=true 时 harness 断言 tubeAlt === 0 && flowerCardsAlt === 0（候选足额消费 rng 后不发射——rng 恒等与系统关闭并存的结构性保证）",
+    "source": "irisStructure 双卡差分账目（default 卡面 71 = foliage 35 + 葶系统卡面 36 / foliage 管组空 count 0 组仍在 / 双卡 fan 叶卡 XZ 逐位相等——fan 场不读 preset）+ irisShapeSlots 双卡互异逐槽"
+  },
+  "presets": {
+    "members": {
+      "iris": [
+        "default",
+        "foliage"
+      ]
+    },
+    "note": "D44 族门承接（非空 + default 居首）；iris 双卡（卡序惯例跨族第七例——无 autumn/winter〔常绿宿存〕/变体卡，白花 f. alba 承载机制否决记档归族门变体线）；注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts，本表为 harness 侧族级断言期望值",
+    "source": "asset_herb_iris meta presets 声明（恰 [default, foliage]）"
+  },
+  "notes": [
+    {
+      "id": "note-no-generator",
+      "fact": "基线生成方式",
+      "detail": "无一次性探针、无常驻生成器（vs shrub 一次性探针实测 / conifer 常驻脚本）——T015.1h 数值全部从 iris 既有 green 测试字面量誊写（零发明），双法收口 = 迁移后 iris 四分件经 herbFamilyHarness 以 48 组合真实构建对账基线（对账绿即字面量 ↔ 真实构建一致）；后续成员行 = 其自身测试实测后回填本表；表损坏修复走各成员测试实测回填，勿手改数值"
+    },
+    {
+      "id": "note-band-policy-iris-foliage",
+      "fact": "iris foliage 70/40/20 越族带下界（measured-only 记档）",
+      "detail": "foliage 卡 = 葶系统全链路由关闭（仅存 fan 叶 35 的 70/40/20 三档）——候选足额消费 rng 后不发射的结构性结果，非密度缺陷（nandina 少大卡构型记档同型的「结构性越下界」）；bandPolicy 按卡分：default 全带断言 / foliage measured-only 仅全表锁 + High 上限恒检"
+    },
+    {
+      "id": "note-wh-herb-band",
+      "fact": "herb 族带首定义 [0.756, 1.235]",
+      "detail": "8 槽双卡实测 0.757–1.234 的外沿留余量锁——等径主锚（clumpWidthRatio ≈ 1）± 疏密轴展开；slot-7 default 1.234 = 成熟开散大丛组合槽的丰满端自然上沿（irisShapeSlots 曾以灌木带 [0.74, 1.22] 对照记档微越 +0.014——herb 族带首定义后带内，历史引文不回改）；不套灌木带"
+    },
+    {
+      "id": "note-lod-herb-band",
+      "fact": "预算带 = lod-spec §5.2 草本行（真比例大卡构型带）",
+      "detail": "High ≤ 2000 / Mid [400, 600] / Low [130, 300]——草本大卡真比例构型（卡少面少）与灌木密丛卡带分立；iris High default 502 结构性远低于 2000 上限（少大卡构型——nandina 同型先例），Mid 454 / Low 188 带内；本基线断言面只消费几何三档带（Canopy ≤ 200 归 lod-spec 行不进基线断言面）"
+    },
+    {
+      "id": "note-rng-393",
+      "fact": "iris rng 恒等数值 393",
+      "detail": "irisStructure 六组合锁 + irisShapeSlots 48 组合横扫同值 + rng 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6]）三承证——48 组合恒等 = 8 槽 × 双卡 × 三档的最强形式（字段名 rngConstantAcrossCombos 不带 Six：组合数不限于六）"
+    }
+  ]
+}

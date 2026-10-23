@@ -5,8 +5,9 @@
  * 恒等 + rng 恒等 48 组合横扫 + 双卡几何互异逐槽 + minY 贴地 + 涌现带实测锁；
  * config 参数面自检〔模块头摘要 vs 数据行〕与 slot-0 拓扑账目归 irisStructure
  * 分件，档间不变量归 irisLod 分件）。本地快照 = Step 3a 探针实测 2026-10-22；
- * 规范种子 morphSeedOf；**草本家族首例 = 无 herbFamilyHarness**（D49 #2——
- * 第二例真实消费后 harness 就位；族级恒等语义本件裸断言承载）。
+ * 规范种子 morphSeedOf；**族级断言走 herbFamilyHarness（T015.1h）**〔D49 #4——
+ * rng 48 组合恒等与 w/h 族带由 harness 承载（期望值唯一源 =
+ * herb-engineering-baseline.json）〕。
  *
  * 覆盖（零 mock——真实几何生成；直调 buildIrisGeometry + 资产入口 build 对账）：
  * - **8 槽路由**：资产入口 build({seed: morphSeedOf(slot)}) 的 geometry 与直调
@@ -40,6 +41,7 @@ import { IRIS_SHAPE_PROFILES } from '../../../../../src/runtime/procedural/tree/
 import type { IrisCardPresetId } from '../../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
 import { build } from '../../../../../src/runtime/procedural/assets/asset_herb_iris.asset';
 import type { InstanceSource } from '../../../../../src/runtime/instancing/InstancedAssetPool';
+import { assertRngLedgerAgainstBaseline, assertWhBandAgainstBaseline } from '../../../../support/procedural-tree/herbFamilyHarness';
 
 const ASSET_ID = 'asset_herb_iris';
 const LEVELS: ProceduralLevel[] = ['high', 'mid', 'low'];
@@ -52,15 +54,13 @@ const BRACT_CARDS = 12;
 const FLOWER_CARDS = 18;
 const TUBE_TRIS_HIGH = 360;
 /** 8 槽 High 双卡合读涌现带（Step 3a 探针实测 2026-10-22：h 0.3189–0.4653 /
- *  w 0.2606–0.5255 / w/h 0.757–1.234——细粒度外沿锁；**slot-7 default w/h
- *  1.234 微越族工程带 [0.74, 1.22] 上界 +0.014 实测记档报主代理——不静默放宽
- *  不改参数**；slot-5/foliage 1.221 贴带上沿） */
+ *  w 0.2606–0.5255——成员体量语义绝对带行内锁；w/h 0.757–1.234 走
+ *  herbFamilyHarness whBand〔herb 族带首定义 [0.756, 1.235]——slot-7 default
+ *  1.234 丰满端自然上沿，历史灌木带对照记档不回改〕） */
 const H_MIN = 0.318;
 const H_MAX = 0.466;
 const W_MIN = 0.26;
 const W_MAX = 0.526;
-const WH_MIN = 0.756;
-const WH_MAX = 1.235;
 
 const built: IrisGeometryResult[] = [];
 const sources: InstanceSource[] = [];
@@ -127,7 +127,8 @@ describe('结构计数跨槽恒等 + rng 消费恒等 48 组合（irisShapeProfi
     }
   }, 60000);
 
-  it(`rng 消费恒等 48 组合横扫（8 槽 × default/foliage × 三档——每组合真流闭包计数 = ${RNG_CALLS_LOCK}；**最强形式**：跨槽〔计数类恒等〕× 跨卡〔葶系统全链路由关闭型——候选足额消费〕× 跨档〔发射省略不省略消费〕全恒等）`, () => {
+  it(`rng 消费恒等 48 组合横扫（8 槽 × default/foliage × 三档——每组合真流闭包计数 = ${RNG_CALLS_LOCK}；**最强形式**：跨槽〔计数类恒等〕× 跨卡〔葶系统全链路由关闭型——候选足额消费〕× 跨档〔发射省略不省略消费〕全恒等）——恒等与数值锁走 assertRngLedgerAgainstBaseline（herbFamilyHarness）`, () => {
+    const rngCalls: Record<string, number> = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const level of LEVELS) {
         for (const preset of ['default', 'foliage'] as const) {
@@ -142,10 +143,11 @@ describe('结构计数跨槽恒等 + rng 消费恒等 48 组合（irisShapeProfi
             level,
             preset,
           ).geometry.dispose();
-          expect(calls, `slot-${slot} ${level}/${preset} rng 消费应 = ${RNG_CALLS_LOCK}（任何条件跳过消费都违约）`).toBe(RNG_CALLS_LOCK);
+          rngCalls[`${slot}/${level}/${preset}`] = calls;
         }
       }
     }
+    assertRngLedgerAgainstBaseline('iris', rngCalls);
   }, 300000);
 });
 
@@ -169,7 +171,8 @@ describe('双卡几何互异逐槽 + minY 贴地（D19.2 presetSplitsGeometry �
 });
 
 describe(`涌现带实测锁（8 槽 High 双卡合读——Step 3a 探针 2026-10-22：h [0.319, 0.465] / w [0.261, 0.525] / w/h [0.757, 1.234]；slot-7 default w/h 1.234 微越族工程带 [0.74, 1.22] 上界 +0.014 实测记档——不静默放宽不改参数，报主代理裁定）`, () => {
-  it(`8 槽 × 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}] / w/h ⊂ [${WH_MIN}, ${WH_MAX}]（细粒度实测外沿锁——slot-7 1.234 微越 = 实测记档位：带锁上沿 1.235 覆盖该数据点、不回收到 1.22〔记档〕）；slot-0 锚 default 涌现 0.446 ⊂ [0.43, 0.46]`, () => {
+  it(`8 槽 × 双卡 h ⊂ [${H_MIN}, ${H_MAX}] / w ⊂ [${W_MIN}, ${W_MAX}]（成员体量语义绝对带行内锁）；w/h 走 assertWhBandAgainstBaseline（herb 族带首定义 [0.756, 1.235]——实测 0.757–1.234 / slot-7 default 1.234 丰满端自然上沿）；slot-0 锚 default 涌现 0.446 ⊂ [0.43, 0.46]`, () => {
+    const whByCombo: Record<string, number> = {};
     for (let slot = 0; slot < 8; slot++) {
       for (const preset of ['default', 'foliage'] as const) {
         const r = buildTracked(slot, preset);
@@ -181,10 +184,10 @@ describe(`涌现带实测锁（8 槽 High 双卡合读——Step 3a 探针 2026-
         expect(h).toBeLessThanOrEqual(H_MAX);
         expect(w, `slot-${slot} ${preset} 涌现宽应 ⊂ 实测带 [${W_MIN}, ${W_MAX}]`).toBeGreaterThanOrEqual(W_MIN);
         expect(w).toBeLessThanOrEqual(W_MAX);
-        expect(w / h, `slot-${slot} ${preset} 涌现 w/h 应 ⊂ 实测带 [${WH_MIN}, ${WH_MAX}]（slot-7 default 1.234 微越族带 [0.74, 1.22] 上界 +0.014 记档——物理冠幅 = fanBaseRadius + fanSpread×增益 0.32 + fanArch + 叶长外伸共构，非硬身份带）`).toBeGreaterThanOrEqual(WH_MIN);
-        expect(w / h).toBeLessThanOrEqual(WH_MAX);
+        whByCombo[`${slot}/${preset}`] = w / h;
       }
     }
+    assertWhBandAgainstBaseline('iris', whByCombo);
     const anchor = buildTracked(0);
     anchor.geometry.computeBoundingBox();
     const h0 = anchor.geometry.boundingBox!.max.y - anchor.geometry.boundingBox!.min.y;

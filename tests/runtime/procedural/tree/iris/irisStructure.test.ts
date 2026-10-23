@@ -1,10 +1,10 @@
 /**
  * tests/runtime/procedural/tree/iris/irisStructure.test.ts —— 鸢尾草本株型
  * 结构真实性测试（T015.1 Step 3a 补缺轮——分件组织对称 nerium/syringa Structure
- * 先例；**草本家族首例 = 无 herbFamilyHarness**〔D49 #2：第二例真实消费后
- * harness 就位〕——族级恒等语义在本件以裸 vitest 断言承载：rng 六组合恒等 /
- * 结构计数跨槽恒等 / 双卡互异语义必测，数值锁待 harness 升档）。本地快照 =
- * Step 3a 探针实测 2026-10-22；规范种子 morphSeedOf。
+ * 先例；**族级断言走 herbFamilyHarness（T015.1h）**〔D49 #4：族级 Harness 存在时
+ * 禁逐成员复制族级断言——确定性 / rng 六组合恒等 / 双卡互异与 parity 由 harness
+ * 承载（期望值唯一源 = herb-engineering-baseline.json），本件保留 iris 资产
+ * 语义面〕）。本地快照 = Step 3a 探针实测 2026-10-22；规范种子 morphSeedOf。
  *
  * 断言面（**地被/草本族首成员 + taxonomy family herb 首消费者 + 鸢尾属首例
  * + Iridaceae 族内首例〔第十三科——项目级新科〕+ 草本株型首证〔第四参考系：
@@ -64,6 +64,11 @@ import {
 } from '../../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
 import type { IrisCardPresetId } from '../../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
 import type { HerbShapeProfile } from '../../../../../src/runtime/procedural/tree/herb/herbShapeProfile';
+import {
+  assertBuildDeterminism,
+  assertDualCardAgainstBaseline,
+  assertRngLedgerAgainstBaseline,
+} from '../../../../support/procedural-tree/herbFamilyHarness';
 
 const ASSET_ID = 'asset_herb_iris';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
@@ -114,12 +119,11 @@ function attrArraysOf(result: IrisGeometryResult): Record<string, ArrayLike<numb
 }
 
 describe('确定性与双卡 rng 恒等（irisShapeProfile 模块头设计①②③——测试锁；葶系统全链路由关闭型双卡）', () => {
-  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ foliage 双卡各锁）', () => {
+  it('同 seed + 同 profile + 同 preset 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等、stats 账目全等（default ∥ foliage 双卡各锁——assertBuildDeterminism 承载）', () => {
     for (const preset of ['default', 'foliage'] as const) {
       const a = buildTracked(SEED0, IRIS_SLOT0_PROFILE, preset);
       const b = buildTracked(SEED0, IRIS_SLOT0_PROFILE, preset);
-      expect(attrArraysOf(a)).toEqual(attrArraysOf(b));
-      expect(a.stats).toEqual(b.stats);
+      assertBuildDeterminism('iris', { attrArrays: attrArraysOf(a), stats: a.stats }, { attrArrays: attrArraysOf(b), stats: b.stats });
     }
   }, 30000);
 
@@ -131,7 +135,7 @@ describe('确定性与双卡 rng 恒等（irisShapeProfile 模块头设计①②
     expect(a.stats).toEqual(b.stats);
   }, 30000);
 
-  it(`双卡 × 三档 rng 消费六组合恒等（本地快照 ${RNG_CALLS_LOCK}——真流包裹闭包逐调用计数；骨架/fan/叶位/葶/侧枝/茎生叶/苞片/花位候选生成全程不读 preset + 档位只改发射；葶分配 rank 错位选取零 rng + 花位 posHash 零 rng 派生）`, () => {
+  it(`双卡 × 三档 rng 消费六组合恒等（本地快照 ${RNG_CALLS_LOCK}——真流包裹闭包逐调用计数；骨架/fan/叶位/葶/侧枝/茎生叶/苞片/花位候选生成全程不读 preset + 档位只改发射；葶分配 rank 错位选取零 rng + 花位 posHash 零 rng 派生）——恒等与数值锁走 assertRngLedgerAgainstBaseline（herbFamilyHarness，期望值 = 基线 rngLedger）`, () => {
     const rngCalls: Record<string, number> = {};
     for (const level of LEVELS) {
       for (const preset of ['default', 'foliage'] as const) {
@@ -149,11 +153,7 @@ describe('确定性与双卡 rng 恒等（irisShapeProfile 模块头设计①②
         rngCalls[`${level}/${preset}`] = calls;
       }
     }
-    const values = Object.values(rngCalls);
-    for (const key of Object.keys(rngCalls)) {
-      expect(rngCalls[key], `${key} rng 消费应 = 探针快照 ${RNG_CALLS_LOCK}（任何条件跳过消费都违约）`).toBe(RNG_CALLS_LOCK);
-    }
-    expect(new Set(values).size, '六组合 rng 消费次数应逐位恒等').toBe(1);
+    assertRngLedgerAgainstBaseline('iris', rngCalls);
   }, 60000);
 
   it(`rng 账目派生算术复算（模块头确定性纪律条的结构展开——任何一环计数改动即红）：2 全株〔株高 1 + 基相 1〕+ fanCount×3〔方位/基盘/展开角〕+ fanCount×fanLeafCount×5〔叶角/宽/长/滚转/变奏〕+ scapeCount×〔1 葶高 + 2×segs 葶游走 + branchCount×(3 侧枝 + 2×segs 游走 + 6 苞) + caulineLeafCount×6 + bractCountMain×6 主苞〕= ${RNG_CALLS_LOCK}`, () => {
@@ -273,6 +273,18 @@ describe('拓扑账目（几何实测 vs 模块头摘要——结构性上限 = 
       'default 总面 = 502',
     ).toBe(TOTAL_HIGH_DEFAULT);
     expect(f.stats.tubeTriangles + fCards * 2, 'foliage 总面 = 70（双卡总面互异型——葶系统关闭的结构性差分）').toBe(FAN_LEAF_CARDS * 2);
+    // 族级双卡断言（herbFamilyHarness——position 互异 + parity 互异型 + scapeClosesAtAlt
+    // 管面/花卡恒 0；期望值 = 基线 dualCard 行）
+    const dPos = d.geometry.getAttribute('position').array as ArrayLike<number>;
+    const fPos = f.geometry.getAttribute('position').array as ArrayLike<number>;
+    const positionsDiffer = dPos.length !== fPos.length || Array.from(dPos).some((v, i) => v !== fPos[i]);
+    assertDualCardAgainstBaseline('iris', {
+      totalDefault: d.stats.tubeTriangles + dCards * 2,
+      totalAlt: f.stats.tubeTriangles + fCards * 2,
+      positionsDiffer,
+      tubeAlt: f.stats.tubeTriangles,
+      flowerCardsAlt: f.stats.flowerCards,
+    });
     // fan 叶卡 XZ 逐位相等：双卡 fan 场同 rng 流同决策（消费后映射不动 fan 叶）
     const cardXZ = (result: IrisGeometryResult, domainMax: number): string[] => {
       const pos = result.geometry.getAttribute('position');

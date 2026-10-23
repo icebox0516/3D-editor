@@ -3,8 +3,9 @@
  * meta 声明面 + build 路由烟测（T015.1 Step 3a 补缺轮——分件组织对称
  * asset_shrub_nerium 先例：族先例「资产入口契约归收尾 Step 对账」的 3a 侧
  * 前置锁——meta 声明值与 build 路由行为在 3a 交付时即锁，收尾 Step（3c/主会话）
- * 做注册面整表对账〔speciesRegistry 行 + assetColorPresets 整表锁 + 基线 JSON
- * 成员行回填——registry 行归 3c，本件不触共享注册表〕）。
+ * 做注册面整表对账〔speciesRegistry 行 + assetColorPresets 整表锁——registry
+ * 行归 3c，本件不触共享注册表；基线 JSON 成员行已回填（T015.1h
+ * herb-engineering-baseline——presets 恰卡集对账走 herbFamilyHarness〕）。
  *
  * 覆盖（零 mock——真实 build；材质三件套消费 3b 交付的 buildIrisMaterials
  * 〔冻结接口 { scape; canopy; canopyDepth }——已落地；本件不触材质文件，仅锁
@@ -37,6 +38,7 @@ import { morphSeedOf } from '../../../../src/domain/assets';
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
 import { build, meta } from '../../../../src/runtime/procedural/assets/asset_herb_iris.asset';
 import { IRIS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
+import { assertPresetsAgainstBaseline } from '../../../support/procedural-tree/herbFamilyHarness';
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 const tracked: InstanceSource[] = [];
@@ -75,8 +77,8 @@ describe('meta 声明面（D19/D27/D44——3a 入口交付锁）', () => {
     expect(meta.presetSplitsGeometry, 'presetSplitsGeometry = true（D44 #3 共享键含卡段——ProceduralSourceCache 读本字段）').toBe(true);
   });
 
-  it('presets 双卡（D44）：恰 default + foliage、default 居首、label 非空、swatch 合法 hex 且与 profile 色锚单源（零手写十六进制）；无 autumn/winter/clipped/变体卡（白花 f. alba 承载机制否决——域外记档归族门变体线）', () => {
-    expect(meta.presets.map((p) => p.id), '卡集应恰 [default, foliage]（卡序惯例跨族第七例——无 autumn/winter〔常绿宿存〕/变体卡）').toEqual(['default', 'foliage']);
+  it('presets 双卡（D44）：恰 default + foliage、default 居首（恰卡集断言由基线对账承证——assertPresetsAgainstBaseline / herbFamilyHarness）、label 非空、swatch 合法 hex 且与 profile 色锚单源（零手写十六进制）；无 autumn/winter/clipped/变体卡（白花 f. alba 承载机制否决——域外记档归族门变体线）', () => {
+    assertPresetsAgainstBaseline('iris', meta.presets.map((p) => p.id));
     const defaultSwatch = `#${IRIS_PRESET_COLOR_ANCHORS.crownBlossom.toString(16).padStart(6, '0')}`;
     const foliageSwatch = `#${IRIS_PRESET_COLOR_ANCHORS.crownFoliage.toString(16).padStart(6, '0')}`;
     for (const preset of meta.presets) {
