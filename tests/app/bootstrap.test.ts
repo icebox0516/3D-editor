@@ -425,13 +425,15 @@ describe('registerAssets', () => {
     // T014.8 山茶（灌木族第八成员——shrub 第八例）按字典序插入 seedstack < shrub_camellia < shrub_euonymus（c < e 灌木段首位）；
     // T014.9 紫荆（灌木族第九成员——shrub 第九例）按字典序插入 shrub_camellia < shrub_cercis < shrub_euonymus（c-e < e-u 灌木段第二位）；
     // T014.10 栀子（灌木族第十成员——shrub 第十例）按字典序插入 shrub_euonymus < shrub_gardenia < shrub_hibiscus（e-u < g-a < h-i 灌木段第三位）；
-    // T015.1 鸢尾（地被/草本族首成员——herb family 首例·herb 前缀首现）按字典序插入 asset_ev_charger < asset_herb_iris < asset_leisure_table（herb_ 段独立于 shrub_/tree_ 段——h < l 设施段内）
+    // T015.1 鸢尾（地被/草本族首成员——herb family 首例·herb 前缀首现）按字典序插入 asset_ev_charger < asset_herb_iris < asset_leisure_table（herb_ 段独立于 shrub_/tree_ 段——h < l 设施段内）；
+    // T015.2 萱草（草本族第二成员——herb 第二例）同字典序插入 asset_ev_charger < asset_herb_hemerocallis < asset_herb_iris（h-e < h-i herb 段内首二位）
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
       'asset_bollard',
       'asset_cctv_camera',
       'asset_ev_charger',
+      'asset_herb_hemerocallis', // T015.2 萱草（草本族第二成员——herb family 第二例·taxonomy 1→2：族内观花子域首例〔萱草族喇叭状朵级花卡 + 花葶高出叶丛上位着花 + 单生花序日开日谢株级统计态〕+ 百合科/阿福花科草本首例〔族内新科〕+ 带状弧曲叶 arch语言 + 橙黄花色轴新语言位〔net orange axis default 盛花 ∥ foliage 纯叶 presetSplitsGeometry〕+ 花卡跨域承接第二例〔朵级真比例花卡〕）
       'asset_herb_iris', // T015.1 鸢尾（**地被/草本族首成员——herb family 首例**·taxonomy herb 0→1 首消费者：草本株型首证〔叶扇丛+花葶结构语言——HerbShapeProfile 第四参考系〕+ 花卡跨域承接首证〔朵级真比例花卡 10cm + 垂瓣/旗瓣双层异姿态新语言位〕+ M3 草本机位档首定义 + 真比例大卡构型 LOD 草本候选带〔双卡 default 盛花 ∥ foliage 纯叶 presetSplitsGeometry〕）
       'asset_leisure_table',
       'asset_manhole',

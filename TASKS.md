@@ -4,7 +4,7 @@
 
 ## Current
 
-- [ ] T015 地被/草本族（**立项 2026-10-01；in progress——首成员 015.1 鸢尾 done 2026-10-23〔族首例：草本株型首证 + tree+herb 列第三次同型加列 + 花卡跨域承接首证 + M3/LOD/w-h 三带首锁 + 白花 f. alba 承载机制否决；两次 [1308] 中断恢复零损失；7924 全绿〕；族级基建 015.1h herbFamilyHarness done 2026-10-23〔D49 #2——**015.2 萱草立项门解除**，第三例起轻轨 D46〕；池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
+- [ ] T015 地被/草本族（**立项 2026-10-01；in progress——首成员 015.1 鸢尾 done 2026-10-23〔族首例：草本株型首证 + tree+herb 列第三次同型加列 + 花卡跨域承接首证 + M3/LOD/w-h 三带首锁 + 白花 f. alba 承载机制否决；两次 [1308] 中断恢复零损失；7924 全绿〕；族级基建 015.1h herbFamilyHarness done 2026-10-23〔D49 #2〕；第二成员 015.2 萱草 done 2026-10-24〔**HerbShapeProfile 契约转正定稿 D37.2** + 高出型株型第二型 + 漏斗花第十二式 + 橙红花冠色行 + w/h 族带重锁 [0.53,1.235] + 三次 [1308]「重验+补缺」恢复 + GLSL 缺陷活体闭环；8056 全绿〕——**第三例（015.3 麦冬）起走轻轨 D46**；池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
@@ -110,7 +110,7 @@
 
 > Next 仅表示已排入路线图的后续任务，不代表执行顺序；实际启动顺序由任务文件中的依赖、当前项目状态及有效架构裁定决定（D31.8）。
 
-- [ ] T015 地被/草本族（**立项 2026-10-01**：池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；015.1 鸢尾 done + 族级基建 015.1h herbFamilyHarness done〔D49 #2 立项门解除〕——**下一成员 015.2 萱草可立项**，规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
+- [ ] T015 地被/草本族（**立项 2026-10-01**：池 §6 八行——草坪已裁定归表面配方线〔2026-10-01 用户点选〕；高羊茅口径立项钉死；各族族门承接 presets 非空断言〔D44〕；散布消费与 T003 恢复联动记档；015.1 鸢尾 done + 族级基建 015.1h done〔D49 #2〕+ **015.2 萱草 done 2026-10-24〔HerbShapeProfile 契约转正定稿——第三例起轻轨 D46〕**——下一成员 015.3 麦冬可立项〔Spec 须补园林应用来源；族级 Visual Probe 归族门前置〕，规划 9 成员（池外 +6）+ 草坪线条件行见 epic 表）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
 - [ ] T019 颜色管线（Tone Mapping 应急出口 / ACES 素材指针——D29.3 / D39 语义保留；占位行 2026-09-23 补登，D41 会话核实此前未同步）【占位】
 - [ ] T003 收官路径（冻结 2026-09-17；剩余 003.3 验收续走 / 003.5 / 003.6 / 设施返工）→ [tasks/003-scatter-styles.md](tasks/003-scatter-styles.md)
 - [ ] T004 Style Gallery（0/3）→ [tasks/004-style-gallery.md](tasks/004-style-gallery.md)

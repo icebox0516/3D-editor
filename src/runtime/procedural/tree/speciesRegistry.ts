@@ -112,6 +112,8 @@ import { NERIUM_SHAPE_PROFILES, NERIUM_PRESET_COLOR_ANCHORS } from './nerium/ner
 import type { ShrubShapeProfile } from './shrub/shrubShapeProfile';
 import { buildIrisGeometry } from './iris/irisGeometry';
 import { IRIS_SHAPE_PROFILES, IRIS_PRESET_COLOR_ANCHORS } from './iris/irisShapeProfile';
+import { buildHemerocallisGeometry } from './hemerocallis/hemerocallisGeometry';
+import { HEMEROCALLIS_SHAPE_PROFILES, HEMEROCALLIS_PRESET_COLOR_ANCHORS } from './hemerocallis/hemerocallisShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -165,6 +167,7 @@ import { createGardeniaHandle } from './gardenia/gardeniaStage';
 import { createSyringaHandle } from './syringa/syringaStage';
 import { createNeriumHandle } from './nerium/neriumStage';
 import { createIrisHandle } from './iris/irisStage';
+import { createHemerocallisHandle } from './hemerocallis/hemerocallisStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -204,6 +207,7 @@ import { createGardeniaCanopyMaterial, createGardeniaBarkMaterial } from './gard
 import { createSyringaCanopyMaterial, createSyringaBarkMaterial } from './syringa/syringaMaterials';
 import { createNeriumCanopyMaterial, createNeriumBarkMaterial } from './nerium/neriumMaterials';
 import { createIrisCanopyMaterial, createIrisScapeMaterial } from './iris/irisMaterials';
+import { createHemerocallisCanopyMaterial, createHemerocallisScapeMaterial } from './hemerocallis/hemerocallisMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -3161,6 +3165,115 @@ export const SPECIES_REGISTRY = {
     },
     stage: createIrisHandle,
     materials: { leaf: createIrisCanopyMaterial, bark: createIrisScapeMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  hemerocallis: {
+    assetId: 'asset_herb_hemerocallis',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: HEMEROCALLIS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildHemerocallisGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 葶管轴竖直位（nerium 干柱轴同款第十四消费例——iris 后草本第二例：高出直立
+      // 葶阵的 groundShift 账目不变量结构性保证；fan 场簇表跨档/跨卡恒等）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // **herb family 第二例行（T015.2 Step 3c 物种表回填——3b 先锁色〔profile 锚表
+      // 单源——色锚冻结表续例〕、本行收口风动/变奏/葶管色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第十四例）**：**快颤三档经 uv.y 3.0/7.0 卡种域路由**
+      // （spectabilis 域开关语法第十四消费者 + **草本三档第二例**：**fan 叶卡大摆幅
+      // 0.042/6+4**〔长线形薄叶铰接摆——0.47–1.0m 长叶大摆幅档，aBend 高值域契约
+      // 实值〕∥ 苞片卡挺直微摆 0.005/5+3 ∥ 花卡高频低幅 0.007/11+5），canopy 单式
+      // 取**多数档 = fan 叶卡档**（default 卡位 fan 叶卡面 63 ⊂ 卡面 135 ≈ 47% 多数
+      // 位〔mix 第一参数——nerium 叶档先例续例〕；**快颤取档裁定 = 叶档〔fan 叶卡〕
+      // 非花档——iris 同判第二例**：①herb canopy 语义读丛簇绿——远景代理卡 = 叶丛
+      // 剪影体量主体 fan 叶丛〔高出葶阵竖线远读亚像素归并冠色混相——nandina 二段
+      // 剪影同型结构性记档〕②花点远读经 crownBlossom 色行承载（色不进风动——
+      // 橙红花点 × 亮绿叶丛混相远读归冠色行非风动档）③另两档差 ≤35mm/≤6 rad/s
+      // 基频在 canopy 观距亚像素不可辨——记档取舍（nerium/iris 同款）〕）。
+      // 缓摆/相位逐数直录 HEM_WIND（hash 97.417/3.9 与 63.281/5.8 与先例相位流去
+      // 相关；高度锚 **0.93023 = 1/1.075 本地单源直读**——profile slot-0
+      // heightDomain [1.00, 0.15] 域中值 1.075 的锚同步轮口径〔**3c Stage 探针实测
+      // ：slot-0 default 涌现 1.1531 = 葶顶+分枝+花位上探整株包络——体量主体
+      // fan 丛 ≈0.44–0.57 域涌现侧，锚维持「域中值」口径记档〔iris +14.3% 同判
+      // ——葶阵包络上探属域上段包络非锚漂移，偏差 +7.3% 不触发 2% 校准回调的
+      // 「体量主体带」例外记档〕〕；摆幅 0.060 / 频率 1.35 为绝对物理量不随锚
+      // 联动——**大体量草本档**：绝对值随体量升〔vs iris 0.020/1.60 小丛〕而相对
+      // 摆幅 5.6%〔0.060/1.075〕与 iris 5.1% 同带 =「草薄叶无木质刚度」+ 频率
+      // 大体量轻质量微降档〔vs iris 1.60——萱草体量大一档〕）。冠色 = **default
+      // 卡（盛花橙红高葶）远距混相 HEMEROCALLIS_PRESET_COLOR_ANCHORS.crownBlossom
+      // 0x8c9340**〔三处同源之一——经 profile 侧 ANCHORS.crownBlossom import 消费
+      // ，禁手写字面量；橙红花点 × 亮绿叶丛远距混相端 (140,147,64)——42 花位 6 开
+      // + 蕾串 on ~1.08m 高葶阵丛簇的花盖度读向；**观花资产物种表值 = default 花相
+      // 混色**〔yedoensis 花相兜底/nerium 混相分层同型第十四例〕：朵级漏斗花卡
+      // @canopy 观距亚像素 ⇒ 花色冠混相远读身份位经冠色行承载——**族内橙红花
+      // 冠色行的人口（橙红键登账承载行——键级计数对账 3c 实数回填）**：vs rosa
+      // #a05855 红单主 / nerium #966a6f 红粉双主的橙谱位差分（R−G 7 橙主相 + G−B 83
+      // 黄绿尾——RGB 近衡橙-绿混相）；undefined-preset〔散布恒 default 卡〕兜底位
+      // = 盛花橙红花点混相——**无花纯叶态经 foliage 覆写行 crownFoliage 0x65ba57
+      // 表达〔rosa/nerium/iris 系 crownFoliage 同构链——观花资产无花态冠色 = 远距
+      // 读向端非近景记账位；键名沿 rosa crownFoliage 系〕〕；皮语言组不设（草本
+      // 无皮——器官账目判定）⇒ trunkColor = **葶管色 HEMEROCALLIS_PRESET_COLOR
+      // _ANCHORS.scape 0x5e9552**（葶绿单色「直立中空光滑」——canopy 干柱列的
+      // 草本位 = 葶竖线剪影，species 皮参照工厂 = createHemerocallisScapeMaterial
+      // 构造色同源对账；无枝龄门控〔葶单轴无老化段——iris 同判第二例〕）；
+      // variation = 叶域转录（hemLh 域——SDF 域内逐卡 hash = fract(vLeafRand·
+      // 7.31)——**hue 中心阻尼式 ∥ luma 单边式直录的混合形态第十例**（camellia…
+      // nerium/iris 链沿承）/ trans vLeafRand 单边式直录——随机源结构性简化记档
+      // 同款：canopy 卡换 vLeafRand 逐卡〔十四先例同位简化〕）；透射 **0.30 草质
+      // 薄叶高透端** × 亮绿透光色 (0.62, 0.90, 0.26)——HEM_TRANSLUCENCY fan 叶域
+      // 分支（**三域三值第二例**：花域 0.12 橙红微透 ∥ 苞片卡 0.24 草质 ∥ fan
+      // 叶域 0.30 高透——canopy 单式取 fan 叶域值〔多数位，iris 同判第二例〕；
+      // 值域链：syringa 0.192 < iris 0.30 = **本例 0.30**——「草质薄叶」高透带
+      // 草本第二例〔长线形薄叶同判〕）。
+
+        wind: { heightScale: 0.93023, swayPhaseK: 97.417, swayPhaseC: 3.9, swayAmplitude: 0.06, swayFrequency: 1.35, flutterPhaseK: 63.281, flutterPhaseC: 5.8, flutterAmplitude: 0.042, flutterFrequencyBase: 6, flutterFrequencySpan: 4 },
+        crownColor: HEMEROCALLIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: HEMEROCALLIS_PRESET_COLOR_ANCHORS.scape,
+        variation: { hueCold: [0.95, 1.0, 1.05], hueWarm: [1.03, 1.02, 0.97], hueK: 5.317, hueC: 0.37, lumaBase: 0.94, lumaSpan: 0.12, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 9.137, transC: 0.53, transColor: [0.62, 0.9, 0.26], transPeak: 0.3 },
+
+    },
+    crownPresets: {
+      // herb family 第二键（T015.2 Step 3c——**双卡 default+foliage 两行〔卡序惯例
+      // 跨族第八例——初夏 6-8 月盛花统计态；无 autumn 行（落叶型冬季枯相无键不建
+      // ——花身份资产键控无先例 + FOC usually deciduous 记档 Constraints）〕/ 无
+      // clipped（草本无修剪几何语义）/ 无变体行（kwanso 重瓣承载机制否决——
+      // syringa var. alba → iris f. alba → hemerocallis var. kwanso 判例第三例
+      // 复制，域外记档归族门变体线；var. disticha/var. aurantiaca 谱内浮动不建卡
+      // ；H. citrina 独立种域外〕；**色值经 HEMEROCALLIS_PRESET_COLOR_ANCHORS
+      // import 消费——三处同源之三，禁手写字面量；单源在 profile〔色锚冻结表
+      // 续例〕**）：default = ANCHORS.crownBlossom **0x8c9340 橙红花点 × 亮绿
+      // 叶丛远距混相**（(140,147,64)——**RGB 近衡的橙红-亮绿混相远读**〔FRPS
+      // 「桔红色」主读向 + 42 花位 6 开 + 蕾串 on ~1.08m 高葶阵的远读统计混相
+      // 主位——盛花窗株级统计态；**观花资产远读身份位**：朵级漏斗花卡 @canopy
+      // 观距亚像素 ⇒ 花色冠混相经本行承载〔default 命中 = 物种表 crownColor 同值
+      // ——yedoensis 花相兜底/nerium 混相分层同型第十四例〕；**族内橙红花冠色行
+      // 首人口（橙红键登账）——vs rosa #a05855 红单主 / nerium #966a6f 红粉双主
+      // 的橙谱位差分**；**冠变管不变**：两卡 fan 叶/骨架相同渲〔presetSplits
+      // Geometry 只关葶系统——总面互异型：default 1470 ∥ foliage 126〕）/
+      // foliage = ANCHORS.crownFoliage **0x65ba57 亮绿丛**（无花纯叶态——营养株
+      // /花后生长季读向的亮绿叶丛；**族内既有冠色绿全列最亮绿端**：叶亮绿锚
+      // leaf #58a24c 的远距提亮派生端 (101,186,87)——G−R 85 绿主相；**同绿对
+      // 教训锁：≠ rosa #40704a / ≠ camellia #3a5f4c / ≠ rhododendron #417050
+      // / ≠ gardenia #5c7f4b / ≠ cercis #517548 / ≠ syringa #3c765f /
+      // ≠ osmanthus #496b4b / ≠ nerium #377b4d / ≠ iris #8baf54 逐位**〔既有
+      // 冠色绿全列核验——最亮绿端，vs iris 最亮黄绿端的绿谱位差分〕；叶色两卡
+      // 同源〔材质叶域 GLSL 逐字同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: HEMEROCALLIS_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: HEMEROCALLIS_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createHemerocallisHandle,
+    materials: { leaf: createHemerocallisCanopyMaterial, bark: createHemerocallisScapeMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

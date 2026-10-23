@@ -148,6 +148,11 @@ import { NERIUM_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/
 // 两行 + 物种表冠/皮色 import 消费；冠色对账 it 的 iris 混相分层分支消费源——
 // 近景记账位 flowerViolet 蓝紫主调端）
 import { IRIS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/iris/irisShapeProfile';
+// T015.2 萱草色锚（**地被/草本族第二成员——herb family 第二例**·HerbShapeProfile 转正
+// 定稿承重例 + 漏斗花被管花型第十二式 + 橙红花冠色行首键）：三处同源锁的 profile 冻结表
+// 导出消费源（CROWN_PRESETS default/foliage 两行 + 物种表冠/皮色 import 消费——冠色
+// 对账 it 的 hemerocallis 混相分层分支消费源——近景记账位 flowerOrange 橙红主调端）
+import { HEMEROCALLIS_PRESET_COLOR_ANCHORS } from '../../../../src/runtime/procedural/tree/hemerocallis/hemerocallisShapeProfile';
 // T014.3 珊瑚树色锚（灌木族第三成员——shrub 第三例 + 荚蒾属首例 + 大体量宽幅常绿丛）：三处
 // 同源锁的 profile 冻结表导出消费源（CROWN_PRESETS default/blossom 两行 + 物种表冠/皮色 import
 // 消费；**灌木族首例的 profile 单源 DAG**——014.3 Step 2 起 preset 色锚冻结表落 profile，
@@ -308,7 +313,7 @@ function hueOf(source: string, label: string): { cold: number[]; warm: number[];
 
 describe('两材质成套', () => {
   it('工厂按 assetId 交付干柱 + 冠卡 + 深度；干柱 FrontSide / 冠卡 DoubleSide；materials 元组与组序对齐；未知 assetId 即抛', () => {
-    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(39); // T015.1 鸢尾 39 例（38→39——**herb family 首例**·地被/草本族首成员：草本株型首证〔叶扇丛+花葶——扇形放射叶序第四态〕+ 花卡跨域承接首证〔朵级 10cm 真比例花卡·垂瓣/旗瓣双层异姿态〕；快颤三档嵌套 mix〔uv.y 域 3.0/7.0 卡种域路由三档——fan 叶卡大摆幅多数位 0.026/7+4 草本档 ∥ 葶系统卡 0.010/6+3 ∥ 花卡 0.0045/13+6，**草本三档首例**〕；变奏 = 逐卡 SDF 节点 hash iriLh 域——hue 中心阻尼式 / luma 单边式直录（混合形态第九例，独立 it 对账）；透射三域三值首例——canopy 单式取 fan 叶域 0.30 草质薄叶高透端）
+    expect(BROADLEAF_CANOPY_MATERIAL_ASSET_IDS).toHaveLength(40); // T015.2 萱草 40 例（39→40——**herb family 第二例**·地被/草本族第二成员：HerbShapeProfile 转正定稿承重例〔高出型葶高域/裸葶/强下弯三谱位〕+ 漏斗花被管花型第十二式 + 橙红花冠色行首键〔**族内橙红键登账**〕；快颤三档嵌套 mix 第二例〔uv.y 域 3.0/7.0 卡种域路由——fan 叶卡大摆幅多数位 0.042/6+4 大体量草本档 ∥ 苞片卡 0.005/5+3 ∥ 花卡 0.007/11+5〕；变奏 = 逐卡 SDF 节点 hash hemLh 域——hue 中心阻尼式 / luma 单边式直录（混合形态第十例，独立 it 对账）；透射三域三值第二例——canopy 单式取 fan 叶域 0.30 草质薄叶高透端〔iris 同判〕）；T015.1 鸢尾 39 例（38→39——**herb family 首例**·地被/草本族首成员：草本株型首证〔叶扇丛+花葶——扇形放射叶序第四态〕+ 花卡跨域承接首证〔朵级 10cm 真比例花卡·垂瓣/旗瓣双层异姿态〕；快颤三档嵌套 mix〔uv.y 域 3.0/7.0 卡种域路由三档——fan 叶卡大摆幅多数位 0.026/7+4 草本档 ∥ 葶系统卡 0.010/6+3 ∥ 花卡 0.0045/13+6，**草本三档首例**〕；变奏 = 逐卡 SDF 节点 hash iriLh 域——hue 中心阻尼式 / luma 单边式直录（混合形态第九例，独立 it 对账）；透射三域三值首例——canopy 单式取 fan 叶域 0.30 草质薄叶高透端）
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
       expect(set.materials, `${id} 应两材质成套`).toHaveLength(2);
@@ -320,11 +325,11 @@ describe('两材质成套', () => {
     expect(() => createBroadleafCanopyMaterials('asset_unknown')).toThrow(/无此树种接入/);
   });
 
-  it('材质表与几何面接入表同 39 树种同序（assetId 粒度派生对齐——T015.1 iris 表尾〔十二灌木后 herb 首键〕）', () => {
+  it('材质表与几何面接入表同 40 树种同序（assetId 粒度派生对齐——T015.1 iris / T015.2 hemerocallis 表尾〔十二灌木后 herb 两键〕）', () => {
     expect([...BROADLEAF_CANOPY_MATERIAL_ASSET_IDS]).toEqual([...BROADLEAF_CANOPY_ASSET_IDS]);
   });
 
-  it('customProgramCacheKey 39 树种 × 3 角色两两互异', () => {
+  it('customProgramCacheKey 40 树种 × 3 角色两两互异', () => {
     const keys = new Set<string>();
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
       const set = createBroadleafCanopyMaterials(id);
@@ -334,7 +339,7 @@ describe('两材质成套', () => {
         keys.add(key);
       }
     }
-    expect(keys.size).toBe(117); // 39 树种 × 3 角色（T014.1 冬青卫矛 27 例 78→81；T014.2 海桐 28 例 81→84；T014.3 珊瑚树 29 例 84→87；T014.4 南天竹 30 例 87→90；T014.5 木槿 31 例 90→93；T014.6 月季 32 例 93→96；T014.7 杜鹃 33 例 96→99；T014.8 山茶 34 例 99→102；T014.9 紫荆 35 例 102→105；T014.10 栀子 36 例 105→108；T014.11 紫丁香 37 例 108→111；T014.12 夹竹桃 38 例 111→114；T015.1 鸢尾 39 例 114→117——herb family 首例）
+    expect(keys.size).toBe(120); // 40 树种 × 3 角色（T014.1 冬青卫矛 27 例 78→81；T014.2 海桐 28 例 81→84；T014.3 珊瑚树 29 例 84→87；T014.4 南天竹 30 例 87→90；T014.5 木槿 31 例 90→93；T014.6 月季 32 例 93→96；T014.7 杜鹃 33 例 96→99；T014.8 山茶 34 例 99→102；T014.9 紫荆 35 例 102→105；T014.10 栀子 36 例 105→108；T014.11 紫丁香 37 例 108→111；T014.12 夹竹桃 38 例 111→114；T015.1 鸢尾 39 例 114→117——herb family 首例；T015.2 萱草 40 例 117→120——herb family 第二例）
   });
 });
 
@@ -423,7 +428,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
 
   it('hue·luma·transVar 散列常数与透射色 / 峰值逐数对账 species 叶材质（共享簇逐位同 tint / 透光变奏）', () => {
     for (const id of BROADLEAF_CANOPY_MATERIAL_ASSET_IDS) {
-      if (id === 'asset_shrub_euonymus' || id === 'asset_shrub_pittosporum' || id === 'asset_shrub_viburnum' || id === 'asset_shrub_nandina' || id === 'asset_shrub_hibiscus' || id === 'asset_shrub_rosa' || id === 'asset_shrub_rhododendron' || id === 'asset_shrub_camellia' || id === 'asset_shrub_cercis' || id === 'asset_shrub_gardenia' || id === 'asset_shrub_syringa' || id === 'asset_shrub_nerium' || id === 'asset_herb_iris') continue; // T014.1–T014.12 灌木族十二例 + T015.1 iris 草本首例：变奏 = 逐对/逐叶/逐节/逐小叶/逐卡 SDF 节点 hash（euoLh/pitLh/vibLh/nanLh/hibLh/rosLh/rhoLh/camLh/cerLh/gardLh/syrLh/nerLh/iriLh 域）——generic hueOf/luma 形态不匹配，独立 it 对账（见下十三 it）
+      if (id === 'asset_shrub_euonymus' || id === 'asset_shrub_pittosporum' || id === 'asset_shrub_viburnum' || id === 'asset_shrub_nandina' || id === 'asset_shrub_hibiscus' || id === 'asset_shrub_rosa' || id === 'asset_shrub_rhododendron' || id === 'asset_shrub_camellia' || id === 'asset_shrub_cercis' || id === 'asset_shrub_gardenia' || id === 'asset_shrub_syringa' || id === 'asset_shrub_nerium' || id === 'asset_herb_iris' || id === 'asset_herb_hemerocallis') continue; // T014.1–T014.12 灌木族十二例 + T015.1 iris / T015.2 hemerocallis 草本两例：变奏 = 逐对/逐叶/逐节/逐小叶/逐卡 SDF 节点 hash（euoLh/pitLh/vibLh/nanLh/hibLh/rosLh/rhoLh/camLh/cerLh/gardLh/syrLh/nerLh/iriLh/hemLh 域）——generic hueOf/luma 形态不匹配，独立 it 对账（见下十四 it）
       const species = inject(SPECIES_LEAF[id]!());
       const canopy = inject(createBroadleafCanopyMaterials(id).cardMaterial);
       const sHue = hueOf(species.fragmentShader, `${id} species hue`);
@@ -1002,6 +1007,56 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
     expect(Number(canopyTrans[0]![2]), `${id} 表透射峰值一致`).toBe(table.transPeak);
   });
 
+  it('T015.2 草本族第二例变奏分支：hemerocallis species 叶变奏 = 逐卡 SDF 节点 hash（hemLh 域——**hue 中心阻尼式 ∥ luma 单边式直录的混合形态第十例**，iris iriLh 链沿承：species 侧 hemLuma 本就是 0.94 + 0.12·fract 单边式，无分布恒等换算——0.94–1.06 带为亮绿叶扇稳态亮带）——canopy 随机源换 vLeafRand 逐卡（结构性简化记档〔同前十三例/conifer sway 耦合系数位——canopy 卡无 SDF 节点域〕）；hue 两端点 + 散列 K/C 中心阻尼式对账 + luma 单边式四元组直对；transVar/trans vLeafRand 单边式直对（**透射项三域三值第二例**——HEM_TRANSLUCENCY 花域 0.12 橙红薄瓣微透 ∥ 苞片卡 0.24 草质 ∥ fan 叶域 0.30 草质薄叶高透端〔iris 同判同值带——「草质薄叶」高透带草本第二例〕；canopy 单式取 fan 叶域值 = 多数位〔fan 叶卡面 63 ⊂ 卡面 135 ≈ 47%——体量主体，iris 同判第二例〕，三行择支第三行直对）', () => {
+    const id = 'asset_herb_hemerocallis';
+    const species = inject(SPECIES_LEAF[id]!());
+    const canopy = inject(createBroadleafCanopyMaterials(id).cardMaterial);
+    const table = BROADLEAF_CANOPY_MATERIAL_SPECIES[id]!.variation;
+    // hue：species = mix(vec3(cold), vec3(warm), hemHueT)——hemHueT = 0.5 + (fract(hemLh·K + C) − 0.5)
+    //（中心阻尼式 ≡ fract 直取——分布族与 canopy fract(vLeafRand·K + C) 恒等；冷端
+    // (0.95,1.00,1.05)/暖端 (1.03,1.02,0.97)——两端钳绿轴的亮绿叶扇稳态域〔vs iris 暖端
+    // 黄绿上探 +14%——bright-green 双源直读的更绿端锁定〕）
+    const sHue = /Hue = mix\(vec3\(([^)]*)\), vec3\(([^)]*)\), hemHueT\)/.exec(species.fragmentShader);
+    const sHueHash = /HueT = 0\.5 \+ \(fract\(hemLh \* ([\d.]+) \+ ([\d.]+)\) - 0\.5\)/.exec(species.fragmentShader);
+    expect(sHue, 'species hue 端点应存在（hemHue 变量形态）').toBeTruthy();
+    expect(sHueHash, 'species hue 散列应存在（中心阻尼式）').toBeTruthy();
+    const cHue = hueOf(canopy.fragmentShader, `${id} canopy hue`);
+    expect(cHue.cold, `${id} hue 冷端应与 species 一致`).toEqual(parseNums(sHue![1]!));
+    expect(cHue.warm, `${id} hue 暖端应与 species 一致`).toEqual(parseNums(sHue![2]!));
+    expect(cHue.k, `${id} hue K 应与 species 一致`).toBe(Number(sHueHash![1]!));
+    expect(cHue.c, `${id} hue C 应与 species 一致`).toBe(Number(sHueHash![2]!));
+    expect(cHue.cold, `${id} 表 hue 冷端一致`).toEqual([...table.hueCold]);
+    expect(cHue.warm, `${id} 表 hue 暖端一致`).toEqual([...table.hueWarm]);
+    expect(cHue.k, `${id} 表 hue K 一致`).toBe(table.hueK);
+    expect(cHue.c, `${id} 表 hue C 一致`).toBe(table.hueC);
+    // luma：species = 0.94 + 0.12·fract(hemLh·K + C)（**单边式直录第十例——canopy 同式
+    // 换 vLeafRand 随机源，四元组直对无换算**；0.94–1.06 带 = 亮绿叶扇稳态亮带）
+    const sLuma = /Luma = ([\d.]+) \+ ([\d.]+) \* fract\(hemLh \* ([\d.]+) \+ ([\d.]+)\)/.exec(species.fragmentShader);
+    expect(sLuma, 'species luma 应存在（hemLh 单边式）').toBeTruthy();
+    const luma = /Luma = ([\d.]+) \+ ([\d.]+) \* fract\(vLeafRand \* ([\d.]+) \+ ([\d.]+)\)/;
+    const cLuma = hash4Of(luma, canopy.fragmentShader, `${id} canopy luma`);
+    expect(cLuma[0], `${id} luma base 应与 species 同式同值（单边式直录——无换算）`).toBe(Number(sLuma![1]!));
+    expect(cLuma[1], `${id} luma span 应与 species 一致`).toBe(Number(sLuma![2]!));
+    expect(cLuma[2], `${id} luma K 应与 species 一致`).toBe(Number(sLuma![3]!));
+    expect(cLuma[3], `${id} luma C 应与 species 一致`).toBe(Number(sLuma![4]!));
+    expect([cLuma[0], cLuma[1], cLuma[2], cLuma[3]], `${id} 表 luma 四元组一致`).toEqual([table.lumaBase, table.lumaSpan, table.lumaK, table.lumaC]);
+    // transVar：species 本就是 vLeafRand 单边式（HEM_TRANSLUCENCY 共用变奏源）——generic 形态直对
+    const transVar = /TransVar = ([\d.]+) \+ ([\d.]+) \* fract\(vLeafRand \* ([\d.]+) \+ ([\d.]+)\)/;
+    expect(hash4Of(transVar, canopy.fragmentShader, `${id} canopy transVar`), `${id} transVar 应与 species 一致`).toEqual(hash4Of(transVar, species.fragmentShader, `${id} species transVar`));
+    expect([table.transBase, table.transSpan, table.transK, table.transC], `${id} 表 transVar 四元组一致`).toEqual(hash4Of(transVar, canopy.fragmentShader, `${id} canopy transVar`));
+    // 透射色 / 峰值：species 透射三域三值第二例（花域 0.12 橙红微透 → 苞片卡 0.24 草质
+    // → fan 叶域 0.30 高透——三行域分立），canopy 单式取 fan 叶域值（多数位）= 第三行择支
+    const transAll = /outgoingLight \+= vec3\(([^)]*)\) \* directionalLights\[0\]\.color[\s\S]*?\* ([\d.]+);/g;
+    const speciesTrans = [...species.fragmentShader.matchAll(transAll)];
+    const canopyTrans = [...canopy.fragmentShader.matchAll(transAll)];
+    expect(speciesTrans.length, `${id} species 应有透射三项（三域三值第二例）`).toBe(3);
+    expect(canopyTrans.length, `${id} canopy 应有透射单项（fan 叶域多数位）`).toBe(1);
+    expect(parseNums(canopyTrans[0]![1]!), `${id} 透射色应与 species fan 叶域一致`).toEqual(parseNums(speciesTrans[2]![1]!));
+    expect(Number(canopyTrans[0]![2]), `${id} 透射峰值应与 species fan 叶域一致`).toBe(Number(speciesTrans[2]![2]!));
+    expect(parseNums(canopyTrans[0]![1]!), `${id} 表透射色一致`).toEqual([...table.transColor]);
+    expect(Number(canopyTrans[0]![2]), `${id} 表透射峰值一致`).toBe(table.transPeak);
+  });
+
   it('T014.2 灌木族第二例变奏分支：pittosporum species 叶变奏 = 逐叶 SDF 节点 hash 中心阻尼式（pitLh 域——euonymus euoLh 同型第二例）——canopy 随机源换 vLeafRand 逐卡（结构性简化记档〔同 euonymus/conifer sway 耦合系数位——canopy 卡无 SDF 节点域〕）；hue 两端点 + 散列 K/C 与 luma 中心阻尼式 → 单边式分布恒等换算（base = center − span/2）逐数对账；transVar/trans 本就是 vLeafRand 单边式直对', () => {
     const id = 'asset_shrub_pittosporum';
     const species = inject(SPECIES_LEAF[id]!());
@@ -1235,6 +1290,11 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
         expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = 远距混相 crownBlossom`).toBe(IRIS_PRESET_COLOR_ANCHORS.crownBlossom);
         expect(SPECIES_LEAF[id]!().color.getHex(), `${id} 近景材质记账位 = flowerViolet 蓝紫主调`).toBe(IRIS_PRESET_COLOR_ANCHORS.flowerViolet);
         expect(set.cardMaterial.color.getHex(), `${id} 远近分层自证`).not.toBe(SPECIES_LEAF[id]!().color.getHex());
+      } else if (id === 'asset_herb_hemerocallis') {
+        // T015.2 观花资产花相混色混相分层第十例（草本族第二例——**族内橙红花冠色行首人口**）：canopy 物种表冠色 = 远距统计混相 crownBlossom 0x8c9340（橙红花点 × 亮绿叶丛远读混相端 (140,147,64)〔flowerOrange ×0.32 + throatGold ×0.05 + eyePatch ×0.03 + leaf ×0.60 派生锚：42 花位 6 开 + 蕾串 on ~1.08m 高葶阵盛花统计态；朵级漏斗花卡 @canopy 观距亚像素 ⇒ 花色冠混相经冠色行承载——vs rosa 红单主 #a05855 / nerium 红粉双主 #966a6f 的橙谱位差分：R−G 7 橙主相 + G−B 83 黄绿尾〕）≠ 近景 default 材质记账位 flowerOrange 0xe07b2d（GLSL 域内开/蕾二态谱绝对赋值的记账位，近景实际渲色走 SDF 域外轮/内轮/眼斑/管喉链）；远读混相基调 vs 近景朵级谱端的三端锚分工；foliage 覆写行 = crownFoliage 0x65ba57（**族内冠色绿全列最亮绿端**——观花资产无花态冠色 = 远距读向端非近景 leaf 记账位，rosa crownFoliage 系第四消费者，覆写表 it 锁）
+        expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = 远距混相 crownBlossom`).toBe(HEMEROCALLIS_PRESET_COLOR_ANCHORS.crownBlossom);
+        expect(SPECIES_LEAF[id]!().color.getHex(), `${id} 近景材质记账位 = flowerOrange 橙红主调`).toBe(HEMEROCALLIS_PRESET_COLOR_ANCHORS.flowerOrange);
+        expect(set.cardMaterial.color.getHex(), `${id} 远近分层自证`).not.toBe(SPECIES_LEAF[id]!().color.getHex());
       } else {
         expect(set.cardMaterial.color.getHex(), `${id} 冠色应 = species 叶色`).toBe(SPECIES_LEAF[id]!().color.getHex());
       }
@@ -1249,7 +1309,7 @@ describe('风相位一致 drift-lock（与高中低档同公式同常数）', ()
     // 同绿对的中距横向可辨让位 canopy 形态比两两互异〔proxy 测试另锁〕——**归主代理
     // 裁定记档**：其余 27 树种仍严格互异，后续成员再撞即红；T014.1 euonymus #356844
     // 全仓零碰撞入表——最近邻 osmanthus crownLeaf 0x496b4b 三轴分立）
-    expect(new Set(crowns).size, '39 树种冠色两两互异（唯一例外：苹果属 spectabilis↔micromalus 同绿 0x6aa14d——见上行记档；T014.3 viburnum 0x2e5e40 / T014.4 nandina 0x2c5a4c / T014.5 hibiscus crownBlossom 0xc9bdd1〔最近邻 lagerstroemia 0xcbbfd4 三轴分立〕/ T014.6 rosa crownBlossom 0xa05855〔最近邻 nandina crownAutumn 0x7b3a41 三轴 37/30/20 分位分立〕/ T014.7 rhododendron crownBlossom 0xa45748〔最近邻 rosa 0xa05855 三轴 4/1/13 分立——观花混相同谱段邻位非零碰撞〕/ T014.8 camellia crownBlossom 0x8f4a44〔最近邻 rosa 0xa05855 三轴 17/14/17 分立 + rhododendron 0xa45748 三轴 21/13/4 分立——观花红系混相三邻位三轴分立〕/ T014.9 cercis crownBlossom 0x9c5a72〔最近邻 rosa 0xa05855 三轴 4/2/29 分立 + rhododendron 0xa45748 三轴 8/3/42 分立——观花紫系混相首例，红系三邻位三轴分立〕/ T014.10 gardenia crownBlossom 0x74925e〔最近邻 cedrus 0x6b8273 三轴 9/16/21 分立 + 苹果属同绿对 0x6aa14d 三轴 10/15/17 分立——观花白系混相首例（绿主相端），绿系邻位三轴分立〕/ T014.11 syringa crownBlossom 0x6d7a7f〔最近邻 cedrus 0x6b8273 三轴 2/8/12 分立 + gardenia 0x74925e 三轴 7/24/33 分立——**观花紫系混相首例蓝紫主导端**，灰绿系邻位三轴分立〕/ T014.12 nerium crownBlossom 0x966a6f〔最近邻 rosa 0xa05855 三轴 10/18/26 分立 + rhododendron 0xa45748 三轴 6/13/31 分立——**观花红粉双主混相**，红系三邻位三轴分立〕/ T015.1 iris crownBlossom 0x798579〔最近邻 syringa 0x6d7a7f 三轴 12/11/6 分立 + cedrus 0x6b8273 三轴 14/3/6 分立——**蓝紫花点 × 黄绿叶扇 RGB 近衡混相·族内蓝紫花冠色行首人口**，近衡灰绿系邻位三轴分立〕零碰撞入表）').toBe(38);
+    expect(new Set(crowns).size, '40 树种冠色两两互异（唯一例外：苹果属 spectabilis↔micromalus 同绿 0x6aa14d——见上行记档；T014.3 viburnum 0x2e5e40 / T014.4 nandina 0x2c5a4c / T014.5 hibiscus crownBlossom 0xc9bdd1〔最近邻 lagerstroemia 0xcbbfd4 三轴分立〕/ T014.6 rosa crownBlossom 0xa05855〔最近邻 nandina crownAutumn 0x7b3a41 三轴 37/30/20 分位分立〕/ T014.7 rhododendron crownBlossom 0xa45748〔最近邻 rosa 0xa05855 三轴 4/1/13 分立——观花混相同谱段邻位非零碰撞〕/ T014.8 camellia crownBlossom 0x8f4a44〔最近邻 rosa 0xa05855 三轴 17/14/17 分立 + rhododendron 0xa45748 三轴 21/13/4 分立——观花红系混相三邻位三轴分立〕/ T014.9 cercis crownBlossom 0x9c5a72〔最近邻 rosa 0xa05855 三轴 4/2/29 分立 + rhododendron 0xa45748 三轴 8/3/42 分立——观花紫系混相首例，红系三邻位三轴分立〕/ T014.10 gardenia crownBlossom 0x74925e〔最近邻 cedrus 0x6b8273 三轴 9/16/21 分立 + 苹果属同绿对 0x6aa14d 三轴 10/15/17 分立——观花白系混相首例（绿主相端），绿系邻位三轴分立〕/ T014.11 syringa crownBlossom 0x6d7a7f〔最近邻 cedrus 0x6b8273 三轴 2/8/12 分立 + gardenia 0x74925e 三轴 7/24/33 分立——**观花紫系混相首例蓝紫主导端**，灰绿系邻位三轴分立〕/ T014.12 nerium crownBlossom 0x966a6f〔最近邻 rosa 0xa05855 三轴 10/18/26 分立 + rhododendron 0xa45748 三轴 6/13/31 分立——**观花红粉双主混相**，红系三邻位三轴分立〕/ T015.1 iris crownBlossom 0x798579〔最近邻 syringa 0x6d7a7f 三轴 12/11/6 分立 + cedrus 0x6b8273 三轴 14/3/6 分立——**蓝紫花点 × 黄绿叶扇 RGB 近衡混相·族内蓝紫花冠色行首人口**，近衡灰绿系邻位三轴分立〕/ T015.2 hemerocallis crownBlossom 0x8c9340〔最近邻 iris 0x798579 三轴 19/14/57 分立——**橙红花点 × 亮绿叶丛混相·族内橙红花冠色行首人口**，橙谱位 vs rosa 红单主/nerium 红粉双主三轴分立〕零碰撞入表）').toBe(39);
     const sharedGreen = SPECTABILIS_PRESET_COLOR_ANCHORS.leaf;
     expect(crowns.filter((c) => c === sharedGreen), '同值对恰为 spectabilis/micromalus 两行（无第三成员、无其他撞值）').toEqual([sharedGreen, sharedGreen]);
   });

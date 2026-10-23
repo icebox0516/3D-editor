@@ -4,17 +4,19 @@
   "generator": "green 测试字面量誊写（T015.1h：iris 四分件既有 green 锁——16 键 totals / rng 393 / 管拓扑双卡三档 / w-h 带外沿 / 档间比率带外沿——零发明）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）",
   "family": "herb",
   "familyLabel": "地被/草本族",
-  "scope": "T015.1 鸢尾（唯一成员——herb 族首例）全链收官工程数值；T015.1h 建 herbFamilyHarness 时 green 字面量誊写落盘（2026-10-23——单成员起步，015.2 萱草〔第二成员〕立项门解除后轻轨消费回填成员行〔数据先行、资格随回填升档——D46/D49 #2〕）。消费方 = herbFamilyHarness（T015.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub 基线（schema 1.0-shrub）同构但字段面按草本族断言面适配：管拓扑读 preset（草本无皮）/ 档间轮廓连续用比率带（体量跨成员差大）/ bandPolicy 按卡分 / 结构计数跨槽恒等账目为草本特有——schema 版本注明 1.0-herb。",
+  "scope": "T015.1 鸢尾（herb 族首例）+ T015.2 萱草（第二成员——2026-10-23 Step 3a 实测回填成员行〔数据先行、资格随回填升档——D46/D49 #2〕）全链收官工程数值；T015.1h 建 herbFamilyHarness 时 green 字面量誊写落盘（2026-10-23——单成员起步）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）。消费方 = herbFamilyHarness（T015.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub 基线（schema 1.0-shrub）同构但字段面按草本族断言面适配：管拓扑读 preset（草本无皮）/ 档间轮廓连续用比率带（体量跨成员差大）/ bandPolicy 按卡分 / 结构计数跨槽恒等账目为草本特有——schema 版本注明 1.0-herb。",
   "sources": {
     "taskRecords": {
-      "iris": "tasks/015.1-iris.md 完成记录"
+      "iris": "tasks/015.1-iris.md 完成记录",
+      "hemerocallis": "tasks/015.2-hemerocallis.md 完成记录"
     },
     "precedents": "docs/procedural-assets/precedents/herb.md",
     "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300 / Canopy ≤ 200——真比例大卡构型带，与灌木密丛卡带分立；本基线断言面只消费几何三档带）",
     "decision": "DECISIONS.md D49（轻轨基建推广——本基线的决策锚）+ D49 #2（herb 族级 Harness 前置 = 本基线落盘动因）"
   },
   "members": [
-    "iris"
+    "iris",
+    "hemerocallis"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和：管面 + 卡面 × 2〔fan 叶 + 茎生叶 + 苞片 + 花 器官和〕）；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方",
@@ -42,9 +44,19 @@
             "default": "band",
             "foliage": "measured-only"
           }
+        },
+        "hemerocallis": {
+          "mid": {
+            "default": "band",
+            "foliage": "measured-only"
+          },
+          "low": {
+            "default": "band",
+            "foliage": "measured-only"
+          }
         }
       },
-      "note": "high 恒为硬上限（成员全卡恒检——bandPolicy 按卡分不豁免 High）；mid/low 按卡分——iris default 全带断言（Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300]）；iris foliage 70/40/20 结构性越 Mid/Low 下界 = measured-only（葶系统全链路由关闭的结构性结果非密度缺陷，见 notes.note-band-policy-iris-foliage）",
+      "note": "high 恒为硬上限（成员全卡恒检——bandPolicy 按卡分不豁免 High）；mid/low 按卡分——iris default 全带断言（Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300]）；iris foliage 70/40/20 结构性越 Mid/Low 下界 = measured-only（葶系统全链路由关闭的结构性结果非密度缺陷，见 notes.note-band-policy-iris-foliage）；hemerocallis 同构（default Mid 574 / Low 256 全带断言带内——Mid 管降档 radial 4 + 隔站 3 的萱草差分记档见几何模块头；foliage 126/70/28 同型 measured-only）",
       "source": "docs/procedural-assets/lod-spec.md §5.2 草本行 + T015.1 主代理锁定轮（2026-10-22——§5.3 候选带流程探针实测锁定回写）"
     },
     "source": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300——草本大卡真比例构型带：卡少面少 vs 灌木密丛卡多数量，nandina 少大卡构型同型先例承重）"
@@ -73,6 +85,28 @@
         },
         "metaTriangleCount": 502,
         "metaEqualsSlot0HighDefault": true
+      },
+      "hemerocallis": {
+        "totals": {
+          "0/default": [1470, 574, 256],
+          "0/foliage": [126, 70, 28],
+          "1/default": [1470, 574, 256],
+          "1/foliage": [126, 70, 28],
+          "2/default": [1470, 574, 256],
+          "2/foliage": [126, 70, 28],
+          "3/default": [1470, 574, 256],
+          "3/foliage": [126, 70, 28],
+          "4/default": [1470, 574, 256],
+          "4/foliage": [126, 70, 28],
+          "5/default": [1470, 574, 256],
+          "5/foliage": [126, 70, 28],
+          "6/default": [1470, 574, 256],
+          "6/foliage": [126, 70, 28],
+          "7/default": [1470, 574, 256],
+          "7/foliage": [126, 70, 28]
+        },
+        "metaTriangleCount": 1470,
+        "metaEqualsSlot0HighDefault": true
       }
     },
     "source": "irisLod 48 组合横扫全组合同值锁（结构计数跨槽恒等 ⇒ default 全键 [502, 454, 188] / foliage 全键 [70, 40, 20]）+ green 字面量逐位一致（双法收口）"
@@ -82,10 +116,13 @@
     "members": {
       "iris": {
         "rngConstantAcrossCombos": 393
+      },
+      "hemerocallis": {
+        "rngConstantAcrossCombos": 818
       }
     },
     "newMemberRule": "第二成员起（015.2 起）rng 全组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面——组合数不限于六，跨槽 × 跨卡 × 跨档全恒等）",
-    "source": "irisStructure 六组合锁 393 + irisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6] = 393）三承证，见 notes.note-rng-393"
+    "source": "irisStructure 六组合锁 393 + irisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6] = 393）三承证，见 notes.note-rng-393；hemerocallis 同法（818——六组合锁 + 48 组合横扫 + 派生算术三承证，见 notes.note-rng-818）"
   },
   "tubeTopology": {
     "constraint": "管拓扑三档快照（葶系统发射计划派生账）**读 preset**（vs shrub bark 不读 preset——草本 herb 差异：foliage 葶系统全链路由关闭 ⇒ 管面恒 0；跨卡恒等不成立，恒等面 = default High 跨槽恒等〔radial/segs 结构计数类〕；管组空 count 0 组仍在 D15）",
@@ -101,17 +138,29 @@
           "mid": 0,
           "low": 0
         }
+      },
+      "hemerocallis": {
+        "default": {
+          "high": 1200,
+          "mid": 384,
+          "low": 144
+        },
+        "foliage": {
+          "high": 0,
+          "mid": 0,
+          "low": 0
+        }
       }
     },
-    "source": "irisStructure 管面 360（9 管 × radial 5 × segs 4 × 2）+ irisLod 管拓扑派生账 360 → 360 → 144（Mid 不降近景圆度下限档 / Low radial 4 + 隔站抽稀 2）+ foliage 恒 0（管组空 count 0 组仍在——D15）"
+    "source": "irisStructure 管面 360（9 管 × radial 5 × segs 4 × 2）+ irisLod 管拓扑派生账 360 → 360 → 144（Mid 不降近景圆度下限档 / Low radial 4 + 隔站抽稀 2）+ foliage 恒 0（管组空 count 0 组仍在——D15）；hemerocallis 同法（24 管 × radial 5 × segs 5 × 2 = 1200 → Mid 降档 radial 4 + 隔站 3 → 16/管 = 384〔萱草差分记档：24 管体 1200 管面主导的草本 Mid 带预算现实——vs iris Mid 不降的 9 管奢侈〕→ Low 葶管 only radial 4 + 隔站 2 → 24/管 × 6 = 144〔侧枝管 18 支不发射——短枝 Low 视距亚像素〕）"
   },
   "whBand": {
     "unit": "High 档涌现 w/h（8 槽 × 双卡合读）",
     "familyBand": [
-      0.756,
+      0.53,
       1.235
     ],
-    "familyBandSource": "irisShapeSlots 8 槽双卡实测 0.757–1.234 的外沿留余量锁（T015.1 主代理锁定轮 + lod-spec §5.2 草本行记档——herb 族带首定义：等径主锚〔clumpWidthRatio ≈ 1〕± 疏密轴展开，不套灌木带 [0.74, 1.22]）",
+    "familyBandSource": "首定义 [0.756, 1.235]（irisShapeSlots 8 槽双卡实测 0.757–1.234 外沿留余量锁——T015.1 主代理锁定轮 + lod-spec §5.2 草本行记档）→ **T015.2 重锁 [0.53, 1.235]**（2026-10-23：萱草高出型第二人口——default 实测 w/h 0.566–0.754 低于原下界 0.756，iris 等径主锚为单成员读向；下界 = min(0.756, floor(0.566×0.95×100)/100) = 0.53 按主代理裁定预授权规则〔015.2 Step 1 裁定 9——juniperus 带缘实测重锁先例〕；上界 1.235 维持——iris 1.234 ⊂ 带内）",
     "members": {
       "iris": {
         "band": [
@@ -119,10 +168,18 @@
           1.235
         ],
         "kind": "family-band"
+      },
+      "hemerocallis": {
+        "band": [
+          0.55,
+          1.5
+        ],
+        "kind": "recorded-band",
+        "exception": "note-wh-hemerocallis-recorded-band"
       }
     },
     "rule": "族带成员（kind=family-band）实测 ⊆ 族带；记档带成员（kind=recorded-band）实测 ⊆ 各自记档带（涌现记档带——越族带边沿例外结构化于基线 notes，whBand.members.exception 索引）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
-    "source": "irisShapeSlots WH_MIN/WH_MAX 外沿锁值 + 实测范围 0.757–1.234（slot-7 default 1.234 丰满端自然上沿——曾以灌木带对照记档微越 +0.014 属异族带不适用，herb 族带首定义后带内，历史引文不回改）"
+    "source": "irisShapeSlots WH_MIN/WH_MAX 外沿锁值 + 实测范围 0.757–1.234（slot-7 default 1.234 丰满端自然上沿——曾以灌木带对照记档微越 +0.014 属异族带不适用，herb 族带首定义后带内，历史引文不回改）；hemerocallis 实测 0.566–1.478（default 0.566–0.754 高出型主锚 ⊂ 重锁族带 + foliage 0.814–1.478 纯叶丛宽>高相越族带上界——recorded-band 例外记档见 notes.note-wh-hemerocallis-recorded-band）"
   },
   "spanRatio": {
     "unit": "档间 bbox 轮廓连续比率带（mid/high span 比〔xz ∥ y 同带〕/ low/high 高比 / low/high 宽比——herb 用比率带：体量跨成员差大〔0.1m 麦冬 ↔ 1.5m 芒草〕，绝对容差不迁移；vs shrub spanContinuity 绝对容差）",
@@ -140,29 +197,46 @@
           0.98,
           1.55
         ]
+      },
+      "hemerocallis": {
+        "mid": [
+          0.93,
+          1.01
+        ],
+        "lowH": [
+          1.01,
+          1.13
+        ],
+        "lowW": [
+          1.02,
+          1.6
+        ]
       }
     },
     "familyEnvelope": {
       "mid": [
         0.8,
-        1.001
+        1.01
       ],
       "lowH": [
         1.0,
-        1.11
+        1.13
       ],
       "lowW": [
         0.98,
-        1.55
+        1.6
       ]
     },
-    "rule": "成员行 = 各自实测带外沿值（iris 单成员起步——包络与成员带同形；第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub 先例更新）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）",
-    "source": "irisLod 档间轮廓连续相对带锁定值（MID_SPAN [0.80, 1.001] / LOW_H [1.0, 1.11] / LOW_W [0.98, 1.55]——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] / low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523] 的外沿留余量锁：Mid 奇偶位掩码可削极值卡不涨出 High；Low 壳卡吞并代表域 ± 外探属设计带）"
+    "rule": "成员行 = 各自实测带外沿值（第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub 先例更新——T015.2 已执行：mid [0.80, 1.01] / lowH [1.00, 1.13] / lowW [0.98, 1.60]）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）",
+    "source": "irisLod 档间轮廓连续相对带锁定值（MID_SPAN [0.80, 1.001] / LOW_H [1.0, 1.11] / LOW_W [0.98, 1.55]——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] / low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523] 的外沿留余量锁：Mid 奇偶位掩码可削极值卡不涨出 High；Low 壳卡吞并代表域 ± 外探属设计带）；hemerocallis Step 3a 探针 2026-10-23（mid xz ⊆ [0.985, 1.000] / y ⊆ [0.949, 1.0001]——花卡 42/135 高占比的掩码存活率高；low h ⊆ [1.016, 1.116]——壳卡吞并 + 花面壳全量顶位保全；w ⊆ [1.034, 1.565]——正交位体量壳宽侧）外沿留余量锁"
   },
   "structuralUniformity": {
     "constraint": "结构计数跨槽恒等（HerbShapeProfile 槽间恒等纪律的账目面：结构计数类字段〔fanCount/fanLeafCount/scape 计数组/radial·segs〕跨槽恒定 ⇒ 同卡种 8 键总面三档逐位同值——伪差异禁止；面数与 rng 消费次数恒等的结构性保证）",
     "members": {
       "iris": {
+        "uniformAcrossSlots": true
+      },
+      "hemerocallis": {
         "uniformAcrossSlots": true
       }
     },
@@ -176,6 +250,11 @@
         "altPreset": "foliage",
         "totalEqualAtSlot0High": false,
         "scapeClosesAtAlt": true
+      },
+      "hemerocallis": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": false,
+        "scapeClosesAtAlt": true
       }
     },
     "note": "totalEqualAtSlot0High：false = 总面互异型（iris default 502 vs foliage 70——葶系统全链路由关闭的差分，vs 灌木置换守恒型同值）；true = 器官卡 1:1 置换守恒（未来对等型成员）。scapeClosesAtAlt=true 时 harness 断言 tubeAlt === 0 && flowerCardsAlt === 0（候选足额消费 rng 后不发射——rng 恒等与系统关闭并存的结构性保证）",
@@ -184,6 +263,10 @@
   "presets": {
     "members": {
       "iris": [
+        "default",
+        "foliage"
+      ],
+      "hemerocallis": [
         "default",
         "foliage"
       ]
@@ -216,6 +299,21 @@
       "id": "note-rng-393",
       "fact": "iris rng 恒等数值 393",
       "detail": "irisStructure 六组合锁 + irisShapeSlots 48 组合横扫同值 + rng 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6]）三承证——48 组合恒等 = 8 槽 × 双卡 × 三档的最强形式（字段名 rngConstantAcrossCombos 不带 Six：组合数不限于六）"
+    },
+    {
+      "id": "note-rng-818",
+      "fact": "hemerocallis rng 恒等数值 818（T015.2 Step 3a 实测回填 2026-10-23）",
+      "detail": "hemerocallisStructure 六组合锁 + hemerocallisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount 7×3 + 7×9×5 + 葶 6×[1 + 2×segs 5 + branch 3×(3 + 2×segs + 6) + cauline 0×6〔裸葶零消费〕+ 主苞 2×6] = 818）三承证——iris 同法第二例；**开/蕾人口门（bloomOpenCount 6）posHash 排序零 rng**：门在卡内容路由层不进 rng 流（模块头设计④——派生式不含门的根据）"
+    },
+    {
+      "id": "note-wh-band-relock",
+      "fact": "herb 族带 w/h 重锁 [0.756, 1.235] → [0.53, 1.235]（T015.2 主代理裁定预授权规则执行 2026-10-23）",
+      "detail": "重锁原因：萱草高出型第二人口——default 卡实测 w/h 0.566–0.754 低于原族带下界 0.756（NC State Dimensions H 3-6 ft × W 2-2.5 ft 高>宽主锚 0.6-0.75/0.9-1.8m）；iris 等径主锚（clumpWidthRatio ≈ 1）为单成员读向非全族语义——首定义时族内仅一例，第二人口入族后下界下移（juniperus 带缘实测重锁先例同型；015.2 Step 1 裁定 9 预记档 + 主代理预授权公式 min(0.756, floor(0.566×0.95×100)/100) = 0.53）；上界 1.235 维持（iris slot-7 1.234 带内不变——iris 成员带 [0.756, 1.235] 同步 ⊂ 新族带无需改）"
+    },
+    {
+      "id": "note-wh-hemerocallis-recorded-band",
+      "fact": "hemerocallis w/h 记档带 [0.55, 1.50] recorded-band（foliage 卡越族带上界例外）",
+      "detail": "合读实测 0.566–1.478 分两人口：default 0.566–0.754 高出型主锚（葶阵主导整株包络高——重锁族带 [0.53, 1.235] 带内）；foliage 0.814–1.478 纯叶丛宽>高相（葶系统全链路由关闭 ⇒ bbox = 叶丛 only：强下弯折减丛高 0.44–0.57m × 丛径 0.62–0.87m——**Spec 丛径 0.6-0.75 / 丛高 0.4-0.7 的结构性读向**〔萱草真实叶丛本身宽>高——iris 等径丛无此相〕），上端 1.478 越族带上界 1.235 属纯叶丛相的拓扑性越界非形态缺陷——recorded-band 例外记档（whBand rule 越族带边沿例外结构化通道）；观花消费主窗恒 default 卡不受影响"
     }
   ]
 }
