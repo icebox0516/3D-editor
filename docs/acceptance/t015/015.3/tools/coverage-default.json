@@ -1,0 +1,128 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 2188,
+    "skyExcluded": 0,
+    "bbox": {
+      "minX": 756,
+      "minY": 396,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.2
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "blueAxisPct": 14.2,
+  "blueAxisPx": 311,
+  "greenPct": 2.5,
+  "branchPct": 83.3,
+  "greenMean": {
+    "rgb": [
+      138.9,
+      166,
+      146.3
+    ],
+    "gMinusR": 27.1,
+    "luma": 155.6
+  },
+  "blueMean": {
+    "rgb": [
+      45.7,
+      78,
+      134.4
+    ],
+    "bMinusR": 88.7,
+    "bMinusG": 56.4,
+    "luma": 86
+  },
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 180,
+      "greenPct": 0,
+      "bluePct": 0,
+      "bluePx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "420-479",
+      "diff": 594,
+      "greenPct": 2,
+      "bluePct": 3,
+      "bluePx": 17,
+      "otherPct": 95
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 1414,
+      "greenPct": 3,
+      "bluePct": 21,
+      "bluePx": 294,
+      "otherPct": 76
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#2c5132",
+      "rgb": [
+        44,
+        81,
+        50
+      ],
+      "gMinusR": 37
+    },
+    "scape": {
+      "hex": "#284a2d",
+      "rgb": [
+        40,
+        74,
+        45
+      ],
+      "gMinusR": 34
+    },
+    "bract": {
+      "hex": "#467c4b",
+      "rgb": [
+        70,
+        124,
+        75
+      ],
+      "gMinusR": 54
+    },
+    "fruit": {
+      "hex": "#3d63cd",
+      "rgb": [
+        61,
+        99,
+        205
+      ],
+      "bMinusR": 144,
+      "bMinusG": 106,
+      "mean": 121.7
+    },
+    "crownBlossom": {
+      "hex": "#2e5342",
+      "rgb": [
+        46,
+        83,
+        66
+      ],
+      "gMinusR": 37
+    },
+    "crownFoliage": {
+      "hex": "#428046",
+      "rgb": [
+        66,
+        128,
+        70
+      ],
+      "gMinusR": 62
+    }
+  },
+  "bands": null
+}

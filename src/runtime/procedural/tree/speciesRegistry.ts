@@ -114,6 +114,8 @@ import { buildIrisGeometry } from './iris/irisGeometry';
 import { IRIS_SHAPE_PROFILES, IRIS_PRESET_COLOR_ANCHORS } from './iris/irisShapeProfile';
 import { buildHemerocallisGeometry } from './hemerocallis/hemerocallisGeometry';
 import { HEMEROCALLIS_SHAPE_PROFILES, HEMEROCALLIS_PRESET_COLOR_ANCHORS } from './hemerocallis/hemerocallisShapeProfile';
+import { buildOphiopogonGeometry } from './ophiopogon/ophiopogonGeometry';
+import { OPHIOPOGON_SHAPE_PROFILES, OPHIOPOGON_PRESET_COLOR_ANCHORS } from './ophiopogon/ophiopogonShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -168,6 +170,7 @@ import { createSyringaHandle } from './syringa/syringaStage';
 import { createNeriumHandle } from './nerium/neriumStage';
 import { createIrisHandle } from './iris/irisStage';
 import { createHemerocallisHandle } from './hemerocallis/hemerocallisStage';
+import { createOphiopogonHandle } from './ophiopogon/ophiopogonStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -208,6 +211,7 @@ import { createSyringaCanopyMaterial, createSyringaBarkMaterial } from './syring
 import { createNeriumCanopyMaterial, createNeriumBarkMaterial } from './nerium/neriumMaterials';
 import { createIrisCanopyMaterial, createIrisScapeMaterial } from './iris/irisMaterials';
 import { createHemerocallisCanopyMaterial, createHemerocallisScapeMaterial } from './hemerocallis/hemerocallisMaterials';
+import { createOphiopogonCanopyMaterial, createOphiopogonScapeMaterial } from './ophiopogon/ophiopogonMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -3274,6 +3278,122 @@ export const SPECIES_REGISTRY = {
     },
     stage: createHemerocallisHandle,
     materials: { leaf: createHemerocallisCanopyMaterial, bark: createHemerocallisScapeMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  ophiopogon: {
+    assetId: 'asset_herb_ophiopogon',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: OPHIOPOGON_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildOphiopogonGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 葶管轴竖直位（nerium 干柱轴同款第十五消费例——iris/hemerocallis 后草本第三例：
+      // 低出直立短葶的 groundShift 账目不变量结构性保证；fan 场簇表跨档/跨卡恒等）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // **herb family 第三例行（T015.3 Step 3c 物种表回填——3b 先锁色〔profile 锚表
+      // 单源——色锚冻结表续例〕、本行收口风动/变奏/葶管色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第十五例）**：**快颤两卡种档经 uv.y 阈值 3.0 卡种域路由**
+      // （裁定 9 归并——苞片/果卡同微摆档：**fan 细线叶卡大摆幅 0.012/9+5**〔细线薄
+      // 叶铰接摆——**频率带 9-14 rad/s 高于 iris 7-11**：细长比 100-300 族内最大的
+      // 最高敏感候选〕∥ 苞片·果卡微摆 0.003/6+3〔贴葶小件随动〕），canopy 单式取
+      // **多数档 = fan 叶卡档**（default 卡位 fan 叶卡面 80 ⊂ 卡面 140 ≈ 57% 多数位
+      // 〔mix 第一参数——nerium 叶档先例续例〕；**快颤取档裁定 = 叶档〔fan 叶卡〕非
+      // 果档——iris/hem 同判第三例**：①herb canopy 语义读丛簇绿密丛毯——远景代理卡
+      // = 密丛剪影体量主体 fan 叶丛〔葶果层藏叶下亚像素归并冠色混相——nandina 二段
+      // 剪影同型结构性记档〕②果点远读经 crownBlossom 色行承载（色不进风动——钴蓝
+      // 果点 × 深绿密丛混相远读归冠色行非风动档）③另档差 ≤9mm/≤3 rad/s 基频在
+      // canopy 观距亚像素不可辨——记档取舍（nerium/iris/hem 同款）〕）。
+      // 缓摆/相位逐数直录 OPH_WIND（hash 111.317/2.6 与 57.431/4.9 与先例相位流去
+      // 相关；高度锚 **4.44444 = 1/0.225 本地单源直读**——profile slot-0
+      // heightDomain [0.15, 0.15] 域中值 0.225 的锚同步轮口径〔**3c Stage 探针实测
+      // ：slot-0 default 涌现 0.2769 = 叶顶近直立上探整株包络——体量主体 fan 密丛
+      // ≈0-0.28m 全带，锚维持「域中值」口径记档**——偏差 +23.1% > 2% 为叶尖 1.12-
+      // 1.22×h 近直立上探〔stats.totalHeight 域涌现 0.2307 的包络上探端非锚漂移〕，
+      // iris +14.3% / hem +7.3% 同判谱系第三点——**回报记档归主代理裁定**（回调位 =
+      // OPH_WIND position.y 行 + OPH_LEAF_SHADE 丛冠基行——3b 模块头既档）〕〕；
+      // 摆幅 0.014 / 频率 1.75 为绝对物理量不随锚联动——**体量最小端草本档**：绝对
+      // 值随体量缩〔vs iris 0.020/0.39m、hem 0.060/1.075m〕而**相对摆幅 6.2%**
+      // 〔0.014/0.225——iris 5.1% / hem 5.6% 基准上探：细长比族内最大 100-300 的
+      // 最高敏感候选〕+ 频率体量最小端轻质量高频档〔1.75 vs iris 1.60 / hem 1.35
+      // ——体量越小频率越高〕）。冠色 = **default 卡（盛果钴蓝密丛）远距混相
+      // OPHIOPOGON_PRESET_COLOR_ANCHORS.crownBlossom 0x2e5342**〔三处同源之一——
+      // 经 profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；钴蓝果点 ×
+      // 深绿密丛远距混相端 (46,83,66)——40 果位 × 7.5mm on ~0.23m 密丛的果盖度低位
+      // 读向〔果藏叶下可见度 ~5-10%——G−R 37 深绿主相的暗钴蓝调〕；**观果资产物种
+      // 表值 = default 果相混色**〔yedoensis 花相兜底/nerium 混相分层同型第十五例
+      // ——观花→观果反转首例的果相位〕：果盘统计卡 @canopy 观距亚像素 ⇒ 果色冠
+      // 混相远读身份位经冠色行承载——**族内真钴蓝冠色行首人口（蓝键登账承载行
+      // ——键级计数对账 3c 实数回填）：vs iris #798579 蓝紫混相 / lagerstroemia
+      // #cbbfd4 紫粉的**真钴蓝 B 主导**谱位差分〔fruit 0x3d63cd B−R 144 高饱和源〕
+      // **〕；undefined-preset〔散布恒 default 卡〕兜底位 = 盛果钴蓝密丛混相——
+      // **无果纯叶态经 foliage 覆写行 crownFoliage 0x428046 表达〔rosa/nerium/
+      // iris/hem 系 crownFoliage 同构链——观果资产无果态冠色 = 远距读向端非近景
+      // 记账位〕〕；皮语言组不设（草本无皮——器官账目判定）⇒ trunkColor = **葶管色
+      // OPHIOPOGON_PRESET_COLOR_ANCHORS.scape 0x284a2d**（葶深绿单色〔葶无色直句
+      // FRPS/FOC——草本绿葶 Inferred 工程档〕——canopy 干柱列的草本位 = 低出葶
+      // 竖线剪影，species 皮参照工厂 = createOphiopogonScapeMaterial 构造色同源
+      // 对账；无枝龄门控〔当季单轴无老化段——iris/hem 同判第三例〕）；variation =
+      // 叶域转录（ophLh 域——SDF 域内逐卡 hash = fract(vLeafRand·5.317)——**hue
+      // 中心阻尼式 ∥ luma 单边式直录的混合形态第十一例**（camellia…nerium/iris/
+      // hem 链沿承）+ **深绿域收窄摆幅**〔hue 暖端 (1.02,1.02,0.98) vs hem (1.03,
+      // 1.02,0.97) / luma 0.92+0.10 vs hem 0.94+0.12——深绿荫生端禁黄绿 + 暗端
+      // 下探的收窄档记档裁量〕）/ trans vLeafRand 单边式直录——随机源结构性简化
+      // 记档同款：canopy 卡换 vLeafRand 逐卡〔十五先例同位简化〕）；透射 **0.28
+      // 草质薄叶透·深绿荫生端微收** × 深绿透光色 (0.50, 0.82, 0.32)——
+      // OPH_TRANSLUCENCY fan 叶域分支（**域分档 v 路由：fan 叶域 0.28 ∥ 葶系统卡
+      // 0.24 ∥ 果域 0.10 浆果汁液微透**——canopy 单式取 fan 叶域值〔多数位，iris/
+      // hem 同判第三例〕；值域链：nandina 0.24 < iris 0.30 = hem 0.30 < **本例
+      // 0.28 深绿荫生端微收**——密丛毯读向裁量记档〔深绿叶色素更浓〕）。
+
+        wind: { heightScale: 4.44444, swayPhaseK: 111.317, swayPhaseC: 2.6, swayAmplitude: 0.014, swayFrequency: 1.75, flutterPhaseK: 57.431, flutterPhaseC: 4.9, flutterAmplitude: 0.012, flutterFrequencyBase: 9, flutterFrequencySpan: 5 },
+        crownColor: OPHIOPOGON_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: OPHIOPOGON_PRESET_COLOR_ANCHORS.scape,
+        variation: { hueCold: [0.96, 1.0, 1.04], hueWarm: [1.02, 1.02, 0.98], hueK: 5.317, hueC: 0.37, lumaBase: 0.92, lumaSpan: 0.1, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 8.913, transC: 0.41, transColor: [0.5, 0.82, 0.32], transPeak: 0.28 },
+
+    },
+    crownPresets: {
+      // herb family 第三键（T015.3 Step 3c——**双卡 default+foliage 两行〔卡序惯例
+      // 跨族第九例——果期 8-9 月盛果统计态；无 autumn 行（常绿 + 果身份资产键控
+      // 无先例——iris 位同判；跨年果窗宿存侧证记档归 profile 裁定 6〕/ 无 clipped
+      // （草本无修剪几何语义）/ 无变体行（'Nana' 矮型/彩叶品种/山麦冬属域外记档
+      // 归族门变体线——syringa var. alba → iris f. alba → hemerocallis var.
+      // kwanso → ophiopogon 'Nana' 判例链第四例〕；**色值经
+      // OPHIOPOGON_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写字面量；
+      // 单源在 profile〔色锚冻结表续例〕**）：default = ANCHORS.crownBlossom
+      // **0x2e5342 盛果钴蓝密丛远距混相**（(46,83,66)——G−R 37 深绿主相的**暗钴蓝
+      // 调混相读**〔40 果位 × 7.5mm 藏叶下 on ~0.23m 密丛的果盖度低位端 ~5-10%
+      // ——蓝果点 × 深绿密丛远距统计混相主位；盛果窗株级统计态；**观果资产远读
+      // 身份位**：果盘统计卡 @canopy 观距亚像素 ⇒ 果色冠混相经本行承载〔default
+      // 命中 = 物种表 crownColor 同值——yedoensis 花相兜底/nerium 混相分层同型
+      // 第十五例〕；**族内真钴蓝冠色行首人口（蓝键登账）——vs iris #798579 蓝紫
+      // 混相 / lagerstroemia #cbbfd4 紫粉的真钴蓝 B 主导谱位差分**；**冠变管不
+      // 变**：两卡 fan 叶/骨架相同渲〔presetSplitsGeometry 只关葶系统——总面
+      // 互异型：default 400 ∥ foliage 160〕）/ foliage = ANCHORS.crownFoliage
+      // **0x428046 深绿毯**（无果纯叶态——营养株/幼丛/非果期常绿叶毯读向〔**常绿
+      // 卡全年有效**——vs 萱草冬枯〕；**族内既有冠色绿全列最暗绿深端之一**
+      // (66,128,70)：G−R 62 深绿主相——叶深绿锚 leaf #2c5132 的远距提亮派生端；
+      // **同绿对教训锁：≠ rosa #40704a / ≠ camellia #3a5f4c / ≠ rhododendron
+      // #417050 / ≠ gardenia #5c7f4b / ≠ cercis #517548 / ≠ syringa #3c765f /
+      // ≠ osmanthus #496b4b / ≠ nerium #377b4d / ≠ iris #8baf54 / ≠
+      // hemerocallis #65ba57 逐位**〔既有冠色绿全列核验——深绿荫生远读最暗端，
+      // vs hemerocallis 最亮绿端的绿谱位差分〕；叶色两卡同源〔材质叶域 GLSL
+      // 逐字同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: OPHIOPOGON_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: OPHIOPOGON_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createOphiopogonHandle,
+    materials: { leaf: createOphiopogonCanopyMaterial, bark: createOphiopogonScapeMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

@@ -1,0 +1,128 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 2033,
+    "skyExcluded": 0,
+    "bbox": {
+      "minX": 756,
+      "minY": 397,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.1
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "blueAxisPct": 14.4,
+  "blueAxisPx": 292,
+  "greenPct": 1.9,
+  "branchPct": 83.8,
+  "greenMean": {
+    "rgb": [
+      145.9,
+      172.2,
+      152.3
+    ],
+    "gMinusR": 26.3,
+    "luma": 162
+  },
+  "blueMean": {
+    "rgb": [
+      44,
+      79.2,
+      132.5
+    ],
+    "bMinusR": 88.5,
+    "bMinusG": 53.3,
+    "luma": 85.2
+  },
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 188,
+      "greenPct": 0,
+      "bluePct": 0,
+      "bluePx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "420-479",
+      "diff": 444,
+      "greenPct": 0,
+      "bluePct": 0,
+      "bluePx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 1401,
+      "greenPct": 3,
+      "bluePct": 21,
+      "bluePx": 292,
+      "otherPct": 76
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#2c5132",
+      "rgb": [
+        44,
+        81,
+        50
+      ],
+      "gMinusR": 37
+    },
+    "scape": {
+      "hex": "#284a2d",
+      "rgb": [
+        40,
+        74,
+        45
+      ],
+      "gMinusR": 34
+    },
+    "bract": {
+      "hex": "#467c4b",
+      "rgb": [
+        70,
+        124,
+        75
+      ],
+      "gMinusR": 54
+    },
+    "fruit": {
+      "hex": "#3d63cd",
+      "rgb": [
+        61,
+        99,
+        205
+      ],
+      "bMinusR": 144,
+      "bMinusG": 106,
+      "mean": 121.7
+    },
+    "crownBlossom": {
+      "hex": "#2e5342",
+      "rgb": [
+        46,
+        83,
+        66
+      ],
+      "gMinusR": 37
+    },
+    "crownFoliage": {
+      "hex": "#428046",
+      "rgb": [
+        66,
+        128,
+        70
+      ],
+      "gMinusR": 62
+    }
+  },
+  "bands": null
+}
