@@ -1,0 +1,169 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 19921,
+    "skyExcluded": 151007,
+    "bbox": {
+      "minX": 335,
+      "minY": 314,
+      "maxX": 1599,
+      "maxY": 1073
+    },
+    "selfBoxPct": 2.1
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "whiteAxisPct": 6,
+  "whiteAxisPx": 1186,
+  "greenPct": 3.5,
+  "branchPct": 90.5,
+  "greenMean": {
+    "rgb": [
+      120.2,
+      181.1,
+      154.1
+    ],
+    "gMinusR": 60.9,
+    "luma": 159.8
+  },
+  "whiteMean": {
+    "rgb": [
+      209.8,
+      218.7,
+      222.7
+    ],
+    "bMinusR": 12.9,
+    "spreadMean": 12.9,
+    "luma": 217.1
+  },
+  "bandProfile": [
+    {
+      "rows": "300-359",
+      "diff": 1045,
+      "greenPct": 0,
+      "whitePct": 100,
+      "whitePx": 1045,
+      "otherPct": 0
+    },
+    {
+      "rows": "360-419",
+      "diff": 385,
+      "greenPct": 61,
+      "whitePct": 25,
+      "whitePx": 95,
+      "otherPct": 14
+    },
+    {
+      "rows": "420-479",
+      "diff": 439,
+      "greenPct": 96,
+      "whitePct": 0,
+      "whitePx": 1,
+      "otherPct": 3
+    },
+    {
+      "rows": "600-659",
+      "diff": 6530,
+      "greenPct": 0,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "660-719",
+      "diff": 10591,
+      "greenPct": 0,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 931,
+      "greenPct": 5,
+      "whitePct": 5,
+      "whitePx": 45,
+      "otherPct": 90
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#45ab58",
+      "rgb": [
+        69,
+        171,
+        88
+      ],
+      "gMinusR": 102
+    },
+    "scape": {
+      "hex": "#2f7a44",
+      "rgb": [
+        47,
+        122,
+        68
+      ],
+      "gMinusR": 75
+    },
+    "involucrumRed": {
+      "hex": "#8a4638",
+      "rgb": [
+        138,
+        70,
+        56
+      ],
+      "note": "branch 余项——褐红蕾点（族内首个非绿苞片）三分外落位记档"
+    },
+    "flowerWhite": {
+      "hex": "#f3f5f6",
+      "rgb": [
+        243,
+        245,
+        246
+      ],
+      "bMinusR": 3,
+      "mean": 244.7
+    },
+    "budBlush": {
+      "hex": "#eab8c2",
+      "rgb": [
+        234,
+        184,
+        194
+      ],
+      "note": "蕾外粉晕乘性 tint 层（≤0.33——白端混粉仍入窗）"
+    },
+    "antherOrange": {
+      "hex": "#f2a63c",
+      "rgb": [
+        242,
+        166,
+        60
+      ],
+      "note": "橙药点层（花心 6 点环——近帧 1m 读位）"
+    },
+    "crownBlossom": {
+      "hex": "#79c187",
+      "rgb": [
+        121,
+        193,
+        135
+      ],
+      "gMinusR": 72
+    },
+    "crownFoliage": {
+      "hex": "#63c47c",
+      "rgb": [
+        99,
+        196,
+        124
+      ],
+      "gMinusR": 97
+    }
+  },
+  "bands": null
+}

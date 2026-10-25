@@ -118,6 +118,8 @@ import { buildOphiopogonGeometry } from './ophiopogon/ophiopogonGeometry';
 import { OPHIOPOGON_SHAPE_PROFILES, OPHIOPOGON_PRESET_COLOR_ANCHORS } from './ophiopogon/ophiopogonShapeProfile';
 import { buildHostaGeometry } from './hosta/hostaGeometry';
 import { HOSTA_SHAPE_PROFILES, HOSTA_PRESET_COLOR_ANCHORS } from './hosta/hostaShapeProfile';
+import { buildZephyranthesGeometry } from './zephyranthes/zephyranthesGeometry';
+import { ZEPHYRANTHES_SHAPE_PROFILES, ZEPHYRANTHES_PRESET_COLOR_ANCHORS } from './zephyranthes/zephyranthesShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -174,6 +176,7 @@ import { createIrisHandle } from './iris/irisStage';
 import { createHemerocallisHandle } from './hemerocallis/hemerocallisStage';
 import { createOphiopogonHandle } from './ophiopogon/ophiopogonStage';
 import { createHostaHandle } from './hosta/hostaStage';
+import { createZephyranthesHandle } from './zephyranthes/zephyranthesStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -216,6 +219,7 @@ import { createIrisCanopyMaterial, createIrisScapeMaterial } from './iris/irisMa
 import { createHemerocallisCanopyMaterial, createHemerocallisScapeMaterial } from './hemerocallis/hemerocallisMaterials';
 import { createOphiopogonCanopyMaterial, createOphiopogonScapeMaterial } from './ophiopogon/ophiopogonMaterials';
 import { createHostaCanopyMaterial, createHostaScapeMaterial } from './hosta/hostaMaterials';
+import { createZephyranthesCanopyMaterial, createZephyranthesScapeMaterial } from './zephyranthes/zephyranthesMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -3522,6 +3526,141 @@ export const SPECIES_REGISTRY = {
     },
     stage: createHostaHandle,
     materials: { leaf: createHostaCanopyMaterial, bark: createHostaScapeMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  zephyranthes: {
+    assetId: 'asset_herb_zephyranthes',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: ZEPHYRANTHES_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildZephyranthesGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 葶管轴竖直位（nerium 干柱轴同款第十七消费例——iris/hemerocallis/ophiopogon/
+      // hosta 后草本第五例：近等高直立葶阵的 groundShift 账目不变量结构性保证；
+      // fan 场簇表跨档/跨卡恒等——canopy proxy harvest 消费面）
+      trunkVertical: true,
+      // Low 卡覆盖 = subset（hosta 'subset' 同判：Low = per fan 交叉双竖壳卡 10 +
+      // 花面壳全量 6——**褐红总苞不烘焙**〔蕾鞘绿件归葶区近读，hem/hosta 大苞同判〕
+      // + 簇内卡不烘焙 ⇒ 非全集；细线叶小丛判定记档：fan 壳卡按 hx 基宽幅
+      // 〔oph 差分④同判——fan 真实水平外沿 × 1.4 + 正交位径向外沿吞并〕承载密丛
+      // 毯剪影 + 花面壳保全白花层观花身份远读——管 full 站点 144 三档恒）
+      lowCardCoverage: 'subset',
+
+    },
+    canopyMaterial: {
+      // **herb family 第五例行（T015.5 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源——色锚冻结表续例〕、本行收口风动/变奏/葶管色转录；沿「3b 先
+      // 锁色、物种表行 3c 落地回填」先例第十七例）**：**快颤三档经 uv.y 3.0/7.0
+      // 卡种域路由**（spectabilis 域开关语法第十六消费者 + **草本三档第四例**：
+      // **fan 肉质细线叶卡摆幅下探档 0.008/9+4**〔25 张肉质细线叶铰接摆——
+      // 幅值 ≤8mm **vs oph ≤12mm 下探**〔肉质 fleshy 厚叶刚度较高——裁定 1
+      // 记档定档兑现：厚叶惯量摆幅收窄〕+ 频率带 9-13〔vs oph 9-14 微收〕+
+      // aBend 高值域契约实值〔3a 冻结〕〕∥ 总苞卡微摆 0.003/6+3〔贴葶蕾鞘
+      // 小件随动——oph 苞片·果卡归并微摆档同档〕∥ 花卡微摆 0.004/7+4〔星状
+      // 碟形单花轻件 + 近等高纤细葶端弹性——比 hosta 长管花 ≤6mm 轻〕），canopy
+      // 单式取 **fan 叶卡档**（default 卡位 fan 叶卡 25 ⊂ 卡面 37 **多数档**——
+      // **快颤取档裁定 = 叶档〔fan 叶卡〕非花档——iris/hem/oph/hosta 同判第五例**：
+      // ①herb canopy 语义读丛簇绿——远景代理卡 = 密丛毯剪影体量主体 fan 叶丛
+      // 〔白花层远读亚像素归并冠色混相——nandina/hem 二段剪影同型结构性记档〕
+      // ②白花层远读经 crownBlossom 色行承载（色不进风动）③另两档差 ≤5mm/
+      // ≤3 rad/s 基频在 canopy 观距亚像素不可辨——记档取舍〕）。缓摆/相位逐数
+      // 直录 ZEP_WIND（hash 103.719/3.7 与 61.827/5.2 与先例相位流去相关；
+      // 高度锚 **4.44444 = 1/0.225 本地单源直读**——profile slot-0
+      // heightDomain [0.15, 0.15] 域中值 0.225 的锚同步轮口径〔**3c Stage
+      // 探针实测：slot-0 default 涌现 0.2244——近等高带葶顶与拱折叶顶共构
+      // 包络，偏差 −0.3% ⊂ 2% 带内不触发校准回调**〔hosta −0.5% 后谱系第二点
+      // 带内——域中值锚贴合记档；回调位 = ZEP_WIND position.y 行 + ZEPH_
+      // CANOPY_SHADE 丛冠基行〕〕；摆幅 **0.011** / 频率 **1.8** 为绝对物理量
+      // 不随锚联动——**体量最小端草本档**：绝对值随体量缩〔vs oph 0.014/1.75 /
+      // iris 0.020/1.60 / hosta 0.034/1.55 / hem 0.060/1.35〕而相对摆幅
+      // **4.9%**〔0.011/0.225——**族内最低端第一例**：oph 6.2% / iris 5.1% /
+      // hem 5.6% / hosta 5.8% 的肉质 fleshy 厚叶刚度下探〕+ 频率体量最小端
+      // 轻质量自然频率上探〔oph 1.75 / iris 1.60 / hosta 1.55 / hem 1.35 谱系
+      // 最高端〕〕）。冠色 = **default 卡（盛花白花葶点阵）远距混相
+      // ZEPHYRANTHES_PRESET_COLOR_ANCHORS.crownBlossom 0x79c187**〔三处同源
+      // 之一——经 profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；
+      // 白花点阵 × 亮绿丝丛远距混相端 (121,193,135)——6 花位 × 开幅 4.5cm on
+      // ~0.22m 等径丛的顶视盖度 ~20-25% 读向〔白花点阵 = 远读身份主锚 Spec §7
+      // 「路缘白点绿带」——flowerWhite #f3f5f6 ×0.30 + leaf #45ab58 ×0.70 派生〕
+      // ；**观花资产物种表值 = default 花相混色**〔yedoensis 花相兜底/nerium
+      // 混相分层同型第十七例〕：朵级星状碟形花卡 @canopy 观距亚像素 ⇒ 花色冠
+      // 混相远读身份位经冠色行承载——**crownBlossom 白花键第三例**〔gardenia
+      // 014.10 首例 → hosta herb 首例后第二个消费者——键级计数对账 3c 实数
+      // 回填〕：路缘白点绿带 = 远中距最强识别特征〔Spec §7〕——微负鲜绿白混相
+      // 远读（gardenia 白花读向三重护栏 + hosta 后 herb 第二例跨族承接）；
+      // undefined-preset〔散布恒 default 卡〕兜底位 = 盛花白花点阵混相——
+      // **无花纯叶态经 foliage 覆写行 crownFoliage 0x63c47c 表达**〔rosa/
+      // nerium/iris/hem/oph/hosta 系 crownFoliage 同构链——观花资产无花态冠色
+      // = 远距读向端非近景记账位〕〕；皮语言组不设（草本无皮——器官账目判定）
+      // ⇒ trunkColor = **葶管色 ZEPHYRANTHES_PRESET_COLOR_ANCHORS.scape
+      // 0x2f7a44**（葶绿单色〔葶无色直句 FRPS/FOC——纤细中空定性 Inferred 工程
+      // 档〕——canopy 干柱列的草本位 = 近等高葶竖线剪影，species 皮参照工厂 =
+      // createZephyranthesScapeMaterial 构造色同源对账；无枝龄门控〔当季单轴
+      // 无老化段——iris/hem/oph/hosta 同判第五例〕）；variation = 叶域转录
+      // （hue 中心阻尼式 ∥ luma 单边式直录的混合形态第十三例〔camellia…nerium/
+      // iris/hem/oph/hosta 链沿承〕+ **亮绿域钳绿轴禁黄绿外推**〔暖端
+      // (1.03,1.01,0.97)→(1.02,1.01,0.98) R−B 上探 ≤+4% vs hem +6% / iris
+      // +14%——基色 G−R = 102 族内绿通道主导最强，变奏禁再外推黄端的亮绿域内
+      // 限幅记档裁量：族内最黄尾已归 hosta〕）/ trans vLeafRand 单边式直录——
+      // 随机源结构性简化记档同款（canopy 卡换 vLeafRand 逐卡〔十七先例同位
+      // 简化〕）；透射 **0.26 肉质厚叶透** × 亮绿透光色 (0.56, 0.88, 0.30)——
+      // 域分档 v 路由三域三值第四例（fan 叶域 0.26 肉质厚叶 ∥ 总苞 0.24 膜质
+      // 草透 ∥ 花域 0.18 白瓣微透——canopy 单式取 fan 叶域值〔面积主导位，
+      // iris/hem/oph/hosta 同判第五例〕；值域链：camellia 0.18 < nerium 0.185
+      // < syringa 0.192 < nandina 0.24 < **本例 0.26** < oph 0.28 < iris 0.30
+      // = hem 0.30 < hosta 0.32——fleshy 厚壁组织散射的厚叶微降档读向）。
+
+        wind: { heightScale: 4.44444, swayPhaseK: 103.719, swayPhaseC: 3.7, swayAmplitude: 0.011, swayFrequency: 1.8, flutterPhaseK: 61.827, flutterPhaseC: 5.2, flutterAmplitude: 0.008, flutterFrequencyBase: 9, flutterFrequencySpan: 4 },
+        crownColor: ZEPHYRANTHES_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: ZEPHYRANTHES_PRESET_COLOR_ANCHORS.scape,
+        variation: { hueCold: [0.96, 1, 1.04], hueWarm: [1.02, 1.01, 0.98], hueK: 5.317, hueC: 0.37, lumaBase: 0.94, lumaSpan: 0.1, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 9.713, transC: 0.63, transColor: [0.56, 0.88, 0.3], transPeak: 0.26 },
+
+    },
+    crownPresets: {
+      // herb family 第五键（T015.5 Step 3c——**双卡 default+foliage 两行〔卡序惯例
+      // 跨族第十二例·herb 第五例——秋花轴 8-10 月盛花统计态（与玉簪同窗秋花第二点
+      // ——iNat 7-10 月盛花帧密集互证）〕；无 autumn 行（半常绿 + 花身份资产键控
+      // 无先例——iris 位同判；暖地带常绿跨年宿存侧证记档归 profile 裁定 6〕/ 无
+      // clipped（草本无修剪几何语义）/ 无变体行（韭莲粉花端〔vs 葱莲白花四判据
+      // 种界区分锚〕+ 属内品种系谱粉/黄/重瓣域域外记档归族门变体线——syringa
+      // var. alba → iris f. alba → hemerocallis var. kwanso → ophiopogon
+      // 'Nana' → hosta cultivars 判例链第六例——「风雨兰」商品混称域防混入〕；
+      // **色值经 ZEPHYRANTHES_PRESET_COLOR_ANCHORS import 消费——三处同源之
+      // 三，禁手写字面量；单源在 profile〔色锚冻结表续例——观花白系资产 8 键
+      // 组织〕**）：default = ANCHORS.crownBlossom **0x79c187 盛花白花葶点阵
+      // 远距混相**（(121,193,135)——**白花点阵 × 亮绿丝丛混相远读**〔flowerWhite
+      // #f3f5f6 ×0.30 + leaf #45ab58 ×0.70 派生——6 花位 × 开幅 4.5cm on
+      // ~0.22m 等径丛的顶视盖度 ~20-25% 读向；白花点阵 = 远读身份主锚 Spec §7
+      // 「路缘白点绿带」〕；盛花窗株级统计态；**观花资产远读身份位**：朵级花卡
+      // @canopy 观距亚像素 ⇒ 花色冠混相经本行承载〔default 命中 = 物种表
+      // crownColor 同值——yedoensis 花相兜底/nerium 混相分层同型第十七例〕；
+      // **crownBlossom 白花键第三例**〔gardenia 首例 → hosta herb 首例后第二个
+      // 消费者〕；**冠变管不变**：两卡 fan 叶/骨架相同渲〔presetSplitsGeometry
+      // 只关葶系统——总面互异型：default 218 ∥ foliage 50〕）/ foliage =
+      // ANCHORS.crownFoliage **0x63c47c 纯叶亮绿丝丛毯**（无花纯叶态——营养株/
+      // 幼丛/非花期叶毯读向〔**半常绿——foliage 行全年有效**：Zones 7-10 暖地
+      // 带常绿，vs hosta 落叶冬季非有效；冷地起球域外记档〕；**族内既有冠色绿
+      // 全列绿通道主导最强端** (99,196,124)：G−R = 97 绿主相 + R−B = −25 微负
+      // 鲜绿——叶亮绿锚 leaf #45ab58 的远距提亮派生端；**同绿对教训锁：≠ rosa
+      // #40704a / ≠ camellia #3a5f4c / ≠ rhododendron #417050 / ≠ gardenia
+      // #5c7f4b / ≠ cercis #517548 / ≠ syringa #3c765f / ≠ osmanthus #496b4b
+      // / ≠ nerium #377b4d / ≠ iris #8baf54 / ≠ hemerocallis #65ba57 / ≠
+      // ophiopogon #428046 / ≠ hosta #add158 逐位**〔既有冠色绿全列核验——族内
+      // 绿通道主导鲜亮端第五绿，vs hosta 最黄亮 / hemerocallis 最亮绿 /
+      // ophiopogon 最暗深端的绿谱位差分〕；叶色两卡同源〔材质叶域 GLSL 逐字
+      // 同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: ZEPHYRANTHES_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: ZEPHYRANTHES_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createZephyranthesHandle,
+    materials: { leaf: createZephyranthesCanopyMaterial, bark: createZephyranthesScapeMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

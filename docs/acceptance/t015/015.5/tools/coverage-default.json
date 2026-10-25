@@ -1,0 +1,145 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 1285,
+    "skyExcluded": 584,
+    "bbox": {
+      "minX": 757,
+      "minY": 396,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 0.7
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "whiteAxisPct": 7.4,
+  "whiteAxisPx": 95,
+  "greenPct": 22.9,
+  "branchPct": 69.7,
+  "greenMean": {
+    "rgb": [
+      126.6,
+      181.5,
+      157.4
+    ],
+    "gMinusR": 54.9,
+    "luma": 162.3
+  },
+  "whiteMean": {
+    "rgb": [
+      230.7,
+      226.5,
+      214.2
+    ],
+    "bMinusR": -16.5,
+    "spreadMean": 16.5,
+    "luma": 223.8
+  },
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 156,
+      "greenPct": 47,
+      "whitePct": 32,
+      "whitePx": 50,
+      "otherPct": 21
+    },
+    {
+      "rows": "420-479",
+      "diff": 198,
+      "greenPct": 89,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 11
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 931,
+      "greenPct": 5,
+      "whitePct": 5,
+      "whitePx": 45,
+      "otherPct": 90
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#45ab58",
+      "rgb": [
+        69,
+        171,
+        88
+      ],
+      "gMinusR": 102
+    },
+    "scape": {
+      "hex": "#2f7a44",
+      "rgb": [
+        47,
+        122,
+        68
+      ],
+      "gMinusR": 75
+    },
+    "involucrumRed": {
+      "hex": "#8a4638",
+      "rgb": [
+        138,
+        70,
+        56
+      ],
+      "note": "branch 余项——褐红蕾点（族内首个非绿苞片）三分外落位记档"
+    },
+    "flowerWhite": {
+      "hex": "#f3f5f6",
+      "rgb": [
+        243,
+        245,
+        246
+      ],
+      "bMinusR": 3,
+      "mean": 244.7
+    },
+    "budBlush": {
+      "hex": "#eab8c2",
+      "rgb": [
+        234,
+        184,
+        194
+      ],
+      "note": "蕾外粉晕乘性 tint 层（≤0.33——白端混粉仍入窗）"
+    },
+    "antherOrange": {
+      "hex": "#f2a63c",
+      "rgb": [
+        242,
+        166,
+        60
+      ],
+      "note": "橙药点层（花心 6 点环——近帧 1m 读位）"
+    },
+    "crownBlossom": {
+      "hex": "#79c187",
+      "rgb": [
+        121,
+        193,
+        135
+      ],
+      "gMinusR": 72
+    },
+    "crownFoliage": {
+      "hex": "#63c47c",
+      "rgb": [
+        99,
+        196,
+        124
+      ],
+      "gMinusR": 97
+    }
+  },
+  "bands": null
+}
