@@ -1,0 +1,143 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 6856,
+    "skyExcluded": 5397,
+    "bbox": {
+      "minX": 757,
+      "minY": 349,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 3.4
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "whiteAxisPct": 9.2,
+  "whiteAxisPx": 630,
+  "greenPct": 70.6,
+  "branchPct": 20.2,
+  "greenMean": {
+    "rgb": [
+      150.3,
+      195.6,
+      119.8
+    ],
+    "gMinusR": 45.3,
+    "luma": 173.4
+  },
+  "whiteMean": {
+    "rgb": [
+      218.6,
+      219.1,
+      193.4
+    ],
+    "bMinusR": -25.1,
+    "spreadMean": 25.7,
+    "luma": 210.4
+  },
+  "bandProfile": [
+    {
+      "rows": "300-359",
+      "diff": 138,
+      "greenPct": 82,
+      "whitePct": 18,
+      "whitePx": 25,
+      "otherPct": 0
+    },
+    {
+      "rows": "360-419",
+      "diff": 2245,
+      "greenPct": 55,
+      "whitePct": 21,
+      "whitePx": 482,
+      "otherPct": 23
+    },
+    {
+      "rows": "420-479",
+      "diff": 3341,
+      "greenPct": 97,
+      "whitePct": 2,
+      "whitePx": 74,
+      "otherPct": 1
+    },
+    {
+      "rows": "480-539",
+      "diff": 203,
+      "greenPct": 98,
+      "whitePct": 0,
+      "whitePx": 0,
+      "otherPct": 2
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 929,
+      "greenPct": 4,
+      "whitePct": 5,
+      "whitePx": 49,
+      "otherPct": 91
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#9dbe50",
+      "rgb": [
+        157,
+        190,
+        80
+      ],
+      "gMinusR": 33
+    },
+    "scape": {
+      "hex": "#6e983e",
+      "rgb": [
+        110,
+        152,
+        62
+      ],
+      "gMinusR": 42
+    },
+    "bract": {
+      "hex": "#a8c866",
+      "rgb": [
+        168,
+        200,
+        102
+      ],
+      "gMinusR": 32
+    },
+    "flowerWhite": {
+      "hex": "#f7f6f2",
+      "rgb": [
+        247,
+        246,
+        242
+      ],
+      "bMinusR": -5,
+      "mean": 245
+    },
+    "crownBlossom": {
+      "hex": "#bdd28a",
+      "rgb": [
+        189,
+        210,
+        138
+      ],
+      "gMinusR": 21
+    },
+    "crownFoliage": {
+      "hex": "#add158",
+      "rgb": [
+        173,
+        209,
+        88
+      ],
+      "gMinusR": 36
+    }
+  },
+  "bands": null
+}

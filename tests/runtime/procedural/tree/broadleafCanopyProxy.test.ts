@@ -119,8 +119,8 @@ function spanOf(g: import('three').BufferGeometry): { xz: number; y: number; min
 // ── 面数预算带（D41 §6.2：≤500 面 / 树含简化树干；锁定值回写 lod-spec §5.2）──
 
 describe('面数预算带', () => {
-  it('41 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina/iris/hemerocallis/ophiopogon 例外行（少大卡构型：nandina 簇位人口 37 ≪ 先例 212–442；iris **herb 首例**——fan 即结构 5 簇 ⇒ min(n,156) 结构性低位，55 面 ≤ 500 红线内；hemerocallis **herb 第二例**——fan 即结构 7 簇 ⇒ 63 面 ≤ 500 红线内；ophiopogon **herb 第三例**——fan 即结构 8 簇 ⇒ 67 面 ≤ 500 红线内）', () => {
-    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(41); // T015.3 麦冬 41 例（40→41——**herb family 第三例入链·轻轨首例消费者 D46**：HerbShapeProfile 转正定稿纯消费第一例〔低出型葶高域/裸葶/纯总状三谱位 + 体量最小端〕+ 观果资产花不建模 + herb 族果卡线首例〔钴蓝果点统计卡〕；**簇位人口 = fanCount 8**〔fan 即结构——少大卡构型第六例：8 簇全双卡 = 16 卡 32 面 + 干柱 35 = 67 ≤ 500 红线；远景 0.2m 等径密丛毯剪影 16 卡密度充分——真比例细线叶卡 0.19–0.32m 的面积等效口径记档（nandina/iris/hemerocallis 同判续例）；跨档/跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生〕）；T015.2 萱草 40 例（39→40——**herb family 第二例入链**：HerbShapeProfile 转正定稿承重例〔高出型葶高域/裸葶/强下弯三谱位〕+ 漏斗花被管花型第十二式 + 橙红花冠色行首键；**簇位人口 = fanCount 7**〔fan 即结构——少大卡构型第五例：7 簇全双卡 = 14 卡 28 面 + 干柱 35 = 63 ≤ 500 红线；远景 1.0m 高>宽大丛剪影 14 卡密度充分——真比例线形带状长叶卡 0.47–1.0m 的面积等效口径记档（nandina/iris 同判续例）；跨档/跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生〕）；T015.1 鸢尾 39 例（38→39——**herb family 首例入链**：草本株型首证〔根状茎丛簇 fan + 直立花葶第四参考系〕+ 鸢尾属/Iridaceae 首例〔第十三科〕+ 花建账跨族第九例；**簇位人口 = fanCount 5**〔fan 即结构——无密度采样无存活映射 ⇒ min(n,156) 结构性低位 = 例外行续例（nandina 少大卡构型第四例——草本 fan 场 5 簇全双卡 10 卡 20 面 + 干柱 35 = 55 面；远景 0.4m 等径丛簇 10 卡密度充分——真比例剑叶大卡 0.25–0.43m 的面积等效口径记档同 nandina 判〕〕；T014.12 夹竹桃 38 例同判标准行）
+  it('42 树种 slot-0 恒 487 面（干柱 35 + 冠卡 452）≤ 500 红线；恰 2 组（干柱 0 / 冠卡 1）——nandina/iris/hemerocallis/ophiopogon/hosta 例外行（少大卡构型：nandina 簇位人口 37 ≪ 先例 212–442；iris **herb 首例**——fan 即结构 5 簇 ⇒ min(n,156) 结构性低位，55 面 ≤ 500 红线内；hemerocallis **herb 第二例**——fan 即结构 7 簇 ⇒ 63 面 ≤ 500 红线内；ophiopogon **herb 第三例**——fan 即结构 8 簇 ⇒ 67 面 ≤ 500 红线内；hosta **herb 第四例**——fan 即结构 4 簇 ⇒ 51 面 ≤ 500 红线内）', () => {
+    expect(BROADLEAF_CANOPY_ASSET_IDS).toHaveLength(42); // T015.4 玉簪 42 例（41→42——**herb family 第四例入链·轻轨常轨第二例（D46）**：宽卵心形叶形谱第四端〔aspect 1.2-2.0 族内首个近等长宽宽叶端〕+ 高出型葶高域第二数据点 + 白花夜开盛花 herb 首例〔014.10R 白短波吸收修首个强制消费 + crownBlossom 白花键第二例〕；**簇位人口 = fanCount 4**〔fan 即结构——少大卡构型第七例：4 簇全双卡 = 8 卡 16 面 + 干柱 35 = 51 ≤ 500 红线；远景 0.6m 宽叶丛剪影 8 卡密度充分——真比例宽卵心形柄叶二段大卡 0.33-0.65m 的面积等效口径记档（nandina/iris/hemerocallis/ophiopogon 同判续例——族内最疏端少叶大丛 16 卡的更大单卡面积补偿）；跨档/跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生〕）；T015.3 麦冬 41 例（40→41——**herb family 第三例入链·轻轨首例消费者 D46**：HerbShapeProfile 转正定稿纯消费第一例〔低出型葶高域/裸葶/纯总状三谱位 + 体量最小端〕+ 观果资产花不建模 + herb 族果卡线首例〔钴蓝果点统计卡〕；**簇位人口 = fanCount 8**〔fan 即结构——少大卡构型第六例：8 簇全双卡 = 16 卡 32 面 + 干柱 35 = 67 ≤ 500 红线；远景 0.2m 等径密丛毯剪影 16 卡密度充分——真比例细线叶卡 0.19–0.32m 的面积等效口径记档（nandina/iris/hemerocallis 同判续例）；跨档/跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生〕）；T015.2 萱草 40 例（39→40——**herb family 第二例入链**：HerbShapeProfile 转正定稿承重例〔高出型葶高域/裸葶/强下弯三谱位〕+ 漏斗花被管花型第十二式 + 橙红花冠色行首键；**簇位人口 = fanCount 7**〔fan 即结构——少大卡构型第五例：7 簇全双卡 = 14 卡 28 面 + 干柱 35 = 63 ≤ 500 红线；远景 1.0m 高>宽大丛剪影 14 卡密度充分——真比例线形带状长叶卡 0.47–1.0m 的面积等效口径记档（nandina/iris 同判续例）；跨档/跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生〕）；T015.1 鸢尾 39 例（38→39——**herb family 首例入链**：草本株型首证〔根状茎丛簇 fan + 直立花葶第四参考系〕+ 鸢尾属/Iridaceae 首例〔第十三科〕+ 花建账跨族第九例；**簇位人口 = fanCount 5**〔fan 即结构——无密度采样无存活映射 ⇒ min(n,156) 结构性低位 = 例外行续例（nandina 少大卡构型第四例——草本 fan 场 5 簇全双卡 10 卡 20 面 + 干柱 35 = 55 面；远景 0.4m 等径丛簇 10 卡密度充分——真比例剑叶大卡 0.25–0.43m 的面积等效口径记档同 nandina 判〕〕；T014.12 夹竹桃 38 例同判标准行）
     /** nandina 单行面数例外（T014.4——cane 疏朗丛簇位人口结构性低位：slot-0 保留簇 37
      *  〔144 簇位 × 簇级互杀——两轮校准后快照〕vs euonymus 442 / pittosporum 212 /
      *  viburnum 250 ⇒ canopy min(n, 156) = 37 全双卡 = 74 卡 148 面 + 干柱 35 = 183
@@ -150,6 +150,16 @@ describe('面数预算带', () => {
        *  ——低出型密丛毯远读 = 圆丘 + 干柱线，葶果层亚像素归并冠色混相）；跨档/
        *  跨卡簇表恒等〔fan 场不读 preset/档位——3a 冻结〕快照锁随确定性派生 */
       asset_herb_ophiopogon: { total: 67, two: 8, one: 0, selected: 8 },
+      /** hosta 例外行（T015.4 herb 第四例——**少大卡构型第七例**：fan 即结构
+       *  簇位人口 = fanCount 4 ≪ 156 ⇒ min(n,156) = 4 全双卡 = 8 卡 16 面 + 干柱
+       *  35 = 51 ≤ 500 红线；远景 0.6m 宽叶丛剪影 8 卡密度充分——真比例宽卵
+       *  心形柄叶二段大卡 0.33-0.65m 的面积等效口径（nandina/iris/hemerocallis/
+       *  ophiopogon 同判续例——族内最疏端少叶大丛〔fan 4 × 叶 4 = 16 卡〕的
+       *  更大单卡面积补偿；簇场 = fan 叶丛带，高出葶阵白花层不进簇场
+       *  ——高出型宽叶丛远读 = 圆丘 + 干柱线，葶阵白花层亚像素归并冠色
+       *  混相〔crownBlossom 白花键承载〕）；跨档/跨卡簇表恒等〔fan 场不读
+       *  preset/档位——3a 冻结〕快照锁随确定性派生 */
+      asset_herb_hosta: { total: 51, two: 4, one: 0, selected: 4 },
     };
     for (const id of BROADLEAF_CANOPY_ASSET_IDS) {
       const r = canopyOf(id);
@@ -343,7 +353,7 @@ describe('风相位属性契约', () => {
 // ── 冠形落几何（树种级差异可辨的 domain 级前替：几何级断言冠形参数差异落到输出）──
 
 describe('冠形（树种差异落到 canopy 几何）', () => {
-  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46 / iris 草本小体量固定余量比例放大带 0.56 / hemerocallis 高出型簇场不含葶阵带 + 固定余量放大带 1.15——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持（nandina/hemerocallis 二段剪影序对排除 + ophiopogon 体量最小端比例放大序对排除）；41 树种形态比两两互异', () => {
+  it('canopy 跨度落 Mid 过渡对 ±0.7m（dither 连续性基准，D41 §5.1）与 High 宽身份带 ±1.3m；形态比落 Mid ±0.2（juniperus 窄冠比例效应单行带余量 0.25 / kaizuka 更窄冠 0.56 / nandina 二段剪影簇场不含裸茎带 0.46 / iris 草本小体量固定余量比例放大带 0.56 / hemerocallis 高出型簇场不含葶阵带 + 固定余量放大带 1.15 / ophiopogon 体量最小端比例放大带 0.89 / hosta 高出型宽叶丛簇场不含葶阵带 + 固定余量放大带 0.68——见行内注释）；Mid 形态比差 ≥0.2 的树种对 canopy 序保持（nandina/hemerocallis 二段剪影序对排除 + ophiopogon 体量最小端比例放大序对排除 + hosta 高出型宽叶丛比例放大序对排除）；42 树种形态比两两互异', () => {
     // juniperus（T012.3 Step 3c 实测出带记档）：canopy aspect 3.025 vs Mid 3.236 差
     // 0.2106 > 0.2——窄冠（狭圆柱 crownWidthRatio 0.28 → 2.5m 级冠宽 / 簇场包络半径
     // ≈1.29m）上 proxy 固定绝对余量（CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀）
@@ -357,7 +367,7 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
     // 0.56（沿 conifer 分支先例第二行）+ 记档归 D33.7 增补后族级复核：窄冠树种的形态比
     // 连续性带候选修法 = margin 随簇场包络半径比例化（公共能力变化——proxy 算法体
     // 3c 零改动裁定，归族门/后续任务裁定，同 juniperus 行处置）
-    const ASPECT_BAND_OVERRIDES: Record<string, number> = { asset_tree_juniperus: 0.25, asset_tree_kaizuka: 0.56, asset_shrub_nandina: 0.46, asset_herb_iris: 0.56, asset_herb_hemerocallis: 1.15, asset_herb_ophiopogon: 0.89 }; // nandina 0.46（T014.4——**二段剪影结构性**：canopy 簇场 Y 域 [0.48,1.29] 不含下部裸茎带 ⇒ canopy y ≈ Mid y − 裸茎段，形态比差 0.40〔实测〕为 cane 丛远距剪影预期〔远读 = 叶冠带圆丘 + 干柱线〕非 proxy 缺陷——沿 juniperus/kaizuka 窄冠单行带先例第三例）；iris 0.56（T015.1——**草本小体量固定余量比例放大极端例**：canopy aspect 0.413 vs Mid 0.948 差 0.535——0.39m 等径丛簇 Mid XZ 0.470 被 proxy 固定绝对余量〔CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀〕加宽至 1.293〔+0.822m ≈ +175% 相对加宽——vs 先例 1.1–4.6m 丛的 3–40%〕⇒ 丛簇剪影挤扁为 0.41 扁带〔herb 贴地扇丛远距剪影读向——族内最扁端 vs euonymus 圆丘 0.98〕；结构性非 proxy 缺陷，沿窄冠单行带先例第四例——margin 比例化候选同归 D33.7 族级复核）；hemerocallis 1.15（T015.2——**高出型双人口簇场不含葶阵带的结构性极端例**：canopy aspect 0.398 vs Mid 1.544 差 1.146——簇场 = fan 叶丛带〔cy 0.21-0.23 / 叶丛顶 ≈0.75〕不含 0.75-1.37 葶阵带 ⇒ canopy y 0.666 ≈ Mid y 1.153 − 葶阵段 0.487〔nandina 二段剪影同型第五例——远读 = 叶丛圆丘 + 干柱线，葶阵竖线亚像素归并冠色混相〕+ 叶丛 0.747m 丛径被固定余量加宽至 1.676〔+0.929 ≈ +124% 相对加宽——iris +175% 同源固定余量比例放大〕⇒ 双向挤扁为 0.40 扁带；结构性非 proxy 缺陷，沿单行带先例第五例——margin 比例化候选同归族级复核）；ophiopogon 0.89（T015.3——**体量最小端固定余量比例放大例·iris 同源第三例**：canopy aspect 0.459 vs Mid 1.341 差 0.882——0.20m 等径密丛毯 Mid XZ 0.202 被固定余量加宽至 0.890〔+0.688m ≈ +340% 相对加宽——iris +175% / hem +124% 的体量最小端更极端〕+ canopy 卡高带簇场发射上探至 y 0.408 > Mid y 0.271 ⇒ 单向挤扁为 0.46 扁毯〔低出型密丛毯远距剪影读向——葶果层藏叶下不进簇场；vs iris 0.413 / hem 0.398 的 herb 扁带近邻端〕；结构性非 proxy 缺陷，沿单行带先例第六例——margin 比例化候选同归族级复核）
+    const ASPECT_BAND_OVERRIDES: Record<string, number> = { asset_tree_juniperus: 0.25, asset_tree_kaizuka: 0.56, asset_shrub_nandina: 0.46, asset_herb_iris: 0.56, asset_herb_hemerocallis: 1.15, asset_herb_ophiopogon: 0.89, asset_herb_hosta: 0.68 }; // nandina 0.46（T014.4——**二段剪影结构性**：canopy 簇场 Y 域 [0.48,1.29] 不含下部裸茎带 ⇒ canopy y ≈ Mid y − 裸茎段，形态比差 0.40〔实测〕为 cane 丛远距剪影预期〔远读 = 叶冠带圆丘 + 干柱线〕非 proxy 缺陷——沿 juniperus/kaizuka 窄冠单行带先例第三例）；iris 0.56（T015.1——**草本小体量固定余量比例放大极端例**：canopy aspect 0.413 vs Mid 0.948 差 0.535——0.39m 等径丛簇 Mid XZ 0.470 被 proxy 固定绝对余量〔CANOPY_MARGIN 0.12 + ENVELOPE_POKE 0.15 + 膨胀〕加宽至 1.293〔+0.822m ≈ +175% 相对加宽——vs 先例 1.1–4.6m 丛的 3–40%〕⇒ 丛簇剪影挤扁为 0.41 扁带〔herb 贴地扇丛远距剪影读向——族内最扁端 vs euonymus 圆丘 0.98〕；结构性非 proxy 缺陷，沿窄冠单行带先例第四例——margin 比例化候选同归 D33.7 族级复核）；hemerocallis 1.15（T015.2——**高出型双人口簇场不含葶阵带的结构性极端例**：canopy aspect 0.398 vs Mid 1.544 差 1.146——簇场 = fan 叶丛带〔cy 0.21-0.23 / 叶丛顶 ≈0.75〕不含 0.75-1.37 葶阵带 ⇒ canopy y 0.666 ≈ Mid y 1.153 − 葶阵段 0.487〔nandina 二段剪影同型第五例——远读 = 叶丛圆丘 + 干柱线，葶阵竖线亚像素归并冠色混相〕+ 叶丛 0.747m 丛径被固定余量加宽至 1.676〔+0.929 ≈ +124% 相对加宽——iris +175% 同源固定余量比例放大〕⇒ 双向挤扁为 0.40 扁带；结构性非 proxy 缺陷，沿单行带先例第五例——margin 比例化候选同归族级复核）；ophiopogon 0.89（T015.3——**体量最小端固定余量比例放大例·iris 同源第三例**：canopy aspect 0.459 vs Mid 1.341 差 0.882——0.20m 等径密丛毯 Mid XZ 0.202 被固定余量加宽至 0.890〔+0.688m ≈ +340% 相对加宽——iris +175% / hem +124% 的体量最小端更极端〕+ canopy 卡高带簇场发射上探至 y 0.408 > Mid y 0.271 ⇒ 单向挤扁为 0.46 扁毯〔低出型密丛毯远距剪影读向——葶果层藏叶下不进簇场；vs iris 0.413 / hem 0.398 的 herb 扁带近邻端〕；结构性非 proxy 缺陷，沿单行带先例第六例——margin 比例化候选同归族级复核）；hosta 0.68（T015.4——**高出型宽叶丛簇场不含葶阵带 + 固定余量比例放大例·iris/hem 同源第四例**：canopy aspect 0.469 vs Mid 1.143 差 0.674——簇场 = fan 宽卵叶丛带〔叶丛顶 ≈0.38-0.49〕不含 0.50-0.78 高出葶阵白花层 ⇒ canopy y 0.553 ≈ Mid y 0.587 − 葶阵段近零〔叶丛带与 Mid 包络带近同高——hem 葶阵段 0.487 的反对位：宽叶丛叶顶 ≈ 葶中段〕+ 0.58m 宽叶丛径被固定余量加宽至 1.180〔+0.598m ≈ +103% 相对加宽——iris +175% / hem +124% / oph +340% 同源固定余量比例放大谱的宽叶中丛档〕⇒ 挤扁为 0.47 宽扁带〔宽叶丛远距剪影读向——vs iris 0.413 / hem 0.398 / oph 0.459 的 herb 扁带近邻端第四点〕；Mid XZ 带 **压线内**〔|1.180−0.514| = 0.666 ≤ 0.7 无需跨度带覆写——herb 四例首个不越 0.7 者〕；结构性非 proxy 缺陷，沿单行带先例第七例——margin 比例化候选同归族级复核）
     // iris Mid XZ 跨度带单行覆写（T015.1——同源固定余量比例放大：|canopy XZ 1.293 − Mid
     // XZ 0.470| = 0.822 > 0.7 dither 过渡带；Y 带全过〔+0.088 ≤ 0.7〕、High 宽身份带
     // 全过〔0.822 ≤ 1.3〕——小体量端「过渡带内」降级「宽身份带内」记档；沿
@@ -403,8 +413,14 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
         // 毯 Mid XZ 0.202 → canopy 0.890〔+340% 相对加宽〕单向挤扁为 0.46 扁毯 ⇒
         // canopy 形态比 0.459 vs Mid 近直立 1.341 的序翻转——密丛毯远距剪影 vs 近直立
         // 细线叶整丛剪影的结构差分非 proxy 缺陷（iris +175% 同源放大第三例）；实测对
-        // euonymus 圆丘 ≈0.98 翻转〔Mid 1.341 > ~1.0 而 canopy 0.459 < 0.98〕）
-        if (a.id === 'asset_shrub_nandina' || b.id === 'asset_shrub_nandina' || a.id === 'asset_herb_hemerocallis' || b.id === 'asset_herb_hemerocallis' || a.id === 'asset_herb_ophiopogon' || b.id === 'asset_herb_ophiopogon') continue;
+        // euonymus 圆丘 ≈0.98 翻转〔Mid 1.341 > ~1.0 而 canopy 0.459 < 0.98〕）；
+        // hosta 序对排除（T015.4——**高出型宽叶丛固定余量比例放大例·同源第四例**：
+        // 0.58m 宽叶丛 Mid XZ 0.514 → canopy 1.180〔+103% 相对加宽〕挤扁为 0.47 宽扁
+        // 带 ⇒ canopy 形态比 0.469 vs Mid 宽叶近等径 1.143 的序翻转——宽叶丛远距剪影
+        // vs 近等径整丛剪影的结构差分非 proxy 缺陷（iris/hem/oph 同源放大第四例——
+        // herb 四人口的簇场不含葶阵带共性）；实测对 salix 垂柳翻转〔Mid 0.860 <
+        // 1.143 而 canopy salix > 0.469〕）
+        if (a.id === 'asset_shrub_nandina' || b.id === 'asset_shrub_nandina' || a.id === 'asset_herb_hemerocallis' || b.id === 'asset_herb_hemerocallis' || a.id === 'asset_herb_ophiopogon' || b.id === 'asset_herb_ophiopogon' || a.id === 'asset_herb_hosta' || b.id === 'asset_herb_hosta') continue;
         if (Math.abs(a.mid - b.mid) >= 0.2) {
           qualifying++;
           expect(
@@ -415,13 +431,15 @@ describe('冠形（树种差异落到 canopy 几何）', () => {
       }
     }
     expect(qualifying, '应有 Mid 形态比差 ≥0.2 的树种对（断言面非空）').toBeGreaterThanOrEqual(6);
-    // 41 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T015.1 iris 扁丛簇 5 fan 场带末位续例；T015.2 hemerocallis
+    // 42 树种 canopy 形态比两两互异（横向可辨的最小几何判据；T015.1 iris 扁丛簇 5 fan 场带末位续例；T015.2 hemerocallis
     // 叶丛圆丘 0.398 与 iris 0.413 分立〔fan 即结构的 herb 双人口形态比近邻端——大丛
     // 叶丛带更高的圆丘读向〕；T015.3 ophiopogon 密丛毯 0.459 扁毯端与 herb 近邻端
     // 分立〔体量最小端固定余量放大的单向挤扁——三 herb 人口 0.398/0.413/0.459 谱〕
+    // ；T015.4 hosta 宽叶丛 0.469 宽扁带端与 herb 近邻端分立〔高出型宽叶丛固定余量
+    // 放大的挤扁——四 herb 人口 0.398/0.413/0.459/0.469 谱的宽叶端〕
     // ；T014.1 euonymus 圆丘
     // aspect ≈0.99——族内最扁端〔全冠贴地密生 vs 乔木塔状/卵圆谱〕，与既有 26 值分立）
-    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '41 树种 canopy 形态比应两两互异').toBe(41);
+    expect(new Set(aspects.map((a) => a.canopy.toFixed(4))).size, '42 树种 canopy 形态比应两两互异').toBe(42);
   }, 600000);
 });
 

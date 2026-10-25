@@ -7,6 +7,10 @@
  * ——主代理授权留痕：scapeHeightMin 字段注释谱位列举补第三位「低出型
  * 〔ophiopogon 0.30–0.80——葶藏叶下〕」，文档级零字段结构改动〔typecheck
  * 编译恒等证〕；数值依据留资产 config ../ophiopogon/ophiopogonShapeProfile）。
+ * **转正后修订记档二**：T015.4 有柄谱位补记 2026-10-25（D31.2 最小必要修订
+ * ——主代理授权留痕：leafAspectMin 字段注释补「有柄谱位」——叶长语义收窄为
+ * 叶片段长（柄叶二段首例 hosta：柄段配比归资产 config 卡内配比组），文档级
+ * 零字段结构改动；数值依据留资产 config ../hosta/hostaShapeProfile）。
  *
  * 职责：草本（根状茎丛生多年生草本）家族的 shapeProfile 类型契约——自第一实例
  *      鸢尾（asset_herb_iris，T015.1）的消费需求定字段集（D20.3 / D37——无投机
@@ -148,7 +152,10 @@ export interface HerbFanProfile {
   leafWidthRatioSpan: number;
   /** 叶卡长宽比域下限（min + rng×span——叶长 = 宽 × 长宽比涌现；剑形纵长主形
    *  的身份域，真叶长/宽独立域的配对推断带承载；卡内剑形轮廓 / 中部略宽 /
-   *  平行纵脉 / 缘齿载波归 3b SDF 内部不进本域）。【叶身份：槽间恒等】
+   *  平行纵脉 / 缘齿载波归 3b SDF 内部不进本域）。**有柄谱位**（转正后 D31.2
+   *  补记 T015.4）：柄叶二段物种〔hosta 首例——显式长柄 + 叶片离散结构〕叶长
+   *  语义收窄为**叶片段长**，柄段配比归资产 config 卡内配比组（数值依据留
+   *  资产 config）。【叶身份：槽间恒等】
    *  【家族共性】（长宽比域类机制） */
   leafAspectMin: number;
   /** 叶卡长宽比域跨度。【叶身份：槽间恒等】【家族共性】 */

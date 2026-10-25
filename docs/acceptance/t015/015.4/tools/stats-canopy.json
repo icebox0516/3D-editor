@@ -1,0 +1,7 @@
+{
+  "source": "broadleafCanopyProxy.test FACE_EXPECT 锁 + 3c 探针实测（buildBroadleafCanopyGeometry('asset_herb_hosta', slot-0 seed)）2026-10-25",
+  "stats": { "trunkTriangles": 35, "cardTriangles": 16, "totalTriangles": 51, "clustersTotal": 4, "clustersSelected": 4, "twoCardClusters": 4, "oneCardClusters": 0 },
+  "span": { "y": 0.5535, "xz": 1.1801, "aspect": 0.4690 },
+  "midCompare": { "midY": 0.5872, "midXz": 0.5138, "midAspect": 1.1429, "xzBandDelta": 0.666, "aspectDelta": 0.6739 },
+  "note": "少大卡构型第七例例外行（fan 即结构 4 簇全双卡 = 8 卡 16 面 + 干柱 35 = 51 ≤ 500 红线）；高出型宽叶丛簇场不含葶阵带 + 固定余量比例放大（+103% 相对加宽）——ASPECT_BAND_OVERRIDES 0.68 + 序对排除（salix 对翻转实测）+ Mid XZ 带压线内 0.666 ≤ 0.7（herb 四例首个无需跨度带覆写者）"
+}

@@ -426,7 +426,7 @@ describe('registerAssets', () => {
     // T014.9 紫荆（灌木族第九成员——shrub 第九例）按字典序插入 shrub_camellia < shrub_cercis < shrub_euonymus（c-e < e-u 灌木段第二位）；
     // T014.10 栀子（灌木族第十成员——shrub 第十例）按字典序插入 shrub_euonymus < shrub_gardenia < shrub_hibiscus（e-u < g-a < h-i 灌木段第三位）；
     // T015.1 鸢尾（地被/草本族首成员——herb family 首例·herb 前缀首现）按字典序插入 asset_ev_charger < asset_herb_iris < asset_leisure_table（herb_ 段独立于 shrub_/tree_ 段——h < l 设施段内）；
-    // T015.2 萱草（草本族第二成员——herb 第二例）同字典序插入 asset_ev_charger < asset_herb_hemerocallis < asset_herb_iris（h-e < h-i herb 段内首二位）；T015.3 麦冬（草本族第三成员——herb 第三例·轻轨首例消费者 D46）同字典序插入 asset_herb_iris < asset_herb_ophiopogon < asset_leisure_table（h-i < o-p herb 段内第三位）
+    // T015.2 萱草（草本族第二成员——herb 第二例）同字典序插入 asset_ev_charger < asset_herb_hemerocallis < asset_herb_iris（h-e < h-i herb 段内首二位）；T015.3 麦冬（草本族第三成员——herb 第三例·轻轨首例消费者 D46）同字典序插入 asset_herb_iris < asset_herb_ophiopogon < asset_leisure_table（h-i < o-p herb 段内第三位）；T015.4 玉簪（草本族第四成员——herb 第四例·轻轨常轨第二例）同字典序插入 asset_herb_hemerocallis < asset_herb_hosta < asset_herb_iris（h-e < h-o < h-i herb 段内第二位）
     expect(facade.registries.assets.list().map((d) => d.asset.id)).toEqual([
       'asset_tree',
       'asset_bike_rack',
@@ -434,6 +434,7 @@ describe('registerAssets', () => {
       'asset_cctv_camera',
       'asset_ev_charger',
       'asset_herb_hemerocallis', // T015.2 萱草（草本族第二成员——herb family 第二例·taxonomy 1→2：族内观花子域首例〔萱草族喇叭状朵级花卡 + 花葶高出叶丛上位着花 + 单生花序日开日谢株级统计态〕+ 百合科/阿福花科草本首例〔族内新科〕+ 带状弧曲叶 arch语言 + 橙黄花色轴新语言位〔net orange axis default 盛花 ∥ foliage 纯叶 presetSplitsGeometry〕+ 花卡跨域承接第二例〔朵级真比例花卡〕）
+      'asset_herb_hosta', // T015.4 玉簪（**草本族第四成员——herb family 第四例·轻轨常轨第二例（D46）**·taxonomy herb 3→4：宽卵心形叶形谱第四端〔aspect 1.2-2.0 族内首个近等长宽宽叶端 + 柄叶二段 + spiral 叶序〕+ 高出型葶高域第二数据点 + 茎生叶回归 caulineLeafCount 2 + 纯总状零值谱位第二例 + **白花夜开盛花 herb 首例**〔014.10R 白短波吸收修首个强制消费 + crownBlossom 白花键第二例 + bloomOpenCount 夜开人口门 20/40 高比端〕〔双卡 default 夜开盛花 ∥ foliage 纯叶——葶系统全链路由关闭型第四例 presetSplitsGeometry〕）
       'asset_herb_iris', // T015.1 鸢尾（**地被/草本族首成员——herb family 首例**·taxonomy herb 0→1 首消费者：草本株型首证〔叶扇丛+花葶结构语言——HerbShapeProfile 第四参考系〕+ 花卡跨域承接首证〔朵级真比例花卡 10cm + 垂瓣/旗瓣双层异姿态新语言位〕+ M3 草本机位档首定义 + 真比例大卡构型 LOD 草本候选带〔双卡 default 盛花 ∥ foliage 纯叶 presetSplitsGeometry〕）
       'asset_herb_ophiopogon', // T015.3 麦冬（**草本族第三成员——herb family 第三例·轻轨首例消费者 D46**·taxonomy herb 2→3：HerbShapeProfile 转正定稿纯消费第一例〔低出型葶高域〔葶藏叶下〕+ 裸葶 + 纯总状零值谱位三谱位 + 体量最小端〕+ **观果资产花不建模**〔nandina 同判跨族第二例〕+ **herb 族果卡线首例 + 跨族果卡线第二例**〔葶顶总状轴位钴蓝果点统计卡层〕+ 真钴蓝冠色行首键〔双卡 default 盛果 ∥ foliage 纯叶——葶系统全链路由关闭型第三例 presetSplitsGeometry〕）
       'asset_leisure_table',

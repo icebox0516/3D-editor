@@ -116,6 +116,8 @@ import { buildHemerocallisGeometry } from './hemerocallis/hemerocallisGeometry';
 import { HEMEROCALLIS_SHAPE_PROFILES, HEMEROCALLIS_PRESET_COLOR_ANCHORS } from './hemerocallis/hemerocallisShapeProfile';
 import { buildOphiopogonGeometry } from './ophiopogon/ophiopogonGeometry';
 import { OPHIOPOGON_SHAPE_PROFILES, OPHIOPOGON_PRESET_COLOR_ANCHORS } from './ophiopogon/ophiopogonShapeProfile';
+import { buildHostaGeometry } from './hosta/hostaGeometry';
+import { HOSTA_SHAPE_PROFILES, HOSTA_PRESET_COLOR_ANCHORS } from './hosta/hostaShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -171,6 +173,7 @@ import { createNeriumHandle } from './nerium/neriumStage';
 import { createIrisHandle } from './iris/irisStage';
 import { createHemerocallisHandle } from './hemerocallis/hemerocallisStage';
 import { createOphiopogonHandle } from './ophiopogon/ophiopogonStage';
+import { createHostaHandle } from './hosta/hostaStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -212,6 +215,7 @@ import { createNeriumCanopyMaterial, createNeriumBarkMaterial } from './nerium/n
 import { createIrisCanopyMaterial, createIrisScapeMaterial } from './iris/irisMaterials';
 import { createHemerocallisCanopyMaterial, createHemerocallisScapeMaterial } from './hemerocallis/hemerocallisMaterials';
 import { createOphiopogonCanopyMaterial, createOphiopogonScapeMaterial } from './ophiopogon/ophiopogonMaterials';
+import { createHostaCanopyMaterial, createHostaScapeMaterial } from './hosta/hostaMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -3394,6 +3398,130 @@ export const SPECIES_REGISTRY = {
     },
     stage: createOphiopogonHandle,
     materials: { leaf: createOphiopogonCanopyMaterial, bark: createOphiopogonScapeMaterial },
+    flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  hosta: {
+    assetId: 'asset_herb_hosta',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: HOSTA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildHostaGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 葶管轴竖直位（nerium 干柱轴同款第十六消费例——iris/hemerocallis/ophiopogon 后
+      // 草本第四例：高出直立葶阵的 groundShift 账目不变量结构性保证；fan 场簇表跨档/跨卡恒等）
+      trunkVertical: true,
+
+      lowCardCoverage: 'subset',
+    },
+    canopyMaterial: {
+      // **herb family 第四例行（T015.4 Step 3c 物种表回填——3b 先锁色〔profile 锚表
+      // 单源——色锚冻结表续例〕、本行收口风动/变奏/葶管色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第十六例）**：**快颤三档经 uv.y 3.0/7.0 卡种域路由**
+      // （spectabilis 域开关语法第十五消费者 + **草本三档第三例**：**fan 宽卵大卡
+      // 大摆幅 0.048/5+5**〔长柄大卡铰接摆——**摆幅上限高于先例**〔vs hem 0.042——
+      // 大而薄心形叶 = 族内受风面积最大候选的幅值上探；频率带低于 hem 6+4——大宽
+      // 叶惯量 heavier 端，aBend 高值域契约实值〕∥ 葶系统卡〔茎生叶+外苞共域〕挺直
+      // 微摆 0.005/5+3 ∥ 花卡微摆 0.006/8+5〔长管花 + 0.8m 葶端弹性——葶端花头
+      // 微颤读向〕），canopy 单式取 **fan 叶卡档**（default 卡位 fan 叶卡 16 ⊂ 卡面
+      // 106——**面积主导位**〔16 真比例宽卵大卡 0.33-0.65m 面积 ≫ 40 小苞 + 40 花
+      // 的卡数多数——nerium 叶档先例的面积主载续例；**快颤取档裁定 = 叶档〔fan 叶
+      // 卡〕非花档——iris/hem/oph 同判第四例**：①herb canopy 语义读丛簇绿——远景
+      // 代理卡 = 宽叶丛剪影体量主体 fan 叶丛〔高出葶阵白花层竖线远读亚像素归并冠色
+      // 混相——nandina/hem 二段剪影同型结构性记档〕②白花层远读经 crownBlossom 色行
+      // 承载（色不进风动——白花 × 亮绿宽叶丛混相远读归冠色行非风动档）③另两档差
+      // ≤42mm/≤5 rad/s 基频在 canopy 观距亚像素不可辨——记档取舍（nerium/iris/hem/
+      // oph 同款）〕）。缓摆/相位逐数直录 HOS_WIND（hash 89.527/3.3 与 71.349/5.6
+      // 与先例相位流去相关；高度锚 **1.69492 = 1/0.59 本地单源直读**——profile
+      // slot-0 heightDomain [0.50, 0.18] 域中值 0.59 的锚同步轮口径〔**3c Stage 探针
+      // 实测：slot-0 default 涌现实测——高出型葶顶包络〔葶 0.85-1.00×h 恒为最高构件
+      // + 上部花位外斜平展〕，体量主体 fan 宽卵叶丛 ≈0.31-0.48 域涌现侧，锚维持
+      // 「域中值」口径记档——iris +14.3% / hem +7.3% / oph +23.1% 同判谱系第四点
+      // 〔葶阵包络上探属域上段包络非锚漂移，偏差不触 2% 校准回调的「体量主体带」
+      // 例外记档；3b 模块头既档回调位 = HOS_WIND position.y 行 + HOS_LEAF_SHADE
+      // 丛冠基行〕〕；摆幅 0.034 / 频率 1.55 为绝对物理量不随锚联动——**宽叶中丛
+      // 草本档**：绝对值随体量升〔vs oph 0.014/1.75 / iris 0.020/1.60 小丛〕而相对
+      // 摆幅 **5.8%**〔0.034/0.59——iris 5.1% / hem 5.6% / oph 6.2% 谱带内上探：
+      // 宽叶面积主导的受风放大〕+ 频率中体量轻质量高频档〔oph 1.75 / iris 1.60 /
+      // hem 1.35 的 0.59m 档插值〕〕）。冠色 = **default 卡（夜开盛花白花高出层）
+      // 远距混相 HOSTA_PRESET_COLOR_ANCHORS.crownBlossom 0xbdd28a**〔三处同源之一
+      // ——经 profile 侧 ANCHORS.crownBlossom import 消费，禁手写字面量；白花 ×
+      // 亮绿宽叶丛远距混相端 (189,210,138)——40 花位 20 开白花 on 高出葶阵〔葶
+      // 0.85-1.00×h 高出层独占包络上半〕+ 亮绿宽叶基座的花盖度高位读向；**观花资产
+      // 物种表值 = default 花相混色**〔yedoensis 花相兜底/nerium 混相分层同型第十六
+      // 例〕：朵级长管骤扩钟花卡 @canopy 观距亚像素 ⇒ 花色冠混相远读身份位经冠色行
+      // 承载——**crownBlossom 白花键第二例**〔gardenia 014.10 首例后首个消费者——
+      // herb 族白花首例的登账承载行；键级计数对账 3c 实数回填〕：暗背景林下白花
+      // 高出层 = 远中距最强识别特征〔Spec §7〕——灰绿白混相远读（亮度主导信号窗
+      // ——gardenia 白花读向三重护栏同判跨族承接）；undefined-preset〔散布恒
+      // default 卡〕兜底位 = 夜开盛花白花层混相——**无花纯叶态经 foliage 覆写行
+      // crownFoliage 0xadd158 表达〔rosa/nerium/iris/hem/oph 系 crownFoliage 同构
+      // 链——观花资产无花态冠色 = 远距读向端非近景记账位〕〕；皮语言组不设（草本
+      // 无皮——器官账目判定）⇒ trunkColor = **葶管色 HOSTA_PRESET_COLOR_ANCHORS.
+      // scape 0x6e983e**（葶绿单色〔葶无色直句 FRPS/FOC——照片 thin upright green
+      // stalks 双读 Inferred 工程档〕——canopy 干柱列的草本位 = 高出葶竖线剪影，
+      // species 皮参照工厂 = createHostaScapeMaterial 构造色同源对账；无枝龄门控
+      // 〔当季单轴无老化段——iris/hem/oph 同判第四例〕）；variation = 叶域转录
+      // （hosLh 域——SDF 域内逐卡 hash = fract(hosLh·5.317)——**hue 中心阻尼式 ∥
+      // luma 单边式直录的混合形态第十二例**（camellia…nerium/iris/hem/oph 链沿承）
+      // + **莱姆绿域限幅**〔暖端 (1.03,1.01,0.97) R−B 上探 ≤+6% vs hem +6% / iris
+      // +14%——基色 R−B = 77 族内最黄尾，变奏禁再外推黄端的 lime-green 直读域内
+      // 限幅记档裁量〕）/ trans vLeafRand 单边式直录——随机源结构性简化记档同款：
+      // canopy 卡换 vLeafRand 逐卡〔十六先例同位简化〕）；透射 **0.32 大而薄心形
+      // 叶最高透端** × 莱姆绿透光色 (0.72, 0.92, 0.24)——HOS_TRANSLUCENCY fan 叶域
+      // 分支（**域分档 v 路由三域三值第三例**：fan 叶域 0.32 最高透 ∥ 葶系统卡
+      // 0.24 草质 ∥ 花域 0.16 蜡质薄瓣微透——canopy 单式取 fan 叶域值〔面积主导位
+      // ，iris/hem/oph 同判第四例〕；值域链：syringa 0.192 < nandina 0.24 < oph
+      // 0.28 < iris 0.30 = hem 0.30 < **本例 0.32**——族内最大叶面积的薄叶高透
+      // 读向）。
+
+        wind: { heightScale: 1.69492, swayPhaseK: 89.527, swayPhaseC: 3.3, swayAmplitude: 0.034, swayFrequency: 1.55, flutterPhaseK: 71.349, flutterPhaseC: 5.6, flutterAmplitude: 0.048, flutterFrequencyBase: 5, flutterFrequencySpan: 5 },
+        crownColor: HOSTA_PRESET_COLOR_ANCHORS.crownBlossom,
+        trunkColor: HOSTA_PRESET_COLOR_ANCHORS.scape,
+        variation: { hueCold: [0.96, 1, 1.04], hueWarm: [1.03, 1.01, 0.97], hueK: 5.317, hueC: 0.37, lumaBase: 0.94, lumaSpan: 0.12, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 9.137, transC: 0.53, transColor: [0.72, 0.92, 0.24], transPeak: 0.32 },
+
+    },
+    crownPresets: {
+      // herb family 第四键（T015.4 Step 3c——**双卡 default+foliage 两行〔卡序惯例
+      // 跨族第十一例·herb 第四例——秋花窗 8-10 月夜开盛花统计态（族内最晚——
+      // August Lily 互证）；无 autumn 行（落叶宿根冬季枯相无键不建——花身份资产键
+      // 控无先例 + FOC usually deciduous 记档 Constraints，hem 同判第二例〕/ 无
+      // clipped（草本无修剪几何语义）/ 无变体行（品种系谱数千 cultivars 蓝灰/黄叶/
+      // 花叶/皱叶/矮型 + 'Aphrodite' 重瓣与近缘种紫萼组域外记档归族门变体线——
+      // syringa var. alba → iris f. alba → hemerocallis var. kwanso → ophiopogon
+      // 'Nana' 判例链第五例〕；**色值经 HOSTA_PRESET_COLOR_ANCHORS import 消费——
+      // 三处同源之三，禁手写字面量；单源在 profile〔色锚冻结表续例——观花白系
+      // 资产裁减 6 键组织〕**）：default = ANCHORS.crownBlossom **0xbdd28a 夜开
+      // 盛花白花高出层远距混相**（(189,210,138)——**灰绿白混相远读**〔flowerWhite
+      // #f7f6f2 ×0.36 + leaf #9dbe50 ×0.64 派生——40 花位 20 开白花 on 高出葶阵
+      // 〔高出层独占包络上半〕+ 亮绿宽叶基座的花盖度高位读向；盛花窗株级统计态；
+      // **观花资产远读身份位**：朵级花卡 @canopy 观距亚像素 ⇒ 花色冠混相经本行
+      // 承载〔default 命中 = 物种表 crownColor 同值——yedoensis 花相兜底/nerium
+      // 混相分层同型第十六例〕；**crownBlossom 白花键第二例**〔gardenia 首例后
+      // 首个消费者——herb 族白花首例〕；**冠变管不变**：两卡 fan 叶/骨架相同渲
+      // 〔presetSplitsGeometry 只关葶系统——总面互异型：default 462 ∥ foliage
+      // 32〕）/ foliage = ANCHORS.crownFoliage **0xadd158 纯叶亮绿宽叶丛**（无花
+      // 纯叶态——营养株/幼丛/花后生长季读向〔**落叶宿根非全年有效**——冬季枯相
+      // Constraints 记档，vs 鸢尾/麦冬常绿〕；**族内既有冠色绿全列最亮最黄双端**
+      // (173,209,88)：G−R 36 绿主相 + R−B 85 族内最黄尾 + luma ≈184 族内最亮
+      // 冠色——叶莱姆绿锚 leaf #9dbe50 的远距提亮派生端；**同绿对教训锁：≠ rosa
+      // #40704a / ≠ camellia #3a5f4c / ≠ rhododendron #417050 / ≠ gardenia
+      // #5c7f4b / ≠ cercis #517548 / ≠ syringa #3c765f / ≠ osmanthus #496b4b /
+      // ≠ nerium #377b4d / ≠ iris #8baf54 / ≠ hemerocallis #65ba57 / ≠
+      // ophiopogon #428046 逐位**〔既有冠色绿全列核验——最亮最黄双端，vs iris
+      // 最亮黄绿端 / hemerocallis 最亮绿端 / ophiopogon 最暗深端的绿谱位差分〕
+      // ；叶色两卡同源〔材质叶域 GLSL 逐字同源〕，远近所见即所得）。
+
+        default: {
+          crownColor: HOSTA_PRESET_COLOR_ANCHORS.crownBlossom,
+        },
+        foliage: {
+          crownColor: HOSTA_PRESET_COLOR_ANCHORS.crownFoliage,
+        },
+
+    },
+    stage: createHostaHandle,
+    materials: { leaf: createHostaCanopyMaterial, bark: createHostaScapeMaterial },
     flutterTier: 0,
     variationForm: 'sdf-node',
   },

@@ -1,0 +1,135 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 4172,
+    "skyExcluded": 4635,
+    "bbox": {
+      "minX": 883,
+      "minY": 405,
+      "maxX": 1006,
+      "maxY": 1072
+    },
+    "selfBoxPct": 5
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "whiteAxisPct": 2.4,
+  "whiteAxisPx": 102,
+  "greenPct": 96.5,
+  "branchPct": 1,
+  "greenMean": {
+    "rgb": [
+      147.2,
+      195.2,
+      112
+    ],
+    "gMinusR": 48,
+    "luma": 171.4
+  },
+  "whiteMean": {
+    "rgb": [
+      196.1,
+      214,
+      206.5
+    ],
+    "bMinusR": 10.4,
+    "spreadMean": 17.9,
+    "luma": 205.6
+  },
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 608,
+      "greenPct": 98,
+      "whitePct": 2,
+      "whitePx": 10,
+      "otherPct": 0
+    },
+    {
+      "rows": "420-479",
+      "diff": 3319,
+      "greenPct": 98,
+      "whitePct": 2,
+      "whitePx": 65,
+      "otherPct": 0
+    },
+    {
+      "rows": "480-539",
+      "diff": 186,
+      "greenPct": 94,
+      "whitePct": 4,
+      "whitePx": 7,
+      "otherPct": 2
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 59,
+      "greenPct": 8,
+      "whitePct": 34,
+      "whitePx": 20,
+      "otherPct": 58
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#9dbe50",
+      "rgb": [
+        157,
+        190,
+        80
+      ],
+      "gMinusR": 33
+    },
+    "scape": {
+      "hex": "#6e983e",
+      "rgb": [
+        110,
+        152,
+        62
+      ],
+      "gMinusR": 42
+    },
+    "bract": {
+      "hex": "#a8c866",
+      "rgb": [
+        168,
+        200,
+        102
+      ],
+      "gMinusR": 32
+    },
+    "flowerWhite": {
+      "hex": "#f7f6f2",
+      "rgb": [
+        247,
+        246,
+        242
+      ],
+      "bMinusR": -5,
+      "mean": 245
+    },
+    "crownBlossom": {
+      "hex": "#bdd28a",
+      "rgb": [
+        189,
+        210,
+        138
+      ],
+      "gMinusR": 21
+    },
+    "crownFoliage": {
+      "hex": "#add158",
+      "rgb": [
+        173,
+        209,
+        88
+      ],
+      "gMinusR": 36
+    }
+  },
+  "bands": null
+}
