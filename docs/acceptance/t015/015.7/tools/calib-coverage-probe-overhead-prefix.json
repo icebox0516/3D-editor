@@ -1,0 +1,244 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 14694,
+    "skyExcluded": 382518,
+    "bbox": {
+      "minX": 320,
+      "minY": 78,
+      "maxX": 1586,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.2
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "silveryAxisPct": 9.1,
+  "silveryAxisPx": 1330,
+  "copperAxisPct": 1.8,
+  "copperAxisPx": 268,
+  "greenPct": 15.5,
+  "branchPct": 73.6,
+  "greenMean": {
+    "rgb": [
+      134,
+      171.6,
+      145.4
+    ],
+    "gMinusR": 37.6,
+    "luma": 157.4
+  },
+  "silveryMean": {
+    "rgb": [
+      165.5,
+      190,
+      188.9
+    ],
+    "rMinusG": -24.6,
+    "bMinusG": -1.2,
+    "luma": 182.5,
+    "spread": 26.3
+  },
+  "copperMean": {
+    "rgb": [
+      135,
+      105.6,
+      63.6
+    ],
+    "rMinusG": 29.4,
+    "gMinusB": 42,
+    "luma": 101.4
+  },
+  "bandProfile": [
+    {
+      "rows": "60-119",
+      "diff": 8530,
+      "greenPct": 0,
+      "silveryPct": 0,
+      "silveryPx": 0,
+      "copperPct": 0,
+      "copperPx": 2,
+      "otherPct": 100
+    },
+    {
+      "rows": "120-179",
+      "diff": 245,
+      "greenPct": 0,
+      "silveryPct": 0,
+      "silveryPx": 0,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "240-299",
+      "diff": 27,
+      "greenPct": 26,
+      "silveryPct": 67,
+      "silveryPx": 18,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 7
+    },
+    {
+      "rows": "300-359",
+      "diff": 1211,
+      "greenPct": 15,
+      "silveryPct": 13,
+      "silveryPx": 158,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 72
+    },
+    {
+      "rows": "360-419",
+      "diff": 409,
+      "greenPct": 81,
+      "silveryPct": 19,
+      "silveryPx": 76,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 0
+    },
+    {
+      "rows": "420-479",
+      "diff": 843,
+      "greenPct": 56,
+      "silveryPct": 44,
+      "silveryPx": 368,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 0
+    },
+    {
+      "rows": "480-539",
+      "diff": 1687,
+      "greenPct": 61,
+      "silveryPct": 38,
+      "silveryPx": 644,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 1
+    },
+    {
+      "rows": "540-599",
+      "diff": 241,
+      "greenPct": 82,
+      "silveryPct": 16,
+      "silveryPx": 38,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 2
+    },
+    {
+      "rows": "600-659",
+      "diff": 99,
+      "greenPct": 0,
+      "silveryPct": 0,
+      "silveryPx": 0,
+      "copperPct": 0,
+      "copperPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "660-719",
+      "diff": 410,
+      "greenPct": 0,
+      "silveryPct": 0,
+      "silveryPx": 0,
+      "copperPct": 13,
+      "copperPx": 53,
+      "otherPct": 87
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 992,
+      "greenPct": 6,
+      "silveryPct": 3,
+      "silveryPx": 28,
+      "copperPct": 21,
+      "copperPx": 213,
+      "otherPct": 70
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#8aa878",
+      "rgb": [
+        138,
+        168,
+        120
+      ],
+      "gMinusR": 30,
+      "note": "第八绿中绿-灰绿带粉霜端"
+    },
+    "stem": {
+      "hex": "#7f9668",
+      "rgb": [
+        127,
+        150,
+        104
+      ],
+      "gMinusR": 23,
+      "note": "秆绿（default 单卡消费位——scapeClosesAtAlt 标准型管面 foliage 恒 0）"
+    },
+    "spikeSilvery": {
+      "hex": "#d8d5cc",
+      "rgb": [
+        216,
+        213,
+        204
+      ],
+      "luma": 211,
+      "spread": 12,
+      "note": "银白成熟端主档（0.65 人口——银白窗主锚）"
+    },
+    "spikeCopper": {
+      "hex": "#c59a92",
+      "rgb": [
+        197,
+        154,
+        146
+      ],
+      "rMinusG": 43,
+      "gMinusB": 8,
+      "note": "粉紫新穗端（0.35 人口——暖灰粉序弱双正窗主锚）"
+    },
+    "awnBrown": {
+      "hex": "#99795b",
+      "rgb": [
+        153,
+        121,
+        91
+      ],
+      "rMinusG": 32,
+      "gMinusB": 30,
+      "note": "膝曲芒丝棕端点（× 0.30 弱强度——粉紫窗归并穗读数）"
+    },
+    "crownBlossom": {
+      "hex": "#abbb9b",
+      "rgb": [
+        171,
+        187,
+        155
+      ],
+      "luma": 178,
+      "spread": 32,
+      "note": "银白穗冠 × 灰绿叶丛远距混相冠色行（银白窗带内覆盖读向）"
+    },
+    "crownFoliage": {
+      "hex": "#9fbe8c",
+      "rgb": [
+        159,
+        190,
+        140
+      ],
+      "gMinusR": 31
+    }
+  },
+  "bands": null
+}
