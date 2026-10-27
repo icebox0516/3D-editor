@@ -1,0 +1,183 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 19382,
+    "skyExcluded": 140647,
+    "bbox": {
+      "minX": 364,
+      "minY": 314,
+      "maxX": 1586,
+      "maxY": 1073
+    },
+    "selfBoxPct": 2.1
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "pinkAxisPct": 0.5,
+  "pinkAxisPx": 89,
+  "greenPct": 5.3,
+  "branchPct": 94.2,
+  "greenMean": {
+    "rgb": [
+      113.6,
+      170.7,
+      133.9
+    ],
+    "gMinusR": 57.1,
+    "luma": 149.4
+  },
+  "pinkMean": {
+    "rgb": [
+      96,
+      37.6,
+      44.1
+    ],
+    "rMinusG": 58.4,
+    "bMinusG": 6.5,
+    "luma": 59.2
+  },
+  "bandProfile": [
+    {
+      "rows": "300-359",
+      "diff": 828,
+      "greenPct": 0,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "360-419",
+      "diff": 653,
+      "greenPct": 63,
+      "pinkPct": 1,
+      "pinkPx": 4,
+      "otherPct": 36
+    },
+    {
+      "rows": "420-479",
+      "diff": 855,
+      "greenPct": 52,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 48
+    },
+    {
+      "rows": "480-539",
+      "diff": 161,
+      "greenPct": 76,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 24
+    },
+    {
+      "rows": "600-659",
+      "diff": 99,
+      "greenPct": 0,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "660-719",
+      "diff": 6885,
+      "greenPct": 0,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "720-779",
+      "diff": 8908,
+      "greenPct": 0,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 100
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 993,
+      "greenPct": 5,
+      "pinkPct": 9,
+      "pinkPx": 85,
+      "otherPct": 86
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#7fa38d",
+      "rgb": [
+        127,
+        163,
+        141
+      ],
+      "gMinusR": 36,
+      "bLiftNote": "族内首个 B 通道抬升叶绿端·第六绿蓝绿蜡被"
+    },
+    "stem": {
+      "hex": "#6a9a64",
+      "rgb": [
+        106,
+        154,
+        100
+      ],
+      "gMinusR": 48
+    },
+    "flowerPink": {
+      "hex": "#e9dce4",
+      "rgb": [
+        233,
+        220,
+        228
+      ],
+      "rMinusG": 13,
+      "bMinusG": 8,
+      "note": "冷粉近白主面（弱双正窗主锚）"
+    },
+    "budTint": {
+      "hex": "#caa2b8",
+      "rgb": [
+        202,
+        162,
+        184
+      ],
+      "rMinusG": 40,
+      "bMinusG": 22,
+      "note": "蕾微紫晕深端（蕾-开 0.30 人口谱）"
+    },
+    "antherPurple": {
+      "hex": "#744a86",
+      "rgb": [
+        116,
+        74,
+        134
+      ],
+      "rMinusG": 42,
+      "bMinusG": 60,
+      "note": "紫药点层（花心暗点统计层——同窗归花读数）"
+    },
+    "crownBlossom": {
+      "hex": "#a3b6ab",
+      "rgb": [
+        163,
+        182,
+        171
+      ],
+      "gMinusR": 19,
+      "note": "冷粉序点 × 蓝绿茎叶远距混相冠色行"
+    },
+    "crownFoliage": {
+      "hex": "#8eb79e",
+      "rgb": [
+        142,
+        183,
+        158
+      ],
+      "gMinusR": 41
+    }
+  },
+  "bands": null
+}

@@ -1,0 +1,143 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 1773,
+    "skyExcluded": 2341,
+    "bbox": {
+      "minX": 753,
+      "minY": 378,
+      "maxX": 1034,
+      "maxY": 1073
+    },
+    "selfBoxPct": 0.9
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "pinkAxisPct": 5.1,
+  "pinkAxisPx": 90,
+  "greenPct": 27,
+  "branchPct": 67.9,
+  "greenMean": {
+    "rgb": [
+      119.8,
+      173.4,
+      140.3
+    ],
+    "gMinusR": 53.6,
+    "luma": 153.6
+  },
+  "pinkMean": {
+    "rgb": [
+      97.5,
+      39.6,
+      46.2
+    ],
+    "rMinusG": 57.9,
+    "bMinusG": 6.5,
+    "luma": 61.1
+  },
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 316,
+      "greenPct": 57,
+      "pinkPct": 2,
+      "pinkPx": 5,
+      "otherPct": 42
+    },
+    {
+      "rows": "420-479",
+      "diff": 464,
+      "greenPct": 53,
+      "pinkPct": 0,
+      "pinkPx": 0,
+      "otherPct": 47
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 993,
+      "greenPct": 5,
+      "pinkPct": 9,
+      "pinkPx": 85,
+      "otherPct": 86
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#7fa38d",
+      "rgb": [
+        127,
+        163,
+        141
+      ],
+      "gMinusR": 36,
+      "bLiftNote": "族内首个 B 通道抬升叶绿端·第六绿蓝绿蜡被"
+    },
+    "stem": {
+      "hex": "#6a9a64",
+      "rgb": [
+        106,
+        154,
+        100
+      ],
+      "gMinusR": 48
+    },
+    "flowerPink": {
+      "hex": "#e9dce4",
+      "rgb": [
+        233,
+        220,
+        228
+      ],
+      "rMinusG": 13,
+      "bMinusG": 8,
+      "note": "冷粉近白主面（弱双正窗主锚）"
+    },
+    "budTint": {
+      "hex": "#caa2b8",
+      "rgb": [
+        202,
+        162,
+        184
+      ],
+      "rMinusG": 40,
+      "bMinusG": 22,
+      "note": "蕾微紫晕深端（蕾-开 0.30 人口谱）"
+    },
+    "antherPurple": {
+      "hex": "#744a86",
+      "rgb": [
+        116,
+        74,
+        134
+      ],
+      "rMinusG": 42,
+      "bMinusG": 60,
+      "note": "紫药点层（花心暗点统计层——同窗归花读数）"
+    },
+    "crownBlossom": {
+      "hex": "#a3b6ab",
+      "rgb": [
+        163,
+        182,
+        171
+      ],
+      "gMinusR": 19,
+      "note": "冷粉序点 × 蓝绿茎叶远距混相冠色行"
+    },
+    "crownFoliage": {
+      "hex": "#8eb79e",
+      "rgb": [
+        142,
+        183,
+        158
+      ],
+      "gMinusR": 41
+    }
+  },
+  "bands": null
+}

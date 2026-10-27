@@ -11,6 +11,12 @@
  * ——主代理授权留痕：leafAspectMin 字段注释补「有柄谱位」——叶长语义收窄为
  * 叶片段长（柄叶二段首例 hosta：柄段配比归资产 config 卡内配比组），文档级
  * 零字段结构改动；数值依据留资产 config ../hosta/hostaShapeProfile）。
+ * **转正后修订记档三**：T015.6 fanCount 零值谱位补记 2026-10-26（D31.2 最小
+ * 必要修订——主代理授权留痕：fanCount 字段注释补「零值谱位（fan 构件缺位
+ * 茎生体首例 hylotelephium——种级无基生叶句直证；fan 组空 D15 空组同构，
+ * fanLeafCount 随之空转；数值依据留资产 config ../hylotelephium/
+ * hylotelephiumShapeProfile）」，文档级零字段结构改动〔typecheck 编译恒等
+ * 证〕）。
  *
  * 职责：草本（根状茎丛生多年生草本）家族的 shapeProfile 类型契约——自第一实例
  *      鸢尾（asset_herb_iris，T015.1）的消费需求定字段集（D20.3 / D37——无投机
@@ -120,9 +126,13 @@ export interface HerbClumpProfile {
  */
 export interface HerbFanProfile {
   /** 丛簇 fan 数（根状茎二歧分枝顶端的 fan 总数——丛簇拓扑基；fan 绝对数志书
-   *  无直句〔Unknown 类〕，值归资产 config 工程定档）。【结构计数类：槽间恒等】
-   *  （fan 数 × 逐 fan 叶位 = 叶面数与 rng 消费次数的结构性来源；表观丛密度
-   *  差异由 fanSpread / fanBaseRadius 连续参数间接表达）。【家族共性】 */
+   *  无直句〔Unknown 类〕，值归资产 config 工程定档）。**零值谱位**（转正后
+   *  D31.2 补记 T015.6）：fan 构件缺位茎生体首例 hylotelephium——种级无基生
+   *  叶句直证（成株观感主体 = 茎 + 茎生叶；fan 组空 D15 空组同构，fanLeafCount
+   *  随之空转；数值依据留资产 config ../hylotelephium/hylotelephiumShape
+   *  Profile）。【结构计数类：槽间恒等】（fan 数 × 逐 fan 叶位 = 叶面数与 rng
+   *  消费次数的结构性来源；表观丛密度差异由 fanSpread / fanBaseRadius 连续
+   *  参数间接表达）。【家族共性】 */
   fanCount: number;
   /** fan 内叶数（单 fan 剑叶卡数——fan 的卡位拓扑基；志书无直句，值归资产
    *  config 工程定档〔照片读向带〕）。【结构计数类：槽间恒等】【工程设定——
