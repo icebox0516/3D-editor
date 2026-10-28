@@ -4,7 +4,7 @@
   "generator": "green 测试字面量誊写（T015.1h：iris 四分件既有 green 锁——16 键 totals / rng 393 / 管拓扑双卡三档 / w-h 带外沿 / 档间比率带外沿——零发明）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）",
   "family": "herb",
   "familyLabel": "地被/草本族",
-  "scope": "T015.1 鸢尾（herb 族首例）+ T015.2 萱草（第二成员——2026-10-23 Step 3a 实测回填成员行〔数据先行、资格随回填升档——D46/D49 #2〕）+ T015.3 麦冬（第三成员——轻轨首例消费者，2026-10-24 Step 3a 实测回填成员行）+ T015.4 玉簪（第四成员——轻轨常轨第二例，2026-10-25 Step 3a 实测回填成员行）+ T015.5 葱兰（第五成员——轻轨常轨第三例，2026-10-26 Step 3a 实测回填成员行）+ T015.6 八宝（第六成员——轻轨常轨第四例·茎生体构型族内首例〔fanCount 0 + 葶广义化承体〕+ **scapeClosesAtAlt 例外行族首例**〔花序层关闭型双卡的管面保留变体——茎管 = 骨架非花器不可关，2026-10-26 Step 3a 实测回填成员行〕）+ T015.7 芒草（第七成员——轻轨常轨第五例·**禾草双层株型族内首次显式**〔fan 密丛 96 卡最密端 + 秆穗高出层——两层高差 ≥0.4m〕+ **穗轴形态语言族内首例**〔序级真比例穗面卡·第十六式候选〕+ 体量族内最大端新高〔1.2-1.8m〕+ **scapeClosesAtAlt true 标准型回标**〔hyl 例外行后回标准〕，2026-10-27 Step 3a 实测回填成员行）全链收官工程数值；T015.1h 建 herbFamilyHarness 时 green 字面量誊写落盘（2026-10-23——单成员起步）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）。消费方 = herbFamilyHarness（T015.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub 基线（schema 1.0-shrub）同构但字段面按草本族断言面适配：管拓扑读 preset（草本无皮）/ 档间轮廓连续用比率带（体量跨成员差大）/ bandPolicy 按卡分 / 结构计数跨槽恒等账目为草本特有——schema 版本注明 1.0-herb。",
+  "scope": "T015.1 鸢尾（herb 族首例）+ T015.2 萱草（第二成员——2026-10-23 Step 3a 实测回填成员行〔数据先行、资格随回填升档——D46/D49 #2〕）+ T015.3 麦冬（第三成员——轻轨首例消费者，2026-10-24 Step 3a 实测回填成员行）+ T015.4 玉簪（第四成员——轻轨常轨第二例，2026-10-25 Step 3a 实测回填成员行）+ T015.5 葱兰（第五成员——轻轨常轨第三例，2026-10-26 Step 3a 实测回填成员行）+ T015.6 八宝（第六成员——轻轨常轨第四例·茎生体构型族内首例〔fanCount 0 + 葶广义化承体〕+ **scapeClosesAtAlt 例外行族首例**〔花序层关闭型双卡的管面保留变体——茎管 = 骨架非花器不可关，2026-10-26 Step 3a 实测回填成员行〕）+ T015.7 芒草（第七成员——轻轨常轨第五例·**禾草双层株型族内首次显式**〔fan 密丛 96 卡最密端 + 秆穗高出层——两层高差 ≥0.4m〕+ **穗轴形态语言族内首例**〔序级真比例穗面卡·第十六式候选〕+ 体量族内最大端新高〔1.2-1.8m〕+ **scapeClosesAtAlt true 标准型回标**〔hyl 例外行后回标准〕，2026-10-27 Step 3a 实测回填成员行）+ T015.8 金鸡菊（第八成员——轻轨常轨第六例·**头状花序形态语言族内首例**〔朵级真比例头状复合花卡·第十七式候选「头状双域卡」——舌轮 cos8θ 八瓣场 + 盘心点阵 + 总苞环单卡三域〕+ **细葶多头高出株型**〔fan 中端 30 卡 + 10 细葶单头高出层——高出比 ~2×〕+ 披针-匙形长柄叶 aspect 6-10〔族内叶形谱唯一空档填补〕+ **黄花色轴 herb 首例第八位** + **scapeClosesAtAlt true 标准型连续第二例**〔misc 回标后〕，2026-10-28 Step 3a 实测回填成员行）全链收官工程数值；T015.1h 建 herbFamilyHarness 时 green 字面量誊写落盘（2026-10-23——单成员起步）+ 迁移后 48 组合真实构建对账双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）。消费方 = herbFamilyHarness（T015.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub 基线（schema 1.0-shrub）同构但字段面按草本族断言面适配：管拓扑读 preset（草本无皮）/ 档间轮廓连续用比率带（体量跨成员差大）/ bandPolicy 按卡分 / 结构计数跨槽恒等账目为草本特有——schema 版本注明 1.0-herb。",
   "sources": {
     "taskRecords": {
       "iris": "tasks/015.1-iris.md 完成记录",
@@ -13,7 +13,8 @@
       "hosta": "tasks/015.4-hosta.md 完成记录",
       "zephyranthes": "tasks/015.5-zephyranthes.md 完成记录",
       "hylotelephium": "tasks/015.6-hylotelephium.md 完成记录",
-      "miscanthus": "tasks/015.7-miscanthus.md 完成记录"
+      "miscanthus": "tasks/015.7-miscanthus.md 完成记录",
+      "coreopsis": "tasks/015.8-coreopsis.md 完成记录"
     },
     "precedents": "docs/procedural-assets/precedents/herb.md",
     "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300 / Canopy ≤ 200——真比例大卡构型带，与灌木密丛卡带分立；本基线断言面只消费几何三档带）",
@@ -26,7 +27,8 @@
     "hosta",
     "zephyranthes",
     "hylotelephium",
-    "miscanthus"
+    "miscanthus",
+    "coreopsis"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和：管面 + 卡面 × 2〔fan 叶 + 茎生叶 + 苞片 + 花 器官和〕）；High 锁单上限、Mid/Low 锁区间——下限防省面观感塌方",
@@ -114,9 +116,19 @@
             "default": "band",
             "foliage": "measured-only"
           }
+        },
+        "coreopsis": {
+          "mid": {
+            "default": "band",
+            "foliage": "measured-only"
+          },
+          "low": {
+            "default": "band",
+            "foliage": "measured-only"
+          }
         }
       },
-      "note": "high 恒为硬上限（成员全卡恒检——bandPolicy 按卡分不豁免 High）；mid/low 按卡分——iris default 全带断言（Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300]）；iris foliage 70/40/20 结构性越 Mid/Low 下界 = measured-only（葶系统全链路由关闭的结构性结果非密度缺陷，见 notes.note-band-policy-iris-foliage）；hemerocallis 同构（default Mid 574 / Low 256 全带断言带内——Mid 管降档 radial 4 + 隔站 3 的萱草差分记档见几何模块头；foliage 126/70/28 同型 measured-only）；ophiopogon = **default Mid 300 结构性越下界 measured-only**（细卡构型——见 notes.note-band-policy-ophiopogon-default-mid）+ **default Low 152 ⊆ [130, 300] 全带断言带内**（管 full 站点 120 + 叶壳 32——果面壳不烘焙的判定制）+ foliage 160/80/32 同型 measured-only（第三例）；hosta = **default Mid 396 结构性越下界 measured-only**（少叶大卡构型第二型——见 notes.note-band-policy-hosta-default-mid）+ **default Low 216 ⊆ [130, 300] 全带断言带内**（叶壳 16 + 花面壳 80 + 管 120 降档）+ foliage 32/16/16 同型 measured-only（第四例）；zephyranthes = **default Mid 198 结构性越下界 measured-only**（细卡构型第三型——单花端最简器官账目，见 notes.note-band-policy-zephyranthes-default-mid）+ **default Low 176 ⊆ [130, 300] 全带断言带内**（管 full 站点 144 + 叶壳 20 + 花面壳 12——Low 管降档否决的 band 地板判定制见 notes.note-tube-zephyranthes-low-full-stations）+ foliage 50/30/20 同型 measured-only（第五例）；hylotelephium = **default Mid 568 ⊆ [400, 600] 全带断言带内**（掩码带内收口——茎生叶奇偶位掩码 24 + 花点 160 全量 + 管 200 不降：Step 1 裁定 7「Mid 掩码后 400-550 带内或贴线」的带内档，见 notes.note-band-policy-hylotelephium）+ **default Low 280 ⊆ [130, 300] 全带断言带内**（管 full 站点 200 + 茎叶柱壳 8×2 + 花点壳化 32×2）+ **foliage Low 216 ⊆ [130, 300] 带内——bandPolicy.foliage.low = band 族内首例**（管面保留型 foliage：茎管 200 恒在 ⇒ foliage 面 = 管面主导的结构性落带，见 notes.note-dual-hylotelephium-tube-kept）+ foliage Mid 248 越下界 measured-only（管面保留型 foliage 族内首例——296/248 仍越 400 下界）；miscanthus = **default Mid 440 ⊆ [400, 600] 全带断言带内**（fan 掩码 j%3<2 保 64/96 + 穗面卡 12 全量〔观穗资产花卡不掩码判例〕+ 管 300 不降——Step 2「掩码 56-64 → 424-440」上段兑现，见 notes.note-band-policy-miscanthus）+ **default Low 188 ⊆ [130, 300] 全带断言带内**（管降档 144〔band 上界地板驱动的降档必选——族内首例 Low 真降档，见 notes.note-tube-miscanthus-low-band-cap〕+ fan 壳 32 + 穗面壳全量 12）+ foliage 192/128/32 越带 measured-only（标准型管面恒 0 第七例：iris/hem/oph/hosta/zeph/hyl-foliage-mid 后——hyl foliage Low band 例外行后回标准 measured-only 谱）",
+      "note": "high 恒为硬上限（成员全卡恒检——bandPolicy 按卡分不豁免 High）；mid/low 按卡分——iris default 全带断言（Mid 454 ⊆ [400, 600] / Low 188 ⊆ [130, 300]）；iris foliage 70/40/20 结构性越 Mid/Low 下界 = measured-only（葶系统全链路由关闭的结构性结果非密度缺陷，见 notes.note-band-policy-iris-foliage）；hemerocallis 同构（default Mid 574 / Low 256 全带断言带内——Mid 管降档 radial 4 + 隔站 3 的萱草差分记档见几何模块头；foliage 126/70/28 同型 measured-only）；ophiopogon = **default Mid 300 结构性越下界 measured-only**（细卡构型——见 notes.note-band-policy-ophiopogon-default-mid）+ **default Low 152 ⊆ [130, 300] 全带断言带内**（管 full 站点 120 + 叶壳 32——果面壳不烘焙的判定制）+ foliage 160/80/32 同型 measured-only（第三例）；hosta = **default Mid 396 结构性越下界 measured-only**（少叶大卡构型第二型——见 notes.note-band-policy-hosta-default-mid）+ **default Low 216 ⊆ [130, 300] 全带断言带内**（叶壳 16 + 花面壳 80 + 管 120 降档）+ foliage 32/16/16 同型 measured-only（第四例）；zephyranthes = **default Mid 198 结构性越下界 measured-only**（细卡构型第三型——单花端最简器官账目，见 notes.note-band-policy-zephyranthes-default-mid）+ **default Low 176 ⊆ [130, 300] 全带断言带内**（管 full 站点 144 + 叶壳 20 + 花面壳 12——Low 管降档否决的 band 地板判定制见 notes.note-tube-zephyranthes-low-full-stations）+ foliage 50/30/20 同型 measured-only（第五例）；hylotelephium = **default Mid 568 ⊆ [400, 600] 全带断言带内**（掩码带内收口——茎生叶奇偶位掩码 24 + 花点 160 全量 + 管 200 不降：Step 1 裁定 7「Mid 掩码后 400-550 带内或贴线」的带内档，见 notes.note-band-policy-hylotelephium）+ **default Low 280 ⊆ [130, 300] 全带断言带内**（管 full 站点 200 + 茎叶柱壳 8×2 + 花点壳化 32×2）+ **foliage Low 216 ⊆ [130, 300] 带内——bandPolicy.foliage.low = band 族内首例**（管面保留型 foliage：茎管 200 恒在 ⇒ foliage 面 = 管面主导的结构性落带，见 notes.note-dual-hylotelephium-tube-kept）+ foliage Mid 248 越下界 measured-only（管面保留型 foliage 族内首例——296/248 仍越 400 下界）；miscanthus = **default Mid 440 ⊆ [400, 600] 全带断言带内**（fan 掩码 j%3<2 保 64/96 + 穗面卡 12 全量〔观穗资产花卡不掩码判例〕+ 管 300 不降——Step 2「掩码 56-64 → 424-440」上段兑现，见 notes.note-band-policy-miscanthus）+ **default Low 188 ⊆ [130, 300] 全带断言带内**（管降档 144〔band 上界地板驱动的降档必选——族内首例 Low 真降档，见 notes.note-tube-miscanthus-low-band-cap〕+ fan 壳 32 + 穗面壳全量 12）+ foliage 192/128/32 越带 measured-only（标准型管面恒 0 第七例：iris/hem/oph/hosta/zeph/hyl-foliage-mid 后——hyl foliage Low band 例外行后回标准 measured-only 谱）；coreopsis = **default Mid 430 带内收口 + Low 200 带内**（Mid fan 掩码 ordinal%6<5 保 25/30——**掩码带内判定记档**：全量 440 亦 ⊂ 带内下段〔Step 2「下段直配」候选〕，取温和掩码 = 族 Mid 几何降质惯例〔存活卡 ⊂ High〕+ 带中段稳健余量；花卡 20 全量〔观花判例〕+ 茎生叶 40 全量 + 管 320 不降 ⇒ 430；Low = 管降档 160〔见 notes.note-tube-coreopsis-low-band-cap〕+ fan 壳 5×2×2 = 20 + 金黄花面壳全量 20 ⇒ 200）+ foliage 60/50/20 越带 measured-only 第八例（标准型连续第二例），见 notes.note-band-policy-coreopsis",
       "source": "docs/procedural-assets/lod-spec.md §5.2 草本行 + T015.1 主代理锁定轮（2026-10-22——§5.3 候选带流程探针实测锁定回写）"
     },
     "source": "docs/procedural-assets/lod-spec.md §5.2 草本行（High ≤ 2000 / Mid 400–600 / Low 130–300——草本大卡真比例构型带：卡少面少 vs 灌木密丛卡多数量，nandina 少大卡构型同型先例承重）"
@@ -277,6 +289,28 @@
         },
         "metaTriangleCount": 504,
         "metaEqualsSlot0HighDefault": true
+      },
+      "coreopsis": {
+        "totals": {
+          "0/default": [440, 430, 200],
+          "0/foliage": [60, 50, 20],
+          "1/default": [440, 430, 200],
+          "1/foliage": [60, 50, 20],
+          "2/default": [440, 430, 200],
+          "2/foliage": [60, 50, 20],
+          "3/default": [440, 430, 200],
+          "3/foliage": [60, 50, 20],
+          "4/default": [440, 430, 200],
+          "4/foliage": [60, 50, 20],
+          "5/default": [440, 430, 200],
+          "5/foliage": [60, 50, 20],
+          "6/default": [440, 430, 200],
+          "6/foliage": [60, 50, 20],
+          "7/default": [440, 430, 200],
+          "7/foliage": [60, 50, 20]
+        },
+        "metaTriangleCount": 440,
+        "metaEqualsSlot0HighDefault": true
       }
     },
     "source": "irisLod 48 组合横扫全组合同值锁（结构计数跨槽恒等 ⇒ default 全键 [502, 454, 188] / foliage 全键 [70, 40, 20]）+ green 字面量逐位一致（双法收口）；hemerocallis 同法（[1470, 574, 256] / [126, 70, 28]）；ophiopogon 同法（T015.3 Step 3a 探针 2026-10-24：[400, 300, 152] / [160, 80, 32]——default Mid 300 结构性越下界见 bandPolicy notes；Low 152 = 管 full 站点 120 + 叶壳 8×2×2 = 32，果面壳不烘焙〔亚像素判定制〕）；hosta 同法（T015.4 Step 3a 探针 2026-10-25：[462, 396, 216] / [32, 16, 16]——High = 卡面 106×2〔fan 16 + 茎生叶 10 + 外苞 40 + 花 40〕+ 管 5×50 = 250；Mid = 掩码 33 卡×2 + 花 40 全量×2 + 管 250 不降 = 396 结构性越下界；Low = 叶壳 4×2×2 + 花面壳 40×2 + 管降档 radial 4×隔站 2 = 120）；zephyranthes 同法（T015.5 Step 3a 探针 2026-10-26：[218, 198, 176] / [50, 30, 20]——High = 卡面 37×2〔fan 25 + 总苞 6 + 花 6〕+ 管 6×24 = 144〔单花端最简器官账目：vs Step 1 预估 300-500 下沿下探——oph 下探同型记档〕；Mid = fan 15 掩码 + 总苞 6 全量 + 花 6 全量 ×2 + 管 144 不降 = 198 结构性越下界；Low = 叶壳 5×2×2 = 20 + 花面壳 6×2 = 12 + 管 full 站点 144——褐红总苞不烘焙〔蕾鞘归葶区近读〕）；hylotelephium 同法（T015.6 Step 3a 探针 2026-10-26：[616, 568, 280] / [296, 248, 216]——High = 卡面 208×2〔茎生叶 48 + 花点 4×40 = 160〕+ 管 4×50 = 200〔**族内结构性上限谱新高**：218〔zeph〕< 462〔hosta〕< 616——茎生体体量主体层 + 密簇序双大账目〕；Mid = 茎生叶奇偶位掩码 24 + 花点 160 全量〔花卡不掩码〕×2 + 管 200 不降 = **568 ⊂ [400, 600] 带内**〔掩码带内收口〕；Low = 管 full 站点 200 + 茎叶柱壳 4×2×2 = 16 + 花点壳化 k%5<1 = 32×2 = 64〔真实花点位姿子集——单壳卡水平面侧视归零的差分否决〕；foliage = 花序层关闭 + 茎管/茎生叶保留〔管面两卡恒 200 例外项〕⇒ 296/248/216——**foliage Low 216 ⊆ [130, 300] 族内 foliage 首次落带**）；miscanthus 同法（T015.7 Step 3a 探针 2026-10-27：[504, 440, 188] / [192, 128, 32]——High = 卡面 102×2〔fan 96 + 穗面卡 6〕+ 管 6×50 = 300〔**Step 1 预估 450-510 带内上段逐位对齐**——管面主导构型 hem 后第二例端〕；Mid = fan 掩码 j%3<2 保 64×2 + 穗面卡 12 全量〔观穗资产花卡不掩码判例〕+ 管 300 不降 = **440 ⊂ [400, 600] 带内**〔Step 2「掩码 56-64 → 424-440」上段兑现——j%2<1 半掩 48 ⇒ 408 贴下界余量仅 8 的稳健带中段档〕；Low = 管降档 radial 4×隔站 2 = 144〔**band 上界地板驱动的降档必选**——full 300 + 壳 44 = 344 越上界 300〕+ fan 壳 8×2×2 = 32 + 穗面壳全量 12〔序级银白色块壳——真实穗面卡位姿零重派生〕；foliage = 标准型管面恒 0 ⇒ fan only 192/128/32）"
@@ -304,10 +338,13 @@
       },
       "miscanthus": {
         "rngConstantAcrossCombos": 584
+      },
+      "coreopsis": {
+        "rngConstantAcrossCombos": 397
       }
     },
     "newMemberRule": "第二成员起（015.2 起）rng 全组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面——组合数不限于六，跨槽 × 跨卡 × 跨档全恒等）",
-    "source": "irisStructure 六组合锁 393 + irisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6] = 393）三承证，见 notes.note-rng-393；hemerocallis 同法（818——六组合锁 + 48 组合横扫 + 派生算术三承证，见 notes.note-rng-818）；ophiopogon 同法（581——见 notes.note-rng-581）；hosta 同法（449——见 notes.note-rng-449）；zephyranthes 同法（214——见 notes.note-rng-214）；hylotelephium 同法（334——见 notes.note-rng-334）；miscanthus 同法（584——见 notes.note-rng-584）"
+    "source": "irisStructure 六组合锁 393 + irisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount×3 + fanCount×fanLeafCount×5 + 葶×[1 + 2×segs + branch×(3 + 2×segs + 6) + cauline×6 + 主苞×6] = 393）三承证，见 notes.note-rng-393；hemerocallis 同法（818——六组合锁 + 48 组合横扫 + 派生算术三承证，见 notes.note-rng-818）；ophiopogon 同法（581——见 notes.note-rng-581）；hosta 同法（449——见 notes.note-rng-449）；zephyranthes 同法（214——见 notes.note-rng-214）；hylotelephium 同法（334——见 notes.note-rng-334）；miscanthus 同法（584——见 notes.note-rng-584）；coreopsis 同法（397——见 notes.note-rng-397）"
   },
   "tubeTopology": {
     "constraint": "管拓扑三档快照（葶系统发射计划派生账）**读 preset**（vs shrub bark 不读 preset——草本 herb 差异：foliage 葶系统全链路由关闭 ⇒ 管面恒 0；跨卡恒等不成立，恒等面 = default High 跨槽恒等〔radial/segs 结构计数类〕；管组空 count 0 组仍在 D15）。**例外行（T015.6 hylotelephium——scapeClosesAtAlt: false 族首例骨架型成员）**：花序层关闭型双卡的管面保留变体——茎管 = 茎生体骨架非花器不可关 ⇒ **foliage 管面恒 200 ≠ 0**（管组两卡同在非人口差；花点卡/序面层 foliage 恒 0 归资产测试侧自锁——hylotelephiumStructure 双卡差分账目 it）",
@@ -395,9 +432,21 @@
           "mid": 0,
           "low": 0
         }
+      },
+      "coreopsis": {
+        "default": {
+          "high": 320,
+          "mid": 320,
+          "low": 160
+        },
+        "foliage": {
+          "high": 0,
+          "mid": 0,
+          "low": 0
+        }
       }
     },
-    "source": "irisStructure 管面 360（9 管 × radial 5 × segs 4 × 2）+ irisLod 管拓扑派生账 360 → 360 → 144（Mid 不降近景圆度下限档 / Low radial 4 + 隔站抽稀 2）+ foliage 恒 0（管组空 count 0 组仍在——D15）；hemerocallis 同法（24 管 × radial 5 × segs 5 × 2 = 1200 → Mid 降档 radial 4 + 隔站 3 → 16/管 = 384〔萱草差分记档：24 管体 1200 管面主导的草本 Mid 带预算现实——vs iris Mid 不降的 9 管奢侈〕→ Low 葶管 only radial 4 + 隔站 2 → 24/管 × 6 = 144〔侧枝管 18 支不发射——短枝 Low 视距亚像素〕）；ophiopogon = **三档恒 120**（5 管 × radial 4 × segs 3 × 2 = 24/管——族内最简管拓扑三档零降档：Mid 不降〔iris 同判〕+ Low 全站点〔vs iris/hem 隔站抽稀的麦冬差分：5 短管抽稀仅省 40 tri 却破最简拓扑剪影连续——族先例省面 64-400+ tri 的量级比不成立〕；branchCount 0 无侧枝管）；hosta = **250 → 250 → 120**（5 管 × radial 5 × segs 5 × 2 = 50/管——高葶近景圆度档：Mid 不降〔iris/oph 同判——5 管非主导且 Mid 396 贴 400 下界〕+ Low 降档 radial 4 + 隔站 2 → 24/管 × 5 = 120〔**vs oph Low 全站点的玉簪差分**：5 高葶 250 管面占 High 462 的 54% 主导——降管省 130 tri 成量级比 + radial 4 圆度下限保高葶竖线剪影〕；branchCount 0 无侧枝管）；zephyranthes = **三档恒 144**（6 管 × radial 4 × segs 3 × 2 = 24/管——族内最细管径 Ø 0.8-1.7mm 的最简管拓扑三档零降档：Mid 不降〔iris 同判——Mid 198 已越下界降管无预算对价〕+ Low full 站点〔**band 地板判定制**：隔站抽稀 96 ⇒ Low 128 < 族带下界 130 band 违约 + 最简拓扑剪影连续双否决——oph 全站点同判第二例，见 notes.note-tube-zephyranthes-low-full-stations〕；branchCount 0 无侧枝管）；hylotelephium = **双卡 × 三档六组合恒 200**（4 茎 × radial 5 × segs 5 × 2 = 50/管——hosta 同拓扑粗茎档 Ø 6-14mm cm 级：**scapeClosesAtAlt 例外行族首例**——茎管 = 茎生体骨架非花器不可关 ⇒ foliage 管面恒 200 ≠ 0，vs iris—zeph 五成员 foliage 恒 0 的例外语义，见 notes.note-dual-hylotelephium-tube-kept；三档零降档：Mid 不降〔Mid 568 ⊂ [400, 600] 带内——降管无预算对价〕+ Low full 站点〔band 地板判定制：降档 96 省 104 tri 但茎管骨架剪影〔4 粗茎竖线 = 远读身份轴〕省面不成立——zeph 同判第三例〕；branchCount 0 无侧枝管）；miscanthus = **300 → 300 → 144**（6 秆 × radial 5 × segs 5 × 2 = 50/秆——**band 上界地板驱动的降档族内首例**：Mid 不降〔Mid 440 ⊂ [400, 600] 带内——降管无预算对价〕+ Low **真降档** radial 4 × 隔站 2（6 站 → 4 站 = 3 段 ⇒ 24/秆 × 6 = 144）——**vs zeph/oph/hyl band 下界地板的 full 保位反向判定制**：full 管 300 + 叶壳 32 + 穗面壳 12 = 344 **越 Low 上界 300 band 违约 ⇒ 降档必选**；radial 4 = 族圆度下限〔zeph/oph/hosta Low 同档——6 粗秆竖线剪影连续〕× 隔站 2 = 1.1-1.8m 近铅垂粗秆远距观感段数下限，见 notes.note-tube-miscanthus-low-band-cap；branchCount 0 无侧枝管；foliage 管面恒 0〔scapeClosesAtAlt true 标准型——hyl 例外行后回标准〕）"
+    "source": "irisStructure 管面 360（9 管 × radial 5 × segs 4 × 2）+ irisLod 管拓扑派生账 360 → 360 → 144（Mid 不降近景圆度下限档 / Low radial 4 + 隔站抽稀 2）+ foliage 恒 0（管组空 count 0 组仍在——D15）；hemerocallis 同法（24 管 × radial 5 × segs 5 × 2 = 1200 → Mid 降档 radial 4 + 隔站 3 → 16/管 = 384〔萱草差分记档：24 管体 1200 管面主导的草本 Mid 带预算现实——vs iris Mid 不降的 9 管奢侈〕→ Low 葶管 only radial 4 + 隔站 2 → 24/管 × 6 = 144〔侧枝管 18 支不发射——短枝 Low 视距亚像素〕）；ophiopogon = **三档恒 120**（5 管 × radial 4 × segs 3 × 2 = 24/管——族内最简管拓扑三档零降档：Mid 不降〔iris 同判〕+ Low 全站点〔vs iris/hem 隔站抽稀的麦冬差分：5 短管抽稀仅省 40 tri 却破最简拓扑剪影连续——族先例省面 64-400+ tri 的量级比不成立〕；branchCount 0 无侧枝管）；hosta = **250 → 250 → 120**（5 管 × radial 5 × segs 5 × 2 = 50/管——高葶近景圆度档：Mid 不降〔iris/oph 同判——5 管非主导且 Mid 396 贴 400 下界〕+ Low 降档 radial 4 + 隔站 2 → 24/管 × 5 = 120〔**vs oph Low 全站点的玉簪差分**：5 高葶 250 管面占 High 462 的 54% 主导——降管省 130 tri 成量级比 + radial 4 圆度下限保高葶竖线剪影〕；branchCount 0 无侧枝管）；zephyranthes = **三档恒 144**（6 管 × radial 4 × segs 3 × 2 = 24/管——族内最细管径 Ø 0.8-1.7mm 的最简管拓扑三档零降档：Mid 不降〔iris 同判——Mid 198 已越下界降管无预算对价〕+ Low full 站点〔**band 地板判定制**：隔站抽稀 96 ⇒ Low 128 < 族带下界 130 band 违约 + 最简拓扑剪影连续双否决——oph 全站点同判第二例，见 notes.note-tube-zephyranthes-low-full-stations〕；branchCount 0 无侧枝管）；hylotelephium = **双卡 × 三档六组合恒 200**（4 茎 × radial 5 × segs 5 × 2 = 50/管——hosta 同拓扑粗茎档 Ø 6-14mm cm 级：**scapeClosesAtAlt 例外行族首例**——茎管 = 茎生体骨架非花器不可关 ⇒ foliage 管面恒 200 ≠ 0，vs iris—zeph 五成员 foliage 恒 0 的例外语义，见 notes.note-dual-hylotelephium-tube-kept；三档零降档：Mid 不降〔Mid 568 ⊂ [400, 600] 带内——降管无预算对价〕+ Low full 站点〔band 地板判定制：降档 96 省 104 tri 但茎管骨架剪影〔4 粗茎竖线 = 远读身份轴〕省面不成立——zeph 同判第三例〕；branchCount 0 无侧枝管）；miscanthus = **300 → 300 → 144**（6 秆 × radial 5 × segs 5 × 2 = 50/秆——**band 上界地板驱动的降档族内首例**：Mid 不降〔Mid 440 ⊂ [400, 600] 带内——降管无预算对价〕+ Low **真降档** radial 4 × 隔站 2（6 站 → 4 站 = 3 段 ⇒ 24/秆 × 6 = 144）——**vs zeph/oph/hyl band 下界地板的 full 保位反向判定制**：full 管 300 + 叶壳 32 + 穗面壳 12 = 344 **越 Low 上界 300 band 违约 ⇒ 降档必选**；radial 4 = 族圆度下限〔zeph/oph/hosta Low 同档——6 粗秆竖线剪影连续〕× 隔站 2 = 1.1-1.8m 近铅垂粗秆远距观感段数下限，见 notes.note-tube-miscanthus-low-band-cap；branchCount 0 无侧枝管；foliage 管面恒 0〔scapeClosesAtAlt true 标准型——hyl 例外行后回标准〕）；coreopsisLod 管拓扑派生账 320 → 320 → 160（Mid 不降〔430 带内降管无对价〕/ Low 隔站 2 = 16 面/管 × 10——band 上界地板驱动同型第二例〔full 320 + 壳 40 = 360 越上界 300；radial 4 原值已族圆度下限 ⇒ 隔站为唯一降档杠杆，见 notes.note-tube-coreopsis-low-band-cap〕+ foliage 恒 0〔标准型连续第二例〕）"
   },
   "whBand": {
     "unit": "High 档涌现 w/h（8 槽 × 双卡合读）",
@@ -458,6 +507,14 @@
         ],
         "kind": "recorded-band",
         "exception": "note-wh-miscanthus-recorded-band"
+      },
+      "coreopsis": {
+        "band": [
+          0.49,
+          2.52
+        ],
+        "kind": "recorded-band",
+        "exception": "note-wh-coreopsis-recorded-band"
       }
     },
     "rule": "族带成员（kind=family-band）实测 ⊆ 族带；记档带成员（kind=recorded-band）实测 ⊆ 各自记档带（涌现记档带——越族带边沿例外结构化于基线 notes，whBand.members.exception 索引）；新成员从族带起步（无例外记档超族带即红，冠形轴设计位超出须槽级记档归族门）",
@@ -563,6 +620,20 @@
           1.0,
           1.33
         ]
+      },
+      "coreopsis": {
+        "mid": [
+          0.84,
+          1.0
+        ],
+        "lowH": [
+          1.01,
+          1.51
+        ],
+        "lowW": [
+          1.03,
+          1.39
+        ]
       }
     },
     "familyEnvelope": {
@@ -572,15 +643,15 @@
       ],
       "lowH": [
         0.95,
-        1.33
+        1.51
       ],
       "lowW": [
         0.98,
         1.6
       ]
     },
-    "rule": "成员行 = 各自实测带外沿值（第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub 先例更新——T015.2 已执行：mid [0.80, 1.01] / lowH [1.00, 1.13] / lowW [0.98, 1.60]；T015.3 复核：ophiopogon 三带均 ⊂ 既有包络——mid [0.83, 1.001] ⊆ [0.80, 1.01] / lowH [1.05, 1.11] ⊆ [1.00, 1.13] / lowW [1.10, 1.22] ⊆ [0.98, 1.60]——包络零改动；T015.4 复核：hosta mid 下沿 0.677 / lowH 双向外扩 [0.960, 1.170]——**机械包络更新** mid [0.80, 1.01] → [0.66, 1.01]（下界下移）+ lowH [1.00, 1.13] → [0.95, 1.20]（双向外扩）+ lowW [0.98, 1.60] 零改动〔hosta [0.99, 1.52] ⊂ 既有〕——少叶构型〔16 叶丛〕Mid 掩码削极值卡的宽缩结构性 + 花面壳全量顶位保全的高比外扩，见 notes.note-span-hosta-envelope〕；T015.5 复核：zephyranthes 三带均 ⊂ 既有包络——mid [0.942, 1.000] ⊆ [0.66, 1.01] / lowH [1.038, 1.091] ⊆ [0.95, 1.20] / lowW [1.000, 1.255] ⊆ [0.98, 1.60]——包络零改动（管三档恒 + 花面壳全量顶位的档间轮廓高连续）；**T015.6 复核：hylotelephium 三带均 ⊂ 既有包络零改动**——mid [0.880, 1.000] ⊆ [0.66, 1.01]（茎生叶掩码 24/48 的十字两侧交替代表保位 + 花点 160 全量）/ lowH [0.996, 1.000] ⊆ [0.95, 1.20]（管 full 站点同高 + 花点壳化 = 真实顶位子集——档间 Y 轮廓近逐位连续）/ lowW [1.037, 1.197] ⊆ [0.98, 1.60]（茎叶柱壳 hx×1.4 宽幅 + 正交位径向外沿吞并——族 hx 基壳惯例茎位版）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）；**T015.7 复核：miscanthus 双卡分置带——mid [0.816, 1.000] ⊆ [0.66, 1.01]（default [0.923, 1.000] + foliage 掩码带低沿 0.816）/ lowH **familyEnvelope 机械包络更新 [0.95, 1.20] → [0.95, 1.33]（上界外扩）**——default [1.010, 1.020] ⊂ 既有 + **foliage [1.088, 1.312] 越上界**：弓垂喷泉 fan 的 3D 包络半径（壳卡半幅基）≫ 叶尖高度〔垂端 tip 水平外伸 ⇒ 半径含横分量，壳顶 = 0.96×1.05×半径上探弧顶区〕的纯叶丛壳结构性读向〔hosta lowH 外扩先例同款机械操作，非带值裁定〕/ lowW [1.000, 1.323] ⊆ [0.98, 1.60]（fan 壳 hx×1.4 宽幅 + 正交位径向外沿吞并——族 hx 基壳惯例；foliage [1.129, 1.323] 高沿）**；既有六成员行不动（各自的成员带锁不变）",
-    "source": "irisLod 档间轮廓连续相对带锁定值（MID_SPAN [0.80, 1.001] / LOW_H [1.0, 1.11] / LOW_W [0.98, 1.55]——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] / low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523] 的外沿留余量锁：Mid 奇偶位掩码可削极值卡不涨出 High；Low 壳卡吞并代表域 ± 外探属设计带）；hemerocallis Step 3a 探针 2026-10-23（mid xz ⊆ [0.985, 1.000] / y ⊆ [0.949, 1.0001]——花卡 42/135 高占比的掩码存活率高；low h ⊆ [1.016, 1.116]——壳卡吞并 + 花面壳全量顶位保全；w ⊆ [1.034, 1.565]——正交位体量壳宽侧）外沿留余量锁；ophiopogon Step 3a 探针 2026-10-24（mid xz ⊆ [0.837, 0.952] / y ⊆ [0.977, 1.0001]——fan 40/80 掩码削极值卡；low h ⊆ [1.052, 1.104]——壳卡半幅吞并叶长；w ⊆ [1.105, 1.216]——**hx 基壳宽幅**〔fan 真实水平外沿 × 1.15-1.4 + 正交位径向外沿吞并——麦冬差分：固定比例壳在窄丛槽涨出 2.19 的探针修正〕）外沿留余量锁；hosta Step 3a 探针 2026-10-25（mid xz ⊆ [0.677, 1.000] / y ⊆ [0.835, 1.000]——**16 叶少叶丛 Mid 掩码的结构性宽缩**〔存活 j=0/2 代表域——分位窄带 splay 的保位结果〕；low h ⊆ [0.960, 1.170]——壳卡吞并 + 花面壳全量顶位保全〔default 0.960 = 花壳位姿低位端〕；w ⊆ [1.011, 1.506]——螺旋莲座 hx 基双位壳宽幅吞并）外沿留余量锁；zephyranthes Step 3a 探针 2026-10-26（mid xz ∥ y ⊆ [0.942, 1.000]——管三档恒 + 花卡 6 全量 + 掩码仅削 fan 极值卡；low h ⊆ [1.038, 1.091]——壳卡半幅吞并叶长 + 花面壳全量顶位；w ⊆ [1.000, 1.255]——hx 基壳宽幅〔fan 真实水平外沿 × 1.4 + 正交位径向外沿吞并，oph 差分④同判〕）外沿留余量锁；hylotelephium Step 3a 探针 2026-10-26（mid xz ⊆ [0.880, 1.000] ∥ y = 1.000——茎生叶奇偶位掩码 24/48〔十字两侧交替代表保位〕+ 花点 160 全量 + 管三档恒；low h ⊆ [0.996, 1.000]——管 full 站点同高 + 花点壳化真实顶位子集〔档间 Y 轮廓近逐位连续〕；w ⊆ [1.037, 1.197]——茎叶柱壳 hx×1.4 宽幅 + 正交位径向外沿吞并〔族 hx 基壳惯例茎位版〕）外沿留余量锁；miscanthus Step 3a 探针 2026-10-27（**双卡分置**：default mid ⊆ [0.923, 1.000] / lowH ⊆ [1.010, 1.020]〔管降档保末站同高 + 穗面壳全量顶位〕/ lowW ⊆ [1.000, 1.176]；foliage mid ⊆ [0.816, 1.000]〔掩码削极值叶〕/ lowH ⊆ [1.088, 1.312]〔弓垂喷泉 fan 3D 半径壳顶上探弧顶区——envelope lowH 机械外扩根据〕/ lowW ⊆ [1.129, 1.323]〔纯叶丛 hx 基壳宽侧〕）外沿留余量锁"
+    "rule": "成员行 = 各自实测带外沿值（第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub 先例更新——T015.2 已执行：mid [0.80, 1.01] / lowH [1.00, 1.13] / lowW [0.98, 1.60]；T015.3 复核：ophiopogon 三带均 ⊂ 既有包络——mid [0.83, 1.001] ⊆ [0.80, 1.01] / lowH [1.05, 1.11] ⊆ [1.00, 1.13] / lowW [1.10, 1.22] ⊆ [0.98, 1.60]——包络零改动；T015.4 复核：hosta mid 下沿 0.677 / lowH 双向外扩 [0.960, 1.170]——**机械包络更新** mid [0.80, 1.01] → [0.66, 1.01]（下界下移）+ lowH [1.00, 1.13] → [0.95, 1.20]（双向外扩）+ lowW [0.98, 1.60] 零改动〔hosta [0.99, 1.52] ⊂ 既有〕——少叶构型〔16 叶丛〕Mid 掩码削极值卡的宽缩结构性 + 花面壳全量顶位保全的高比外扩，见 notes.note-span-hosta-envelope〕；T015.5 复核：zephyranthes 三带均 ⊂ 既有包络——mid [0.942, 1.000] ⊆ [0.66, 1.01] / lowH [1.038, 1.091] ⊆ [0.95, 1.20] / lowW [1.000, 1.255] ⊆ [0.98, 1.60]——包络零改动（管三档恒 + 花面壳全量顶位的档间轮廓高连续）；**T015.6 复核：hylotelephium 三带均 ⊂ 既有包络零改动**——mid [0.880, 1.000] ⊆ [0.66, 1.01]（茎生叶掩码 24/48 的十字两侧交替代表保位 + 花点 160 全量）/ lowH [0.996, 1.000] ⊆ [0.95, 1.20]（管 full 站点同高 + 花点壳化 = 真实顶位子集——档间 Y 轮廓近逐位连续）/ lowW [1.037, 1.197] ⊆ [0.98, 1.60]（茎叶柱壳 hx×1.4 宽幅 + 正交位径向外沿吞并——族 hx 基壳惯例茎位版）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）；**T015.7 复核：miscanthus 双卡分置带——mid [0.816, 1.000] ⊆ [0.66, 1.01]（default [0.923, 1.000] + foliage 掩码带低沿 0.816）/ lowH **familyEnvelope 机械包络更新 [0.95, 1.20] → [0.95, 1.33]（上界外扩）**——default [1.010, 1.020] ⊂ 既有 + **foliage [1.088, 1.312] 越上界**：弓垂喷泉 fan 的 3D 包络半径（壳卡半幅基）≫ 叶尖高度〔垂端 tip 水平外伸 ⇒ 半径含横分量，壳顶 = 0.96×1.05×半径上探弧顶区〕的纯叶丛壳结构性读向〔hosta lowH 外扩先例同款机械操作，非带值裁定〕/ lowW [1.000, 1.323] ⊆ [0.98, 1.60]（fan 壳 hx×1.4 宽幅 + 正交位径向外沿吞并——族 hx 基壳惯例；foliage [1.129, 1.323] 高沿）**；**T015.8 复核 2026-10-28：coreopsis lowH [1.012, 1.501] 越上界 1.33**——开展叶丛 fan 的 3D 包络半径〔壳卡半幅基〕≫ 叶尖高度〔外展叶弦横分量 ⇒ 壳顶 = 1.46×1.05×半径上探叶弦区〕的纯叶丛壳结构性读向〔hosta/misc lowH 外扩先例同款机械操作〕⇒ familyEnvelope lowH 机械外扩 [0.95, 1.33] → [0.95, 1.51]（mid/lowW coreopsis ⊂ 既有包络零改动——mid [0.845, 1.000] / lowW [1.037, 1.384]）；既有七成员行不动（各自的成员带锁不变）",
+    "source": "irisLod 档间轮廓连续相对带锁定值（MID_SPAN [0.80, 1.001] / LOW_H [1.0, 1.11] / LOW_W [0.98, 1.55]——实测 mid h ⊆ [0.98, 1.000] / w ⊆ [0.819, 1.000] / low h ⊆ [1.031, 1.096] / w ⊆ [0.995, 1.523] 的外沿留余量锁：Mid 奇偶位掩码可削极值卡不涨出 High；Low 壳卡吞并代表域 ± 外探属设计带）；hemerocallis Step 3a 探针 2026-10-23（mid xz ⊆ [0.985, 1.000] / y ⊆ [0.949, 1.0001]——花卡 42/135 高占比的掩码存活率高；low h ⊆ [1.016, 1.116]——壳卡吞并 + 花面壳全量顶位保全；w ⊆ [1.034, 1.565]——正交位体量壳宽侧）外沿留余量锁；ophiopogon Step 3a 探针 2026-10-24（mid xz ⊆ [0.837, 0.952] / y ⊆ [0.977, 1.0001]——fan 40/80 掩码削极值卡；low h ⊆ [1.052, 1.104]——壳卡半幅吞并叶长；w ⊆ [1.105, 1.216]——**hx 基壳宽幅**〔fan 真实水平外沿 × 1.15-1.4 + 正交位径向外沿吞并——麦冬差分：固定比例壳在窄丛槽涨出 2.19 的探针修正〕）外沿留余量锁；hosta Step 3a 探针 2026-10-25（mid xz ⊆ [0.677, 1.000] / y ⊆ [0.835, 1.000]——**16 叶少叶丛 Mid 掩码的结构性宽缩**〔存活 j=0/2 代表域——分位窄带 splay 的保位结果〕；low h ⊆ [0.960, 1.170]——壳卡吞并 + 花面壳全量顶位保全〔default 0.960 = 花壳位姿低位端〕；w ⊆ [1.011, 1.506]——螺旋莲座 hx 基双位壳宽幅吞并）外沿留余量锁；zephyranthes Step 3a 探针 2026-10-26（mid xz ∥ y ⊆ [0.942, 1.000]——管三档恒 + 花卡 6 全量 + 掩码仅削 fan 极值卡；low h ⊆ [1.038, 1.091]——壳卡半幅吞并叶长 + 花面壳全量顶位；w ⊆ [1.000, 1.255]——hx 基壳宽幅〔fan 真实水平外沿 × 1.4 + 正交位径向外沿吞并，oph 差分④同判〕）外沿留余量锁；hylotelephium Step 3a 探针 2026-10-26（mid xz ⊆ [0.880, 1.000] ∥ y = 1.000——茎生叶奇偶位掩码 24/48〔十字两侧交替代表保位〕+ 花点 160 全量 + 管三档恒；low h ⊆ [0.996, 1.000]——管 full 站点同高 + 花点壳化真实顶位子集〔档间 Y 轮廓近逐位连续〕；w ⊆ [1.037, 1.197]——茎叶柱壳 hx×1.4 宽幅 + 正交位径向外沿吞并〔族 hx 基壳惯例茎位版〕）外沿留余量锁；miscanthus Step 3a 探针 2026-10-27（**双卡分置**：default mid ⊆ [0.923, 1.000] / lowH ⊆ [1.010, 1.020]〔管降档保末站同高 + 穗面壳全量顶位〕/ lowW ⊆ [1.000, 1.176]；foliage mid ⊆ [0.816, 1.000]〔掩码削极值叶〕/ lowH ⊆ [1.088, 1.312]〔弓垂喷泉 fan 3D 半径壳顶上探弧顶区——envelope lowH 机械外扩根据〕/ lowW ⊆ [1.129, 1.323]〔纯叶丛 hx 基壳宽侧〕）；coreopsis 2026-10-28（**双卡分置**：default mid ⊆ [0.877, 1.000] / lowH ⊆ [1.012, 1.021]〔管降档保末站同高 + 金黄花面壳全量顶位〕/ lowW ⊆ [1.037, 1.348]；foliage mid ⊆ [0.845, 1.000]〔掩码削极值叶——25/30 温和掩码〕/ lowH ⊆ [1.044, 1.501]〔开展叶丛 fan 3D 半径壳顶上探叶弦区——envelope lowH 机械外扩根据，见 rule T015.8 复核注〕/ lowW ⊆ [1.037, 1.384]〔纯叶丛 hx 基壳宽侧〕）外沿留余量锁"
   },
   "structuralUniformity": {
     "constraint": "结构计数跨槽恒等（HerbShapeProfile 槽间恒等纪律的账目面：结构计数类字段〔fanCount/fanLeafCount/scape 计数组/radial·segs〕跨槽恒定 ⇒ 同卡种 8 键总面三档逐位同值——伪差异禁止；面数与 rng 消费次数恒等的结构性保证）",
@@ -605,10 +676,13 @@
       },
       "miscanthus": {
         "uniformAcrossSlots": true
+      },
+      "coreopsis": {
+        "uniformAcrossSlots": true
       }
     },
     "rule": "uniformAcrossSlots=true 时 harness 断言同卡种 8 键跨槽同值；未来成员结构性破恒等（槽间差异化计数）走 false 记档 + 基线 notes 例外说明；新成员无行 = 恒等语义必测",
-    "source": "irisShapeSlots 结构计数跨槽恒等（fan 35 / 茎生叶 6 / 苞片 12 / 花 18 / 管面 360 逐槽同值）+ irisLod 48 组合全组合同值（16 键两组同值的全表实证）；hemerocallis / ophiopogon 同法（T015.3：fan 80 / 苞片 20 / 果 40 / 管面 120 逐槽同值——16 键 [400, 300, 152] / [160, 80, 32] 两组同值）；hosta 同法（T015.4：fan 16 / 茎生叶 10 / 外苞 40 / 花 40 / 管面 250 逐槽同值——16 键 [462, 396, 216] / [32, 16, 16] 两组同值）；zephyranthes 同法（T015.5：fan 25 / 总苞 6 / 花 6 / 管面 144 逐槽同值——16 键 [218, 198, 176] / [50, 30, 20] 两组同值）；hylotelephium 同法（T015.6：fan 0〔fan 组空〕/ 茎生叶 48 / 花点 160 / 管面 200 逐槽同值——16 键 [616, 568, 280] / [296, 248, 216] 两组同值）；miscanthus 同法（T015.7：fan 96 / 穗面卡 6 / 管面 300 逐槽同值——16 键 [504, 440, 188] / [192, 128, 32] 两组同值）"
+    "source": "irisShapeSlots 结构计数跨槽恒等（fan 35 / 茎生叶 6 / 苞片 12 / 花 18 / 管面 360 逐槽同值）+ irisLod 48 组合全组合同值（16 键两组同值的全表实证）；hemerocallis / ophiopogon 同法（T015.3：fan 80 / 苞片 20 / 果 40 / 管面 120 逐槽同值——16 键 [400, 300, 152] / [160, 80, 32] 两组同值）；hosta 同法（T015.4：fan 16 / 茎生叶 10 / 外苞 40 / 花 40 / 管面 250 逐槽同值——16 键 [462, 396, 216] / [32, 16, 16] 两组同值）；zephyranthes 同法（T015.5：fan 25 / 总苞 6 / 花 6 / 管面 144 逐槽同值——16 键 [218, 198, 176] / [50, 30, 20] 两组同值）；hylotelephium 同法（T015.6：fan 0〔fan 组空〕/ 茎生叶 48 / 花点 160 / 管面 200 逐槽同值——16 键 [616, 568, 280] / [296, 248, 216] 两组同值）；miscanthus 同法（T015.7：fan 96 / 穗面卡 6 / 管面 300 逐槽同值——16 键 [504, 440, 188] / [192, 128, 32] 两组同值）；coreopsis 同法（T015.8：fan 30 / 茎生叶 20 / 花卡 10 / 管面 320 逐槽同值——16 键 [440, 430, 200] / [60, 50, 20] 两组同值）"
   },
   "dualCard": {
     "constraint": "双卡几何互异守恒（D19.2 presetSplitsGeometry）：两卡 position 数组互异（分源/内容路由真实生效——同几何即伪分源）+ parity（totalEqualAtSlot0High）+ scapeClosesAtAlt（葶系统全链路由关闭型——alt 卡管面恒 0 + 花卡恒 0 的结构性声明，替代 shrub「皮面跨卡恒等」的 herb 结构性保证）",
@@ -647,9 +721,14 @@
         "altPreset": "foliage",
         "totalEqualAtSlot0High": false,
         "scapeClosesAtAlt": true
+      },
+      "coreopsis": {
+        "altPreset": "foliage",
+        "totalEqualAtSlot0High": false,
+        "scapeClosesAtAlt": true
       }
     },
-    "note": "totalEqualAtSlot0High：false = 总面互异型（iris default 502 vs foliage 70——葶系统全链路由关闭的差分，vs 灌木置换守恒型同值）；true = 器官卡 1:1 置换守恒（未来对等型成员）。scapeClosesAtAlt=true 时 harness 断言 tubeAlt === 0 && flowerCardsAlt === 0（候选足额消费 rng 后不发射——rng 恒等与系统关闭并存的结构性保证）。ophiopogon 同型第三例：default 400 vs foliage 160（卡面 140 = fan 80 + 葶系统 60〔苞 20 + 果 40〕）；harness 花卡位对麦冬 = 果卡账（fruitCards 消费方粘合传入）；hosta 同型第四例：default 462 vs foliage 32（卡面 106 = fan 16 + 葶系统 90〔茎生叶 10 + 外苞 40 + 花 40〕）——harness 花卡位 = flowerCards（观花资产）；zephyranthes 同型第五例：default 218 vs foliage 50（卡面 37 = fan 25 + 葶系统 12〔总苞 6 + 花 6〕——单花端最简葶系统账目）——harness 花卡位 = flowerCards（观花资产）；**hylotelephium 例外行族首例（scapeClosesAtAlt=false——管即骨架型）**：default 616 vs foliage 296（卡面 208 = 茎生叶 48 + 花点 160 vs foliage 卡面 48——**花序层关闭 ≠ 茎系统关闭**：茎管 = 茎生体株型本体非花器可关 ⇒ 管面两卡恒 200〔harness 管零断言不生效——例外行 false + notes 记档，Step 1 裁定 7 预授权〕；**花器官层 alt=0 断言资产测试侧自锁**〔hylotelephiumStructure：花点卡 foliage 恒 0 + 管面两卡恒 200 对账〕；Low 侧亦互异：default 管满 + 花点壳化 32 vs foliage 叶柱壳 only——花点壳的 Low 侧身份轴〔观花资产 Low 双卡互异草本第六例〕，见 notes.note-dual-hylotelephium-tube-kept）；miscanthus 同型第七例·**scapeClosesAtAlt true 标准型回标**（hyl 例外行 false 后回标准：default 504 vs foliage 192——卡面 102 = fan 96 + 穗面卡 6 vs foliage 卡面 96；管面 default 300 / foliage 恒 0〔葶系统全链路由关闭——生殖秆 = 花器承体可关，芒草 fan 密丛即株型本体〕；harness 花卡位 = plumeCards〔观穗资产〕；Low 侧亦互异：default 管降档 144 + fan 壳 32 + 穗面壳 12 vs foliage fan 壳 only 32——穗面壳的 Low 侧身份轴〔观穗资产 Low 双卡互异草本第七例〕）",
+    "note": "totalEqualAtSlot0High：false = 总面互异型（iris default 502 vs foliage 70——葶系统全链路由关闭的差分，vs 灌木置换守恒型同值）；true = 器官卡 1:1 置换守恒（未来对等型成员）。scapeClosesAtAlt=true 时 harness 断言 tubeAlt === 0 && flowerCardsAlt === 0（候选足额消费 rng 后不发射——rng 恒等与系统关闭并存的结构性保证）。ophiopogon 同型第三例：default 400 vs foliage 160（卡面 140 = fan 80 + 葶系统 60〔苞 20 + 果 40〕）；harness 花卡位对麦冬 = 果卡账（fruitCards 消费方粘合传入）；hosta 同型第四例：default 462 vs foliage 32（卡面 106 = fan 16 + 葶系统 90〔茎生叶 10 + 外苞 40 + 花 40〕）——harness 花卡位 = flowerCards（观花资产）；zephyranthes 同型第五例：default 218 vs foliage 50（卡面 37 = fan 25 + 葶系统 12〔总苞 6 + 花 6〕——单花端最简葶系统账目）——harness 花卡位 = flowerCards（观花资产）；**hylotelephium 例外行族首例（scapeClosesAtAlt=false——管即骨架型）**：default 616 vs foliage 296（卡面 208 = 茎生叶 48 + 花点 160 vs foliage 卡面 48——**花序层关闭 ≠ 茎系统关闭**：茎管 = 茎生体株型本体非花器可关 ⇒ 管面两卡恒 200〔harness 管零断言不生效——例外行 false + notes 记档，Step 1 裁定 7 预授权〕；**花器官层 alt=0 断言资产测试侧自锁**〔hylotelephiumStructure：花点卡 foliage 恒 0 + 管面两卡恒 200 对账〕；Low 侧亦互异：default 管满 + 花点壳化 32 vs foliage 叶柱壳 only——花点壳的 Low 侧身份轴〔观花资产 Low 双卡互异草本第六例〕，见 notes.note-dual-hylotelephium-tube-kept）；miscanthus 同型第七例·**scapeClosesAtAlt true 标准型回标**（hyl 例外行 false 后回标准：default 504 vs foliage 192——卡面 102 = fan 96 + 穗面卡 6 vs foliage 卡面 96；管面 default 300 / foliage 恒 0〔葶系统全链路由关闭——生殖秆 = 花器承体可关，芒草 fan 密丛即株型本体〕；harness 花卡位 = plumeCards〔观穗资产〕；Low 侧亦互异：default 管降档 144 + fan 壳 32 + 穗面壳 12 vs foliage fan 壳 only 32——穗面壳的 Low 侧身份轴〔观穗资产 Low 双卡互异草本第七例〕）；coreopsis = 总面互异型第八例·**标准型连续第二例**（default 440 vs foliage 60〔葶系统全链路由关闭——花茎 = 花器承体可关，金鸡菊 fan 基生叶丛即株型本体〕；harness 花卡位 = headCards〔观花资产〕；Low 侧亦互异：default 管降档 160 + fan 壳 20 + 金黄花面壳 20 vs foliage fan 壳 only 20——金黄花面壳的 Low 侧身份轴〔观花资产 Low 双卡互异草本第八例〕）",
     "source": "irisStructure 双卡差分账目（default 卡面 71 = foliage 35 + 葶系统卡面 36 / foliage 管组空 count 0 组仍在 / 双卡 fan 叶卡 XZ 逐位相等——fan 场不读 preset）+ irisShapeSlots 双卡互异逐槽；hemerocallis / ophiopogon 同法（T015.3：双卡 fan 叶卡 80 恒全同值 + foliage 管组空 count 0 组仍在 + Low 侧亦互异〔default 葶管 120 人口差〕）；hosta 同法（T015.4：双卡 fan 叶卡 16 恒全同值 + foliage 管组空 count 0 组仍在 + Low 侧亦互异〔default 葶管 120 + 花面壳 80 vs 叶壳 only 16——管组人口差的 Low 侧身份轴〕）"
   },
   "presets": {
@@ -681,10 +760,14 @@
       "miscanthus": [
         "default",
         "foliage"
+      ],
+      "coreopsis": [
+        "default",
+        "foliage"
       ]
     },
-    "note": "D44 族门承接（非空 + default 居首）；iris 双卡（卡序惯例跨族第七例——无 autumn/winter〔常绿宿存〕/变体卡，白花 f. alba 承载机制否决记档归族门变体线）；ophiopogon = **观果资产卡序变体**（default 盛果钴蓝密丛身份卡〔散布链恒 default 即盛果〕+ foliage 纯叶常绿毯〔全年有效——vs 萱草冬枯〕；无 autumn/winter〔常绿 + 果身份资产键控无先例〕/无变体卡〔'Nana'/彩叶/山麦冬属域外归族门〕）；hosta = **观花资产白花卡序**（default 夜开盛花白花高出层身份卡〔散布链恒 default 即盛花——herb 白花首例〕+ foliage 纯叶亮绿宽叶丛〔**落叶宿根非全年有效**——冬季枯相 Constraints 记档，vs 鸢尾/麦冬常绿；萱草同判第二例〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔品种系谱数千 cultivars + 近缘种紫萼组域外归族门——iris f. alba 判例链第五例〕）；zephyranthes = **观花资产白花卡序第二例**（default 盛花白花葶点阵身份卡〔散布链恒 default 即盛花〕+ foliage 纯叶亮绿丝丛毯〔**半常绿——foliage 卡全年有效**：Zones 7-10 暖地带常绿〔Semi-evergreen [8]〕，vs hosta 落叶非全年；冷地起球域外记档〕；无 autumn/winter〔半常绿 + 花身份资产键控无先例〕/无变体卡〔韭莲粉花端 + 属内品种系谱粉/黄/重瓣域域外归族门——iris f. alba 判例链第六例〕）；hylotelephium = **观花资产冷粉花卡序族内首例·第六成员**（default 盛花·冷粉平顶密簇序冠身份卡〔散布链恒 default 即盛花——粉花轴 herb 首例〕+ foliage 纯茎叶·蓝绿密叶茎生丛〔**落叶宿根非全年有效**——冬季枯相 Constraints 记档，hosta/hem 同判第三例；**花序层关闭型例外行**：茎管保留——管即骨架〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔'Autumn Joy'/'Herbstfreude' 等两系 17 品种谱 + 近缘长药八宝/欧洲八宝域外归族门变体线——iris f. alba 判例链第七例，「八宝景天/景天」混称域防混入〕）；miscanthus = **观穗资产银白穗冠卡序·第七成员**（default 盛穗·转色中期混生谱身份卡〔散布链恒 default 即盛穗——银白穗冠谱位 herb 首例：穗双色人口门 0.35 粉紫新穗端 + 0.65 银白成熟端 posHash〕+ foliage 纯叶弓垂喷泉密丛〔**落叶宿根非全年有效**——冬态保留 Constraints 记档，hem/hosta/hyl 同判第四例；scapeClosesAtAlt true 标准型——hyl 例外行后回标准〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔'Gracillimus'/'Morning Light'/'Zebrinus'/'Silberfeder' 品种谱域外归族门——iris f. alba 判例链第八例，「芒草/芭茅」混称域防混入〕）；注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts，本表为 harness 侧族级断言期望值",
-      "source": "asset_herb_iris meta presets 声明（恰 [default, foliage]）；asset_herb_ophiopogon meta presets 声明（恰 [default, foliage]——T015.3 Step 3a）；asset_herb_hosta meta presets 声明（恰 [default, foliage]——T015.4 Step 3a）；asset_herb_zephyranthes meta presets 声明（恰 [default, foliage]——T015.5 Step 3a）；asset_herb_hylotelephium meta presets 声明（恰 [default, foliage]——T015.6 Step 3a）；asset_herb_miscanthus meta presets 声明（恰 [default, foliage]——T015.7 Step 3a）"
+    "note": "D44 族门承接（非空 + default 居首）；iris 双卡（卡序惯例跨族第七例——无 autumn/winter〔常绿宿存〕/变体卡，白花 f. alba 承载机制否决记档归族门变体线）；ophiopogon = **观果资产卡序变体**（default 盛果钴蓝密丛身份卡〔散布链恒 default 即盛果〕+ foliage 纯叶常绿毯〔全年有效——vs 萱草冬枯〕；无 autumn/winter〔常绿 + 果身份资产键控无先例〕/无变体卡〔'Nana'/彩叶/山麦冬属域外归族门〕）；hosta = **观花资产白花卡序**（default 夜开盛花白花高出层身份卡〔散布链恒 default 即盛花——herb 白花首例〕+ foliage 纯叶亮绿宽叶丛〔**落叶宿根非全年有效**——冬季枯相 Constraints 记档，vs 鸢尾/麦冬常绿；萱草同判第二例〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔品种系谱数千 cultivars + 近缘种紫萼组域外归族门——iris f. alba 判例链第五例〕）；zephyranthes = **观花资产白花卡序第二例**（default 盛花白花葶点阵身份卡〔散布链恒 default 即盛花〕+ foliage 纯叶亮绿丝丛毯〔**半常绿——foliage 卡全年有效**：Zones 7-10 暖地带常绿〔Semi-evergreen [8]〕，vs hosta 落叶非全年；冷地起球域外记档〕；无 autumn/winter〔半常绿 + 花身份资产键控无先例〕/无变体卡〔韭莲粉花端 + 属内品种系谱粉/黄/重瓣域域外归族门——iris f. alba 判例链第六例〕）；hylotelephium = **观花资产冷粉花卡序族内首例·第六成员**（default 盛花·冷粉平顶密簇序冠身份卡〔散布链恒 default 即盛花——粉花轴 herb 首例〕+ foliage 纯茎叶·蓝绿密叶茎生丛〔**落叶宿根非全年有效**——冬季枯相 Constraints 记档，hosta/hem 同判第三例；**花序层关闭型例外行**：茎管保留——管即骨架〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔'Autumn Joy'/'Herbstfreude' 等两系 17 品种谱 + 近缘长药八宝/欧洲八宝域外归族门变体线——iris f. alba 判例链第七例，「八宝景天/景天」混称域防混入〕）；miscanthus = **观穗资产银白穗冠卡序·第七成员**（default 盛穗·转色中期混生谱身份卡〔散布链恒 default 即盛穗——银白穗冠谱位 herb 首例：穗双色人口门 0.35 粉紫新穗端 + 0.65 银白成熟端 posHash〕+ foliage 纯叶弓垂喷泉密丛〔**落叶宿根非全年有效**——冬态保留 Constraints 记档，hem/hosta/hyl 同判第四例；scapeClosesAtAlt true 标准型——hyl 例外行后回标准〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔'Gracillimus'/'Morning Light'/'Zebrinus'/'Silberfeder' 品种谱域外归族门——iris f. alba 判例链第八例，「芒草/芭茅」混称域防混入〕）；coreopsis = **观花资产金黄花卡序·第八成员**（default 盛花·金黄花层高出身份卡〔散布链恒 default 即盛花——**金黄花冠色键 herb 首例登账**：蕾 0.25 绿苞球 / 0.75 金黄舌轮 posHash 人口〕+ foliage 纯叶开展中绿丛〔**落叶宿根非全年有效**——冬枯相 Constraints 记档，hem/hosta/hyl/misc 同判第五例；scapeClosesAtAlt true 标准型连续第二例〕；无 autumn/winter〔落叶 + 花身份资产键控无先例〕/无变体卡〔'Sunburst'/'Sunfire' 重瓣系 + grandiflora 杂交谱 + 'Moonbeam' verticillata 系品种谱域外归族门——iris f. alba 判例链第九例，「金鸡菊」混称域防混入〕）；注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts，本表为 harness 侧族级断言期望值",
+      "source": "asset_herb_iris meta presets 声明（恰 [default, foliage]）；asset_herb_ophiopogon meta presets 声明（恰 [default, foliage]——T015.3 Step 3a）；asset_herb_hosta meta presets 声明（恰 [default, foliage]——T015.4 Step 3a）；asset_herb_zephyranthes meta presets 声明（恰 [default, foliage]——T015.5 Step 3a）；asset_herb_hylotelephium meta presets 声明（恰 [default, foliage]——T015.6 Step 3a）；asset_herb_miscanthus meta presets 声明（恰 [default, foliage]——T015.7 Step 3a）；asset_herb_coreopsis meta presets 声明（恰 [default, foliage]——T015.8 Step 3a）"
   },
   "notes": [
     {
@@ -806,6 +889,26 @@
       "id": "note-wh-miscanthus-recorded-band",
       "fact": "miscanthus w/h 记档带 [0.65, 2.30] recorded-band（foliage 卡越族带上界——弓垂喷泉叶丛更强端）",
       "detail": "合读实测 0.669-2.281 分两人口：default 0.669-0.826 **等径偏宽主锚读向** ⊂ 族带 [0.53, 1.235] 全槽不越界（双层株型：秆穗层高出 ⇒ 高径主导压 w/h 至等径偏宽带——bbox 高 = 秆顶 + 穗面卡垂直分量〔bbox/max 秆顶 ≈ 1.08-1.13〕× 丛宽 1.07-1.57m 共构；**双层高差几何真值**：min 秆顶 − max 叶尖 = 0.603-1.114m ≥ 0.4m 承重地板富余 ⊂ S2「直立秆高出叶丛 0.5m+」双问读向）；foliage 1.519-2.281 纯叶丛宽>高相（葶系统全链路由关闭 ⇒ bbox = 叶丛 only：叶丛层垂直涌现 0.27-0.46×h〔弓垂拱折减——探针回调记档：DOWN 增益 0.50 → 0.38 后自 0.23-0.41 上移至带内下段-中段，S2 叶层 0.7-1.0m 带贴齐；弧内弯曲下垂归 3b SDF〕× 丛宽 0.86-1.33m——**弓垂喷泉叶丛为真实形态**〔「上半明显拱垂、外弯……略呈喷泉状」S3 双问〕），上端 2.281 越族带上界 1.235 属纯叶丛相的拓扑性越界非形态缺陷——recorded-band 例外记档（hem 1.478 ∥ hosta 1.983 同型第三例·更强端——草本叶丛宽>高谱位续延）；观穗消费主窗恒 default 卡不受影响"
+    },
+    {
+      "id": "note-rng-397",
+      "fact": "coreopsis rng 恒等数值 397（T015.8 Step 3a 实测回填 2026-10-28——coreopsisShapeProfile 模块头算术摘要「预计 397」逐位对齐）",
+      "detail": "coreopsisStructure 六组合锁 + coreopsisShapeSlots 48 组合横扫同值 + 派生算术复算（2 全株 + fanCount 5×3 + 5×6 逐叶 5〔宽域/长宽比域/扇内方位偏移/俯仰/微尺度——第 5 draw 双职能兼 aLeafRand 宿主与柄叶配比派生源，零额外消费〕+ 葶 10×[1 葶高域 + 2×segs 4 葶管游走 + branchCount 0×(3 + 2×segs + 6) + caulineLeafCount 2×6 + 花卡 2〔花径域 1 + 舌轮相位 1〕] = 2 + 15 + 150 + 230 = 397）三承证；葶位（rank 错位 fan 绑定 + 两档 ladder + seed 依赖旋转错位）/头状花卡位（葶顶 t 1.0 直挂）/头仰角/蕾-开门/盘心点阵位全零 rng——派生式不含它们的根据；舌轮相位 = rng 第 2 draw 折入卡框旋转（消费进流但不读 preset/档位）"
+    },
+    {
+      "id": "note-tube-coreopsis-low-band-cap",
+      "fact": "coreopsis Low 管降档 band 上界地板判定制同型第二例（320 → 160——misc 先例后连续第二例；隔站为唯一降档杠杆）",
+      "detail": "full 管 320 + fan 壳 20 + 金黄花面壳 20 = **360 > Low 上界 300 band 违约**（金黄花面壳全量不可掩码〔观花资产远读身份轴——flowerGold 金黄花层 Low 剪影承载〕+ fan 壳 20 不可再省〔Low 剪影〕⇒ 降管为唯一让渡位）；降档构型 = **radial 4 profile 原值已 = 族圆度下限**（细葶档起点即下限——vs misc radial 5→4 的径向降档路径不可用）⇒ **隔站 2 为唯一降档杠杆**（segs 4 → 5 站 → 3 站 = 2 段 = 16 面/管 × 10 = 160）⇒ Low default 200 ⊂ [130, 300] 带内（headroom 100）；Mid 不降（Mid 430 ⊂ [400, 600] 带内——降管无预算对价仅损细葶圆度，iris/misc 同判）"
+    },
+    {
+      "id": "note-band-policy-coreopsis",
+      "fact": "coreopsis default Mid 430 带内收口（掩码带内判定记档）+ Low 200 带内 + foliage 60/50/20 越带 measured-only 第八例（T015.8 Step 1 裁定 6 预授权）",
+      "detail": "**default Mid 430 ⊆ [400, 600] 全带断言带内**——细葶多头账目（管面 320/440 = 73% 主导）的掩码带内收口：fan 掩码 ordinal%6<5 保 25/30（**掩码带内判定记档**：全量 440 亦 ⊂ 带内下段〔Step 2「Mid = 全量 440 下段直配」候选〕，取温和掩码 25 卡 = 族 Mid 几何降质惯例〔存活卡 ⊂ High——七先例 Mid 全掩码端；每 fan 恰去 1 叶、去位逐 fan 错开——(100i+j)%6 周期错位〕+ 带中段稳健余量〔floor 400 上 30〕；Step 2「掩码 24-28 卡 → 424-432」带内兑现 25 卡 430）+ 花卡 20 全量（观花资产花卡不掩码判例——hosta/hyl/misc 沿承）+ 茎生叶 40 全量（低着位近葶细卡）+ 管 320 不降 ⇒ 430；**default Low 200 ⊆ [130, 300] 带内**（管降档 160〔见 note-tube-coreopsis-low-band-cap〕+ fan 壳 5×2×2 = 20 + 金黄花面壳全量 20——金黄花层远读承载：真实头状花卡位姿零重派生全量，misc 穗面壳同型）；**foliage 60/50/20 越带 measured-only 第八例**（标准型管面恒 0 连续第二例 ⇒ foliage 面 = fan 卡面 only〔Mid 掩码跨卡同施 25 卡〕）"
+    },
+    {
+      "id": "note-wh-coreopsis-recorded-band",
+      "fact": "coreopsis w/h 记档带 [0.49, 2.52] recorded-band（default 窄丛槽微低族带下界 + foliage 卡越族带上界——misc/hem/hosta 同型第四例）",
+      "detail": "合读实测 0.4938-2.5100 分两人口：default 0.494-0.940 **开展丛主锚读向**（窄丛槽 1/6 [0.494/0.529] 微低族带下界 0.53——**疏密轴设计端**〔slot-1 幼丛 fanSpread 62-88 + 基盘 0.14 + fanArch 0.26 直立性略强 / slot-6 密聚 52-78 + 基盘 0.12——profile 谱位设计非形态缺陷；Step 3a 探针定档 FAN_SPREAD_TILT_GAIN 0.85→1.15 两轮抬升后主锚槽全入带〕；细葶多头高出株型：葶顶即株顶 ⇒ 高径主导压 w/h——bbox 高 = 葶顶 + 头状花卡心上抬〔bbox/max 葶顶 ≈ 1.07-1.13〕× 开展丛宽 0.21-0.60m 共构；**高出比几何真值**：min 葶顶 / max 叶尖 = 1.46-2.92 全槽〔均值 ~1.98〕⊂ S1 双问「花层 ~2× 高出」直证带）；foliage 1.108-2.510 纯叶丛宽>高相（葶系统全链路由关闭 ⇒ bbox = 叶丛 only：叶丛层垂直涌现 0.31-0.54×h〔开展映射 + 微拱折减〕× 丛宽 0.21-0.60m——**高出花茎层窄叶丛为真实形态**〔叶限株高下 1/4-1/3 ⇒ 叶层 ≪ 整株高的结构性结果〕），上端 2.510 越族带上界 1.235 属纯叶丛相的拓扑性越界非形态缺陷——recorded-band 例外记档（hem 1.478 ∥ hosta 1.983 ∥ misc 2.281 同型第四例）"
     }
   ]
 }

@@ -63,7 +63,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('64 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('65 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);
@@ -157,7 +157,7 @@ describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
     // ③各物种 Structure 测试逐行手维色值锚
     expect(
       Object.values(BROADLEAF_CANOPY_CROWN_PRESETS).reduce((n, cards) => n + Object.keys(cards).length, 0),
-    ).toBe(71); // T015.7 芒草双卡 +2（miscanthus default crownBlossom 银白穗冠键 herb 观花第六例 + 银白谱位 herb 首例 / foliage crownFoliage 中绿-灰绿带粉霜端——herb 第七键）；T015.6 八宝双卡 +2（hylotelephium default crownBlossom 冷粉花键 herb 第五例 + foliage crownFoliage——herb 第六键）；T015.5 葱兰双卡 +2（zephyranthes default crownBlossom 白花键第三例 / foliage crownFoliage——herb 第五键）；T015.4 玉簪双卡 +2（hosta default crownBlossom 白花键第二例 / foliage crownFoliage——herb 第四键）
+    ).toBe(73); // T015.8 金鸡菊双卡 +2（coreopsis default crownBlossom **金黄花冠键 herb 首例登账 + 黄花谱位 herb 首例第八位** / foliage crownFoliage 中高饱和中亮中绿端——herb 第八键）；T015.7 芒草双卡 +2（miscanthus default crownBlossom 银白穗冠键 herb 观花第六例 + 银白谱位 herb 首例 / foliage crownFoliage 中绿-灰绿带粉霜端——herb 第七键）；T015.6 八宝双卡 +2（hylotelephium default crownBlossom 冷粉花键 herb 第五例 + foliage crownFoliage——herb 第六键）；T015.5 葱兰双卡 +2（zephyranthes default crownBlossom 白花键第三例 / foliage crownFoliage——herb 第五键）；T015.4 玉簪双卡 +2（hosta default crownBlossom 白花键第二例 / foliage crownFoliage——herb 第四键）
     expect(Object.keys(BROADLEAF_CANOPY_CROWN_PRESETS.asset_tree_metasequoia ?? {}).sort()).toEqual(['autumn', 'default']); // 水杉双卡冻结（'default','autumn'——三处同源）
     // T032 阶段三判别力裁决：containment 对账的「已声明」侧改取 **meta.presets（*.asset.ts
     // 声明面）**——EXPECTED_PRESETS 物种行已自单源表派生，若沿用会与覆写表（同源）对账

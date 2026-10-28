@@ -1,0 +1,158 @@
+{
+  "frame": "1920x1080",
+  "mode": "foliage",
+  "diffMask": {
+    "materialPixels": 2739,
+    "skyExcluded": 594,
+    "bbox": {
+      "minX": 757,
+      "minY": 420,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 1.5
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "goldAxisPct": 1.6,
+  "goldAxisPx": 44,
+  "goldRayPct": 0,
+  "goldRayPx": 0,
+  "goldDiscPct": 1.6,
+  "goldDiscPx": 44,
+  "greenPct": 63.4,
+  "branchPct": 35,
+  "greenMean": {
+    "rgb": [
+      111.3,
+      169.1,
+      120.4
+    ],
+    "gMinusR": 57.8,
+    "luma": 146.3
+  },
+  "goldRayMean": null,
+  "goldDiscMean": {
+    "rgb": [
+      190.3,
+      141.4,
+      29.4
+    ],
+    "rMinusG": 48.9,
+    "gMinusB": 112.1,
+    "bMinusR": -161,
+    "luma": 143.3
+  },
+  "bandProfile": [
+    {
+      "rows": "420-479",
+      "diff": 1017,
+      "greenPct": 94,
+      "goldPct": 0,
+      "goldPx": 0,
+      "goldRayPx": 0,
+      "goldDiscPx": 0,
+      "otherPct": 6
+    },
+    {
+      "rows": "480-539",
+      "diff": 788,
+      "greenPct": 94,
+      "goldPct": 0,
+      "goldPx": 0,
+      "goldRayPx": 0,
+      "goldDiscPx": 0,
+      "otherPct": 6
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 934,
+      "greenPct": 4,
+      "goldPct": 5,
+      "goldPx": 44,
+      "goldRayPx": 0,
+      "goldDiscPx": 44,
+      "otherPct": 92
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#5c9e44",
+      "rgb": [
+        92,
+        158,
+        68
+      ],
+      "gMinusR": 66,
+      "note": "第九绿中绿均衡端"
+    },
+    "stem": {
+      "hex": "#4f8a3c",
+      "rgb": [
+        79,
+        138,
+        60
+      ],
+      "gMinusR": 59,
+      "note": "葶绿（default 单卡消费位——scapeClosesAtAlt 标准型管面 foliage 恒 0）"
+    },
+    "budGreen": {
+      "hex": "#6ebe52",
+      "rgb": [
+        110,
+        190,
+        82
+      ],
+      "gMinusR": 80,
+      "note": "蕾态绿苞球端（posHash < 0.25 人口——绿支读向端）"
+    },
+    "flowerGold": {
+      "hex": "#f5c211",
+      "rgb": [
+        245,
+        194,
+        17
+      ],
+      "rMinusG": 51,
+      "gMinusB": 177,
+      "luma": 194,
+      "note": "金黄舌片主锚（0.75 开态人口——黄窗舌片子窗主锚）"
+    },
+    "discBronze": {
+      "hex": "#a8751c",
+      "rgb": [
+        168,
+        117,
+        28
+      ],
+      "rMinusG": 51,
+      "gMinusB": 89,
+      "luma": 122,
+      "note": "盘心深金-青铜层（黄窗内深端——盘心深于舌片 S2 双问读向）"
+    },
+    "crownBlossom": {
+      "hex": "#b8b425",
+      "rgb": [
+        184,
+        180,
+        37
+      ],
+      "rMinusG": 4,
+      "gMinusB": 143,
+      "note": "金黄花层 × 中绿叶丛远距混相冠色行（r−g 4 < 25 不入黄窗——远读承载色非近帧窗内人口）"
+    },
+    "crownFoliage": {
+      "hex": "#74bb4e",
+      "rgb": [
+        116,
+        187,
+        78
+      ],
+      "gMinusR": 71
+    }
+  },
+  "bands": null
+}

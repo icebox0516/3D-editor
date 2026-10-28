@@ -1,0 +1,188 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "diffMask": {
+    "materialPixels": 4357,
+    "skyExcluded": 1123,
+    "bbox": {
+      "minX": 757,
+      "minY": 317,
+      "maxX": 1031,
+      "maxY": 1073
+    },
+    "selfBoxPct": 2.1
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "goldAxisPct": 3.9,
+  "goldAxisPx": 168,
+  "goldRayPct": 2.9,
+  "goldRayPx": 128,
+  "goldDiscPct": 0.9,
+  "goldDiscPx": 40,
+  "greenPct": 70.1,
+  "branchPct": 26.1,
+  "greenMean": {
+    "rgb": [
+      118.1,
+      171.3,
+      128.2
+    ],
+    "gMinusR": 53.3,
+    "luma": 150.5
+  },
+  "goldRayMean": {
+    "rgb": [
+      236,
+      205,
+      56.4
+    ],
+    "rMinusG": 31,
+    "gMinusB": 148.6,
+    "bMinusR": -179.6,
+    "luma": 197.3
+  },
+  "goldDiscMean": {
+    "rgb": [
+      186,
+      133.9,
+      29.6
+    ],
+    "rMinusG": 52.1,
+    "gMinusB": 104.3,
+    "bMinusR": -156.4,
+    "luma": 137.6
+  },
+  "bandProfile": [
+    {
+      "rows": "300-359",
+      "diff": 538,
+      "greenPct": 44,
+      "goldPct": 24,
+      "goldPx": 128,
+      "goldRayPx": 128,
+      "goldDiscPx": 0,
+      "otherPct": 32
+    },
+    {
+      "rows": "360-419",
+      "diff": 502,
+      "greenPct": 99,
+      "goldPct": 0,
+      "goldPx": 0,
+      "goldRayPx": 0,
+      "goldDiscPx": 0,
+      "otherPct": 1
+    },
+    {
+      "rows": "420-479",
+      "diff": 1428,
+      "greenPct": 97,
+      "goldPct": 0,
+      "goldPx": 0,
+      "goldRayPx": 0,
+      "goldDiscPx": 0,
+      "otherPct": 3
+    },
+    {
+      "rows": "480-539",
+      "diff": 954,
+      "greenPct": 94,
+      "goldPct": 0,
+      "goldPx": 0,
+      "goldRayPx": 0,
+      "goldDiscPx": 0,
+      "otherPct": 6
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 935,
+      "greenPct": 4,
+      "goldPct": 4,
+      "goldPx": 40,
+      "goldRayPx": 0,
+      "goldDiscPx": 40,
+      "otherPct": 92
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#5c9e44",
+      "rgb": [
+        92,
+        158,
+        68
+      ],
+      "gMinusR": 66,
+      "note": "第九绿中绿均衡端"
+    },
+    "stem": {
+      "hex": "#4f8a3c",
+      "rgb": [
+        79,
+        138,
+        60
+      ],
+      "gMinusR": 59,
+      "note": "葶绿（default 单卡消费位——scapeClosesAtAlt 标准型管面 foliage 恒 0）"
+    },
+    "budGreen": {
+      "hex": "#6ebe52",
+      "rgb": [
+        110,
+        190,
+        82
+      ],
+      "gMinusR": 80,
+      "note": "蕾态绿苞球端（posHash < 0.25 人口——绿支读向端）"
+    },
+    "flowerGold": {
+      "hex": "#f5c211",
+      "rgb": [
+        245,
+        194,
+        17
+      ],
+      "rMinusG": 51,
+      "gMinusB": 177,
+      "luma": 194,
+      "note": "金黄舌片主锚（0.75 开态人口——黄窗舌片子窗主锚）"
+    },
+    "discBronze": {
+      "hex": "#a8751c",
+      "rgb": [
+        168,
+        117,
+        28
+      ],
+      "rMinusG": 51,
+      "gMinusB": 89,
+      "luma": 122,
+      "note": "盘心深金-青铜层（黄窗内深端——盘心深于舌片 S2 双问读向）"
+    },
+    "crownBlossom": {
+      "hex": "#b8b425",
+      "rgb": [
+        184,
+        180,
+        37
+      ],
+      "rMinusG": 4,
+      "gMinusB": 143,
+      "note": "金黄花层 × 中绿叶丛远距混相冠色行（r−g 4 < 25 不入黄窗——远读承载色非近帧窗内人口）"
+    },
+    "crownFoliage": {
+      "hex": "#74bb4e",
+      "rgb": [
+        116,
+        187,
+        78
+      ],
+      "gMinusR": 71
+    }
+  },
+  "bands": null
+}
