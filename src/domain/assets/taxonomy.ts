@@ -49,6 +49,10 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // 草本（T015.1 鸢尾首消费者——地被/草本族首成员 taxonomy.family = 'herb'；
   // 配对约束同植物族：仅配 plant）
   'herb',
+  // 机动车聚簇（T026.1 轿车首消费者——车辆域首例；与车身契约层
+  // vehicle/vehicleShapeProfile 同界〔轿车/SUV/接驳车/货车 T026 成员〕；
+  // 配对约束：仅配 vehicle——大类 vehicle 已有值，本值为 family 层首例）
+  'automobile',
   // 设施（细分粒度 = GLB models 目录既有三目录，大类归并 family 保留）
   'public-facility',
   'road-facility',

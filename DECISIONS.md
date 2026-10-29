@@ -64,6 +64,7 @@ Status 四值：**有效**（当前依据；条内自足的行内修订仍属有
 | D47 | 有效 | 植物域「Step = 会话」收紧解读废止（D16 索引行 Note 随动）；D35 跨子任务连续轮不受影响；证据与质量门槛零变化（不裁任何东西） | 植物资产会话粒度 = 子任务级（一株全链一会话） | `2026-10-01 · D47 植物资产会话粒度 = 子任务级（用户显式指令，纯文档零代码）` |
 | D48 | 有效 | — | 收口记录单源：commit message 唯一源 | `2026-10-08 · D48 收口记录单源：commit message 唯一源 + 完成记录偏差例外式（T032 评审二轮六裁定之一，纯文档零代码）` |
 | D49 | 有效 | 含 D35 串行链一次性插队授权（T032 阶段二/三插 014.7 前）；D46 推广口径随动 | 轻轨基建推广与代码复制收敛 | `2026-10-08 · D49 轻轨基建推广口径：shrub 回补 + 新族第二例前就位 + 代码复制收敛（T032 评审二轮六裁定之一，纯文档零代码）` |
+| D50 | 有效 | T026 立项必答 1 收口；锥（T025.1）/伞（T025.2）先例语义正式化；presets 声明必须伴随 size:1 闸门（facilityAssets 通用不变量锁既有） | 「有卡无形态族」= shapeFamily size:1 单槽声明闸门（resolvePoolKey 零扩展） | `2026-10-29 · D50 「有卡无形态族」语义收口：size:1 单槽闸门正式化，resolvePoolKey 零扩展（T026.1 轿车第三消费者实证）` |
 
 ---
 
@@ -660,3 +661,15 @@ D26.2 六情形末条「spec 关键事实含 Unknown」收窄为：**关键事�
 6. **D35 串行链一次性插队授权**：用户 2026-10-08 裁定 T032 阶段二/三插在 014.7 之前执行（打断 T014 连续串行一次）；阶段二/三收口后恢复 epic 表序（014.7 杜鹃起），资产链其余编排纪律（D47 一株全链一会话等）不变。
 
 **承载文件清单**：`tasks/032-process-review-2.md`（阶段二/三简报 + 阶段一完成记录）｜`tasks/014-shrubs.md`（014.7 前置注一行）｜`DECISIONS.md`（本条 + 索引行 + D46 Note 随动）｜`TASKS.md` / `PROGRESS.md`（导航同步）。阶段二/三代码面承载文件（`src/runtime/procedural/tree/shared/` 共享模块、`tests/support/procedural-tree/shrubFamilyHarness.ts`、注册面单源表）由各阶段会话按本条落定。
+
+## 2026-10-29 · D50 「有卡无形态族」语义收口：size:1 单槽闸门正式化，resolvePoolKey 零扩展（T026.1 轿车第三消费者实证）
+
+**背景**：T026 立项必答 1（2026-10-01 批量立项时预判）：「车辆『有卡无形态族』（preset 车身色 × 单一几何）超出当前 pool key 语义——扩展设计归本 epic 首个色卡消费子任务的 Step 1，记 DECISIONS 留痕」。T026.1 轿车（2026-10-29）为该必答的收口载体。
+
+**事实核查（主代理，2026-10-29）**：既有架构已完整承载该语义——`Renderer.resolvePoolKey` 与 `ProceduralSourceCache.resolveEntry` 均以 `meta.shapeFamily` 为 seed/preset 声明面；`shapeFamily: { size: 1 }` 单槽声明下：槽路由恒 0（单几何）、preset 段进池键与源缓存键（`sourceKeyOf(assetId, 0, preset)`）、build 收到 `params.preset`、sharedKey 剥离卡段实现 D44 #3 跨卡几何共享。先例链：T025.1 交通锥双卡（shapeFamily 缺声明 → 色卡静默失效 → 修复加 size:1 + facilityAssets 通用不变量锁防复发）→ T025.2 遮阳伞三卡（第二消费者）→ T026.1 轿车六卡（第三消费者）。
+
+**裁定**：**零扩展**——「有卡无形态族」的正式语义 = `shapeFamily: { size: 1 }` 单槽声明闸门，不新增第二条 preset 进键通路。理由：①扩展方案（「presets 声明即可进卡键、无需 shapeFamily」）将与既有两消费者形成同一问题两种解法并存，增加公共面分支与理解成本，除非同步迁移锥/伞否则净增复杂度；②size:1 语义无副作用（morphSeed 恒定、槽机制退化常数）；③既有通用不变量锁（presets 声明必须伴随 shapeFamily）已是该语义的测试面。立项预判中「超出 pool key 语义」按实际核查记档修正为「立项时未识别锥先例已建立的标准解」。
+
+**证据（T026.1）**：六卡同景帧（六枚异色同几何 = 池分桶端到端）+ UI 冒烟持久化链（localStorage → preset → 池分桶 → 渲染）+ 跨卡几何逐元素相等测试锁——`docs/acceptance/t026/026.1/`。
+
+**承载文件清单**：`DECISIONS.md`（本条 + 索引行）｜`.zcode/skills/asset-production/workflows/vehicle.md`（§Step 1 引用该语义）｜`tasks/026-people-vehicles.md`（立项必答 1 收口注记）｜`docs/acceptance/t026/026.1/README.md`（证据链）。零代码变更（既有架构原样承载）。

@@ -10,7 +10,7 @@
 
 ## 立项必答与待裁决位（≤10 行）
 
-1. **resolvePoolKey 扩展（TASKS 占位行立项必答承接——首例前必须收口）**：车辆「有卡无形态族」（preset 车身色 × 单一几何）超出当前 pool key 语义——扩展设计归本 epic 首个色卡消费子任务的 Step 1，记 DECISIONS 留痕。
+1. **resolvePoolKey 扩展（TASKS 占位行立项必答承接——首例前必须收口）**：车辆「有卡无形态族」（preset 车身色 × 单一几何）超出当前 pool key 语义——扩展设计归本 epic 首个色卡消费子任务的 Step 1，记 DECISIONS 留痕。**已收口 2026-10-29（026.1——D50：零扩展裁定，「有卡无形态族」正式语义 = shapeFamily size:1 单槽声明闸门，锥/伞/轿车三消费者同构；立项预判「超出 pool key 语义」修正为「未识别锥先例标准解」）**。
 2. **人物形态域判定（归首成员裁定）**：静态低模姿态（billboard 化风险裁定）vs 可动 rig——动画联动 T005（冻结），**静态版先行**（沿 T025 道闸同口径：静态先行不丢动画位声明）。
 3. **车辆族 Family 判定（归首成员，D37 六步）**：轿车/SUV/接驳车/货车共享车身契约候选（轮组/底盘/车壳参数位）——单样本不预建。
 4. **人形/车辆 Research Gate 档位（归首成员判定）**：车型比例/尺寸硬数值需溯源（真实车型域调研）；人物以通用比例为准（Gate 强度首例裁定留痕）。
@@ -22,7 +22,7 @@
 
 | # | 成员 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
-| 1 | 轿车（中型三厢 + 车身色卡组） | 026.1 | `asset_sedan`（命名随 Workflow 裁定回填） | `docs/research/sedan-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——车辆首例：resolvePoolKey 扩展必答 + 车身契约草案）** → [026.1-sedan.md](026.1-sedan.md) |
+| 1 | 轿车（中型三厢 + 车身色卡组） | 026.1 | `asset_sedan`（+ `vehicle/vehicleShapeProfile` 契约草案） | `docs/research/sedan-reference.md` @1.0 | **done 2026-10-29（车辆域首例：vehicle Workflow 首例消费者〔新剖面由本任务触发创建〕+ resolvePoolKey 必答收口 = D50 零扩展〔size:1 闸门第三消费者〕+ automobile family 首例 + 六卡车身色链；三门槛 464 文件 8749 全绿）** → [026.1-sedan.md](026.1-sedan.md) |
 | 2 | 行人/工作人员（双身份姿态变体组） | 026.2 | — | `docs/research/pedestrian-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——人物域首例：尺度锚 + 风格化档位；前置 = 026.1 resolvePoolKey 收口）** → [026.2-pedestrian.md](026.2-pedestrian.md) |
 | 3 | 车辆批二（SUV/接驳车/货车） | 026.3 | — | — | 规划（车身契约第二消费者→转正候选；一批一子任务先例） |
 | 4 | 自行车 | 026.4 | — | — | 规划（+自行车架停放姿态联动〔T025.2 在档——消费其架尺寸，不触碰 T025 文件〕） |

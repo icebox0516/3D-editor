@@ -64,7 +64,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 |---|---|---|---|
 | `plant` | 植物 | 程序化 17（tree_3a + T011 十二树种阔叶 + T012.1 雪松/T012.2 水杉/T012.3 圆柏/T012.4 白皮松 conifer 四例；T022 删 v1 四低模后程序化 plant 面全为乔木）+ GLB 3（plant 目录） | 21→22 资产 meta + manifest.json |
 | `building` | 建筑 | GLB 4（building 目录） | manifest.json |
-| `vehicle` | 车辆 | GLB 1（car.glb） | manifest.json |
+| `vehicle` | 车辆 | GLB 1（car.glb）+ 程序化 1（asset_sedan——T026.1 车辆域首例：中型三厢轿车 + `automobile` family 首消费者） | manifest.json + 资产 meta |
 | `character` | 人物 | GLB 1（person.glb） | manifest.json |
 | `facility` | 公共设施 | 程序化 18（signpost/trashbin/streetlamp/parkbench/hydrant + T025.1 批 A 六件：bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump + T025.2 批 B 四件：planter/leisure_table/parasol/bike_rack + T025.3 批 C 三件：cctv_camera/ev_charger/manhole）+ GLB 三目录归并（§6） | 32 资产 meta + manifest.json |
 | `device` | 设备 | GLB 1（sensor.glb） | manifest.json |
@@ -84,6 +84,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `public-facility` | 公共设施 | facility | parkbench、trashbin、T025.2 批 B 四件（planter/leisure_table/parasol/bike_rack） | GLB public-facility 目录（bench） |
 | `road-facility` | 道路设施 | facility | streetlamp、signpost、T025.1 批 A 六件（bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump） | GLB road-facility 目录（streetlight） |
 | `fire-safety` | 消防设施 | facility | hydrant | GLB fire-safety 目录（extinguisher） |
+| `automobile` | 机动车 | vehicle | asset_sedan（T026.1 轿车——**automobile 家族契约第一实例** `vehicle/vehicleShapeProfile`，D37.2 草案首证；车身契约层 = 轮组/底盘/车壳三段/端部灯组 27 字段全【家族共性候选】；「有卡无形态族」= shapeFamily size:1 单槽闸门〔锥/伞先例第三消费者〕+ 六卡车身色链） | T026 批二（SUV/接驳车/货车——契约第二消费者→转正候选） |
 
 - 设施三 family 的粒度 = GLB models 目录既有粒度（`scripts/scan-assets.mjs` CATEGORY_LABELS 同源）：大类层归并为 `facility`，family 层保住细分（原 T016 三级浏览依据；T016 取消后为纯元数据粒度）。
 - 配对约束锁在契约测试 `FAMILY_MAJOR` 表（`Record<AssetTaxonomyFamily, AssetTaxonomyCategory>` 完整性 = 新增 family 不同步配对即编译红）。
@@ -115,6 +116,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | asset_cctv_camera | facility | — | 4.02 | 0.76 | T025.3；**family 缺席**（设备域无诚实归属——裁定 2；GLB device 目录「同名大类无 family」§6 同粒度；设备 family 值归 T028 按家族立项聚簇扩展）；宽含横臂外伸与法兰对边 |
 | asset_ev_charger | facility | — | 1.40 | 0.47 | T025.3；**family 缺席**（同 cctv_camera 裁定 2）；高 = 一体柜 1400 承重锚，宽含侧挂枪缆外扬（柜体本体 0.34） |
 | asset_manhole | facility | road-facility | 0.02 | 0.85 | T025.3；高 = 框缘顶 0.015 舍入（齐平安装微凸剪影——80 产品埋深不消费为露出高，Spec §3.2 齐平 ±3–5mm 承重）；宽 = 框外径 Φ850（净开孔 Φ700 主流档） |
+| asset_sedan | vehicle | automobile | 1.47 | 4.96 | T026.1；**vehicle 大类程序化首例 + automobile family 首例**（中型三厢轿车 B 级带：长 4.88–5.01/宽 1.83–1.87/高 1.44–1.49 锚——Spec @1.0）；宽 = 水平展幅口径（长 4.960 > 宽 1.850，后视镜收在包络内）；2556 tri 单档；六卡车身色（default 白/黑/灰/银/红/蓝——中国色占比证据） |
 | asset_seedstack | dev | — | — | — | DEV 资产不进产品浏览，不声明 profile（不投机造数） |
 
 数值纪律：全部为细模档（level 'high'）源几何包围盒实测（T010.2 探针，2026-09-19，逐资产跨槽取证），两位小数舍入；单形态资产 min=max。契约测试以 ε=0.01 容差锁「实测落带」——几何演化导致越带即测试红，逼声明同步。

@@ -4,7 +4,9 @@
 
 ## Current
 
-- [ ] T025 园区设施扩充（**立项 2026-09-28；❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
+- [ ] T026 人物与车辆（**in-progress——026.1 done 2026-10-29 车辆域首例开启**：vehicle Workflow 新剖面首例创建 + resolvePoolKey 必答收口 D50 零扩展 + automobile family 首例；下一成员 = 026.2 行人/工作人员〔前置 resolvePoolKey 收口 ✅ 已满足〕）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
+  - [x] T026.1 轿车（done 2026-10-29：中型三厢 B 级带 + 车身契约草案 VehicleShapeProfile 27 字段〔批二转正候选〕+ 六卡车身色〔size:1 闸门第三消费者 D50〕+ vehicle 剖面首例创建；三门槛 464 文件 8749 全绿）→ [tasks/026.1-sedan.md](tasks/026.1-sedan.md)
+- [ ] T025 园区设施扩充（**❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
   - [x] T025.3 批 C 设备 P1 三件（done 2026-09-29：三件交付〔cctv 768 / ev_charger 616 / manhole 1224 tri，零新配方〕+ family 裁定收口〔井盖 road-facility；摄像头/充电桩 family 缺席归 T028〕+ Spec 终审三路硬数值重拉逐字一致 + manhole 总高语义修正 + 冒烟/取证/README；四门槛 285 文件/4507 测全绿）→ [tasks/025.3-device-p1.md](tasks/025.3-device-p1.md)
@@ -117,7 +119,6 @@
 - [ ] T004 Style Gallery（0/3）→ [tasks/004-style-gallery.md](tasks/004-style-gallery.md)
 - [ ] T005 Animation Pathway（0/3）→ [tasks/005-animation-pathway.md](tasks/005-animation-pathway.md)
 - [ ] T007 Bake Scatter（可选；启动前 grill 拷问门见任务书）→ [tasks/007-bake-scatter.md](tasks/007-bake-scatter.md)
-- [ ] T026 人物与车辆（**立项 2026-10-01**：行人/工作人员 + 轿车/SUV/接驳车/货车/自行车，少量高复用变体；立项必答 = resolvePoolKey 扩展〔有卡无形态族——归首个色卡消费子任务 Step 1 记 DECISIONS〕；车辆复用 preset 车身色；静态先行 + T005 动画联动在档；自行车架停放姿态联动在档；**首成员书已立 [026.1 轿车](tasks/026.1-sedan.md) + [026.2 行人/工作人员](tasks/026.2-pedestrian.md)**〔026.2 前置 = 026.1 resolvePoolKey 收口〕）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
 - [ ] T027 自然小物（**立项 2026-10-01**：景观石/岩石/树桩——石档位已裁定 = 抽象打底 + 石种变体读向〔2026-10-01〕；树桩皮语言引用树族先例；simple-asset 适用倾向；**首成员书已立 [027.1 景观石](tasks/027.1-garden-rock.md)**，规划 6 成员 + 族门）→ [tasks/027-natural-props.md](tasks/027-natural-props.md)
 - [ ] T028 建筑/设备（**立项 2026-10-01**：设备库 §2 三线承接——A 户外线由 T025 消费、B 室内线暂缓〔依赖室内场景线未立项〕、C 嵌入式点位归 T029；与 T025 域界判据〔体量/构件复杂度〕归首例定档；廊架/岗亭/配电柜留池承接方；Q13 穿插排期可提前；**首成员书已立 [028.1 廊架](tasks/028.1-pergola.md)**，规划 8 成员 + 族门）→ [tasks/028-buildings-equipment.md](tasks/028-buildings-equipment.md)
 - [ ] T030 竹族（**立项 2026-10-01——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」**：D33 形态域超契约立族——独秆中空有节 + 披针叶簇 + 丛生/散生双式〔植物学为禾本科草本，资产组织按生产方法聚类〕；**消费场景四式** = 竹林背景/竹径/竹篱/点缀丛——资产侧丛簇单元 + 散布侧 T003 联动记档，四式为族门必验场景；Workflow 倾向新 `bamboo` 剖面〔归首例裁定〕；**首成员书已立 [030.1 毛竹](tasks/030.1-moso.md)**，规划 6 成员〔毛竹/紫竹/孝顺竹/早园竹/佛肚竹/菲白竹〕+ 族门——候选池外选型，逐成员过 Research Gate）→ [tasks/030-bamboo.md](tasks/030-bamboo.md)
