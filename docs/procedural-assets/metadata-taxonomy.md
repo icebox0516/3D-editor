@@ -65,7 +65,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `plant` | 植物 | 程序化 17（tree_3a + T011 十二树种阔叶 + T012.1 雪松/T012.2 水杉/T012.3 圆柏/T012.4 白皮松 conifer 四例；T022 删 v1 四低模后程序化 plant 面全为乔木）+ GLB 3（plant 目录） | 21→22 资产 meta + manifest.json |
 | `building` | 建筑 | GLB 4（building 目录） | manifest.json |
 | `vehicle` | 车辆 | GLB 1（car.glb）+ 程序化 1（asset_sedan——T026.1 车辆域首例：中型三厢轿车 + `automobile` family 首消费者） | manifest.json + 资产 meta |
-| `character` | 人物 | GLB 1（person.glb） | manifest.json |
+| `character` | 人物 | GLB 1（person.glb）+ 程序化 3（asset_people_standing/walking/worker——T026.2 人物域首例：people family 首消费者） | manifest.json + 资产 meta |
 | `facility` | 公共设施 | 程序化 18（signpost/trashbin/streetlamp/parkbench/hydrant + T025.1 批 A 六件：bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump + T025.2 批 B 四件：planter/leisure_table/parasol/bike_rack + T025.3 批 C 三件：cctv_camera/ev_charger/manhole）+ GLB 三目录归并（§6） | 32 资产 meta + manifest.json |
 | `device` | 设备 | GLB 1（sensor.glb） | manifest.json |
 | `nature` | 自然 | **预留值，当前 0 资产** | D21 点名近期消费者（固定尺寸湖泊，T016/T017 引入）——扩展依据 = 决策记录 |
@@ -85,6 +85,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `road-facility` | 道路设施 | facility | streetlamp、signpost、T025.1 批 A 六件（bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump） | GLB road-facility 目录（streetlight） |
 | `fire-safety` | 消防设施 | facility | hydrant | GLB fire-safety 目录（extinguisher） |
 | `automobile` | 机动车 | vehicle | asset_sedan（T026.1 轿车——**automobile 家族契约第一实例** `vehicle/vehicleShapeProfile`，D37.2 草案首证；车身契约层 = 轮组/底盘/车壳三段/端部灯组 27 字段全【家族共性候选】；「有卡无形态族」= shapeFamily size:1 单槽闸门〔锥/伞先例第三消费者〕+ 六卡车身色链） | T026 批二（SUV/接驳车/货车——契约第二消费者→转正候选） |
+| `people` | 人物 | character | asset_people_standing/walking/worker（T026.2 行人/工作人员——**people 家族契约第一实例** `people/peopleShapeProfile`，D37.2 草案首证；人物契约层 = 人体比例位/分件尺寸位/姿态关节角位 32 字段全【家族共性候选】+ 双轴变体〔姿态/身份 = 多资产 id ∥ 服装色 = preset 卡链〕；服装色卡 = size:1 闸门第四消费者；面部留白人像边界记档） | T003 人群散布（恢复后）/ 026.4 骑行姿态候选 / T005 行走动画位声明 |
 
 - 设施三 family 的粒度 = GLB models 目录既有粒度（`scripts/scan-assets.mjs` CATEGORY_LABELS 同源）：大类层归并为 `facility`，family 层保住细分（原 T016 三级浏览依据；T016 取消后为纯元数据粒度）。
 - 配对约束锁在契约测试 `FAMILY_MAJOR` 表（`Record<AssetTaxonomyFamily, AssetTaxonomyCategory>` 完整性 = 新增 family 不同步配对即编译红）。
@@ -117,6 +118,9 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | asset_ev_charger | facility | — | 1.40 | 0.47 | T025.3；**family 缺席**（同 cctv_camera 裁定 2）；高 = 一体柜 1400 承重锚，宽含侧挂枪缆外扬（柜体本体 0.34） |
 | asset_manhole | facility | road-facility | 0.02 | 0.85 | T025.3；高 = 框缘顶 0.015 舍入（齐平安装微凸剪影——80 产品埋深不消费为露出高，Spec §3.2 齐平 ±3–5mm 承重）；宽 = 框外径 Φ850（净开孔 Φ700 主流档） |
 | asset_sedan | vehicle | automobile | 1.47 | 4.96 | T026.1；**vehicle 大类程序化首例 + automobile family 首例**（中型三厢轿车 B 级带：长 4.88–5.01/宽 1.83–1.87/高 1.44–1.49 锚——Spec @1.0）；宽 = 水平展幅口径（长 4.960 > 宽 1.850，后视镜收在包络内）；2556 tri 单档；六卡车身色（default 白/黑/灰/银/红/蓝——中国色占比证据） |
+| asset_people_standing | character | people | 1.68 | 0.43 | T026.2；**character 大类程序化首例 + people family 首例**（便装行人·站立静止帧：男 P50 1.678m 身高锚——卫健委 2020 均值 + GB 10000-88 比例链组合〔Spec @1.0〕+ 7.5 头身 + 肩宽 0.257H 锚几何级命中）；976 tri 单档；便装六卡（default 深藏青 + 黑/白/中灰/卡其米/低饱和蓝——中性主导证据）；人 = 园区全场景尺度锚 |
+| asset_people_walking | character | people | 1.49 | 0.97 | T026.2；便装行人·行走瞬间静止帧（女 P50 1.570m 锚——女/男身高比 0.93 入口间覆盖；bbox 高 0.952H 步态降高为姿态几何事实非失真 + 宽 = max(X,Z) 口径步幅纵深主导〔X 肩宽读向 0.43〕）；976 tri；走姿静止帧可信度判据全项测试锁（支撑腿近伸直/摆动腿膝屈 30–60°/对侧臂腿协调/步长 0.4421H） |
+| asset_people_worker | character | people | 1.68 | 0.43 | T026.2；工作人员·站立（男 P50 1.678m 锚 + 制服四卡：default 荧光黄绿〔GB 20653 高可视语义〕+ 环卫橘红/保安深蓝/保洁灰 + 反光条银灰高光）；1040 tri（standing + 反光条环带 64）；服装色卡 = shapeFamily size:1 闸门第四消费者（D50） |
 | asset_seedstack | dev | — | — | — | DEV 资产不进产品浏览，不声明 profile（不投机造数） |
 
 数值纪律：全部为细模档（level 'high'）源几何包围盒实测（T010.2 探针，2026-09-19，逐资产跨槽取证），两位小数舍入；单形态资产 min=max。契约测试以 ε=0.01 容差锁「实测落带」——几何演化导致越带即测试红，逼声明同步。

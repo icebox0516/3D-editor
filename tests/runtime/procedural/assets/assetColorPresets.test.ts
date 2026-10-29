@@ -56,6 +56,9 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_shrub_hibiscus: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T014.5 灌木族第五成员（**shrub family 第五例——两卡 + 族内观花子域首例**）：default 盛花·淡紫粉花满丛（**#c9bdd1 = crownBlossom 淡紫粉花 × 浓绿叶远距混相**——(201,189,209) B−R = +8 紫端；花色谱白/淡粉红/淡紫/紫红四端点 Verified 的远读统计混相主位〔端点 Verified、配比 Unknown——3b aLeafRand 统计谱〕；**观花资产 default 即身份卡**〔任务书裁定 2——散布链恒 default ⇒ 观花资产散布永不观花的反向锁定〕；swatch = ANCHORS.crownBlossom 与 CROWN_PRESETS default 行同源〔**混相分层 default 位首例**：≠ 近景 default 材质记账位 flowerLilac #c9b7dd——远读混相基调 vs 近景朵级谱端的三端锚分工；profile 锚 HIBISCUS_PRESET_COLOR_ANCHORS import 单源——禁手写字面量，014.3 起 profile 单源 DAG 第三例〕）/ foliage 无花·浓绿叶丛（**#3a6344 = ANCHORS.leaf 盛夏浓绿**——「花叶同放」盛夏浓绿读向 Spec §5.1；G−R = 41 深绿主锚 + **同绿对教训锁：≠ euonymus/osmanthus/pittosporum/viburnum/nandina 五值逐位**；T024 'foliage' id 域第二消费者〔yedoensis/persica/mume 乔木三例后灌木首例语义位〕——花后/非盛花读向的绿叶冠，叶色两卡同源）；**无 autumn**（裁定 6——落叶灌木：裸枝冬态与黄叶秋相均非身份级色征，季相卡位记档归族门）、**无 clipped**（消费形制 = FRPS「主供园林观赏用」自然丛——绿篱修剪态归散布线）、**无变体卡**（8 变型园艺谱归族门变体线——裁定 5）；CROWN_PRESETS default/foliage 两行 3c 加行（default = ANCHORS.crownBlossom / foliage = ANCHORS.leaf 同源——**冠变干不变**：两卡干/骨架/皮相同渲）
   asset_shrub_rosa: [DEFAULT_COLOR_PRESET_ID, 'foliage'], // T014.6 灌木族第六成员（**shrub family 第六例——两卡 + 族内观花子域第二例 + 卡序反转第二例**）：default 盛花·红粉花满丛（**#a05855 = crownBlossom 红主读向花 × 暗绿叶远距混相**——(160,88,85) R 通道主相红调〔「月月红」名锚红主读向 + FRPS 红首列的远读统计混相主位；红/粉红/白稀/紫端四端点 Verified〔端点 Verified、配比 Unknown——3b aLeafRand 统计谱〕；**观花资产 default 即身份卡**〔任务书裁定 2——散布链恒 default；连续花期 4–9 月六个月长窗统计态——朵级时相零承诺〕；swatch = ANCHORS.crownBlossom 与 CROWN_PRESETS default 行同源〔**混相分层 default 位第二例**：≠ 近景 default 材质记账位 flowerRed #c03040——远读混相基调 vs 近景朵级谱端的三端锚分工；profile 锚 ROSA_PRESET_COLOR_ANCHORS import 单源——禁手写字面量，014.3 起 profile 单源 DAG 第四例〕）/ foliage 无花·绿叶丛（**#40704a = ANCHORS.crownFoliage 叶绿锚远距提亮派生端**——(64,112,74)；**本资产新增键的双行需求**：观花资产无花态冠色 = 远距读向端非近景记账位 leaf #2f5a37〔hibiscus 单 crownBlossom + leaf 直锚的卡序反转第二例扩展——双键双行〕；T024 'foliage' id 域第三消费者〔yedoensis/persica/mume/hibiscus 四例后〕——花后/非盛花读向的绿叶冠，叶色两卡同源）；**无 autumn**（裁定 8——落叶灌木同 014.5 处置：裸枝冬态非身份级色征，季相卡位记档归族门）、**无 clipped**（消费形制 = FRPS「庭园普遍栽培」自然丛）、**无变体卡**（现代月季六品种群 + 三变种谱归族门变体线——裁定 6）；CROWN_PRESETS default/foliage 两行 3c 加行（default = ANCHORS.crownBlossom / foliage = ANCHORS.crownFoliage 同源——**冠变干不变**：两卡干/骨架/皮相同渲）
   asset_sedan: [DEFAULT_COLOR_PRESET_ID, 'black', 'gray', 'silver', 'red', 'blue'], // T026.1 车辆域首例色卡——「一资产多卡同几何」首证（resolvePoolKey size:1 通路载体）：default 白权重主卡（中国白 57–58%）+ black/gray/silver 中性簇 + red/blue 点缀（Spec §4.3 中国流行度降序；hex 全落 §4.2 实测簇区间）；车变轮不变（只改车漆基调组，轮组/玻璃/塑件分层不变）
+  asset_people_standing: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例服装卡——便装六卡（standing/walking 共享 peopleConfigs CASUAL_UPPER_PRESETS 单源）：default 深藏青（街景快筛主导簇 Spec §4.2，中性主导证据）+ black/white/gray/khaki/blue；衣变体不变（只改上装基调面，下装中性深固定——D44 #1 人物移植）
+  asset_people_walking: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例组——便装六卡与 standing 同组复用（姿态/身份 = 资产 id ∥ 服装色 = preset 卡，双轴分离）
+  asset_people_worker: [DEFAULT_COLOR_PRESET_ID, 'sanitation', 'security', 'cleaner'], // T026.2 worker 专属制服四卡：default 荧光黄绿（GB 20653 高可视语义 + pixel #A8D848）/ sanitation 环卫橘红（#F04800–60 带下缘）/ security 保安深蓝（#181830 带）/ cleaner 保洁灰（Spec §4.1）；反光条与下装跨卡恒定
   asset_seedstack: [], // DEV 管线验证资产：显式无卡
 };
 
@@ -64,7 +67,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('67 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等', () => {
+  it('70 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.2 三入口 67→70）', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);

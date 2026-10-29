@@ -53,6 +53,11 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // vehicle/vehicleShapeProfile 同界〔轿车/SUV/接驳车/货车 T026 成员〕；
   // 配对约束：仅配 vehicle——大类 vehicle 已有值，本值为 family 层首例）
   'automobile',
+  // 人物（T026.2 行人/工作人员首消费者——人物域首例；与人物契约层
+  // people/peopleShapeProfile 草案同界〔行人/工作人员/后续人物成员〕；
+  // 配对约束：仅配 character——大类 character 已有值〔GLB manifest 目录
+  // 证据在案〕，本值为 family 层首例，沿 automobile 大类同型先例）
+  'people',
   // 设施（细分粒度 = GLB models 目录既有三目录，大类归并 family 保留）
   'public-facility',
   'road-facility',

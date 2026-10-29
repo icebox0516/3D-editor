@@ -4,8 +4,9 @@
 
 ## Current
 
-- [ ] T026 人物与车辆（**in-progress——026.1 done 2026-10-29 车辆域首例开启**：vehicle Workflow 新剖面首例创建 + resolvePoolKey 必答收口 D50 零扩展 + automobile family 首例；下一成员 = 026.2 行人/工作人员〔前置 resolvePoolKey 收口 ✅ 已满足〕）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
+- [ ] T026 人物与车辆（**in-progress——026.1 done 2026-10-29 车辆域首例开启 + 026.2 done 2026-10-30 人物域首例**：vehicle + people 双剖面齐备〔各由首例触发创建 D43〕；下一成员 = 026.3 车辆批二〔D49 前置：批二立项前 vehicle 族级 Harness 须就位〕→ 026.4 自行车〔骑行姿态 = PeopleShapeProfile 转正候选 + bike_rack 姿态联动 T025.2 在档〕→ 026.5 族门）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
   - [x] T026.1 轿车（done 2026-10-29：中型三厢 B 级带 + 车身契约草案 VehicleShapeProfile 27 字段〔批二转正候选〕+ 六卡车身色〔size:1 闸门第三消费者 D50〕+ vehicle 剖面首例创建；三门槛 464 文件 8749 全绿）→ [tasks/026.1-sedan.md](tasks/026.1-sedan.md)
+  - [x] T026.2 行人/工作人员（done 2026-10-30：人物域首例·单会话全链〔D47〕——people 剖面首例创建 + 双轴变体首证〔姿态/身份多 id ∥ 服装色 preset——size:1 闸门第四消费者〕+ PeopleShapeProfile 契约草案 32 字段〔T003/026.4/T005 转正候选〕+ people family 首例值〔character 大类零扩〕+ 人 = 园区尺度锚〔尺度横照承重〕+ 面部留白人像边界记档；三门槛 465 文件 8774 全绿）→ [tasks/026.2-pedestrian.md](tasks/026.2-pedestrian.md)
 - [ ] T025 园区设施扩充（**❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
