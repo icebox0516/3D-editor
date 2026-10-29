@@ -1,0 +1,189 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "distM": 8,
+  "diffMask": {
+    "materialPixels": 197,
+    "skyExcluded": 656,
+    "bbox": {
+      "minX": 927,
+      "minY": 378,
+      "maxX": 971,
+      "maxY": 465
+    },
+    "selfBoxPct": 5
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "plantSpan": {
+    "px": 85,
+    "pct": 11.9,
+    "canvasH": 712,
+    "clipped": false,
+    "heightEstM": 0.891,
+    "distM": 8,
+    "fovYDeg": 50
+  },
+  "pinkAxisPct": 6.6,
+  "pinkAxisPx": 13,
+  "whiteAxisPct": 1,
+  "whiteAxisPx": 2,
+  "goldAxisPct": 0,
+  "goldAxisPx": 0,
+  "threeWindowPx": 15,
+  "greenPct": 53.8,
+  "branchPct": 38.6,
+  "greenMean": {
+    "rgb": [
+      140.1,
+      179.1,
+      159.6
+    ],
+    "gMinusR": 39,
+    "luma": 165.2
+  },
+  "pinkMean": {
+    "rgb": [
+      199,
+      116,
+      167.2
+    ],
+    "rMinusG": 83,
+    "bMinusG": 51.2,
+    "bMinusR": -31.8,
+    "luma": 146.6
+  },
+  "whiteMean": {
+    "rgb": [
+      218.5,
+      218.5,
+      224.5
+    ],
+    "bMinusR": 6,
+    "luma": 219.2
+  },
+  "goldMean": null,
+  "bandProfile": [
+    {
+      "rows": "360-419",
+      "diff": 92,
+      "greenPct": 53,
+      "pinkPx": 13,
+      "whitePx": 2,
+      "goldPx": 0,
+      "otherPct": 30
+    },
+    {
+      "rows": "420-479",
+      "diff": 105,
+      "greenPct": 54,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 46
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#709a62",
+      "rgb": [
+        112,
+        154,
+        98
+      ],
+      "gMinusR": 42,
+      "note": "第十绿丝裂灰绿混相端（羽裂透空叶远读混相暗化效应）"
+    },
+    "stem": {
+      "hex": "#5f8f52",
+      "rgb": [
+        95,
+        143,
+        82
+      ],
+      "gMinusR": 48,
+      "note": "主茎+分枝管绿（foliage 恒消费管色键第二例——例外行主茎管保留）"
+    },
+    "budGreen": {
+      "hex": "#82b56e",
+      "rgb": [
+        130,
+        181,
+        110
+      ],
+      "gMinusR": 51,
+      "note": "蕾态绿苞球端（posHash < 0.25 人口——绿支读向端）"
+    },
+    "rayPurple": {
+      "hex": "#8e3568",
+      "rgb": [
+        142,
+        53,
+        104
+      ],
+      "rMinusG": 89,
+      "bMinusG": 51,
+      "luma": 82,
+      "note": "深紫红端（三调 0.30——粉紫窗深端主锚）"
+    },
+    "rayPink": {
+      "hex": "#dc5f8a",
+      "rgb": [
+        220,
+        95,
+        138
+      ],
+      "rMinusG": 125,
+      "bMinusG": 43,
+      "luma": 137,
+      "note": "玫红主档（三调 0.50——粉紫窗明端主锚）"
+    },
+    "rayWhite": {
+      "hex": "#f3ecef",
+      "rgb": [
+        243,
+        236,
+        239
+      ],
+      "luma": 237.6,
+      "chroma": 7,
+      "note": "白端（三调 0.20——白窗主锚；014.10R 白短波修适用候选端）"
+    },
+    "discGold": {
+      "hex": "#f0c53c",
+      "rgb": [
+        240,
+        197,
+        60
+      ],
+      "rMinusG": 43,
+      "gMinusB": 137,
+      "luma": 176,
+      "note": "盘心黄亮层（vs coreopsis discBronze 深金青铜——同科双色读向差分）"
+    },
+    "crownBlossom": {
+      "hex": "#aa7e82",
+      "rgb": [
+        170,
+        126,
+        130
+      ],
+      "rMinusG": 44,
+      "bMinusG": 4,
+      "note": "三调加权花色 × 灰绿叶混相远距冠色行（b−g 4 < 20 不入粉窗——远读承载色非近帧窗内人口）"
+    },
+    "crownFoliage": {
+      "hex": "#8fb985",
+      "rgb": [
+        143,
+        185,
+        133
+      ],
+      "gMinusR": 42
+    }
+  },
+  "bands": null
+}

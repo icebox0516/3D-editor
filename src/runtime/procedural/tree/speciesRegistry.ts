@@ -126,6 +126,9 @@ import { buildMiscanthusGeometry } from './miscanthus/miscanthusGeometry';
 import { MISCANTHUS_SHAPE_PROFILES, MISCANTHUS_PRESET_COLOR_ANCHORS } from './miscanthus/miscanthusShapeProfile';
 import { buildCoreopsisGeometry } from './coreopsis/coreopsisGeometry';
 import { COREOPSIS_SHAPE_PROFILES, COREOPSIS_PRESET_COLOR_ANCHORS } from './coreopsis/coreopsisShapeProfile';
+// T015.9 波斯菊（草本族第九成员——同科第二成员 coreopsis 行后表尾）
+import { buildCosmosGeometry } from './cosmos/cosmosGeometry';
+import { COSMOS_SHAPE_PROFILES, COSMOS_PRESET_COLOR_ANCHORS } from './cosmos/cosmosShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -186,6 +189,7 @@ import { createZephyranthesHandle } from './zephyranthes/zephyranthesStage';
 import { createHylotelephiumHandle } from './hylotelephium/hylotelephiumStage';
 import { createMiscanthusHandle } from './miscanthus/miscanthusStage';
 import { createCoreopsisHandle } from './coreopsis/coreopsisStage';
+import { createCosmosHandle } from './cosmos/cosmosStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -232,6 +236,7 @@ import { createZephyranthesCanopyMaterial, createZephyranthesScapeMaterial } fro
 import { createHylotelephiumCanopyMaterial, createHylotelephiumScapeMaterial } from './hylotelephium/hylotelephiumMaterials';
 import { createMiscanthusCanopyMaterial, createMiscanthusScapeMaterial } from './miscanthus/miscanthusMaterials';
 import { createCoreopsisCanopyMaterial, createCoreopsisScapeMaterial } from './coreopsis/coreopsisMaterials';
+import { createCosmosCanopyMaterial, createCosmosScapeMaterial } from './cosmos/cosmosMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -4135,6 +4140,172 @@ export const SPECIES_REGISTRY = {
     stage: createCoreopsisHandle,
     materials: { leaf: createCoreopsisCanopyMaterial, bark: createCoreopsisScapeMaterial },
     flutterTier: 0,
+    variationForm: 'sdf-node',
+  },
+  cosmos: {
+    assetId: 'asset_herb_cosmos',
+    family: 'herb',
+    presets: ['default', 'foliage'],
+    canopy: {
+      profiles: COSMOS_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: (rng, p, level) => buildCosmosGeometry(rng, p as unknown as HerbShapeProfile, level, 'default'),
+      // 主茎轴竖直位（nerium 干柱轴同款第二十一消费例——iris/hemerocallis/ophiopogon/
+      // hosta/zephyranthes/hylotelephium/miscanthus/coreopsis 后草本第九例：**4 主茎
+      // 自直根冠基盘圆域直立近铅垂**〔零 rng 茎位——rank 均布 + ladder 四档梯度 +
+      // clumpAsymmetry × posHash 散布确定性发射，hyl 同构第二例——一年生直根多茎
+      // 从基机制〕的 groundShift 账目不变量结构性保证；**scapeClosesAtAlt = false
+      // 例外行第二例**（hyl 首例后）：茎管 = 茎生体骨架非花器不可关 ⇒ 主茎管两卡
+      // 恒 160 ≠ 0 + **双层管语义**——分枝生殖管随花序层关（default 64 → Low 0 /
+      // foliage 恒 0）〔vs hyl 单层茎管 vs coreopsis 花茎全可关标准型的谱位差分〕；
+      // 茎场簇表跨档/跨卡恒等——canopy proxy harvest 消费面〔**茎生体双层簇表**：
+      // 茎生叶柱 4 行 level 0 叶幕层 + 头状花冠 8 行 level 1 高出粉白花层——
+      // BroadleafClusterStatsRecord 同构，**花冠主导端**（8 行 > 4 行——misc
+      // 双层簇表后第三例）的 canopy 承载位〕
+      trunkVertical: true,
+      // Low 卡覆盖 = subset（hosta/zephyranthes/hylotelephium/miscanthus/coreopsis
+      // 'subset' 同判——**判定记档**：cosmos Low = 主茎 full 站点 160〔band 地板判定
+      // 制——隔站 2 ⇒ 96 + 壳 32 = 128 < 130 族带下界违约否决 + 4 主茎竖线骨架剪影
+      // 连续双否决，zeph/oph/hyl full 保位同判第四例〕+ **分枝管不发射**〔hem 侧枝管
+      // Low 不发射先例〕+ per 茎交叉双竖茎叶柱壳 4×2×2 = 8 卡〔per 茎 2 壳 ⊂ 12 茎
+      // 生叶位的子集——柱壳体量剪影〕+ **粉白花面壳全量 8**〔真实头状花卡位姿全量
+      // 零重派生——粉白花层远读身份轴，观花资产判例〕⇒ **非全集**（茎生叶 48 位未
+      // 全覆盖——总面互异型 Low 双卡 192 ∥ 176）——herb 'subset' 第九例；aLeafRand
+      // 对账走簇场散列重建分支（lowCardCoverage 锁位）
+      lowCardCoverage: 'subset',
+
+    },
+    canopyMaterial: {
+      // **herb family 第九例行（T015.9 Step 3c 物种表回填——3b 先锁色〔profile 锚表
+      // 单源——色锚冻结表续例〕、本行收口风动/变奏/茎管色转录；沿「3b 先锁色、物种
+      // 表行 3c 落地回填」先例第二十一例）**：**卡级快颤两档经 uv.y 阈值 7.0 卡种域
+      // 路由**（spectabilis 域开关语法第二十消费者 + **草本两档第四例**〔hyl 单阈值
+      // 两档 / misc 三路由后茎生体第二例——cosIsHead 域开关：**茎生叶梳齿卡大羽裂
+      // 叶铰接摆档 0.012/6+5**〔6-11cm 大羽裂叶铰接摆 ≤12mm——briefing ≤10-15mm
+      // 候选带中值；hyl 茎生叶 ≤6mm 的大叶上探端 + 丝裂轻质高响应；aBend 卡基 0 →
+      // 尖权重契约实值〕∥ **花头高茎大花头档 0.013/7+5**〔Ø3.6-5.5mm 细茎 × 1m 级
+      // 茎 × 4-5.5cm 头的花头摇曳 ≤13mm——misc 穗头 ≤6 / coreopsis ≤9 后 **1m 长茎
+      // 弹性上探档**；茎顶/分枝端头随动语义：整丛缓摆 h² 顶权〔茎顶 0.90-0.96×h
+      // 顶权高位〕+ 本档高频摇曳共构〕；**茎管域 aBend ≡ 0 恒静**〔细茎弹性摆动由
+      // 整丛缓摆承载——misc/coreopsis 同判沿承〕），canopy 单式取 **default 卡位花头
+      // 0.013/7+5 主导档**（cosmosMaterials 模块头「COS_WIND 十常数清单」⑦⑧ 明示
+      // 转录源——**快颤取档裁定 = 花头档第二例**〔yedoensis/persica/mume 花木族花档
+      // 后草本首例：①herb canopy 语义读丛簇花海——波斯菊消费主面 = 盛花粉白花层
+      // 高出（epic「粉白秋花」选型承重 + NCS mass/meadow 花海直句），远景代理卡 =
+      // 高出花冠带体量主体〔misc/coreopsis 取 fan 叶档的观花端差分〕②粉白花冠远读
+      // 已由 crownBlossom 色行承载（色不进风动）③另档差 ≤1mm/≤1+ rad/s 基频在
+      // canopy 观距亚像素不可辨——记档取舍〕——flutterTier 1 取 mix 第二参数）。
+      // 缓摆/相位逐数直录 COS_WIND（hash 89.317/4.1 与 73.529/6.3 与先例相位流
+      // 去相关；高度锚 **1.14286 = 1/0.875 本地单源直读**——profile slot-0
+      // heightDomain [0.80, 0.15] 域中值直读〔大体量端第二位锚〕；**3a 探针实测：
+      // slot-0 default 涌现 0.93——偏差 +6.3% 越出 2% 带记档上报**〔域 span 0.15
+      // 中带 ⇒ 域中值与 slot-0 涌现的带内上沿张力——oph +23.1%/hyl −25.7%/misc
+      // +4.9%/coreopsis −3.3% 域中值维持判例链后第五点；锚语义 = 8 槽全典型带
+      // 代表锚非单槽锚；**不改代码不回调——3b 模块头既档「偏差 >2% 归校准轮」
+      // 裁定权在主代理**，回调位 = COS_WIND position.y 行 + COS_CANOPY_SHADE 丛冠
+      // 基行〕；摆幅 **0.044** / 频率 **1.4** 为绝对物理量不随锚联动——**大体量
+      // 草本 0.875m 档**：相对摆幅 **5.0%**〔0.044/0.875——briefing ~5% 候选带：
+      // zeph 4.9% / iris 5.1% / coreopsis 5.1% / hem 5.6% / hosta 5.8% / oph 6.2%
+      // / misc 6.1% 谱中位带〕+ 频率 **1.4**〔0.875m 大体量端插值档——coreopsis
+      // 1.6@0.55 与 misc 1.25@1.50 之间〕）。
+      // 冠色 = **default 卡（盛花粉白花层）远距混相 COSMOS_PRESET_COLOR_ANCHORS.
+      // crownBlossom 0xaa7e82**〔三处同源之一——经 profile 侧 ANCHORS.crownBlossom
+      // import 消费，禁手写字面量；粉紫白 population 花层 × 灰绿丝裂茎叶混相端
+      // (170,126,130)——三调加权花色〔rayPurple×0.30 + rayPink×0.50 + rayWhite×
+      // 0.20〕× 0.65 + leaf×0.35 派生〔profile 单源算式〕：8 头 × Ø4-5.5cm on
+      // 0.70-1.05m 多茎的花层高出细裸茎上方受光〔S4 远读「粉色浮层」直证——高出
+      // 花层主导远读端 0.65 权重〕；**观花资产物种表值 = default 花相混色**
+      // 〔yedoensis 花相兜底/nerium 混相分层同型第二十一例〕：头状花卡 @canopy
+      // 观距瓣形/点阵亚像素 ⇒ 粉白花冠远读身份位经冠色行承载——**crownBlossom
+      // 粉谱位 herb 第二例**〔hyl 冷粉 0xa3b6ab R−G −19 绿主导后的饱和玫红端
+      // ——符号翻转差分〕+ 粉白 population 色轴第九位（iris 蓝紫 ∥ hem 橙红 ∥
+      // oph 果钴蓝 ∥ hyl 冷粉 ∥ misc 银白穗 ∥ coreopsis 金黄后第九人口）；
+      // undefined-preset〔散布恒 default 卡〕兜底位 = 盛花粉白花层混相——**无花
+      // 纯叶态经 foliage 覆写行 crownFoliage 0x8fb985 表达**〔rosa/nerium/iris—
+      // coreopsis 系 crownFoliage 同构链——观花资产无花态冠色 = 远距读向端非近景
+      // 记账位；**一年生——foliage 行非全年有效**：Annual 霜杀 + 冬季空档
+      // Constraints 记档——落叶宿根带外新谱位第九点，hem/hosta/hyl/misc/coreopsis
+      // 同判第六例〕〕；皮语言组不设（草本无皮——器官账目判定第九例）⇒ trunkColor
+      // = **茎管色 COSMOS_PRESET_COLOR_ANCHORS.stem 0x5f8f52**（中绿微深光滑细茎
+      // 〔"Stems … green or red/burgundy, smooth" NCS → 绿主档，红端 population
+      // 记档不承重〕——canopy 干柱列的草本位 = 4 主茎高出竖线剪影，species 皮参照
+      // 工厂 = createCosmosScapeMaterial 构造色同源对账；**两卡恒消费位**〔例外行
+      // 第二例：管组两卡恒在 ⇒ foliage 同件渲——vs coreopsis default 单卡消费位
+      // 的反对位记档〕；无枝龄门控〔当季单轴无老化段——iris—coreopsis 同判第九例〕〕
+      // ）；variation = 叶域转录（hue 中心阻尼式 ∥ luma 单边式直录的混合形态第十
+      // 七例〔camellia…coreopsis 链沿承〕+ **中绿丝裂灰绿混相域钳绿轴禁黄绿外推**
+      // 〔暖端 (1.01,1.00,0.98) R 抬升 ≤ +3%——基色 R−B = +14 微暖尾，族内最黄尾
+      // 已归 hosta/iris 的域内限幅记档；misc/coreopsis 同值钳〕）/ trans vLeafRand
+      // 单边式直录——随机源结构性简化记档同款（canopy 卡换 vLeafRand 逐卡〔二十一
+      // 先例同位简化〕）；透射 **0.32 丝裂高透** × 中绿透光色 (0.62, 0.88, 0.30)
+      // ——域分档 v 路由第八例（花卡域 **0.22 舌片薄平中透**〔白粉透光色 (1.00,
+      // 0.93, 0.95)——薄平展舌片逆光白粉透 + 盘心/蕾态实心 0.10 双调制〕∥ 茎生
+      // 羽裂叶域 0.32 丝裂高透〔透空蕾丝逆光发亮读向——misc 穗面 0.36 族内高位
+      // 同量级带下段：透空 alpha + 逆光蕾丝发亮；briefing 0.30+ 候选带〕∥ 茎管
+      // 0.12 低透归 scape 材质独立注入〔透射三域管域第四例——hyl 0.20 / misc
+      // 0.12 / coreopsis 0.12 后同值续例〕——canopy 单式取茎生叶域值 = 面积/卡数
+      // 主导位〔茎生叶卡 48 ⊂ 卡面 56 绝对多数——iris—coreopsis 沿承第九例〕，
+      // 双分支中按叶透峰值 0.32 择支）。
+
+      wind: { heightScale: 1.14286, swayPhaseK: 89.317, swayPhaseC: 4.1, swayAmplitude: 0.044, swayFrequency: 1.4, flutterPhaseK: 73.529, flutterPhaseC: 6.3, flutterAmplitude: 0.013, flutterFrequencyBase: 7, flutterFrequencySpan: 5 },
+      crownColor: COSMOS_PRESET_COLOR_ANCHORS.crownBlossom,
+      trunkColor: COSMOS_PRESET_COLOR_ANCHORS.stem,
+      variation: { hueCold: [0.98, 1, 1.04], hueWarm: [1.01, 1, 0.98], hueK: 5.317, hueC: 0.37, lumaBase: 0.95, lumaSpan: 0.1, lumaK: 7.113, lumaC: 0.19, transBase: 0.55, transSpan: 0.45, transK: 9.713, transC: 0.63, transColor: [0.62, 0.88, 0.3], transPeak: 0.32 },
+
+    },
+    crownPresets: {
+      // herb family 第九键（T015.9——**双卡 default+foliage 两行〔卡序反转惯例跨族
+      // 第十七例·herb 第九例——秋花轴 6-8 夏主窗 + 秋延至霜 9-11 的盛花统计态
+      // （epic「粉白秋花」选型语义承重段——秋延段为承重段 C7 记档）〕；无 autumn
+      // 行（**一年生冬枯——落叶宿根带外新谱位第九点**：Annual 霜杀无宿根 + 冬季
+      // 空档 Constraints 记档，hosta/hyl/misc/coreopsis 同判谱〕/ 无 winter 行〔冬
+      // 枯空档归族门变体线〕/ 无 clipped（草本无修剪几何语义）/ 无变体行
+      // （'Sensation'/'Purity'/'Seashells'/'Sonata'/'Versailles' 等 14 系品种域
+      // 域外记档归族门变体线——syringa var. alba → iris f. alba → … → miscanthus
+      // 判例链第十例——「波斯菊/格桑花」混称域防混入；'Purity' 白花纯系与
+      // population 白端的重叠语义记档：品种白系域外、种内变幅白端在档〕；**色值
+      // 经 COSMOS_PRESET_COLOR_ANCHORS import 消费——三处同源之三，禁手写字面量；
+      // 单源在 profile〔色锚冻结表续例——粉白 population 资产 9 键组织：舌轮三调
+      // population 色〔深紫红/玫红/白——misc 双色门两键的扩展三键〕+ 叶/茎/蕾三
+      // 器官绿 + 盘心黄亮 + 冠双行的增层位〕**）：default = ANCHORS.crownBlossom
+      // **0xaa7e82 盛花粉白花层 × 灰绿丝裂茎叶远距混相**（(170,126,130)——三调
+      // 加权花色〔rayPurple 0x8e3568 ×0.30 + rayPink 0xdc5f8a ×0.50 + rayWhite
+      // 0xf3ecef ×0.20 = (201,111,148)〕× 0.65 + leaf 0x709a62 ×0.35 派生：8 头
+      // × Ø4-5.5cm on 0.70-1.05m 多茎的花层高出细裸茎上方受光〔S4 远读「粉色
+      // 浮层」直证——高出花层主导远读端 0.65 权重，非严格面积比〕；盛花窗株级
+      // 统计态——蕾-开 + 三调 posHash 人口〔0.25 绿苞球 / 0.75 开态三调混生谱〕
+      // 的远读归并；**观花资产远读身份位**：头状花卡 @canopy 观距瓣形/点阵亚像素
+      // ⇒ 粉白花冠混相经本行承载〔default 命中 = 物种表 crownColor 同值——
+      // yedoensis 花相兜底/nerium 混相分层同型第二十一例〕；**crownBlossom 粉谱位
+      // herb 第二例**〔hyl 冷粉 0xa3b6ab R−G −19 绿主导后的饱和玫红端——R−G +44
+      // ∧ R−B +40 粉主导符号翻转差分〕+ 粉白 population 色轴第九位；**冠变管半变
+      // 例外行第二例**：两卡茎生叶相同渲〔presetSplitsGeometry 关花序层——花卡随
+      // 关；**主茎骨架管 160 恒不随卡 + 分枝生殖管 64 随花序层关**（双层管语义
+      // ——vs coreopsis「冠变管也变标准型」vs hyl「冠变管不变单层」的中间型〕：
+      // 总面互异型 default 336 ∥ foliage 256；管面 default 224 ∥ foliage 160〕）/
+      // foliage = ANCHORS.crownFoliage **0x8fb985 纯茎叶丝裂灰绿营养丛**（无花
+      // 纯叶态——一年生营养株相读向〔**一年生——foliage 行非全年有效**：Annual
+      // 霜杀 + 冬季空档 Constraints 记档——落叶宿根带外新谱位第九点，vs 鸢尾/
+      // 麦冬常绿、葱兰半常绿——hem/hosta/hyl/misc/coreopsis 同判第六例〕；
+      // (143,185,133)——叶第十绿丝裂灰绿混相端 leaf 0x709a62 的远距提亮派生端；
+      // **族内中亮中低饱和丝裂灰绿端**：R−B = +10 微暖尾 + G−R = 42 + luma ≈166
+      // 中高亮；**同绿对教训锁逐位核验**：≠ iris 0x8baf54 / ≠ hemerocallis
+      // 0x65ba57 / ≠ ophiopogon 0x428046 / ≠ hosta 0xadd158 / ≠ zephyranthes
+      // 0x63c47c / ≠ hylotelephium 0x8eb79e（R−B=−16 蓝绿冷端——本锚 +10 暖侧
+      // 符号差分）/ ≠ miscanthus 0x9fbe8c（19/31/175——本锚 10/42/166 三轴微差
+      // 互异）/ ≠ coreopsis 0x74bb4e（38/71——双轴差分）逐位〔既有冠色绿全列
+      // 核验〕；叶色两卡同源〔材质茎生叶域 GLSL 逐字同源〕，远近所见即所得）。
+
+      default: {
+        crownColor: COSMOS_PRESET_COLOR_ANCHORS.crownBlossom,
+      },
+      foliage: {
+        crownColor: COSMOS_PRESET_COLOR_ANCHORS.crownFoliage,
+      },
+
+    },
+    stage: createCosmosHandle,
+    materials: { leaf: createCosmosCanopyMaterial, bark: createCosmosScapeMaterial },
+    flutterTier: 1,
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

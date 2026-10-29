@@ -1,0 +1,234 @@
+{
+  "frame": "1920x1080",
+  "mode": "default",
+  "distM": 1,
+  "diffMask": {
+    "materialPixels": 4117,
+    "skyExcluded": 10011,
+    "bbox": {
+      "minX": 840,
+      "minY": 246,
+      "maxX": 1036,
+      "maxY": 597
+    },
+    "selfBoxPct": 5.9
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "plantSpan": {
+    "px": 352,
+    "pct": 49.4,
+    "canvasH": 712,
+    "clipped": false,
+    "heightEstM": 0.461,
+    "distM": 1,
+    "fovYDeg": 50
+  },
+  "pinkAxisPct": 4,
+  "pinkAxisPx": 166,
+  "whiteAxisPct": 0,
+  "whiteAxisPx": 2,
+  "goldAxisPct": 0,
+  "goldAxisPx": 1,
+  "threeWindowPx": 169,
+  "greenPct": 74.9,
+  "branchPct": 21,
+  "greenMean": {
+    "rgb": [
+      119.2,
+      168.4,
+      134.7
+    ],
+    "gMinusR": 49.1,
+    "luma": 149.8
+  },
+  "pinkMean": {
+    "rgb": [
+      175.1,
+      99.9,
+      147.1
+    ],
+    "rMinusG": 75.2,
+    "bMinusG": 47.2,
+    "bMinusR": -28,
+    "luma": 127.7
+  },
+  "whiteMean": {
+    "rgb": [
+      215,
+      216,
+      210.5
+    ],
+    "bMinusR": -4.5,
+    "luma": 215.1
+  },
+  "goldMean": {
+    "rgb": [
+      240,
+      215,
+      94
+    ],
+    "rMinusG": 25,
+    "gMinusB": 121,
+    "luma": 208.7
+  },
+  "bandProfile": [
+    {
+      "rows": "240-299",
+      "diff": 596,
+      "greenPct": 53,
+      "pinkPx": 166,
+      "whitePx": 2,
+      "goldPx": 1,
+      "otherPct": 19
+    },
+    {
+      "rows": "300-359",
+      "diff": 799,
+      "greenPct": 79,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 21
+    },
+    {
+      "rows": "360-419",
+      "diff": 607,
+      "greenPct": 83,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 17
+    },
+    {
+      "rows": "420-479",
+      "diff": 653,
+      "greenPct": 80,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 20
+    },
+    {
+      "rows": "480-539",
+      "diff": 839,
+      "greenPct": 74,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 26
+    },
+    {
+      "rows": "540-599",
+      "diff": 623,
+      "greenPct": 79,
+      "pinkPx": 0,
+      "whitePx": 0,
+      "goldPx": 0,
+      "otherPct": 21
+    }
+  ],
+  "anchors": {
+    "leaf": {
+      "hex": "#709a62",
+      "rgb": [
+        112,
+        154,
+        98
+      ],
+      "gMinusR": 42,
+      "note": "第十绿丝裂灰绿混相端（羽裂透空叶远读混相暗化效应）"
+    },
+    "stem": {
+      "hex": "#5f8f52",
+      "rgb": [
+        95,
+        143,
+        82
+      ],
+      "gMinusR": 48,
+      "note": "主茎+分枝管绿（foliage 恒消费管色键第二例——例外行主茎管保留）"
+    },
+    "budGreen": {
+      "hex": "#82b56e",
+      "rgb": [
+        130,
+        181,
+        110
+      ],
+      "gMinusR": 51,
+      "note": "蕾态绿苞球端（posHash < 0.25 人口——绿支读向端）"
+    },
+    "rayPurple": {
+      "hex": "#8e3568",
+      "rgb": [
+        142,
+        53,
+        104
+      ],
+      "rMinusG": 89,
+      "bMinusG": 51,
+      "luma": 82,
+      "note": "深紫红端（三调 0.30——粉紫窗深端主锚）"
+    },
+    "rayPink": {
+      "hex": "#dc5f8a",
+      "rgb": [
+        220,
+        95,
+        138
+      ],
+      "rMinusG": 125,
+      "bMinusG": 43,
+      "luma": 137,
+      "note": "玫红主档（三调 0.50——粉紫窗明端主锚）"
+    },
+    "rayWhite": {
+      "hex": "#f3ecef",
+      "rgb": [
+        243,
+        236,
+        239
+      ],
+      "luma": 237.6,
+      "chroma": 7,
+      "note": "白端（三调 0.20——白窗主锚；014.10R 白短波修适用候选端）"
+    },
+    "discGold": {
+      "hex": "#f0c53c",
+      "rgb": [
+        240,
+        197,
+        60
+      ],
+      "rMinusG": 43,
+      "gMinusB": 137,
+      "luma": 176,
+      "note": "盘心黄亮层（vs coreopsis discBronze 深金青铜——同科双色读向差分）"
+    },
+    "crownBlossom": {
+      "hex": "#aa7e82",
+      "rgb": [
+        170,
+        126,
+        130
+      ],
+      "rMinusG": 44,
+      "bMinusG": 4,
+      "note": "三调加权花色 × 灰绿叶混相远距冠色行（b−g 4 < 20 不入粉窗——远读承载色非近帧窗内人口）"
+    },
+    "crownFoliage": {
+      "hex": "#8fb985",
+      "rgb": [
+        143,
+        185,
+        133
+      ],
+      "gMinusR": 42
+    }
+  },
+  "bands": null
+}
