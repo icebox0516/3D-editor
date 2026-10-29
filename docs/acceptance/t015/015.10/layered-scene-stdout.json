@@ -1,0 +1,18 @@
+{
+  "canary": {
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "stats": {
+    "drawCalls": 59,
+    "triangles": 169670,
+    "geometries": 38,
+    "textures": 5,
+    "programs": 54,
+    "objects": 12
+  },
+  "consoleNoise": 0
+}

@@ -1,0 +1,15 @@
+[perf] canary+env done: "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+[perf] baseline fps 913.5
+[perf] asset_herb_iris done (fps@tiers: 646/653/619/562/438)
+[perf] asset_herb_hemerocallis done (fps@tiers: 541/632/544/466/388)
+[perf] asset_herb_ophiopogon done (fps@tiers: 741/731/719/559/441)
+[perf] asset_herb_hosta done (fps@tiers: 670/629/564/496/428)
+[perf] asset_herb_zephyranthes done (fps@tiers: 899/811/704/583/464)
+[perf] asset_herb_hylotelephium done (fps@tiers: 673/654/611/547/458)
+[perf] asset_herb_miscanthus done (fps@tiers: 455/433/437/460/403)
+[perf] asset_herb_coreopsis done (fps@tiers: 678/641/617/609/446)
+[perf] asset_herb_cosmos done (fps@tiers: 660/617/561/466/416)
+[perf] contract asset_herb_hemerocallis done
+[perf] contract asset_herb_miscanthus done
+[perf] contract asset_herb_hylotelephium done
+[perf] shadow A/B done: off 515 vs on 475

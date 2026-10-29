@@ -1,0 +1,60 @@
+{
+ "canary": {
+  "window": [
+   1920,
+   1080
+  ],
+  "dpr": 1
+ },
+ "layers": {
+  "front": {
+   "path": "__tree3aPerf.place 产品路径",
+   "members": [
+    "iris",
+    "hemerocallis",
+    "hosta",
+    "zephyranthes"
+   ],
+   "count": 12,
+   "spacing": 1.6,
+   "at": "origin 4x3 网格"
+  },
+  "mid": {
+   "path": "物种 Stage mount",
+   "euonymus": {
+    "x": -2.5,
+    "z": -7
+   },
+   "nandina": {
+    "x": 2.5,
+    "z": -7
+   }
+  },
+  "back": {
+   "path": "物种 Stage mount",
+   "camphor": {
+    "x": -4.5,
+    "z": -15
+   },
+   "cedrus": {
+    "x": 4.5,
+    "z": -15
+   }
+  }
+ },
+ "pose": {
+  "distance": 20,
+  "azimuthDeg": 35,
+  "elevationDeg": 6,
+  "target": "nandina 视心高 0.85（探针 A/B 择优——B 视心 3.6 草本压底弃用）"
+ },
+ "stats": {
+  "drawCalls": 59,
+  "triangles": 169670,
+  "geometries": 38,
+  "textures": 5,
+  "programs": 54,
+  "objects": 12
+ },
+ "consoleNoise": []
+}

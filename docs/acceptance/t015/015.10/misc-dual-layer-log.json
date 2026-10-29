@@ -1,0 +1,106 @@
+{
+ "canary": {
+  "window": [
+   1920,
+   1080
+  ],
+  "dpr": 1
+ },
+ "pose": {
+  "distance": 8,
+  "azimuthDeg": 35,
+  "elevationDeg": 8,
+  "target": "misc 视心高 0.8（M8 主距档——miscanthusStage.VIEW_DISTANCE 同值）"
+ },
+ "placement": {
+  "path": "__tree3aPerf.place 产品路径",
+  "count": 1,
+  "assetId": "asset_herb_miscanthus",
+  "seed": 1
+ },
+ "stats": {
+  "drawCalls": 7,
+  "triangles": 1022,
+  "geometries": 15,
+  "textures": 5,
+  "programs": 9,
+  "objects": 1
+ },
+ "bbox": {
+  "stats": {
+   "drawCalls": 7,
+   "triangles": 1022,
+   "geometries": 15,
+   "textures": 5,
+   "programs": 9,
+   "objects": 1
+  }
+ },
+ "consoleNoise": [],
+ "geometryLift": {
+  "method": "页面动态 import 直读 miscanthusGeometry High default 全顶点 v 域分治（v<3 fan 叶 / v>=6 穗面卡；首顶点=卡根误样已修正——全顶点扫描）",
+  "slots": [
+   {
+    "slot": 0,
+    "leafTop": 0.613,
+    "plumeTop": 1.573,
+    "culmTop": 1.158,
+    "lift": 0.96
+   },
+   {
+    "slot": 1,
+    "leafTop": 0.585,
+    "plumeTop": 1.389,
+    "culmTop": 1.024,
+    "lift": 0.804
+   },
+   {
+    "slot": 2,
+    "leafTop": 0.443,
+    "plumeTop": 1.819,
+    "culmTop": 1.291,
+    "lift": 1.375
+   },
+   {
+    "slot": 3,
+    "leafTop": 0.708,
+    "plumeTop": 1.748,
+    "culmTop": 1.299,
+    "lift": 1.04
+   },
+   {
+    "slot": 4,
+    "leafTop": 0.552,
+    "plumeTop": 1.885,
+    "culmTop": 1.388,
+    "lift": 1.333
+   },
+   {
+    "slot": 5,
+    "leafTop": 0.7,
+    "plumeTop": 1.938,
+    "culmTop": 1.405,
+    "lift": 1.239
+   },
+   {
+    "slot": 6,
+    "leafTop": 0.633,
+    "plumeTop": 1.745,
+    "culmTop": 1.255,
+    "lift": 1.112
+   },
+   {
+    "slot": 7,
+    "leafTop": 0.483,
+    "plumeTop": 1.577,
+    "culmTop": 1.157,
+    "lift": 1.094
+   }
+  ],
+  "liftBandM": [
+   0.804,
+   1.375
+  ],
+  "gate": "lift >= 0.4m（任务书 B5 判据）——8/8 槽过（几何实数承重；帧内株为产品路径 seed=1 槽路由株，必 ≥0.804）"
+ }
+}

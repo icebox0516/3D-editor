@@ -1,0 +1,860 @@
+{
+ "method": "几何同源实数（页面动态 import 直读）+ 像素实数（az90/el0 正交等效帧差分三簇分段）双源；带 = herb-engineering-baseline.json spanRatio",
+ "members": {
+  "iris": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.446,
+      "xExt": 0.386,
+      "zExt": 0.47
+     },
+     "mid": {
+      "h": 0.446,
+      "xExt": 0.384,
+      "zExt": 0.47
+     },
+     "low": {
+      "h": 0.462,
+      "xExt": 0.53,
+      "zExt": 0.54
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 0.995,
+     "midSpanZ": 1,
+     "midSpanY": 1,
+     "lowH": 1.036,
+     "lowW": 1.149
+    },
+    "band": {
+     "mid": [
+      0.8,
+      1.001
+     ],
+     "lowH": [
+      1,
+      1.11
+     ],
+     "lowW": [
+      0.98,
+      1.55
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       541,
+       676
+      ],
+      "wPx": 136,
+      "hPx": 141,
+      "maskPx": 6090
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       889,
+       1003
+      ],
+      "wPx": 115,
+      "hPx": 142,
+      "maskPx": 6075
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1216,
+       1363
+      ],
+      "wPx": 148,
+      "hPx": 149,
+      "maskPx": 16372
+     }
+    ],
+    "midH": 1.007,
+    "lowH": 1.057,
+    "lowW": 1.088
+   },
+   "pxVsGeoDelta": {
+    "midH": 0.007,
+    "lowH": 0.021,
+    "lowW": -0.061
+   }
+  },
+  "hemerocallis": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 1.153,
+      "xExt": 0.658,
+      "zExt": 0.747
+     },
+     "mid": {
+      "h": 1.153,
+      "xExt": 0.658,
+      "zExt": 0.747
+     },
+     "low": {
+      "h": 1.174,
+      "xExt": 0.712,
+      "zExt": 0.849
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 1,
+     "midSpanZ": 1,
+     "midSpanY": 1,
+     "lowH": 1.018,
+     "lowW": 1.137
+    },
+    "band": {
+     "mid": [
+      0.93,
+      1.01
+     ],
+     "lowH": [
+      1.01,
+      1.13
+     ],
+     "lowW": [
+      1.02,
+      1.6
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       521,
+       711
+      ],
+      "wPx": 191,
+      "hPx": 330,
+      "maskPx": 14688
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       860,
+       1027
+      ],
+      "wPx": 168,
+      "hPx": 329,
+      "maskPx": 11456
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1198,
+       1403
+      ],
+      "wPx": 206,
+      "hPx": 344,
+      "maskPx": 31674
+     }
+    ],
+    "midH": 0.997,
+    "lowH": 1.042,
+    "lowW": 1.079
+   },
+   "pxVsGeoDelta": {
+    "midH": -0.003,
+    "lowH": 0.024,
+    "lowW": -0.058
+   }
+  },
+  "ophiopogon": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.277,
+      "xExt": 0.213,
+      "zExt": 0.2
+     },
+     "mid": {
+      "h": 0.271,
+      "xExt": 0.202,
+      "zExt": 0.163
+     },
+     "low": {
+      "h": 0.291,
+      "xExt": 0.24,
+      "zExt": 0.236
+     }
+    },
+    "ratios": {
+     "midSpan": 0.948,
+     "midSpanX": 0.948,
+     "midSpanZ": 0.815,
+     "midSpanY": 0.978,
+     "lowH": 1.051,
+     "lowW": 1.127
+    },
+    "band": {
+     "mid": [
+      0.83,
+      1.001
+     ],
+     "lowH": [
+      1.05,
+      1.11
+     ],
+     "lowW": [
+      1.1,
+      1.22
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       607,
+       707
+      ],
+      "wPx": 101,
+      "hPx": 129,
+      "maskPx": 3047
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       921,
+       1004
+      ],
+      "wPx": 84,
+      "hPx": 124,
+      "maskPx": 2392
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1202,
+       1316
+      ],
+      "wPx": 115,
+      "hPx": 148,
+      "maskPx": 14653
+     }
+    ],
+    "midH": 0.961,
+    "lowH": 1.147,
+    "lowW": 1.139
+   },
+   "pxVsGeoDelta": {
+    "midH": -0.017,
+    "lowH": 0.096,
+    "lowW": 0.012
+   }
+  },
+  "hosta": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.587,
+      "xExt": 0.473,
+      "zExt": 0.582
+     },
+     "mid": {
+      "h": 0.587,
+      "xExt": 0.472,
+      "zExt": 0.514
+     },
+     "low": {
+      "h": 0.597,
+      "xExt": 0.555,
+      "zExt": 0.666
+     }
+    },
+    "ratios": {
+     "midSpan": 0.883,
+     "midSpanX": 0.998,
+     "midSpanZ": 0.883,
+     "midSpanY": 1,
+     "lowH": 1.017,
+     "lowW": 1.144
+    },
+    "band": {
+     "mid": [
+      0.66,
+      1.001
+     ],
+     "lowH": [
+      0.94,
+      1.19
+     ],
+     "lowW": [
+      0.99,
+      1.52
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       572,
+       709
+      ],
+      "wPx": 138,
+      "hPx": 172,
+      "maskPx": 9286
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       883,
+       1017
+      ],
+      "wPx": 135,
+      "hPx": 171,
+      "maskPx": 6674
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1210,
+       1376
+      ],
+      "wPx": 167,
+      "hPx": 177,
+      "maskPx": 12425
+     }
+    ],
+    "midH": 0.994,
+    "lowH": 1.029,
+    "lowW": 1.21
+   },
+   "pxVsGeoDelta": {
+    "midH": -0.006,
+    "lowH": 0.012,
+    "lowW": 0.066
+   }
+  },
+  "zephyranthes": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.224,
+      "xExt": 0.165,
+      "zExt": 0.152
+     },
+     "mid": {
+      "h": 0.211,
+      "xExt": 0.165,
+      "zExt": 0.152
+     },
+     "low": {
+      "h": 0.236,
+      "xExt": 0.174,
+      "zExt": 0.186
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 1,
+     "midSpanZ": 1,
+     "midSpanY": 0.942,
+     "lowH": 1.054,
+     "lowW": 1.127
+    },
+    "band": {
+     "mid": [
+      0.94,
+      1.001
+     ],
+     "lowH": [
+      1.03,
+      1.1
+     ],
+     "lowW": [
+      0.99,
+      1.26
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       676,
+       741
+      ],
+      "wPx": 66,
+      "hPx": 102,
+      "maskPx": 1646
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       921,
+       991
+      ],
+      "wPx": 71,
+      "hPx": 101,
+      "maskPx": 1423
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1166,
+       1249
+      ],
+      "wPx": 84,
+      "hPx": 119,
+      "maskPx": 8498
+     }
+    ],
+    "midH": 0.99,
+    "lowH": 1.167,
+    "lowW": 1.273
+   },
+   "pxVsGeoDelta": {
+    "midH": 0.048,
+    "lowH": 0.113,
+    "lowW": 0.146
+   }
+  },
+  "hylotelephium": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.371,
+      "xExt": 0.224,
+      "zExt": 0.242
+     },
+     "mid": {
+      "h": 0.371,
+      "xExt": 0.224,
+      "zExt": 0.242
+     },
+     "low": {
+      "h": 0.371,
+      "xExt": 0.23,
+      "zExt": 0.251
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 1,
+     "midSpanZ": 1,
+     "midSpanY": 1,
+     "lowH": 1,
+     "lowW": 1.037
+    },
+    "band": {
+     "mid": [
+      0.88,
+      1.001
+     ],
+     "lowH": [
+      0.99,
+      1.001
+     ],
+     "lowW": [
+      1.03,
+      1.2
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       533,
+       645
+      ],
+      "wPx": 113,
+      "hPx": 187,
+      "maskPx": 4450
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       888,
+       998
+      ],
+      "wPx": 111,
+      "hPx": 187,
+      "maskPx": 3782
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1245,
+       1357
+      ],
+      "wPx": 113,
+      "hPx": 185,
+      "maskPx": 13093
+     }
+    ],
+    "midH": 1,
+    "lowH": 0.989,
+    "lowW": 1
+   },
+   "pxVsGeoDelta": {
+    "midH": 0,
+    "lowH": -0.011,
+    "lowW": -0.037
+   }
+  },
+  "miscanthus": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 1.573,
+      "xExt": 1.002,
+      "zExt": 1.167
+     },
+     "mid": {
+      "h": 1.573,
+      "xExt": 1.002,
+      "zExt": 1.167
+     },
+     "low": {
+      "h": 1.599,
+      "xExt": 1.077,
+      "zExt": 1.167
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 1,
+     "midSpanZ": 1,
+     "midSpanY": 1,
+     "lowH": 1.017,
+     "lowW": 1
+    },
+    "band": {
+     "mid": [
+      0.81,
+      1.001
+     ],
+     "lowH": [
+      1,
+      1.32
+     ],
+     "lowW": [
+      1,
+      1.33
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       532,
+       700
+      ],
+      "wPx": 169,
+      "hPx": 276,
+      "maskPx": 5473
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       877,
+       1031
+      ],
+      "wPx": 155,
+      "hPx": 276,
+      "maskPx": 5934
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1205,
+       1389
+      ],
+      "wPx": 185,
+      "hPx": 285,
+      "maskPx": 19483
+     }
+    ],
+    "midH": 1,
+    "lowH": 1.033,
+    "lowW": 1.095
+   },
+   "pxVsGeoDelta": {
+    "midH": 0,
+    "lowH": 0.016,
+    "lowW": 0.095
+   }
+  },
+  "coreopsis": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.532,
+      "xExt": 0.413,
+      "zExt": 0.331
+     },
+     "mid": {
+      "h": 0.532,
+      "xExt": 0.374,
+      "zExt": 0.291
+     },
+     "low": {
+      "h": 0.542,
+      "xExt": 0.463,
+      "zExt": 0.463
+     }
+    },
+    "ratios": {
+     "midSpan": 0.906,
+     "midSpanX": 0.906,
+     "midSpanZ": 0.879,
+     "midSpanY": 1,
+     "lowH": 1.019,
+     "lowW": 1.121
+    },
+    "band": {
+     "mid": [
+      0.84,
+      1
+     ],
+     "lowH": [
+      1.01,
+      1.51
+     ],
+     "lowW": [
+      1.03,
+      1.39
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       545,
+       705
+      ],
+      "wPx": 161,
+      "hPx": 211,
+      "maskPx": 4643
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       857,
+       998
+      ],
+      "wPx": 142,
+      "hPx": 212,
+      "maskPx": 4573
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1167,
+       1346
+      ],
+      "wPx": 180,
+      "hPx": 218,
+      "maskPx": 15393
+     }
+    ],
+    "midH": 1.005,
+    "lowH": 1.033,
+    "lowW": 1.118
+   },
+   "pxVsGeoDelta": {
+    "midH": 0.005,
+    "lowH": 0.014,
+    "lowW": -0.003
+   }
+  },
+  "cosmos": {
+   "geometry": {
+    "levels": {
+     "high": {
+      "h": 0.921,
+      "xExt": 0.679,
+      "zExt": 0.554
+     },
+     "mid": {
+      "h": 0.921,
+      "xExt": 0.679,
+      "zExt": 0.554
+     },
+     "low": {
+      "h": 0.921,
+      "xExt": 0.679,
+      "zExt": 0.562
+     }
+    },
+    "ratios": {
+     "midSpan": 1,
+     "midSpanX": 1,
+     "midSpanZ": 1,
+     "midSpanY": 1,
+     "lowH": 1,
+     "lowW": 1
+    },
+    "band": {
+     "mid": [
+      0.98,
+      1.001
+     ],
+     "lowH": [
+      0.98,
+      1.05
+     ],
+     "lowW": [
+      0.99,
+      1.25
+     ]
+    },
+    "inBand": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    },
+    "envelopeIn": {
+     "mid": true,
+     "lowH": true,
+     "lowW": true
+    }
+   },
+   "pixel": {
+    "clusters": [
+     {
+      "level": "high",
+      "xRange": [
+       525,
+       728
+      ],
+      "wPx": 204,
+      "hPx": 314,
+      "maskPx": 4535
+     },
+     {
+      "level": "mid",
+      "xRange": [
+       833,
+       1043
+      ],
+      "wPx": 211,
+      "hPx": 313,
+      "maskPx": 4154
+     },
+     {
+      "level": "low",
+      "xRange": [
+       1141,
+       1358
+      ],
+      "wPx": 218,
+      "hPx": 314,
+      "maskPx": 27823
+     }
+    ],
+    "midH": 0.997,
+    "lowH": 1,
+    "lowW": 1.069
+   },
+   "pxVsGeoDelta": {
+    "midH": -0.003,
+    "lowH": 0,
+    "lowW": 0.069
+   }
+  }
+ }
+}

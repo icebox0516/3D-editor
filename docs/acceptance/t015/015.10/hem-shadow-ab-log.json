@@ -1,0 +1,25 @@
+{
+ "canary": {
+  "window": [
+   1920,
+   1080
+  ],
+  "dpr": 1
+ },
+ "pose": {
+  "distance": 2,
+  "azimuthDeg": 35,
+  "elevationDeg": 12,
+  "spacing": 1.2,
+  "count": 3
+ },
+ "stats": {
+  "drawCalls": 9,
+  "triangles": 4424,
+  "geometries": 18,
+  "textures": 5,
+  "programs": 15,
+  "objects": 3
+ },
+ "consoleNoise": []
+}

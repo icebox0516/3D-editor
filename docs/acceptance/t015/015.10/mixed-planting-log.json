@@ -1,0 +1,533 @@
+{
+ "canary": {
+  "window": [
+   1920,
+   1080
+  ],
+  "dpr": 1,
+  "main": {
+   "w": 1292,
+   "h": 932
+  }
+ },
+ "assembly": {
+  "assetIds": [
+   "asset_herb_iris",
+   "asset_herb_hemerocallis",
+   "asset_herb_ophiopogon",
+   "asset_herb_hosta",
+   "asset_herb_zephyranthes",
+   "asset_herb_hylotelephium",
+   "asset_herb_miscanthus",
+   "asset_herb_coreopsis",
+   "asset_herb_cosmos",
+   "asset_tree_camphor",
+   "asset_tree_celtis",
+   "asset_tree_cedrus",
+   "asset_tree_metasequoia"
+  ],
+  "count": 26,
+  "spacing": 2,
+  "seedBase": 1,
+  "preset": "default"
+ },
+ "pose": {
+  "convention": "草本视心高机位（window.__miscanthus.view 共享相机：target (0,0.8,0)、az35/el8）——014.13 同款 tree3aPerf.view（el12/视心 3.6）首跑结构性失败（乔冠墙遮蔽草本 0 丛可辨），证据 frames/mixed-planting-*-treepose-evidence.png；距离 12/24 任务书口径不变",
+  "distances": [
+   12,
+   24
+  ]
+ },
+ "probeConvention": "place({count:1, assetId, seedBase:1+i}) 单株原点同机位减空场基线（与网格株同 asset/seed/变体；原点=网格中心距，边缘株 LOD 偏差记档见脚本头注）",
+ "frames": {
+  "12": {
+   "stats": {
+    "drawCalls": 103,
+    "triangles": 565102,
+    "geometries": 62,
+    "textures": 5,
+    "programs": 102,
+    "objects": 26
+   },
+   "distribution": {
+    "instances": {
+     "high": 9,
+     "mid": 7,
+     "low": 0,
+     "canopy": 10,
+     "culled": 0
+    },
+    "buckets": {
+     "high": 8,
+     "mid": 7,
+     "low": 0,
+     "canopy": 10,
+     "culled": 0
+    },
+    "transitionInstances": 0,
+    "transitionTargets": {
+     "high": 0,
+     "mid": 0,
+     "low": 0,
+     "canopy": 0,
+     "culled": 0
+    },
+    "shadowCasterInstances": 26,
+    "transition": {
+     "instances": 0,
+     "buckets": 0,
+     "dualSubmitBuckets": 0
+    }
+   },
+   "probeBaseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 76,
+    "textures": 5,
+    "programs": 111,
+    "objects": 0
+   }
+  },
+  "24": {
+   "stats": {
+    "drawCalls": 109,
+    "triangles": 562467,
+    "geometries": 76,
+    "textures": 5,
+    "programs": 111,
+    "objects": 26
+   },
+   "distribution": {
+    "instances": {
+     "high": 8,
+     "mid": 6,
+     "low": 0,
+     "canopy": 11,
+     "culled": 1
+    },
+    "buckets": {
+     "high": 7,
+     "mid": 6,
+     "low": 0,
+     "canopy": 16,
+     "culled": 1
+    },
+    "transitionInstances": 5,
+    "transitionTargets": {
+     "high": 0,
+     "mid": 0,
+     "low": 0,
+     "canopy": 5,
+     "culled": 0
+    },
+    "shadowCasterInstances": 25,
+    "transition": {
+     "instances": 5,
+     "buckets": 10,
+     "dualSubmitBuckets": 5
+    }
+   },
+   "probeBaseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 76,
+    "textures": 5,
+    "programs": 111,
+    "objects": 0
+   }
+  }
+ },
+ "plants": [
+  {
+   "i": 0,
+   "asset": "asset_herb_iris",
+   "seed": 1,
+   "x": -5,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 110,
+    "24": 110
+   }
+  },
+  {
+   "i": 1,
+   "asset": "asset_herb_hemerocallis",
+   "seed": 2,
+   "x": -3,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 1148,
+    "24": 1148
+   }
+  },
+  {
+   "i": 2,
+   "asset": "asset_herb_ophiopogon",
+   "seed": 3,
+   "x": -1,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 134,
+    "24": 134
+   }
+  },
+  {
+   "i": 3,
+   "asset": "asset_herb_hosta",
+   "seed": 4,
+   "x": 1,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 792,
+    "24": 102
+   }
+  },
+  {
+   "i": 4,
+   "asset": "asset_herb_zephyranthes",
+   "seed": 5,
+   "x": 3,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 0
+   },
+   "tri": {
+    "12": 110,
+    "24": 0
+   }
+  },
+  {
+   "i": 5,
+   "asset": "asset_herb_hylotelephium",
+   "seed": 6,
+   "x": 5,
+   "z": -4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 102,
+    "24": 102
+   }
+  },
+  {
+   "i": 6,
+   "asset": "asset_herb_miscanthus",
+   "seed": 7,
+   "x": -5,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 880,
+    "24": 880
+   }
+  },
+  {
+   "i": 7,
+   "asset": "asset_herb_coreopsis",
+   "seed": 8,
+   "x": -3,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 190,
+    "24": 190
+   }
+  },
+  {
+   "i": 8,
+   "asset": "asset_herb_cosmos",
+   "seed": 9,
+   "x": -1,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 624,
+    "24": 166
+   }
+  },
+  {
+   "i": 9,
+   "asset": "asset_tree_camphor",
+   "seed": 10,
+   "x": 1,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 66656,
+    "24": 66656
+   }
+  },
+  {
+   "i": 10,
+   "asset": "asset_tree_celtis",
+   "seed": 11,
+   "x": 3,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 74648,
+    "24": 74648
+   }
+  },
+  {
+   "i": 11,
+   "asset": "asset_tree_cedrus",
+   "seed": 12,
+   "x": 5,
+   "z": -2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 67392,
+    "24": 67392
+   }
+  },
+  {
+   "i": 12,
+   "asset": "asset_tree_metasequoia",
+   "seed": 13,
+   "x": -5,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 70208,
+    "24": 70208
+   }
+  },
+  {
+   "i": 13,
+   "asset": "asset_herb_iris",
+   "seed": 14,
+   "x": -3,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 110,
+    "24": 110
+   }
+  },
+  {
+   "i": 14,
+   "asset": "asset_herb_hemerocallis",
+   "seed": 15,
+   "x": -1,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 1148,
+    "24": 126
+   }
+  },
+  {
+   "i": 15,
+   "asset": "asset_herb_ophiopogon",
+   "seed": 16,
+   "x": 1,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 134,
+    "24": 134
+   }
+  },
+  {
+   "i": 16,
+   "asset": "asset_herb_hosta",
+   "seed": 17,
+   "x": 3,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 792,
+    "24": 102
+   }
+  },
+  {
+   "i": 17,
+   "asset": "asset_herb_zephyranthes",
+   "seed": 18,
+   "x": 5,
+   "z": 0,
+   "dc": {
+    "12": 4,
+    "24": 0
+   },
+   "tri": {
+    "12": 110,
+    "24": 0
+   }
+  },
+  {
+   "i": 18,
+   "asset": "asset_herb_hylotelephium",
+   "seed": 19,
+   "x": -5,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 102,
+    "24": 102
+   }
+  },
+  {
+   "i": 19,
+   "asset": "asset_herb_miscanthus",
+   "seed": 20,
+   "x": -3,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 1008,
+    "24": 880
+   }
+  },
+  {
+   "i": 20,
+   "asset": "asset_herb_coreopsis",
+   "seed": 21,
+   "x": -1,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 190,
+    "24": 190
+   }
+  },
+  {
+   "i": 21,
+   "asset": "asset_herb_cosmos",
+   "seed": 22,
+   "x": 1,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 624,
+    "24": 166
+   }
+  },
+  {
+   "i": 22,
+   "asset": "asset_tree_camphor",
+   "seed": 23,
+   "x": 3,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 67404,
+    "24": 67404
+   }
+  },
+  {
+   "i": 23,
+   "asset": "asset_tree_celtis",
+   "seed": 24,
+   "x": 5,
+   "z": 2,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 72768,
+    "24": 72768
+   }
+  },
+  {
+   "i": 24,
+   "asset": "asset_tree_cedrus",
+   "seed": 25,
+   "x": -5,
+   "z": 4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 67392,
+    "24": 67392
+   }
+  },
+  {
+   "i": 25,
+   "asset": "asset_tree_metasequoia",
+   "seed": 26,
+   "x": -3,
+   "z": 4,
+   "dc": {
+    "12": 4,
+    "24": 4
+   },
+   "tri": {
+    "12": 70312,
+    "24": 70312
+   }
+  }
+ ],
+ "consoleNoise": []
+}

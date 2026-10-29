@@ -1,0 +1,11 @@
+{
+  "canary": {
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "members": 9,
+  "consoleNoise": 0
+}

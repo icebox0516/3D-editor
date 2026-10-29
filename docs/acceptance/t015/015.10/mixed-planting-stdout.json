@@ -1,0 +1,33 @@
+{
+  "canary": {
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "frames": {
+    "12": {
+      "drawCalls": 103,
+      "triangles": 565102,
+      "geometries": 62,
+      "textures": 5,
+      "programs": 102,
+      "objects": 26
+    },
+    "24": {
+      "drawCalls": 109,
+      "triangles": 562467,
+      "geometries": 76,
+      "textures": 5,
+      "programs": 111,
+      "objects": 26
+    }
+  },
+  "plants": 26,
+  "consoleNoise": 0
+}

@@ -1,0 +1,253 @@
+{
+  "canary": {
+    "handlesReady": true,
+    "canvasCount": 3,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "frames": {
+    "iris": {
+      "distance": 3,
+      "targetY": 0.2,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 360,
+        "fanLeafTriangles": 70,
+        "scapeCardTriangles": 36,
+        "flowerTriangles": 36,
+        "fanLeafCards": 35,
+        "scapeCards": 18,
+        "flowerCards": 18,
+        "cardTriangles": 142,
+        "cardCount": 71
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 70,
+        "scapeCardTriangles": 0,
+        "flowerTriangles": 0,
+        "fanLeafCards": 35,
+        "scapeCards": 0,
+        "flowerCards": 0,
+        "cardTriangles": 70,
+        "cardCount": 35
+      }
+    },
+    "hemerocallis": {
+      "distance": 7,
+      "targetY": 0.6,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 1200,
+        "fanLeafTriangles": 126,
+        "bractCardTriangles": 60,
+        "flowerTriangles": 84,
+        "fanLeafCards": 63,
+        "bractCards": 30,
+        "flowerCards": 42,
+        "cardTriangles": 270,
+        "cardCount": 135
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 126,
+        "bractCardTriangles": 0,
+        "flowerTriangles": 0,
+        "fanLeafCards": 63,
+        "bractCards": 0,
+        "flowerCards": 0,
+        "cardTriangles": 126,
+        "cardCount": 63
+      }
+    },
+    "ophiopogon": {
+      "distance": 3,
+      "targetY": 0.15,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 120,
+        "fanLeafTriangles": 160,
+        "bractCardTriangles": 40,
+        "fruitTriangles": 80,
+        "fanLeafCards": 80,
+        "bractCards": 20,
+        "fruitCards": 40,
+        "cardTriangles": 280,
+        "cardCount": 140
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 160,
+        "bractCardTriangles": 0,
+        "fruitTriangles": 0,
+        "fanLeafCards": 80,
+        "bractCards": 0,
+        "fruitCards": 0,
+        "cardTriangles": 160,
+        "cardCount": 80
+      }
+    },
+    "hosta": {
+      "distance": 3,
+      "targetY": 0.3,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 250,
+        "fanLeafTriangles": 32,
+        "scapeCardTriangles": 100,
+        "flowerTriangles": 80,
+        "fanLeafCards": 16,
+        "scapeCards": 50,
+        "flowerCards": 40,
+        "cardTriangles": 212,
+        "cardCount": 106
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 32,
+        "scapeCardTriangles": 0,
+        "flowerTriangles": 0,
+        "fanLeafCards": 16,
+        "scapeCards": 0,
+        "flowerCards": 0,
+        "cardTriangles": 32,
+        "cardCount": 16
+      }
+    },
+    "zephyranthes": {
+      "distance": 3,
+      "targetY": 0.1,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 144,
+        "fanLeafTriangles": 50,
+        "involucrumCardTriangles": 12,
+        "flowerTriangles": 12,
+        "fanLeafCards": 25,
+        "involucrumCards": 6,
+        "flowerCards": 6,
+        "cardTriangles": 74,
+        "cardCount": 37
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 50,
+        "involucrumCardTriangles": 0,
+        "flowerTriangles": 0,
+        "fanLeafCards": 25,
+        "involucrumCards": 0,
+        "flowerCards": 0,
+        "cardTriangles": 50,
+        "cardCount": 25
+      }
+    },
+    "hylotelephium": {
+      "distance": 3,
+      "targetY": 0.2,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 200,
+        "caulineLeafTriangles": 96,
+        "flowerTriangles": 320,
+        "caulineLeafCards": 48,
+        "flowerCards": 160,
+        "cardTriangles": 416,
+        "cardCount": 208
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 200,
+        "caulineLeafTriangles": 96,
+        "flowerTriangles": 0,
+        "caulineLeafCards": 48,
+        "flowerCards": 0,
+        "cardTriangles": 96,
+        "cardCount": 48
+      }
+    },
+    "miscanthus": {
+      "distance": 8,
+      "targetY": 0.8,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 300,
+        "fanLeafTriangles": 192,
+        "plumeTriangles": 12,
+        "fanLeafCards": 96,
+        "plumeCards": 6,
+        "cardTriangles": 204,
+        "cardCount": 102
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 192,
+        "plumeTriangles": 0,
+        "fanLeafCards": 96,
+        "plumeCards": 0,
+        "cardTriangles": 192,
+        "cardCount": 96
+      }
+    },
+    "coreopsis": {
+      "distance": 3,
+      "targetY": 0.25,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 320,
+        "fanLeafTriangles": 60,
+        "caulineLeafTriangles": 40,
+        "headTriangles": 20,
+        "fanLeafCards": 30,
+        "caulineLeafCards": 20,
+        "headCards": 10,
+        "cardTriangles": 120,
+        "cardCount": 60
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 0,
+        "fanLeafTriangles": 60,
+        "caulineLeafTriangles": 0,
+        "headTriangles": 0,
+        "fanLeafCards": 30,
+        "caulineLeafCards": 0,
+        "headCards": 0,
+        "cardTriangles": 60,
+        "cardCount": 30
+      }
+    },
+    "cosmos": {
+      "distance": 8,
+      "targetY": 0.45,
+      "default": {
+        "mounted": true,
+        "tubeTriangles": 224,
+        "caulineLeafTriangles": 96,
+        "headTriangles": 16,
+        "caulineLeafCards": 48,
+        "headCards": 8,
+        "cardTriangles": 112,
+        "cardCount": 56
+      },
+      "foliage": {
+        "mounted": true,
+        "tubeTriangles": 160,
+        "caulineLeafTriangles": 96,
+        "headTriangles": 0,
+        "caulineLeafCards": 48,
+        "headCards": 0,
+        "cardTriangles": 96,
+        "cardCount": 48
+      }
+    }
+  },
+  "console": []
+}

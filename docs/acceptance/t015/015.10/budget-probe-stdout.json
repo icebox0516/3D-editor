@@ -1,0 +1,4008 @@
+{
+  "canary": {
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "summary": {
+    "combos": 54,
+    "bandCounts": {
+      "inBand": 34,
+      "under": 0,
+      "over": 0,
+      "measuredOnly": 20
+    },
+    "bandViolations": [],
+    "recon": {
+      "totalEqBaseline": "54/54",
+      "tubeEqBaseline": "54/54",
+      "totalMismatches": [],
+      "tubeMismatches": []
+    },
+    "rngIdentity": {
+      "allConstantAcrossSixCombos": true,
+      "allEqBaseline": true,
+      "mismatches": []
+    },
+    "metaRecon": {
+      "allEqRuntime": true,
+      "allEqBaseline": true,
+      "mismatches": []
+    },
+    "presetsD44": {
+      "allNonEmpty": true,
+      "allDefaultFirst": true,
+      "allEqBaseline": true,
+      "familyCardTotal": 18
+    },
+    "whB1": {
+      "familyBand": [
+        0.53,
+        1.235
+      ],
+      "slotBuilds": 144,
+      "outOfFamilyBandCount": 32,
+      "outOfFamilyBandByMember": {
+        "iris": {
+          "kind": "family-band",
+          "band": [
+            0.53,
+            1.235
+          ],
+          "whRange": [
+            0.759,
+            1.232
+          ],
+          "defaultRange": [
+            0.822,
+            1.232
+          ],
+          "outOfFamilySlots": [],
+          "outOfOwnBandSlots": []
+        },
+        "hemerocallis": {
+          "kind": "recorded-band",
+          "band": [
+            0.55,
+            1.5
+          ],
+          "whRange": [
+            0.565,
+            1.477
+          ],
+          "defaultRange": [
+            0.565,
+            0.753
+          ],
+          "outOfFamilySlots": [
+            "foliage:slot-0(1.389)",
+            "foliage:slot-2(1.454)",
+            "foliage:slot-3(1.337)",
+            "foliage:slot-4(1.272)",
+            "foliage:slot-5(1.319)",
+            "foliage:slot-7(1.477)"
+          ],
+          "outOfOwnBandSlots": []
+        },
+        "ophiopogon": {
+          "kind": "family-band",
+          "band": [
+            0.53,
+            1.235
+          ],
+          "whRange": [
+            0.586,
+            1.181
+          ],
+          "defaultRange": [
+            0.586,
+            1.181
+          ],
+          "outOfFamilySlots": [],
+          "outOfOwnBandSlots": []
+        },
+        "hosta": {
+          "kind": "recorded-band",
+          "band": [
+            0.8,
+            2
+          ],
+          "whRange": [
+            0.819,
+            1.981
+          ],
+          "defaultRange": [
+            0.819,
+            1.154
+          ],
+          "outOfFamilySlots": [
+            "foliage:slot-0(1.516)",
+            "foliage:slot-2(1.779)",
+            "foliage:slot-3(1.329)",
+            "foliage:slot-4(1.398)",
+            "foliage:slot-5(1.981)",
+            "foliage:slot-6(1.31)",
+            "foliage:slot-7(1.847)"
+          ],
+          "outOfOwnBandSlots": []
+        },
+        "zephyranthes": {
+          "kind": "family-band",
+          "band": [
+            0.53,
+            1.235
+          ],
+          "whRange": [
+            0.595,
+            0.923
+          ],
+          "defaultRange": [
+            0.729,
+            0.923
+          ],
+          "outOfFamilySlots": [],
+          "outOfOwnBandSlots": []
+        },
+        "hylotelephium": {
+          "kind": "family-band",
+          "band": [
+            0.53,
+            1.235
+          ],
+          "whRange": [
+            0.606,
+            0.749
+          ],
+          "defaultRange": [
+            0.618,
+            0.736
+          ],
+          "outOfFamilySlots": [],
+          "outOfOwnBandSlots": []
+        },
+        "miscanthus": {
+          "kind": "recorded-band",
+          "band": [
+            0.65,
+            2.3
+          ],
+          "whRange": [
+            0.669,
+            2.282
+          ],
+          "defaultRange": [
+            0.669,
+            0.826
+          ],
+          "outOfFamilySlots": [
+            "foliage:slot-0(1.525)",
+            "foliage:slot-1(1.638)",
+            "foliage:slot-2(2.282)",
+            "foliage:slot-3(1.73)",
+            "foliage:slot-4(1.752)",
+            "foliage:slot-5(1.897)",
+            "foliage:slot-6(1.352)",
+            "foliage:slot-7(1.93)"
+          ],
+          "outOfOwnBandSlots": []
+        },
+        "coreopsis": {
+          "kind": "recorded-band",
+          "band": [
+            0.49,
+            2.52
+          ],
+          "whRange": [
+            0.494,
+            2.513
+          ],
+          "defaultRange": [
+            0.494,
+            0.94
+          ],
+          "outOfFamilySlots": [
+            "foliage:slot-0(1.588)",
+            "default:slot-1(0.494)",
+            "foliage:slot-1(1.272)",
+            "foliage:slot-2(2.513)",
+            "foliage:slot-3(1.505)",
+            "foliage:slot-4(2.11)",
+            "foliage:slot-5(1.534)",
+            "default:slot-6(0.528)",
+            "foliage:slot-7(2.035)"
+          ],
+          "outOfOwnBandSlots": []
+        },
+        "cosmos": {
+          "kind": "recorded-band",
+          "band": [
+            0.46,
+            0.74
+          ],
+          "whRange": [
+            0.464,
+            0.737
+          ],
+          "defaultRange": [
+            0.522,
+            0.737
+          ],
+          "outOfFamilySlots": [
+            "default:slot-6(0.522)",
+            "foliage:slot-6(0.464)"
+          ],
+          "outOfOwnBandSlots": []
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "member": "iris",
+      "card": "default",
+      "level": "high",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 360,
+      "cardTriangles": 142,
+      "groupSum": 502,
+      "indexTriangles": 502,
+      "total": 502,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 502,
+      "totalEqBaseline": true,
+      "expTube": 360,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "iris",
+      "card": "default",
+      "level": "mid",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 360,
+      "cardTriangles": 94,
+      "groupSum": 454,
+      "indexTriangles": 454,
+      "total": 454,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 454,
+      "totalEqBaseline": true,
+      "expTube": 360,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "iris",
+      "card": "default",
+      "level": "low",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 44,
+      "groupSum": 188,
+      "indexTriangles": 188,
+      "total": 188,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 188,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "iris",
+      "card": "foliage",
+      "level": "high",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 70,
+      "groupSum": 70,
+      "indexTriangles": 70,
+      "total": 70,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 70,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "iris",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 40,
+      "groupSum": 40,
+      "indexTriangles": 40,
+      "total": 40,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 40,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "iris",
+      "card": "foliage",
+      "level": "low",
+      "seed": 3350137689,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 20,
+      "groupSum": 20,
+      "indexTriangles": 20,
+      "total": 20,
+      "groupSumEqIndex": true,
+      "rngCount": 393,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 20,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "default",
+      "level": "high",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 1200,
+      "cardTriangles": 270,
+      "groupSum": 1470,
+      "indexTriangles": 1470,
+      "total": 1470,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 1470,
+      "totalEqBaseline": true,
+      "expTube": 1200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "default",
+      "level": "mid",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 384,
+      "cardTriangles": 190,
+      "groupSum": 574,
+      "indexTriangles": 574,
+      "total": 574,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 574,
+      "totalEqBaseline": true,
+      "expTube": 384,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "default",
+      "level": "low",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 112,
+      "groupSum": 256,
+      "indexTriangles": 256,
+      "total": 256,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 256,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "foliage",
+      "level": "high",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 126,
+      "groupSum": 126,
+      "indexTriangles": 126,
+      "total": 126,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 126,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 70,
+      "groupSum": 70,
+      "indexTriangles": 70,
+      "total": 70,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 70,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "card": "foliage",
+      "level": "low",
+      "seed": 2797913479,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 28,
+      "groupSum": 28,
+      "indexTriangles": 28,
+      "total": 28,
+      "groupSumEqIndex": true,
+      "rngCount": 818,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 28,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "default",
+      "level": "high",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 120,
+      "cardTriangles": 280,
+      "groupSum": 400,
+      "indexTriangles": 400,
+      "total": 400,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 400,
+      "totalEqBaseline": true,
+      "expTube": 120,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "default",
+      "level": "mid",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 120,
+      "cardTriangles": 180,
+      "groupSum": 300,
+      "indexTriangles": 300,
+      "total": 300,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 300,
+      "totalEqBaseline": true,
+      "expTube": 120,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "default",
+      "level": "low",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 120,
+      "cardTriangles": 32,
+      "groupSum": 152,
+      "indexTriangles": 152,
+      "total": 152,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 152,
+      "totalEqBaseline": true,
+      "expTube": 120,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "foliage",
+      "level": "high",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 160,
+      "groupSum": 160,
+      "indexTriangles": 160,
+      "total": 160,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 160,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 80,
+      "groupSum": 80,
+      "indexTriangles": 80,
+      "total": 80,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 80,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "card": "foliage",
+      "level": "low",
+      "seed": 885899528,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 32,
+      "groupSum": 32,
+      "indexTriangles": 32,
+      "total": 32,
+      "groupSumEqIndex": true,
+      "rngCount": 581,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 32,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "default",
+      "level": "high",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 250,
+      "cardTriangles": 212,
+      "groupSum": 462,
+      "indexTriangles": 462,
+      "total": 462,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 462,
+      "totalEqBaseline": true,
+      "expTube": 250,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "default",
+      "level": "mid",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 250,
+      "cardTriangles": 146,
+      "groupSum": 396,
+      "indexTriangles": 396,
+      "total": 396,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 396,
+      "totalEqBaseline": true,
+      "expTube": 250,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "default",
+      "level": "low",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 120,
+      "cardTriangles": 96,
+      "groupSum": 216,
+      "indexTriangles": 216,
+      "total": 216,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 216,
+      "totalEqBaseline": true,
+      "expTube": 120,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "foliage",
+      "level": "high",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 32,
+      "groupSum": 32,
+      "indexTriangles": 32,
+      "total": 32,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 32,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 16,
+      "groupSum": 16,
+      "indexTriangles": 16,
+      "total": 16,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 16,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "card": "foliage",
+      "level": "low",
+      "seed": 1371015895,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 16,
+      "groupSum": 16,
+      "indexTriangles": 16,
+      "total": 16,
+      "groupSumEqIndex": true,
+      "rngCount": 449,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 16,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "default",
+      "level": "high",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 74,
+      "groupSum": 218,
+      "indexTriangles": 218,
+      "total": 218,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 218,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "default",
+      "level": "mid",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 54,
+      "groupSum": 198,
+      "indexTriangles": 198,
+      "total": 198,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 198,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "default",
+      "level": "low",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 32,
+      "groupSum": 176,
+      "indexTriangles": 176,
+      "total": 176,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 176,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "foliage",
+      "level": "high",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 50,
+      "groupSum": 50,
+      "indexTriangles": 50,
+      "total": 50,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 50,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 30,
+      "groupSum": 30,
+      "indexTriangles": 30,
+      "total": 30,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 30,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "card": "foliage",
+      "level": "low",
+      "seed": 3219979506,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 20,
+      "groupSum": 20,
+      "indexTriangles": 20,
+      "total": 20,
+      "groupSumEqIndex": true,
+      "rngCount": 214,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 20,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "default",
+      "level": "high",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 416,
+      "groupSum": 616,
+      "indexTriangles": 616,
+      "total": 616,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 616,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "default",
+      "level": "mid",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 368,
+      "groupSum": 568,
+      "indexTriangles": 568,
+      "total": 568,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 568,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "default",
+      "level": "low",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 80,
+      "groupSum": 280,
+      "indexTriangles": 280,
+      "total": 280,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 280,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "foliage",
+      "level": "high",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 96,
+      "groupSum": 296,
+      "indexTriangles": 296,
+      "total": 296,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 296,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 48,
+      "groupSum": 248,
+      "indexTriangles": 248,
+      "total": 248,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 248,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "card": "foliage",
+      "level": "low",
+      "seed": 856714858,
+      "groups": 2,
+      "tube": 200,
+      "cardTriangles": 16,
+      "groupSum": 216,
+      "indexTriangles": 216,
+      "total": 216,
+      "groupSumEqIndex": true,
+      "rngCount": 334,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 216,
+      "totalEqBaseline": true,
+      "expTube": 200,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "default",
+      "level": "high",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 300,
+      "cardTriangles": 204,
+      "groupSum": 504,
+      "indexTriangles": 504,
+      "total": 504,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 504,
+      "totalEqBaseline": true,
+      "expTube": 300,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "default",
+      "level": "mid",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 300,
+      "cardTriangles": 140,
+      "groupSum": 440,
+      "indexTriangles": 440,
+      "total": 440,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 440,
+      "totalEqBaseline": true,
+      "expTube": 300,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "default",
+      "level": "low",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 144,
+      "cardTriangles": 44,
+      "groupSum": 188,
+      "indexTriangles": 188,
+      "total": 188,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 188,
+      "totalEqBaseline": true,
+      "expTube": 144,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "foliage",
+      "level": "high",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 192,
+      "groupSum": 192,
+      "indexTriangles": 192,
+      "total": 192,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 192,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 128,
+      "groupSum": 128,
+      "indexTriangles": 128,
+      "total": 128,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 128,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "card": "foliage",
+      "level": "low",
+      "seed": 1885914031,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 32,
+      "groupSum": 32,
+      "indexTriangles": 32,
+      "total": 32,
+      "groupSumEqIndex": true,
+      "rngCount": 584,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 32,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "default",
+      "level": "high",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 320,
+      "cardTriangles": 120,
+      "groupSum": 440,
+      "indexTriangles": 440,
+      "total": 440,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 440,
+      "totalEqBaseline": true,
+      "expTube": 320,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "default",
+      "level": "mid",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 320,
+      "cardTriangles": 110,
+      "groupSum": 430,
+      "indexTriangles": 430,
+      "total": 430,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 430,
+      "totalEqBaseline": true,
+      "expTube": 320,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "default",
+      "level": "low",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 160,
+      "cardTriangles": 40,
+      "groupSum": 200,
+      "indexTriangles": 200,
+      "total": 200,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 200,
+      "totalEqBaseline": true,
+      "expTube": 160,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "foliage",
+      "level": "high",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 60,
+      "groupSum": 60,
+      "indexTriangles": 60,
+      "total": 60,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 60,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 50,
+      "groupSum": 50,
+      "indexTriangles": 50,
+      "total": 50,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 50,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "card": "foliage",
+      "level": "low",
+      "seed": 123020305,
+      "groups": 2,
+      "tube": 0,
+      "cardTriangles": 20,
+      "groupSum": 20,
+      "indexTriangles": 20,
+      "total": 20,
+      "groupSumEqIndex": true,
+      "rngCount": 397,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 20,
+      "totalEqBaseline": true,
+      "expTube": 0,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "default",
+      "level": "high",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 224,
+      "cardTriangles": 112,
+      "groupSum": 336,
+      "indexTriangles": 336,
+      "total": 336,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 336,
+      "totalEqBaseline": true,
+      "expTube": 224,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "default",
+      "level": "mid",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 224,
+      "cardTriangles": 88,
+      "groupSum": 312,
+      "indexTriangles": 312,
+      "total": 312,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 312,
+      "totalEqBaseline": true,
+      "expTube": 224,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "default",
+      "level": "low",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 160,
+      "cardTriangles": 32,
+      "groupSum": 192,
+      "indexTriangles": 192,
+      "total": 192,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 192,
+      "totalEqBaseline": true,
+      "expTube": 160,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "foliage",
+      "level": "high",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 160,
+      "cardTriangles": 96,
+      "groupSum": 256,
+      "indexTriangles": 256,
+      "total": 256,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 256,
+      "totalEqBaseline": true,
+      "expTube": 160,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "foliage",
+      "level": "mid",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 160,
+      "cardTriangles": 72,
+      "groupSum": 232,
+      "indexTriangles": 232,
+      "total": 232,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "measured-only",
+      "band": "measured-only",
+      "expTotal": 232,
+      "totalEqBaseline": true,
+      "expTube": 160,
+      "tubeEqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "card": "foliage",
+      "level": "low",
+      "seed": 10141293,
+      "groups": 2,
+      "tube": 160,
+      "cardTriangles": 16,
+      "groupSum": 176,
+      "indexTriangles": 176,
+      "total": 176,
+      "groupSumEqIndex": true,
+      "rngCount": 426,
+      "policy": "band",
+      "band": "in-band",
+      "expTotal": 176,
+      "totalEqBaseline": true,
+      "expTube": 160,
+      "tubeEqBaseline": true
+    }
+  ],
+  "metaAudit": [
+    {
+      "member": "iris",
+      "metaTriangleCount": 502,
+      "highDefaultTotal": 502,
+      "eqRuntime": true,
+      "expBaseline": 502,
+      "eqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "metaTriangleCount": 1470,
+      "highDefaultTotal": 1470,
+      "eqRuntime": true,
+      "expBaseline": 1470,
+      "eqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "metaTriangleCount": 400,
+      "highDefaultTotal": 400,
+      "eqRuntime": true,
+      "expBaseline": 400,
+      "eqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "metaTriangleCount": 462,
+      "highDefaultTotal": 462,
+      "eqRuntime": true,
+      "expBaseline": 462,
+      "eqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "metaTriangleCount": 218,
+      "highDefaultTotal": 218,
+      "eqRuntime": true,
+      "expBaseline": 218,
+      "eqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "metaTriangleCount": 616,
+      "highDefaultTotal": 616,
+      "eqRuntime": true,
+      "expBaseline": 616,
+      "eqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "metaTriangleCount": 504,
+      "highDefaultTotal": 504,
+      "eqRuntime": true,
+      "expBaseline": 504,
+      "eqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "metaTriangleCount": 440,
+      "highDefaultTotal": 440,
+      "eqRuntime": true,
+      "expBaseline": 440,
+      "eqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "metaTriangleCount": 336,
+      "highDefaultTotal": 336,
+      "eqRuntime": true,
+      "expBaseline": 336,
+      "eqBaseline": true
+    }
+  ],
+  "presetsAudit": [
+    {
+      "member": "iris",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "hemerocallis",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "ophiopogon",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "hosta",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "zephyranthes",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "hylotelephium",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "miscanthus",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "coreopsis",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    },
+    {
+      "member": "cosmos",
+      "presets": [
+        "default",
+        "foliage"
+      ],
+      "nonEmpty": true,
+      "defaultFirst": true,
+      "cardCount": 2,
+      "eqBaseline": true
+    }
+  ],
+  "rngAudit": [
+    {
+      "member": "iris",
+      "expected": 393,
+      "observed": 393,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        393,
+        393,
+        393,
+        393,
+        393,
+        393
+      ]
+    },
+    {
+      "member": "hemerocallis",
+      "expected": 818,
+      "observed": 818,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        818,
+        818,
+        818,
+        818,
+        818,
+        818
+      ]
+    },
+    {
+      "member": "ophiopogon",
+      "expected": 581,
+      "observed": 581,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        581,
+        581,
+        581,
+        581,
+        581,
+        581
+      ]
+    },
+    {
+      "member": "hosta",
+      "expected": 449,
+      "observed": 449,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        449,
+        449,
+        449,
+        449,
+        449,
+        449
+      ]
+    },
+    {
+      "member": "zephyranthes",
+      "expected": 214,
+      "observed": 214,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        214,
+        214,
+        214,
+        214,
+        214,
+        214
+      ]
+    },
+    {
+      "member": "hylotelephium",
+      "expected": 334,
+      "observed": 334,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        334,
+        334,
+        334,
+        334,
+        334,
+        334
+      ]
+    },
+    {
+      "member": "miscanthus",
+      "expected": 584,
+      "observed": 584,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        584,
+        584,
+        584,
+        584,
+        584,
+        584
+      ]
+    },
+    {
+      "member": "coreopsis",
+      "expected": 397,
+      "observed": 397,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        397,
+        397,
+        397,
+        397,
+        397,
+        397
+      ]
+    },
+    {
+      "member": "cosmos",
+      "expected": 426,
+      "observed": 426,
+      "constantAcrossSixCombos": true,
+      "eqBaseline": true,
+      "counts": [
+        426,
+        426,
+        426,
+        426,
+        426,
+        426
+      ]
+    }
+  ],
+  "slots": {
+    "rows": [
+      {
+        "member": "iris",
+        "slot": 0,
+        "card": "default",
+        "seed": 3350137689,
+        "height": 0.446,
+        "xExtent": 0.386,
+        "zExtent": 0.47,
+        "width": 0.47,
+        "wh": 1.054,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 3350137689,
+        "height": 0.403,
+        "xExtent": 0.386,
+        "zExtent": 0.47,
+        "width": 0.47,
+        "wh": 1.166,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 1,
+        "card": "default",
+        "seed": 4178780940,
+        "height": 0.402,
+        "xExtent": 0.397,
+        "zExtent": 0.33,
+        "width": 0.397,
+        "wh": 0.988,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 4178780940,
+        "height": 0.319,
+        "xExtent": 0.349,
+        "zExtent": 0.276,
+        "width": 0.349,
+        "wh": 1.094,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 2,
+        "card": "default",
+        "seed": 3124187936,
+        "height": 0.429,
+        "xExtent": 0.418,
+        "zExtent": 0.48,
+        "width": 0.48,
+        "wh": 1.119,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 3124187936,
+        "height": 0.422,
+        "xExtent": 0.367,
+        "zExtent": 0.442,
+        "width": 0.442,
+        "wh": 1.047,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 3,
+        "card": "default",
+        "seed": 927307776,
+        "height": 0.434,
+        "xExtent": 0.434,
+        "zExtent": 0.461,
+        "width": 0.461,
+        "wh": 1.062,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 927307776,
+        "height": 0.434,
+        "xExtent": 0.413,
+        "zExtent": 0.375,
+        "width": 0.413,
+        "wh": 0.952,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 4,
+        "card": "default",
+        "seed": 3617765905,
+        "height": 0.465,
+        "xExtent": 0.336,
+        "zExtent": 0.382,
+        "width": 0.382,
+        "wh": 0.822,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 3617765905,
+        "height": 0.353,
+        "xExtent": 0.268,
+        "zExtent": 0.269,
+        "width": 0.269,
+        "wh": 0.762,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 5,
+        "card": "default",
+        "seed": 1638871123,
+        "height": 0.411,
+        "xExtent": 0.404,
+        "zExtent": 0.497,
+        "width": 0.497,
+        "wh": 1.209,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 1638871123,
+        "height": 0.393,
+        "xExtent": 0.4,
+        "zExtent": 0.48,
+        "width": 0.48,
+        "wh": 1.221,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 6,
+        "card": "default",
+        "seed": 2331681832,
+        "height": 0.362,
+        "xExtent": 0.325,
+        "zExtent": 0.323,
+        "width": 0.325,
+        "wh": 0.898,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 2331681832,
+        "height": 0.344,
+        "xExtent": 0.237,
+        "zExtent": 0.261,
+        "width": 0.261,
+        "wh": 0.759,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 7,
+        "card": "default",
+        "seed": 2167907929,
+        "height": 0.426,
+        "xExtent": 0.421,
+        "zExtent": 0.525,
+        "width": 0.525,
+        "wh": 1.232,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "iris",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 2167907929,
+        "height": 0.413,
+        "xExtent": 0.421,
+        "zExtent": 0.496,
+        "width": 0.496,
+        "wh": 1.201,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 0,
+        "card": "default",
+        "seed": 2797913479,
+        "height": 1.153,
+        "xExtent": 0.658,
+        "zExtent": 0.747,
+        "width": 0.747,
+        "wh": 0.648,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 2797913479,
+        "height": 0.509,
+        "xExtent": 0.604,
+        "zExtent": 0.707,
+        "width": 0.707,
+        "wh": 1.389,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.154
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 1,
+        "card": "default",
+        "seed": 2636100300,
+        "height": 1.006,
+        "xExtent": 0.622,
+        "zExtent": 0.6,
+        "width": 0.622,
+        "wh": 0.618,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 2636100300,
+        "height": 0.491,
+        "xExtent": 0.54,
+        "zExtent": 0.537,
+        "width": 0.54,
+        "wh": 1.1,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 2,
+        "card": "default",
+        "seed": 2440454764,
+        "height": 1.321,
+        "xExtent": 0.746,
+        "zExtent": 0.747,
+        "width": 0.747,
+        "wh": 0.565,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 2440454764,
+        "height": 0.493,
+        "xExtent": 0.717,
+        "zExtent": 0.661,
+        "width": 0.717,
+        "wh": 1.454,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.219
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 3,
+        "card": "default",
+        "seed": 917266204,
+        "height": 1.002,
+        "xExtent": 0.755,
+        "zExtent": 0.659,
+        "width": 0.755,
+        "wh": 0.753,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 917266204,
+        "height": 0.498,
+        "xExtent": 0.666,
+        "zExtent": 0.637,
+        "width": 0.666,
+        "wh": 1.337,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.102
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 4,
+        "card": "default",
+        "seed": 3106048166,
+        "height": 1.138,
+        "xExtent": 0.694,
+        "zExtent": 0.657,
+        "width": 0.694,
+        "wh": 0.61,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 3106048166,
+        "height": 0.445,
+        "xExtent": 0.548,
+        "zExtent": 0.566,
+        "width": 0.566,
+        "wh": 1.272,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.037
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 5,
+        "card": "default",
+        "seed": 934842318,
+        "height": 1.109,
+        "xExtent": 0.692,
+        "zExtent": 0.715,
+        "width": 0.715,
+        "wh": 0.645,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 934842318,
+        "height": 0.474,
+        "xExtent": 0.591,
+        "zExtent": 0.625,
+        "width": 0.625,
+        "wh": 1.319,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.084
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 6,
+        "card": "default",
+        "seed": 3692733085,
+        "height": 1.18,
+        "xExtent": 0.676,
+        "zExtent": 0.482,
+        "width": 0.676,
+        "wh": 0.573,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 3692733085,
+        "height": 0.571,
+        "xExtent": 0.464,
+        "zExtent": 0.405,
+        "width": 0.464,
+        "wh": 0.813,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 7,
+        "card": "default",
+        "seed": 457857973,
+        "height": 1.37,
+        "xExtent": 0.645,
+        "zExtent": 0.865,
+        "width": 0.865,
+        "wh": 0.631,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ]
+      },
+      {
+        "member": "hemerocallis",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 457857973,
+        "height": 0.522,
+        "xExtent": 0.521,
+        "zExtent": 0.771,
+        "width": 0.771,
+        "wh": 1.477,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.55,
+          1.5
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.242
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 0,
+        "card": "default",
+        "seed": 885899528,
+        "height": 0.277,
+        "xExtent": 0.213,
+        "zExtent": 0.2,
+        "width": 0.213,
+        "wh": 0.769,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 885899528,
+        "height": 0.277,
+        "xExtent": 0.213,
+        "zExtent": 0.2,
+        "width": 0.213,
+        "wh": 0.769,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 1,
+        "card": "default",
+        "seed": 3154069661,
+        "height": 0.23,
+        "xExtent": 0.155,
+        "zExtent": 0.184,
+        "width": 0.184,
+        "wh": 0.8,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 3154069661,
+        "height": 0.23,
+        "xExtent": 0.155,
+        "zExtent": 0.184,
+        "width": 0.184,
+        "wh": 0.8,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 2,
+        "card": "default",
+        "seed": 640293065,
+        "height": 0.308,
+        "xExtent": 0.339,
+        "zExtent": 0.29,
+        "width": 0.339,
+        "wh": 1.101,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 640293065,
+        "height": 0.308,
+        "xExtent": 0.339,
+        "zExtent": 0.29,
+        "width": 0.339,
+        "wh": 1.101,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 3,
+        "card": "default",
+        "seed": 2697969045,
+        "height": 0.258,
+        "xExtent": 0.224,
+        "zExtent": 0.228,
+        "width": 0.228,
+        "wh": 0.884,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 2697969045,
+        "height": 0.258,
+        "xExtent": 0.224,
+        "zExtent": 0.228,
+        "width": 0.228,
+        "wh": 0.884,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 4,
+        "card": "default",
+        "seed": 2252271872,
+        "height": 0.203,
+        "xExtent": 0.184,
+        "zExtent": 0.158,
+        "width": 0.184,
+        "wh": 0.906,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 2252271872,
+        "height": 0.203,
+        "xExtent": 0.184,
+        "zExtent": 0.158,
+        "width": 0.184,
+        "wh": 0.906,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 5,
+        "card": "default",
+        "seed": 2770985860,
+        "height": 0.319,
+        "xExtent": 0.34,
+        "zExtent": 0.333,
+        "width": 0.34,
+        "wh": 1.066,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 2770985860,
+        "height": 0.319,
+        "xExtent": 0.34,
+        "zExtent": 0.333,
+        "width": 0.34,
+        "wh": 1.066,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 6,
+        "card": "default",
+        "seed": 2284985291,
+        "height": 0.203,
+        "xExtent": 0.117,
+        "zExtent": 0.119,
+        "width": 0.119,
+        "wh": 0.586,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 2284985291,
+        "height": 0.203,
+        "xExtent": 0.117,
+        "zExtent": 0.119,
+        "width": 0.119,
+        "wh": 0.586,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 7,
+        "card": "default",
+        "seed": 3204689182,
+        "height": 0.248,
+        "xExtent": 0.264,
+        "zExtent": 0.293,
+        "width": 0.293,
+        "wh": 1.181,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "ophiopogon",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 3204689182,
+        "height": 0.248,
+        "xExtent": 0.264,
+        "zExtent": 0.293,
+        "width": 0.293,
+        "wh": 1.181,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 0,
+        "card": "default",
+        "seed": 1371015895,
+        "height": 0.587,
+        "xExtent": 0.473,
+        "zExtent": 0.582,
+        "width": 0.582,
+        "wh": 0.991,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 1371015895,
+        "height": 0.384,
+        "xExtent": 0.469,
+        "zExtent": 0.582,
+        "width": 0.582,
+        "wh": 1.516,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.281
+      },
+      {
+        "member": "hosta",
+        "slot": 1,
+        "card": "default",
+        "seed": 1540652898,
+        "height": 0.522,
+        "xExtent": 0.371,
+        "zExtent": 0.547,
+        "width": 0.547,
+        "wh": 1.048,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 1540652898,
+        "height": 0.369,
+        "xExtent": 0.322,
+        "zExtent": 0.411,
+        "width": 0.411,
+        "wh": 1.114,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 2,
+        "card": "default",
+        "seed": 1491714004,
+        "height": 0.776,
+        "xExtent": 0.87,
+        "zExtent": 0.84,
+        "width": 0.87,
+        "wh": 1.121,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 1491714004,
+        "height": 0.489,
+        "xExtent": 0.87,
+        "zExtent": 0.84,
+        "width": 0.87,
+        "wh": 1.779,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.544
+      },
+      {
+        "member": "hosta",
+        "slot": 3,
+        "card": "default",
+        "seed": 3357608020,
+        "height": 0.519,
+        "xExtent": 0.446,
+        "zExtent": 0.476,
+        "width": 0.476,
+        "wh": 0.917,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 3357608020,
+        "height": 0.347,
+        "xExtent": 0.425,
+        "zExtent": 0.461,
+        "width": 0.461,
+        "wh": 1.329,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.094
+      },
+      {
+        "member": "hosta",
+        "slot": 4,
+        "card": "default",
+        "seed": 66389966,
+        "height": 0.629,
+        "xExtent": 0.515,
+        "zExtent": 0.378,
+        "width": 0.515,
+        "wh": 0.819,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 66389966,
+        "height": 0.354,
+        "xExtent": 0.495,
+        "zExtent": 0.359,
+        "width": 0.495,
+        "wh": 1.398,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.163
+      },
+      {
+        "member": "hosta",
+        "slot": 5,
+        "card": "default",
+        "seed": 4231593620,
+        "height": 0.547,
+        "xExtent": 0.631,
+        "zExtent": 0.559,
+        "width": 0.631,
+        "wh": 1.154,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 4231593620,
+        "height": 0.309,
+        "xExtent": 0.612,
+        "zExtent": 0.559,
+        "width": 0.612,
+        "wh": 1.981,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.746
+      },
+      {
+        "member": "hosta",
+        "slot": 6,
+        "card": "default",
+        "seed": 1125261019,
+        "height": 0.559,
+        "xExtent": 0.369,
+        "zExtent": 0.494,
+        "width": 0.494,
+        "wh": 0.884,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 1125261019,
+        "height": 0.377,
+        "xExtent": 0.316,
+        "zExtent": 0.494,
+        "width": 0.494,
+        "wh": 1.31,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.075
+      },
+      {
+        "member": "hosta",
+        "slot": 7,
+        "card": "default",
+        "seed": 4082439515,
+        "height": 0.621,
+        "xExtent": 0.626,
+        "zExtent": 0.593,
+        "width": 0.626,
+        "wh": 1.008,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ]
+      },
+      {
+        "member": "hosta",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 4082439515,
+        "height": 0.339,
+        "xExtent": 0.626,
+        "zExtent": 0.568,
+        "width": 0.626,
+        "wh": 1.847,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.8,
+          2
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.612
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 0,
+        "card": "default",
+        "seed": 3219979506,
+        "height": 0.224,
+        "xExtent": 0.165,
+        "zExtent": 0.152,
+        "width": 0.165,
+        "wh": 0.737,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 3219979506,
+        "height": 0.224,
+        "xExtent": 0.149,
+        "zExtent": 0.129,
+        "width": 0.149,
+        "wh": 0.665,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 1,
+        "card": "default",
+        "seed": 1605742802,
+        "height": 0.211,
+        "xExtent": 0.119,
+        "zExtent": 0.164,
+        "width": 0.164,
+        "wh": 0.777,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 1605742802,
+        "height": 0.211,
+        "xExtent": 0.104,
+        "zExtent": 0.142,
+        "width": 0.142,
+        "wh": 0.673,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 2,
+        "card": "default",
+        "seed": 2638737887,
+        "height": 0.284,
+        "xExtent": 0.262,
+        "zExtent": 0.203,
+        "width": 0.262,
+        "wh": 0.923,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 2638737887,
+        "height": 0.284,
+        "xExtent": 0.262,
+        "zExtent": 0.203,
+        "width": 0.262,
+        "wh": 0.923,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 3,
+        "card": "default",
+        "seed": 2761560479,
+        "height": 0.363,
+        "xExtent": 0.28,
+        "zExtent": 0.207,
+        "width": 0.28,
+        "wh": 0.771,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 2761560479,
+        "height": 0.363,
+        "xExtent": 0.28,
+        "zExtent": 0.207,
+        "width": 0.28,
+        "wh": 0.771,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 4,
+        "card": "default",
+        "seed": 1356315538,
+        "height": 0.181,
+        "xExtent": 0.131,
+        "zExtent": 0.149,
+        "width": 0.149,
+        "wh": 0.823,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 1356315538,
+        "height": 0.166,
+        "xExtent": 0.091,
+        "zExtent": 0.122,
+        "width": 0.122,
+        "wh": 0.735,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 5,
+        "card": "default",
+        "seed": 2419513663,
+        "height": 0.248,
+        "xExtent": 0.226,
+        "zExtent": 0.212,
+        "width": 0.226,
+        "wh": 0.911,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 2419513663,
+        "height": 0.248,
+        "xExtent": 0.226,
+        "zExtent": 0.212,
+        "width": 0.226,
+        "wh": 0.911,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 6,
+        "card": "default",
+        "seed": 3251413502,
+        "height": 0.21,
+        "xExtent": 0.141,
+        "zExtent": 0.153,
+        "width": 0.153,
+        "wh": 0.729,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 3251413502,
+        "height": 0.21,
+        "xExtent": 0.125,
+        "zExtent": 0.118,
+        "width": 0.125,
+        "wh": 0.595,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 7,
+        "card": "default",
+        "seed": 3934371171,
+        "height": 0.262,
+        "xExtent": 0.175,
+        "zExtent": 0.23,
+        "width": 0.23,
+        "wh": 0.878,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "zephyranthes",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 3934371171,
+        "height": 0.255,
+        "xExtent": 0.175,
+        "zExtent": 0.23,
+        "width": 0.23,
+        "wh": 0.902,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 0,
+        "card": "default",
+        "seed": 856714858,
+        "height": 0.371,
+        "xExtent": 0.224,
+        "zExtent": 0.242,
+        "width": 0.242,
+        "wh": 0.652,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 856714858,
+        "height": 0.359,
+        "xExtent": 0.203,
+        "zExtent": 0.226,
+        "width": 0.226,
+        "wh": 0.63,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 1,
+        "card": "default",
+        "seed": 1513026842,
+        "height": 0.33,
+        "xExtent": 0.204,
+        "zExtent": 0.18,
+        "width": 0.204,
+        "wh": 0.618,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 1513026842,
+        "height": 0.317,
+        "xExtent": 0.192,
+        "zExtent": 0.179,
+        "width": 0.192,
+        "wh": 0.606,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 2,
+        "card": "default",
+        "seed": 1277326892,
+        "height": 0.686,
+        "xExtent": 0.489,
+        "zExtent": 0.443,
+        "width": 0.489,
+        "wh": 0.713,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 1277326892,
+        "height": 0.675,
+        "xExtent": 0.489,
+        "zExtent": 0.443,
+        "width": 0.489,
+        "wh": 0.724,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 3,
+        "card": "default",
+        "seed": 1926045199,
+        "height": 0.518,
+        "xExtent": 0.375,
+        "zExtent": 0.312,
+        "width": 0.375,
+        "wh": 0.724,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 1926045199,
+        "height": 0.507,
+        "xExtent": 0.375,
+        "zExtent": 0.312,
+        "width": 0.375,
+        "wh": 0.74,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 4,
+        "card": "default",
+        "seed": 2902833461,
+        "height": 0.543,
+        "xExtent": 0.286,
+        "zExtent": 0.356,
+        "width": 0.356,
+        "wh": 0.656,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 2902833461,
+        "height": 0.532,
+        "xExtent": 0.286,
+        "zExtent": 0.345,
+        "width": 0.345,
+        "wh": 0.648,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 5,
+        "card": "default",
+        "seed": 989493271,
+        "height": 0.609,
+        "xExtent": 0.423,
+        "zExtent": 0.448,
+        "width": 0.448,
+        "wh": 0.736,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 989493271,
+        "height": 0.598,
+        "xExtent": 0.423,
+        "zExtent": 0.448,
+        "width": 0.448,
+        "wh": 0.749,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 6,
+        "card": "default",
+        "seed": 3116867087,
+        "height": 0.665,
+        "xExtent": 0.358,
+        "zExtent": 0.433,
+        "width": 0.433,
+        "wh": 0.651,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 3116867087,
+        "height": 0.652,
+        "xExtent": 0.358,
+        "zExtent": 0.433,
+        "width": 0.433,
+        "wh": 0.664,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 7,
+        "card": "default",
+        "seed": 2191470724,
+        "height": 0.568,
+        "xExtent": 0.396,
+        "zExtent": 0.346,
+        "width": 0.396,
+        "wh": 0.697,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "hylotelephium",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 2191470724,
+        "height": 0.554,
+        "xExtent": 0.396,
+        "zExtent": 0.346,
+        "width": 0.396,
+        "wh": 0.715,
+        "bandKind": "family-band",
+        "bandApplied": [
+          0.53,
+          1.235
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 0,
+        "card": "default",
+        "seed": 1885914031,
+        "height": 1.573,
+        "xExtent": 1.002,
+        "zExtent": 1.167,
+        "width": 1.167,
+        "wh": 0.742,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 1885914031,
+        "height": 0.613,
+        "xExtent": 0.901,
+        "zExtent": 0.935,
+        "width": 0.935,
+        "wh": 1.525,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.29
+      },
+      {
+        "member": "miscanthus",
+        "slot": 1,
+        "card": "default",
+        "seed": 4156562414,
+        "height": 1.389,
+        "xExtent": 1.071,
+        "zExtent": 0.868,
+        "width": 1.071,
+        "wh": 0.771,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 4156562414,
+        "height": 0.585,
+        "xExtent": 0.958,
+        "zExtent": 0.709,
+        "width": 0.958,
+        "wh": 1.638,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.403
+      },
+      {
+        "member": "miscanthus",
+        "slot": 2,
+        "card": "default",
+        "seed": 3516375225,
+        "height": 1.819,
+        "xExtent": 1.307,
+        "zExtent": 1.227,
+        "width": 1.307,
+        "wh": 0.719,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 3516375225,
+        "height": 0.443,
+        "xExtent": 0.859,
+        "zExtent": 1.011,
+        "width": 1.011,
+        "wh": 2.282,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 1.047
+      },
+      {
+        "member": "miscanthus",
+        "slot": 3,
+        "card": "default",
+        "seed": 3416899975,
+        "height": 1.748,
+        "xExtent": 1.379,
+        "zExtent": 1.309,
+        "width": 1.379,
+        "wh": 0.789,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 3416899975,
+        "height": 0.708,
+        "xExtent": 1.18,
+        "zExtent": 1.225,
+        "width": 1.225,
+        "wh": 1.73,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.495
+      },
+      {
+        "member": "miscanthus",
+        "slot": 4,
+        "card": "default",
+        "seed": 1173808773,
+        "height": 1.885,
+        "xExtent": 1.243,
+        "zExtent": 1.261,
+        "width": 1.261,
+        "wh": 0.669,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 1173808773,
+        "height": 0.552,
+        "xExtent": 0.967,
+        "zExtent": 0.867,
+        "width": 0.967,
+        "wh": 1.752,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.517
+      },
+      {
+        "member": "miscanthus",
+        "slot": 5,
+        "card": "default",
+        "seed": 4202680015,
+        "height": 1.938,
+        "xExtent": 1.466,
+        "zExtent": 1.574,
+        "width": 1.574,
+        "wh": 0.812,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 4202680015,
+        "height": 0.7,
+        "xExtent": 1.213,
+        "zExtent": 1.328,
+        "width": 1.328,
+        "wh": 1.897,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.662
+      },
+      {
+        "member": "miscanthus",
+        "slot": 6,
+        "card": "default",
+        "seed": 1307465639,
+        "height": 1.745,
+        "xExtent": 1.272,
+        "zExtent": 1.201,
+        "width": 1.272,
+        "wh": 0.729,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 1307465639,
+        "height": 0.633,
+        "xExtent": 0.842,
+        "zExtent": 0.856,
+        "width": 0.856,
+        "wh": 1.352,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.117
+      },
+      {
+        "member": "miscanthus",
+        "slot": 7,
+        "card": "default",
+        "seed": 168739139,
+        "height": 1.577,
+        "xExtent": 1.103,
+        "zExtent": 1.302,
+        "width": 1.302,
+        "wh": 0.826,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ]
+      },
+      {
+        "member": "miscanthus",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 168739139,
+        "height": 0.483,
+        "xExtent": 0.932,
+        "zExtent": 0.752,
+        "width": 0.932,
+        "wh": 1.93,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.65,
+          2.3
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.695
+      },
+      {
+        "member": "coreopsis",
+        "slot": 0,
+        "card": "default",
+        "seed": 123020305,
+        "height": 0.532,
+        "xExtent": 0.413,
+        "zExtent": 0.331,
+        "width": 0.413,
+        "wh": 0.776,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 123020305,
+        "height": 0.26,
+        "xExtent": 0.413,
+        "zExtent": 0.331,
+        "width": 0.413,
+        "wh": 1.588,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.353
+      },
+      {
+        "member": "coreopsis",
+        "slot": 1,
+        "card": "default",
+        "seed": 2022352087,
+        "height": 0.435,
+        "xExtent": 0.185,
+        "zExtent": 0.215,
+        "width": 0.215,
+        "wh": 0.494,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": -0.036
+      },
+      {
+        "member": "coreopsis",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 2022352087,
+        "height": 0.169,
+        "xExtent": 0.185,
+        "zExtent": 0.215,
+        "width": 0.215,
+        "wh": 1.272,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.037
+      },
+      {
+        "member": "coreopsis",
+        "slot": 2,
+        "card": "default",
+        "seed": 3829523563,
+        "height": 0.636,
+        "xExtent": 0.456,
+        "zExtent": 0.598,
+        "width": 0.598,
+        "wh": 0.94,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 3829523563,
+        "height": 0.238,
+        "xExtent": 0.456,
+        "zExtent": 0.598,
+        "width": 0.598,
+        "wh": 2.513,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 1.278
+      },
+      {
+        "member": "coreopsis",
+        "slot": 3,
+        "card": "default",
+        "seed": 290948307,
+        "height": 0.505,
+        "xExtent": 0.318,
+        "zExtent": 0.432,
+        "width": 0.432,
+        "wh": 0.855,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 290948307,
+        "height": 0.287,
+        "xExtent": 0.318,
+        "zExtent": 0.432,
+        "width": 0.432,
+        "wh": 1.505,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.27
+      },
+      {
+        "member": "coreopsis",
+        "slot": 4,
+        "card": "default",
+        "seed": 3403661318,
+        "height": 0.594,
+        "xExtent": 0.279,
+        "zExtent": 0.363,
+        "width": 0.363,
+        "wh": 0.611,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 3403661318,
+        "height": 0.172,
+        "xExtent": 0.262,
+        "zExtent": 0.363,
+        "width": 0.363,
+        "wh": 2.11,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.875
+      },
+      {
+        "member": "coreopsis",
+        "slot": 5,
+        "card": "default",
+        "seed": 1822621660,
+        "height": 0.584,
+        "xExtent": 0.407,
+        "zExtent": 0.434,
+        "width": 0.434,
+        "wh": 0.743,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 1822621660,
+        "height": 0.283,
+        "xExtent": 0.407,
+        "zExtent": 0.434,
+        "width": 0.434,
+        "wh": 1.534,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.299
+      },
+      {
+        "member": "coreopsis",
+        "slot": 6,
+        "card": "default",
+        "seed": 2255965023,
+        "height": 0.589,
+        "xExtent": 0.269,
+        "zExtent": 0.311,
+        "width": 0.311,
+        "wh": 0.528,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": -0.002
+      },
+      {
+        "member": "coreopsis",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 2255965023,
+        "height": 0.281,
+        "xExtent": 0.235,
+        "zExtent": 0.311,
+        "width": 0.311,
+        "wh": 1.107,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 7,
+        "card": "default",
+        "seed": 2962657608,
+        "height": 0.537,
+        "xExtent": 0.405,
+        "zExtent": 0.302,
+        "width": 0.405,
+        "wh": 0.754,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ]
+      },
+      {
+        "member": "coreopsis",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 2962657608,
+        "height": 0.199,
+        "xExtent": 0.405,
+        "zExtent": 0.302,
+        "width": 0.405,
+        "wh": 2.035,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.49,
+          2.52
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": 0.8
+      },
+      {
+        "member": "cosmos",
+        "slot": 0,
+        "card": "default",
+        "seed": 10141293,
+        "height": 0.921,
+        "xExtent": 0.679,
+        "zExtent": 0.554,
+        "width": 0.679,
+        "wh": 0.737,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 0,
+        "card": "foliage",
+        "seed": 10141293,
+        "height": 0.88,
+        "xExtent": 0.519,
+        "zExtent": 0.499,
+        "width": 0.519,
+        "wh": 0.59,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 1,
+        "card": "default",
+        "seed": 731613149,
+        "height": 0.717,
+        "xExtent": 0.474,
+        "zExtent": 0.389,
+        "width": 0.474,
+        "wh": 0.661,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 1,
+        "card": "foliage",
+        "seed": 731613149,
+        "height": 0.67,
+        "xExtent": 0.372,
+        "zExtent": 0.304,
+        "width": 0.372,
+        "wh": 0.555,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 2,
+        "card": "default",
+        "seed": 512639584,
+        "height": 0.969,
+        "xExtent": 0.504,
+        "zExtent": 0.663,
+        "width": 0.663,
+        "wh": 0.684,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 2,
+        "card": "foliage",
+        "seed": 512639584,
+        "height": 0.911,
+        "xExtent": 0.455,
+        "zExtent": 0.514,
+        "width": 0.514,
+        "wh": 0.564,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 3,
+        "card": "default",
+        "seed": 72221170,
+        "height": 0.875,
+        "xExtent": 0.455,
+        "zExtent": 0.542,
+        "width": 0.542,
+        "wh": 0.619,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 3,
+        "card": "foliage",
+        "seed": 72221170,
+        "height": 0.816,
+        "xExtent": 0.398,
+        "zExtent": 0.505,
+        "width": 0.505,
+        "wh": 0.619,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 4,
+        "card": "default",
+        "seed": 1562785781,
+        "height": 0.919,
+        "xExtent": 0.515,
+        "zExtent": 0.517,
+        "width": 0.517,
+        "wh": 0.563,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 4,
+        "card": "foliage",
+        "seed": 1562785781,
+        "height": 0.876,
+        "xExtent": 0.479,
+        "zExtent": 0.413,
+        "width": 0.479,
+        "wh": 0.547,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 5,
+        "card": "default",
+        "seed": 2484372514,
+        "height": 0.836,
+        "xExtent": 0.52,
+        "zExtent": 0.512,
+        "width": 0.52,
+        "wh": 0.622,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 5,
+        "card": "foliage",
+        "seed": 2484372514,
+        "height": 0.783,
+        "xExtent": 0.448,
+        "zExtent": 0.428,
+        "width": 0.448,
+        "wh": 0.572,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 6,
+        "card": "default",
+        "seed": 1119416068,
+        "height": 0.942,
+        "xExtent": 0.492,
+        "zExtent": 0.471,
+        "width": 0.492,
+        "wh": 0.522,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": -0.008
+      },
+      {
+        "member": "cosmos",
+        "slot": 6,
+        "card": "foliage",
+        "seed": 1119416068,
+        "height": 0.896,
+        "xExtent": 0.416,
+        "zExtent": 0.379,
+        "width": 0.416,
+        "wh": 0.464,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ],
+        "whOutOfFamilyBand": true,
+        "whOutOfFamilyMargin": -0.066
+      },
+      {
+        "member": "cosmos",
+        "slot": 7,
+        "card": "default",
+        "seed": 575025425,
+        "height": 0.994,
+        "xExtent": 0.717,
+        "zExtent": 0.716,
+        "width": 0.717,
+        "wh": 0.721,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      },
+      {
+        "member": "cosmos",
+        "slot": 7,
+        "card": "foliage",
+        "seed": 575025425,
+        "height": 0.937,
+        "xExtent": 0.583,
+        "zExtent": 0.516,
+        "width": 0.583,
+        "wh": 0.622,
+        "bandKind": "recorded-band",
+        "bandApplied": [
+          0.46,
+          0.74
+        ]
+      }
+    ]
+  },
+  "consoleNoise": []
+}

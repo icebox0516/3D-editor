@@ -1,0 +1,752 @@
+{
+  "pose": "az90 broadside / el0（正交等效——az0 沿排行堆叠不可同框，偏差记档见脚本头注）",
+  "members": {
+    "iris": {
+      "viewDistance": 3,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 864,
+        "fanLeafTriangles": 130,
+        "scapeCardTriangles": 54,
+        "flowerTriangles": 96,
+        "fanLeafCards": 65,
+        "scapeCards": 27,
+        "flowerCards": 48,
+        "cardTriangles": 280,
+        "cardCount": 140,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 360,
+            "fanLeafTriangles": 70,
+            "scapeCardTriangles": 36,
+            "flowerTriangles": 36,
+            "fanLeafCards": 35,
+            "scapeCards": 18,
+            "flowerCards": 18,
+            "cardTriangles": 142,
+            "cardCount": 71
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 360,
+            "fanLeafTriangles": 40,
+            "scapeCardTriangles": 18,
+            "flowerTriangles": 36,
+            "fanLeafCards": 20,
+            "scapeCards": 9,
+            "flowerCards": 18,
+            "cardTriangles": 94,
+            "cardCount": 47
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 20,
+            "scapeCardTriangles": 0,
+            "flowerTriangles": 24,
+            "fanLeafCards": 10,
+            "scapeCards": 0,
+            "flowerCards": 12,
+            "cardTriangles": 44,
+            "cardCount": 22
+          }
+        ]
+      }
+    },
+    "hemerocallis": {
+      "viewDistance": 3.5,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 1728,
+        "fanLeafTriangles": 224,
+        "bractCardTriangles": 96,
+        "flowerTriangles": 252,
+        "fanLeafCards": 112,
+        "bractCards": 48,
+        "flowerCards": 126,
+        "cardTriangles": 572,
+        "cardCount": 286,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 1200,
+            "fanLeafTriangles": 126,
+            "bractCardTriangles": 60,
+            "flowerTriangles": 84,
+            "fanLeafCards": 63,
+            "bractCards": 30,
+            "flowerCards": 42,
+            "cardTriangles": 270,
+            "cardCount": 135
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 384,
+            "fanLeafTriangles": 70,
+            "bractCardTriangles": 36,
+            "flowerTriangles": 84,
+            "fanLeafCards": 35,
+            "bractCards": 18,
+            "flowerCards": 42,
+            "cardTriangles": 190,
+            "cardCount": 95
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 28,
+            "bractCardTriangles": 0,
+            "flowerTriangles": 84,
+            "fanLeafCards": 14,
+            "bractCards": 0,
+            "flowerCards": 42,
+            "cardTriangles": 112,
+            "cardCount": 56
+          }
+        ]
+      }
+    },
+    "ophiopogon": {
+      "viewDistance": 1.8,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 360,
+        "fanLeafTriangles": 272,
+        "bractCardTriangles": 60,
+        "fruitTriangles": 160,
+        "fanLeafCards": 136,
+        "bractCards": 30,
+        "fruitCards": 80,
+        "cardTriangles": 492,
+        "cardCount": 246,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 120,
+            "fanLeafTriangles": 160,
+            "bractCardTriangles": 40,
+            "fruitTriangles": 80,
+            "fanLeafCards": 80,
+            "bractCards": 20,
+            "fruitCards": 40,
+            "cardTriangles": 280,
+            "cardCount": 140
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 120,
+            "fanLeafTriangles": 80,
+            "bractCardTriangles": 20,
+            "fruitTriangles": 80,
+            "fanLeafCards": 40,
+            "bractCards": 10,
+            "fruitCards": 40,
+            "cardTriangles": 180,
+            "cardCount": 90
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 120,
+            "fanLeafTriangles": 32,
+            "bractCardTriangles": 0,
+            "fruitTriangles": 0,
+            "fanLeafCards": 16,
+            "bractCards": 0,
+            "fruitCards": 0,
+            "cardTriangles": 32,
+            "cardCount": 16
+          }
+        ]
+      }
+    },
+    "hosta": {
+      "viewDistance": 3.5,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 620,
+        "fanLeafTriangles": 64,
+        "scapeCardTriangles": 150,
+        "flowerTriangles": 240,
+        "fanLeafCards": 32,
+        "scapeCards": 75,
+        "flowerCards": 120,
+        "cardTriangles": 454,
+        "cardCount": 227,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 250,
+            "fanLeafTriangles": 32,
+            "scapeCardTriangles": 100,
+            "flowerTriangles": 80,
+            "fanLeafCards": 16,
+            "scapeCards": 50,
+            "flowerCards": 40,
+            "cardTriangles": 212,
+            "cardCount": 106
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 250,
+            "fanLeafTriangles": 16,
+            "scapeCardTriangles": 50,
+            "flowerTriangles": 80,
+            "fanLeafCards": 8,
+            "scapeCards": 25,
+            "flowerCards": 40,
+            "cardTriangles": 146,
+            "cardCount": 73
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 120,
+            "fanLeafTriangles": 16,
+            "scapeCardTriangles": 0,
+            "flowerTriangles": 80,
+            "fanLeafCards": 8,
+            "scapeCards": 0,
+            "flowerCards": 40,
+            "cardTriangles": 96,
+            "cardCount": 48
+          }
+        ]
+      }
+    },
+    "zephyranthes": {
+      "viewDistance": 1.5,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 432,
+        "fanLeafTriangles": 100,
+        "involucrumCardTriangles": 24,
+        "flowerTriangles": 36,
+        "fanLeafCards": 50,
+        "involucrumCards": 12,
+        "flowerCards": 18,
+        "cardTriangles": 160,
+        "cardCount": 80,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 50,
+            "involucrumCardTriangles": 12,
+            "flowerTriangles": 12,
+            "fanLeafCards": 25,
+            "involucrumCards": 6,
+            "flowerCards": 6,
+            "cardTriangles": 74,
+            "cardCount": 37
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 30,
+            "involucrumCardTriangles": 12,
+            "flowerTriangles": 12,
+            "fanLeafCards": 15,
+            "involucrumCards": 6,
+            "flowerCards": 6,
+            "cardTriangles": 54,
+            "cardCount": 27
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 20,
+            "involucrumCardTriangles": 0,
+            "flowerTriangles": 12,
+            "fanLeafCards": 10,
+            "involucrumCards": 0,
+            "flowerCards": 6,
+            "cardTriangles": 32,
+            "cardCount": 16
+          }
+        ]
+      }
+    },
+    "hylotelephium": {
+      "viewDistance": 2,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 600,
+        "caulineLeafTriangles": 160,
+        "flowerTriangles": 704,
+        "caulineLeafCards": 80,
+        "flowerCards": 352,
+        "cardTriangles": 864,
+        "cardCount": 432,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 200,
+            "caulineLeafTriangles": 96,
+            "flowerTriangles": 320,
+            "caulineLeafCards": 48,
+            "flowerCards": 160,
+            "cardTriangles": 416,
+            "cardCount": 208
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 200,
+            "caulineLeafTriangles": 48,
+            "flowerTriangles": 320,
+            "caulineLeafCards": 24,
+            "flowerCards": 160,
+            "cardTriangles": 368,
+            "cardCount": 184
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 200,
+            "caulineLeafTriangles": 16,
+            "flowerTriangles": 64,
+            "caulineLeafCards": 8,
+            "flowerCards": 32,
+            "cardTriangles": 80,
+            "cardCount": 40
+          }
+        ]
+      }
+    },
+    "miscanthus": {
+      "viewDistance": 6,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 744,
+        "fanLeafTriangles": 352,
+        "plumeTriangles": 36,
+        "fanLeafCards": 176,
+        "plumeCards": 18,
+        "cardTriangles": 388,
+        "cardCount": 194,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 300,
+            "fanLeafTriangles": 192,
+            "plumeTriangles": 12,
+            "fanLeafCards": 96,
+            "plumeCards": 6,
+            "cardTriangles": 204,
+            "cardCount": 102
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 300,
+            "fanLeafTriangles": 128,
+            "plumeTriangles": 12,
+            "fanLeafCards": 64,
+            "plumeCards": 6,
+            "cardTriangles": 140,
+            "cardCount": 70
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 144,
+            "fanLeafTriangles": 32,
+            "plumeTriangles": 12,
+            "fanLeafCards": 16,
+            "plumeCards": 6,
+            "cardTriangles": 44,
+            "cardCount": 22
+          }
+        ]
+      }
+    },
+    "coreopsis": {
+      "viewDistance": 2.5,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 800,
+        "fanLeafTriangles": 130,
+        "caulineLeafTriangles": 80,
+        "headTriangles": 60,
+        "fanLeafCards": 65,
+        "caulineLeafCards": 40,
+        "headCards": 30,
+        "cardTriangles": 270,
+        "cardCount": 135,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 320,
+            "fanLeafTriangles": 60,
+            "caulineLeafTriangles": 40,
+            "headTriangles": 20,
+            "fanLeafCards": 30,
+            "caulineLeafCards": 20,
+            "headCards": 10,
+            "cardTriangles": 120,
+            "cardCount": 60
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 320,
+            "fanLeafTriangles": 50,
+            "caulineLeafTriangles": 40,
+            "headTriangles": 20,
+            "fanLeafCards": 25,
+            "caulineLeafCards": 20,
+            "headCards": 10,
+            "cardTriangles": 110,
+            "cardCount": 55
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 160,
+            "fanLeafTriangles": 20,
+            "caulineLeafTriangles": 0,
+            "headTriangles": 20,
+            "fanLeafCards": 10,
+            "caulineLeafCards": 0,
+            "headCards": 10,
+            "cardTriangles": 40,
+            "cardCount": 20
+          }
+        ]
+      }
+    },
+    "cosmos": {
+      "viewDistance": 3,
+      "levelsStats": {
+        "mounted": true,
+        "tubeTriangles": 608,
+        "caulineLeafTriangles": 184,
+        "headTriangles": 48,
+        "caulineLeafCards": 92,
+        "headCards": 24,
+        "cardTriangles": 232,
+        "cardCount": 116,
+        "levels": [
+          {
+            "level": "high",
+            "tubeTriangles": 224,
+            "caulineLeafTriangles": 96,
+            "headTriangles": 16,
+            "caulineLeafCards": 48,
+            "headCards": 8,
+            "cardTriangles": 112,
+            "cardCount": 56
+          },
+          {
+            "level": "mid",
+            "tubeTriangles": 224,
+            "caulineLeafTriangles": 72,
+            "headTriangles": 16,
+            "caulineLeafCards": 36,
+            "headCards": 8,
+            "cardTriangles": 88,
+            "cardCount": 44
+          },
+          {
+            "level": "low",
+            "tubeTriangles": 160,
+            "caulineLeafTriangles": 16,
+            "headTriangles": 16,
+            "caulineLeafCards": 8,
+            "headCards": 8,
+            "cardTriangles": 32,
+            "cardCount": 16
+          }
+        ]
+      }
+    }
+  },
+  "canary": {
+    "handlesReady": true,
+    "main": {
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "geometry": {
+    "iris": {
+      "levels": {
+        "high": {
+          "h": 0.446,
+          "xExt": 0.386,
+          "zExt": 0.47
+        },
+        "mid": {
+          "h": 0.446,
+          "xExt": 0.384,
+          "zExt": 0.47
+        },
+        "low": {
+          "h": 0.462,
+          "xExt": 0.53,
+          "zExt": 0.54
+        }
+      },
+      "span": {
+        "midSpanX": 0.995,
+        "midSpanZ": 1,
+        "midSpanY": 1,
+        "lowH": 1.036,
+        "lowW": 1.149
+      }
+    },
+    "hemerocallis": {
+      "levels": {
+        "high": {
+          "h": 1.153,
+          "xExt": 0.658,
+          "zExt": 0.747
+        },
+        "mid": {
+          "h": 1.153,
+          "xExt": 0.658,
+          "zExt": 0.747
+        },
+        "low": {
+          "h": 1.174,
+          "xExt": 0.712,
+          "zExt": 0.849
+        }
+      },
+      "span": {
+        "midSpanX": 1,
+        "midSpanZ": 1,
+        "midSpanY": 1,
+        "lowH": 1.018,
+        "lowW": 1.137
+      }
+    },
+    "ophiopogon": {
+      "levels": {
+        "high": {
+          "h": 0.277,
+          "xExt": 0.213,
+          "zExt": 0.2
+        },
+        "mid": {
+          "h": 0.271,
+          "xExt": 0.202,
+          "zExt": 0.163
+        },
+        "low": {
+          "h": 0.291,
+          "xExt": 0.24,
+          "zExt": 0.236
+        }
+      },
+      "span": {
+        "midSpanX": 0.948,
+        "midSpanZ": 0.815,
+        "midSpanY": 0.978,
+        "lowH": 1.051,
+        "lowW": 1.127
+      }
+    },
+    "hosta": {
+      "levels": {
+        "high": {
+          "h": 0.587,
+          "xExt": 0.473,
+          "zExt": 0.582
+        },
+        "mid": {
+          "h": 0.587,
+          "xExt": 0.472,
+          "zExt": 0.514
+        },
+        "low": {
+          "h": 0.597,
+          "xExt": 0.555,
+          "zExt": 0.666
+        }
+      },
+      "span": {
+        "midSpanX": 0.998,
+        "midSpanZ": 0.883,
+        "midSpanY": 1,
+        "lowH": 1.017,
+        "lowW": 1.144
+      }
+    },
+    "zephyranthes": {
+      "levels": {
+        "high": {
+          "h": 0.224,
+          "xExt": 0.165,
+          "zExt": 0.152
+        },
+        "mid": {
+          "h": 0.211,
+          "xExt": 0.165,
+          "zExt": 0.152
+        },
+        "low": {
+          "h": 0.236,
+          "xExt": 0.174,
+          "zExt": 0.186
+        }
+      },
+      "span": {
+        "midSpanX": 1,
+        "midSpanZ": 1,
+        "midSpanY": 0.942,
+        "lowH": 1.054,
+        "lowW": 1.127
+      }
+    },
+    "hylotelephium": {
+      "levels": {
+        "high": {
+          "h": 0.371,
+          "xExt": 0.224,
+          "zExt": 0.242
+        },
+        "mid": {
+          "h": 0.371,
+          "xExt": 0.224,
+          "zExt": 0.242
+        },
+        "low": {
+          "h": 0.371,
+          "xExt": 0.23,
+          "zExt": 0.251
+        }
+      },
+      "span": {
+        "midSpanX": 1,
+        "midSpanZ": 1,
+        "midSpanY": 1,
+        "lowH": 1,
+        "lowW": 1.037
+      }
+    },
+    "miscanthus": {
+      "levels": {
+        "high": {
+          "h": 1.573,
+          "xExt": 1.002,
+          "zExt": 1.167
+        },
+        "mid": {
+          "h": 1.573,
+          "xExt": 1.002,
+          "zExt": 1.167
+        },
+        "low": {
+          "h": 1.599,
+          "xExt": 1.077,
+          "zExt": 1.167
+        }
+      },
+      "span": {
+        "midSpanX": 1,
+        "midSpanZ": 1,
+        "midSpanY": 1,
+        "lowH": 1.017,
+        "lowW": 1
+      }
+    },
+    "coreopsis": {
+      "levels": {
+        "high": {
+          "h": 0.532,
+          "xExt": 0.413,
+          "zExt": 0.331
+        },
+        "mid": {
+          "h": 0.532,
+          "xExt": 0.374,
+          "zExt": 0.291
+        },
+        "low": {
+          "h": 0.542,
+          "xExt": 0.463,
+          "zExt": 0.463
+        }
+      },
+      "span": {
+        "midSpanX": 0.906,
+        "midSpanZ": 0.879,
+        "midSpanY": 1,
+        "lowH": 1.019,
+        "lowW": 1.121
+      }
+    },
+    "cosmos": {
+      "levels": {
+        "high": {
+          "h": 0.921,
+          "xExt": 0.679,
+          "zExt": 0.554
+        },
+        "mid": {
+          "h": 0.921,
+          "xExt": 0.679,
+          "zExt": 0.554
+        },
+        "low": {
+          "h": 0.921,
+          "xExt": 0.679,
+          "zExt": 0.562
+        }
+      },
+      "span": {
+        "midSpanX": 1,
+        "midSpanZ": 1,
+        "midSpanY": 1,
+        "lowH": 1,
+        "lowW": 1
+      }
+    }
+  },
+  "irisLowD3": {
+    "mounted": true,
+    "tubeTriangles": 864,
+    "fanLeafTriangles": 130,
+    "scapeCardTriangles": 54,
+    "flowerTriangles": 96,
+    "fanLeafCards": 65,
+    "scapeCards": 27,
+    "flowerCards": 48,
+    "cardTriangles": 280,
+    "cardCount": 140,
+    "levels": [
+      {
+        "level": "high",
+        "tubeTriangles": 360,
+        "fanLeafTriangles": 70,
+        "scapeCardTriangles": 36,
+        "flowerTriangles": 36,
+        "fanLeafCards": 35,
+        "scapeCards": 18,
+        "flowerCards": 18,
+        "cardTriangles": 142,
+        "cardCount": 71
+      },
+      {
+        "level": "mid",
+        "tubeTriangles": 360,
+        "fanLeafTriangles": 40,
+        "scapeCardTriangles": 18,
+        "flowerTriangles": 36,
+        "fanLeafCards": 20,
+        "scapeCards": 9,
+        "flowerCards": 18,
+        "cardTriangles": 94,
+        "cardCount": 47
+      },
+      {
+        "level": "low",
+        "tubeTriangles": 144,
+        "fanLeafTriangles": 20,
+        "scapeCardTriangles": 0,
+        "flowerTriangles": 24,
+        "fanLeafCards": 10,
+        "scapeCards": 0,
+        "flowerCards": 12,
+        "cardTriangles": 44,
+        "cardCount": 22
+      }
+    ]
+  },
+  "console": []
+}

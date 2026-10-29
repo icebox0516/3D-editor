@@ -1,0 +1,289 @@
+{
+ "015.1": {
+  "species": "iris",
+  "mainDistM": 3,
+  "source": "015.1/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 9879,
+   "plantSpanPx": null,
+   "greenPctDefault": 34.4,
+   "greenPctFoliage": 41.3,
+   "violetAxis": {
+    "defaultPx": 5165,
+    "foliagePx": 3328,
+    "netPx": 1837
+   }
+  }
+ },
+ "015.2": {
+  "species": "hemerocallis",
+  "mainDistM": 7,
+  "source": "015.2/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 4455,
+   "plantSpanPx": null,
+   "greenPctDefault": 28.9,
+   "greenPctFoliage": 29.4,
+   "orangeAxis": {
+    "defaultPx": 351,
+    "foliagePx": 87,
+    "netPx": 264
+   }
+  }
+ },
+ "015.3": {
+  "species": "ophiopogon",
+  "mainDistM": 3,
+  "source": "015.3/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 2188,
+   "plantSpanPx": null,
+   "greenPctDefault": 2.5,
+   "greenPctFoliage": 1.9,
+   "blueAxis": {
+    "defaultPx": 311,
+    "foliagePx": 292,
+    "netPx": 19
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 171259,
+   "plantSpanPx": null,
+   "greenPctDefault": 0.1,
+   "greenPctFoliage": 0,
+   "blueAxis": {
+    "defaultPx": 338,
+    "foliagePx": 292,
+    "netPx": 46
+   }
+  }
+ },
+ "015.4": {
+  "species": "hosta",
+  "mainDistM": 3,
+  "source": "015.4/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 6856,
+   "plantSpanPx": null,
+   "greenPctDefault": 70.6,
+   "greenPctFoliage": 96.5,
+   "whiteAxis": {
+    "defaultPx": 630,
+    "foliagePx": 102,
+    "netPx": 528
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 16391,
+   "plantSpanPx": null,
+   "greenPctDefault": 66.8,
+   "greenPctFoliage": 80.4,
+   "whiteAxis": {
+    "defaultPx": 2255,
+    "foliagePx": 1123,
+    "netPx": 1132
+   }
+  }
+ },
+ "015.5": {
+  "species": "zephyranthes",
+  "mainDistM": 3,
+  "source": "015.5/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 1285,
+   "plantSpanPx": null,
+   "greenPctDefault": 22.9,
+   "greenPctFoliage": 20.4,
+   "whiteAxis": {
+    "defaultPx": 95,
+    "foliagePx": 48,
+    "netPx": 47
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 19921,
+   "plantSpanPx": null,
+   "greenPctDefault": 3.5,
+   "greenPctFoliage": 2.7,
+   "whiteAxis": {
+    "defaultPx": 1186,
+    "foliagePx": 1100,
+    "netPx": 86
+   }
+  }
+ },
+ "015.6": {
+  "species": "hylotelephium",
+  "mainDistM": 3,
+  "source": "015.6/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 1773,
+   "plantSpanPx": null,
+   "greenPctDefault": 27,
+   "greenPctFoliage": 28.3,
+   "pinkAxis": {
+    "defaultPx": 90,
+    "foliagePx": 86,
+    "netPx": 4
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 19382,
+   "plantSpanPx": null,
+   "greenPctDefault": 5.3,
+   "greenPctFoliage": 5.2,
+   "pinkAxis": {
+    "defaultPx": 89,
+    "foliagePx": 86,
+    "netPx": 3
+   }
+  }
+ },
+ "015.7": {
+  "species": "miscanthus",
+  "mainDistM": 8,
+  "source": "015.7/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 2143,
+   "plantSpanPx": null,
+   "greenPctDefault": 12.3,
+   "greenPctFoliage": 6.9,
+   "silveryAxis": {
+    "defaultPx": 860,
+    "foliagePx": 497,
+    "netPx": 363
+   },
+   "copperAxis": {
+    "defaultPx": 213,
+    "foliagePx": 191,
+    "netPx": 22
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 24429,
+   "plantSpanPx": null,
+   "greenPctDefault": 51.3,
+   "greenPctFoliage": 55,
+   "silveryAxis": {
+    "defaultPx": 4682,
+    "foliagePx": 4346,
+    "netPx": 336
+   },
+   "copperAxis": {
+    "defaultPx": 550,
+    "foliagePx": 527,
+    "netPx": 23
+   }
+  }
+ },
+ "015.8": {
+  "species": "coreopsis",
+  "mainDistM": 3,
+  "source": "015.8/tools",
+  "main": {
+   "distM": null,
+   "materialPixels": 2457,
+   "plantSpanPx": null,
+   "greenPctDefault": 53.4,
+   "greenPctFoliage": 44.6,
+   "goldAxis": {
+    "defaultPx": 98,
+    "foliagePx": 44,
+    "netPx": 54
+   },
+   "goldRay": {
+    "defaultPx": 58,
+    "foliagePx": 0,
+    "netPx": 58
+   },
+   "goldDisc": {
+    "defaultPx": 40,
+    "foliagePx": 44,
+    "netPx": -4
+   }
+  },
+  "near": {
+   "distM": null,
+   "materialPixels": 4357,
+   "plantSpanPx": null,
+   "greenPctDefault": 70.1,
+   "greenPctFoliage": 63.4,
+   "goldAxis": {
+    "defaultPx": 168,
+    "foliagePx": 44,
+    "netPx": 124
+   },
+   "goldRay": {
+    "defaultPx": 128,
+    "foliagePx": 0,
+    "netPx": 128
+   },
+   "goldDisc": {
+    "defaultPx": 40,
+    "foliagePx": 44,
+    "netPx": -4
+   }
+  }
+ },
+ "015.9": {
+  "species": "cosmos",
+  "mainDistM": 8,
+  "source": "015.9/tools",
+  "main": {
+   "distM": 8,
+   "materialPixels": 197,
+   "plantSpanPx": 85,
+   "greenPctDefault": 53.8,
+   "greenPctFoliage": 58.3,
+   "pinkAxis": {
+    "defaultPx": 13,
+    "foliagePx": 0,
+    "netPx": 13
+   },
+   "whiteAxis": {
+    "defaultPx": 2,
+    "foliagePx": 0,
+    "netPx": 2
+   },
+   "goldAxis": {
+    "defaultPx": 0,
+    "foliagePx": 0,
+    "netPx": 0
+   }
+  },
+  "near": {
+   "distM": 1,
+   "materialPixels": 4117,
+   "plantSpanPx": 352,
+   "greenPctDefault": 74.9,
+   "greenPctFoliage": 79.1,
+   "pinkAxis": {
+    "defaultPx": 166,
+    "foliagePx": 0,
+    "netPx": 166
+   },
+   "whiteAxis": {
+    "defaultPx": 2,
+    "foliagePx": 0,
+    "netPx": 2
+   },
+   "goldAxis": {
+    "defaultPx": 1,
+    "foliagePx": 0,
+    "netPx": 1
+   }
+  }
+ }
+}

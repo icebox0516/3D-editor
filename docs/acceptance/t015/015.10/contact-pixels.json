@@ -1,0 +1,757 @@
+{
+ "threshold": 34,
+ "frames": {
+  "iris": {
+   "default": {
+    "maskPx": 11872,
+    "bbox": {
+     "x0": 750,
+     "y0": 456,
+     "x1": 1036,
+     "y1": 1072,
+     "w": 286,
+     "h": 616
+    },
+    "bboxAspect": 0.464,
+    "chromaticPctOfMask": 83.4,
+    "meanSatOfChromatic": 0.365,
+    "meanValOfChromatic": 0.812,
+    "meanBrightnessOfMask": 124.7,
+    "hueTop": [
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 46.8
+     },
+     {
+      "bin": 3,
+      "deg": "90-120",
+      "pct": 44.7
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 8704,
+    "bbox": {
+     "x0": 752,
+     "y0": 470,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 602
+    },
+    "bboxAspect": 0.468,
+    "chromaticPctOfMask": 75.6,
+    "meanSatOfChromatic": 0.363,
+    "meanValOfChromatic": 0.86,
+    "meanBrightnessOfMask": 126.8,
+    "hueTop": [
+     {
+      "bin": 3,
+      "deg": "90-120",
+      "pct": 63.1
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 28.6
+     }
+    ]
+   }
+  },
+  "hemerocallis": {
+   "default": {
+    "maskPx": 4656,
+    "bbox": {
+     "x0": 750,
+     "y0": 454,
+     "x1": 1036,
+     "y1": 1072,
+     "w": 286,
+     "h": 618
+    },
+    "bboxAspect": 0.463,
+    "chromaticPctOfMask": 77.5,
+    "meanSatOfChromatic": 0.391,
+    "meanValOfChromatic": 0.805,
+    "meanBrightnessOfMask": 119.8,
+    "hueTop": [
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 33.3
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 26.5
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 15.1
+     },
+     {
+      "bin": 0,
+      "deg": "0-30",
+      "pct": 11.3
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 5.8
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 5.3
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 3096,
+    "bbox": {
+     "x0": 752,
+     "y0": 546,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 526
+    },
+    "bboxAspect": 0.536,
+    "chromaticPctOfMask": 79.5,
+    "meanSatOfChromatic": 0.402,
+    "meanValOfChromatic": 0.714,
+    "meanBrightnessOfMask": 99.5,
+    "hueTop": [
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 35.1
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 29.3
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 17.6
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 7.3
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 6.7
+     }
+    ]
+   }
+  },
+  "ophiopogon": {
+   "default": {
+    "maskPx": 2768,
+    "bbox": {
+     "x0": 752,
+     "y0": 500,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 572
+    },
+    "bboxAspect": 0.493,
+    "chromaticPctOfMask": 51.7,
+    "meanSatOfChromatic": 0.39,
+    "meanValOfChromatic": 1.025,
+    "meanBrightnessOfMask": 105.4,
+    "hueTop": [
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 31.6
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 29.1
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 18.2
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 14.8
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 2568,
+    "bbox": {
+     "x0": 752,
+     "y0": 502,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 570
+    },
+    "bboxAspect": 0.495,
+    "chromaticPctOfMask": 44.5,
+    "meanSatOfChromatic": 0.429,
+    "meanValOfChromatic": 1.195,
+    "meanBrightnessOfMask": 105.9,
+    "hueTop": [
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 37.8
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 36.4
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 15
+     },
+     {
+      "bin": 11,
+      "deg": "330-360",
+      "pct": 5.9
+     }
+    ]
+   }
+  },
+  "hosta": {
+   "default": {
+    "maskPx": 14340,
+    "bbox": {
+     "x0": 752,
+     "y0": 438,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 634
+    },
+    "bboxAspect": 0.445,
+    "chromaticPctOfMask": 85.2,
+    "meanSatOfChromatic": 0.38,
+    "meanValOfChromatic": 0.888,
+    "meanBrightnessOfMask": 154.1,
+    "hueTop": [
+     {
+      "bin": 3,
+      "deg": "90-120",
+      "pct": 56.6
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 27
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 7.4
+     },
+     {
+      "bin": 2,
+      "deg": "60-90",
+      "pct": 6
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 10128,
+    "bbox": {
+     "x0": 852,
+     "y0": 506,
+     "x1": 1028,
+     "y1": 1072,
+     "w": 176,
+     "h": 566
+    },
+    "bboxAspect": 0.311,
+    "chromaticPctOfMask": 92.6,
+    "meanSatOfChromatic": 0.381,
+    "meanValOfChromatic": 0.843,
+    "meanBrightnessOfMask": 152.4,
+    "hueTop": [
+     {
+      "bin": 3,
+      "deg": "90-120",
+      "pct": 68.4
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 30.5
+     }
+    ]
+   }
+  },
+  "zephyranthes": {
+   "default": {
+    "maskPx": 2164,
+    "bbox": {
+     "x0": 752,
+     "y0": 498,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 574
+    },
+    "bboxAspect": 0.491,
+    "chromaticPctOfMask": 64.1,
+    "meanSatOfChromatic": 0.44,
+    "meanValOfChromatic": 0.837,
+    "meanBrightnessOfMask": 101.3,
+    "hueTop": [
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 31.1
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 29.1
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 13.8
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 11.8
+     },
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 5.8
+     },
+     {
+      "bin": 11,
+      "deg": "330-360",
+      "pct": 5.2
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 1912,
+    "bbox": {
+     "x0": 752,
+     "y0": 500,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 572
+    },
+    "bboxAspect": 0.493,
+    "chromaticPctOfMask": 64.9,
+    "meanSatOfChromatic": 0.452,
+    "meanValOfChromatic": 0.784,
+    "meanBrightnessOfMask": 93.8,
+    "hueTop": [
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 33.5
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 30
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 15.2
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 11.9
+     },
+     {
+      "bin": 11,
+      "deg": "330-360",
+      "pct": 6.5
+     }
+    ]
+   }
+  },
+  "hylotelephium": {
+   "default": {
+    "maskPx": 3432,
+    "bbox": {
+     "x0": 750,
+     "y0": 474,
+     "x1": 1036,
+     "y1": 1072,
+     "w": 286,
+     "h": 598
+    },
+    "bboxAspect": 0.478,
+    "chromaticPctOfMask": 73,
+    "meanSatOfChromatic": 0.36,
+    "meanValOfChromatic": 0.783,
+    "meanBrightnessOfMask": 107.2,
+    "hueTop": [
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 24.8
+     },
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 24.1
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 24
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 15.7
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 7.5
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 3268,
+    "bbox": {
+     "x0": 752,
+     "y0": 480,
+     "x1": 1034,
+     "y1": 1072,
+     "w": 282,
+     "h": 592
+    },
+    "bboxAspect": 0.476,
+    "chromaticPctOfMask": 73.2,
+    "meanSatOfChromatic": 0.375,
+    "meanValOfChromatic": 0.773,
+    "meanBrightnessOfMask": 104.9,
+    "hueTop": [
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 26.1
+     },
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 25.3
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 19.2
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 17.1
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 8.5
+     }
+    ]
+   }
+  },
+  "miscanthus": {
+   "default": {
+    "maskPx": 4652,
+    "bbox": {
+     "x0": 750,
+     "y0": 440,
+     "x1": 1036,
+     "y1": 1072,
+     "w": 286,
+     "h": 632
+    },
+    "bboxAspect": 0.453,
+    "chromaticPctOfMask": 37.5,
+    "meanSatOfChromatic": 0.367,
+    "meanValOfChromatic": 1.741,
+    "meanBrightnessOfMask": 139.8,
+    "hueTop": [
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 30.3
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 22.7
+     },
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 19
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 11.5
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 11.2
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 1668,
+    "bbox": {
+     "x0": 900,
+     "y0": 572,
+     "x1": 1012,
+     "y1": 1072,
+     "w": 112,
+     "h": 500
+    },
+    "bboxAspect": 0.224,
+    "chromaticPctOfMask": 19.7,
+    "meanSatOfChromatic": 0.426,
+    "meanValOfChromatic": 3.528,
+    "meanBrightnessOfMask": 148.4,
+    "hueTop": [
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 26.8
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 24.4
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 14.6
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 14.6
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 13.4
+     }
+    ]
+   }
+  },
+  "coreopsis": {
+   "default": {
+    "maskPx": 4376,
+    "bbox": {
+     "x0": 756,
+     "y0": 444,
+     "x1": 1030,
+     "y1": 1072,
+     "w": 274,
+     "h": 628
+    },
+    "bboxAspect": 0.436,
+    "chromaticPctOfMask": 73.9,
+    "meanSatOfChromatic": 0.381,
+    "meanValOfChromatic": 0.832,
+    "meanBrightnessOfMask": 117,
+    "hueTop": [
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 53.5
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 11.6
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 11.2
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 9.6
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 5.9
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 2640,
+    "bbox": {
+     "x0": 756,
+     "y0": 534,
+     "x1": 1030,
+     "y1": 1072,
+     "w": 274,
+     "h": 538
+    },
+    "bboxAspect": 0.509,
+    "chromaticPctOfMask": 75.6,
+    "meanSatOfChromatic": 0.405,
+    "meanValOfChromatic": 0.712,
+    "meanBrightnessOfMask": 95.2,
+    "hueTop": [
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 46.1
+     },
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 18.8
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 10.8
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 9.6
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 6
+     }
+    ]
+   }
+  },
+  "cosmos": {
+   "default": {
+    "maskPx": 2236,
+    "bbox": {
+     "x0": 756,
+     "y0": 474,
+     "x1": 1030,
+     "y1": 1072,
+     "w": 274,
+     "h": 598
+    },
+    "bboxAspect": 0.458,
+    "chromaticPctOfMask": 54.6,
+    "meanSatOfChromatic": 0.393,
+    "meanValOfChromatic": 1.003,
+    "meanBrightnessOfMask": 108.6,
+    "hueTop": [
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 40.3
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 17
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 16.4
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 9.8
+     },
+     {
+      "bin": 11,
+      "deg": "330-360",
+      "pct": 5.9
+     },
+     {
+      "bin": 4,
+      "deg": "120-150",
+      "pct": 4.9
+     }
+    ]
+   },
+   "foliage": {
+    "maskPx": 2140,
+    "bbox": {
+     "x0": 756,
+     "y0": 478,
+     "x1": 1030,
+     "y1": 1072,
+     "w": 274,
+     "h": 594
+    },
+    "bboxAspect": 0.461,
+    "chromaticPctOfMask": 55.7,
+    "meanSatOfChromatic": 0.399,
+    "meanValOfChromatic": 0.972,
+    "meanBrightnessOfMask": 105.9,
+    "hueTop": [
+     {
+      "bin": 7,
+      "deg": "210-240",
+      "pct": 41.6
+     },
+     {
+      "bin": 6,
+      "deg": "180-210",
+      "pct": 18.1
+     },
+     {
+      "bin": 5,
+      "deg": "150-180",
+      "pct": 16.8
+     },
+     {
+      "bin": 1,
+      "deg": "30-60",
+      "pct": 10.1
+     },
+     {
+      "bin": 11,
+      "deg": "330-360",
+      "pct": 5
+     },
+     {
+      "bin": 0,
+      "deg": "0-30",
+      "pct": 4
+     }
+    ]
+   }
+  }
+ }
+}
