@@ -1,0 +1,39 @@
+{
+  "canary": {
+    "client": [
+      1292,
+      932
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    }
+  },
+  "frames": [
+    {
+      "card": "default",
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 2094,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      }
+    },
+    {
+      "card": "security",
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 2094,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      }
+    }
+  ],
+  "consoleLog": []
+}

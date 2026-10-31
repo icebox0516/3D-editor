@@ -1,0 +1,3349 @@
+{
+  "method": {
+    "camera": "az90/8m/el6 固定（不按 Home）+ freezeTime(25)；同机位空参照 diff（|Δ|>18）物体列带法（同件②）；主面色 = 上 82% 高度带最大 32 级粗簇均值；轮胎带 = 下 18% 暗簇；反光条 = 上身 [30%,60%] 亮簇 lum≥140",
+    "canary": {
+      "client": [
+        1292,
+        932
+      ],
+      "rect": {
+        "x": 308,
+        "y": 66,
+        "w": 1292,
+        "h": 932
+      },
+      "inner": [
+        1920,
+        1080
+      ],
+      "dpr": 1
+    },
+    "discipline": "缩略混淆伪影纪律（014.13 A8）：簇均值记档即原尺寸全帧统计（非缩略图），结论回原尺寸定点复核"
+  },
+  "contactSheet": {
+    "question1_identity": {
+      "groupFrame": "gate-contact-sheet-az35.png",
+      "groupGridMapping": "place() 网格 3 列 × 3 行（columns=ceil(√8)=3），assetIds 序 round-robin：r0=[bicycle,sedan,suv] r1=[shuttle,truck,standing] r2=[walking,worker,(空)]——近行遮挡远行风险 O-5 记档在案，群像供同场混排检视",
+      "montageFrame": "frames/gate-contact-montage.png",
+      "montageCells": [
+        {
+          "cell": 1,
+          "row": 1,
+          "col": 1,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 821,
+            "y0": 373,
+            "x1": 1185,
+            "y1": 708,
+            "w": 365,
+            "h": 336
+          }
+        },
+        {
+          "cell": 2,
+          "row": 1,
+          "col": 2,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 730,
+            "y0": 431,
+            "x1": 1253,
+            "y1": 712,
+            "w": 524,
+            "h": 282
+          }
+        },
+        {
+          "cell": 3,
+          "row": 1,
+          "col": 3,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 731,
+            "y0": 407,
+            "x1": 1248,
+            "y1": 723,
+            "w": 518,
+            "h": 317
+          }
+        },
+        {
+          "cell": 4,
+          "row": 1,
+          "col": 4,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 746,
+            "y0": 393,
+            "x1": 1236,
+            "y1": 743,
+            "w": 491,
+            "h": 351
+          }
+        },
+        {
+          "cell": 5,
+          "row": 2,
+          "col": 1,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 736,
+            "y0": 373,
+            "x1": 1236,
+            "y1": 753,
+            "w": 501,
+            "h": 381
+          }
+        },
+        {
+          "cell": 6,
+          "row": 2,
+          "col": 2,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 874,
+            "y0": 255,
+            "x1": 1051,
+            "y1": 800,
+            "w": 178,
+            "h": 546
+          }
+        },
+        {
+          "cell": 7,
+          "row": 2,
+          "col": 3,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 772,
+            "y0": 285,
+            "x1": 1078,
+            "y1": 796,
+            "w": 307,
+            "h": 512
+          }
+        },
+        {
+          "cell": 8,
+          "row": 2,
+          "col": 4,
+          "sourceFrame": "frames/_measure/single-undefined.png",
+          "emptyRef": "frames/_measure/single-empty-undefined.png",
+          "crop": {
+            "x0": 874,
+            "y0": 255,
+            "x1": 1051,
+            "y1": 800,
+            "w": 178,
+            "h": 546
+          }
+        }
+      ],
+      "montageNote": "4×2 网格（cell 320×260，序号 1=bicycle / 2=sedan / 3=suv / 4=shuttle / 5=truck / 6=people_standing / 7=people_walking / 8=people_worker）；每格 = az35/15m/el12 + Home 单放帧同机位空参照 diff 裁剪等比缩放——零遮挡身份对照，主代理亲判"
+    },
+    "question2_noNewCategory": {
+      "emptyFrame": "gate-contact-empty-az35.png",
+      "note": "群像 clear 后同机位（32m/az35/el12 + Home 位姿保持）空参照帧——主代理判「群像帧内元素是否全部可归因既有类别」"
+    }
+  },
+  "cardSamples": [
+    {
+      "entry": "asset_sedan",
+      "card": "default",
+      "frame": "card-sedan-default.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1282,
+        "h": 229,
+        "w": 721
+      },
+      "mainColor": {
+        "n": 28984,
+        "rgb": [
+          217,
+          245,
+          255
+        ],
+        "hex": "#d9f5ff"
+      },
+      "lowerDark": {
+        "n": 6987,
+        "rgb": [
+          38,
+          45,
+          51
+        ],
+        "hex": "#262d33"
+      },
+      "torsoBrightNeutral": {
+        "n": 2962,
+        "rgb": [
+          237,
+          254,
+          255
+        ],
+        "hex": "#edfeff"
+      },
+      "endZoneL": {
+        "n": 3279,
+        "rgb": [
+          213,
+          242,
+          255
+        ],
+        "hex": "#d5f2ff"
+      },
+      "endZoneR": {
+        "n": 3409,
+        "rgb": [
+          232,
+          254,
+          255
+        ],
+        "hex": "#e8feff"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "black",
+      "frame": "card-sedan-black.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1283,
+        "h": 229,
+        "w": 722
+      },
+      "mainColor": {
+        "n": 36366,
+        "rgb": [
+          42,
+          50,
+          56
+        ],
+        "hex": "#2a3238"
+      },
+      "lowerDark": {
+        "n": 21166,
+        "rgb": [
+          40,
+          48,
+          53
+        ],
+        "hex": "#283035"
+      },
+      "torsoBrightNeutral": {
+        "n": 164,
+        "rgb": [
+          147,
+          167,
+          174
+        ],
+        "hex": "#93a7ae"
+      },
+      "endZoneL": {
+        "n": 6042,
+        "rgb": [
+          42,
+          49,
+          55
+        ],
+        "hex": "#2a3137"
+      },
+      "endZoneR": {
+        "n": 4310,
+        "rgb": [
+          25,
+          45,
+          72
+        ],
+        "hex": "#192d48"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "gray",
+      "frame": "card-sedan-gray.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1283,
+        "h": 229,
+        "w": 722
+      },
+      "mainColor": {
+        "n": 31778,
+        "rgb": [
+          89,
+          108,
+          136
+        ],
+        "hex": "#596c88"
+      },
+      "lowerDark": {
+        "n": 6987,
+        "rgb": [
+          38,
+          45,
+          51
+        ],
+        "hex": "#262d33"
+      },
+      "torsoBrightNeutral": {
+        "n": 440,
+        "rgb": [
+          253,
+          255,
+          255
+        ],
+        "hex": "#fdffff"
+      },
+      "endZoneL": {
+        "n": 4236,
+        "rgb": [
+          110,
+          132,
+          148
+        ],
+        "hex": "#6e8494"
+      },
+      "endZoneR": {
+        "n": 9325,
+        "rgb": [
+          87,
+          107,
+          137
+        ],
+        "hex": "#576b89"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "silver",
+      "frame": "card-sedan-silver.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1282,
+        "h": 229,
+        "w": 721
+      },
+      "mainColor": {
+        "n": 18661,
+        "rgb": [
+          110,
+          136,
+          172
+        ],
+        "hex": "#6e88ac"
+      },
+      "lowerDark": {
+        "n": 6987,
+        "rgb": [
+          38,
+          45,
+          51
+        ],
+        "hex": "#262d33"
+      },
+      "torsoBrightNeutral": {
+        "n": 581,
+        "rgb": [
+          254,
+          255,
+          255
+        ],
+        "hex": "#feffff"
+      },
+      "endZoneL": {
+        "n": 3439,
+        "rgb": [
+          151,
+          180,
+          198
+        ],
+        "hex": "#97b4c6"
+      },
+      "endZoneR": {
+        "n": 4218,
+        "rgb": [
+          106,
+          135,
+          173
+        ],
+        "hex": "#6a87ad"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "red",
+      "frame": "card-sedan-red.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1283,
+        "h": 229,
+        "w": 722
+      },
+      "mainColor": {
+        "n": 24470,
+        "rgb": [
+          115,
+          41,
+          55
+        ],
+        "hex": "#732937"
+      },
+      "lowerDark": {
+        "n": 6997,
+        "rgb": [
+          38,
+          45,
+          51
+        ],
+        "hex": "#262d33"
+      },
+      "torsoBrightNeutral": {
+        "n": 110,
+        "rgb": [
+          162,
+          166,
+          180
+        ],
+        "hex": "#a2a6b4"
+      },
+      "endZoneL": {
+        "n": 5541,
+        "rgb": [
+          121,
+          44,
+          54
+        ],
+        "hex": "#792c36"
+      },
+      "endZoneR": {
+        "n": 5726,
+        "rgb": [
+          109,
+          48,
+          74
+        ],
+        "hex": "#6d304a"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "blue",
+      "frame": "card-sedan-blue.png",
+      "bbox": {
+        "top": 769,
+        "bottom": 997,
+        "left": 562,
+        "right": 1283,
+        "h": 229,
+        "w": 722
+      },
+      "mainColor": {
+        "n": 35887,
+        "rgb": [
+          47,
+          76,
+          136
+        ],
+        "hex": "#2f4c88"
+      },
+      "lowerDark": {
+        "n": 6987,
+        "rgb": [
+          38,
+          45,
+          51
+        ],
+        "hex": "#262d33"
+      },
+      "torsoBrightNeutral": {
+        "n": 68,
+        "rgb": [
+          244,
+          255,
+          255
+        ],
+        "hex": "#f4ffff"
+      },
+      "endZoneL": {
+        "n": 4339,
+        "rgb": [
+          46,
+          73,
+          131
+        ],
+        "hex": "#2e4983"
+      },
+      "endZoneR": {
+        "n": 7445,
+        "rgb": [
+          47,
+          77,
+          140
+        ],
+        "hex": "#2f4d8c"
+      },
+      "runtimeTriangles": 5126
+    },
+    {
+      "entry": "asset_suv",
+      "card": "default",
+      "frame": "card-suv-default.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 40543,
+        "rgb": [
+          216,
+          245,
+          255
+        ],
+        "hex": "#d8f5ff"
+      },
+      "lowerDark": {
+        "n": 12927,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 3704,
+        "rgb": [
+          236,
+          254,
+          255
+        ],
+        "hex": "#ecfeff"
+      },
+      "endZoneL": {
+        "n": 3359,
+        "rgb": [
+          212,
+          242,
+          255
+        ],
+        "hex": "#d4f2ff"
+      },
+      "endZoneR": {
+        "n": 4214,
+        "rgb": [
+          230,
+          254,
+          255
+        ],
+        "hex": "#e6feff"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_suv",
+      "card": "black",
+      "frame": "card-suv-black.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 58456,
+        "rgb": [
+          43,
+          51,
+          57
+        ],
+        "hex": "#2b3339"
+      },
+      "lowerDark": {
+        "n": 23397,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 30,
+        "rgb": [
+          149,
+          169,
+          176
+        ],
+        "hex": "#95a9b0"
+      },
+      "endZoneL": {
+        "n": 6914,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "endZoneR": {
+        "n": 7678,
+        "rgb": [
+          45,
+          52,
+          58
+        ],
+        "hex": "#2d343a"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_suv",
+      "card": "gray",
+      "frame": "card-suv-gray.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 35785,
+        "rgb": [
+          113,
+          135,
+          151
+        ],
+        "hex": "#718797"
+      },
+      "lowerDark": {
+        "n": 12927,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 16,
+        "rgb": [
+          240,
+          253,
+          255
+        ],
+        "hex": "#f0fdff"
+      },
+      "endZoneL": {
+        "n": 5476,
+        "rgb": [
+          109,
+          131,
+          147
+        ],
+        "hex": "#6d8393"
+      },
+      "endZoneR": {
+        "n": 8026,
+        "rgb": [
+          88,
+          108,
+          138
+        ],
+        "hex": "#586c8a"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_suv",
+      "card": "silver",
+      "frame": "card-suv-silver.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 26430,
+        "rgb": [
+          152,
+          182,
+          201
+        ],
+        "hex": "#98b6c9"
+      },
+      "lowerDark": {
+        "n": 12927,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 306,
+        "rgb": [
+          249,
+          255,
+          255
+        ],
+        "hex": "#f9ffff"
+      },
+      "endZoneL": {
+        "n": 4120,
+        "rgb": [
+          149,
+          178,
+          197
+        ],
+        "hex": "#95b2c5"
+      },
+      "endZoneR": {
+        "n": 4845,
+        "rgb": [
+          106,
+          134,
+          173
+        ],
+        "hex": "#6a86ad"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_suv",
+      "card": "red",
+      "frame": "card-suv-red.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 28479,
+        "rgb": [
+          119,
+          43,
+          54
+        ],
+        "hex": "#772b36"
+      },
+      "lowerDark": {
+        "n": 12947,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 41,
+        "rgb": [
+          163,
+          140,
+          149
+        ],
+        "hex": "#a38c95"
+      },
+      "endZoneL": {
+        "n": 6995,
+        "rgb": [
+          121,
+          44,
+          53
+        ],
+        "hex": "#792c35"
+      },
+      "endZoneR": {
+        "n": 7548,
+        "rgb": [
+          108,
+          48,
+          74
+        ],
+        "hex": "#6c304a"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_suv",
+      "card": "blue",
+      "frame": "card-suv-blue.png",
+      "bbox": {
+        "top": 733,
+        "bottom": 997,
+        "left": 557,
+        "right": 1274,
+        "h": 265,
+        "w": 718
+      },
+      "mainColor": {
+        "n": 47782,
+        "rgb": [
+          47,
+          75,
+          136
+        ],
+        "hex": "#2f4b88"
+      },
+      "lowerDark": {
+        "n": 12927,
+        "rgb": [
+          41,
+          48,
+          54
+        ],
+        "hex": "#293036"
+      },
+      "torsoBrightNeutral": {
+        "n": 4,
+        "rgb": [
+          168,
+          170,
+          188
+        ],
+        "hex": "#a8aabc"
+      },
+      "endZoneL": {
+        "n": 4966,
+        "rgb": [
+          44,
+          72,
+          131
+        ],
+        "hex": "#2c4883"
+      },
+      "endZoneR": {
+        "n": 10232,
+        "rgb": [
+          47,
+          77,
+          139
+        ],
+        "hex": "#2f4d8b"
+      },
+      "runtimeTriangles": 5310
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "default",
+      "frame": "card-shuttle-default.png",
+      "bbox": {
+        "top": 748,
+        "bottom": 997,
+        "left": 529,
+        "right": 1270,
+        "h": 250,
+        "w": 742
+      },
+      "mainColor": {
+        "n": 22418,
+        "rgb": [
+          101,
+          124,
+          142
+        ],
+        "hex": "#657c8e"
+      },
+      "lowerDark": {
+        "n": 5470,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "torsoBrightNeutral": {
+        "n": 1912,
+        "rgb": [
+          233,
+          254,
+          255
+        ],
+        "hex": "#e9feff"
+      },
+      "endZoneL": {
+        "n": 4921,
+        "rgb": [
+          114,
+          143,
+          181
+        ],
+        "hex": "#728fb5"
+      },
+      "endZoneR": {
+        "n": 6450,
+        "rgb": [
+          216,
+          245,
+          255
+        ],
+        "hex": "#d8f5ff"
+      },
+      "runtimeTriangles": 3880
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "green",
+      "frame": "card-shuttle-green.png",
+      "bbox": {
+        "top": 702,
+        "bottom": 997,
+        "left": 529,
+        "right": 1270,
+        "h": 296,
+        "w": 742
+      },
+      "mainColor": {
+        "n": 58890,
+        "rgb": [
+          75,
+          152,
+          152
+        ],
+        "hex": "#4b9898"
+      },
+      "lowerDark": {
+        "n": 6127,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "torsoBrightNeutral": null,
+      "endZoneL": {
+        "n": 5115,
+        "rgb": [
+          113,
+          144,
+          179
+        ],
+        "hex": "#7190b3"
+      },
+      "endZoneR": {
+        "n": 9399,
+        "rgb": [
+          75,
+          152,
+          152
+        ],
+        "hex": "#4b9898"
+      },
+      "runtimeTriangles": 3880
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "yellow",
+      "frame": "card-shuttle-yellow.png",
+      "bbox": {
+        "top": 702,
+        "bottom": 997,
+        "left": 529,
+        "right": 1270,
+        "h": 296,
+        "w": 742
+      },
+      "mainColor": {
+        "n": 40350,
+        "rgb": [
+          204,
+          195,
+          77
+        ],
+        "hex": "#ccc34d"
+      },
+      "lowerDark": {
+        "n": 6127,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "torsoBrightNeutral": {
+        "n": 4933,
+        "rgb": [
+          142,
+          163,
+          147
+        ],
+        "hex": "#8ea393"
+      },
+      "endZoneL": {
+        "n": 4241,
+        "rgb": [
+          114,
+          143,
+          181
+        ],
+        "hex": "#728fb5"
+      },
+      "endZoneR": {
+        "n": 9389,
+        "rgb": [
+          209,
+          199,
+          80
+        ],
+        "hex": "#d1c750"
+      },
+      "runtimeTriangles": 3880
+    },
+    {
+      "entry": "asset_truck",
+      "card": "default",
+      "frame": "card-truck-default.png",
+      "bbox": {
+        "top": 594,
+        "bottom": 997,
+        "left": 384,
+        "right": 1367,
+        "h": 404,
+        "w": 984
+      },
+      "mainColor": {
+        "n": 84696,
+        "rgb": [
+          211,
+          241,
+          255
+        ],
+        "hex": "#d3f1ff"
+      },
+      "lowerDark": {
+        "n": 22218,
+        "rgb": [
+          39,
+          47,
+          53
+        ],
+        "hex": "#272f35"
+      },
+      "torsoBrightNeutral": {
+        "n": 4180,
+        "rgb": [
+          234,
+          255,
+          255
+        ],
+        "hex": "#eaffff"
+      },
+      "endZoneL": {
+        "n": 5733,
+        "rgb": [
+          114,
+          143,
+          181
+        ],
+        "hex": "#728fb5"
+      },
+      "endZoneR": {
+        "n": 15422,
+        "rgb": [
+          215,
+          245,
+          255
+        ],
+        "hex": "#d7f5ff"
+      },
+      "runtimeTriangles": 3418
+    },
+    {
+      "entry": "asset_truck",
+      "card": "blue",
+      "frame": "card-truck-blue.png",
+      "bbox": {
+        "top": 594,
+        "bottom": 997,
+        "left": 384,
+        "right": 1368,
+        "h": 404,
+        "w": 985
+      },
+      "mainColor": {
+        "n": 67659,
+        "rgb": [
+          210,
+          240,
+          255
+        ],
+        "hex": "#d2f0ff"
+      },
+      "lowerDark": {
+        "n": 22218,
+        "rgb": [
+          39,
+          47,
+          53
+        ],
+        "hex": "#272f35"
+      },
+      "torsoBrightNeutral": {
+        "n": 989,
+        "rgb": [
+          157,
+          178,
+          186
+        ],
+        "hex": "#9db2ba"
+      },
+      "endZoneL": {
+        "n": 5733,
+        "rgb": [
+          114,
+          143,
+          181
+        ],
+        "hex": "#728fb5"
+      },
+      "endZoneR": {
+        "n": 19263,
+        "rgb": [
+          52,
+          92,
+          171
+        ],
+        "hex": "#345cab"
+      },
+      "runtimeTriangles": 3418
+    },
+    {
+      "entry": "asset_truck",
+      "card": "green",
+      "frame": "card-truck-green.png",
+      "bbox": {
+        "top": 594,
+        "bottom": 997,
+        "left": 384,
+        "right": 1368,
+        "h": 404,
+        "w": 985
+      },
+      "mainColor": {
+        "n": 67662,
+        "rgb": [
+          210,
+          240,
+          255
+        ],
+        "hex": "#d2f0ff"
+      },
+      "lowerDark": {
+        "n": 22218,
+        "rgb": [
+          39,
+          47,
+          53
+        ],
+        "hex": "#272f35"
+      },
+      "torsoBrightNeutral": {
+        "n": 989,
+        "rgb": [
+          157,
+          178,
+          186
+        ],
+        "hex": "#9db2ba"
+      },
+      "endZoneL": {
+        "n": 5733,
+        "rgb": [
+          114,
+          143,
+          181
+        ],
+        "hex": "#728fb5"
+      },
+      "endZoneR": {
+        "n": 25619,
+        "rgb": [
+          74,
+          144,
+          121
+        ],
+        "hex": "#4a9079"
+      },
+      "runtimeTriangles": 3418
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "default",
+      "frame": "card-bicycle-default.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 978,
+        "rgb": [
+          39,
+          46,
+          54
+        ],
+        "hex": "#272e36"
+      },
+      "bicyclePaintNonDark": {
+        "n": 273,
+        "rgb": [
+          142,
+          166,
+          181
+        ],
+        "hex": "#8ea6b5"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 87,
+        "rgb": [
+          135,
+          148,
+          163
+        ],
+        "hex": "#8794a3"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 334,
+        "rgb": [
+          39,
+          46,
+          54
+        ],
+        "hex": "#272e36"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "silver",
+      "frame": "card-bicycle-silver.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 459,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "bicyclePaintNonDark": {
+        "n": 452,
+        "rgb": [
+          141,
+          166,
+          184
+        ],
+        "hex": "#8da6b8"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 37,
+        "rgb": [
+          136,
+          149,
+          163
+        ],
+        "hex": "#8895a3"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 264,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "gray",
+      "frame": "card-bicycle-gray.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 460,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "bicyclePaintNonDark": {
+        "n": 399,
+        "rgb": [
+          73,
+          88,
+          103
+        ],
+        "hex": "#495867"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 58,
+        "rgb": [
+          136,
+          150,
+          164
+        ],
+        "hex": "#8896a4"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 264,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "blue",
+      "frame": "card-bicycle-blue.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 459,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "bicyclePaintNonDark": {
+        "n": 322,
+        "rgb": [
+          45,
+          111,
+          210
+        ],
+        "hex": "#2d6fd2"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 37,
+        "rgb": [
+          136,
+          149,
+          163
+        ],
+        "hex": "#8895a3"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 264,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "green",
+      "frame": "card-bicycle-green.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 459,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "bicyclePaintNonDark": {
+        "n": 301,
+        "rgb": [
+          46,
+          143,
+          150
+        ],
+        "hex": "#2e8f96"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 37,
+        "rgb": [
+          136,
+          149,
+          163
+        ],
+        "hex": "#8895a3"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 264,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "white",
+      "frame": "card-bicycle-white.png",
+      "bbox": {
+        "top": 841,
+        "bottom": 968,
+        "left": 815,
+        "right": 1060,
+        "h": 128,
+        "w": 246
+      },
+      "mainColor": {
+        "n": 459,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "bicyclePaintNonDark": {
+        "n": 307,
+        "rgb": [
+          181,
+          206,
+          231
+        ],
+        "hex": "#b5cee7"
+      },
+      "lowerDark": {
+        "n": 403,
+        "rgb": [
+          37,
+          44,
+          51
+        ],
+        "hex": "#252c33"
+      },
+      "torsoBrightNeutral": {
+        "n": 38,
+        "rgb": [
+          136,
+          149,
+          163
+        ],
+        "hex": "#8895a3"
+      },
+      "endZoneL": {
+        "n": 282,
+        "rgb": [
+          38,
+          45,
+          52
+        ],
+        "hex": "#262d34"
+      },
+      "endZoneR": {
+        "n": 264,
+        "rgb": [
+          39,
+          46,
+          53
+        ],
+        "hex": "#272e35"
+      },
+      "runtimeTriangles": 4470
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "default",
+      "frame": "card-people_standing-default.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 3485,
+        "rgb": [
+          43,
+          57,
+          77
+        ],
+        "hex": "#2b394d"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 1,
+        "rgb": [
+          190,
+          198,
+          211
+        ],
+        "hex": "#bec6d3"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 1899,
+        "rgb": [
+          44,
+          57,
+          76
+        ],
+        "hex": "#2c394c"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "black",
+      "frame": "card-people_standing-black.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 3264,
+        "rgb": [
+          37,
+          46,
+          56
+        ],
+        "hex": "#252e38"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 7,
+        "rgb": [
+          138,
+          152,
+          167
+        ],
+        "hex": "#8a98a7"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 1398,
+        "rgb": [
+          37,
+          46,
+          56
+        ],
+        "hex": "#252e38"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "white",
+      "frame": "card-people_standing-white.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 979,
+        "h": 209,
+        "w": 160
+      },
+      "mainColor": {
+        "n": 1738,
+        "rgb": [
+          179,
+          210,
+          237
+        ],
+        "hex": "#b3d2ed"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 87,
+        "rgb": [
+          229,
+          255,
+          255
+        ],
+        "hex": "#e5ffff"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 843,
+        "rgb": [
+          47,
+          57,
+          70
+        ],
+        "hex": "#2f3946"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "gray",
+      "frame": "card-people_standing-gray.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 979,
+        "h": 209,
+        "w": 160
+      },
+      "mainColor": {
+        "n": 1699,
+        "rgb": [
+          116,
+          141,
+          168
+        ],
+        "hex": "#748da8"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 9,
+        "rgb": [
+          148,
+          150,
+          147
+        ],
+        "hex": "#949693"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 843,
+        "rgb": [
+          47,
+          57,
+          70
+        ],
+        "hex": "#2f3946"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "khaki",
+      "frame": "card-people_standing-khaki.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 979,
+        "h": 209,
+        "w": 160
+      },
+      "mainColor": {
+        "n": 1950,
+        "rgb": [
+          141,
+          150,
+          144
+        ],
+        "hex": "#8d9690"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 849,
+        "rgb": [
+          141,
+          150,
+          144
+        ],
+        "hex": "#8d9690"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 888,
+        "rgb": [
+          139,
+          149,
+          143
+        ],
+        "hex": "#8b958f"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "blue",
+      "frame": "card-people_standing-blue.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 1561,
+        "rgb": [
+          58,
+          85,
+          119
+        ],
+        "hex": "#3a5577"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 2,
+        "rgb": [
+          165,
+          156,
+          149
+        ],
+        "hex": "#a59c95"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 856,
+        "rgb": [
+          59,
+          85,
+          120
+        ],
+        "hex": "#3b5578"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "default",
+      "frame": "card-people_walking-default.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 2800,
+        "rgb": [
+          44,
+          58,
+          78
+        ],
+        "hex": "#2c3a4e"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 11,
+        "rgb": [
+          204,
+          208,
+          216
+        ],
+        "hex": "#ccd0d8"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 1559,
+        "rgb": [
+          45,
+          58,
+          77
+        ],
+        "hex": "#2d3a4d"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "black",
+      "frame": "card-people_walking-black.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 2997,
+        "rgb": [
+          38,
+          46,
+          56
+        ],
+        "hex": "#262e38"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 11,
+        "rgb": [
+          204,
+          208,
+          216
+        ],
+        "hex": "#ccd0d8"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 1163,
+        "rgb": [
+          37,
+          46,
+          56
+        ],
+        "hex": "#252e38"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "white",
+      "frame": "card-people_walking-white.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 1490,
+        "rgb": [
+          181,
+          210,
+          237
+        ],
+        "hex": "#b5d2ed"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 163,
+        "rgb": [
+          231,
+          255,
+          255
+        ],
+        "hex": "#e7ffff"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 705,
+        "rgb": [
+          48,
+          57,
+          71
+        ],
+        "hex": "#303947"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "gray",
+      "frame": "card-people_walking-gray.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 1488,
+        "rgb": [
+          116,
+          142,
+          168
+        ],
+        "hex": "#748ea8"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 11,
+        "rgb": [
+          204,
+          208,
+          216
+        ],
+        "hex": "#ccd0d8"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 705,
+        "rgb": [
+          48,
+          57,
+          71
+        ],
+        "hex": "#303947"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "khaki",
+      "frame": "card-people_walking-khaki.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 1481,
+        "rgb": [
+          142,
+          151,
+          145
+        ],
+        "hex": "#8e9791"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 568,
+        "rgb": [
+          143,
+          151,
+          145
+        ],
+        "hex": "#8f9791"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 712,
+        "rgb": [
+          141,
+          150,
+          144
+        ],
+        "hex": "#8d9690"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "blue",
+      "frame": "card-people_walking-blue.png",
+      "bbox": {
+        "top": 781,
+        "bottom": 991,
+        "left": 834,
+        "right": 977,
+        "h": 211,
+        "w": 144
+      },
+      "mainColor": {
+        "n": 912,
+        "rgb": [
+          76,
+          105,
+          145
+        ],
+        "hex": "#4c6991"
+      },
+      "lowerDark": {
+        "n": 207,
+        "rgb": [
+          38,
+          45,
+          58
+        ],
+        "hex": "#262d3a"
+      },
+      "torsoBrightNeutral": {
+        "n": 11,
+        "rgb": [
+          204,
+          208,
+          216
+        ],
+        "hex": "#ccd0d8"
+      },
+      "endZoneL": {
+        "n": 182,
+        "rgb": [
+          149,
+          171,
+          201
+        ],
+        "hex": "#95abc9"
+      },
+      "endZoneR": {
+        "n": 708,
+        "rgb": [
+          48,
+          57,
+          71
+        ],
+        "hex": "#303947"
+      },
+      "runtimeTriangles": 1966
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "default",
+      "frame": "card-people_worker-default.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 1530,
+        "rgb": [
+          137,
+          203,
+          85
+        ],
+        "hex": "#89cb55"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 8,
+        "rgb": [
+          194,
+          219,
+          210
+        ],
+        "hex": "#c2dbd2"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 767,
+        "rgb": [
+          48,
+          58,
+          71
+        ],
+        "hex": "#303a47"
+      },
+      "runtimeTriangles": 2094
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "sanitation",
+      "frame": "card-people_worker-sanitation.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 1273,
+        "rgb": [
+          182,
+          71,
+          38
+        ],
+        "hex": "#b64726"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 10,
+        "rgb": [
+          200,
+          188,
+          199
+        ],
+        "hex": "#c8bcc7"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 767,
+        "rgb": [
+          48,
+          58,
+          71
+        ],
+        "hex": "#303a47"
+      },
+      "runtimeTriangles": 2094
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "security",
+      "frame": "card-people_worker-security.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 980,
+        "h": 209,
+        "w": 161
+      },
+      "mainColor": {
+        "n": 2544,
+        "rgb": [
+          42,
+          51,
+          69
+        ],
+        "hex": "#2a3345"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 1,
+        "rgb": [
+          190,
+          198,
+          211
+        ],
+        "hex": "#bec6d3"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 1329,
+        "rgb": [
+          45,
+          53,
+          71
+        ],
+        "hex": "#2d3547"
+      },
+      "runtimeTriangles": 2094
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "cleaner",
+      "frame": "card-people_worker-cleaner.png",
+      "bbox": {
+        "top": 761,
+        "bottom": 969,
+        "left": 820,
+        "right": 979,
+        "h": 209,
+        "w": 160
+      },
+      "mainColor": {
+        "n": 1516,
+        "rgb": [
+          117,
+          142,
+          168
+        ],
+        "hex": "#758ea8"
+      },
+      "lowerDark": {
+        "n": 515,
+        "rgb": [
+          40,
+          47,
+          59
+        ],
+        "hex": "#282f3b"
+      },
+      "torsoBrightNeutral": {
+        "n": 9,
+        "rgb": [
+          148,
+          150,
+          147
+        ],
+        "hex": "#949693"
+      },
+      "endZoneL": {
+        "n": 246,
+        "rgb": [
+          148,
+          170,
+          201
+        ],
+        "hex": "#94aac9"
+      },
+      "endZoneR": {
+        "n": 843,
+        "rgb": [
+          47,
+          57,
+          70
+        ],
+        "hex": "#2f3946"
+      },
+      "runtimeTriangles": 2094
+    }
+  ],
+  "invariance": [
+    {
+      "entry": "asset_sedan",
+      "mainColors": [
+        "default:#d9f5ff",
+        "black:#2a3238",
+        "gray:#596c88",
+        "silver:#6e88ac",
+        "red:#732937",
+        "blue:#2f4c88"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 204,
+      "tireColors": [
+        "default:#262d33",
+        "black:#283035",
+        "gray:#262d33",
+        "silver:#262d33",
+        "red:#262d33",
+        "blue:#262d33"
+      ],
+      "tireInvariantMaxChannelSpread": 3,
+      "brightCluster": [
+        "default:#edfeff(n=2962)",
+        "black:#93a7ae(n=164)",
+        "gray:#fdffff(n=440)",
+        "silver:#feffff(n=581)",
+        "red:#a2a6b4(n=110)",
+        "blue:#f4ffff(n=68)"
+      ],
+      "brightInvariantMaxChannelSpread": 107
+    },
+    {
+      "entry": "asset_suv",
+      "mainColors": [
+        "default:#d8f5ff",
+        "black:#2b3339",
+        "gray:#718797",
+        "silver:#98b6c9",
+        "red:#772b36",
+        "blue:#2f4b88"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 202,
+      "tireColors": [
+        "default:#293036",
+        "black:#293036",
+        "gray:#293036",
+        "silver:#293036",
+        "red:#293036",
+        "blue:#293036"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#ecfeff(n=3704)",
+        "black:#95a9b0(n=30)",
+        "gray:#f0fdff(n=16)",
+        "silver:#f9ffff(n=306)",
+        "red:#a38c95(n=41)",
+        "blue:#a8aabc(n=4)"
+      ],
+      "brightInvariantMaxChannelSpread": 115
+    },
+    {
+      "entry": "asset_shuttle",
+      "mainColors": [
+        "default:#657c8e",
+        "green:#4b9898",
+        "yellow:#ccc34d"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 129,
+      "tireColors": [
+        "default:#262d34",
+        "green:#262d34",
+        "yellow:#262d34"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#e9feff(n=1912)",
+        "green:n/a",
+        "yellow:#8ea393(n=4933)"
+      ],
+      "brightInvariantMaxChannelSpread": null
+    },
+    {
+      "entry": "asset_truck",
+      "mainColors": [
+        "default:#d3f1ff",
+        "blue:#d2f0ff",
+        "green:#d2f0ff"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 1,
+      "tireColors": [
+        "default:#272f35",
+        "blue:#272f35",
+        "green:#272f35"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#eaffff(n=4180)",
+        "blue:#9db2ba(n=989)",
+        "green:#9db2ba(n=989)"
+      ],
+      "brightInvariantMaxChannelSpread": 77,
+      "truckEndZones": {
+        "endL": [
+          "default:#728fb5",
+          "blue:#728fb5",
+          "green:#728fb5"
+        ],
+        "endLSpread": 0,
+        "endR": [
+          "default:#d7f5ff",
+          "blue:#345cab",
+          "green:#4a9079"
+        ],
+        "endRSpread": 163
+      }
+    },
+    {
+      "entry": "asset_bicycle",
+      "mainColors": [
+        "default:#272e36",
+        "silver:#272e35",
+        "gray:#272e35",
+        "blue:#272e35",
+        "green:#272e35",
+        "white:#272e35"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 1,
+      "bicyclePaintNonDark": [
+        "default:#8ea6b5(n=273)",
+        "silver:#8da6b8(n=452)",
+        "gray:#495867(n=399)",
+        "blue:#2d6fd2(n=322)",
+        "green:#2e8f96(n=301)",
+        "white:#b5cee7(n=307)"
+      ],
+      "tireColors": [
+        "default:#252c33",
+        "silver:#252c33",
+        "gray:#252c33",
+        "blue:#252c33",
+        "green:#252c33",
+        "white:#252c33"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#8794a3(n=87)",
+        "silver:#8895a3(n=37)",
+        "gray:#8896a4(n=58)",
+        "blue:#8895a3(n=37)",
+        "green:#8895a3(n=37)",
+        "white:#8895a3(n=38)"
+      ],
+      "brightInvariantMaxChannelSpread": 2
+    },
+    {
+      "entry": "asset_people_standing",
+      "mainColors": [
+        "default:#2b394d",
+        "black:#252e38",
+        "white:#b3d2ed",
+        "gray:#748da8",
+        "khaki:#8d9690",
+        "blue:#3a5577"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 181,
+      "tireColors": [
+        "default:#282f3b",
+        "black:#282f3b",
+        "white:#282f3b",
+        "gray:#282f3b",
+        "khaki:#282f3b",
+        "blue:#282f3b"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#bec6d3(n=1)",
+        "black:#8a98a7(n=7)",
+        "white:#e5ffff(n=87)",
+        "gray:#949693(n=9)",
+        "khaki:#8d9690(n=849)",
+        "blue:#a59c95(n=2)"
+      ],
+      "brightInvariantMaxChannelSpread": 111
+    },
+    {
+      "entry": "asset_people_walking",
+      "mainColors": [
+        "default:#2c3a4e",
+        "black:#262e38",
+        "white:#b5d2ed",
+        "gray:#748ea8",
+        "khaki:#8e9791",
+        "blue:#4c6991"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 181,
+      "tireColors": [
+        "default:#262d3a",
+        "black:#262d3a",
+        "white:#262d3a",
+        "gray:#262d3a",
+        "khaki:#262d3a",
+        "blue:#262d3a"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#ccd0d8(n=11)",
+        "black:#ccd0d8(n=11)",
+        "white:#e7ffff(n=163)",
+        "gray:#ccd0d8(n=11)",
+        "khaki:#8f9791(n=568)",
+        "blue:#ccd0d8(n=11)"
+      ],
+      "brightInvariantMaxChannelSpread": 110
+    },
+    {
+      "entry": "asset_people_worker",
+      "mainColors": [
+        "default:#89cb55",
+        "sanitation:#b64726",
+        "security:#2a3345",
+        "cleaner:#758ea8"
+      ],
+      "mainColorMaxCrossCardChannelSpread": 152,
+      "tireColors": [
+        "default:#282f3b",
+        "sanitation:#282f3b",
+        "security:#282f3b",
+        "cleaner:#282f3b"
+      ],
+      "tireInvariantMaxChannelSpread": 0,
+      "brightCluster": [
+        "default:#c2dbd2(n=8)",
+        "sanitation:#c8bcc7(n=10)",
+        "security:#bec6d3(n=1)",
+        "cleaner:#949693(n=9)"
+      ],
+      "brightInvariantMaxChannelSpread": 69
+    }
+  ],
+  "groupStats": {
+    "drawCalls": 112,
+    "triangles": 28132,
+    "geometries": 22,
+    "textures": 5,
+    "programs": 11,
+    "objects": 8
+  },
+  "singlesStats": [
+    {
+      "id": "asset_bicycle",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_sedan",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5126,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_suv",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5310,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_shuttle",
+      "stats": {
+        "drawCalls": 22,
+        "triangles": 3880,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_truck",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 3418,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_standing",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_walking",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_worker",
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 2094,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    }
+  ],
+  "cardRuntimeTriangles": {
+    "perCard": [
+      {
+        "id": "asset_sedan",
+        "card": "default",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_sedan",
+        "card": "black",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_sedan",
+        "card": "gray",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_sedan",
+        "card": "silver",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_sedan",
+        "card": "red",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_sedan",
+        "card": "blue",
+        "triangles": 5126,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "default",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "black",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "gray",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "silver",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "red",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_suv",
+        "card": "blue",
+        "triangles": 5310,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_shuttle",
+        "card": "default",
+        "triangles": 3880,
+        "drawCalls": 22,
+        "objects": 1
+      },
+      {
+        "id": "asset_shuttle",
+        "card": "green",
+        "triangles": 3880,
+        "drawCalls": 22,
+        "objects": 1
+      },
+      {
+        "id": "asset_shuttle",
+        "card": "yellow",
+        "triangles": 3880,
+        "drawCalls": 22,
+        "objects": 1
+      },
+      {
+        "id": "asset_truck",
+        "card": "default",
+        "triangles": 3418,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_truck",
+        "card": "blue",
+        "triangles": 3418,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_truck",
+        "card": "green",
+        "triangles": 3418,
+        "drawCalls": 19,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "default",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "silver",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "gray",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "blue",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "green",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_bicycle",
+        "card": "white",
+        "triangles": 4470,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "default",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "black",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "white",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "gray",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "khaki",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_standing",
+        "card": "blue",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "default",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "black",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "white",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "gray",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "khaki",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_walking",
+        "card": "blue",
+        "triangles": 1966,
+        "drawCalls": 13,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_worker",
+        "card": "default",
+        "triangles": 2094,
+        "drawCalls": 15,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_worker",
+        "card": "sanitation",
+        "triangles": 2094,
+        "drawCalls": 15,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_worker",
+        "card": "security",
+        "triangles": 2094,
+        "drawCalls": 15,
+        "objects": 1
+      },
+      {
+        "id": "asset_people_worker",
+        "card": "cleaner",
+        "triangles": 2094,
+        "drawCalls": 15,
+        "objects": 1
+      }
+    ],
+    "crossCardConstByEntry": {
+      "asset_sedan": true,
+      "asset_suv": true,
+      "asset_shuttle": true,
+      "asset_truck": true,
+      "asset_bicycle": true,
+      "asset_people_standing": true,
+      "asset_people_walking": true,
+      "asset_people_worker": true
+    }
+  },
+  "consoleLog": [],
+  "workerStripCheck": {
+    "method": "5m az90/el4 + Home 近景；腰带反光条带 [50%,58%] 高度亮中性簇（lum≥150 chroma≤35——首轮 [22%,48%] 胸带采样命中弱，逐行扫描定位实际亮带 rows 548-572 ≈ fy 52-57% 腰带位）；双卡 = default 草绿黄 / security 深藏青（明暗制服各一）；另记全身高亮中性行清单跨卡互等（裤装/边缘恒定像元）",
+    "samples": [
+      {
+        "card": "default",
+        "bbox": {
+          "top": 278,
+          "bottom": 796,
+          "h": 519
+        },
+        "brightNeutralRows": [
+          278,
+          368,
+          547,
+          548,
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          556,
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571,
+          572,
+          606,
+          607,
+          624,
+          625,
+          626,
+          627,
+          628,
+          629,
+          630,
+          647,
+          725,
+          726,
+          741,
+          742,
+          743,
+          751,
+          791,
+          792,
+          793,
+          796
+        ],
+        "vestStripBrightNeutral": {
+          "n": 58,
+          "rgb": [
+            171,
+            185,
+            203
+          ],
+          "hex": "#abb9cb"
+        }
+      },
+      {
+        "card": "security",
+        "bbox": {
+          "top": 278,
+          "bottom": 796,
+          "h": 519
+        },
+        "brightNeutralRows": [
+          278,
+          368,
+          548,
+          549,
+          550,
+          551,
+          552,
+          553,
+          554,
+          555,
+          556,
+          557,
+          558,
+          559,
+          560,
+          561,
+          562,
+          563,
+          564,
+          565,
+          566,
+          567,
+          568,
+          569,
+          570,
+          571,
+          572,
+          606,
+          607,
+          624,
+          625,
+          626,
+          627,
+          628,
+          629,
+          630,
+          647,
+          725,
+          726,
+          741,
+          742,
+          743,
+          751,
+          791,
+          792,
+          793,
+          796
+        ],
+        "vestStripBrightNeutral": {
+          "n": 68,
+          "rgb": [
+            170,
+            184,
+            203
+          ],
+          "hex": "#aab8cb"
+        }
+      }
+    ],
+    "crossCardMaxChannelSpread": 1,
+    "brightNeutralRowSetsEqualAcrossCards": false,
+    "stats": [
+      {
+        "card": "default",
+        "triangles": 2094
+      },
+      {
+        "card": "security",
+        "triangles": 2094
+      }
+    ],
+    "consoleLog": []
+  }
+}

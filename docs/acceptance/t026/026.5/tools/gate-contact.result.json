@@ -1,0 +1,401 @@
+{
+  "canary": {
+    "client": [
+      1292,
+      932
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "inner": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "groupStats": {
+    "drawCalls": 112,
+    "triangles": 28132,
+    "geometries": 22,
+    "textures": 5,
+    "programs": 11,
+    "objects": 8
+  },
+  "singles": [
+    {
+      "id": "asset_bicycle",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_sedan",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5126,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_suv",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5310,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_shuttle",
+      "stats": {
+        "drawCalls": 22,
+        "triangles": 3880,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_truck",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 3418,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_standing",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_walking",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_worker",
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 2094,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "asset_sedan",
+      "card": "default",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "card": "black",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "card": "gray",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "card": "silver",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "card": "red",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "card": "blue",
+      "triangles": 5126,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "default",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "black",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "gray",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "silver",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "red",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "card": "blue",
+      "triangles": 5310,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_shuttle",
+      "card": "default",
+      "triangles": 3880,
+      "drawCalls": 22,
+      "objects": 1
+    },
+    {
+      "id": "asset_shuttle",
+      "card": "green",
+      "triangles": 3880,
+      "drawCalls": 22,
+      "objects": 1
+    },
+    {
+      "id": "asset_shuttle",
+      "card": "yellow",
+      "triangles": 3880,
+      "drawCalls": 22,
+      "objects": 1
+    },
+    {
+      "id": "asset_truck",
+      "card": "default",
+      "triangles": 3418,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_truck",
+      "card": "blue",
+      "triangles": 3418,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_truck",
+      "card": "green",
+      "triangles": 3418,
+      "drawCalls": 19,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "default",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "silver",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "gray",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "blue",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "green",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_bicycle",
+      "card": "white",
+      "triangles": 4470,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "default",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "black",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "white",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "gray",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "khaki",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "card": "blue",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "default",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "black",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "white",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "gray",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "khaki",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "card": "blue",
+      "triangles": 1966,
+      "drawCalls": 13,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_worker",
+      "card": "default",
+      "triangles": 2094,
+      "drawCalls": 15,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_worker",
+      "card": "sanitation",
+      "triangles": 2094,
+      "drawCalls": 15,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_worker",
+      "card": "security",
+      "triangles": 2094,
+      "drawCalls": 15,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_worker",
+      "card": "cleaner",
+      "triangles": 2094,
+      "drawCalls": 15,
+      "objects": 1
+    }
+  ],
+  "placedGroup": true,
+  "consoleLog": []
+}

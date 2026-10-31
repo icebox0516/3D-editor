@@ -1,0 +1,118 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "iw": 1920,
+    "ih": 1080
+  },
+  "assembly": {
+    "assetIds": [
+      "asset_people_standing",
+      "asset_people_worker",
+      "asset_people_standing",
+      "asset_people_worker",
+      "asset_sedan",
+      "asset_suv",
+      "asset_shuttle",
+      "asset_truck",
+      "asset_bicycle",
+      "asset_tree_camphor",
+      "asset_streetlamp",
+      "asset_parkbench",
+      "asset_bike_rack"
+    ],
+    "count": 26,
+    "spacing": 5,
+    "seedBase": 1,
+    "jitter": false,
+    "note": "13 槽 round-robin × count 26 = 每槽 2 实例（standing/worker 各 4、五车各 2、香樟/路灯/长椅/车架各 2）"
+  },
+  "grid": {
+    "columns": 6,
+    "rows": 5,
+    "extentM": [
+      25,
+      20
+    ]
+  },
+  "poses": [
+    {
+      "distance": 15,
+      "azimuthDeg": 35,
+      "elevationDeg": 12,
+      "tag": "near-az35"
+    },
+    {
+      "distance": 15,
+      "azimuthDeg": 90,
+      "elevationDeg": 12,
+      "tag": "near-az90"
+    },
+    {
+      "distance": 30,
+      "azimuthDeg": 35,
+      "elevationDeg": 12,
+      "tag": "far-az35"
+    },
+    {
+      "distance": 30,
+      "azimuthDeg": 90,
+      "elevationDeg": 12,
+      "tag": "far-az90"
+    }
+  ],
+  "frames": {
+    "near-az35": {
+      "stats": {
+        "drawCalls": 186,
+        "triangles": 200934,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    },
+    "near-az90": {
+      "stats": {
+        "drawCalls": 186,
+        "triangles": 200934,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    },
+    "far-az35": {
+      "stats": {
+        "drawCalls": 198,
+        "triangles": 200550,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    },
+    "far-az90": {
+      "stats": {
+        "drawCalls": 186,
+        "triangles": 200166,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    },
+    "hero-az35": {
+      "stats": {
+        "drawCalls": 186,
+        "triangles": 200166,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    }
+  },
+  "consoleNoise": [],
+  "placed": true
+}

@@ -1,0 +1,1681 @@
+{
+  "az35": [
+    {
+      "label": "streetlamp-1",
+      "wx": -9,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 875,
+      "dist": 39.5,
+      "acceptedCols": 13,
+      "medTopPx": 472,
+      "medBotPx": 587,
+      "hpx": 116,
+      "predictedHpx": 106,
+      "hpxOverPredicted": 1.095,
+      "hpxCorr": 103.91616924120751,
+      "hpxCorrOverPredicted": 0.981,
+      "measuredM": 4.588,
+      "measuredMCorr": 4.11,
+      "measuredMOverSpec": 1.09,
+      "measuredMCorrOverSpec": 0.976,
+      "predictedBaseRow": 574.9,
+      "groundOffsetPx": 12.1
+    },
+    {
+      "label": "streetlamp-2",
+      "wx": 3,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 1081,
+      "dist": 30.2,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 138.7,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 657.4,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "camphor-1",
+      "wx": -7,
+      "wz": -8,
+      "specH": 8,
+      "screenXk": 1016,
+      "dist": 40.9,
+      "acceptedCols": 9,
+      "medTopPx": 377,
+      "medBotPx": 571,
+      "hpx": 195,
+      "predictedHpx": 198.2,
+      "hpxOverPredicted": 0.984,
+      "hpxCorr": 189.64425281131116,
+      "hpxCorrOverPredicted": 0.957,
+      "measuredM": 7.99,
+      "measuredMCorr": 7.771,
+      "measuredMOverSpec": 0.999,
+      "measuredMCorrOverSpec": 0.971,
+      "predictedBaseRow": 565.6,
+      "groundOffsetPx": 5.4
+    },
+    {
+      "label": "camphor-2",
+      "wx": 0,
+      "wz": -8.6,
+      "specH": 8,
+      "screenXk": 1152,
+      "dist": 36.4,
+      "acceptedCols": 6,
+      "medTopPx": 385,
+      "medBotPx": 615,
+      "hpx": 231,
+      "predictedHpx": 227.2,
+      "hpxOverPredicted": 1.017,
+      "hpxCorr": 218.1114743055257,
+      "hpxCorrOverPredicted": 0.96,
+      "measuredM": 8.402,
+      "measuredMCorr": 7.934,
+      "measuredMOverSpec": 1.05,
+      "measuredMCorrOverSpec": 0.992,
+      "predictedBaseRow": 602.1,
+      "groundOffsetPx": 12.9
+    },
+    {
+      "label": "camphor-3",
+      "wx": 7,
+      "wz": -8,
+      "specH": 8,
+      "screenXk": 1310,
+      "dist": 31.7,
+      "acceptedCols": 4,
+      "medTopPx": 384,
+      "medBotPx": 668,
+      "hpx": 285,
+      "predictedHpx": 272.1,
+      "hpxOverPredicted": 1.047,
+      "hpxCorr": 275.8056012024218,
+      "hpxCorrOverPredicted": 1.014,
+      "measuredM": 9.035,
+      "measuredMCorr": 8.743,
+      "measuredMOverSpec": 1.129,
+      "measuredMCorrOverSpec": 1.093,
+      "predictedBaseRow": 658.8,
+      "groundOffsetPx": 9.2
+    },
+    {
+      "label": "sedan",
+      "wx": -8,
+      "wz": 0,
+      "specH": 1.47,
+      "screenXk": 831,
+      "dist": 37.5,
+      "acceptedCols": 53,
+      "medTopPx": 554,
+      "medBotPx": 603,
+      "hpx": 50,
+      "predictedHpx": 38.5,
+      "hpxOverPredicted": 1.298,
+      "hpxCorr": 37.05985210349718,
+      "hpxCorrOverPredicted": 0.962,
+      "measuredM": 1.876,
+      "measuredMCorr": 1.391,
+      "measuredMOverSpec": 1.276,
+      "measuredMCorrOverSpec": 0.946,
+      "predictedBaseRow": 590.1,
+      "groundOffsetPx": 12.9
+    },
+    {
+      "label": "suv",
+      "wx": -4,
+      "wz": 0,
+      "specH": 1.73,
+      "screenXk": 886,
+      "dist": 34.1,
+      "acceptedCols": 34,
+      "medTopPx": 564,
+      "medBotPx": 627,
+      "hpx": 64,
+      "predictedHpx": 49.4,
+      "hpxOverPredicted": 1.294,
+      "hpxCorr": 52.59118672620548,
+      "hpxCorrOverPredicted": 1.064,
+      "measuredM": 2.187,
+      "measuredMCorr": 1.797,
+      "measuredMOverSpec": 1.264,
+      "measuredMCorrOverSpec": 1.039,
+      "predictedBaseRow": 615.6,
+      "groundOffsetPx": 11.4
+    },
+    {
+      "label": "shuttle",
+      "wx": 0.5,
+      "wz": 0,
+      "specH": 2.04,
+      "screenXk": 963,
+      "dist": 30.6,
+      "acceptedCols": 52,
+      "medTopPx": 592,
+      "medBotPx": 659,
+      "hpx": 68,
+      "predictedHpx": 65,
+      "hpxOverPredicted": 1.047,
+      "hpxCorr": 59.75987226676682,
+      "hpxCorrOverPredicted": 0.92,
+      "measuredM": 2.08,
+      "measuredMCorr": 1.828,
+      "measuredMOverSpec": 1.019,
+      "measuredMCorrOverSpec": 0.896,
+      "predictedBaseRow": 650.8,
+      "groundOffsetPx": 8.2
+    },
+    {
+      "label": "truck",
+      "wx": 6.5,
+      "wz": 0,
+      "specH": 2.9,
+      "screenXk": 1100,
+      "dist": 26.2,
+      "acceptedCols": 15,
+      "medTopPx": 611,
+      "medBotPx": 721,
+      "hpx": 111,
+      "predictedHpx": 109.3,
+      "hpxOverPredicted": 1.016,
+      "hpxCorr": 103.0978181708449,
+      "hpxCorrOverPredicted": 0.943,
+      "measuredM": 2.913,
+      "measuredMCorr": 2.705,
+      "measuredMOverSpec": 1.004,
+      "measuredMCorrOverSpec": 0.933,
+      "predictedBaseRow": 713.1,
+      "groundOffsetPx": 7.9
+    },
+    {
+      "label": "bicycle-free",
+      "wx": 10.5,
+      "wz": 1.5,
+      "specH": 0.95,
+      "screenXk": 1177,
+      "dist": 22.7,
+      "acceptedCols": 41,
+      "medTopPx": 748,
+      "medBotPx": 784,
+      "hpx": 37,
+      "predictedHpx": 41.2,
+      "hpxOverPredicted": 0.897,
+      "hpxCorr": 37,
+      "hpxCorrOverPredicted": 0.897,
+      "measuredM": 0.84,
+      "measuredMCorr": 0.84,
+      "measuredMOverSpec": 0.885,
+      "measuredMCorrOverSpec": 0.885,
+      "predictedBaseRow": 787.2,
+      "groundOffsetPx": -3.2
+    },
+    {
+      "label": "parkbench",
+      "wx": -1,
+      "wz": -2.8,
+      "specH": 0.81,
+      "screenXk": 1006,
+      "dist": 33.3,
+      "acceptedCols": 5,
+      "medTopPx": 599,
+      "medBotPx": 636,
+      "hpx": 38,
+      "predictedHpx": 23.6,
+      "hpxOverPredicted": 1.613,
+      "hpxCorr": 25.03444972350701,
+      "hpxCorrOverPredicted": 1.062,
+      "measuredM": 1.266,
+      "measuredMCorr": 0.834,
+      "measuredMOverSpec": 1.563,
+      "measuredMCorrOverSpec": 1.03,
+      "predictedBaseRow": 623,
+      "groundOffsetPx": 13
+    },
+    {
+      "label": "person-st-1",
+      "wx": -4,
+      "wz": 5,
+      "specH": 1.678,
+      "screenXk": 749,
+      "dist": 32,
+      "acceptedCols": 8,
+      "medTopPx": 590,
+      "medBotPx": 642,
+      "hpx": 53,
+      "predictedHpx": 52,
+      "hpxOverPredicted": 1.019,
+      "hpxCorr": 53,
+      "hpxCorrOverPredicted": 1.019,
+      "measuredM": 1.696,
+      "measuredMCorr": 1.696,
+      "measuredMOverSpec": 1.011,
+      "measuredMCorrOverSpec": 1.011,
+      "predictedBaseRow": 642.2,
+      "groundOffsetPx": -0.2
+    },
+    {
+      "label": "person-st-2",
+      "wx": 0,
+      "wz": 5.4,
+      "specH": 1.678,
+      "screenXk": 795,
+      "dist": 28.4,
+      "acceptedCols": 11,
+      "medTopPx": 624,
+      "medBotPx": 683,
+      "hpx": 60,
+      "predictedHpx": 58,
+      "hpxOverPredicted": 1.034,
+      "hpxCorr": 59.17038142536296,
+      "hpxCorrOverPredicted": 1.02,
+      "measuredM": 1.704,
+      "measuredMCorr": 1.68,
+      "measuredMOverSpec": 1.015,
+      "measuredMCorrOverSpec": 1.001,
+      "predictedBaseRow": 682.2,
+      "groundOffsetPx": 0.8
+    },
+    {
+      "label": "person-wk-1",
+      "wx": -2,
+      "wz": 5.6,
+      "specH": 1.678,
+      "screenXk": 758,
+      "dist": 30,
+      "acceptedCols": 9,
+      "medTopPx": 608,
+      "medBotPx": 664,
+      "hpx": 57,
+      "predictedHpx": 55.2,
+      "hpxOverPredicted": 1.032,
+      "hpxCorr": 56.67066148014305,
+      "hpxCorrOverPredicted": 1.026,
+      "measuredM": 1.712,
+      "measuredMCorr": 1.702,
+      "measuredMOverSpec": 1.02,
+      "measuredMCorrOverSpec": 1.014,
+      "predictedBaseRow": 663.7,
+      "groundOffsetPx": 0.3
+    },
+    {
+      "label": "person-wk-2",
+      "wx": 2,
+      "wz": 5.2,
+      "specH": 1.678,
+      "screenXk": 835,
+      "dist": 26.8,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 61.1,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 702.8,
+      "groundOffsetPx": null
+    }
+  ],
+  "az90": [
+    {
+      "label": "streetlamp-1",
+      "wx": -9,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 682,
+      "dist": 34.4,
+      "acceptedCols": 7,
+      "medTopPx": 504,
+      "medBotPx": 638,
+      "hpx": 135,
+      "predictedHpx": 125.9,
+      "hpxOverPredicted": 1.072,
+      "hpxCorr": 122.96803646259275,
+      "hpxCorrOverPredicted": 0.976,
+      "measuredM": 4.651,
+      "measuredMCorr": 4.237,
+      "measuredMOverSpec": 1.105,
+      "measuredMCorrOverSpec": 1.006,
+      "predictedBaseRow": 626,
+      "groundOffsetPx": 12
+    },
+    {
+      "label": "streetlamp-2",
+      "wx": 3,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 1045,
+      "dist": 33.4,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 125.9,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 626,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "camphor-1",
+      "wx": -7,
+      "wz": -8,
+      "specH": 8,
+      "screenXk": 772,
+      "dist": 39.2,
+      "acceptedCols": 2,
+      "medTopPx": 389,
+      "medBotPx": 595,
+      "hpx": 207,
+      "predictedHpx": 210,
+      "hpxOverPredicted": 0.986,
+      "hpxCorr": 199.96100592041387,
+      "hpxCorrOverPredicted": 0.952,
+      "measuredM": 8.119,
+      "measuredMCorr": 7.842,
+      "measuredMOverSpec": 1.015,
+      "measuredMCorrOverSpec": 0.98,
+      "predictedBaseRow": 588,
+      "groundOffsetPx": 7
+    },
+    {
+      "label": "camphor-2",
+      "wx": 0,
+      "wz": -8.6,
+      "specH": 8,
+      "screenXk": 954,
+      "dist": 39.1,
+      "acceptedCols": 5,
+      "medTopPx": 372,
+      "medBotPx": 597,
+      "hpx": 226,
+      "predictedHpx": 206.9,
+      "hpxOverPredicted": 1.092,
+      "hpxCorr": 213.4519001731927,
+      "hpxCorrOverPredicted": 1.032,
+      "measuredM": 8.853,
+      "measuredMCorr": 8.362,
+      "measuredMOverSpec": 1.107,
+      "measuredMCorrOverSpec": 1.045,
+      "predictedBaseRow": 584.5,
+      "groundOffsetPx": 12.5
+    },
+    {
+      "label": "camphor-3",
+      "wx": 7,
+      "wz": -8,
+      "specH": 8,
+      "screenXk": 1136,
+      "dist": 39.2,
+      "acceptedCols": 18,
+      "medTopPx": 379,
+      "medBotPx": 600,
+      "hpx": 222,
+      "predictedHpx": 210,
+      "hpxOverPredicted": 1.057,
+      "hpxCorr": 209.96100592041387,
+      "hpxCorrOverPredicted": 1,
+      "measuredM": 8.707,
+      "measuredMCorr": 8.235,
+      "measuredMOverSpec": 1.088,
+      "measuredMCorrOverSpec": 1.029,
+      "predictedBaseRow": 588,
+      "groundOffsetPx": 12
+    },
+    {
+      "label": "sedan",
+      "wx": -8,
+      "wz": 0,
+      "specH": 1.47,
+      "screenXk": 693,
+      "dist": 31.9,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 46.7,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 647.7,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "suv",
+      "wx": -4,
+      "wz": 0,
+      "specH": 1.73,
+      "screenXk": 823,
+      "dist": 31.1,
+      "acceptedCols": 11,
+      "medTopPx": 591,
+      "medBotPx": 660,
+      "hpx": 70,
+      "predictedHpx": 55,
+      "hpxOverPredicted": 1.273,
+      "hpxCorr": 57.6882732332806,
+      "hpxCorrOverPredicted": 1.049,
+      "measuredM": 2.178,
+      "measuredMCorr": 1.795,
+      "measuredMOverSpec": 1.259,
+      "measuredMCorrOverSpec": 1.037,
+      "predictedBaseRow": 647.7,
+      "groundOffsetPx": 12.3
+    },
+    {
+      "label": "shuttle",
+      "wx": 0.5,
+      "wz": 0,
+      "specH": 2.04,
+      "screenXk": 970,
+      "dist": 30.8,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 65,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 647.7,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "truck",
+      "wx": 6.5,
+      "wz": 0,
+      "specH": 2.9,
+      "screenXk": 1166,
+      "dist": 31.5,
+      "acceptedCols": 1,
+      "medTopPx": 551,
+      "medBotPx": 660,
+      "hpx": 110,
+      "predictedHpx": 92.8,
+      "hpxOverPredicted": 1.185,
+      "hpxCorr": 97.6882732332806,
+      "hpxCorrOverPredicted": 1.052,
+      "measuredM": 3.468,
+      "measuredMCorr": 3.08,
+      "measuredMOverSpec": 1.196,
+      "measuredMCorrOverSpec": 1.062,
+      "predictedBaseRow": 647.7,
+      "groundOffsetPx": 12.3
+    },
+    {
+      "label": "bicycle-free",
+      "wx": 10.5,
+      "wz": 1.5,
+      "specH": 0.95,
+      "screenXk": 1314,
+      "dist": 31.2,
+      "acceptedCols": 21,
+      "medTopPx": 628,
+      "medBotPx": 643,
+      "hpx": 16,
+      "predictedHpx": 31.5,
+      "hpxOverPredicted": 0.508,
+      "hpxCorr": 16,
+      "hpxCorrOverPredicted": 0.508,
+      "measuredM": 0.5,
+      "measuredMCorr": 0.5,
+      "measuredMOverSpec": 0.526,
+      "measuredMCorrOverSpec": 0.526,
+      "predictedBaseRow": 662.5,
+      "groundOffsetPx": -19.5
+    },
+    {
+      "label": "parkbench",
+      "wx": -1,
+      "wz": -2.8,
+      "specH": 0.81,
+      "screenXk": 924,
+      "dist": 33.5,
+      "acceptedCols": 5,
+      "medTopPx": 595,
+      "medBotPx": 636,
+      "hpx": 42,
+      "predictedHpx": 23.6,
+      "hpxOverPredicted": 1.78,
+      "hpxCorr": 29.576903670816932,
+      "hpxCorrOverPredicted": 1.254,
+      "measuredM": 1.409,
+      "measuredMCorr": 0.993,
+      "measuredMOverSpec": 1.74,
+      "measuredMCorrOverSpec": 1.225,
+      "predictedBaseRow": 623.6,
+      "groundOffsetPx": 12.4
+    },
+    {
+      "label": "person-st-1",
+      "wx": -4,
+      "wz": 5,
+      "specH": 1.678,
+      "screenXk": 798,
+      "dist": 26.4,
+      "acceptedCols": 4,
+      "medTopPx": 634,
+      "medBotPx": 699,
+      "hpx": 66,
+      "predictedHpx": 63,
+      "hpxOverPredicted": 1.047,
+      "hpxCorr": 66,
+      "hpxCorrOverPredicted": 1.047,
+      "measuredM": 1.742,
+      "measuredMCorr": 1.742,
+      "measuredMOverSpec": 1.038,
+      "measuredMCorrOverSpec": 1.038,
+      "predictedBaseRow": 703.6,
+      "groundOffsetPx": -4.6
+    },
+    {
+      "label": "person-st-2",
+      "wx": 0,
+      "wz": 5.4,
+      "specH": 1.678,
+      "screenXk": 954,
+      "dist": 25.7,
+      "acceptedCols": 25,
+      "medTopPx": 638,
+      "medBotPx": 671,
+      "hpx": 34,
+      "predictedHpx": 64,
+      "hpxOverPredicted": 0.532,
+      "hpxCorr": 34,
+      "hpxCorrOverPredicted": 0.532,
+      "measuredM": 0.874,
+      "measuredMCorr": 0.874,
+      "measuredMOverSpec": 0.521,
+      "measuredMCorrOverSpec": 0.521,
+      "predictedBaseRow": 709,
+      "groundOffsetPx": -38
+    },
+    {
+      "label": "person-wk-1",
+      "wx": -2,
+      "wz": 5.6,
+      "specH": 1.678,
+      "screenXk": 874,
+      "dist": 25.6,
+      "acceptedCols": 18,
+      "medTopPx": 655,
+      "medBotPx": 711,
+      "hpx": 57,
+      "predictedHpx": 64.4,
+      "hpxOverPredicted": 0.885,
+      "hpxCorr": 57,
+      "hpxCorrOverPredicted": 0.885,
+      "measuredM": 1.46,
+      "measuredMCorr": 1.46,
+      "measuredMOverSpec": 0.87,
+      "measuredMCorrOverSpec": 0.87,
+      "predictedBaseRow": 711.8,
+      "groundOffsetPx": -0.8
+    },
+    {
+      "label": "person-wk-2",
+      "wx": 2,
+      "wz": 5.2,
+      "specH": 1.678,
+      "screenXk": 1032,
+      "dist": 26,
+      "acceptedCols": 17,
+      "medTopPx": 651,
+      "medBotPx": 707,
+      "hpx": 57,
+      "predictedHpx": 63.5,
+      "hpxOverPredicted": 0.898,
+      "hpxCorr": 56.29894793978292,
+      "hpxCorrOverPredicted": 0.887,
+      "measuredM": 1.481,
+      "measuredMCorr": 1.463,
+      "measuredMOverSpec": 0.883,
+      "measuredMCorrOverSpec": 0.872,
+      "predictedBaseRow": 706.3,
+      "groundOffsetPx": 0.7
+    }
+  ],
+  "near": [
+    {
+      "label": "person-st-1",
+      "wx": -4,
+      "wz": 5,
+      "specH": 1.678,
+      "screenXk": 556,
+      "dist": 17.6,
+      "acceptedCols": 14,
+      "medTopPx": 647,
+      "medBotPx": 761,
+      "hpx": 115,
+      "predictedHpx": 100.9,
+      "hpxOverPredicted": 1.139,
+      "hpxCorr": 102.62820905707918,
+      "hpxCorrOverPredicted": 1.017,
+      "measuredM": 2.025,
+      "measuredMCorr": 1.808,
+      "measuredMOverSpec": 1.207,
+      "measuredMCorrOverSpec": 1.077,
+      "predictedBaseRow": 748.6,
+      "groundOffsetPx": 12.4
+    },
+    {
+      "label": "person-st-2",
+      "wx": 0,
+      "wz": 5.4,
+      "specH": 1.678,
+      "screenXk": 602,
+      "dist": 13.9,
+      "acceptedCols": 8,
+      "medTopPx": 725,
+      "medBotPx": 789,
+      "hpx": 65,
+      "predictedHpx": 126.7,
+      "hpxOverPredicted": 0.513,
+      "hpxCorr": 65,
+      "hpxCorrOverPredicted": 0.513,
+      "measuredM": 0.907,
+      "measuredMCorr": 0.907,
+      "measuredMOverSpec": 0.54,
+      "measuredMCorrOverSpec": 0.54,
+      "predictedBaseRow": 856.5,
+      "groundOffsetPx": -67.5
+    },
+    {
+      "label": "person-wk-1",
+      "wx": -2,
+      "wz": 5.6,
+      "specH": 1.678,
+      "screenXk": 547,
+      "dist": 15.7,
+      "acceptedCols": 14,
+      "medTopPx": 688,
+      "medBotPx": 805,
+      "hpx": 118,
+      "predictedHpx": 114.1,
+      "hpxOverPredicted": 1.034,
+      "hpxCorr": 116.11734406326195,
+      "hpxCorrOverPredicted": 1.018,
+      "measuredM": 1.85,
+      "measuredMCorr": 1.821,
+      "measuredMOverSpec": 1.103,
+      "measuredMCorrOverSpec": 1.085,
+      "predictedBaseRow": 803.1,
+      "groundOffsetPx": 1.9
+    },
+    {
+      "label": "person-wk-2",
+      "wx": 2,
+      "wz": 5.2,
+      "specH": 1.678,
+      "screenXk": 673,
+      "dist": 12.3,
+      "acceptedCols": 19,
+      "medTopPx": 780,
+      "medBotPx": 933,
+      "hpx": 154,
+      "predictedHpx": 142.5,
+      "hpxOverPredicted": 1.08,
+      "hpxCorr": 145.3316192261275,
+      "hpxCorrOverPredicted": 1.02,
+      "measuredM": 1.895,
+      "measuredMCorr": 1.788,
+      "measuredMOverSpec": 1.129,
+      "measuredMCorrOverSpec": 1.066,
+      "predictedBaseRow": 924.3,
+      "groundOffsetPx": 8.7
+    },
+    {
+      "label": "bicycle-free",
+      "wx": 10.5,
+      "wz": 1.5,
+      "specH": 0.95,
+      "screenXk": 1714,
+      "dist": 9.5,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 130.1,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 1354,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "sedan",
+      "wx": -8,
+      "wz": 0,
+      "specH": 1.47,
+      "screenXk": 746,
+      "dist": 22.7,
+      "acceptedCols": 66,
+      "medTopPx": 578,
+      "medBotPx": 653,
+      "hpx": 76,
+      "predictedHpx": 65,
+      "hpxOverPredicted": 1.169,
+      "hpxCorr": 63.96273457399275,
+      "hpxCorrOverPredicted": 0.984,
+      "measuredM": 1.725,
+      "measuredMCorr": 1.452,
+      "measuredMOverSpec": 1.173,
+      "measuredMCorrOverSpec": 0.987,
+      "predictedBaseRow": 641,
+      "groundOffsetPx": 12
+    },
+    {
+      "label": "suv",
+      "wx": -4,
+      "wz": 0,
+      "specH": 1.73,
+      "screenXk": 832,
+      "dist": 19.2,
+      "acceptedCols": 25,
+      "medTopPx": 594,
+      "medBotPx": 702,
+      "hpx": 109,
+      "predictedHpx": 89.2,
+      "hpxOverPredicted": 1.222,
+      "hpxCorr": 96.77493463220162,
+      "hpxCorrOverPredicted": 1.085,
+      "measuredM": 2.097,
+      "measuredMCorr": 1.862,
+      "measuredMOverSpec": 1.212,
+      "measuredMCorrOverSpec": 1.076,
+      "predictedBaseRow": 689.8,
+      "groundOffsetPx": 12.2
+    },
+    {
+      "label": "shuttle",
+      "wx": 0.5,
+      "wz": 0,
+      "specH": 2.04,
+      "screenXk": 973,
+      "dist": 15.6,
+      "acceptedCols": 28,
+      "medTopPx": 650,
+      "medBotPx": 782,
+      "hpx": 133,
+      "predictedHpx": 129.4,
+      "hpxOverPredicted": 1.028,
+      "hpxCorr": 120.42585022838693,
+      "hpxCorrOverPredicted": 0.931,
+      "measuredM": 2.083,
+      "measuredMCorr": 1.886,
+      "measuredMOverSpec": 1.021,
+      "measuredMCorrOverSpec": 0.924,
+      "predictedBaseRow": 769.4,
+      "groundOffsetPx": 12.6
+    },
+    {
+      "label": "truck",
+      "wx": 6.5,
+      "wz": 0,
+      "specH": 2.9,
+      "screenXk": 1313,
+      "dist": 11.9,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 267,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 962.3,
+      "groundOffsetPx": null
+    },
+    {
+      "label": "streetlamp-2",
+      "wx": 3,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 1212,
+      "dist": 15.5,
+      "acceptedCols": 2,
+      "medTopPx": 497,
+      "medBotPx": 707,
+      "hpx": 211,
+      "predictedHpx": 285,
+      "hpxOverPredicted": 0.74,
+      "hpxCorr": 211,
+      "hpxCorrOverPredicted": 0.74,
+      "measuredM": 3.283,
+      "measuredMCorr": 3.283,
+      "measuredMOverSpec": 0.78,
+      "measuredMCorrOverSpec": 0.78,
+      "predictedBaseRow": 786.5,
+      "groundOffsetPx": -79.5
+    },
+    {
+      "label": "camphor-2",
+      "wx": 0,
+      "wz": -8.6,
+      "specH": 8,
+      "screenXk": 1298,
+      "dist": 21.8,
+      "acceptedCols": 0,
+      "medTopPx": null,
+      "medBotPx": null,
+      "hpx": 0,
+      "predictedHpx": 402.8,
+      "hpxOverPredicted": null,
+      "hpxCorr": null,
+      "hpxCorrOverPredicted": null,
+      "measuredM": 0,
+      "measuredMCorr": 0,
+      "measuredMOverSpec": null,
+      "measuredMCorrOverSpec": null,
+      "predictedBaseRow": 663.2,
+      "groundOffsetPx": null
+    }
+  ],
+  "bandPredictAz35": {
+    "canopy": [
+      367,
+      659
+    ],
+    "vehicles": [
+      552,
+      787
+    ],
+    "people": [
+      590,
+      703
+    ],
+    "facilities": [
+      469,
+      657
+    ]
+  },
+  "bandPredictNear": {
+    "canopy": [
+      217,
+      790
+    ],
+    "vehicles": [
+      576,
+      1354
+    ],
+    "people": [
+      648,
+      924
+    ],
+    "facilities": [
+      442,
+      787
+    ]
+  },
+  "bandPredictAz90": {
+    "canopy": [
+      378,
+      588
+    ],
+    "vehicles": [
+      555,
+      662
+    ],
+    "people": [
+      641,
+      712
+    ],
+    "facilities": [
+      500,
+      626
+    ]
+  },
+  "rowOccupyAz35": {
+    "every": 8,
+    "rows": [
+      [
+        72,
+        0
+      ],
+      [
+        80,
+        25
+      ],
+      [
+        88,
+        71
+      ],
+      [
+        96,
+        24
+      ],
+      [
+        104,
+        0
+      ],
+      [
+        112,
+        0
+      ],
+      [
+        120,
+        0
+      ],
+      [
+        128,
+        0
+      ],
+      [
+        136,
+        0
+      ],
+      [
+        144,
+        0
+      ],
+      [
+        152,
+        0
+      ],
+      [
+        160,
+        0
+      ],
+      [
+        168,
+        0
+      ],
+      [
+        176,
+        0
+      ],
+      [
+        184,
+        0
+      ],
+      [
+        192,
+        0
+      ],
+      [
+        200,
+        0
+      ],
+      [
+        208,
+        0
+      ],
+      [
+        216,
+        0
+      ],
+      [
+        224,
+        0
+      ],
+      [
+        232,
+        0
+      ],
+      [
+        240,
+        0
+      ],
+      [
+        248,
+        0
+      ],
+      [
+        256,
+        0
+      ],
+      [
+        264,
+        0
+      ],
+      [
+        272,
+        0
+      ],
+      [
+        280,
+        0
+      ],
+      [
+        288,
+        0
+      ],
+      [
+        296,
+        0
+      ],
+      [
+        304,
+        0
+      ],
+      [
+        312,
+        0
+      ],
+      [
+        320,
+        0
+      ],
+      [
+        328,
+        0
+      ],
+      [
+        336,
+        0
+      ],
+      [
+        344,
+        0
+      ],
+      [
+        352,
+        0
+      ],
+      [
+        360,
+        8
+      ],
+      [
+        368,
+        26
+      ],
+      [
+        376,
+        48
+      ],
+      [
+        384,
+        62
+      ],
+      [
+        392,
+        73
+      ],
+      [
+        400,
+        59
+      ],
+      [
+        408,
+        100
+      ],
+      [
+        416,
+        87
+      ],
+      [
+        424,
+        90
+      ],
+      [
+        432,
+        95
+      ],
+      [
+        440,
+        108
+      ],
+      [
+        448,
+        147
+      ],
+      [
+        456,
+        174
+      ],
+      [
+        464,
+        168
+      ],
+      [
+        472,
+        240
+      ],
+      [
+        480,
+        257
+      ],
+      [
+        488,
+        271
+      ],
+      [
+        496,
+        321
+      ],
+      [
+        504,
+        323
+      ],
+      [
+        512,
+        317
+      ],
+      [
+        520,
+        294
+      ],
+      [
+        528,
+        320
+      ],
+      [
+        536,
+        320
+      ],
+      [
+        544,
+        330
+      ],
+      [
+        552,
+        383
+      ],
+      [
+        560,
+        376
+      ],
+      [
+        568,
+        377
+      ],
+      [
+        576,
+        383
+      ],
+      [
+        584,
+        423
+      ],
+      [
+        592,
+        399
+      ],
+      [
+        600,
+        365
+      ],
+      [
+        608,
+        379
+      ],
+      [
+        616,
+        398
+      ],
+      [
+        624,
+        409
+      ],
+      [
+        632,
+        452
+      ],
+      [
+        640,
+        519
+      ],
+      [
+        648,
+        450
+      ],
+      [
+        656,
+        418
+      ],
+      [
+        664,
+        359
+      ],
+      [
+        672,
+        291
+      ],
+      [
+        680,
+        236
+      ],
+      [
+        688,
+        242
+      ],
+      [
+        696,
+        258
+      ],
+      [
+        704,
+        250
+      ],
+      [
+        712,
+        204
+      ],
+      [
+        720,
+        196
+      ],
+      [
+        728,
+        147
+      ],
+      [
+        736,
+        124
+      ],
+      [
+        744,
+        16
+      ],
+      [
+        752,
+        23
+      ],
+      [
+        760,
+        45
+      ],
+      [
+        768,
+        31
+      ],
+      [
+        776,
+        64
+      ],
+      [
+        784,
+        54
+      ],
+      [
+        792,
+        0
+      ],
+      [
+        800,
+        0
+      ],
+      [
+        808,
+        0
+      ],
+      [
+        816,
+        0
+      ],
+      [
+        824,
+        0
+      ],
+      [
+        832,
+        0
+      ],
+      [
+        840,
+        0
+      ],
+      [
+        848,
+        5
+      ],
+      [
+        856,
+        6
+      ],
+      [
+        864,
+        6
+      ],
+      [
+        872,
+        6
+      ],
+      [
+        880,
+        6
+      ],
+      [
+        888,
+        20
+      ],
+      [
+        896,
+        7
+      ],
+      [
+        904,
+        5
+      ],
+      [
+        912,
+        28
+      ],
+      [
+        920,
+        59
+      ],
+      [
+        928,
+        9
+      ],
+      [
+        936,
+        3
+      ],
+      [
+        944,
+        31
+      ],
+      [
+        952,
+        4
+      ],
+      [
+        960,
+        3
+      ],
+      [
+        968,
+        3
+      ],
+      [
+        976,
+        4
+      ],
+      [
+        984,
+        38
+      ],
+      [
+        992,
+        0
+      ]
+    ]
+  },
+  "facility": {
+    "rack": {
+      "label": "bike_rack",
+      "wx": 9.5,
+      "wz": -2.5,
+      "specH": 1.05,
+      "screenXk": 557,
+      "dist": 20.5,
+      "acceptedCols": 9,
+      "medTopPx": 601,
+      "medBotPx": 674,
+      "hpx": 74,
+      "predictedHpx": 54,
+      "hpxOverPredicted": 1.37,
+      "hpxCorr": 61.33284693931739,
+      "hpxCorrOverPredicted": 1.135,
+      "measuredM": 1.515,
+      "measuredMCorr": 1.256,
+      "measuredMOverSpec": 1.443,
+      "measuredMCorrOverSpec": 1.196,
+      "predictedBaseRow": 661.3,
+      "groundOffsetPx": 12.7
+    },
+    "dockedBike": {
+      "label": "bicycle-docked",
+      "wx": 9.8,
+      "wz": -1.963,
+      "specH": 0.95,
+      "screenXk": 582,
+      "dist": 20.9,
+      "acceptedCols": 14,
+      "medTopPx": 601,
+      "medBotPx": 665,
+      "hpx": 65,
+      "predictedHpx": 47.5,
+      "hpxOverPredicted": 1.368,
+      "hpxCorr": 52.75361856366476,
+      "hpxCorrOverPredicted": 1.11,
+      "measuredM": 1.357,
+      "measuredMCorr": 1.101,
+      "measuredMOverSpec": 1.428,
+      "measuredMCorrOverSpec": 1.159,
+      "predictedBaseRow": 652.8,
+      "groundOffsetPx": 12.2
+    },
+    "lamp2": {
+      "label": "streetlamp-2",
+      "wx": 3,
+      "wz": -2.5,
+      "specH": 4.21,
+      "screenXk": 678,
+      "dist": 14.5,
+      "acceptedCols": 56,
+      "medTopPx": 471,
+      "medBotPx": 791,
+      "hpx": 321,
+      "predictedHpx": 307.1,
+      "hpxOverPredicted": 1.045,
+      "hpxCorr": 308.8517648867953,
+      "hpxCorrOverPredicted": 1.006,
+      "measuredM": 4.67,
+      "measuredMCorr": 4.494,
+      "measuredMOverSpec": 1.109,
+      "measuredMCorrOverSpec": 1.067,
+      "predictedBaseRow": 778.9,
+      "groundOffsetPx": 12.1
+    },
+    "bench": {
+      "label": "parkbench",
+      "wx": -1,
+      "wz": -2.8,
+      "specH": 0.83,
+      "screenXk": 786,
+      "dist": 11.1,
+      "acceptedCols": 8,
+      "medTopPx": 837,
+      "medBotPx": 932,
+      "hpx": 96,
+      "predictedHpx": 75.4,
+      "hpxOverPredicted": 1.273,
+      "hpxCorr": 83.21205148138552,
+      "hpxCorrOverPredicted": 1.104,
+      "measuredM": 1.067,
+      "measuredMCorr": 0.925,
+      "measuredMOverSpec": 1.286,
+      "measuredMCorrOverSpec": 1.115,
+      "predictedBaseRow": 919.2,
+      "groundOffsetPx": 12.8
+    }
+  },
+  "mainGrid": [
+    {
+      "i": 0,
+      "asset": "asset_people_standing",
+      "x": -12.5,
+      "z": -10
+    },
+    {
+      "i": 1,
+      "asset": "asset_people_worker",
+      "x": -7.5,
+      "z": -10
+    },
+    {
+      "i": 2,
+      "asset": "asset_people_standing",
+      "x": -2.5,
+      "z": -10
+    },
+    {
+      "i": 3,
+      "asset": "asset_people_worker",
+      "x": 2.5,
+      "z": -10
+    },
+    {
+      "i": 4,
+      "asset": "asset_sedan",
+      "x": 7.5,
+      "z": -10
+    },
+    {
+      "i": 5,
+      "asset": "asset_suv",
+      "x": 12.5,
+      "z": -10
+    },
+    {
+      "i": 6,
+      "asset": "asset_shuttle",
+      "x": -12.5,
+      "z": -5
+    },
+    {
+      "i": 7,
+      "asset": "asset_truck",
+      "x": -7.5,
+      "z": -5
+    },
+    {
+      "i": 8,
+      "asset": "asset_bicycle",
+      "x": -2.5,
+      "z": -5
+    },
+    {
+      "i": 9,
+      "asset": "asset_tree_camphor",
+      "x": 2.5,
+      "z": -5
+    },
+    {
+      "i": 10,
+      "asset": "asset_streetlamp",
+      "x": 7.5,
+      "z": -5
+    },
+    {
+      "i": 11,
+      "asset": "asset_parkbench",
+      "x": 12.5,
+      "z": -5
+    },
+    {
+      "i": 12,
+      "asset": "asset_bike_rack",
+      "x": -12.5,
+      "z": 0
+    },
+    {
+      "i": 13,
+      "asset": "asset_people_standing",
+      "x": -7.5,
+      "z": 0
+    },
+    {
+      "i": 14,
+      "asset": "asset_people_worker",
+      "x": -2.5,
+      "z": 0
+    },
+    {
+      "i": 15,
+      "asset": "asset_people_standing",
+      "x": 2.5,
+      "z": 0
+    },
+    {
+      "i": 16,
+      "asset": "asset_people_worker",
+      "x": 7.5,
+      "z": 0
+    },
+    {
+      "i": 17,
+      "asset": "asset_sedan",
+      "x": 12.5,
+      "z": 0
+    },
+    {
+      "i": 18,
+      "asset": "asset_suv",
+      "x": -12.5,
+      "z": 5
+    },
+    {
+      "i": 19,
+      "asset": "asset_shuttle",
+      "x": -7.5,
+      "z": 5
+    },
+    {
+      "i": 20,
+      "asset": "asset_truck",
+      "x": -2.5,
+      "z": 5
+    },
+    {
+      "i": 21,
+      "asset": "asset_bicycle",
+      "x": 2.5,
+      "z": 5
+    },
+    {
+      "i": 22,
+      "asset": "asset_tree_camphor",
+      "x": 7.5,
+      "z": 5
+    },
+    {
+      "i": 23,
+      "asset": "asset_streetlamp",
+      "x": 12.5,
+      "z": 5
+    },
+    {
+      "i": 24,
+      "asset": "asset_parkbench",
+      "x": -12.5,
+      "z": 10
+    },
+    {
+      "i": 25,
+      "asset": "asset_bike_rack",
+      "x": -7.5,
+      "z": 10
+    }
+  ]
+}

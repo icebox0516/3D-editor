@@ -1,0 +1,39 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1,
+    "dominant": 0.5807021604938272
+  },
+  "env": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "baselineFps": 50.9,
+  "vsyncClamped": true,
+  "peak": {
+    "maxDrawCalls": 22,
+    "maxTriangles": 2648014,
+    "maxP95": 26.5,
+    "minFps": 50.745195189195655
+  },
+  "budget": {
+    "dc": true,
+    "tri": true,
+    "p95": false
+  },
+  "contract": {
+    "asset_sedan": true,
+    "asset_people_worker": true,
+    "asset_bicycle": true
+  },
+  "shadowAB": {
+    "off": 51.8,
+    "on": 51.7,
+    "costPctByMean": 0.2,
+    "noDeterioration": true
+  },
+  "consoleBeforeCount": 0,
+  "consoleAfterCount": 0
+}

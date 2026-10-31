@@ -1,0 +1,1223 @@
+{
+  "meta": {
+    "task": "T026.5 件④ 混植检视（family-specific② 承重：人车与树/设施混植尺度横照）",
+    "date": "2026-10-31",
+    "canary": {
+      "mainCanvas": [
+        1292,
+        932
+      ],
+      "trusted": true
+    },
+    "method": "place() 多资产 round-robin 主场景（015.10 同法）+ openScene 模板链受控分层帧（026.4 O-5 先例）+ 投影模型逐对象测量（bootstrap view() 公式直读：pos=(d·cosEl·cosAz, 3.6+d·sinEl, d·cosEl·sinAz)）"
+  },
+  "mainScene": {
+    "assembly": {
+      "assetIds": [
+        "asset_people_standing",
+        "asset_people_worker",
+        "asset_people_standing",
+        "asset_people_worker",
+        "asset_sedan",
+        "asset_suv",
+        "asset_shuttle",
+        "asset_truck",
+        "asset_bicycle",
+        "asset_tree_camphor",
+        "asset_streetlamp",
+        "asset_parkbench",
+        "asset_bike_rack"
+      ],
+      "count": 26,
+      "spacing": 5,
+      "seedBase": 1,
+      "jitter": false,
+      "note": "13 槽 round-robin × count 26 = 每槽 2 实例（standing/worker 各 4、五车各 2、香樟/路灯/长椅/车架各 2）"
+    },
+    "grid": {
+      "columns": 6,
+      "rows": 5,
+      "extentM": [
+        25,
+        20
+      ]
+    },
+    "poses": [
+      {
+        "distance": 15,
+        "azimuthDeg": 35,
+        "elevationDeg": 12,
+        "tag": "near-az35"
+      },
+      {
+        "distance": 15,
+        "azimuthDeg": 90,
+        "elevationDeg": 12,
+        "tag": "near-az90"
+      },
+      {
+        "distance": 30,
+        "azimuthDeg": 35,
+        "elevationDeg": 12,
+        "tag": "far-az35"
+      },
+      {
+        "distance": 30,
+        "azimuthDeg": 90,
+        "elevationDeg": 12,
+        "tag": "far-az90"
+      }
+    ],
+    "framesStats": {
+      "near-az35": {
+        "drawCalls": 186,
+        "triangles": 200934,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      },
+      "near-az90": {
+        "drawCalls": 186,
+        "triangles": 200934,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      },
+      "far-az35": {
+        "drawCalls": 198,
+        "triangles": 200550,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      },
+      "far-az90": {
+        "drawCalls": 186,
+        "triangles": 200166,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      },
+      "hero-az35": {
+        "drawCalls": 186,
+        "triangles": 200166,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 22,
+        "objects": 26
+      }
+    },
+    "files": [
+      "gate-mixed-main-near-az35.png",
+      "gate-mixed-main-near-az90.png",
+      "gate-mixed-main-far-az35.png",
+      "gate-mixed-main-far-az90.png",
+      "gate-mixed-main-hero-az35.png"
+    ],
+    "consoleZero": true
+  },
+  "layeredScene": {
+    "layout": [
+      {
+        "id": "l-people-1",
+        "asset": "asset_people_standing",
+        "pos": {
+          "x": -4,
+          "y": 0.03,
+          "z": 5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": -18
+        }
+      },
+      {
+        "id": "l-people-2",
+        "asset": "asset_people_standing",
+        "pos": {
+          "x": 0,
+          "y": 0.03,
+          "z": 5.4
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 8
+        }
+      },
+      {
+        "id": "l-people-3",
+        "asset": "asset_people_standing",
+        "pos": {
+          "x": 4,
+          "y": 0.03,
+          "z": 5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 25
+        }
+      },
+      {
+        "id": "l-worker-1",
+        "asset": "asset_people_worker",
+        "pos": {
+          "x": -2,
+          "y": 0.03,
+          "z": 5.6
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": -30
+        }
+      },
+      {
+        "id": "l-worker-2",
+        "asset": "asset_people_worker",
+        "pos": {
+          "x": 2,
+          "y": 0.03,
+          "z": 5.2
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 15
+        }
+      },
+      {
+        "id": "l-sedan",
+        "asset": "asset_sedan",
+        "pos": {
+          "x": -8,
+          "y": 0.03,
+          "z": 0
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 90
+        }
+      },
+      {
+        "id": "l-suv",
+        "asset": "asset_suv",
+        "pos": {
+          "x": -4,
+          "y": 0.03,
+          "z": 0
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 90
+        }
+      },
+      {
+        "id": "l-shuttle",
+        "asset": "asset_shuttle",
+        "pos": {
+          "x": 0.5,
+          "y": 0.03,
+          "z": 0
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 90
+        }
+      },
+      {
+        "id": "l-truck",
+        "asset": "asset_truck",
+        "pos": {
+          "x": 6.5,
+          "y": 0.03,
+          "z": 0
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 90
+        }
+      },
+      {
+        "id": "l-bicycle-free",
+        "asset": "asset_bicycle",
+        "pos": {
+          "x": 10.5,
+          "y": 0.03,
+          "z": 1.5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 60
+        }
+      },
+      {
+        "id": "l-lamp-1",
+        "asset": "asset_streetlamp",
+        "pos": {
+          "x": -9,
+          "y": 0.03,
+          "z": -2.5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "l-lamp-2",
+        "asset": "asset_streetlamp",
+        "pos": {
+          "x": 3,
+          "y": 0.03,
+          "z": -2.5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "l-bench",
+        "asset": "asset_parkbench",
+        "pos": {
+          "x": -1,
+          "y": 0.03,
+          "z": -2.8
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": -25
+        }
+      },
+      {
+        "id": "l-rack",
+        "asset": "asset_bike_rack",
+        "pos": {
+          "x": 9.5,
+          "y": 0.03,
+          "z": -2.5
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": -12
+        }
+      },
+      {
+        "id": "l-bicycle-docked",
+        "asset": "asset_bicycle",
+        "pos": {
+          "x": 9.8,
+          "y": 0.0215,
+          "z": -1.9625
+        },
+        "rotDeg": {
+          "x": 2.24,
+          "y": 78
+        }
+      },
+      {
+        "id": "l-tree-1",
+        "asset": "asset_tree_camphor",
+        "pos": {
+          "x": -7,
+          "y": 0,
+          "z": -8
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "l-tree-2",
+        "asset": "asset_tree_camphor",
+        "pos": {
+          "x": 0,
+          "y": 0,
+          "z": -8.6
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": "l-tree-3",
+        "asset": "asset_tree_camphor",
+        "pos": {
+          "x": 7,
+          "y": 0,
+          "z": -8
+        },
+        "rotDeg": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "note": "openScene 对象非 place() 句柄所出——stats().objects 恒 0（026.4 联动帧 * 注记同例），对象账以 drawCalls/triangles 承证",
+    "framesStats": {
+      "az35": {
+        "pose": {
+          "distance": 30,
+          "azimuthDeg": 35,
+          "elevationDeg": 12,
+          "tag": "az35"
+        },
+        "stats": {
+          "drawCalls": 182,
+          "triangles": 246932,
+          "geometries": 27,
+          "textures": 5,
+          "programs": 25,
+          "objects": 0
+        }
+      },
+      "az90": {
+        "pose": {
+          "distance": 30,
+          "azimuthDeg": 90,
+          "elevationDeg": 10,
+          "tag": "az90"
+        },
+        "stats": {
+          "drawCalls": 182,
+          "triangles": 246932,
+          "geometries": 27,
+          "textures": 5,
+          "programs": 25,
+          "objects": 0
+        }
+      },
+      "near": {
+        "pose": {
+          "distance": 15,
+          "azimuthDeg": 35,
+          "elevationDeg": 10,
+          "tag": "near"
+        },
+        "stats": {
+          "drawCalls": 167,
+          "triangles": 246616,
+          "geometries": 27,
+          "textures": 5,
+          "programs": 25,
+          "objects": 0
+        }
+      },
+      "rack-zoom": {
+        "pose": {
+          "distance": 9,
+          "azimuthDeg": 50,
+          "elevationDeg": 8,
+          "tag": "rack-zoom"
+        },
+        "stats": {
+          "drawCalls": 162,
+          "triangles": 242160,
+          "geometries": 27,
+          "textures": 5,
+          "programs": 25,
+          "objects": 0
+        }
+      }
+    },
+    "files": [
+      "gate-mixed-layered-az35.png",
+      "gate-mixed-layered-az90.png",
+      "gate-mixed-layered-near.png",
+      "gate-mixed-layered-facility.png"
+    ],
+    "bandPredictAz35": {
+      "canopy": [
+        367,
+        659
+      ],
+      "vehicles": [
+        552,
+        787
+      ],
+      "people": [
+        590,
+        703
+      ],
+      "facilities": [
+        469,
+        657
+      ]
+    },
+    "bandPredictAz90": {
+      "canopy": [
+        378,
+        588
+      ],
+      "vehicles": [
+        555,
+        662
+      ],
+      "people": [
+        641,
+        712
+      ],
+      "facilities": [
+        500,
+        626
+      ]
+    },
+    "bandPredictNear": {
+      "canopy": [
+        217,
+        790
+      ],
+      "vehicles": [
+        576,
+        1354
+      ],
+      "people": [
+        648,
+        924
+      ],
+      "facilities": [
+        442,
+        787
+      ]
+    },
+    "layeringVerdict": {
+      "canopyTopBand": [
+        367,
+        387
+      ],
+      "vehicleTopBand": [
+        552,
+        586
+      ],
+      "peopleBand": [
+        590,
+        705
+      ],
+      "gapCanopyToVehiclesPx": 165,
+      "note": "az35 30m 帧：树冠线顶带 rows 367-387（三株 C 簇实测 388 起底、投影预测 367-387 带内）显著高于车流顶带 552+（165px 空带）→ 前景人物带（rows 590-705，左侧翼 x 749-835）∥ 中景车流 ∥ 背景树冠线三层分立可辨；近帧（15m）人物 101-158px 大像 vs 同帧车 65-156px（更远）读向 = 人物前景放大带",
+      "verdict": "PASS（三层带分立 + 层带间隙 165px 量化）"
+    },
+    "consoleZero": true
+  },
+  "facilityScene": {
+    "pose": {
+      "distance": 12,
+      "azimuthDeg": 215,
+      "elevationDeg": 10,
+      "note": "az215 反向机位——az35 下 rack/bike 投影 (x≈1559, rows 828-933) 被右下小地图 UI（x≥1308, rows≥848）遮挡，反向机位落屏左中带"
+    },
+    "stats": {
+      "drawCalls": 93,
+      "triangles": 215550,
+      "geometries": 21,
+      "textures": 5,
+      "programs": 22,
+      "objects": 0
+    },
+    "measurement": {
+      "rack": {
+        "label": "bike_rack",
+        "wx": 9.5,
+        "wz": -2.5,
+        "specH": 1.05,
+        "screenXk": 557,
+        "dist": 20.5,
+        "acceptedCols": 9,
+        "medTopPx": 601,
+        "medBotPx": 674,
+        "hpx": 74,
+        "predictedHpx": 54,
+        "hpxOverPredicted": 1.37,
+        "hpxCorr": 61.33284693931739,
+        "hpxCorrOverPredicted": 1.135,
+        "measuredM": 1.515,
+        "measuredMCorr": 1.256,
+        "measuredMOverSpec": 1.443,
+        "measuredMCorrOverSpec": 1.196,
+        "predictedBaseRow": 661.3,
+        "groundOffsetPx": 12.7
+      },
+      "dockedBike": {
+        "label": "bicycle-docked",
+        "wx": 9.8,
+        "wz": -1.963,
+        "specH": 0.95,
+        "screenXk": 582,
+        "dist": 20.9,
+        "acceptedCols": 14,
+        "medTopPx": 601,
+        "medBotPx": 665,
+        "hpx": 65,
+        "predictedHpx": 47.5,
+        "hpxOverPredicted": 1.368,
+        "hpxCorr": 52.75361856366476,
+        "hpxCorrOverPredicted": 1.11,
+        "measuredM": 1.357,
+        "measuredMCorr": 1.101,
+        "measuredMOverSpec": 1.428,
+        "measuredMCorrOverSpec": 1.159,
+        "predictedBaseRow": 652.8,
+        "groundOffsetPx": 12.2
+      },
+      "lamp2": {
+        "label": "streetlamp-2",
+        "wx": 3,
+        "wz": -2.5,
+        "specH": 4.21,
+        "screenXk": 678,
+        "dist": 14.5,
+        "acceptedCols": 56,
+        "medTopPx": 471,
+        "medBotPx": 791,
+        "hpx": 321,
+        "predictedHpx": 307.1,
+        "hpxOverPredicted": 1.045,
+        "hpxCorr": 308.8517648867953,
+        "hpxCorrOverPredicted": 1.006,
+        "measuredM": 4.67,
+        "measuredMCorr": 4.494,
+        "measuredMOverSpec": 1.109,
+        "measuredMCorrOverSpec": 1.067,
+        "predictedBaseRow": 778.9,
+        "groundOffsetPx": 12.1
+      },
+      "bench": {
+        "label": "parkbench",
+        "wx": -1,
+        "wz": -2.8,
+        "specH": 0.83,
+        "screenXk": 786,
+        "dist": 11.1,
+        "acceptedCols": 8,
+        "medTopPx": 837,
+        "medBotPx": 932,
+        "hpx": 96,
+        "predictedHpx": 75.4,
+        "hpxOverPredicted": 1.273,
+        "hpxCorr": 83.21205148138552,
+        "hpxCorrOverPredicted": 1.104,
+        "measuredM": 1.067,
+        "measuredMCorr": 0.925,
+        "measuredMOverSpec": 1.286,
+        "measuredMCorrOverSpec": 1.115,
+        "predictedBaseRow": 919.2,
+        "groundOffsetPx": 12.8
+      }
+    },
+    "verdict": "PASS（rack 圈立柱簇 + 入架自行车同场共存读向成立；尺寸兼容 026.4 已收口不重验——h/pred 1.37 为两对象重叠簇并读，接地净偏差影裙带内；DOM 图层面板证 8/8 对象在场）",
+    "consoleZero": true
+  },
+  "measurements": {
+    "az35": [
+      {
+        "obj": "streetlamp-1",
+        "dist": 39.5,
+        "hpx": 116,
+        "predHpx": 106,
+        "cols": 13,
+        "hpxCorr": 103.91616924120751,
+        "hCorrOverPred": 0.981,
+        "m": 4.588,
+        "mCorr": 4.11,
+        "spec": 4.21,
+        "mCorrOverSpec": 0.976,
+        "groundOff": 12.1
+      },
+      {
+        "obj": "camphor-1",
+        "dist": 40.9,
+        "hpx": 195,
+        "predHpx": 198.2,
+        "cols": 9,
+        "hpxCorr": 189.64425281131116,
+        "hCorrOverPred": 0.957,
+        "m": 7.99,
+        "mCorr": 7.771,
+        "spec": 8,
+        "mCorrOverSpec": 0.971,
+        "groundOff": 5.4
+      },
+      {
+        "obj": "camphor-2",
+        "dist": 36.4,
+        "hpx": 231,
+        "predHpx": 227.2,
+        "cols": 6,
+        "hpxCorr": 218.1114743055257,
+        "hCorrOverPred": 0.96,
+        "m": 8.402,
+        "mCorr": 7.934,
+        "spec": 8,
+        "mCorrOverSpec": 0.992,
+        "groundOff": 12.9
+      },
+      {
+        "obj": "camphor-3",
+        "dist": 31.7,
+        "hpx": 285,
+        "predHpx": 272.1,
+        "cols": 4,
+        "hpxCorr": 275.8056012024218,
+        "hCorrOverPred": 1.014,
+        "m": 9.035,
+        "mCorr": 8.743,
+        "spec": 8,
+        "mCorrOverSpec": 1.093,
+        "groundOff": 9.2
+      },
+      {
+        "obj": "sedan",
+        "dist": 37.5,
+        "hpx": 50,
+        "predHpx": 38.5,
+        "cols": 53,
+        "hpxCorr": 37.05985210349718,
+        "hCorrOverPred": 0.962,
+        "m": 1.876,
+        "mCorr": 1.391,
+        "spec": 1.47,
+        "mCorrOverSpec": 0.946,
+        "groundOff": 12.9
+      },
+      {
+        "obj": "suv",
+        "dist": 34.1,
+        "hpx": 64,
+        "predHpx": 49.4,
+        "cols": 34,
+        "hpxCorr": 52.59118672620548,
+        "hCorrOverPred": 1.064,
+        "m": 2.187,
+        "mCorr": 1.797,
+        "spec": 1.73,
+        "mCorrOverSpec": 1.039,
+        "groundOff": 11.4
+      },
+      {
+        "obj": "shuttle",
+        "dist": 30.6,
+        "hpx": 68,
+        "predHpx": 65,
+        "cols": 52,
+        "hpxCorr": 59.75987226676682,
+        "hCorrOverPred": 0.92,
+        "m": 2.08,
+        "mCorr": 1.828,
+        "spec": 2.04,
+        "mCorrOverSpec": 0.896,
+        "groundOff": 8.2
+      },
+      {
+        "obj": "truck",
+        "dist": 26.2,
+        "hpx": 111,
+        "predHpx": 109.3,
+        "cols": 15,
+        "hpxCorr": 103.0978181708449,
+        "hCorrOverPred": 0.943,
+        "m": 2.913,
+        "mCorr": 2.705,
+        "spec": 2.9,
+        "mCorrOverSpec": 0.933,
+        "groundOff": 7.9
+      },
+      {
+        "obj": "bicycle-free",
+        "dist": 22.7,
+        "hpx": 37,
+        "predHpx": 41.2,
+        "cols": 41,
+        "hpxCorr": 37,
+        "hCorrOverPred": 0.897,
+        "m": 0.84,
+        "mCorr": 0.84,
+        "spec": 0.95,
+        "mCorrOverSpec": 0.885,
+        "groundOff": -3.2
+      },
+      {
+        "obj": "parkbench",
+        "dist": 33.3,
+        "hpx": 38,
+        "predHpx": 23.6,
+        "cols": 5,
+        "hpxCorr": 25.03444972350701,
+        "hCorrOverPred": 1.062,
+        "m": 1.266,
+        "mCorr": 0.834,
+        "spec": 0.81,
+        "mCorrOverSpec": 1.03,
+        "groundOff": 13
+      },
+      {
+        "obj": "person-st-1",
+        "dist": 32,
+        "hpx": 53,
+        "predHpx": 52,
+        "cols": 8,
+        "hpxCorr": 53,
+        "hCorrOverPred": 1.019,
+        "m": 1.696,
+        "mCorr": 1.696,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.011,
+        "groundOff": -0.2
+      },
+      {
+        "obj": "person-st-2",
+        "dist": 28.4,
+        "hpx": 60,
+        "predHpx": 58,
+        "cols": 11,
+        "hpxCorr": 59.17038142536296,
+        "hCorrOverPred": 1.02,
+        "m": 1.704,
+        "mCorr": 1.68,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.001,
+        "groundOff": 0.8
+      },
+      {
+        "obj": "person-wk-1",
+        "dist": 30,
+        "hpx": 57,
+        "predHpx": 55.2,
+        "cols": 9,
+        "hpxCorr": 56.67066148014305,
+        "hCorrOverPred": 1.026,
+        "m": 1.712,
+        "mCorr": 1.702,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.014,
+        "groundOff": 0.3
+      }
+    ],
+    "az90": [
+      {
+        "obj": "streetlamp-1",
+        "dist": 34.4,
+        "hpx": 135,
+        "predHpx": 125.9,
+        "cols": 7,
+        "hpxCorr": 122.96803646259275,
+        "hCorrOverPred": 0.976,
+        "m": 4.651,
+        "mCorr": 4.237,
+        "spec": 4.21,
+        "mCorrOverSpec": 1.006,
+        "groundOff": 12
+      },
+      {
+        "obj": "camphor-1",
+        "dist": 39.2,
+        "hpx": 207,
+        "predHpx": 210,
+        "cols": 2,
+        "hpxCorr": 199.96100592041387,
+        "hCorrOverPred": 0.952,
+        "m": 8.119,
+        "mCorr": 7.842,
+        "spec": 8,
+        "mCorrOverSpec": 0.98,
+        "groundOff": 7
+      },
+      {
+        "obj": "camphor-2",
+        "dist": 39.1,
+        "hpx": 226,
+        "predHpx": 206.9,
+        "cols": 5,
+        "hpxCorr": 213.4519001731927,
+        "hCorrOverPred": 1.032,
+        "m": 8.853,
+        "mCorr": 8.362,
+        "spec": 8,
+        "mCorrOverSpec": 1.045,
+        "groundOff": 12.5
+      },
+      {
+        "obj": "camphor-3",
+        "dist": 39.2,
+        "hpx": 222,
+        "predHpx": 210,
+        "cols": 18,
+        "hpxCorr": 209.96100592041387,
+        "hCorrOverPred": 1,
+        "m": 8.707,
+        "mCorr": 8.235,
+        "spec": 8,
+        "mCorrOverSpec": 1.029,
+        "groundOff": 12
+      },
+      {
+        "obj": "suv",
+        "dist": 31.1,
+        "hpx": 70,
+        "predHpx": 55,
+        "cols": 11,
+        "hpxCorr": 57.6882732332806,
+        "hCorrOverPred": 1.049,
+        "m": 2.178,
+        "mCorr": 1.795,
+        "spec": 1.73,
+        "mCorrOverSpec": 1.037,
+        "groundOff": 12.3
+      },
+      {
+        "obj": "truck",
+        "dist": 31.5,
+        "hpx": 110,
+        "predHpx": 92.8,
+        "cols": 1,
+        "hpxCorr": 97.6882732332806,
+        "hCorrOverPred": 1.052,
+        "m": 3.468,
+        "mCorr": 3.08,
+        "spec": 2.9,
+        "mCorrOverSpec": 1.062,
+        "groundOff": 12.3
+      },
+      {
+        "obj": "bicycle-free",
+        "dist": 31.2,
+        "hpx": 16,
+        "predHpx": 31.5,
+        "cols": 21,
+        "hpxCorr": 16,
+        "hCorrOverPred": 0.508,
+        "m": 0.5,
+        "mCorr": 0.5,
+        "spec": 0.95,
+        "mCorrOverSpec": 0.526,
+        "groundOff": -19.5
+      },
+      {
+        "obj": "parkbench",
+        "dist": 33.5,
+        "hpx": 42,
+        "predHpx": 23.6,
+        "cols": 5,
+        "hpxCorr": 29.576903670816932,
+        "hCorrOverPred": 1.254,
+        "m": 1.409,
+        "mCorr": 0.993,
+        "spec": 0.81,
+        "mCorrOverSpec": 1.225,
+        "groundOff": 12.4
+      },
+      {
+        "obj": "person-st-1",
+        "dist": 26.4,
+        "hpx": 66,
+        "predHpx": 63,
+        "cols": 4,
+        "hpxCorr": 66,
+        "hCorrOverPred": 1.047,
+        "m": 1.742,
+        "mCorr": 1.742,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.038,
+        "groundOff": -4.6
+      },
+      {
+        "obj": "person-st-2",
+        "dist": 25.7,
+        "hpx": 34,
+        "predHpx": 64,
+        "cols": 25,
+        "hpxCorr": 34,
+        "hCorrOverPred": 0.532,
+        "m": 0.874,
+        "mCorr": 0.874,
+        "spec": 1.678,
+        "mCorrOverSpec": 0.521,
+        "groundOff": -38
+      },
+      {
+        "obj": "person-wk-1",
+        "dist": 25.6,
+        "hpx": 57,
+        "predHpx": 64.4,
+        "cols": 18,
+        "hpxCorr": 57,
+        "hCorrOverPred": 0.885,
+        "m": 1.46,
+        "mCorr": 1.46,
+        "spec": 1.678,
+        "mCorrOverSpec": 0.87,
+        "groundOff": -0.8
+      },
+      {
+        "obj": "person-wk-2",
+        "dist": 26,
+        "hpx": 57,
+        "predHpx": 63.5,
+        "cols": 17,
+        "hpxCorr": 56.29894793978292,
+        "hCorrOverPred": 0.887,
+        "m": 1.481,
+        "mCorr": 1.463,
+        "spec": 1.678,
+        "mCorrOverSpec": 0.872,
+        "groundOff": 0.7
+      }
+    ],
+    "near": [
+      {
+        "obj": "person-st-1",
+        "dist": 17.6,
+        "hpx": 115,
+        "predHpx": 100.9,
+        "cols": 14,
+        "hpxCorr": 102.62820905707918,
+        "hCorrOverPred": 1.017,
+        "m": 2.025,
+        "mCorr": 1.808,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.077,
+        "groundOff": 12.4
+      },
+      {
+        "obj": "person-st-2",
+        "dist": 13.9,
+        "hpx": 65,
+        "predHpx": 126.7,
+        "cols": 8,
+        "hpxCorr": 65,
+        "hCorrOverPred": 0.513,
+        "m": 0.907,
+        "mCorr": 0.907,
+        "spec": 1.678,
+        "mCorrOverSpec": 0.54,
+        "groundOff": -67.5
+      },
+      {
+        "obj": "person-wk-1",
+        "dist": 15.7,
+        "hpx": 118,
+        "predHpx": 114.1,
+        "cols": 14,
+        "hpxCorr": 116.11734406326195,
+        "hCorrOverPred": 1.018,
+        "m": 1.85,
+        "mCorr": 1.821,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.085,
+        "groundOff": 1.9
+      },
+      {
+        "obj": "person-wk-2",
+        "dist": 12.3,
+        "hpx": 154,
+        "predHpx": 142.5,
+        "cols": 19,
+        "hpxCorr": 145.3316192261275,
+        "hCorrOverPred": 1.02,
+        "m": 1.895,
+        "mCorr": 1.788,
+        "spec": 1.678,
+        "mCorrOverSpec": 1.066,
+        "groundOff": 8.7
+      },
+      {
+        "obj": "sedan",
+        "dist": 22.7,
+        "hpx": 76,
+        "predHpx": 65,
+        "cols": 66,
+        "hpxCorr": 63.96273457399275,
+        "hCorrOverPred": 0.984,
+        "m": 1.725,
+        "mCorr": 1.452,
+        "spec": 1.47,
+        "mCorrOverSpec": 0.987,
+        "groundOff": 12
+      },
+      {
+        "obj": "suv",
+        "dist": 19.2,
+        "hpx": 109,
+        "predHpx": 89.2,
+        "cols": 25,
+        "hpxCorr": 96.77493463220162,
+        "hCorrOverPred": 1.085,
+        "m": 2.097,
+        "mCorr": 1.862,
+        "spec": 1.73,
+        "mCorrOverSpec": 1.076,
+        "groundOff": 12.2
+      },
+      {
+        "obj": "shuttle",
+        "dist": 15.6,
+        "hpx": 133,
+        "predHpx": 129.4,
+        "cols": 28,
+        "hpxCorr": 120.42585022838693,
+        "hCorrOverPred": 0.931,
+        "m": 2.083,
+        "mCorr": 1.886,
+        "spec": 2.04,
+        "mCorrOverSpec": 0.924,
+        "groundOff": 12.6
+      },
+      {
+        "obj": "streetlamp-2",
+        "dist": 15.5,
+        "hpx": 211,
+        "predHpx": 285,
+        "cols": 2,
+        "hpxCorr": 211,
+        "hCorrOverPred": 0.74,
+        "m": 3.283,
+        "mCorr": 3.283,
+        "spec": 4.21,
+        "mCorrOverSpec": 0.78,
+        "groundOff": -79.5
+      }
+    ],
+    "facility": [
+      {
+        "obj": "bike_rack",
+        "dist": 20.5,
+        "hpx": 74,
+        "predHpx": 54,
+        "cols": 9,
+        "hpxCorr": 61.33284693931739,
+        "hCorrOverPred": 1.135,
+        "m": 1.515,
+        "mCorr": 1.256,
+        "spec": 1.05,
+        "mCorrOverSpec": 1.196,
+        "groundOff": 12.7
+      },
+      {
+        "obj": "bicycle-docked",
+        "dist": 20.9,
+        "hpx": 65,
+        "predHpx": 47.5,
+        "cols": 14,
+        "hpxCorr": 52.75361856366476,
+        "hCorrOverPred": 1.11,
+        "m": 1.357,
+        "mCorr": 1.101,
+        "spec": 0.95,
+        "mCorrOverSpec": 1.159,
+        "groundOff": 12.2
+      },
+      {
+        "obj": "streetlamp-2",
+        "dist": 14.5,
+        "hpx": 321,
+        "predHpx": 307.1,
+        "cols": 56,
+        "hpxCorr": 308.8517648867953,
+        "hCorrOverPred": 1.006,
+        "m": 4.67,
+        "mCorr": 4.494,
+        "spec": 4.21,
+        "mCorrOverSpec": 1.067,
+        "groundOff": 12.1
+      },
+      {
+        "obj": "parkbench",
+        "dist": 11.1,
+        "hpx": 96,
+        "predHpx": 75.4,
+        "cols": 8,
+        "hpxCorr": 83.21205148138552,
+        "hCorrOverPred": 1.104,
+        "m": 1.067,
+        "mCorr": 0.925,
+        "spec": 0.83,
+        "mCorrOverSpec": 1.115,
+        "groundOff": 12.8
+      }
+    ]
+  },
+  "scaleVerdict": {
+    "personAnchor": {
+      "implied": [
+        1.696,
+        1.68,
+        1.702
+      ],
+      "spec": 1.678,
+      "verdict": "PASS（1.68 锚 ±3% 内）"
+    },
+    "camphor": {
+      "impliedRange": [
+        7.771,
+        8.743
+      ],
+      "slotBand": [
+        7.41,
+        9.32
+      ],
+      "verdict": "PASS（落槽位带）"
+    },
+    "others": [
+      {
+        "obj": "streetlamp-1",
+        "ratio": 0.976
+      },
+      {
+        "obj": "sedan",
+        "ratio": 0.946
+      },
+      {
+        "obj": "suv",
+        "ratio": 1.039
+      },
+      {
+        "obj": "shuttle",
+        "ratio": 0.896
+      },
+      {
+        "obj": "truck",
+        "ratio": 0.933
+      },
+      {
+        "obj": "bicycle-free",
+        "ratio": 0.885
+      }
+    ],
+    "camphorNominalNote": "camphor specH 用名义 8.0（默认槽位高未单读）——比值判读以槽位带 [7.41,9.32] 为准",
+    "grounding": {
+      "trustedRows": 29,
+      "min": -4.6,
+      "max": 13,
+      "rejects": [
+        {
+          "obj": "person-st-2",
+          "off": -67.5,
+          "cols": 8
+        },
+        {
+          "obj": "streetlamp-2",
+          "off": -79.5,
+          "cols": 2
+        },
+        {
+          "obj": "bicycle-free",
+          "off": -19.5,
+          "cols": 21
+        },
+        {
+          "obj": "person-st-2",
+          "off": -38,
+          "cols": 25
+        }
+      ],
+      "rejectNote": "reject = 近帧/侧帧列窗邻接污染的测量伪值（窗与邻对象重叠，非对象缺陷；az90 bicycle-free 出画半截 −19.5 同因）",
+      "verdict": "PASS（底行偏差 ∈ 影裙带 [−5,+14]px——无悬浮/入地；正值 = 影裙向下撑大掩码，人像净读 −4.6~+2.2）"
+    }
+  },
+  "suspicionChecks": {
+    "穿插悬浮接地": "帧对差分掩码逐对象底行 vs 预测接地行：全部对象 ∈ [−4.6, +13]px（正值=影裙）——无悬浮（负值仅 −4.6 以内=亚像素级）/ 无入地；人像净读（影裙未及列）−4.6~+2.2px 与 026.4 ±1px 口径同量级",
+    "console": "三场景批（main/layered/facility）零 error 零 warning（console-*.txt 全 0 字节）"
+  }
+}

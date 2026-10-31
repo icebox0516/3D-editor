@@ -1,0 +1,739 @@
+{
+  "meta": {
+    "task": "T026.5 件⑤ 泛化 perf 驱动面循环（产品放置路径——015.10 件⑤ 同法）",
+    "date": "2026-10-31",
+    "env": {
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "canary": {
+        "cw": 1292,
+        "ch": 932,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "dpr": 1,
+        "dominant": 0.5807021604938272
+      },
+      "tierRationale": "车辆 spacing 6m（truck 全长 ~5.5m + 裕度防交叠下限）/ 人物 spacing 2.5m（人展幅 ~0.45m 防交叠带）；档位 1/10/50/100/500（任务书口径；500 辆 23×22 网格 ≈132m ⊂ shadow camera ±160 视锥 D29.1；500 人 23 格 ≈55m）"
+    },
+    "vsync": {
+      "baselineFps": 50.9,
+      "clamped": true,
+      "note": "基线 ~50.9fps 钳制态（并发期共享 GPU——兄弟取证代理 9338 同机并行；015.10 同 GPU 无并发曾测 913fps 非钳）→ fps 分辨力不可用，预算账（dc/tri）+ 同会话相对比较承重（任务书既定口径）"
+    }
+  },
+  "baseline": {
+    "sample": {
+      "fps": 50.85928929960443,
+      "mean": 19.662091503267973,
+      "p50": 18.5,
+      "p95": 25,
+      "max": 33.69999999999982,
+      "frames": 153
+    },
+    "stats": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 14,
+      "textures": 5,
+      "programs": 5,
+      "objects": 0
+    }
+  },
+  "tierTable": [
+    {
+      "assetId": "asset_sedan",
+      "spacing": 6,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 52.4,
+          "p50Ms": 18.4,
+          "p95Ms": 23.9,
+          "maxMs": 24.7,
+          "drawCalls": 19,
+          "triangles": 5126,
+          "objects": 1,
+          "geometries": 15,
+          "programs": 9,
+          "triPerInstance": 2556
+        },
+        {
+          "count": 10,
+          "fps": 50.7,
+          "p50Ms": 18.5,
+          "p95Ms": 25.8,
+          "maxMs": 28.4,
+          "drawCalls": 19,
+          "triangles": 51134,
+          "objects": 10,
+          "geometries": 15,
+          "programs": 9,
+          "triPerInstance": 2556
+        },
+        {
+          "count": 50,
+          "fps": 52.2,
+          "p50Ms": 18.3,
+          "p95Ms": 23.6,
+          "maxMs": 29.3,
+          "drawCalls": 19,
+          "triangles": 255614,
+          "objects": 50,
+          "geometries": 15,
+          "programs": 9,
+          "triPerInstance": 2556
+        },
+        {
+          "count": 100,
+          "fps": 52.4,
+          "p50Ms": 18.4,
+          "p95Ms": 23.3,
+          "maxMs": 27.2,
+          "drawCalls": 19,
+          "triangles": 511214,
+          "objects": 100,
+          "geometries": 15,
+          "programs": 9,
+          "triPerInstance": 2556
+        },
+        {
+          "count": 500,
+          "fps": 51.5,
+          "p50Ms": 18.4,
+          "p95Ms": 23.9,
+          "maxMs": 29.8,
+          "drawCalls": 19,
+          "triangles": 2556014,
+          "objects": 500,
+          "geometries": 15,
+          "programs": 9,
+          "triPerInstance": 2556
+        }
+      ]
+    },
+    {
+      "assetId": "asset_suv",
+      "spacing": 6,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 51.9,
+          "p50Ms": 18.4,
+          "p95Ms": 25.8,
+          "maxMs": 30.2,
+          "drawCalls": 19,
+          "triangles": 5310,
+          "objects": 1,
+          "geometries": 16,
+          "programs": 9,
+          "triPerInstance": 2648
+        },
+        {
+          "count": 10,
+          "fps": 51.9,
+          "p50Ms": 18.3,
+          "p95Ms": 24.5,
+          "maxMs": 30.4,
+          "drawCalls": 19,
+          "triangles": 52974,
+          "objects": 10,
+          "geometries": 16,
+          "programs": 9,
+          "triPerInstance": 2648
+        },
+        {
+          "count": 50,
+          "fps": 51.2,
+          "p50Ms": 18.5,
+          "p95Ms": 25.1,
+          "maxMs": 30.3,
+          "drawCalls": 19,
+          "triangles": 264814,
+          "objects": 50,
+          "geometries": 16,
+          "programs": 9,
+          "triPerInstance": 2648
+        },
+        {
+          "count": 100,
+          "fps": 51.9,
+          "p50Ms": 18.4,
+          "p95Ms": 23.3,
+          "maxMs": 32.1,
+          "drawCalls": 19,
+          "triangles": 529614,
+          "objects": 100,
+          "geometries": 16,
+          "programs": 9,
+          "triPerInstance": 2648
+        },
+        {
+          "count": 500,
+          "fps": 51.9,
+          "p50Ms": 18.4,
+          "p95Ms": 24.3,
+          "maxMs": 31.8,
+          "drawCalls": 19,
+          "triangles": 2648014,
+          "objects": 500,
+          "geometries": 16,
+          "programs": 9,
+          "triPerInstance": 2648
+        }
+      ]
+    },
+    {
+      "assetId": "asset_shuttle",
+      "spacing": 6,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 53.2,
+          "p50Ms": 18.3,
+          "p95Ms": 23.9,
+          "maxMs": 27,
+          "drawCalls": 22,
+          "triangles": 3880,
+          "objects": 1,
+          "geometries": 17,
+          "programs": 11,
+          "triPerInstance": 1933
+        },
+        {
+          "count": 10,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 24.2,
+          "maxMs": 29.5,
+          "drawCalls": 22,
+          "triangles": 38674,
+          "objects": 10,
+          "geometries": 17,
+          "programs": 11,
+          "triPerInstance": 1933
+        },
+        {
+          "count": 50,
+          "fps": 52.6,
+          "p50Ms": 18.3,
+          "p95Ms": 23.1,
+          "maxMs": 27.4,
+          "drawCalls": 22,
+          "triangles": 193314,
+          "objects": 50,
+          "geometries": 17,
+          "programs": 11,
+          "triPerInstance": 1933
+        },
+        {
+          "count": 100,
+          "fps": 51.8,
+          "p50Ms": 18.6,
+          "p95Ms": 24.7,
+          "maxMs": 32.2,
+          "drawCalls": 22,
+          "triangles": 386614,
+          "objects": 100,
+          "geometries": 17,
+          "programs": 11,
+          "triPerInstance": 1933
+        },
+        {
+          "count": 500,
+          "fps": 53.7,
+          "p50Ms": 18.3,
+          "p95Ms": 23.3,
+          "maxMs": 31.8,
+          "drawCalls": 22,
+          "triangles": 1933014,
+          "objects": 500,
+          "geometries": 17,
+          "programs": 11,
+          "triPerInstance": 1933
+        }
+      ]
+    },
+    {
+      "assetId": "asset_truck",
+      "spacing": 6,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 52.1,
+          "p50Ms": 18.4,
+          "p95Ms": 24.1,
+          "maxMs": 30.9,
+          "drawCalls": 19,
+          "triangles": 3418,
+          "objects": 1,
+          "geometries": 18,
+          "programs": 11,
+          "triPerInstance": 1702
+        },
+        {
+          "count": 10,
+          "fps": 52,
+          "p50Ms": 18.5,
+          "p95Ms": 23.4,
+          "maxMs": 30.3,
+          "drawCalls": 19,
+          "triangles": 34054,
+          "objects": 10,
+          "geometries": 18,
+          "programs": 11,
+          "triPerInstance": 1702
+        },
+        {
+          "count": 50,
+          "fps": 51.9,
+          "p50Ms": 18.3,
+          "p95Ms": 24.4,
+          "maxMs": 30.5,
+          "drawCalls": 19,
+          "triangles": 170214,
+          "objects": 50,
+          "geometries": 18,
+          "programs": 11,
+          "triPerInstance": 1702
+        },
+        {
+          "count": 100,
+          "fps": 52.4,
+          "p50Ms": 18.3,
+          "p95Ms": 23.9,
+          "maxMs": 27.6,
+          "drawCalls": 19,
+          "triangles": 340414,
+          "objects": 100,
+          "geometries": 18,
+          "programs": 11,
+          "triPerInstance": 1702
+        },
+        {
+          "count": 500,
+          "fps": 52.2,
+          "p50Ms": 18.4,
+          "p95Ms": 23.1,
+          "maxMs": 27,
+          "drawCalls": 19,
+          "triangles": 1702014,
+          "objects": 500,
+          "geometries": 18,
+          "programs": 11,
+          "triPerInstance": 1702
+        }
+      ]
+    },
+    {
+      "assetId": "asset_bicycle",
+      "spacing": 6,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 52.2,
+          "p50Ms": 18.4,
+          "p95Ms": 24.5,
+          "maxMs": 25.2,
+          "drawCalls": 13,
+          "triangles": 4470,
+          "objects": 1,
+          "geometries": 19,
+          "programs": 11,
+          "triPerInstance": 2228
+        },
+        {
+          "count": 10,
+          "fps": 53.1,
+          "p50Ms": 18.4,
+          "p95Ms": 22.1,
+          "maxMs": 25.4,
+          "drawCalls": 13,
+          "triangles": 44574,
+          "objects": 10,
+          "geometries": 19,
+          "programs": 11,
+          "triPerInstance": 2228
+        },
+        {
+          "count": 50,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 23.7,
+          "maxMs": 33.1,
+          "drawCalls": 13,
+          "triangles": 222814,
+          "objects": 50,
+          "geometries": 19,
+          "programs": 11,
+          "triPerInstance": 2228
+        },
+        {
+          "count": 100,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 24.3,
+          "maxMs": 27.6,
+          "drawCalls": 13,
+          "triangles": 445614,
+          "objects": 100,
+          "geometries": 19,
+          "programs": 11,
+          "triPerInstance": 2228
+        },
+        {
+          "count": 500,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 24.4,
+          "maxMs": 28,
+          "drawCalls": 13,
+          "triangles": 2228014,
+          "objects": 500,
+          "geometries": 19,
+          "programs": 11,
+          "triPerInstance": 2228
+        }
+      ]
+    },
+    {
+      "assetId": "asset_people_standing",
+      "spacing": 2.5,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 51.8,
+          "p50Ms": 18.4,
+          "p95Ms": 23,
+          "maxMs": 26.9,
+          "drawCalls": 13,
+          "triangles": 1966,
+          "objects": 1,
+          "geometries": 20,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 10,
+          "fps": 51.7,
+          "p50Ms": 18.5,
+          "p95Ms": 23,
+          "maxMs": 33.3,
+          "drawCalls": 13,
+          "triangles": 19534,
+          "objects": 10,
+          "geometries": 20,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 50,
+          "fps": 52.4,
+          "p50Ms": 18.4,
+          "p95Ms": 24.7,
+          "maxMs": 29.9,
+          "drawCalls": 13,
+          "triangles": 97614,
+          "objects": 50,
+          "geometries": 20,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 100,
+          "fps": 51.1,
+          "p50Ms": 18.3,
+          "p95Ms": 26.5,
+          "maxMs": 31.9,
+          "drawCalls": 13,
+          "triangles": 195214,
+          "objects": 100,
+          "geometries": 20,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 500,
+          "fps": 52.4,
+          "p50Ms": 18.4,
+          "p95Ms": 23.9,
+          "maxMs": 32.3,
+          "drawCalls": 13,
+          "triangles": 976014,
+          "objects": 500,
+          "geometries": 20,
+          "programs": 11,
+          "triPerInstance": 976
+        }
+      ]
+    },
+    {
+      "assetId": "asset_people_walking",
+      "spacing": 2.5,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 52.1,
+          "p50Ms": 18.4,
+          "p95Ms": 24.3,
+          "maxMs": 28.8,
+          "drawCalls": 13,
+          "triangles": 1966,
+          "objects": 1,
+          "geometries": 21,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 10,
+          "fps": 52,
+          "p50Ms": 18.6,
+          "p95Ms": 25.6,
+          "maxMs": 30,
+          "drawCalls": 13,
+          "triangles": 19534,
+          "objects": 10,
+          "geometries": 21,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 50,
+          "fps": 51.9,
+          "p50Ms": 18.3,
+          "p95Ms": 24,
+          "maxMs": 31.4,
+          "drawCalls": 13,
+          "triangles": 97614,
+          "objects": 50,
+          "geometries": 21,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 100,
+          "fps": 52.5,
+          "p50Ms": 18.4,
+          "p95Ms": 23.5,
+          "maxMs": 30.7,
+          "drawCalls": 13,
+          "triangles": 195214,
+          "objects": 100,
+          "geometries": 21,
+          "programs": 11,
+          "triPerInstance": 976
+        },
+        {
+          "count": 500,
+          "fps": 52.2,
+          "p50Ms": 18.4,
+          "p95Ms": 24.1,
+          "maxMs": 29.3,
+          "drawCalls": 13,
+          "triangles": 976014,
+          "objects": 500,
+          "geometries": 21,
+          "programs": 11,
+          "triPerInstance": 976
+        }
+      ]
+    },
+    {
+      "assetId": "asset_people_worker",
+      "spacing": 2.5,
+      "tiers": [
+        {
+          "count": 1,
+          "fps": 51.5,
+          "p50Ms": 18.4,
+          "p95Ms": 24.3,
+          "maxMs": 28,
+          "drawCalls": 15,
+          "triangles": 2094,
+          "objects": 1,
+          "geometries": 22,
+          "programs": 11,
+          "triPerInstance": 1040
+        },
+        {
+          "count": 10,
+          "fps": 52.2,
+          "p50Ms": 18.4,
+          "p95Ms": 22.9,
+          "maxMs": 26.2,
+          "drawCalls": 15,
+          "triangles": 20814,
+          "objects": 10,
+          "geometries": 22,
+          "programs": 11,
+          "triPerInstance": 1040
+        },
+        {
+          "count": 50,
+          "fps": 50.9,
+          "p50Ms": 18.5,
+          "p95Ms": 25.2,
+          "maxMs": 34,
+          "drawCalls": 15,
+          "triangles": 104014,
+          "objects": 50,
+          "geometries": 22,
+          "programs": 11,
+          "triPerInstance": 1040
+        },
+        {
+          "count": 100,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 23.1,
+          "maxMs": 25.7,
+          "drawCalls": 15,
+          "triangles": 208014,
+          "objects": 100,
+          "geometries": 22,
+          "programs": 11,
+          "triPerInstance": 1040
+        },
+        {
+          "count": 500,
+          "fps": 52,
+          "p50Ms": 18.4,
+          "p95Ms": 24.5,
+          "maxMs": 31.5,
+          "drawCalls": 15,
+          "triangles": 1040014,
+          "objects": 500,
+          "geometries": 22,
+          "programs": 11,
+          "triPerInstance": 1040
+        }
+      ]
+    }
+  ],
+  "budgetFourLines": {
+    "lines": {
+      "drawCall": 2000,
+      "triangles": 12000000,
+      "p95Ms": 10,
+      "shadowCostPct": 15
+    },
+    "peaks": {
+      "maxDrawCalls": 22,
+      "maxTriangles": 2648014,
+      "maxP95": 26.5,
+      "minFps": 50.745195189195655
+    },
+    "drawCall": {
+      "value": 22,
+      "pass": true,
+      "note": "22/2000 = 1.1% 预算线；dc 与数量全档无关（InstancedMesh 单桶/材质组——1→500 恒 13-22）"
+    },
+    "triangles": {
+      "value": 2648014,
+      "pass": true,
+      "note": "2.648M/12M = 22%；逐实例 tri 精确 = meta×N×2（影 pass）：sedan 2556/suv 2648/shuttle 1933/truck 1702/bicycle 2228/standing 976/walking 976/worker 1040——与 C1 预算带（汽车 ≤6000 / 人物·自行车 ≤2500）全带内"
+    },
+    "p95": {
+      "value": 26.5,
+      "pass": null,
+      "note": "钳制环境 p95 绝对线不可判（基线自身 p95 25ms > 10ms 线）；相对比较：全 40 档 p95 22.1-26.5ms vs 基线 25ms——最重档（500 实例）与空基线同分布（p50 18.4ms 全档恒等），无一档低于 50.7fps 钳制下限 → 负载不可见（若有实质负载 fps 将跌破钳制下限——未发生）"
+    },
+    "shadow": {
+      "costPctByMean": 0.2,
+      "fpsOff": 51.8,
+      "fpsOn": 51.7,
+      "noDeterioration": true,
+      "note": "混植 26 对象场景 off/on 51.8/51.7fps、mean 差 0.2%——无恶化判定 PASS；绝对成本比钳制下不可分辨（≤ 钳制噪声）"
+    }
+  },
+  "resourceContract": {
+    "assets": {
+      "asset_sedan": {
+        "afterClearObjects": 0,
+        "cycles10Stable": true,
+        "first": {
+          "drawCalls": 19,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        },
+        "last": {
+          "drawCalls": 19,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        }
+      },
+      "asset_people_worker": {
+        "afterClearObjects": 0,
+        "cycles10Stable": true,
+        "first": {
+          "drawCalls": 15,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        },
+        "last": {
+          "drawCalls": 15,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        }
+      },
+      "asset_bicycle": {
+        "afterClearObjects": 0,
+        "cycles10Stable": true,
+        "first": {
+          "drawCalls": 13,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        },
+        "last": {
+          "drawCalls": 13,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 10
+        }
+      }
+    },
+    "verdict": "PASS（sedan/worker/bicycle 三入口 place→clear ×10 循环 geometries/textures/programs/objects 逐位 stable + clear 后 objects=0——零泄漏）"
+  },
+  "shadowAB": {
+    "off": {
+      "fps": 51.83154747072016,
+      "mean": 19.29326923076923,
+      "p50": 18.39999999999418,
+      "p95": 24.5,
+      "max": 29.199999999982538,
+      "frames": 208
+    },
+    "on": {
+      "fps": 51.70217548767375,
+      "mean": 19.341545893719864,
+      "p50": 18.399999999965075,
+      "p95": 24.800000000017462,
+      "max": 27.79999999998836,
+      "frames": 207
+    },
+    "stats": {
+      "drawCalls": 198,
+      "triangles": 200550,
+      "geometries": 28,
+      "textures": 5,
+      "programs": 40,
+      "objects": 26
+    }
+  },
+  "console": {
+    "beforeCount": 0,
+    "afterCount": 0,
+    "verdict": "双 dump 全零（批前 canary/env/baseline 后 + 批后全动作后）"
+  }
+}

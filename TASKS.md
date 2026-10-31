@@ -4,17 +4,15 @@
 
 ## Current
 
-- [ ] T026 人物与车辆（**in-progress——026.1 done 2026-10-29 车辆域首例 + 026.2 done 2026-10-30 人物域首例 + 026.3 done 2026-10-30 车辆批二契约转正 + 026.4 自行车 done 2026-10-31 纯消费新成员首例**：vehicle + people 双剖面齐备 + VehicleShapeProfile 契约定稿〔27 字段四消费者〕+ vehicleFamilyHarness 族级基建〔D49 #2〕；下一环 = 026.5 族门）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
-  - [x] T026.1 轿车（done 2026-10-29：中型三厢 B 级带 + 车身契约草案 VehicleShapeProfile 27 字段〔批二转正候选〕+ 六卡车身色〔size:1 闸门第三消费者 D50〕+ vehicle 剖面首例创建；三门槛 464 文件 8749 全绿）→ [tasks/026.1-sedan.md](tasks/026.1-sedan.md)
-  - [x] T026.2 行人/工作人员（done 2026-10-30：人物域首例·单会话全链〔D47〕——people 剖面首例创建 + 双轴变体首证〔姿态/身份多 id ∥ 服装色 preset——size:1 闸门第四消费者〕+ PeopleShapeProfile 契约草案 32 字段〔T003/026.4/T005 转正候选〕+ people family 首例值〔character 大类零扩〕+ 人 = 园区尺度锚〔尺度横照承重〕+ 面部留白人像边界记档；三门槛 465 文件 8774 全绿）→ [tasks/026.2-pedestrian.md](tasks/026.2-pedestrian.md)
-  - [x] T026.3 车辆批二（done 2026-10-30：SUV/接驳车/货车·单会话全链 + 恢复轮——**VehicleShapeProfile 27 字段契约转正定稿**〔27/27 家族共性零结构改动，D37 六步第 6 步收口〕+ vehicleFamilyHarness 第二/三/四消费者〔D49 #2 前置门解除〕+ vehicleLoft 共享工具 sedan 迁移 + size:1 闸门第五/六/七消费者〔D50〕+ S-1 透窗座椅遮挡「裁定→修复→复证」闭环 + 27 帧取证/冒烟全绿；三门槛 469 文件 8805 全绿）→ [tasks/026.3-vehicle-batch2.md](tasks/026.3-vehicle-batch2.md)
-  - [x] T026.4 自行车（done 2026-10-31：**契约定稿后首个纯消费新成员·单会话全链〔D47〕+ S-2 修复恢复轮**——零契约层〔不建 BicycleShapeProfile〕+ bicycle family 首例值〔vehicle 大类零扩〕+ 六卡车架色〔size:1 闸门第八消费者 D50〕+ **S-2 环面胎修复闭环**〔实心胎柱→开管环面，轮内圈辐镂空可见——空腔 bg 0%→74.7%/91.3% + 辐条 10 角带节距 36.4° 结构判据 + VLM 双帧终审〕+ bike_rack 尺寸兼容联动承重〔零穿插 + 裕度目检〕+ harness 族界首例〔⑧ 契约面显式跳过鸭子类型 8/9〕+ 几何 API 反查调研新方法；2228 tri；三门槛 470 文件 8814 全绿）→ [tasks/026.4-bicycle.md](tasks/026.4-bicycle.md)
 - [ ] T025 园区设施扩充（**❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
   - [x] T025.3 批 C 设备 P1 三件（done 2026-09-29：三件交付〔cctv 768 / ev_charger 616 / manhole 1224 tri，零新配方〕+ family 裁定收口〔井盖 road-facility；摄像头/充电桩 family 缺席归 T028〕+ Spec 终审三路硬数值重拉逐字一致 + manhole 总高语义修正 + 冒烟/取证/README；四门槛 285 文件/4507 测全绿）→ [tasks/025.3-device-p1.md](tasks/025.3-device-p1.md)
 
 ## Done（近）
+
+- [x] T026 人物与车辆（**epic 收官 2026-10-31〔立项 2026-10-01〕**：026.1 轿车〔车辆域首例：vehicle 剖面 + D50 + automobile family + 六卡车身色〕+ 026.2 行人/工作人员〔人物域首例：people 剖面 + 双轴变体首证 + PeopleShapeProfile 契约草案 32 字段 + people family〕+ 026.3 车辆批二〔**VehicleShapeProfile 27 字段契约转正定稿** + vehicleFamilyHarness〔D49 #2〕+ vehicleLoft 共享工具 + SUV/接驳车/货车〕+ 026.4 自行车〔契约定稿后首个纯消费新成员：零契约层 + bicycle family + S-2 环面胎修复闭环 + bike_rack 联动承重〕+ **026.5 族门〔done 2026-10-31 七件套全 PASS——预算全表 40/40 + 尺度谱单调连续 + 拼图双问亲判成立 + 色卡链横向三同则定量承证 + 人车树设施混植五倍尺度谱无漂出 + perf 预算账 dc 1.1%/tri 22% + 承接 A–C 全量裁定〔维持 ×11 + 确认 ×2 + 上收 ×1 + 暂缓 ×1——零修复零阻塞〕〕**；测试基线 470 文件 8814 全绿；增补轮候选 D33.7 用户排期〔电动自行车 ∥ 骑行者组合〕〕）→ [tasks/026-people-vehicles.md](tasks/026-people-vehicles.md)
+  - （026.1–026.5 子任务明细见 epic 文件勾选表）
 - [x] T015 地被/草本族生产任务集合（**epic 收官 2026-10-29〔立项 2026-10-01〕**：015.1 鸢尾〔族首例：草本株型首证 + tree+herb 列第三次同型加列 + 花卡跨域承接首证〕+ 015.1h herbFamilyHarness〔D49 #2〕+ 015.2 萱草〔HerbShapeProfile 契约转正定稿 D37.2——第三例起轻轨 D46〕+ 015.3 麦冬〔轻轨首例消费者 + 果>花视效反转首例·herb 果卡线开线〕+ 015.4 玉簪〔白花身份轴 herb 首例 + 014.10R herb 首个强制消费〕+ 015.5 葱兰〔石蒜科新科 + 单葶单花新端〕+ 015.6 八宝景天〔景天科新科 + 茎生体首例 + 冷粉轴 + scapeClosesAtAlt 例外行〕+ 015.7 芒草〔禾本科新科 + 穗轴语言首例 + 银白穗轴 + 体量/密度/摆幅/透射四新高〕+ 015.8 金鸡菊〔菊科新科 + 头状双域卡首例 + 黄花轴首人口 + 叶形谱空档填补〕+ 015.9 波斯菊〔菊科同科第二成员 + 头状双域卡第二消费者 + 二回羽裂叶裂叶首例 + 粉白 population 轴〕+ **015.10 族门〔done 2026-10-29 七件套全 PASS + 族特有两项承证 + probes/herb/ 常驻件（D46 四件套补齐）+ 承接清单 A–D 全量裁定〔闭合×6/维持×10/上收×2/双带×1〕——零阻塞遗留，[1308]×2 恢复〕**；测试基线 463 文件 8734 全绿；增补轮入口 = D33.7 用户排期〔条件行：二月兰补园艺文献 ∥ 结缕草/高羊茅最低优先 ∥ 草坪归表面配方线〕）→ [tasks/015-groundcover-herbs.md](tasks/015-groundcover-herbs.md)
   - （015.1–015.10 子任务明细见 epic 文件勾选表）
 

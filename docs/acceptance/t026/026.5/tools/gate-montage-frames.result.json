@@ -1,0 +1,93 @@
+{
+  "frames": [
+    {
+      "id": "asset_bicycle",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_sedan",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5126,
+        "geometries": 16,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_suv",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 5310,
+        "geometries": 17,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_shuttle",
+      "stats": {
+        "drawCalls": 22,
+        "triangles": 3880,
+        "geometries": 18,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_truck",
+      "stats": {
+        "drawCalls": 19,
+        "triangles": 3418,
+        "geometries": 19,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_standing",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_walking",
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 1966,
+        "geometries": 21,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    },
+    {
+      "id": "asset_people_worker",
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 2094,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 11,
+        "objects": 1
+      }
+    }
+  ],
+  "consoleLog": []
+}

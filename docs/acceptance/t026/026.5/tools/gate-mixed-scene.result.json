@@ -1,0 +1,52 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "iw": 1920,
+    "ih": 1080
+  },
+  "placed": true,
+  "statsByFrame": {
+    "near-az35": {
+      "drawCalls": 186,
+      "triangles": 200934,
+      "geometries": 27,
+      "textures": 5,
+      "programs": 22,
+      "objects": 26
+    },
+    "near-az90": {
+      "drawCalls": 186,
+      "triangles": 200934,
+      "geometries": 27,
+      "textures": 5,
+      "programs": 22,
+      "objects": 26
+    },
+    "far-az35": {
+      "drawCalls": 198,
+      "triangles": 200550,
+      "geometries": 27,
+      "textures": 5,
+      "programs": 22,
+      "objects": 26
+    },
+    "far-az90": {
+      "drawCalls": 186,
+      "triangles": 200166,
+      "geometries": 27,
+      "textures": 5,
+      "programs": 22,
+      "objects": 26
+    },
+    "hero-az35": {
+      "drawCalls": 186,
+      "triangles": 200166,
+      "geometries": 27,
+      "textures": 5,
+      "programs": 22,
+      "objects": 26
+    }
+  },
+  "consoleCount": 0
+}

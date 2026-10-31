@@ -1,0 +1,18 @@
+{
+  "injected": {
+    "objects": 8
+  },
+  "menuResult": {
+    "ok": true
+  },
+  "stats": {
+    "drawCalls": 93,
+    "triangles": 215550,
+    "geometries": 21,
+    "textures": 5,
+    "programs": 22,
+    "objects": 0
+  },
+  "cleanup": "template-removed",
+  "consoleNoise": []
+}

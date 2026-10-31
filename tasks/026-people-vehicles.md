@@ -1,6 +1,6 @@
 # T026 人物与车辆生产任务集合（行人/工作人员 + 园区车辆）
 
-> 状态：**in-progress（026.1 done 2026-10-29 + 026.2 done 2026-10-30 + 026.3 done 2026-10-30 + 026.4 done 2026-10-31——车辆域首例 + 人物域首例 + 车辆批二契约转正 + 自行车纯消费新成员首例；下一环 = 026.5 族门）** ｜ 前置：T024 色卡 ✅（车辆复用 preset 车身色——立项必答 2 的消费基座）/ T021 表示链 ✅ ｜ 候选面：行人/工作人员（少量高复用姿态变体）+ 轿车/SUV/接驳车/货车/自行车（少量高复用外形变体）——本域无植物志式池，**逐资产立项过 Research Gate + Family 判定（TASKS 占位行原注，D37）** ｜ Workflow：**已裁定——车辆域 = `vehicle` 剖面〔026.1 首例 2026-10-29 创建〕+ 人物域 = `people` 剖面〔026.2 首例 2026-10-30 创建：契约层需求〔人体比例/分件/姿态参数位〕+ 姿态变体轴 + 尺度横照承重——simple-asset 分裂信号，真实消费者触发 D43〕** ｜ 裁定真相源：D26 / D30+D43 / D44 / D50。
+> 状态：**done（epic 收官 2026-10-31——026.1 轿车 done 2026-10-29 + 026.2 行人/工作人员 done 2026-10-30 + 026.3 车辆批二 done 2026-10-30 + 026.4 自行车 done 2026-10-31 + 026.5 族门 done 2026-10-31〔七件套全 PASS + 承接 A–C 全量裁定〕；测试基线 470 文件 8814 全绿；增补轮候选 = D33.7 用户排期〔电动自行车 bicycle 第二消费者 ∥ 骑行者组合 PeopleShapeProfile 姿态位〕）** ｜ 前置：T024 色卡 ✅（车辆复用 preset 车身色——立项必答 2 的消费基座）/ T021 表示链 ✅ ｜ 候选面：行人/工作人员（少量高复用姿态变体）+ 轿车/SUV/接驳车/货车/自行车（少量高复用外形变体）——本域无植物志式池，**逐资产立项过 Research Gate + Family 判定（TASKS 占位行原注，D37）** ｜ Workflow：**已裁定——车辆域 = `vehicle` 剖面〔026.1 首例 2026-10-29 创建〕+ 人物域 = `people` 剖面〔026.2 首例 2026-10-30 创建：契约层需求〔人体比例/分件/姿态参数位〕+ 姿态变体轴 + 尺度横照承重——simple-asset 分裂信号，真实消费者触发 D43〕** ｜ 裁定真相源：D26 / D30+D43 / D44 / D50。
 >
 > 本文件口径（D24/D36 瘦身）：只维护族级规则、成员清单、勾选表与族门口径。
 
@@ -26,7 +26,7 @@
 | 2 | 行人/工作人员（双身份姿态变体组） | 026.2 | `asset_people_standing` / `asset_people_walking` / `asset_people_worker`（+ `people/peopleShapeProfile` 契约草案） | `docs/research/pedestrian-reference.md` @1.0 | **done 2026-10-30（人物域首例：people Workflow 首例消费者〔新剖面由本任务触发创建〕+ 双轴变体首证〔姿态/身份 = 多 id ∥ 服装色 = preset 卡——size:1 闸门第四消费者 D50〕+ PeopleShapeProfile 契约草案 32 字段 + taxonomy people family 首例值〔character 大类零扩〕+ 人 = 园区尺度锚；三门槛 465 文件 8774 全绿）** → [026.2-pedestrian.md](026.2-pedestrian.md) |
 | 3 | 车辆批二（SUV/接驳车/货车） | 026.3 | `asset_suv` / `asset_shuttle` / `asset_truck`（+ `vehicle/vehicleLoft` 共享工具 + `tests/support/procedural-vehicle/vehicleFamilyHarness.ts` Phase H） | `docs/research/vehicle-batch2-reference.md` @1.0 | **done 2026-10-30（车辆批二：**VehicleShapeProfile 27 字段契约转正定稿**〔D37 六步第 6 步——27/27 家族共性、零结构改动零增档、谱位注释记档〕+ vehicleFamilyHarness 第二/三/四消费者〔D49 #2 前置门解除〕+ size:1 闸门第五/六/七消费者〔D50〕+ S-1 透窗座椅遮挡缺陷「裁定→修复→复证」闭环；三门槛 469 文件 8805 全绿）** → [026.3-vehicle-batch2.md](026.3-vehicle-batch2.md) |
 | 4 | 自行车 | [026.4](026.4-bicycle.md) | `asset_bicycle` | `docs/research/bicycle-reference.md` @1.0 | **done 2026-10-31（契约定稿后首个纯消费新成员·单会话全链〔D47〕+ S-2 修复恢复轮：零契约层〔不建 BicycleShapeProfile〕+ bicycle family 首例值〔vehicle 大类零扩〕+ 六卡车架色〔size:1 闸门第八消费者 D50〕+ **S-2 环面胎修复闭环**〔辐条轮读向兑现——空腔 bg 0%→74.7%/91.3% + 10 角带节距 36.4° 结构判据 + VLM 双帧终审〕+ bike_rack 尺寸兼容联动承重 + harness 族界首例〔鸭子类型 8/9，⑧ 显式跳过记档〕+ 几何 API 反查调研新方法；2228 tri；三门槛 470 文件 8814 全绿）** → [026.4-bicycle.md](026.4-bicycle.md) |
-| — | 族门 | 026.5（随成员顺延） | — | — | 占位 |
+| — | 族门 | [026.5](026.5-acceptance.md) | —（验收门，非资产生产） | —（spine §5 七件套 + family-specific 两项） | **done 2026-10-31（七件套全 PASS：预算全表 40/40 + meta/同构/非空/单档四断言 + 尺度谱单调连续 ±3.1% + 拼图双问主代理亲判成立 + 色卡链横向〔车变轮不变/车变厢不变/工装恒反光条三同则定量承证〕+ 人车树设施混植五倍尺度谱无漂出 + perf 预算账 dc 1.1%/tri 22% 逐位对账 + 承接 A–C 全量裁定〔维持 ×11 + 确认 ×2 + 上收 ×1 + 暂缓 ×1——零修复零阻塞〕；三门槛 src/tests 零改动 + layers 1031 + typecheck 零错 + check:tasks 通过）→ [026.5-acceptance.md](026.5-acceptance.md) |
 
 - 后续成员任务书于各自动工会话立项（D16 会话粒度），本表为选型排布记档。
 
@@ -50,4 +50,5 @@
 - 026.2 行人/工作人员 done 2026-10-30（人物域首例——详见 [026.2-pedestrian.md](026.2-pedestrian.md) 完成记录；凌晨定时任务「继续当前任务进度」触发单会话全链 D47）。
 - 026.3 车辆批二 done 2026-10-30（**VehicleShapeProfile 27 字段契约转正定稿**〔D37 六步第 6 步收口〕+ vehicleFamilyHarness 第二/三/四消费者——详见 [026.3-vehicle-batch2.md](026.3-vehicle-batch2.md) 完成记录；单会话全链 D47 + 「重验+补缺」恢复轮）。
 - 026.4 自行车 done 2026-10-31（契约定稿后首个纯消费新成员——零契约层 + bicycle family 首例 + S-2 环面胎修复闭环 + bike_rack 联动承重 + harness 族界首例——详见 [026.4-bicycle.md](026.4-bicycle.md) 完成记录；单会话全链 D47 + 「重验+补缺」恢复轮）。
-- （立项 2026-10-01——用户指令五 epic 批量立项）
+- 026.5 族门 done 2026-10-31（七件套全 PASS + 承接 A–C 全量裁定——详见 [026.5-acceptance.md](026.5-acceptance.md) 完成记录；**T026 epic 收官**——双取证代理并行 + 判读双问主代理亲判）。
+- （立项 2026-10-01——用户指令五 epic 批量立项；epic 收官 2026-10-31）

@@ -1,0 +1,12 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932
+  },
+  "menuResult": {
+    "ok": true,
+    "step": "clicked"
+  },
+  "cleanup": "template-removed",
+  "consoleCount": 0
+}

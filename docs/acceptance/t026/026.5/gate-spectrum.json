@@ -1,0 +1,508 @@
+{
+  "method": {
+    "camera": "az90/el0/25m 固定（不按 Home）+ freezeTime(25)；主 canvas 窗 diff（|Δ|>18，行/列占用≥3px 稳定簇）",
+    "canvasRect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "focalPx": 999.34,
+    "ppm": 39.974,
+    "groundRow": 674,
+    "groundSelfCheck": {
+      "perEntry": [
+        675,
+        674,
+        675,
+        675,
+        675,
+        673,
+        678,
+        674
+      ],
+      "mean": 674.88,
+      "spread": 5,
+      "used": 674
+    },
+    "groundRowNote": "接地行 674 = 车体中线距离投影接触行（026.4 投影模型理论 674.8 已发布口径；本批 8 入口最小二乘复推 mean 见 groundSelfCheck）；近侧轮组因 track 视差下探至 ~677、地面影子沿 X 外扩于接触带下方——darkSilhouetteBottomRow/diffBottomRow 透明记录，均非高度面",
+    "spanNote": "X 展幅取行窗 [top,660]（排除地面透视选择足迹框〔远边 ~row 662 起〕与接触带下方地面影子）；az90 侧视下车辆 X 展幅 = 车长轴可对账 specSpan；people X 展幅 = 肩宽带（walking specSpan 0.97 为 Z 步幅口径，az90 不可比）；白漆卡（sedan/suv/shuttle/truck 默认卡）车体与天色近同色（O-4 家族观察组同源现象），边缘行为记录实测值并以 件① 几何 bbox 为权威对账"
+  },
+  "measures": [
+    {
+      "entry": "asset_bicycle",
+      "topRow": 637,
+      "groundRowUsed": 674,
+      "diffBottomRow": 676,
+      "darkSilhouetteBottomRow": 673,
+      "colBand": [
+        912,
+        989
+      ],
+      "colRunsAll": [
+        [
+          912,
+          989
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 38,
+      "measuredHeightM": 0.951,
+      "pixelSpanX": 72,
+      "measuredSpanXM": 1.801,
+      "specHeightM": 0.95,
+      "geoBboxHeightM": 0.947,
+      "specSpanM": 1.79,
+      "devPctVsGeo": 0.4
+    },
+    {
+      "entry": "asset_sedan",
+      "topRow": 615,
+      "groundRowUsed": 674,
+      "diffBottomRow": 680,
+      "darkSilhouetteBottomRow": 679,
+      "colBand": [
+        829,
+        1055
+      ],
+      "colRunsAll": [
+        [
+          829,
+          1055
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 60,
+      "measuredHeightM": 1.501,
+      "pixelSpanX": 203,
+      "measuredSpanXM": 5.078,
+      "specHeightM": 1.47,
+      "geoBboxHeightM": 1.47,
+      "specSpanM": 4.96,
+      "devPctVsGeo": 2.1
+    },
+    {
+      "entry": "asset_people_walking",
+      "topRow": 615,
+      "groundRowUsed": 674,
+      "diffBottomRow": 677,
+      "darkSilhouetteBottomRow": 676,
+      "colBand": [
+        946,
+        961
+      ],
+      "colRunsAll": [
+        [
+          918,
+          926
+        ],
+        [
+          928,
+          936
+        ],
+        [
+          939,
+          944
+        ],
+        [
+          946,
+          961
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 60,
+      "measuredHeightM": 1.501,
+      "pixelSpanX": 16,
+      "measuredSpanXM": 0.4,
+      "specHeightM": 1.49,
+      "geoBboxHeightM": 1.494,
+      "specSpanM": 0.97,
+      "devPctVsGeo": 0.5
+    },
+    {
+      "entry": "asset_people_standing",
+      "topRow": 608,
+      "groundRowUsed": 674,
+      "diffBottomRow": 675,
+      "darkSilhouetteBottomRow": 675,
+      "colBand": [
+        945,
+        962
+      ],
+      "colRunsAll": [
+        [
+          912,
+          915
+        ],
+        [
+          918,
+          926
+        ],
+        [
+          928,
+          936
+        ],
+        [
+          945,
+          962
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 67,
+      "measuredHeightM": 1.676,
+      "pixelSpanX": 18,
+      "measuredSpanXM": 0.45,
+      "specHeightM": 1.68,
+      "geoBboxHeightM": 1.678,
+      "specSpanM": 0.43,
+      "devPctVsGeo": -0.1
+    },
+    {
+      "entry": "asset_people_worker",
+      "topRow": 608,
+      "groundRowUsed": 674,
+      "diffBottomRow": 675,
+      "darkSilhouetteBottomRow": 675,
+      "colBand": [
+        945,
+        962
+      ],
+      "colRunsAll": [
+        [
+          912,
+          915
+        ],
+        [
+          918,
+          926
+        ],
+        [
+          928,
+          936
+        ],
+        [
+          945,
+          962
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 67,
+      "measuredHeightM": 1.676,
+      "pixelSpanX": 18,
+      "measuredSpanXM": 0.45,
+      "specHeightM": 1.68,
+      "geoBboxHeightM": 1.678,
+      "specSpanM": 0.43,
+      "devPctVsGeo": -0.1
+    },
+    {
+      "entry": "asset_suv",
+      "topRow": 604,
+      "groundRowUsed": 674,
+      "diffBottomRow": 680,
+      "darkSilhouetteBottomRow": 679,
+      "colBand": [
+        822,
+        1052
+      ],
+      "colRunsAll": [
+        [
+          822,
+          1052
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 71,
+      "measuredHeightM": 1.776,
+      "pixelSpanX": 198,
+      "measuredSpanXM": 4.953,
+      "specHeightM": 1.73,
+      "geoBboxHeightM": 1.729,
+      "specSpanM": 4.82,
+      "devPctVsGeo": 2.7
+    },
+    {
+      "entry": "asset_shuttle",
+      "topRow": 596,
+      "groundRowUsed": 674,
+      "diffBottomRow": 679,
+      "darkSilhouetteBottomRow": 678,
+      "colBand": [
+        807,
+        1052
+      ],
+      "colRunsAll": [
+        [
+          807,
+          1052
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 79,
+      "measuredHeightM": 1.976,
+      "pixelSpanX": 198,
+      "measuredSpanXM": 4.953,
+      "specHeightM": 2.04,
+      "geoBboxHeightM": 2.04,
+      "specSpanM": 4.84,
+      "devPctVsGeo": -3.1
+    },
+    {
+      "entry": "asset_truck",
+      "topRow": 558,
+      "groundRowUsed": 674,
+      "diffBottomRow": 681,
+      "darkSilhouetteBottomRow": 679,
+      "colBand": [
+        761,
+        1078
+      ],
+      "colRunsAll": [
+        [
+          761,
+          1078
+        ],
+        [
+          1389,
+          1586
+        ]
+      ],
+      "pixelHeight": 117,
+      "measuredHeightM": 2.927,
+      "pixelSpanX": 250,
+      "measuredSpanXM": 6.254,
+      "specHeightM": 2.9,
+      "geoBboxHeightM": 2.9,
+      "specSpanM": 6.02,
+      "devPctVsGeo": 0.9
+    }
+  ],
+  "spectrum": {
+    "sortedBySpec": [
+      "bicycle spec 0.95m → 实测 0.951m (38px, dev +0.4% vs geo)",
+      "sedan spec 1.47m → 实测 1.501m (60px, dev +2.1% vs geo)",
+      "people_walking spec 1.49m → 实测 1.501m (60px, dev +0.5% vs geo)",
+      "people_standing spec 1.68m → 实测 1.676m (67px, dev -0.1% vs geo)",
+      "people_worker spec 1.68m → 实测 1.676m (67px, dev -0.1% vs geo)",
+      "suv spec 1.73m → 实测 1.776m (71px, dev +2.7% vs geo)",
+      "shuttle spec 2.04m → 实测 1.976m (79px, dev -3.1% vs geo)",
+      "truck spec 2.9m → 实测 2.927m (117px, dev +0.9% vs geo)"
+    ],
+    "measuredMonotonic": true,
+    "inversions": [],
+    "maxAdjacentSpecRatio": 1.547,
+    "gaps": [
+      {
+        "from": "asset_bicycle",
+        "to": "asset_sedan",
+        "specGapM": 0.52,
+        "specRatio": 1.547
+      },
+      {
+        "from": "asset_sedan",
+        "to": "asset_people_walking",
+        "specGapM": 0.02,
+        "specRatio": 1.014
+      },
+      {
+        "from": "asset_people_walking",
+        "to": "asset_people_standing",
+        "specGapM": 0.19,
+        "specRatio": 1.128
+      },
+      {
+        "from": "asset_people_standing",
+        "to": "asset_people_worker",
+        "specGapM": 0,
+        "specRatio": 1
+      },
+      {
+        "from": "asset_people_worker",
+        "to": "asset_suv",
+        "specGapM": 0.05,
+        "specRatio": 1.03
+      },
+      {
+        "from": "asset_suv",
+        "to": "asset_shuttle",
+        "specGapM": 0.31,
+        "specRatio": 1.179
+      },
+      {
+        "from": "asset_shuttle",
+        "to": "asset_truck",
+        "specGapM": 0.86,
+        "specRatio": 1.422
+      }
+    ],
+    "conclusion": "谱单调连续：bicycle 0.95 < sedan 1.47 < walking 1.49 < standing=worker 1.68 < suv 1.73 < shuttle 2.04 < truck 2.90——人物 1.68 > 轿车 1.47（briefing 疑问序「人 < 轿车」不成立，实测序为准）；最大相邻比 1.55（bicycle→sedan，跨构型类级差）谱内连续无断崖"
+  },
+  "runtimeStats": [
+    {
+      "id": "asset_bicycle",
+      "drawCalls": 13,
+      "triangles": 4470,
+      "objects": 1
+    },
+    {
+      "id": "asset_sedan",
+      "drawCalls": 19,
+      "triangles": 5126,
+      "objects": 1
+    },
+    {
+      "id": "asset_suv",
+      "drawCalls": 19,
+      "triangles": 5310,
+      "objects": 1
+    },
+    {
+      "id": "asset_shuttle",
+      "drawCalls": 22,
+      "triangles": 3880,
+      "objects": 1
+    },
+    {
+      "id": "asset_truck",
+      "drawCalls": 19,
+      "triangles": 3418,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_standing",
+      "drawCalls": 13,
+      "triangles": 1966,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_walking",
+      "drawCalls": 13,
+      "triangles": 1966,
+      "objects": 1
+    },
+    {
+      "id": "asset_people_worker",
+      "drawCalls": 15,
+      "triangles": 2094,
+      "objects": 1
+    }
+  ],
+  "cardDomain": {
+    "cards": 40,
+    "byDomain": {
+      "车漆色卡": {
+        "中性": 8,
+        "近中性": 0,
+        "彩色点缀": 4,
+        "total": 12
+      },
+      "车漆色卡(涂装)": {
+        "中性": 1,
+        "近中性": 0,
+        "彩色点缀": 2,
+        "total": 3
+      },
+      "驾驶室漆色卡(车变厢不变)": {
+        "中性": 1,
+        "近中性": 0,
+        "彩色点缀": 2,
+        "total": 3
+      },
+      "车架漆色卡": {
+        "中性": 4,
+        "近中性": 0,
+        "彩色点缀": 2,
+        "total": 6
+      },
+      "便装色卡": {
+        "中性": 6,
+        "近中性": 2,
+        "彩色点缀": 4,
+        "total": 12
+      },
+      "制服身份色卡(恒反光条)": {
+        "中性": 1,
+        "近中性": 1,
+        "彩色点缀": 2,
+        "total": 4
+      }
+    },
+    "sameNameAcrossAssets": {
+      "白": [
+        "sedan:#f6f7f9(chroma 3)",
+        "suv:#f6f7f9(chroma 3)",
+        "shuttle:#eff1f3(chroma 4)",
+        "truck:#eef0f2(chroma 4)",
+        "bicycle:#e8eaec(chroma 4)",
+        "people_standing:#e8eaec(chroma 4)",
+        "people_walking:#e8eaec(chroma 4)"
+      ],
+      "黑": [
+        "sedan:#101318(chroma 8)",
+        "suv:#101318(chroma 8)",
+        "people_standing:#1c1f24(chroma 8)",
+        "people_walking:#1c1f24(chroma 8)"
+      ],
+      "灰": [
+        "sedan:#83898f(chroma 12)",
+        "suv:#83898f(chroma 12)"
+      ],
+      "银": [
+        "sedan:#b8c0c4(chroma 12)",
+        "suv:#b8c0c4(chroma 12)"
+      ],
+      "红": [
+        "sedan:#93151f(chroma 126)",
+        "suv:#93151f(chroma 126)"
+      ],
+      "蓝": [
+        "sedan:#27437c(chroma 85)",
+        "suv:#27437c(chroma 85)",
+        "truck:#27529c(chroma 117)",
+        "bicycle:#3280da(chroma 168)"
+      ],
+      "青绿": [
+        "shuttle:#4a9786(chroma 77)",
+        "bicycle:#35a89d(chroma 115)"
+      ],
+      "深藏青": [
+        "people_standing:#2a3548(chroma 30)",
+        "people_walking:#2a3548(chroma 30)"
+      ],
+      "中灰": [
+        "people_standing:#8c939b(chroma 15)",
+        "people_walking:#8c939b(chroma 15)"
+      ],
+      "卡其米": [
+        "people_standing:#b5a48a(chroma 43)",
+        "people_walking:#b5a48a(chroma 43)"
+      ],
+      "低饱和蓝": [
+        "people_standing:#4a5e78(chroma 46)",
+        "people_walking:#4a5e78(chroma 46)"
+      ]
+    }
+  },
+  "consoleLog": []
+}

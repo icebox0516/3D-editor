@@ -1,0 +1,1767 @@
+{
+  "canary": {
+    "canvas": [
+      1292,
+      932
+    ],
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "summary": {
+    "combos": 40,
+    "inBudget": 40,
+    "outOfBudget": [],
+    "measuredSpectrum": [
+      {
+        "entry": "asset_sedan",
+        "domain": "vehicle/automobile",
+        "budgetLine": 6000,
+        "triangles": 2556,
+        "vertices": 2540,
+        "groups": 8
+      },
+      {
+        "entry": "asset_suv",
+        "domain": "vehicle/automobile",
+        "budgetLine": 6000,
+        "triangles": 2648,
+        "vertices": 2688,
+        "groups": 8
+      },
+      {
+        "entry": "asset_shuttle",
+        "domain": "vehicle/automobile",
+        "budgetLine": 6000,
+        "triangles": 1918,
+        "vertices": 2474,
+        "groups": 9
+      },
+      {
+        "entry": "asset_truck",
+        "domain": "vehicle/automobile",
+        "budgetLine": 6000,
+        "triangles": 1702,
+        "vertices": 2182,
+        "groups": 8
+      },
+      {
+        "entry": "asset_bicycle",
+        "domain": "vehicle/bicycle",
+        "budgetLine": 2500,
+        "triangles": 2228,
+        "vertices": 2830,
+        "groups": 5
+      },
+      {
+        "entry": "asset_people_standing",
+        "domain": "people",
+        "budgetLine": 2500,
+        "triangles": 976,
+        "vertices": 1050,
+        "groups": 5
+      },
+      {
+        "entry": "asset_people_walking",
+        "domain": "people",
+        "budgetLine": 2500,
+        "triangles": 976,
+        "vertices": 1050,
+        "groups": 5
+      },
+      {
+        "entry": "asset_people_worker",
+        "domain": "people",
+        "budgetLine": 2500,
+        "triangles": 1040,
+        "vertices": 1116,
+        "groups": 6
+      }
+    ],
+    "metaRecon": {
+      "allEqMeta": true,
+      "mismatches": []
+    },
+    "identity": {
+      "allEntriesBitwiseIdenticalAcrossCards": true,
+      "mismatches": []
+    },
+    "presetsD44": {
+      "allNonEmpty": true,
+      "allDefaultFirst": true,
+      "familyCardTotal": 40
+    },
+    "singleLevelDeclaration": {
+      "allEntriesNoLevels": true,
+      "allEntriesNoRepresentations": true,
+      "entriesWithLevels": []
+    },
+    "groupOrderConsistentAcrossCards": true,
+    "buildErrors": [],
+    "consoleErrorsOrWarnings": []
+  },
+  "rows": [
+    {
+      "entry": "asset_sedan",
+      "card": "default",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "black",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "gray",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "silver",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "red",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_sedan",
+      "card": "blue",
+      "triangles": 2556,
+      "vertices": 2540,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2556,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "dd290756",
+        "normal": "60dd2376",
+        "uv": "1bf8d82e",
+        "index": "d3b06da2"
+      },
+      "bbox": {
+        "minX": -2.48,
+        "minY": 0,
+        "minZ": -0.925,
+        "maxX": 2.48,
+        "maxY": 1.47,
+        "maxZ": 0.925
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 57.4
+    },
+    {
+      "entry": "asset_suv",
+      "card": "default",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_suv",
+      "card": "black",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_suv",
+      "card": "gray",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_suv",
+      "card": "silver",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_suv",
+      "card": "red",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_suv",
+      "card": "blue",
+      "triangles": 2648,
+      "vertices": 2688,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 2648,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "a98b4846",
+        "normal": "7462df89",
+        "uv": "e039c5e9",
+        "index": "0726d729"
+      },
+      "bbox": {
+        "minX": -2.41,
+        "minY": 0,
+        "minZ": -0.943,
+        "maxX": 2.41,
+        "maxY": 1.729,
+        "maxZ": 0.943
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 55.9
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "default",
+      "triangles": 1918,
+      "vertices": 2474,
+      "groups": 9,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7,8",
+      "groupTriSum": 1918,
+      "groupTriSumEqTotal": true,
+      "materialCount": 9,
+      "attrHashes": {
+        "position": "08634e95",
+        "normal": "6f5f63e9",
+        "uv": "ded5bf15",
+        "index": "75cbcb26"
+      },
+      "bbox": {
+        "minX": -2.42,
+        "minY": 0,
+        "minZ": -0.745,
+        "maxX": 2.42,
+        "maxY": 2.04,
+        "maxZ": 0.745
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 68
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "green",
+      "triangles": 1918,
+      "vertices": 2474,
+      "groups": 9,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7,8",
+      "groupTriSum": 1918,
+      "groupTriSumEqTotal": true,
+      "materialCount": 9,
+      "attrHashes": {
+        "position": "08634e95",
+        "normal": "6f5f63e9",
+        "uv": "ded5bf15",
+        "index": "75cbcb26"
+      },
+      "bbox": {
+        "minX": -2.42,
+        "minY": 0,
+        "minZ": -0.745,
+        "maxX": 2.42,
+        "maxY": 2.04,
+        "maxZ": 0.745
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 68
+    },
+    {
+      "entry": "asset_shuttle",
+      "card": "yellow",
+      "triangles": 1918,
+      "vertices": 2474,
+      "groups": 9,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7,8",
+      "groupTriSum": 1918,
+      "groupTriSumEqTotal": true,
+      "materialCount": 9,
+      "attrHashes": {
+        "position": "08634e95",
+        "normal": "6f5f63e9",
+        "uv": "ded5bf15",
+        "index": "75cbcb26"
+      },
+      "bbox": {
+        "minX": -2.42,
+        "minY": 0,
+        "minZ": -0.745,
+        "maxX": 2.42,
+        "maxY": 2.04,
+        "maxZ": 0.745
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 68
+    },
+    {
+      "entry": "asset_truck",
+      "card": "default",
+      "triangles": 1702,
+      "vertices": 2182,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 1702,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "6028fbae",
+        "normal": "45bd1401",
+        "uv": "dbdead05",
+        "index": "9f2c0270"
+      },
+      "bbox": {
+        "minX": -3.007,
+        "minY": 0,
+        "minZ": -1.075,
+        "maxX": 3.013,
+        "maxY": 2.9,
+        "maxZ": 1.075
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 71.6
+    },
+    {
+      "entry": "asset_truck",
+      "card": "blue",
+      "triangles": 1702,
+      "vertices": 2182,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 1702,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "6028fbae",
+        "normal": "45bd1401",
+        "uv": "dbdead05",
+        "index": "9f2c0270"
+      },
+      "bbox": {
+        "minX": -3.007,
+        "minY": 0,
+        "minZ": -1.075,
+        "maxX": 3.013,
+        "maxY": 2.9,
+        "maxZ": 1.075
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 71.6
+    },
+    {
+      "entry": "asset_truck",
+      "card": "green",
+      "triangles": 1702,
+      "vertices": 2182,
+      "groups": 8,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5,6,7",
+      "groupTriSum": 1702,
+      "groupTriSumEqTotal": true,
+      "materialCount": 8,
+      "attrHashes": {
+        "position": "6028fbae",
+        "normal": "45bd1401",
+        "uv": "dbdead05",
+        "index": "9f2c0270"
+      },
+      "bbox": {
+        "minX": -3.007,
+        "minY": 0,
+        "minZ": -1.075,
+        "maxX": 3.013,
+        "maxY": 2.9,
+        "maxZ": 1.075
+      },
+      "budgetLine": 6000,
+      "inBudget": true,
+      "marginPct": 71.6
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "default",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "silver",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "gray",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "blue",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "green",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_bicycle",
+      "card": "white",
+      "triangles": 2228,
+      "vertices": 2830,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 2228,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "7c8a2340",
+        "normal": "5e785071",
+        "uv": "7326c1d1",
+        "index": "f13d2343"
+      },
+      "bbox": {
+        "minX": -0.902,
+        "minY": 0,
+        "minZ": -0.143,
+        "maxX": 0.887,
+        "maxY": 0.947,
+        "maxZ": 0.453
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 10.9
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "default",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "black",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "white",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "gray",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "khaki",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_standing",
+      "card": "blue",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "ecfb4bd2",
+        "normal": "8470773c",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "default",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "black",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "white",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "gray",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "khaki",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_walking",
+      "card": "blue",
+      "triangles": 976,
+      "vertices": 1050,
+      "groups": 5,
+      "groupMaterialIndexSeq": "0,1,2,3,4",
+      "groupTriSum": 976,
+      "groupTriSumEqTotal": true,
+      "materialCount": 5,
+      "attrHashes": {
+        "position": "64c9b9af",
+        "normal": "6ee573a0",
+        "uv": "ed48a51d",
+        "index": "55c941d9"
+      },
+      "bbox": {
+        "minX": -0.199,
+        "minY": 0,
+        "minZ": -0.419,
+        "maxX": 0.199,
+        "maxY": 1.494,
+        "maxZ": 0.546
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 61
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "default",
+      "triangles": 1040,
+      "vertices": 1116,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 1040,
+      "groupTriSumEqTotal": true,
+      "materialCount": 6,
+      "attrHashes": {
+        "position": "08a522ff",
+        "normal": "ce3ee2da",
+        "uv": "c1ca83ed",
+        "index": "38f0a501"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 58.4
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "sanitation",
+      "triangles": 1040,
+      "vertices": 1116,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 1040,
+      "groupTriSumEqTotal": true,
+      "materialCount": 6,
+      "attrHashes": {
+        "position": "08a522ff",
+        "normal": "ce3ee2da",
+        "uv": "c1ca83ed",
+        "index": "38f0a501"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 58.4
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "security",
+      "triangles": 1040,
+      "vertices": 1116,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 1040,
+      "groupTriSumEqTotal": true,
+      "materialCount": 6,
+      "attrHashes": {
+        "position": "08a522ff",
+        "normal": "ce3ee2da",
+        "uv": "c1ca83ed",
+        "index": "38f0a501"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 58.4
+    },
+    {
+      "entry": "asset_people_worker",
+      "card": "cleaner",
+      "triangles": 1040,
+      "vertices": 1116,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 1040,
+      "groupTriSumEqTotal": true,
+      "materialCount": 6,
+      "attrHashes": {
+        "position": "08a522ff",
+        "normal": "ce3ee2da",
+        "uv": "c1ca83ed",
+        "index": "38f0a501"
+      },
+      "bbox": {
+        "minX": -0.216,
+        "minY": 0,
+        "minZ": -0.11,
+        "maxX": 0.216,
+        "maxY": 1.678,
+        "maxZ": 0.224
+      },
+      "budgetLine": 2500,
+      "inBudget": true,
+      "marginPct": 58.4
+    }
+  ],
+  "entryAudit": [
+    {
+      "id": "asset_sedan",
+      "metaTriangleCount": 2556,
+      "presetCount": 6,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.47,
+          "max": 1.47
+        },
+        "widthRange": {
+          "min": 4.96,
+          "max": 4.96
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "白",
+          "swatch": "#f6f7f9"
+        },
+        {
+          "id": "black",
+          "label": "黑",
+          "swatch": "#101318"
+        },
+        {
+          "id": "gray",
+          "label": "灰",
+          "swatch": "#83898f"
+        },
+        {
+          "id": "silver",
+          "label": "银",
+          "swatch": "#b8c0c4"
+        },
+        {
+          "id": "red",
+          "label": "红",
+          "swatch": "#93151f"
+        },
+        {
+          "id": "blue",
+          "label": "蓝",
+          "swatch": "#27437c"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_suv",
+      "metaTriangleCount": 2648,
+      "presetCount": 6,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.73,
+          "max": 1.73
+        },
+        "widthRange": {
+          "min": 4.82,
+          "max": 4.82
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "白",
+          "swatch": "#f6f7f9"
+        },
+        {
+          "id": "black",
+          "label": "黑",
+          "swatch": "#101318"
+        },
+        {
+          "id": "gray",
+          "label": "灰",
+          "swatch": "#83898f"
+        },
+        {
+          "id": "silver",
+          "label": "银",
+          "swatch": "#b8c0c4"
+        },
+        {
+          "id": "red",
+          "label": "红",
+          "swatch": "#93151f"
+        },
+        {
+          "id": "blue",
+          "label": "蓝",
+          "swatch": "#27437c"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_shuttle",
+      "metaTriangleCount": 1918,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.04,
+          "max": 2.04
+        },
+        "widthRange": {
+          "min": 4.84,
+          "max": 4.84
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "白",
+          "swatch": "#eff1f3"
+        },
+        {
+          "id": "green",
+          "label": "青绿",
+          "swatch": "#4a9786"
+        },
+        {
+          "id": "yellow",
+          "label": "明黄",
+          "swatch": "#e8c22e"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_truck",
+      "metaTriangleCount": 1702,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.9,
+          "max": 2.9
+        },
+        "widthRange": {
+          "min": 6.02,
+          "max": 6.02
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "白",
+          "swatch": "#eef0f2"
+        },
+        {
+          "id": "blue",
+          "label": "蓝",
+          "swatch": "#27529c"
+        },
+        {
+          "id": "green",
+          "label": "绿",
+          "swatch": "#468a67"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_bicycle",
+      "metaTriangleCount": 2228,
+      "presetCount": 6,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.95,
+          "max": 0.95
+        },
+        "widthRange": {
+          "min": 1.79,
+          "max": 1.79
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "炭黑",
+          "swatch": "#1e2124"
+        },
+        {
+          "id": "silver",
+          "label": "银灰",
+          "swatch": "#b4bac0"
+        },
+        {
+          "id": "gray",
+          "label": "深灰",
+          "swatch": "#53585d"
+        },
+        {
+          "id": "blue",
+          "label": "蓝",
+          "swatch": "#3280da"
+        },
+        {
+          "id": "green",
+          "label": "青绿",
+          "swatch": "#35a89d"
+        },
+        {
+          "id": "white",
+          "label": "白",
+          "swatch": "#e8eaec"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_people_standing",
+      "metaTriangleCount": 976,
+      "presetCount": 6,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.68,
+          "max": 1.68
+        },
+        "widthRange": {
+          "min": 0.43,
+          "max": 0.43
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "深藏青",
+          "swatch": "#2a3548"
+        },
+        {
+          "id": "black",
+          "label": "黑",
+          "swatch": "#1c1f24"
+        },
+        {
+          "id": "white",
+          "label": "白",
+          "swatch": "#e8eaec"
+        },
+        {
+          "id": "gray",
+          "label": "中灰",
+          "swatch": "#8c939b"
+        },
+        {
+          "id": "khaki",
+          "label": "卡其米",
+          "swatch": "#b5a48a"
+        },
+        {
+          "id": "blue",
+          "label": "低饱和蓝",
+          "swatch": "#4a5e78"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_people_walking",
+      "metaTriangleCount": 976,
+      "presetCount": 6,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.49,
+          "max": 1.49
+        },
+        "widthRange": {
+          "min": 0.97,
+          "max": 0.97
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "深藏青",
+          "swatch": "#2a3548"
+        },
+        {
+          "id": "black",
+          "label": "黑",
+          "swatch": "#1c1f24"
+        },
+        {
+          "id": "white",
+          "label": "白",
+          "swatch": "#e8eaec"
+        },
+        {
+          "id": "gray",
+          "label": "中灰",
+          "swatch": "#8c939b"
+        },
+        {
+          "id": "khaki",
+          "label": "卡其米",
+          "swatch": "#b5a48a"
+        },
+        {
+          "id": "blue",
+          "label": "低饱和蓝",
+          "swatch": "#4a5e78"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    },
+    {
+      "id": "asset_people_worker",
+      "metaTriangleCount": 1040,
+      "presetCount": 4,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.68,
+          "max": 1.68
+        },
+        "widthRange": {
+          "min": 0.43,
+          "max": 0.43
+        }
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "荧光黄绿",
+          "swatch": "#a8d848"
+        },
+        {
+          "id": "sanitation",
+          "label": "环卫橘红",
+          "swatch": "#f04800"
+        },
+        {
+          "id": "security",
+          "label": "保安深蓝",
+          "swatch": "#181830"
+        },
+        {
+          "id": "cleaner",
+          "label": "保洁灰",
+          "swatch": "#8c939b"
+        }
+      ],
+      "eqMetaTriangleCount": true,
+      "triAllSameAcrossCards": true,
+      "groupsAllSameAcrossCards": true
+    }
+  ],
+  "identity": [
+    {
+      "entry": "asset_sedan",
+      "cards": [
+        "default",
+        "black",
+        "gray",
+        "silver",
+        "red",
+        "blue"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "black": true,
+        "gray": true,
+        "silver": true,
+        "red": true,
+        "blue": true
+      }
+    },
+    {
+      "entry": "asset_suv",
+      "cards": [
+        "default",
+        "black",
+        "gray",
+        "silver",
+        "red",
+        "blue"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "black": true,
+        "gray": true,
+        "silver": true,
+        "red": true,
+        "blue": true
+      }
+    },
+    {
+      "entry": "asset_shuttle",
+      "cards": [
+        "default",
+        "green",
+        "yellow"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "green": true,
+        "yellow": true
+      }
+    },
+    {
+      "entry": "asset_truck",
+      "cards": [
+        "default",
+        "blue",
+        "green"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "blue": true,
+        "green": true
+      }
+    },
+    {
+      "entry": "asset_bicycle",
+      "cards": [
+        "default",
+        "silver",
+        "gray",
+        "blue",
+        "green",
+        "white"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "silver": true,
+        "gray": true,
+        "blue": true,
+        "green": true,
+        "white": true
+      }
+    },
+    {
+      "entry": "asset_people_standing",
+      "cards": [
+        "default",
+        "black",
+        "white",
+        "gray",
+        "khaki",
+        "blue"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "black": true,
+        "white": true,
+        "gray": true,
+        "khaki": true,
+        "blue": true
+      }
+    },
+    {
+      "entry": "asset_people_walking",
+      "cards": [
+        "default",
+        "black",
+        "white",
+        "gray",
+        "khaki",
+        "blue"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "black": true,
+        "white": true,
+        "gray": true,
+        "khaki": true,
+        "blue": true
+      }
+    },
+    {
+      "entry": "asset_people_worker",
+      "cards": [
+        "default",
+        "sanitation",
+        "security",
+        "cleaner"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "sanitation": true,
+        "security": true,
+        "cleaner": true
+      }
+    }
+  ]
+}

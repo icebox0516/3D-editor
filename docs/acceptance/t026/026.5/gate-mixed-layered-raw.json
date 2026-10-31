@@ -1,0 +1,318 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932
+  },
+  "injected": {
+    "objects": 18,
+    "templates": 1
+  },
+  "menuResult": {
+    "ok": true,
+    "step": "clicked"
+  },
+  "layout": [
+    {
+      "id": "l-people-1",
+      "asset": "asset_people_standing",
+      "pos": {
+        "x": -4,
+        "y": 0.03,
+        "z": 5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": -18
+      }
+    },
+    {
+      "id": "l-people-2",
+      "asset": "asset_people_standing",
+      "pos": {
+        "x": 0,
+        "y": 0.03,
+        "z": 5.4
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 8
+      }
+    },
+    {
+      "id": "l-people-3",
+      "asset": "asset_people_standing",
+      "pos": {
+        "x": 4,
+        "y": 0.03,
+        "z": 5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 25
+      }
+    },
+    {
+      "id": "l-worker-1",
+      "asset": "asset_people_worker",
+      "pos": {
+        "x": -2,
+        "y": 0.03,
+        "z": 5.6
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": -30
+      }
+    },
+    {
+      "id": "l-worker-2",
+      "asset": "asset_people_worker",
+      "pos": {
+        "x": 2,
+        "y": 0.03,
+        "z": 5.2
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 15
+      }
+    },
+    {
+      "id": "l-sedan",
+      "asset": "asset_sedan",
+      "pos": {
+        "x": -8,
+        "y": 0.03,
+        "z": 0
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "id": "l-suv",
+      "asset": "asset_suv",
+      "pos": {
+        "x": -4,
+        "y": 0.03,
+        "z": 0
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "id": "l-shuttle",
+      "asset": "asset_shuttle",
+      "pos": {
+        "x": 0.5,
+        "y": 0.03,
+        "z": 0
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "id": "l-truck",
+      "asset": "asset_truck",
+      "pos": {
+        "x": 6.5,
+        "y": 0.03,
+        "z": 0
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 90
+      }
+    },
+    {
+      "id": "l-bicycle-free",
+      "asset": "asset_bicycle",
+      "pos": {
+        "x": 10.5,
+        "y": 0.03,
+        "z": 1.5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 60
+      }
+    },
+    {
+      "id": "l-lamp-1",
+      "asset": "asset_streetlamp",
+      "pos": {
+        "x": -9,
+        "y": 0.03,
+        "z": -2.5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "l-lamp-2",
+      "asset": "asset_streetlamp",
+      "pos": {
+        "x": 3,
+        "y": 0.03,
+        "z": -2.5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "l-bench",
+      "asset": "asset_parkbench",
+      "pos": {
+        "x": -1,
+        "y": 0.03,
+        "z": -2.8
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": -25
+      }
+    },
+    {
+      "id": "l-rack",
+      "asset": "asset_bike_rack",
+      "pos": {
+        "x": 9.5,
+        "y": 0.03,
+        "z": -2.5
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": -12
+      }
+    },
+    {
+      "id": "l-bicycle-docked",
+      "asset": "asset_bicycle",
+      "pos": {
+        "x": 9.8,
+        "y": 0.0215,
+        "z": -1.9625
+      },
+      "rotDeg": {
+        "x": 2.24,
+        "y": 78
+      }
+    },
+    {
+      "id": "l-tree-1",
+      "asset": "asset_tree_camphor",
+      "pos": {
+        "x": -7,
+        "y": 0,
+        "z": -8
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "l-tree-2",
+      "asset": "asset_tree_camphor",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": -8.6
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "l-tree-3",
+      "asset": "asset_tree_camphor",
+      "pos": {
+        "x": 7,
+        "y": 0,
+        "z": -8
+      },
+      "rotDeg": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "note": "openScene 对象非 place() 句柄所出——stats().objects 恒 0（026.4 联动帧 * 注记同例），对象账以 drawCalls/triangles 承证",
+  "frames": {
+    "az35": {
+      "stats": {
+        "drawCalls": 182,
+        "triangles": 246932,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 25,
+        "objects": 0
+      },
+      "pose": {
+        "distance": 30,
+        "azimuthDeg": 35,
+        "elevationDeg": 12,
+        "tag": "az35"
+      }
+    },
+    "az90": {
+      "stats": {
+        "drawCalls": 182,
+        "triangles": 246932,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 25,
+        "objects": 0
+      },
+      "pose": {
+        "distance": 30,
+        "azimuthDeg": 90,
+        "elevationDeg": 10,
+        "tag": "az90"
+      }
+    },
+    "near": {
+      "stats": {
+        "drawCalls": 167,
+        "triangles": 246616,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 25,
+        "objects": 0
+      },
+      "pose": {
+        "distance": 15,
+        "azimuthDeg": 35,
+        "elevationDeg": 10,
+        "tag": "near"
+      }
+    },
+    "rack-zoom": {
+      "stats": {
+        "drawCalls": 162,
+        "triangles": 242160,
+        "geometries": 27,
+        "textures": 5,
+        "programs": 25,
+        "objects": 0
+      },
+      "pose": {
+        "distance": 9,
+        "azimuthDeg": 50,
+        "elevationDeg": 8,
+        "tag": "rack-zoom"
+      }
+    }
+  },
+  "consoleNoise": []
+}
