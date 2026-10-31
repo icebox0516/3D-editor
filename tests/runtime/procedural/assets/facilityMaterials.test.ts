@@ -21,6 +21,10 @@
  *   Step 1 并行交付故以工厂直出用例覆盖）：注入存在性（工厂直出挂注入 + USE_UV +
  *   facility:rubber-mold 键 + 零纹理）、program 收敛（同配方跨底色共享键 + 与既有九配方
  *   键互异）、真实 ShaderLib 源组装（配方变量 + 跨底色注入源逐字一致 + 展开配平同五资产口径）。
+ * - T027.1 Step 2 增补（rock-grain / rock-moss 石材质语言首证——自然小物域首消费，资产
+ *   build 行同 Step 交付故工厂直出覆盖）：注入存在性与零纹理、两新键互异 + 与既有十配方键
+ *   互异 + rock-grain 跨底色共享键（default/ochre 同键）、源组装（石面公共段变量 + 苔被带
+ *   混合 + 上部还原本色通道比常量 + 跨底色源逐字一致 + 展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -30,7 +34,7 @@ import type { WebGLProgramParametersWithUniforms } from 'three';
 import type { InstanceSource } from '../../../../src/runtime/instancing/InstancedAssetPool';
 import type { ProceduralBuild } from '../../../../src/runtime/procedural/types';
 import { ProceduralSourceCache } from '../../../../src/runtime/procedural/ProceduralSourceCache';
-import { createFacilityRubberMoldMaterial } from '../../../../src/runtime/procedural/materials/facilityMaterials';
+import { createFacilityRockMaterial, createFacilityRockMossMaterial, createFacilityRubberMoldMaterial } from '../../../../src/runtime/procedural/materials/facilityMaterials';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { build as buildParkbench, meta as parkbenchMeta } from '../../../../src/runtime/procedural/assets/parkbench.asset';
 import { build as buildTrashbin, meta as trashbinMeta } from '../../../../src/runtime/procedural/assets/trashbin.asset';
@@ -123,6 +127,23 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
     expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
     for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
   });
+
+  it('rock-grain / rock-moss 工厂直出（T027.1）：挂 onBeforeCompile + USE_UV + 各自 facility 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 景观石三卡代表值（default 灰青 / moss 苔绿——实配在 asset_garden_rock build 行）
+    const rock = createFacilityRockMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const moss = createFacilityRockMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(rock, moss);
+    expect(isInjected(rock)).toBe(true);
+    expect(isInjected(moss)).toBe(true);
+    expect(rock.defines?.USE_UV).toBe('');
+    expect(moss.defines?.USE_UV).toBe('');
+    expect(rock.customProgramCacheKey()).toBe('facility:rock-grain');
+    expect(moss.customProgramCacheKey()).toBe('facility:rock-moss');
+    for (const material of [rock, moss]) {
+      expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+      for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+    }
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () => {
@@ -163,6 +184,26 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
       cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
     );
     expect(existingKeys.size).toBe(9);
+    expect(existingKeys.has('facility:rubber-mold')).toBe(false);
+  });
+
+  it('rock-grain / rock-moss（T027.1）：两新键互异、与既有十配方键互异；rock-grain 跨底色共享键（default/ochre 干石两卡）', () => {
+    // 消费语义：干石两卡（灰青/黄褐）同配方不同底色；苔被带烘进 GLSL 常量 ⇒ moss 卡独立配方键
+    const grey = createFacilityRockMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilityRockMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.78 });
+    const moss = createFacilityRockMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(grey, ochre, moss);
+    expect(grey.customProgramCacheKey()).toBe('facility:rock-grain');
+    expect(ochre.customProgramCacheKey()).toBe(grey.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    expect(moss.customProgramCacheKey()).toBe('facility:rock-moss');
+    expect(moss.customProgramCacheKey()).not.toBe(grey.customProgramCacheKey()); // 苔被带混合 = 独立配方
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），rock 两键与 rubber-mold 均不在其中
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    expect(existingKeys.has('facility:rock-grain')).toBe(false);
+    expect(existingKeys.has('facility:rock-moss')).toBe(false);
     expect(existingKeys.has('facility:rubber-mold')).toBe(false);
   });
 });
@@ -280,6 +321,59 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
     expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
     expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+  });
+
+  it('石面粗面/苔面石配方（T027.1）：组装后含矿物色斑/侵蚀槽/粗颗粒与苔被带变量；跨底色注入源逐字一致；顶点无 vFacNormal', () => {
+    const grey = createFacilityRockMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilityRockMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.78 });
+    crafted.push(grey, ochre);
+    const assembled = assemble(grey);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:rock-grain');
+    expect(assembled.fragmentShader).toContain('facRockMottle'); // 中低频矿物色斑
+    expect(assembled.fragmentShader).toContain('facRockStreak'); // 竖向侵蚀槽（u 高频/v 低频各向异性）
+    expect(assembled.fragmentShader).toContain('facRockGrain'); // 粗颗粒哑光起伏
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = 石体 uv（u 环绕/v 全高归一）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(ochre).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(ochre).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非旋压类配方，顶点保持原样
+
+    const moss = createFacilityRockMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(moss);
+    const mossAssembled = assemble(moss);
+    expect(mossAssembled.fragmentShader).toContain('// facility-pattern:rock-moss');
+    expect(mossAssembled.fragmentShader).toContain('facMossBand'); // v 域破碎边缘苔被带（下部苔被混合）
+    expect(mossAssembled.fragmentShader).toContain('vec3(0.685, 0.669, 1.664)'); // 上部还原本色通道比（线性工作色域 #7b8760→#67707a 烘进常量）
+    expect(mossAssembled.fragmentShader).toContain('facRockMottle'); // 石面粗面公共段内嵌（苔面石同享石面质感——单源无复制）
+    expect(mossAssembled.fragmentShader).toContain('float facVnoise');
+  });
+
+  it('石面粗面/苔面石配方（T027.1）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const rock = createFacilityRockMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const moss = createFacilityRockMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(rock, moss);
+    for (const material of [rock, moss]) {
+      const assembled = assemble(material);
+      const expanded = expandIncludes(assembled.fragmentShader);
+      expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+      expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+      expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
+      expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+      // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+      expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+      expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+      expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+      expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+    }
   });
 
   it('长椅板条 uv 错域：相邻坐板/坐板与靠背的 uv 域互异（板间差异来源）', () => {

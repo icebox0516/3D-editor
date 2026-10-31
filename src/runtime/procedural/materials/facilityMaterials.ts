@@ -1,6 +1,7 @@
 /**
  * runtime/procedural/materials/facilityMaterials —— 设施资产 shader 级程序化材质（T002.4 阶段二；
- * T025.1 批 A 增补 rubber-mold 橡胶模压面——挡车器黑体/减速带黄黑段同配方不同底色）。
+ * T025.1 批 A 增补 rubber-mold 橡胶模压面——挡车器黑体/减速带黄黑段同配方不同底色；
+ * T027.1 石材质语言首证增补 rock-grain / rock-moss——自然小物域首消费（景观石三卡）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -228,6 +229,60 @@ facColorMul = vec3(0.94 + 0.09 * facRubberMottle + 0.025 * (facRubberGrain - 0.5
 facRoughDelta = (facRubberGrain - 0.5) * 0.07 + (facRubberMottle - 0.5) * 0.05;`,
 };
 
+/** 石面粗面公共段（rock-grain / rock-moss 共用主体——单源定义避免两配方间复制漂移）：
+ *  中低频矿物色斑 + 竖向侵蚀槽（沿 v 高度轴的风化水流痕——u 高频/v 低频各向异性）+
+ *  粗颗粒哑光起伏（糙度主导）+ 基部土接壤微暗带（v 低端接地变暗——埋深语义的材质侧呼应）。
+ *  u 缝容忍（u=方位角环绕单缝——bollard 柱体圆柱 u 缝同则）；零法线调制——棱槽棱面感
+ *  由几何 flatShading 承担，配方可叠粗面不叠棱面（Spec §4 基面光泽：哑光—蜡状谱）。 */
+const ROCK_SURFACE_GLSL = /* glsl */ `
+// shared stone surface: mid/low-freq mineral mottle + vertical erosion runnels along v + coarse matte grain + soil-contact base darkening
+float facRockMottle = facVnoise(vUv * vec2(3.6, 2.4));
+float facRockStreak = facVnoise(vec2(vUv.x * 34.0, vUv.y * 2.4));
+float facRockLine = smoothstep(0.30, 0.62, facRockStreak); // runnel(0)/ridge(1) vertical striping
+float facRockGrain = facHash21(vUv * 460.0);
+float facRockSoil = 1.0 - 0.07 * (1.0 - smoothstep(0.04, 0.30, vUv.y)); // darkening toward the buried base end
+float facRockLum = (0.90 + 0.15 * facRockMottle - 0.08 * (1.0 - facRockLine)) * (0.985 + 0.03 * (facRockGrain - 0.5));
+float facRockRgh = (facRockGrain - 0.5) * 0.14 + (facRockMottle - 0.5) * 0.12 - (facRockLine - 0.5) * 0.10;`;
+
+/** 石材粗面（T027.1 景观石 default/ochre 卡——石材质语言首证）：哑光—蜡状谱粗面
+ *  （Spec §4 基面光泽），中性明度/糙度乘子——干石任意底色可承载（底色差异走材质
+ *  uniform 不占 program，rubber-mold 双色同键同则）。
+ *  差异化位（vs 谱系既有 10 配方）：cast-iron = 各向同性粗砂白噪+浇铸斑（无方向性）；
+ *  rubber-mold = 柔和胶料色斑（无条痕、颗粒幅度更小）；wood-slats = v 轴年轮环带
+ *  （环状闭合条纹非竖向水流槽）——本配方 = 矿物斑 × 竖向侵蚀槽 × 粗颗粒三层的
+ *  石面语言（方向性条痕 + 基部暗带为谱系新维度）。
+ *  成本 7× hash21 等效（2× vnoise + 1× hash）。 */
+const PATTERN_ROCK: FacilityPattern = {
+  key: 'rock-grain',
+  body: /* glsl */ `${ROCK_SURFACE_GLSL}
+// stone: neutral luminance/roughness modulation only (base color carried by material uniform per card)
+facColorMul = vec3(facRockLum * facRockSoil);
+facRoughDelta = facRockRgh;`,
+};
+
+/** 苔面石（T027.1 景观石 moss 卡）：石面粗面 + 下部苔被混合——v 域破碎边缘苔被带
+ *  （地平线 v = 埋深/总高 ∈ [0.15,0.35]，苔带覆盖露出段下部 1/3–1/2 → 固定过渡带
+ *  [0.34,0.58] ± 噪声破碎 ±0.11；Spec §4 苔覆相「以石面下部为主、上部露石本色」）。
+ *  moss 卡底色语义（Step 2 终态裁定）：底色 = #7b8760 苔绿基底不变（swatch 同源保持），
+ *  下部苔被由底色直接承载（乘子≈1），上部由配方按 #7b8760→#67707a 的**线性工作色域**
+ *  逐通道比 ×(0.685,0.669,1.664) 还原灰青石本色（sRGB 目标色经 EOTF 换算——直接用
+ *  sRGB 域比值 (0.837,0.830,1.271) 会被线性域削弱一半、上部读作橄榄绿非灰青——首证
+ *  实测修正）；乘法交换使底色/糙度仍走 uniform，苔绿↔石色混合域全部烘进 GLSL 常量
+ *  （零 uniform 纪律不破）。
+ *  糙度：苔被 +0.05（更哑光，回收处 clamp 1.0）、还原石 −0.05（对齐 default 卡 0.90）。
+ *  成本 10× hash21 等效（3× vnoise + 1× hash，wood-slats 15× 档内）。 */
+const PATTERN_ROCK_MOSS: FacilityPattern = {
+  key: 'rock-moss',
+  body: /* glsl */ `${ROCK_SURFACE_GLSL}
+// moss coat: broken-edge lower band in v domain (per-instance horizon at v 0.15-0.35; band spans lower 1/3-1/2 of the exposed face)
+float facMossEdge = facVnoise(vUv * vec2(5.5, 3.2));
+float facMossBand = 1.0 - smoothstep(0.34, 0.58, vUv.y + (facMossEdge - 0.5) * 0.22);
+vec3 facMossStone = vec3(0.685, 0.669, 1.664) * (facRockLum * facRockSoil); // upper: grey-cyan stone restored from moss-green base (linear working-space channel ratio, sRGB #7b8760 -> #67707a)
+float facMossCoat = (0.90 + 0.13 * facMossEdge) * (0.985 + 0.03 * (facRockGrain - 0.5)); // lower: moss-green base kept + moss patchiness on the same grain
+facColorMul = mix(facMossStone, vec3(facMossCoat), facMossBand);
+facRoughDelta = mix(facRockRgh - 0.05, facRockRgh + 0.05 + (facMossEdge - 0.5) * 0.06, facMossBand);`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -278,4 +333,16 @@ export function createFacilityMattePaintMaterial(params: FacilityBaseParams): TH
 /** 橡胶模压件（挡车器黑体/减速带黄黑段——同配方不同底色，底色差异走材质 uniform 不占 program）：底材 + 模压色斑与细颗粒配方 */
 export function createFacilityRubberMoldMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_RUBBER_MOLD);
+}
+
+/** 石材粗面（T027.1 景观石 default/ochre 卡）：底材 + 石面矿物斑/竖向侵蚀槽/粗颗粒配方
+ *  （中性乘子——干石任意底色承载，跨卡底色差异走 uniform 共享 program） */
+export function createFacilityRockMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCK);
+}
+
+/** 苔面石（T027.1 景观石 moss 卡）：底材 + 石面粗面 + 下部苔被混合配方
+ *  （苔绿基底承载下部苔被、上部按通道比还原灰青石本色） */
+export function createFacilityRockMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCK_MOSS);
 }

@@ -63,6 +63,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_people_standing: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例服装卡——便装六卡（standing/walking 共享 peopleConfigs CASUAL_UPPER_PRESETS 单源）：default 深藏青（街景快筛主导簇 Spec §4.2，中性主导证据）+ black/white/gray/khaki/blue；衣变体不变（只改上装基调面，下装中性深固定——D44 #1 人物移植）
   asset_people_walking: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例组——便装六卡与 standing 同组复用（姿态/身份 = 资产 id ∥ 服装色 = preset 卡，双轴分离）
   asset_people_worker: [DEFAULT_COLOR_PRESET_ID, 'sanitation', 'security', 'cleaner'], // T026.2 worker 专属制服四卡：default 荧光黄绿（GB 20653 高可视语义 + pixel #A8D848）/ sanitation 环卫橘红（#F04800–60 带下缘）/ security 保安深蓝（#181830 带）/ cleaner 保洁灰（Spec §4.1）；反光条与下装跨卡恒定
+  asset_garden_rock: [DEFAULT_COLOR_PRESET_ID, 'ochre', 'moss'], // T027.1 自然小物首例——景观石**石色/覆着**三卡（nature 大类色卡首例·natural-prop family 首例值；size:6 多槽 × 卡正交首例——槽谱位跨卡几何共享）：default 灰青（最常见 ≥4 源——英石青灰黑/青石青灰/湖石灰 Spec §5）/ ochre 黄褐（黄蜡石橙黄—蜡黄 + 蜡状光泽）/ moss 苔面（苔覆 Verified 三文本源 + 照片下部 50–67%——rock-moss 配方 v 域苔被带：下部苔绿→上部灰青石本色）；石变埋深不变（跨卡几何逐位同构——只改石面基调材质，D44 #1 同则）
   asset_seedstack: [], // DEV 管线验证资产：显式无卡
 };
 
@@ -71,7 +72,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('74 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73；T026.4 自行车六卡 73→74）', () => {
+  it('75 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73；T026.4 自行车六卡 73→74；T027.1 景观石三卡 74→75）', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);

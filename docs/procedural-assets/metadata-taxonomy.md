@@ -68,10 +68,10 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `character` | 人物 | GLB 1（person.glb）+ 程序化 3（asset_people_standing/walking/worker——T026.2 人物域首例：people family 首消费者） | manifest.json + 资产 meta |
 | `facility` | 公共设施 | 程序化 18（signpost/trashbin/streetlamp/parkbench/hydrant + T025.1 批 A 六件：bollard/pedestrian_barrier/road_barrier/wheelstop/trafficcone/speedbump + T025.2 批 B 四件：planter/leisure_table/parasol/bike_rack + T025.3 批 C 三件：cctv_camera/ev_charger/manhole）+ GLB 三目录归并（§6） | 32 资产 meta + manifest.json |
 | `device` | 设备 | GLB 1（sensor.glb） | manifest.json |
-| `nature` | 自然 | **预留值，当前 0 资产** | D21 点名近期消费者（固定尺寸湖泊，T016/T017 引入）——扩展依据 = 决策记录 |
+| `nature` | 自然 | 程序化 1（asset_garden_rock——T027.1 自然小物首例：`natural-prop` family 首消费者〔置石单石 + size:6 多槽形态谱 + 首个埋深语义资产〕） | 资产 meta（T027.1 起由预留值转现役——原扩展依据 D21 点名湖泊〔T016/T017〕仍有效，非本行证据） |
 | `dev` | DEV | 程序化 1（asset_seedstack；浏览器产品栏按 category 'dev' 过滤） | 19 资产 meta + ui/panels/browserModel |
 
-值域纪律：**新增大类必须有现实或近期能指出的消费者**（现存资产、GLB 目录、或决策/任务记录点名）——「将来可能有用」不构成依据。`nature` 是唯一零资产值，保留理由仅为 D21 决策点名；T017 立项变更有变则随候修订。
+值域纪律：**新增大类必须有现实或近期能指出的消费者**（现存资产、GLB 目录、或决策/任务记录点名）——「将来可能有用」不构成依据。`nature` 曾为唯一零资产预留值（D21 决策点名），2026-10-31 T027.1 景观石转现役首消费者；T017 立项变更有变则随候修订。
 
 ## 4. family 值域与配对约束
 
@@ -87,6 +87,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | `automobile` | 机动车 | vehicle | asset_sedan（T026.1 轿车——**automobile 家族契约第一实例** `vehicle/vehicleShapeProfile`，D37.2 草案首证）+ T026.3 车辆批二三件（asset_suv 中型 SUV / asset_shuttle 园区电动接驳车 / asset_truck 厢式轻卡——**契约转正批**：27/27 字段全【家族共性】两档分化定稿〔D37 六步第 6 步〕，四消费者同语义消费、谱位差异记字段注释，零结构改动零增档；「有卡无形态族」size:1 单槽闸门第五/六/七消费者〔D50〕；vehicleFamilyHarness 第二/三/四消费者〔D49 #2〕） | —（契约定稿收口，暂无新 automobile 成员规划） |
 | `bicycle` | 自行车 | vehicle | asset_bicycle（T026.4 自行车——**契约定稿后首个纯消费新成员：零契约层**〔不建 BicycleShapeProfile、不消费 VehicleShapeProfile——epic 必答 3 车身契约 scoped 至汽车四型；非机动车聚簇与 automobile 不同界〕；700C 平把城市车主锚〔Spec @1.0〕+ 车架色卡 = size:1 单槽闸门第八消费者〔D50〕+ bike_rack 尺寸兼容联动〔T025.2 在档〕） | 后续非机动车成员（电动自行车等——立项时评估契约层需求） |
 | `people` | 人物 | character | asset_people_standing/walking/worker（T026.2 行人/工作人员——**people 家族契约第一实例** `people/peopleShapeProfile`，D37.2 草案首证；人物契约层 = 人体比例位/分件尺寸位/姿态关节角位 32 字段全【家族共性候选】+ 双轴变体〔姿态/身份 = 多资产 id ∥ 服装色 = preset 卡链〕；服装色卡 = size:1 闸门第四消费者；面部留白人像边界记档） | T003 人群散布（恢复后）/ 026.4 骑行姿态候选 / T005 行走动画位声明 |
+| `natural-prop` | 自然小物 | nature | asset_garden_rock（T027.1 景观石——**natural-prop family 首例值**：**零契约层**〔不建 RockShapeProfile——汀步石「与景观石共骨架」预判 = 共享几何工具函数〔vehicleLoft 先例型〕非参数语义共享，026.4 零契约层同型〕；size:6 多槽形态谱〔simple-asset 域首个非 DEV 多槽消费者〕+ 首个埋深语义资产〔minY<0——「山有脉石有根」≥10cm 强条，实测落带 minY 断言升双域〕+ 三卡石色链〔default 灰青/ochre 黄褐/moss 苔面〕+ 石材质语言首证〔rock-grain/rock-moss——库内首个无机自然材质面〕；family 名取域语义〔树桩/枯倒木非石类〕） | T027 后续成员（树桩 027.2 皮语言/年轮引用树族先例、岩石组/枯倒木/汀步石/假山叠石——立项时逐个过 Research Gate D37） |
 
 - 设施三 family 的粒度 = GLB models 目录既有粒度（`scripts/scan-assets.mjs` CATEGORY_LABELS 同源）：大类层归并为 `facility`，family 层保住细分（原 T016 三级浏览依据；T016 取消后为纯元数据粒度）。
 - 配对约束锁在契约测试 `FAMILY_MAJOR` 表（`Record<AssetTaxonomyFamily, AssetTaxonomyCategory>` 完整性 = 新增 family 不同步配对即编译红）。
@@ -126,6 +127,7 @@ proceduralProfile?: {                    // 可选；只收通用维度语义（
 | asset_people_standing | character | people | 1.68 | 0.43 | T026.2；**character 大类程序化首例 + people family 首例**（便装行人·站立静止帧：男 P50 1.678m 身高锚——卫健委 2020 均值 + GB 10000-88 比例链组合〔Spec @1.0〕+ 7.5 头身 + 肩宽 0.257H 锚几何级命中）；976 tri 单档；便装六卡（default 深藏青 + 黑/白/中灰/卡其米/低饱和蓝——中性主导证据）；人 = 园区全场景尺度锚 |
 | asset_people_walking | character | people | 1.49 | 0.97 | T026.2；便装行人·行走瞬间静止帧（女 P50 1.570m 锚——女/男身高比 0.93 入口间覆盖；bbox 高 0.952H 步态降高为姿态几何事实非失真 + 宽 = max(X,Z) 口径步幅纵深主导〔X 肩宽读向 0.43〕）；976 tri；走姿静止帧可信度判据全项测试锁（支撑腿近伸直/摆动腿膝屈 30–60°/对侧臂腿协调/步长 0.4421H） |
 | asset_people_worker | character | people | 1.68 | 0.43 | T026.2；工作人员·站立（男 P50 1.678m 锚 + 制服四卡：default 荧光黄绿〔GB 20653 高可视语义〕+ 环卫橘红/保安深蓝/保洁灰 + 反光条银灰高光）；1040 tri（standing + 反光条环带 64）；服装色卡 = shapeFamily size:1 闸门第四消费者（D50） |
+| asset_garden_rock | nature | natural-prop | 2.77 | 2.99 | T027.1；**nature 大类程序化首例（预留值转现役）+ natural-prop family 首例（零契约层）+ 首个埋深语义资产**（高 = 全高口径 max−min 含埋深段〔assetTaxonomy 实测落带统一口径〕，露出高带 0.22–2.27 记账于模块头；体量三档全 Verified Spec §2：主景 1.5–5.5/腰石 0.5–1.5/点石 0.2–0.45m 露出高）；size:6 多槽形态谱〔simple-asset 域首个非 DEV 多槽——体量三档 × 立卧斜倚 × 圆棱谱位，护栏 = 参数域钳制不跨石种端点〕；埋深 minY<0（「山有脉石有根」≥10cm 强条按档比例化 0.10–0.50）；180–720 tri/槽（上界实数 720）；三卡石色〔default 灰青/ochre 黄褐/moss 苔面——rock-moss v 域苔被带〕 |
 | asset_seedstack | dev | — | — | — | DEV 资产不进产品浏览，不声明 profile（不投机造数） |
 
 数值纪律：全部为细模档（level 'high'）源几何包围盒实测（T010.2 探针，2026-09-19，逐资产跨槽取证），两位小数舍入；单形态资产 min=max。契约测试以 ε=0.01 容差锁「实测落带」——几何演化导致越带即测试红，逼声明同步。

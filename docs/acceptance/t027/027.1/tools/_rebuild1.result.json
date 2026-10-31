@@ -1,0 +1,53 @@
+{
+  "results": [
+    {
+      "placed": true,
+      "file": "_ortho-rebuild.png",
+      "stats": {
+        "drawCalls": 9,
+        "triangles": 3542,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 8,
+        "objects": 3
+      }
+    },
+    {
+      "placed": true,
+      "file": "rock-tree-group-fixed.png",
+      "stats": {
+        "drawCalls": 27,
+        "triangles": 127382,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 24,
+        "objects": 7
+      }
+    },
+    {
+      "placed": true,
+      "file": "rock-tree-group-side-fixed.png",
+      "stats": {
+        "drawCalls": 27,
+        "triangles": 127382,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 24,
+        "objects": 7
+      }
+    },
+    {
+      "placed": true,
+      "file": "rock-scale-spectrum-fixed.png",
+      "stats": {
+        "drawCalls": 25,
+        "triangles": 7662,
+        "geometries": 25,
+        "textures": 5,
+        "programs": 24,
+        "objects": 7
+      }
+    }
+  ],
+  "consoleLog": []
+}

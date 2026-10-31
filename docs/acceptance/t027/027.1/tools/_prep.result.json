@@ -1,0 +1,55 @@
+{
+  "canary": {
+    "canvasCount": 3,
+    "first": {
+      "cw": 1292,
+      "ch": 932
+    },
+    "all": [
+      {
+        "cw": 1292,
+        "ch": 932
+      },
+      {
+        "cw": 88,
+        "ch": 88
+      },
+      {
+        "cw": 198,
+        "ch": 138
+      }
+    ],
+    "iw": 1920,
+    "ih": 1080
+  },
+  "scans": {
+    "firstSeed": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "sheetBase": 212,
+    "cardsBase": 203,
+    "groupBase": 190,
+    "morphSeeds": [
+      1213750540,
+      621945795,
+      3422226475,
+      3314733982,
+      3619302952,
+      1773640419
+    ]
+  },
+  "placeProbe": true,
+  "statsProbe": {
+    "drawCalls": 5,
+    "triangles": 1190,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 7,
+    "objects": 1
+  }
+}

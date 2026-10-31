@@ -4,6 +4,8 @@
 
 ## Current
 
+- [ ] T027 自然小物（**2026-10-31 启动——「继续」指令沿 026.x 先例按下一步序列开工**；simple-asset workflow 承载〔027.1 裁定确认——size:N 轻量槽消费不触发分裂〕）
+  - [x] T027.1 景观石（done 2026-10-31 单会话全链：**自然小物域首例——nature 大类预留值转现役首个真实消费者 + natural-prop family 首例值〔零契约层〕+ 首个埋深语义资产〔minY 断言升双域 + heightRange 全高口径裁定〕+ simple-asset 域首个非 DEV 多槽消费者〔size:6——体量三档 × 姿态 × 圆棱谱位，护栏 = 参数域钳制〕+ 石材质语言首证〔rock-grain 竖向侵蚀槽 + rock-moss v 域苔被带——线性色域换算先例〕+ 三卡石色链〔多槽 × 卡正交首例〕**；Spec @1.0 终审 PASS + 视觉验收 PASS 零 S 级〔观察位 8 项〕+ 树石组景横照成立；四门槛 471 文件/8839 全绿）→ [tasks/027.1-garden-rock.md](tasks/027.1-garden-rock.md)
 - [ ] T025 园区设施扩充（**❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)
@@ -120,7 +122,7 @@
 - [ ] T004 Style Gallery（0/3）→ [tasks/004-style-gallery.md](tasks/004-style-gallery.md)
 - [ ] T005 Animation Pathway（0/3）→ [tasks/005-animation-pathway.md](tasks/005-animation-pathway.md)
 - [ ] T007 Bake Scatter（可选；启动前 grill 拷问门见任务书）→ [tasks/007-bake-scatter.md](tasks/007-bake-scatter.md)
-- [ ] T027 自然小物（**立项 2026-10-01**：景观石/岩石/树桩——石档位已裁定 = 抽象打底 + 石种变体读向〔2026-10-01〕；树桩皮语言引用树族先例；simple-asset 适用倾向；**首成员书已立 [027.1 景观石](tasks/027.1-garden-rock.md)**，规划 6 成员 + 族门）→ [tasks/027-natural-props.md](tasks/027-natural-props.md)
+- [ ] T027 自然小物（**立项 2026-10-01 · 027.1 done 2026-10-31〔epic 进行中——Current 区跟踪〕**：石档位已裁定 = 抽象打底 + 石种变体读向〔2026-10-01〕；树桩皮语言引用树族先例；simple-asset 承载裁定确认〔027.1〕；规划 6 成员 + 族门 027.7）→ [tasks/027-natural-props.md](tasks/027-natural-props.md)
 - [ ] T028 建筑/设备（**立项 2026-10-01**：设备库 §2 三线承接——A 户外线由 T025 消费、B 室内线暂缓〔依赖室内场景线未立项〕、C 嵌入式点位归 T029；与 T025 域界判据〔体量/构件复杂度〕归首例定档；廊架/岗亭/配电柜留池承接方；Q13 穿插排期可提前；**首成员书已立 [028.1 廊架](tasks/028.1-pergola.md)**，规划 8 成员 + 族门）→ [tasks/028-buildings-equipment.md](tasks/028-buildings-equipment.md)
 - [ ] T030 竹族（**立项 2026-10-01——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」**：D33 形态域超契约立族——独秆中空有节 + 披针叶簇 + 丛生/散生双式〔植物学为禾本科草本，资产组织按生产方法聚类〕；**消费场景四式** = 竹林背景/竹径/竹篱/点缀丛——资产侧丛簇单元 + 散布侧 T003 联动记档，四式为族门必验场景；Workflow 倾向新 `bamboo` 剖面〔归首例裁定〕；**首成员书已立 [030.1 毛竹](tasks/030.1-moso.md)**，规划 6 成员〔毛竹/紫竹/孝顺竹/早园竹/佛肚竹/菲白竹〕+ 族门——候选池外选型，逐成员过 Research Gate）→ [tasks/030-bamboo.md](tasks/030-bamboo.md)
 - [ ] T029 设备点位注册机制【占位·**用户裁定 2026-10-01 = 继续占位**（触发信号 = T025 设备可视层在分支线稳定合入 + 数字孪生数据面真实需求出现——届时再立项机制设计）；需求来自设备库 §2.C——约 12 类嵌入式传感/遥测点位（地磁/电气火灾抄表/光纤感温/工况/配电遥测组等）无独立几何，需设备类型注册表 + 场景挂点/标记表示（图标 billboard 或列表定位），非 *.asset.ts 几何资产线，对接数字孪生数据面】

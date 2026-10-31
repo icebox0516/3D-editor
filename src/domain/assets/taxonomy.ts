@@ -16,8 +16,8 @@
  *        中 6 个非设施分类（assets/manifest.json，scripts/scan-assets.mjs CATEGORY_LABELS）；
  *      - facility：程序化 5 设施资产（category 'facility'）+ GLB 三个设施细分目录
  *        （public-facility / road-facility / fire-safety）在大类层归并（family 保住细分粒度）；
- *      - nature：预留值——D21 明确点名近期消费者（固定尺寸湖泊，T016/T017 引入），
- *        当前 0 资产，扩展依据 = 决策记录而非现存资产；
+ *      - nature：预留值——D21 明确点名近期消费者（固定尺寸湖泊，T016/T017 引入）；
+ *        T027.1 景观石（natural-prop）为大类首例真实消费者；
  *      - dev：DEV 管线验证资产（asset_seedstack；浏览器产品栏按 category 'dev' 过滤）。
  */
 
@@ -65,6 +65,14 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // 配对约束：仅配 character——大类 character 已有值〔GLB manifest 目录
   // 证据在案〕，本值为 family 层首例，沿 automobile 大类同型先例）
   'people',
+  // 自然小物（T027.1 景观石首消费者——自然小物域首例；类型学档位 = 抽象岩石
+  // 骨架 + 石种特征变体读向；T027 规划成员 = 景观石/树桩/岩石组/枯倒木/汀步石/
+  // 假山叠石同域聚簇（树桩/枯倒木非石类但同域——family 值名取 natural-prop
+  // 非 rock，任务书 2026-10-31 开工预裁定 + Spec @1.0 定档）；零家族契约层
+  // （单资产先行，不投机建层，D20.3）；配对约束：仅配 nature——大类 nature
+  // 为预留值（D21 点名），本值为 family 层首例，沿 automobile/bicycle/people
+  // 同型先例）
+  'natural-prop',
   // 设施（细分粒度 = GLB models 目录既有三目录，大类归并 family 保留）
   'public-facility',
   'road-facility',

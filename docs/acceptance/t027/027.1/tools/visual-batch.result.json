@@ -1,0 +1,232 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "iw": 1920,
+    "ih": 1080
+  },
+  "results": [
+    {
+      "label": "slot0-baseline",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      },
+      "file": "slot-0-baseline.png"
+    },
+    {
+      "label": "slot0-side",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      },
+      "file": "slot-0-side.png"
+    },
+    {
+      "label": "slot1-lying",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1454,
+        "geometries": 16,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-1-identity.png"
+    },
+    {
+      "label": "slot2-round",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1454,
+        "geometries": 17,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-2-identity.png"
+    },
+    {
+      "label": "slot3-lean",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 654,
+        "geometries": 18,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-3-identity.png"
+    },
+    {
+      "label": "slot4-stub",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 654,
+        "geometries": 19,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-4-identity.png"
+    },
+    {
+      "label": "slot5-pebble",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 374,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-5-identity.png"
+    },
+    {
+      "label": "slot0-lowangle",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "slot-0-lowangle.png"
+    },
+    {
+      "label": "contact-sheet",
+      "placed": true,
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 5710,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 8,
+        "objects": 6
+      },
+      "file": "contact-sheet-6slots.png"
+    },
+    {
+      "label": "cards3",
+      "placed": true,
+      "stats": {
+        "drawCalls": 9,
+        "triangles": 3542,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 9,
+        "objects": 3
+      },
+      "file": "rock-3cards.png"
+    },
+    {
+      "label": "moss-slot2",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1454,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 10,
+        "objects": 1
+      },
+      "file": "moss-closeup.png"
+    },
+    {
+      "label": "moss-slot0",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 10,
+        "objects": 1
+      },
+      "file": "moss-closeup-slot0.png"
+    },
+    {
+      "label": "mid-25m",
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 10,
+        "objects": 1
+      },
+      "file": "rock-mid-25m.png"
+    },
+    {
+      "label": "matlang-diff",
+      "placed": true,
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 3810,
+        "geometries": 22,
+        "textures": 5,
+        "programs": 12,
+        "objects": 3
+      },
+      "file": "rock-matlang-diff.png"
+    },
+    {
+      "label": "scale-spectrum",
+      "placed": true,
+      "stats": {
+        "drawCalls": 25,
+        "triangles": 7662,
+        "geometries": 23,
+        "textures": 5,
+        "programs": 14,
+        "objects": 7
+      },
+      "file": "rock-scale-spectrum.png"
+    },
+    {
+      "label": "tree-group",
+      "placed": true,
+      "stats": {
+        "drawCalls": 25,
+        "triangles": 127022,
+        "geometries": 25,
+        "textures": 5,
+        "programs": 22,
+        "objects": 7
+      },
+      "file": "rock-tree-group.png"
+    },
+    {
+      "label": "tree-group-side",
+      "placed": true,
+      "stats": {
+        "drawCalls": 25,
+        "triangles": 127022,
+        "geometries": 25,
+        "textures": 5,
+        "programs": 22,
+        "objects": 7
+      },
+      "file": "rock-tree-group-side.png"
+    }
+  ],
+  "consoleLog": []
+}

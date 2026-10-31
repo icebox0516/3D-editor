@@ -32,7 +32,13 @@
 | 交流充电桩 | `assets/asset_ev_charger.asset.ts` | 一体柜 340×151×1400 直用 + **大圆角正面拼合**（主 Box + 两侧贴板 + 1/4 圆角柱 ×2）+ 黑面板/急停钮/灯带点缀 + 侧挂枪（锥头+握把+嘴环）+ CatmullRom+Tube 黑缆弧线（4–5m 不按 1:1——余缆语义）；paint-matte-fade 柜体 + cast-iron 踢脚枪座 + grain-fine 枪头；family 缺席同上 |
 | 井盖 | `assets/asset_manhole.asset.ts` | 宽边框环（Φ850/净开孔 Φ700）+ 内沉盖盘（十字网格 Box 条阵 + 字章环 + 抽象字样槽 ×2——不做文字）+ 浇筑**真凹孔** ×8；**整件单配方单值形态**（cast-iron，merge useGroups=false = 1 draw call）；**齐平贴地语义**（盖面 +0.005 / 框缘顶 +0.015 = maxY，埋深 80 不建露出） |
 
-## 2. 配方谱系（facilityMaterials，10 配方）
+### 自然小物域（T027.1 景观石 2026-10-31——simple-asset 域第二个 taxonomy 大类消费者）
+
+| 资产 | 入口 | 方法摘要（结构 × 配方 × 特别点） |
+|---|---|---|
+| 景观石 | `assets/asset_garden_rock.asset.ts` | 置石单石：**size:6 多槽形态谱**（simple-asset 域首个非 DEV 多槽消费者——槽差异轴 = 体量三档〔主景/腰石/点石 Spec §2 全 Verified〕× 姿态〔立/卧/斜倚〕× 圆棱谱位；槽内 morphSeed→mulberry32 确定性形变〔seedstack 同型〕）；**首个埋深语义资产**（minY<0「山有脉石有根」≥10cm 强条按档比例化——贴地纪律让位于埋深语义，assetTaxonomy minY 断言升双域）；Ico/Box 细分 + 确定性噪声位移 + 参数域钳制护栏（幅度带圆 [0.04,0.08]<中 [0.10,0.15]<棱 [0.17,0.24] 互不相交——变体不跨石种读向端点）；rock-grain（default/ochre）+ rock-moss（moss 卡 v 域苔被带）；三卡石色链 = 多槽 × 卡正交首例；heightRange 全高口径（含埋深段——实测落带统一，露出高带记模块头） |
+
+## 2. 配方谱系（facilityMaterials，12 配方）
 
 | 配方 | 语义 | 消费者 |
 |---|---|---|
@@ -46,6 +52,8 @@
 | cast-iron | 粗砂颗粒 | hydrant 底座、**road_barrier 底座** |
 | paint-matte-fade | 哑光日晒褪色 | signpost 牌面 |
 | **rubber-mold**（T025.1 新增） | 橡胶模压：中低频胶料色斑（vnoise）+ 细颗粒（高频白噪，幅度收小） | **wheelstop 本体、speedbump 黄段/黑段**（双色同键共享 program） |
+| **rock-grain**（T027.1 新增） | 岩石粗面：中低频矿物色斑（vnoise）+ **竖向侵蚀槽**（u×34/v×2.4 各向异性，槽暗脊亮）+ 粗颗粒（糙度主导）+ 基部土接壤微暗带；零法线调制（棱面感归 flatShading） | **garden_rock default 灰青 + ochre 黄褐**（跨底色同键共享 program——rubber-mold 同则） |
+| **rock-moss**（T027.1 新增） | 同石面粗面（`ROCK_SURFACE_GLSL` 单源公共段内嵌零复制）+ **v 域破碎边缘苔被带**（过渡带 [0.34,0.58]±噪声 0.11；苔糙 +0.05/石 −0.05；通道比常量按**线性工作色域**换算——sRGB 直除弱化一半） | **garden_rock moss 苔面卡**（独立键——苔被带烘进 GLSL 常量，零 uniform 纪律不破） |
 
 > 批 B（T025.2）**零新配方**：全部复用谱系（paint-matte-fade / metal-brush-pole / metal-brush-worn / grain-fine / cast-iron）+ 纯底材不注入件（花箱内衬白/土面深褐）——「复用零新配方」为轻量批最省形态先例；双径柱同配方异底材（骨架 vs 柱底色差走 uniform）= 同键 program 共享的参数化消费面先例。
 >
@@ -65,6 +73,9 @@
 - **真凹孔环带分段（批 C）**：平面环带上开凹孔 = Ring 弧段按孔位让位（切线角 asin 闭合）+ 沉孔筒 `scale(-1,1,1)` 镜像法线内壁 + 沉腔托板封底——孔不凸出、maxY 恒 = 环带顶（浇筑孔/泄水孔通用）。
 - **单值材质合批第二例（批 C）**：manhole 整件单配方 merge useGroups=false（批 A pedestrian_barrier 后第二例）——单相材质件（铸铁原色）1 draw call。
 - **设备件 family 缺席先例（批 C）**：taxonomy = `{category:'facility'}` 不填 family（无诚实归属——§8 不投机；GLB device 目录「同名大类无 family」同粒度）——EXPECTED_TAXONOMY 无 family 行第三例（seedstack 先例后），family 值扩展留消费者聚簇后（T028）。
+- **size:N 多槽轻量消费先例（T027.1）**：shapeFamily 声明是 D19 通用架构机制——simple-asset 的「形态槽随机路由」分裂信号指**树族式家族形态向量体系**（族级 Baseline 对账/形态筛选门/契约层），轻量 size:N 声明 + 本资产私有槽谱（差异轴记模块头）不触发分裂；与 size:1 色卡闸门（D50）正交组合 = 多槽 × 卡首例（槽谱位跨卡几何共享）。
+- **埋深语义资产先例（T027.1）**：下端埋土类资产（「山有脉石有根」）几何 minY<0 为正确形态——贴地纪律让位于现实语义；公共落带断言升级双域（贴地 =0 ∥ 埋深 ≥ −30%×声明高带上界）；meta.heightRange 报**全高带**（max−min 与断言口径统一），露出高带记模块头。
+- **配方烘入通道比的线性色域换算（T027.1 首证实测）**：GLSL 内烘入的通道比常量必须按**线性工作色域**换算（three r186 默认色彩管理）——sRGB 域直除比值会被线性化削弱约一半（首版 (0.837,0.830,1.271) → 修正 (0.685,0.669,1.664)）；后续色相域配方首查项。
 
 ## 4. 导航
 
@@ -77,3 +88,6 @@
 - 批 C Spec：`docs/research/device-p1-reference.md` @1.0（终审通过 2026-09-29——三路硬数值独立重拉逐字一致；政府公文源 yixing.gov.cn 直拉为最强锚）
 - 批 C 任务书与完成记录：`tasks/025.3-device-p1.md`
 - 批 C 取证：`docs/acceptance/T025/025.3/`
+- T027.1 Spec：`docs/research/garden-rock-reference.md` @1.0（终审通过 2026-10-31——承重锚独立重拉逐位一致：埋深 10cm/H-L 公式/坐凳 40–45cm/三不等/一立一平一卧）
+- T027.1 任务书与完成记录：`tasks/027.1-garden-rock.md`
+- T027.1 取证：`docs/acceptance/t027/027.1/`

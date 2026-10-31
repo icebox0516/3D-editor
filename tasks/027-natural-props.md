@@ -18,7 +18,7 @@
 
 | # | 成员 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
-| 1 | 景观石（置石 + seed 变体） | 027.1 | `asset_garden_rock`（命名随 Workflow 裁定回填） | `docs/research/garden-rock-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——域首例：类型学档位裁定 + 石材质语言首证 + 变体轴首证）** → [027.1-garden-rock.md](027.1-garden-rock.md) |
+| 1 | 景观石（置石 + seed 变体） | 027.1 | `asset_garden_rock.asset.ts` | `docs/research/garden-rock-reference.md` **@1.0** | **done（2026-10-31 单会话全链——自然小物域首例：nature 大类转现役 + natural-prop family 首例 + 首个埋深语义资产 + size:6 多槽 + rock-grain/rock-moss 石材质语言首证）** → [027.1-garden-rock.md](027.1-garden-rock.md) |
 | 2 | 树桩（枯木桩） | 027.2 | — | — | 规划（皮语言/断面年轮引用树族先例索引，不重研） |
 | 3 | 岩石/砾石组 | 027.3 | — | — | 规划（散布消费主力——T003 联动；单石 + 散布成组） |
 | 4 | 枯倒木（倒木/枯枝组） | 027.4 | — | — | 规划（池外·用户扩充 2026-10-01——自然野趣轴，与树桩共材质语言） |
@@ -46,4 +46,5 @@
 
 ## 完成记录
 
-（立项 2026-10-01——用户指令五 epic 批量立项；首成员未立）
+- **027.1 景观石 done 2026-10-31**（单会话全链 D47——「继续」指令沿 026.x 先例按 PROGRESS 下一步序列启动）：详见 [027.1 完成记录](027.1-garden-rock.md)。要点：Workflow 判定 simple-asset 适用确认（size:N 轻量槽消费边界裁定沉淀 precedents）；Spec @1.0 终审 PASS；6 槽形态谱（体量三档 × 姿态 × 圆棱——护栏参数域钳制）；首个埋深语义资产（minY 断言升双域 + heightRange 全高口径裁定）；rock-grain/rock-moss 两新配方（线性色域换算先例）；三卡石色链（多槽 × 卡正交首例）；视觉验收 PASS 零 S 级 + 观察位 8 项；测试基线 471 文件 8839 全绿。下一成员候选 = 027.2 树桩。
+- 立项 2026-10-01——用户指令五 epic 批量立项。

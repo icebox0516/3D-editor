@@ -1,0 +1,57 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": false,
+    "labels": [
+      "全部87",
+      "收藏0",
+      "vehicle6",
+      "facility18",
+      "nature1",
+      "plant50",
+      "character4",
+      "建筑4",
+      "设备1",
+      "消防设施1",
+      "公共设施1",
+      "道路设施1"
+    ]
+  },
+  "thumb": {
+    "name": "景观石",
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 3,
+    "titles": [
+      "当前色卡：灰青",
+      "切换到「黄褐」",
+      "切换到「苔面」"
+    ],
+    "store": null
+  },
+  "placed1": {
+    "err": "sceneManager-not-mounted"
+  },
+  "ochreClick": {
+    "clicked": true,
+    "store": "{\"asset_garden_rock\":\"ochre\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      true,
+      false
+    ],
+    "store": "{\"asset_garden_rock\":\"ochre\"}"
+  },
+  "placed2": {
+    "err": "sceneManager-not-mounted"
+  },
+  "consoleLog": []
+}

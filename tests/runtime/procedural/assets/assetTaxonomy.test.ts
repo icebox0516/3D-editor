@@ -66,6 +66,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_shuttle: { category: 'vehicle', family: 'automobile' }, // T026.3 车辆批二——接驳车（单样本不另立 bus family——任务书待裁决位 2；单厢构型首证 + 窄体小轮独立特征位）
   asset_truck: { category: 'vehicle', family: 'automobile' }, // T026.3 车辆批二——厢式货车（两段剪影首证；悬置公告锚直用——契约四消费者转正收口）
   asset_bicycle: { category: 'vehicle', family: 'bicycle' }, // T026.4 契约定稿后首个纯消费新成员——自行车（**bicycle family 首例值**：非机动车聚簇，与 automobile 不同界〔零契约层——不消费 vehicleShapeProfile〕；与设施件 asset_bike_rack 跨 kind 并存；size:1 卡链第八消费者〔D50〕+ bike_rack 尺寸兼容联动承重）
+  asset_garden_rock: { category: 'nature', family: 'natural-prop' }, // T027.1 自然小物首例——景观石（**nature 大类首个真实消费者**〔值域 8 值之一预留 D21 点名，零 enum 扩展〕+ **natural-prop family 首例值**：T027 六成员规划〔景观石/树桩/岩石组/枯倒木/汀步石/假山叠石〕同域聚簇——树桩枯倒木非石类，family 名取域语义；size:6 多槽形态谱〔simple-asset 域首个非 DEV 多槽消费者〕+ 三卡石色链 + 首个埋深语义资产〔minY<0「山有脉石有根」——实测落带 minY 断言升级见该 it〕）
   asset_seedstack: { category: 'dev' }, // DEV 管线验证资产：无族可归，不填 family / proceduralProfile
 };
 
@@ -78,6 +79,7 @@ const FAMILY_MAJOR: Record<AssetTaxonomyFamily, AssetTaxonomyCategory> = {
   automobile: 'vehicle', // T026.1 轿车首消费者（机动车聚簇——family 层首例配对；大类 vehicle 已有值）
   bicycle: 'vehicle', // T026.4 自行车首消费者（非机动车聚簇——family 层首例配对，沿 automobile 同型；大类 vehicle 已有值）
   people: 'character', // T026.2 行人/工作人员首消费者（人物族——人物域首例；大类 character 已有值〔GLB manifest 目录证据〕，family 层首例配对，沿 automobile 同型）
+  'natural-prop': 'nature', // T027.1 景观石首消费者（自然小物域首例——nature 大类首个真实消费者；最小配对行 = 编译期强制同步，EXPECTED_TAXONOMY 登表行归 Step 3 接线）
   'public-facility': 'facility',
   'road-facility': 'facility',
   'fire-safety': 'facility',
@@ -143,7 +145,7 @@ describe('proceduralProfile 尺寸声明（数值纪律 + 实测落带）', () =
     }
   });
 
-  it('实测落带 + 跨资产程序键全局唯一：细模档包围盒落在声明带内（跨形态槽全枚举； minY = 0 贴地前提）；全部程序键零碰撞', () => {
+  it('实测落带 + 跨资产程序键全局唯一：细模档包围盒落在声明带内（跨形态槽全枚举； minY = 0 贴地 ∥ 有界埋深负域——T027.1 景观石首开埋深语义）；全部程序键零碰撞', () => {
     // 跨资产程序键收容断言（T020 阶段二第 10 条，替代原 11 个 Materials 测试的逐对「零碰撞」it）：
     // 一次遍历收集全部声明 proceduralProfile 的注册资产 × 全部槽位 × high 档的全部
     // customProgramCacheKey（materialsOf 数组/单值两形态逐材质 + customDepthMaterial 若有），
@@ -182,11 +184,15 @@ describe('proceduralProfile 尺寸声明（数值纪律 + 实测落带）', () =
           }
           source.geometry.computeBoundingBox();
           const bb = source.geometry.boundingBox!;
-          // 高度定义前提：原点 = 底面中心（minY = 0）
-          expect(bb.min.y, `${meta.id} slot-${slot} minY 应为 0（贴地语义）`).toBeCloseTo(0, 5);
+          const h = profile.heightRange;
+          // 高度定义前提：原点 = 底面中心；底面纵向位置两态——贴地（minY = 0，全库常态）
+          // 或埋深（minY ∈ 有界负域：下端埋土语义资产——T027.1 景观石首例「山有脉石有根」
+          // Spec §2 #4 锚 ≥10cm；埋深上界 = 声明高带的 30%（实测最大 0.496/2.77 ≈ 18%，容差带）
+          const minYBound = -(h?.max ?? 0) * 0.3;
+          expect(bb.min.y, `${meta.id} slot-${slot} minY 应为 0（贴地）或 ≥ ${minYBound.toFixed(3)}（埋深语义）`).toBeGreaterThanOrEqual(minYBound - RANGE_EPSILON);
+          expect(bb.min.y, `${meta.id} slot-${slot} minY 不应高于地面（>0 = 悬浮）`).toBeLessThanOrEqual(RANGE_EPSILON);
           const height = bb.max.y - bb.min.y;
           const width = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
-          const h = profile.heightRange;
           if (h !== undefined) {
             expect(height, `${meta.id} slot-${slot} 实测高 ${height.toFixed(4)} 越出声明带 [${h.min}, ${h.max}]`).toBeGreaterThanOrEqual(h.min - RANGE_EPSILON);
             expect(height).toBeLessThanOrEqual(h.max + RANGE_EPSILON);
