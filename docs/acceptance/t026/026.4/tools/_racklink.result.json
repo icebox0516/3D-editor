@@ -1,0 +1,50 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932
+  },
+  "rackPlaced": true,
+  "rackStats": {
+    "drawCalls": 33,
+    "triangles": 2182,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 8,
+    "objects": 1
+  },
+  "templateInjected": {
+    "templates": 1
+  },
+  "menuResult": {
+    "ok": true,
+    "step": "clicked"
+  },
+  "linkStatsAfterOpen": {
+    "drawCalls": 13,
+    "triangles": 3798,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 8,
+    "objects": 0
+  },
+  "heroShots": [
+    {
+      "drawCalls": 43,
+      "triangles": 5966,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9,
+      "objects": 0
+    },
+    {
+      "drawCalls": 43,
+      "triangles": 5966,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9,
+      "objects": 0
+    }
+  ],
+  "cleanup": "template-removed",
+  "consoleLog": []
+}

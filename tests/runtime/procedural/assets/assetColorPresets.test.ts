@@ -59,6 +59,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_suv: [DEFAULT_COLOR_PRESET_ID, 'black', 'gray', 'silver', 'red', 'blue'], // T026.3 车辆批二——SUV 六卡沿轿车域（Spec §SUV 4：色域按中国私家车流整体分布映射，hex 引轿车同涂层体系实测簇；size:1 卡链第五消费者）；车变轮不变（行李架/黑色包边/轮组恒定）
   asset_shuttle: [DEFAULT_COLOR_PRESET_ID, 'green', 'yellow'], // T026.3 车辆批二——接驳车园区语境三卡：default 工业素色白权重主卡 + green 青绿 / yellow 明黄变体（hex 为工业漆候选区间取值非实测锚——Spec §接驳车 4 明确标档；卡 id 'green' 入域记档；size:1 卡链第六消费者）；卡变只动车漆基调组（浅色顶棚/座椅色块/轮组跨卡恒定）
   asset_truck: [DEFAULT_COLOR_PRESET_ID, 'blue', 'green'], // T026.3 车辆批二——货车**驾驶室漆**三卡：default 白主流 + blue 蓝 / green 绿厂色变体（hex 候选区间取值非实测锚——Spec §货车 4 标档；size:1 卡链第七消费者）；**厢体恒白独立恒定组不入卡**（单 varying 层纪律——灰厢变体不立卡记档）；车变厢不变、车变轮不变
+  asset_bicycle: [DEFAULT_COLOR_PRESET_ID, 'silver', 'gray', 'blue', 'green', 'white'], // T026.4 自行车**车架漆**六卡（size:1 卡链第八消费者〔D50〕）：default 消光炭黑权重主卡（传统 28″ 黑色经典相 + 厂商消光木炭灰带双证据）+ silver 珍珠银灰 / gray 消光深灰（厂商城市色板中性消光簇）+ blue 共享蓝 / green 青桔青绿（共享色系点缀）+ white 雪山白（Escape 色板在列可选卡）；hex 全落 Spec §6.2 证据色相域候选带（色板仅色名无色值——候选带标 Inferred）；车变轮不变（胎/鞍/把胶/辐条/金属件/挡泥板/车筐恒色结构面，跨卡几何共享）
   asset_people_standing: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例服装卡——便装六卡（standing/walking 共享 peopleConfigs CASUAL_UPPER_PRESETS 单源）：default 深藏青（街景快筛主导簇 Spec §4.2，中性主导证据）+ black/white/gray/khaki/blue；衣变体不变（只改上装基调面，下装中性深固定——D44 #1 人物移植）
   asset_people_walking: [DEFAULT_COLOR_PRESET_ID, 'black', 'white', 'gray', 'khaki', 'blue'], // T026.2 人物域首例组——便装六卡与 standing 同组复用（姿态/身份 = 资产 id ∥ 服装色 = preset 卡，双轴分离）
   asset_people_worker: [DEFAULT_COLOR_PRESET_ID, 'sanitation', 'security', 'cleaner'], // T026.2 worker 专属制服四卡：default 荧光黄绿（GB 20653 高可视语义 + pixel #A8D848）/ sanitation 环卫橘红（#F04800–60 带下缘）/ security 保安深蓝（#181830 带）/ cleaner 保洁灰（Spec §4.1）；反光条与下装跨卡恒定
@@ -70,7 +71,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('73 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73）', () => {
+  it('74 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73；T026.4 自行车六卡 73→74）', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);

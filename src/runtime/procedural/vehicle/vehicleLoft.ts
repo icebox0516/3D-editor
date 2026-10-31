@@ -11,6 +11,8 @@
  * - asset_sedan.asset.ts（首轮消费者——T026.3 抽离迁移为纯机械搬移，行为零变化，
  *   sedan 既有 8 测试全绿为证）
  * - asset_suv.asset.ts / asset_shuttle.asset.ts / asset_truck.asset.ts（T026.3 批二）
+ * - asset_bicycle.asset.ts（T026.4——消费 loftGeometry〔挡泥板 U 形弯板〕；tubeBetween 本地
+ *   实现不入共享〔单消费者不升格，D49 #4 后续轮记档〕）
  *
  * 纪律：本模块只放「换一辆车还成立」的几何工具（organization.md §1 判定口诀）——
  * 零资产数值、零资产语义进本模块；全部为纯函数（每次调用新建 BufferGeometry，

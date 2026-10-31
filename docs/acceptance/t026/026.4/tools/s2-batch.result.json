@@ -1,0 +1,59 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "iw": 1920,
+    "ih": 1080
+  },
+  "shots": [
+    {
+      "file": "s2-detail-4m.png",
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "file": "s2-identity-az90.png",
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "file": "s2-identity-az35.png",
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    },
+    {
+      "file": "s2-identity-rear.png",
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 4470,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      }
+    }
+  ],
+  "consoleLog": []
+}

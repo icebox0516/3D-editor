@@ -1,0 +1,52 @@
+{
+  "placed": true,
+  "orbitCycles": 12,
+  "orbitSample": [
+    {
+      "v": {
+        "distance": 15,
+        "azimuthDeg": 0,
+        "elevationDeg": 12
+      },
+      "triangles": 11366,
+      "drawCalls": 33
+    },
+    {
+      "v": {
+        "distance": 15,
+        "azimuthDeg": 315,
+        "elevationDeg": 12
+      },
+      "triangles": 11366,
+      "drawCalls": 33
+    },
+    {
+      "v": {
+        "distance": 4,
+        "azimuthDeg": 90,
+        "elevationDeg": 8
+      },
+      "triangles": 9474,
+      "drawCalls": 28
+    },
+    {
+      "v": {
+        "distance": 40,
+        "azimuthDeg": 90,
+        "elevationDeg": 8
+      },
+      "triangles": 11366,
+      "drawCalls": 33
+    }
+  ],
+  "cleared": true,
+  "statsAfterClear": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 9,
+    "objects": 0
+  },
+  "consoleLog": []
+}

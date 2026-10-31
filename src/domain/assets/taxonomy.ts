@@ -53,6 +53,13 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // vehicle/vehicleShapeProfile 同界〔轿车/SUV/接驳车/货车 T026 成员〕；
   // 配对约束：仅配 vehicle——大类 vehicle 已有值，本值为 family 层首例）
   'automobile',
+  // 非机动车聚簇（T026.4 自行车首消费者——城市通勤自行车；与 automobile
+  // 不同界：无机动车车身契约消费（零契约层纯消费成员，任务书立项选型
+  // 裁定）；与设施件 asset_bike_rack 跨 kind 并存〔bike_rack = facility
+  // public-facility，停放联动 = 尺寸兼容带非同族〕；配对约束：仅配
+  // vehicle——大类 vehicle 已有值，本值为 family 层首例，沿 automobile
+  // 同型先例）
+  'bicycle',
   // 人物（T026.2 行人/工作人员首消费者——人物域首例；与人物契约层
   // people/peopleShapeProfile 草案同界〔行人/工作人员/后续人物成员〕；
   // 配对约束：仅配 character——大类 character 已有值〔GLB manifest 目录

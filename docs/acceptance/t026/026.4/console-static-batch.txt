@@ -1,0 +1,4 @@
+T026.4 console 取证 · 轮1「静态批」（visual-batch.mjs，8 帧：身份三特征×3 + 4m 细读 + 五车群像 + 六卡横排 + 尺度横照 + 倾角/接地）
+collector: console.error/console.warn 全动作覆写收集（导航后安装，单页无重载）
+consoleLog = []
+

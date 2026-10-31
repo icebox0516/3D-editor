@@ -1,0 +1,47 @@
+{
+  "toggleRetry": {
+    "attempts": 1,
+    "expanded": true
+  },
+  "dotsCheck": {
+    "found": true,
+    "hasStrip": true,
+    "dotCount": 6,
+    "dotTitles": [
+      "当前色卡：炭黑",
+      "切换到「银灰」",
+      "切换到「深灰」",
+      "切换到「蓝」",
+      "切换到「青绿」",
+      "切换到「白」"
+    ],
+    "storeBefore": null
+  },
+  "afterClick": {
+    "activeAfter": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "storeAfterClick": "{\"asset_bicycle\":\"blue\"}",
+  "activeReload": {
+    "active": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false
+    ],
+    "store": "{\"asset_bicycle\":\"blue\"}"
+  },
+  "blueScan": {
+    "ok": false,
+    "w": 1292
+  },
+  "consoleLog": []
+}

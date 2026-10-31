@@ -1,0 +1,98 @@
+{
+  "canary": {
+    "cw": 1292,
+    "ch": 932,
+    "iw": 1920,
+    "ih": 1080
+  },
+  "placedSheet": true,
+  "sheetStats": {
+    "drawCalls": 80,
+    "triangles": 21476,
+    "geometries": 19,
+    "textures": 5,
+    "programs": 11,
+    "objects": 5
+  },
+  "placedCards": true,
+  "cardsStats": {
+    "drawCalls": 63,
+    "triangles": 22718,
+    "geometries": 19,
+    "textures": 5,
+    "programs": 11,
+    "objects": 6
+  },
+  "placedScale": true,
+  "scaleStats": {
+    "drawCalls": 85,
+    "triangles": 83858,
+    "geometries": 23,
+    "textures": 5,
+    "programs": 20,
+    "objects": 6
+  },
+  "frames": [
+    {
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 3798,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      },
+      "key": "bicycle-34"
+    },
+    {
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 3798,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      },
+      "key": "bicycle-side"
+    },
+    {
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 3798,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      },
+      "key": "bicycle-rear"
+    },
+    {
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 3798,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 9,
+        "objects": 1
+      },
+      "key": "bicycle-detail"
+    },
+    {
+      "placed": true,
+      "stats": {
+        "drawCalls": 13,
+        "triangles": 3798,
+        "geometries": 23,
+        "textures": 5,
+        "programs": 20,
+        "objects": 1
+      },
+      "key": "bicycle-lean"
+    }
+  ],
+  "consoleLog": []
+}

@@ -1,0 +1,11 @@
+T026.4 console 取证 · 轮2「旋转/操作批」（任务书 §四：静态批之外的全部操作面）
+主证据 _orbit.mjs：三卡混排 × 12 机位环绕（az 0/45/90/135/180/225/270/315 + el 4/28 + dist 4/40）+ Home + unfreeze/refreeze + clear
+consoleLog = []
+
+—— 轮2 附属操作批（同款收集器：导航后安装 / 重载后重装〔025.1 教训〕）——
+[ui-smoke.result.json] UI 冒烟全链（六色点渲染判据→点 blue 卡→Ghost→落地→Escape→重载→重放→Home 近景） → consoleLog = []
+[_racklink.result.json] bike_rack 联动链（localStorage 模板注入→重载→菜单 文件→新建场景▾→openScene→联动帧×4→模板清理） → consoleLog = []
+[_fixup.mjs stdout 存档] 补拍批（家族群像复拍 az35 / 四汽车正交单放 / 六卡正交固定机位） → consoleLog = []
+[_cardsample.mjs stdout 存档] 六卡逐卡单放采样批（六轮 place/screenshot/clear） → consoleLog = []
+
+结论：两轮 dump 均「零 error 零 warning」。
