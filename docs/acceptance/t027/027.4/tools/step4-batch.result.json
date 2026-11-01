@@ -1,0 +1,335 @@
+{
+  "routing": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "sawTornPair": 5,
+    "longSlots": [
+      0,
+      1,
+      1,
+      0,
+      2,
+      2,
+      2,
+      0,
+      1
+    ],
+    "expectLongTri": 5574,
+    "decayProbe": [
+      {
+        "slot": 0,
+        "groupsDefault": 2,
+        "groupsDecayed": 2,
+        "posDefault": 353,
+        "posDecayed": 353,
+        "samePosCount": true
+      },
+      {
+        "slot": 2,
+        "groupsDefault": 2,
+        "groupsDecayed": 2,
+        "posDefault": 293,
+        "posDecayed": 293,
+        "samePosCount": true
+      },
+      {
+        "slot": 3,
+        "groupsDefault": 2,
+        "groupsDecayed": 2,
+        "posDefault": 311,
+        "posDecayed": 311,
+        "samePosCount": true
+      }
+    ]
+  },
+  "results": [
+    {
+      "label": "empty-baseline",
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 14,
+      "textures": 5,
+      "programs": 5,
+      "objects": 0
+    },
+    {
+      "label": "slot0-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 1214,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-0-identity.png"
+    },
+    {
+      "label": "slot1-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 1590,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-1-identity.png"
+    },
+    {
+      "label": "slot2-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 954,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-2-identity.png"
+    },
+    {
+      "label": "slot3-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 1054,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-3-identity.png"
+    },
+    {
+      "label": "slot4-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 1054,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-4-identity.png"
+    },
+    {
+      "label": "slot5-identity",
+      "placed": true,
+      "dc": 7,
+      "tri": 662,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-5-identity.png"
+    },
+    {
+      "label": "slot1-rootplate-side",
+      "placed": true,
+      "dc": 7,
+      "tri": 1590,
+      "obj": 1,
+      "prog": 8,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "slot-1-rootplate-side.png"
+    },
+    {
+      "label": "endface-diff-saw-vs-torn",
+      "placed": true,
+      "dc": 11,
+      "tri": 2254,
+      "obj": 2,
+      "prog": 8,
+      "dist": {
+        "high": 2,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "endface-diff-saw-vs-torn.png"
+    },
+    {
+      "label": "contact-sheet",
+      "placed": true,
+      "dc": 31,
+      "tri": 11862,
+      "obj": 12,
+      "prog": 9,
+      "dist": {
+        "high": 11,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 1
+      },
+      "file": "contact-sheet-6slots-2cards.png"
+    },
+    {
+      "label": "domain-deadwood-vs-stump",
+      "placed": true,
+      "dc": 41,
+      "tri": 23062,
+      "obj": 16,
+      "prog": 10,
+      "dist": {
+        "high": 14,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 2
+      },
+      "file": "domain-deadwood-vs-stump.png"
+    },
+    {
+      "label": "domain-deadwood-vs-stump-side",
+      "placed": true,
+      "dc": 37,
+      "tri": 18454,
+      "obj": 16,
+      "prog": 10,
+      "dist": {
+        "high": 13,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 3
+      },
+      "file": "domain-deadwood-vs-stump-side.png"
+    },
+    {
+      "label": "moss-uscandecayed-slot0",
+      "placed": true,
+      "dc": 7,
+      "tri": 1214,
+      "obj": 1,
+      "prog": 10,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "moss-uscandecayed-slot0.png"
+    },
+    {
+      "label": "moss-uscan-default-slot0",
+      "placed": true,
+      "dc": 7,
+      "tri": 1214,
+      "obj": 1,
+      "prog": 10,
+      "dist": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "moss-uscan-default-slot0.png"
+    },
+    {
+      "label": "scale-human-anchor",
+      "placed": true,
+      "dc": 33,
+      "tri": 10162,
+      "obj": 8,
+      "prog": 12,
+      "dist": {
+        "high": 8,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "scale-human-anchor.png"
+    },
+    {
+      "label": "scene-group-wild",
+      "placed": true,
+      "dc": 31,
+      "tri": 80174,
+      "obj": 12,
+      "prog": 19,
+      "dist": {
+        "high": 10,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 2
+      },
+      "file": "scene-group-wild.png"
+    },
+    {
+      "label": "batch-same-slot-pair",
+      "placed": true,
+      "dc": 7,
+      "tri": 2414,
+      "obj": 2,
+      "prog": 19,
+      "dist": {
+        "high": 2,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "batch-same-slot-pair.png"
+    },
+    {
+      "label": "tri-batch-9-longslots",
+      "placed": true,
+      "dc": 15,
+      "tri": 11162,
+      "obj": 9,
+      "prog": 19,
+      "dist": {
+        "high": 9,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "file": "tri-batch-9-longslots.png"
+    }
+  ],
+  "turntableConsole": []
+}

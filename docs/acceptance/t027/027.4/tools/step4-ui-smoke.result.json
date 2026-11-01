@@ -1,0 +1,69 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": true,
+    "chipText": "nature4",
+    "active": true,
+    "cards": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_tree_stump"
+    ]
+  },
+  "card": {
+    "name": "枯倒木",
+    "order": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_tree_stump"
+    ],
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 2,
+    "titles": [
+      "当前色卡：新鲜",
+      "切换到「腐朽」"
+    ],
+    "swatches": [
+      "rgb(110, 99, 87)",
+      "rgb(87, 82, 75)"
+    ],
+    "store": null
+  },
+  "placeStats": {
+    "before": {
+      "dc": 3,
+      "tri": 14
+    },
+    "afterPlaced": {
+      "dc": 9,
+      "tri": 1684,
+      "obj": 0
+    },
+    "afterDecayedPlaced": {
+      "dc": 9,
+      "tri": 2378,
+      "obj": 0
+    }
+  },
+  "decayedClick": {
+    "clicked": true,
+    "store": "{\"asset_deadwood\":\"decayed\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      true
+    ],
+    "store": "{\"asset_deadwood\":\"decayed\"}"
+  },
+  "consoleLog": []
+}

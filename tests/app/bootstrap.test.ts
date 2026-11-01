@@ -433,6 +433,7 @@ describe('registerAssets', () => {
       'asset_bike_rack',
       'asset_bollard',
       'asset_cctv_camera',
+      'asset_deadwood', // T027.4 自然小物第四例——枯倒木（**natural-prop family 第四消费者〔零扩〕·散布消费候选**：躺卧残体轴与树桩姿态轴正交域界〔DB44 45° 倾斜界〕+ 形态类四型 × 径级 × 长径比 size:6 槽谱〔长木类 6.5–11 与短段类 2–3 参数域互不相交〕+ **第四种 minY 语义「长轴接触」**〔minY 沿全长 ≈0 + 微陷 5–15cm〕+ 双卡皮相〔default 新鲜 stump-bark 直复用 ∥ decayed deadwood-bark-decayed 新键——苔覆 u 域重力梯度带=覆位语境链第三数据点〕+ 断面 stump-face 两卡共享恒色）——字典序插入 asset_cctv_camera < asset_deadwood < asset_ev_charger（c < d < e）
       'asset_ev_charger',
       'asset_field_rock', // T027.3 自然小物第三例——野石/砾石（**natural-prop family 第三消费者〔零扩〕·散布消费主力**：粒径两段离散〔漂石端 0.3–1.2 + 卵石端 0.02–0.2——不复用置石带独立锚定；砾石端 ≤6cm 归表面配方线〕× 磨圆四级谱参数域钳制 + 埋深自然嵌土比值带 1/6–1/3 + **单值材质零分组**〔散布主力 1 draw call 档〕+ 三卡〔default/ochre 干石谱位分基面 rock-grain ∥ pebble-smooth + moss 野外语境上部苔带 pebble-moss〕）——字典序插入 asset_ev_charger < asset_field_rock < asset_garden_rock（e < f < g）
       'asset_garden_rock', // T027.1 自然小物首例——景观石（**nature 大类首个真实消费者〔值域 8 值之一预留 D21 点名〕+ natural-prop family 首例值**：size:6 多槽形态谱〔simple-asset 域首个非 DEV 多槽消费者——体量三档 × 姿态 × 圆棱谱位〕+ 首个埋深语义资产〔minY<0「山有脉石有根」〕+ 三卡石色〔default 灰青/ochre 黄褐/moss 苔面〕+ rock-grain/rock-moss 石材质语言首证〔facilityMaterials 10→12〕）——字典序插入 asset_ev_charger < asset_garden_rock < asset_herb_coreopsis（e < g < h）

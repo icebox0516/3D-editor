@@ -6,7 +6,10 @@
  * 域木本衍生残体首消费（树桩皮卡两配方 + 断面恒色共享配方）；
  * T027.3 河磨卵石光滑面增补 pebble-smooth / pebble-moss——野石散布语境首消费
  * （圆/次圆槽水磨面 + 野外阴湿语境上部苔被带；rock-grain 竖向侵蚀槽与河磨光滑
- * 读向矛盾 ⇒ 磨圆谱位分基面，见配方注释）。
+ * 读向矛盾 ⇒ 磨圆谱位分基面，见配方注释）；
+ * T027.4 枯倒木增补 deadwood-bark-decayed——自然物域「直复用 + 新键」首例
+ * （stump-bark / stump-face 跨资产直复用承证 + 倒木苔覆 u 域周向重力梯度带
+ * 新键——覆位语境链第三数据点，见配方注释）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -436,6 +439,44 @@ facColorMul = facFaceHeart * facFaceRing * facFaceRim * (0.97 + 0.06 * facFaceFi
 facRoughDelta = (1.0 - facFaceRing) * 0.05 + (facFaceFiber - 0.5) * 0.05 + (1.0 - facFaceHeartK) * 0.06;`,
 };
 
+/** 倒木腐朽皮（T027.4 asset_deadwood decayed 卡）：stump-bark-decayed 的腐朽语言承接
+ *  + **苔覆带语境反转新表达**——覆位语境链第三数据点（027.3 覆位语境反转先例判据：
+ *  语境不同即新键 ⇒ 独立配方键，直复用记档否决）。
+ *  承接面（与 stump-bark-decayed 同 GLSL 段零改动）：STUMP_BARK_SURFACE_GLSL camphor
+ *  纵裂公共段（皮沟沿干轴走向恒真——u 周向 × v 沿轴的沟槽方向语义在躺卧干身不变；
+ *  基部暗带 v=0 = 大头端——Spec §5 端部沉陷 P1「大头端半陷腐殖土」语义恰对位）+
+ *  剥落谱（Ⅲ 皮脱落部分存在 → Ⅳ 皮完全脱落——斑内去沟 + 冷调提亮灰白风化木，同
+ *  DB44 判据链共语言）。
+ *  反转面（新表达核心）：**苔覆 = u 域周向重力梯度带**（Spec §6 P1/P4 双问一致：
+ *  上面〔天空面〕70–90% → 侧面 20–50% 向下递减 → 底面〔接地侧〕0–5%）——树桩苔覆
+ *  是 v 高度域位置带（地平线中下部带），倒木是 u 周向重力梯度（几何侧契约：u=0.5
+ *  恒重力上面、缝 u=0/1 落底母线——固定 u 带逐实例正确，无需 per-instance 通道；
+ *  rotationJitter 为 yaw 旋不滚轴 ⇒ 帧对跨实例保持）。实现 = 覆率剖面 × 噪声阈值
+ *  模型：cov(d)（d=|u−0.5|×2 周向距顶距离）按 cos 剖面烘 0.90/0.39/0.04 三锚
+ *  （照片带中值），破碎噪声低于剖面处成苔 ⇒ 破碎斑覆率逐带跟踪剖面——顶面近满苔、
+ *  侧翼破碎递减、底面近零。苔绿还原通道比 ×(2.078, 2.873, 1.664) 与 stump-bark-
+ *  decayed 同源同值（皮底 #57524b → 苔绿 #7b8760，线性工作色域换算——027.1 首证
+ *  同则，同园区苔语义跨资产一致）；风倒槽根盘（组 0）同消费本配方——u=0.5 恒盘缘
+ *  重力上侧 ⇒ 盘上缘苔带（P2 新鲜/后期苔覆读向兼容，模块头记档）。
+ *  u 缝容忍（缝落底母线 + 该处覆率近零双避让——野石先例同则）。
+ *  成本 13× hash21 等效（4× vnoise + 1× hash——stump-bark-decayed 同档顶格）。 */
+const PATTERN_DEADWOOD_BARK_DECAYED: FacilityPattern = {
+  key: 'deadwood-bark-decayed',
+  body: /* glsl */ `${STUMP_BARK_SURFACE_GLSL}
+// decayed deadwood bark: exfoliation patches carried over from stump-bark-decayed (same Ⅲ-Ⅴ decay language)
+float facDwPeelN = facVnoise(vUv * vec2(4.4, 2.8));
+float facDwPeel = smoothstep(0.48, 0.64, facDwPeelN);
+vec3 facDwBarkCol = facBarkBase * mix(facBarkGroove, 1.0, facDwPeel) * mix(vec3(1.0), vec3(1.32, 1.36, 1.42), facDwPeel);
+// moss coat: circumferential gravity gradient in u domain (u=0.5 gravity top, seam u=0/1 bottom generatrix)
+float facDwMossD = abs(vUv.x - 0.5) * 2.0; // 0 at sky face, 1 at ground-side seam
+float facDwMossCov = 0.04 + 0.86 * pow(0.5 + 0.5 * cos(3.14159 * facDwMossD), 1.3); // coverage profile: top 70-90% -> side 20-50% -> bottom 0-5%
+float facDwMossEdge = facVnoise(vUv * vec2(5.0, 3.0));
+float facDwMoss = smoothstep(facDwMossEdge - 0.12, facDwMossEdge + 0.12, facDwMossCov); // threshold model: patchy coverage tracks profile
+vec3 facDwMossCol = vec3(2.078, 2.873, 1.664) * (0.92 + 0.10 * facDwMossEdge) * (0.985 + 0.03 * (facBarkGrain - 0.5));
+facColorMul = mix(facDwBarkCol, facDwMossCol, facDwMoss);
+facRoughDelta = mix(facBarkRgh - facDwPeel * 0.04, facBarkRgh + 0.05 + (facDwMossEdge - 0.5) * 0.06, facDwMoss);`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -529,4 +570,11 @@ export function createFacilityStumpBarkDecayedMaterial(params: FacilityBaseParam
  *  uv v=ρ 承载同心环读向） */
 export function createFacilityStumpFaceMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STUMP_FACE);
+}
+
+/** 倒木腐朽皮（T027.4 asset_deadwood decayed 卡）：底材 + camphor 纵裂公共段 + 剥落谱
+ *  + **u 域周向重力梯度苔覆带**配方（苔覆覆位语境反转 ⇒ 与 stump-bark-decayed 独立
+ *  配方键；default 卡直复用 createFacilityStumpBarkMaterial——本资产双卡异键分置） */
+export function createFacilityDeadwoodBarkDecayedMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_DEADWOOD_BARK_DECAYED);
 }

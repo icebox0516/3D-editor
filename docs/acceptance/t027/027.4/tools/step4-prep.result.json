@@ -1,0 +1,315 @@
+{
+  "canary": {
+    "canvases": [
+      [
+        1292,
+        932
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        200,
+        140
+      ]
+    ],
+    "hasPerf": true
+  },
+  "routing": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "pairs": {
+      "0": 8,
+      "1": 110,
+      "2": 15,
+      "3": 4,
+      "4": 50,
+      "5": 64
+    },
+    "pairAll": {
+      "0": 8,
+      "1": 110,
+      "2": 15,
+      "3": 4,
+      "4": 50,
+      "5": 64
+    },
+    "contactBase": {
+      "base": 253,
+      "counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "longBase": 322,
+    "domainBase": 200,
+    "trioBase": 203,
+    "back": {
+      "0": {
+        "morphSeed": 2881609114,
+        "routesTo": 5
+      },
+      "1": {
+        "morphSeed": 1115742233,
+        "routesTo": 0
+      },
+      "2": {
+        "morphSeed": 3825178485,
+        "routesTo": 4
+      },
+      "3": {
+        "morphSeed": 1402408199,
+        "routesTo": 4
+      },
+      "4": {
+        "morphSeed": 2328003068,
+        "routesTo": 5
+      },
+      "5": {
+        "morphSeed": 1936805405,
+        "routesTo": 5
+      }
+    }
+  },
+  "geo": {
+    "rows": [
+      {
+        "label": "canon-slot0",
+        "seed": 2881609114,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0514,
+        "maxX": 2.0072,
+        "maxY": 0.193,
+        "lenX": 2.0072,
+        "spanY": 0.2443,
+        "spanZ": 0.2445,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 8.22
+      },
+      {
+        "label": "canon-slot1",
+        "seed": 1115742233,
+        "preset": "default",
+        "tri": 788,
+        "groups": 2,
+        "minX": -0.111,
+        "minY": -0.0803,
+        "maxX": 2.3812,
+        "maxY": 0.4506,
+        "lenX": 2.4922,
+        "spanY": 0.5309,
+        "spanZ": 1.1089,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 4.69
+      },
+      {
+        "label": "canon-slot2",
+        "seed": 3825178485,
+        "preset": "default",
+        "tri": 470,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0591,
+        "maxX": 1.9609,
+        "maxY": 0.0518,
+        "lenX": 1.9609,
+        "spanY": 0.1109,
+        "spanZ": 0.2469,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 17.68
+      },
+      {
+        "label": "canon-slot3",
+        "seed": 1402408199,
+        "preset": "default",
+        "tri": 520,
+        "groups": 2,
+        "minX": -0.0062,
+        "minY": -0.0766,
+        "maxX": 0.6545,
+        "maxY": 0.1947,
+        "lenX": 0.6607,
+        "spanY": 0.2713,
+        "spanZ": 0.285,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 2.44
+      },
+      {
+        "label": "canon-slot4",
+        "seed": 2328003068,
+        "preset": "default",
+        "tri": 520,
+        "groups": 2,
+        "minX": -0.0049,
+        "minY": -0.062,
+        "maxX": 0.43,
+        "maxY": 0.0974,
+        "lenX": 0.4348,
+        "spanY": 0.1593,
+        "spanZ": 0.1681,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 2.73
+      },
+      {
+        "label": "canon-slot5",
+        "seed": 1936805405,
+        "preset": "default",
+        "tri": 324,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0966,
+        "maxX": 0.6934,
+        "maxY": 0.1473,
+        "lenX": 0.6934,
+        "spanY": 0.2439,
+        "spanZ": 0.2344,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 2.84
+      },
+      {
+        "label": "fallback-seed7",
+        "seed": 7,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0504,
+        "maxX": 1.21,
+        "maxY": 0.0947,
+        "lenX": 1.21,
+        "spanY": 0.1452,
+        "spanZ": 0.1764,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 8.33
+      },
+      {
+        "label": "fallback-seed91",
+        "seed": 91,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0748,
+        "maxX": 1.5793,
+        "maxY": 0.1272,
+        "lenX": 1.5793,
+        "spanY": 0.202,
+        "spanZ": 0.2105,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 7.82
+      },
+      {
+        "label": "fallback-seed404",
+        "seed": 404,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0502,
+        "maxX": 2.047,
+        "maxY": 0.1346,
+        "lenX": 2.047,
+        "spanY": 0.1848,
+        "spanZ": 0.188,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 11.08
+      },
+      {
+        "label": "fallback-seed2027",
+        "seed": 2027,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.076,
+        "maxX": 2.2239,
+        "maxY": 0.179,
+        "lenX": 2.2239,
+        "spanY": 0.255,
+        "spanZ": 0.2399,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 8.72
+      },
+      {
+        "label": "fallback-seed65537",
+        "seed": 65537,
+        "preset": "default",
+        "tri": 600,
+        "groups": 2,
+        "minX": 0,
+        "minY": -0.0688,
+        "maxX": 2.0018,
+        "maxY": 0.1107,
+        "lenX": 2.0018,
+        "spanY": 0.1795,
+        "spanZ": 0.199,
+        "mats": 2,
+        "matKeys": [
+          "facility:stump-bark",
+          "facility:stump-face"
+        ],
+        "xOverY": 11.15
+      }
+    ],
+    "identity": {
+      "rebuild": true,
+      "crossCard": true
+    },
+    "bogusFallsBack": true,
+    "uvTopAbsMean": 0.1398
+  }
+}
