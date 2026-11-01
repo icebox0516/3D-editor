@@ -30,6 +30,12 @@
  *   互异 + 与既有配方键互异 + 断面不复用 wood-slats（消费语义不同）+ face 跨底色共享键、
  *   源组装（年轮/心材/放射纤维 + 纵裂/剥落/苔被带变量 + 苔绿还原通道比常量 + 皮面公共段
  *   内嵌 + 跨底色源逐字一致 + 展开配平同口径）。
+ * - T027.3 Step 2 增补（pebble-smooth / pebble-moss 河磨卵石光滑面——野石散布语境
+ *   首消费，磨圆谱位分基面〔rock-grain 竖向侵蚀槽与水磨浑圆读向矛盾 ⇒ 圆/次圆槽独立
+ *   基面〕，资产 build 行同 Step 交付）：注入存在性与零纹理、两新键互异 + 与既有配方键
+ *   互异 + pebble-smooth 跨底色共享键（野石干石两卡）、源组装（水磨面公共段变量 + 上部
+ *   苔被带 + 通道比常量 + 零侵蚀槽〔不含 rock 公共段——独立主体〕+ 跨底色源逐字一致 +
+ *   展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -40,6 +46,8 @@ import type { InstanceSource } from '../../../../src/runtime/instancing/Instance
 import type { ProceduralBuild } from '../../../../src/runtime/procedural/types';
 import { ProceduralSourceCache } from '../../../../src/runtime/procedural/ProceduralSourceCache';
 import {
+  createFacilityPebbleMossMaterial,
+  createFacilityPebbleSmoothMaterial,
   createFacilityRockMaterial,
   createFacilityRockMossMaterial,
   createFacilityRubberMoldMaterial,
@@ -177,6 +185,23 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
       for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
     }
   });
+
+  it('pebble-smooth / pebble-moss 工厂直出（T027.3）：挂 onBeforeCompile + USE_UV + 各自 facility 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 野石卡代表值（default 灰青·圆/次圆槽 / moss 苔绿——实配在 asset_field_rock build 行）
+    const smooth = createFacilityPebbleSmoothMaterial({ color: 0x727d85, metalness: 0, roughness: 0.9 });
+    const moss = createFacilityPebbleMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(smooth, moss);
+    expect(isInjected(smooth)).toBe(true);
+    expect(isInjected(moss)).toBe(true);
+    expect(smooth.defines?.USE_UV).toBe('');
+    expect(moss.defines?.USE_UV).toBe('');
+    expect(smooth.customProgramCacheKey()).toBe('facility:pebble-smooth');
+    expect(moss.customProgramCacheKey()).toBe('facility:pebble-moss');
+    for (const material of [smooth, moss]) {
+      expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+      for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+    }
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () => {
@@ -265,6 +290,36 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
       'facility:rock-grain',
       'facility:rock-moss',
       'facility:rubber-mold',
+    ]) {
+      expect(existingKeys.has(key)).toBe(false);
+    }
+  });
+
+  it('pebble-smooth / pebble-moss（T027.3）：两新键互异、与既有配方键互异；pebble-smooth 跨底色共享键（野石干石 default/ochre 两卡·圆/次圆槽）', () => {
+    // 消费语义：野石干石两卡同配方不同底色（rock-grain 跨 garden_rock 两卡同则）；野外
+    // 阴湿语境上部+侧面苔被带烘进 GLSL 常量 ⇒ moss 卡独立配方键（rock-moss 苔带同则）
+    const grey = createFacilityPebbleSmoothMaterial({ color: 0x727d85, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilityPebbleSmoothMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.84 });
+    const moss = createFacilityPebbleMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(grey, ochre, moss);
+    expect(grey.customProgramCacheKey()).toBe('facility:pebble-smooth');
+    expect(ochre.customProgramCacheKey()).toBe(grey.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    expect(moss.customProgramCacheKey()).toBe('facility:pebble-moss');
+    expect(moss.customProgramCacheKey()).not.toBe(grey.customProgramCacheKey()); // 上部苔被带 = 独立配方
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），两新键与 rock/rubber/stump 均不在其中
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const key of [
+      'facility:pebble-smooth',
+      'facility:pebble-moss',
+      'facility:rock-grain',
+      'facility:rock-moss',
+      'facility:rubber-mold',
+      'facility:stump-bark',
+      'facility:stump-bark-decayed',
+      'facility:stump-face',
     ]) {
       expect(existingKeys.has(key)).toBe(false);
     }
@@ -451,6 +506,37 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     }
   });
 
+  it('卵石水磨面/野石苔面配方（T027.3）：组装后含矿物斑/细颗粒/基部暗带与上部苔被带变量；零侵蚀槽（不含 rock 公共段——独立主体）；通道比常量烘入；跨底色注入源逐字一致；顶点无 vFacNormal', () => {
+    const grey = createFacilityPebbleSmoothMaterial({ color: 0x727d85, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilityPebbleSmoothMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.84 });
+    crafted.push(grey, ochre);
+    const assembled = assemble(grey);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:pebble-smooth');
+    expect(assembled.fragmentShader).toContain('facPebMottle'); // 中低频矿物色斑（各向同性——同床随机混色读向）
+    expect(assembled.fragmentShader).toContain('facPebGrain'); // 细颗粒缎面微起伏
+    expect(assembled.fragmentShader).toContain('facPebSoil'); // 基部土接壤微暗带（埋深语义材质侧呼应）
+    expect(assembled.fragmentShader).not.toContain('facRockStreak'); // 零方向侵蚀槽（独立主体——不含 rock 公共段）
+    expect(assembled.fragmentShader).not.toContain('facRockMottle');
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = 石体 uv（u 环绕/v 全高归一）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(ochre).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(ochre).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非旋压类配方，顶点保持原样
+
+    const moss = createFacilityPebbleMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(moss);
+    const mossAssembled = assemble(moss);
+    expect(mossAssembled.fragmentShader).toContain('// facility-pattern:pebble-moss');
+    expect(mossAssembled.fragmentShader).toContain('facMossBand'); // v 域破碎边缘苔被带（上部+侧面覆位混合）
+    expect(mossAssembled.fragmentShader).toContain('smoothstep(0.42, 0.60'); // 上部带位（与 rock-moss 观赏语境下部带 [0.34,0.58] 镜像）
+    expect(mossAssembled.fragmentShader).toContain('vec3(0.850, 0.846, 2.005)'); // 下部还原本色通道比（线性工作色域 #7b8760→#727d85 烘进常量）
+    expect(mossAssembled.fragmentShader).toContain('facPebMottle'); // 水磨面公共段内嵌（苔面同享水磨质感——单源无复制）
+    expect(mossAssembled.fragmentShader).not.toContain('facRockStreak');
+    expect(mossAssembled.fragmentShader).toContain('float facVnoise');
+  });
+
   it('树桩三配方（T027.2）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
     // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
     const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
@@ -487,6 +573,32 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     const moss = createFacilityRockMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
     crafted.push(rock, moss);
     for (const material of [rock, moss]) {
+      const assembled = assemble(material);
+      const expanded = expandIncludes(assembled.fragmentShader);
+      expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+      expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+      expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
+      expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+      // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+      expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+      expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+      expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+      expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+    }
+  });
+
+  it('卵石水磨面/野石苔面配方（T027.3）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const smooth = createFacilityPebbleSmoothMaterial({ color: 0x727d85, metalness: 0, roughness: 0.9 });
+    const moss = createFacilityPebbleMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(smooth, moss);
+    for (const material of [smooth, moss]) {
       const assembled = assemble(material);
       const expanded = expandIncludes(assembled.fragmentShader);
       expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）

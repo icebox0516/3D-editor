@@ -1,0 +1,71 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": true,
+    "chipText": "nature3",
+    "active": true,
+    "cards": [
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_tree_stump"
+    ]
+  },
+  "card": {
+    "name": "野石",
+    "indexInPanel": 0,
+    "order": [
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_tree_stump"
+    ],
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 3,
+    "titles": [
+      "当前色卡：灰青",
+      "切换到「黄褐」",
+      "切换到「苔面」"
+    ],
+    "swatches": [
+      "rgb(114, 125, 133)",
+      "rgb(176, 138, 79)",
+      "rgb(123, 135, 96)"
+    ],
+    "store": null
+  },
+  "placeStats": {
+    "before": {
+      "dc": 3,
+      "tri": 14
+    },
+    "afterPlaced": {
+      "dc": 4,
+      "tri": 514,
+      "obj": 0
+    },
+    "afterMossPlaced": {
+      "dc": 4,
+      "tri": 194,
+      "obj": 0
+    }
+  },
+  "mossClick": {
+    "clicked": true,
+    "store": "{\"asset_field_rock\":\"moss\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      false,
+      true
+    ],
+    "store": "{\"asset_field_rock\":\"moss\"}"
+  },
+  "consoleLog": []
+}

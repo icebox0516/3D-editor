@@ -1,0 +1,89 @@
+{
+  "log": [
+    {
+      "name": "slot3-close",
+      "file": "slot-3-identity.png",
+      "best": {
+        "round": 3,
+        "blobs": 2,
+        "topW": 62,
+        "rankW": 62,
+        "culled": 0,
+        "dc": 5,
+        "tri": 654,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot4-close",
+      "file": "slot-4-identity.png",
+      "best": {
+        "round": 3,
+        "blobs": 2,
+        "topW": 42,
+        "rankW": 42,
+        "culled": 0,
+        "dc": 5,
+        "tri": 374,
+        "ok": false
+      }
+    },
+    {
+      "name": "slot5-close",
+      "file": "slot-5-identity.png",
+      "best": {
+        "round": 2,
+        "blobs": 2,
+        "topW": 26,
+        "rankW": 26,
+        "culled": 0,
+        "dc": 5,
+        "tri": 374,
+        "ok": true
+      }
+    },
+    {
+      "name": "ident-diff",
+      "file": "ident-diff-angular-vs-round.png",
+      "best": {
+        "round": 0,
+        "blobs": 3,
+        "topW": 138,
+        "rankW": 138,
+        "culled": 0,
+        "dc": 7,
+        "tri": 2190,
+        "ok": true
+      }
+    },
+    {
+      "name": "trio",
+      "file": "cards3-trio.png",
+      "best": {
+        "round": 2,
+        "blobs": 4,
+        "topW": 62,
+        "rankW": 62,
+        "culled": 0,
+        "dc": 9,
+        "tri": 1934,
+        "ok": true
+      }
+    },
+    {
+      "name": "spectrum",
+      "file": "size-spectrum-6slots.png",
+      "best": {
+        "round": 3,
+        "blobs": 7,
+        "topW": 222,
+        "rankW": 222,
+        "culled": 0,
+        "dc": 15,
+        "tri": 5350,
+        "ok": true
+      }
+    }
+  ],
+  "consoleR2": []
+}

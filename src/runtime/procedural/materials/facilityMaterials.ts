@@ -3,7 +3,10 @@
  * T025.1 批 A 增补 rubber-mold 橡胶模压面——挡车器黑体/减速带黄黑段同配方不同底色；
  * T027.1 石材质语言首证增补 rock-grain / rock-moss——自然小物域首消费（景观石三卡）；
  * T027.2 树皮/断面木质语言增补 stump-bark / stump-bark-decayed / stump-face——自然小物
- * 域木本衍生残体首消费（树桩皮卡两配方 + 断面恒色共享配方）。
+ * 域木本衍生残体首消费（树桩皮卡两配方 + 断面恒色共享配方）；
+ * T027.3 河磨卵石光滑面增补 pebble-smooth / pebble-moss——野石散布语境首消费
+ * （圆/次圆槽水磨面 + 野外阴湿语境上部苔被带；rock-grain 竖向侵蚀槽与河磨光滑
+ * 读向矛盾 ⇒ 磨圆谱位分基面，见配方注释）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -285,6 +288,72 @@ facColorMul = mix(facMossStone, vec3(facMossCoat), facMossBand);
 facRoughDelta = mix(facRockRgh - 0.05, facRockRgh + 0.05 + (facMossEdge - 0.5) * 0.06, facMossBand);`,
 };
 
+/** 卵石水磨光滑面公共段（pebble-smooth / pebble-moss 共用主体——单源定义，ROCK_SURFACE_GLSL 同构）：
+ *  中低频矿物色斑（各向同性）+ 细颗粒缎面微起伏 + 基部土接壤微暗带（埋深语义材质侧呼应，
+ *  facRockSoil 同则——野石埋入比 v∈[1/6,1/3] 与置石埋深带同域）。
+ *  **零方向性侵蚀槽**（T027.3 Step 2 裁决承重点）：rock-grain 的 u×34/v×2.4 竖向侵蚀槽
+ *  是风化立石语言（雨水沿世界竖直向下侵蚀——v=全高归一恒沿重力向）；河磨卵石现实面 =
+ *  水磨浑圆 >95%、大弧面包裹、哑光-缎光（Spec §3/§4 + [P1] 双问）——水中翻滚研磨 =
+ *  各向同性磨蚀，方向性条痕与河磨光滑读向矛盾（大水冲石 0.8–1.2m 中距即占屏可辨）⇒
+ *  圆/次圆谱位独立基面。磨圆光泽读向走底色/roughness 参数面（任务书裁决位 4），颗粒
+ *  幅度较 rock-grain 收敛（缎面微蚀：lum 0.02/rough 0.10 vs 粗面 0.03/0.14）。
+ *  矿物斑幅度 0.13（vs rock-grain 0.15）：河卵石同床随机混色无分选色区（Spec §5 +
+ *  [P1]）——斑层保留承载混色读向、略收敛。u 缝容忍（u=方位角环绕单缝同则）。
+ *  成本 4× hash21 等效（1× vnoise + 1× hash——rubber-mold 同档）。 */
+const PEBBLE_SURFACE_GLSL = /* glsl */ `
+// shared water-worn pebble surface: isotropic mineral mottle + fine satin grain + soil-contact base darkening (zero directional runnels)
+float facPebMottle = facVnoise(vUv * vec2(3.2, 2.2));
+float facPebGrain = facHash21(vUv * 540.0);
+float facPebSoil = 1.0 - 0.07 * (1.0 - smoothstep(0.04, 0.30, vUv.y)); // darkening toward the buried base end
+float facPebLum = (0.91 + 0.13 * facPebMottle) * (0.99 + 0.02 * (facPebGrain - 0.5));
+float facPebRgh = (facPebGrain - 0.5) * 0.10 + (facPebMottle - 0.5) * 0.08;`;
+
+/** 卵石水磨光滑面（T027.3 野石 default/ochre 卡·圆/次圆槽）：哑光-缎光水磨面
+ *  （Spec §4 水磨光泽相干态档），中性明度/糙度乘子——干石任意底色承载（跨卡底色
+ *  差异走材质 uniform 共享 program，rock-grain 同则）。
+ *  差异化位（vs 谱系既有配方）：rock-grain = 竖向侵蚀槽 × 矿物斑 × 粗颗粒（方向性
+ *  条痕）；cast-iron = 各向同性粗砂白噪（颗粒更粗、糙度主导幅度更大）；rubber-mold =
+ *  柔和胶料色斑（无颗粒起伏差）——本配方 = 矿物斑 × 细颗粒缎面微起伏的**零方向槽**
+ *  光滑面语言。成本 4× hash21 等效。 */
+const PATTERN_PEBBLE_SMOOTH: FacilityPattern = {
+  key: 'pebble-smooth',
+  body: /* glsl */ `${PEBBLE_SURFACE_GLSL}
+// water-worn pebble: neutral modulation only (satin-matte gloss reading carried by base roughness uniform; zero directional runnels vs rock-grain)
+facColorMul = vec3(facPebLum * facPebSoil);
+facRoughDelta = facPebRgh;`,
+};
+
+/** 野石苔面（T027.3 野石 moss 卡——全槽共享键）：水磨面 + **上部+侧面苔被带**——
+ *  野外阴湿语境苔覆位（溪流石上部+侧面 ~70% 暴露面积，Spec §4 苔覆相 [P5] 快筛 +
+ *  [GR§4] 阴湿渐覆整面承接），与 rock-moss 观赏置石语境**下部带**（土面接触阴面）
+ *  镜像 ⇒ 独立配方键（覆位语境相反，直复用记档否决）。
+ *  带位推导（烘 GLSL 常量）：野石埋入比 ∈ [1/6,1/3] → 暴露段 v ∈ [0.17,1]~[0.33,1]；
+ *  苔覆 ~70% 暴露面积 → 带下缘 b = 1−0.7×(1−埋入比) ∈ [0.42,0.53] → 过渡带
+ *  [0.42,0.60] ± 噪声破碎 0.11（rock-moss 带破碎同幅；~70% 为照片级快筛证据，
+ *  覆率无可靠全域数值——带位工程带取中值带记档）。
+ *  moss 卡底色语义（沿 027.1 rock-moss 终态裁定同构）：底色 = #7b8760 苔绿基底
+ *  （swatch 同源保持），上部苔被由底色直接承载（乘子≈1），下部由配方按 #7b8760→
+ *  #727d85（**野石 default 卡**——跨资产苔绿同源、还原目标各归本资产 default）
+ *  的**线性工作色域**通道比 ×(0.850, 0.846, 2.005) 还原灰青石本色（027.1 首证
+ *  实测修正同则——sRGB 直除弱化一半）；苔绿↔石色混合域全烘进 GLSL 常量（零
+ *  uniform 纪律不破）。
+ *  糙度：苔被 +0.05（回收处 clamp 1.0）、还原石 −0.05（对齐 default 卡 0.90）。
+ *  基面统一水磨面（moss 卡全槽共享键）：主消费语境 = 野外阴湿溪流（圆-次圆石
+ *  [P5]——露石下部 = 水下/近水光滑段 [P1]）；棱角槽次要消费位（P3 边石苔为
+ *  阴面/下部少量泥苔——非本卡上部带语义）光滑基近距差异弱、中距不可辨（§8）。
+ *  成本 7× hash21 等效（2× vnoise + 1× hash——rock-grain 同档）。 */
+const PATTERN_PEBBLE_MOSS: FacilityPattern = {
+  key: 'pebble-moss',
+  body: /* glsl */ `${PEBBLE_SURFACE_GLSL}
+// field moss coat: upper+side broken band in v domain (wild humid context ~70% of exposed area; mirror of rock-moss lower band)
+float facMossEdge = facVnoise(vUv * vec2(5.5, 3.2));
+float facMossBand = smoothstep(0.42, 0.60, vUv.y + (facMossEdge - 0.5) * 0.22);
+vec3 facMossStone = vec3(0.850, 0.846, 2.005) * (facPebLum * facPebSoil); // lower: grey-cyan stone restored from moss-green base (linear working-space channel ratio, sRGB #7b8760 -> #727d85)
+float facMossCoat = (0.90 + 0.13 * facMossEdge) * (0.99 + 0.02 * (facPebGrain - 0.5)); // upper: moss-green base kept + moss patchiness on the same grain
+facColorMul = mix(facMossStone, vec3(facMossCoat), facMossBand);
+facRoughDelta = mix(facPebRgh - 0.05, facPebRgh + 0.05 + (facMossEdge - 0.5) * 0.06, facMossBand);`,
+};
+
 /** 树桩皮面公共段（stump-bark / stump-bark-decayed 共用主体——单源定义，ROCK_SURFACE_GLSL 同构）：
  *  camphor 香樟纵裂规整皮（broadleaf 皮语言谱系第 3 语言——引用非复制，Spec §5 选型裁定
  *  首选；城市截干最常见树种实证）：竖向沟纹 = u 环向高频 × v 高度低频各向异性（沟暗脊亮，
@@ -429,6 +498,18 @@ export function createFacilityRockMaterial(params: FacilityBaseParams): THREE.Me
  *  （苔绿基底承载下部苔被、上部按通道比还原灰青石本色） */
 export function createFacilityRockMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCK_MOSS);
+}
+
+/** 卵石水磨光滑面（T027.3 野石 default/ochre 卡·圆/次圆槽）：底材 + 矿物斑/细颗粒
+ *  缎面零方向槽配方（中性乘子——干石任意底色承载，跨卡底色差异走 uniform 共享 program） */
+export function createFacilityPebbleSmoothMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_PEBBLE_SMOOTH);
+}
+
+/** 野石苔面（T027.3 野石 moss 卡——全槽）：底材 + 水磨面 + 上部+侧面苔被带配方
+ *  （苔绿基底承载上部苔被、下部按通道比还原野石灰青石本色） */
+export function createFacilityPebbleMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_PEBBLE_MOSS);
 }
 
 /** 树桩皮·新鲜卡（T027.2 asset_tree_stump default）：底材 + camphor 纵裂竖沟配方

@@ -1,0 +1,92 @@
+{
+  "search": {
+    "trioSame": {
+      "base": 37,
+      "slots": [
+        3,
+        3,
+        3
+      ]
+    },
+    "nineBig": {
+      "base": 103,
+      "slots": [
+        2,
+        1,
+        0,
+        2,
+        0,
+        2,
+        2,
+        1,
+        1
+      ]
+    },
+    "threeSmall": {
+      "base": 9,
+      "slots": [
+        0,
+        5,
+        4,
+        3
+      ]
+    }
+  },
+  "results": [
+    {
+      "placed": true,
+      "dc": 11,
+      "tri": 4630,
+      "obj": 6,
+      "culled": 2,
+      "high": 4,
+      "file": "size-spectrum-6slots.png"
+    },
+    {
+      "placed": true,
+      "dc": 9,
+      "tri": 1934,
+      "obj": 3,
+      "culled": 0,
+      "high": 3,
+      "file": "cards3-trio.png"
+    },
+    {
+      "placed": true,
+      "dc": 5,
+      "tri": 2014,
+      "obj": 2,
+      "culled": 0,
+      "high": 2,
+      "file": "batch-same-slot-pair.png"
+    },
+    {
+      "placed": true,
+      "dc": 9,
+      "tri": 12382,
+      "obj": 9,
+      "culled": 0,
+      "high": 9,
+      "file": "tri-batch-9-bigslots.png"
+    },
+    {
+      "placed": true,
+      "dc": 17,
+      "tri": 2966,
+      "obj": 4,
+      "culled": 1,
+      "high": 3,
+      "file": "scale-human-ankle.png"
+    },
+    {
+      "placed": true,
+      "dc": 27,
+      "tri": 12814,
+      "obj": 12,
+      "culled": 1,
+      "high": 11,
+      "file": "scale-human-anchor.png"
+    }
+  ],
+  "consoleF2": []
+}

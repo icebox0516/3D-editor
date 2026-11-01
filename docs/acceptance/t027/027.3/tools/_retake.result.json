@@ -1,0 +1,243 @@
+{
+  "log": [
+    {
+      "name": "slot0-identity",
+      "file": "slot-0-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1014,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot1-identity",
+      "file": "slot-1-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 168,
+        "topH": 240,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1550,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot2-identity",
+      "file": "slot-2-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 236,
+        "topH": 244,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1454,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot3-identity",
+      "file": "slot-3-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 5,
+        "tri": 654,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot4-identity",
+      "file": "slot-4-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 5,
+        "tri": 374,
+        "ok": true
+      }
+    },
+    {
+      "name": "slot5-identity",
+      "file": "slot-5-identity.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 5,
+        "tri": 374,
+        "ok": true
+      }
+    },
+    {
+      "name": "ident-diff",
+      "file": "ident-diff-angular-vs-round.png",
+      "best": {
+        "round": 0,
+        "blobs": 11,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 7,
+        "tri": 2190,
+        "ok": true
+      }
+    },
+    {
+      "name": "spectrum",
+      "file": "size-spectrum-6slots.png",
+      "best": {
+        "round": 2,
+        "blobs": 12,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 15,
+        "tri": 5350,
+        "ok": true
+      }
+    },
+    {
+      "name": "cards3-trio",
+      "file": "cards3-trio.png",
+      "best": {
+        "round": 0,
+        "blobs": 12,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 9,
+        "tri": 1934,
+        "ok": true
+      }
+    },
+    {
+      "name": "pebble-smooth",
+      "file": "pebble-smooth-slot2.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 244,
+        "topH": 232,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1454,
+        "ok": true
+      }
+    },
+    {
+      "name": "moss-band",
+      "file": "moss-band-slot2-step4.png",
+      "best": {
+        "round": 0,
+        "blobs": 10,
+        "topW": 244,
+        "topH": 224,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1454,
+        "ok": true
+      }
+    },
+    {
+      "name": "burial-slot1",
+      "file": "burial-lowangle-slot1.png",
+      "best": {
+        "round": 0,
+        "blobs": 8,
+        "topW": 732,
+        "topH": 92,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1550,
+        "ok": true
+      }
+    },
+    {
+      "name": "burial-slot2",
+      "file": "burial-lowangle-slot2.png",
+      "best": {
+        "round": 0,
+        "blobs": 8,
+        "topW": 732,
+        "topH": 92,
+        "culled": 0,
+        "dc": 5,
+        "tri": 1454,
+        "ok": true
+      }
+    },
+    {
+      "name": "human-anchor",
+      "file": "scale-human-anchor.png",
+      "best": {
+        "round": 0,
+        "blobs": 12,
+        "topW": 200,
+        "topH": 140,
+        "culled": 1,
+        "dc": 27,
+        "tri": 12814,
+        "ok": true
+      }
+    },
+    {
+      "name": "human-ankle",
+      "file": "scale-human-ankle.png",
+      "best": {
+        "round": 2,
+        "blobs": 12,
+        "topW": 156,
+        "topH": 464,
+        "culled": 0,
+        "dc": 19,
+        "tri": 3326,
+        "ok": true
+      }
+    },
+    {
+      "name": "same-slot-pair",
+      "file": "batch-same-slot-pair.png",
+      "best": {
+        "round": 0,
+        "blobs": 11,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 5,
+        "tri": 2014,
+        "ok": true
+      }
+    },
+    {
+      "name": "tri-batch-9-bigslots",
+      "file": "tri-batch-9-bigslots.png",
+      "best": {
+        "round": 0,
+        "blobs": 12,
+        "topW": 200,
+        "topH": 140,
+        "culled": 0,
+        "dc": 9,
+        "tri": 12382,
+        "ok": true
+      }
+    }
+  ],
+  "consoleR": []
+}
