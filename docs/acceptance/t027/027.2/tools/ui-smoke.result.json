@@ -1,0 +1,55 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": true,
+    "chipText": "nature2",
+    "active": true,
+    "cards": [
+      "asset_garden_rock",
+      "asset_tree_stump"
+    ]
+  },
+  "thumb": {
+    "name": "树桩",
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 2,
+    "titles": [
+      "当前色卡：新鲜",
+      "切换到「腐朽」"
+    ],
+    "store": null
+  },
+  "placeStats": {
+    "before": {
+      "dc": 3,
+      "tri": 14
+    },
+    "afterGhostPlaced": {
+      "dc": 5,
+      "tri": 782
+    },
+    "afterDecayedPlaced": {
+      "dc": 6,
+      "tri": 1062
+    }
+  },
+  "decayedClick": {
+    "clicked": true,
+    "store": "{\"asset_tree_stump\":\"decayed\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      true
+    ],
+    "store": "{\"asset_tree_stump\":\"decayed\"}"
+  },
+  "consoleLog": []
+}

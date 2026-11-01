@@ -1,7 +1,9 @@
 /**
  * runtime/procedural/materials/facilityMaterials —— 设施资产 shader 级程序化材质（T002.4 阶段二；
  * T025.1 批 A 增补 rubber-mold 橡胶模压面——挡车器黑体/减速带黄黑段同配方不同底色；
- * T027.1 石材质语言首证增补 rock-grain / rock-moss——自然小物域首消费（景观石三卡）。
+ * T027.1 石材质语言首证增补 rock-grain / rock-moss——自然小物域首消费（景观石三卡）；
+ * T027.2 树皮/断面木质语言增补 stump-bark / stump-bark-decayed / stump-face——自然小物
+ * 域木本衍生残体首消费（树桩皮卡两配方 + 断面恒色共享配方）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -283,6 +285,88 @@ facColorMul = mix(facMossStone, vec3(facMossCoat), facMossBand);
 facRoughDelta = mix(facRockRgh - 0.05, facRockRgh + 0.05 + (facMossEdge - 0.5) * 0.06, facMossBand);`,
 };
 
+/** 树桩皮面公共段（stump-bark / stump-bark-decayed 共用主体——单源定义，ROCK_SURFACE_GLSL 同构）：
+ *  camphor 香樟纵裂规整皮（broadleaf 皮语言谱系第 3 语言——引用非复制，Spec §5 选型裁定
+ *  首选；城市截干最常见树种实证）：竖向沟纹 = u 环向高频 × v 高度低频各向异性（沟暗脊亮，
+ *  「纵裂规整」中距条理读向）+ 低频皮色明度斑 + 高频皮颗粒 + 基部土接壤微暗带（wall
+ *  v=0 = 埋土端 minY=−B——rock 基部暗带同构）。
+ *  沟纹密度 = 固定 u 频率 50（桩周长带 0.5–1.8m → 沟距 ≈1.0–3.6cm，径级两端均落
+ *  camphor cm 级沟距读向内——径级缩放不建创建期 uniform，零 uniform 纪律，027.2 Step 2
+ *  裁定记档）；u 缝容忍（u=θ 环绕单缝——bollard/rock 圆柱 u 缝同则）。
+ *  出口：facBarkBase（无沟亮度基）/ facBarkGroove（沟脊乘子）分立——decayed 剥落斑内需
+ *  去沟重建（露木面无皮沟），default 直接乘积消费。成本 7× hash21 等效（2× vnoise + 1× hash）。 */
+const STUMP_BARK_SURFACE_GLSL = /* glsl */ `
+// shared stump bark (camphor): regular vertical fissures (u-high/v-low anisotropic) + tone mottle + fine grain + soil-contact base band
+float facBarkGrooveN = facVnoise(vec2(vUv.x * 50.0, vUv.y * 2.6));
+float facBarkGroove = 0.78 + 0.22 * smoothstep(0.30, 0.72, facBarkGrooveN); // furrow(0.78)/ridge(1.0) striping
+float facBarkMottle = facVnoise(vUv * vec2(2.4, 1.7));
+float facBarkGrain = facHash21(vUv * 480.0);
+float facBarkSoil = 1.0 - 0.08 * (1.0 - smoothstep(0.05, 0.32, vUv.y)); // darkening toward the buried base end
+float facBarkBase = (0.93 + 0.10 * facBarkMottle) * facBarkSoil * (0.985 + 0.03 * (facBarkGrain - 0.5)); // groove-free luminance base
+float facBarkRgh = (facBarkGroove - 0.89) * 0.35 + (facBarkMottle - 0.5) * 0.06;`;
+
+/** 树桩皮·新鲜卡（T027.2 asset_tree_stump default）：完整 camphor 纵裂皮（P4 老干灰褐
+ *  纵裂——新鲜/半新鲜相皮完整无剥落无苔）；底色/糙度 = BARK_PRESETS default 走材质
+ *  uniform。成本 7×（rock-grain 同档）。 */
+const PATTERN_STUMP_BARK: FacilityPattern = {
+  key: 'stump-bark',
+  body: /* glsl */ `${STUMP_BARK_SURFACE_GLSL}
+// fresh bark: full camphor fissure reading (card base color via material uniform)
+facColorMul = vec3(facBarkBase * facBarkGroove);
+facRoughDelta = facBarkRgh;`,
+};
+
+/** 树桩皮·腐朽卡（T027.2 asset_tree_stump decayed）：公共纵裂段 + 剥落谱 + 苔覆带。
+ *  剥落谱（Spec §4 皮剥落相 P1/P3「大部分缺失露灰白风化木」）：中频噪声阈值斑，斑内
+ *  沟脊乘子回归 1（露木面无皮沟）+ 冷调提亮（灰白风化木）。
+ *  苔覆带（Spec §4 苔覆相 P3 侧面 40–60% + 需求面「wall v 中下部」）：v 域破碎边缘带
+ *  [0.30,0.62]±0.13——地平线 v = B/(maxY+B) ∈ [0.07,0.17]，带体覆盖露出段中下部 ≈40–70%
+ *  面积；带内按**线性工作色域**通道比 ×(2.078, 2.873, 1.664) 从皮底 #57524b 还原苔绿
+ *  #7b8760（027.1 rock-moss 首证实测修正同则——sRGB 直除弱化一半，苔色与 rock-moss
+ *  苔绿同源=同园区苔语义跨资产一致）；带内 mix 盖掉沟/剥落谱（苔覆盖语义）+ 苔糙 +0.05。
+ *  方向与 rock-moss 镜像（rock = 苔绿底·带外还原石色；stump = 皮底·带内变苔绿——皮底
+ *  是 preset/swatch 同源锚不可改向）⇒ 独立配方键。成本 13× hash21 等效（4× vnoise + 1× hash）。 */
+const PATTERN_STUMP_BARK_DECAYED: FacilityPattern = {
+  key: 'stump-bark-decayed',
+  body: /* glsl */ `${STUMP_BARK_SURFACE_GLSL}
+// decayed: exfoliation patches (grooves flattened inside -> bare grey weathered wood, cool-brightened)
+float facPeelN = facVnoise(vUv * vec2(4.4, 2.8));
+float facPeel = smoothstep(0.48, 0.64, facPeelN);
+vec3 facBarkCol = facBarkBase * mix(facBarkGroove, 1.0, facPeel) * mix(vec3(1.0), vec3(1.32, 1.36, 1.42), facPeel);
+// moss coat: lower-wall broken band; linear-space channel ratio restores moss green from decayed bark base
+float facMossEdgeN = facVnoise(vUv * vec2(5.0, 3.0));
+float facMossBand = 1.0 - smoothstep(0.30, 0.62, vUv.y + (facMossEdgeN - 0.5) * 0.26);
+vec3 facMossCol = vec3(2.078, 2.873, 1.664) * (0.92 + 0.10 * facMossEdgeN) * (0.985 + 0.03 * (facBarkGrain - 0.5));
+facColorMul = mix(facBarkCol, facMossCol, facMossBand);
+facRoughDelta = mix(facBarkRgh - facPeel * 0.04, facBarkRgh + 0.05 + (facMossEdgeN - 0.5) * 0.06, facMossBand);`,
+};
+
+/** 树桩顶断面（T027.2 asset_tree_stump 组 1——两卡共享键：断面恒色 #c8b892 不入卡，
+ *  待裁决位 5 维持恒色，卡差异不占 program）：极坐标 uv（u=θ 环绕单缝、v=ρ 0=髓心
+ *  → 1=rim）。同心年轮环带 = v 域 fract 交替 × fbm 扭曲（生长偏心非正圆——wood-slats
+ *  环带机制承证重参数化，断面拓扑下环带读作同心环）+ 心材中心暗带（暖红褐偏移，v 低域
+ *  单调剖面——P1/P3「中心深色/边缘环带色浅」断面第一身份读向；髓区微暗并入；全槽成立
+ *  = 心材色深现实语义，心腐槽（1/3）漏斗自阴影叠上读作腐朽加深——几何/材质分工）+
+ *  放射纤维（u 高频 × v 低频 = 极坐标下沿 ρ 拉长的放射细纹——径裂方向语义；幅度向心
+ *  衰减防极坐标收缩噪爆，批 B 伞顶亚阈值先例同防）+ rim 边缘轻暗化（皮接壤带/风化缘
+ *  ——需求面 3 可选项轻档采纳，增强 rim 区径裂读向）。
+ *  成本 15× hash21 等效（fbm 6 + 3× vnoise——wood-slats 同档顶格）。 */
+const PATTERN_STUMP_FACE: FacilityPattern = {
+  key: 'stump-face',
+  body: /* glsl */ `
+// cut face (polar uv: u=theta, v=rho 0=pith -> 1=rim): concentric rings across v warped by fbm
+// + dark heartwood core (pith merged, warm shift) + faint radial fibers (center-damped) + rim-edge darkening
+float facFaceWarp = facFbm2(vUv * vec2(2.3, 1.6)) * 1.3 + facVnoise(vec2(vUv.x * 2.6, 4.9)) * 0.9;
+float facFaceRingTri = abs(fract(vUv.y * 10.0 + facFaceWarp) * 2.0 - 1.0);
+float facFaceRing = 0.74 + 0.26 * facFaceRingTri * facFaceRingTri; // earlywood light / latewood dark
+float facFaceHeartK = smoothstep(0.08, 0.52, vUv.y + (facVnoise(vUv * vec2(3.1, 3.1)) - 0.5) * 0.12);
+vec3 facFaceHeart = mix(vec3(0.58, 0.53, 0.48), vec3(1.0), facFaceHeartK); // heartwood dark + reddish-warm channel shift
+float facFaceFiber = facVnoise(vec2(vUv.x * 88.0, vUv.y * 5.0)) * (0.35 + 0.65 * vUv.y); // radial fibers, damp toward pith
+float facFaceRim = 1.0 - 0.10 * smoothstep(0.70, 1.0, vUv.y);
+facColorMul = facFaceHeart * facFaceRing * facFaceRim * (0.97 + 0.06 * facFaceFiber);
+facRoughDelta = (1.0 - facFaceRing) * 0.05 + (facFaceFiber - 0.5) * 0.05 + (1.0 - facFaceHeartK) * 0.06;`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -345,4 +429,23 @@ export function createFacilityRockMaterial(params: FacilityBaseParams): THREE.Me
  *  （苔绿基底承载下部苔被、上部按通道比还原灰青石本色） */
 export function createFacilityRockMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCK_MOSS);
+}
+
+/** 树桩皮·新鲜卡（T027.2 asset_tree_stump default）：底材 + camphor 纵裂竖沟配方
+ *  （完整皮——沟纹/皮色斑/基部暗带；卡底色走材质 uniform） */
+export function createFacilityStumpBarkMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STUMP_BARK);
+}
+
+/** 树桩皮·腐朽卡（T027.2 asset_tree_stump decayed）：底材 + 纵裂公共段 + 剥落谱 +
+ *  下部苔覆带配方（苔绿通道比烘进 GLSL 常量 ⇒ 与新鲜卡独立配方键） */
+export function createFacilityStumpBarkDecayedMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STUMP_BARK_DECAYED);
+}
+
+/** 树桩顶断面（T027.2 asset_tree_stump 组 1——两卡共享键）：底材（恒色 #c8b892 不入卡
+ *  待裁决位 5）+ 同心年轮环带/心材中心暗带/放射纤维/rim 暗化配方（中性乘子——极坐标
+ *  uv v=ρ 承载同心环读向） */
+export function createFacilityStumpFaceMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STUMP_FACE);
 }

@@ -1,0 +1,193 @@
+{
+  "canary": {
+    "canvasCount": 3,
+    "first": {
+      "cw": 1292,
+      "ch": 932
+    },
+    "all": [
+      {
+        "cw": 1292,
+        "ch": 932
+      },
+      {
+        "cw": 88,
+        "ch": 88
+      },
+      {
+        "cw": 198,
+        "ch": 138
+      }
+    ],
+    "iw": 1920,
+    "ih": 1080
+  },
+  "scans": {
+    "firstSeed": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "sheetBase": 212,
+    "pairSlot0": 8,
+    "pairSlot3": 4,
+    "groupBase": 196,
+    "morphSeeds": [
+      271253890,
+      3640250910,
+      148741919,
+      3334995264,
+      2711898824,
+      472452656
+    ]
+  },
+  "geom": {
+    "slots": [
+      {
+        "slot": 0,
+        "maxY": 0.4498,
+        "minY": -0.0891,
+        "sizeX": 0.3824,
+        "sizeZ": 0.4028,
+        "tri": 768,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          }
+        ],
+        "mats": 2
+      },
+      {
+        "slot": 1,
+        "maxY": 0.3823,
+        "minY": -0.0815,
+        "sizeX": 0.6489,
+        "sizeZ": 0.6546,
+        "tri": 768,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          }
+        ],
+        "mats": 2
+      },
+      {
+        "slot": 2,
+        "maxY": 0.2333,
+        "minY": -0.051,
+        "sizeX": 0.2406,
+        "sizeZ": 0.2451,
+        "tri": 768,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          }
+        ],
+        "mats": 2
+      },
+      {
+        "slot": 3,
+        "maxY": 0.5577,
+        "minY": -0.081,
+        "sizeX": 0.3607,
+        "sizeZ": 0.319,
+        "tri": 768,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          }
+        ],
+        "mats": 2
+      },
+      {
+        "slot": 4,
+        "maxY": 0.9812,
+        "minY": -0.1196,
+        "sizeX": 0.238,
+        "sizeZ": 0.255,
+        "tri": 768,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          }
+        ],
+        "mats": 2
+      },
+      {
+        "slot": 5,
+        "maxY": 0.6561,
+        "minY": -0.097,
+        "sizeX": 0.418,
+        "sizeZ": 0.4337,
+        "tri": 1048,
+        "groups": [
+          {
+            "start": 0,
+            "count": 416,
+            "mat": 0
+          },
+          {
+            "start": 416,
+            "count": 352,
+            "mat": 1
+          },
+          {
+            "start": 768,
+            "count": 280,
+            "mat": 2
+          }
+        ],
+        "mats": 3
+      }
+    ],
+    "dualCardGeoIdentical": true,
+    "unknownCardFallsBack": true
+  },
+  "placeProbe": true,
+  "statsProbe": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 1
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "results": [
+    {
+      "label": "slot0-baseline",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-0-baseline.png"
+    },
+    {
+      "label": "slot0-side",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-0-side.png"
+    },
+    {
+      "label": "slot0-lowangle",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-0-lowangle.png"
+    },
+    {
+      "label": "slot1-wide",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-1-identity.png"
+    },
+    {
+      "label": "slot2-stub",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-2-identity.png"
+    },
+    {
+      "label": "slot3-mid",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-3-identity.png"
+    },
+    {
+      "label": "slot4-tall",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "slot-4-identity.png"
+    },
+    {
+      "label": "slot5-shoots",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2110,
+        "obj": 1
+      },
+      "file": "slot-5-identity.png"
+    },
+    {
+      "label": "face-slot0-top",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "face-top-slot0.png"
+    },
+    {
+      "label": "face-slot1-heartrot",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "face-heartrot-slot1.png"
+    },
+    {
+      "label": "face-slot3-heartrot",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "face-heartrot-slot3.png"
+    },
+    {
+      "label": "cracks-slot1",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "cracks-slot1.png"
+    },
+    {
+      "label": "torn-slot4-oblique",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "torn-slot4.png"
+    },
+    {
+      "label": "torn-slot4-side",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "torn-slot4-side.png"
+    },
+    {
+      "label": "shoots-top",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2110,
+        "obj": 1
+      },
+      "file": "shoots-slot5.png"
+    },
+    {
+      "label": "shoots-profile",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2110,
+        "obj": 1
+      },
+      "file": "shoots-slot5-profile.png"
+    },
+    {
+      "label": "contact-sheet",
+      "placed": true,
+      "stats": {
+        "dc": 29,
+        "tri": 9790,
+        "obj": 6
+      },
+      "file": "contact-sheet-6slots.png"
+    },
+    {
+      "label": "cards2-side-by-side",
+      "placed": true,
+      "stats": {
+        "dc": 11,
+        "tri": 3086,
+        "obj": 2
+      },
+      "file": "cards2-side-by-side.png"
+    },
+    {
+      "label": "ab-default",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "cards2-ab-default.png"
+    },
+    {
+      "label": "ab-decayed",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "cards2-ab-decayed.png"
+    },
+    {
+      "label": "bark-default",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "bark-closeup-default.png"
+    },
+    {
+      "label": "bark-decayed",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 1550,
+        "obj": 1
+      },
+      "file": "bark-closeup-decayed.png"
+    },
+    {
+      "label": "group-front",
+      "placed": true,
+      "stats": {
+        "dc": 23,
+        "tri": 76122,
+        "obj": 7
+      },
+      "file": "stump-rock-tree-group.png"
+    },
+    {
+      "label": "group-side",
+      "placed": true,
+      "stats": {
+        "dc": 23,
+        "tri": 76122,
+        "obj": 7
+      },
+      "file": "stump-rock-tree-group-side.png"
+    },
+    {
+      "label": "scale-spectrum",
+      "placed": true,
+      "stats": {
+        "dc": 39,
+        "tri": 11742,
+        "obj": 7
+      },
+      "file": "stump-scale-spectrum.png"
+    }
+  ],
+  "consoleLog": []
+}

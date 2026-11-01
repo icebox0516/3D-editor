@@ -1,0 +1,45 @@
+{
+  "results": [
+    {
+      "label": "contact-sheet",
+      "placed": true,
+      "stats": {
+        "dc": 27,
+        "tri": 9022,
+        "obj": 6
+      },
+      "file": "contact-sheet-6slots.png"
+    },
+    {
+      "label": "group-front",
+      "placed": true,
+      "stats": {
+        "dc": 27,
+        "tri": 77658,
+        "obj": 7
+      },
+      "file": "stump-rock-tree-group.png"
+    },
+    {
+      "label": "group-side",
+      "placed": true,
+      "stats": {
+        "dc": 27,
+        "tri": 77658,
+        "obj": 7
+      },
+      "file": "stump-rock-tree-group-side.png"
+    },
+    {
+      "label": "scale-spectrum",
+      "placed": true,
+      "stats": {
+        "dc": 39,
+        "tri": 11742,
+        "obj": 7
+      },
+      "file": "stump-scale-spectrum.png"
+    }
+  ],
+  "consoleLog": []
+}

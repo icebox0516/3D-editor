@@ -494,6 +494,7 @@ describe('registerAssets', () => {
       'asset_tree_salix',
       'asset_tree_sophora',
       'asset_tree_spectabilis',
+      'asset_tree_stump', // T027.2 自然小物第二例——树桩（**natural-prop family 第二消费者〔零扩〕**：size:6 多槽形态谱 + 径裂真几何 V 槽 ≤1/3 柱径锚 + 皮引用 broadleaf camphor 第 3 语言 + 双卡皮相〔default 新鲜/decayed 腐朽〕+ stump-bark/-decayed/-face 三新配方〔木质语言域〕+ 埋深沿 027.1 双域）——字典序插入 asset_tree_spectabilis < asset_tree_stump < asset_tree_triadica（s-p < s-t < t-r）
       'asset_tree_triadica',
       'asset_tree_yedoensis',
       'asset_tree_zelkova',

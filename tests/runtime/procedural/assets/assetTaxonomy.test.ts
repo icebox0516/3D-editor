@@ -67,6 +67,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_truck: { category: 'vehicle', family: 'automobile' }, // T026.3 车辆批二——厢式货车（两段剪影首证；悬置公告锚直用——契约四消费者转正收口）
   asset_bicycle: { category: 'vehicle', family: 'bicycle' }, // T026.4 契约定稿后首个纯消费新成员——自行车（**bicycle family 首例值**：非机动车聚簇，与 automobile 不同界〔零契约层——不消费 vehicleShapeProfile〕；与设施件 asset_bike_rack 跨 kind 并存；size:1 卡链第八消费者〔D50〕+ bike_rack 尺寸兼容联动承重）
   asset_garden_rock: { category: 'nature', family: 'natural-prop' }, // T027.1 自然小物首例——景观石（**nature 大类首个真实消费者**〔值域 8 值之一预留 D21 点名，零 enum 扩展〕+ **natural-prop family 首例值**：T027 六成员规划〔景观石/树桩/岩石组/枯倒木/汀步石/假山叠石〕同域聚簇——树桩枯倒木非石类，family 名取域语义；size:6 多槽形态谱〔simple-asset 域首个非 DEV 多槽消费者〕+ 三卡石色链 + 首个埋深语义资产〔minY<0「山有脉石有根」——实测落带 minY 断言升级见该 it〕）
+  asset_tree_stump: { category: 'nature', family: 'natural-prop' }, // T027.2 自然小物第二例——树桩（natural-prop family 第二消费者〔零契约层零扩〕：木本衍生残体——皮语言引用 broadleaf camphor 第 3 语言非复制 + 断面年轮恒色共享键 stump-face；size:6 多槽〔坐凳桩/大径宽桩/矮桩留蔸/中桩遗留/高桩撕裂断/萌蘖桩——体量域 Spec §2 锚 + 萌蘖 P4 语素〕+ 径裂真几何 V 槽 ≤1/3 柱径锚 + 埋深沿 027.1 双域断言 + 双卡皮相〔default 新鲜/decayed 腐朽——断面恒色不入卡〕）
   asset_seedstack: { category: 'dev' }, // DEV 管线验证资产：无族可归，不填 family / proceduralProfile
 };
 
