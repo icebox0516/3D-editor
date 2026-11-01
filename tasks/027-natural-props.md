@@ -21,7 +21,7 @@
 | 1 | 景观石（置石 + seed 变体） | 027.1 | `asset_garden_rock.asset.ts` | `docs/research/garden-rock-reference.md` **@1.0** | **done（2026-10-31 单会话全链——自然小物域首例：nature 大类转现役 + natural-prop family 首例 + 首个埋深语义资产 + size:6 多槽 + rock-grain/rock-moss 石材质语言首证）** → [027.1-garden-rock.md](027.1-garden-rock.md) |
 | 2 | 树桩（枯木桩） | 027.2 | `asset_tree_stump.asset.ts` | `docs/research/tree-stump-reference.md` **@1.0** | **done（2026-11-01 单会话全链 + [1308] 恢复轮——木本衍生残体：皮引用 camphor + 径裂真几何 + 三新配方木质语言 + natural-prop 第二消费者）** → [027.2-tree-stump.md](027.2-tree-stump.md) |
 | 3 | 岩石/砾石组（野石/漂石/卵石） | 027.3 | `asset_field_rock.asset.ts` | `docs/research/field-rock-reference.md` **@1.0** | **done（2026-11-01 单会话全链——散布消费主力：粒径两段离散〔漂石 0.3–1.2 ∥ 卵石 0.02–0.2 独立锚定——砾石端 ≤6cm 归表面配方线裁定〕+ 磨圆四级谱 + 单值材质零分组 + pebble-smooth/pebble-moss 两新配方〔谱位分基面 + 野外语境上部苔带〕）** → [027.3-field-rock.md](027.3-field-rock.md) |
-| 4 | 枯倒木（倒木/枯枝组） | 027.4 | — | — | 规划（池外·用户扩充 2026-10-01——自然野趣轴，与树桩共材质语言） |
+| 4 | 枯倒木（倒木/枯枝组） | 027.4 | `asset_deadwood.asset.ts` | `docs/research/deadwood-reference.md` | **进行中（2026-11-01 立项开工——自然野趣轴 + 与树桩共材质语言承接 + natural-prop 第四消费者）** → [027.4-deadwood.md](027.4-deadwood.md) |
 | 5 | 汀步石（步石组） | 027.5 | — | — | 规划（池外——园路浅溪置石语义，与景观石共骨架） |
 | 6 | 假山叠石（叠山组景） | 027.6 | — | — | 规划（池外——园林叠山语汇·多石组合结构） |
 | — | 族门 | 027.7（随成员顺延） | — | — | 占位 |
