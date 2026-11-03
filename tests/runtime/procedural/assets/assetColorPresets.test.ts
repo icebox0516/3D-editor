@@ -67,6 +67,7 @@ const EXPECTED_PRESETS: Record<string, readonly string[]> = {
   asset_tree_stump: [DEFAULT_COLOR_PRESET_ID, 'decayed'], // T027.2 自然小物第二例——树桩**皮相**双卡（natural-prop family 第二消费者；size:6 多槽 × 卡正交——槽谱位跨卡几何共享）：default 新鲜（浅黄白断面 + 完整皮 camphor 灰褐纵裂基——Spec §4 新鲜相） / decayed 腐朽（皮剥落谱灰暗端 + 苔覆带 v∈[0.30,0.62]——Spec §4 腐朽相 + 侧面苔覆 40–70%）；**断面年轮面恒色不入卡**（组 1 两卡同值 stump-face 共享键——待裁决位 5 裁定）；石变埋深不变同则（跨卡几何逐位同构）
   asset_field_rock: [DEFAULT_COLOR_PRESET_ID, 'ochre', 'moss'], // T027.3 自然小物第三例——野石**石色/覆着**三卡（natural-prop family 第三消费者·散布消费主力；size:6 多槽 × 卡正交——槽谱位跨卡几何共享）：default 灰青 #727d85（野石露面灰白-浅灰读向——Spec §5 灰青卡承接 + P1/P5 照片）/ ochre 黄褐 #b08a4f（锈橙-褐灰河卵石带——Spec §5 黄褐卡承接 + P1 锈橙混色）/ moss 苔面 #7b8760（**野外语境覆位**：溪流石上部+侧面 ~70% [P5] vs 观赏语境下部带——pebble-moss 上部苔被带新键，rock-moss 下部带语境相反不直复用）；干石卡按磨圆谱位分基面（棱角/次棱槽 rock-grain 风化粗面 ∥ 圆/次圆槽 pebble-smooth 河磨光滑零方向槽）；石变埋深不变同则（跨卡几何逐位同构——单值形态组数恒 1 不随卡变）
   asset_deadwood: [DEFAULT_COLOR_PRESET_ID, 'decayed'], // T027.4 自然小物第四例——枯倒木**皮相**双卡（natural-prop family 第四消费者·散布消费候选；size:6 多槽 × 卡正交——槽谱位跨卡几何共享）：default 新鲜（完整皮 camphor 灰褐纵裂基 stump-bark 直复用——Spec §4 Ⅰ–Ⅱ 新鲜相；**无苔覆 = 设计取舍记档**：DB44 判据链苔藓 Ⅲ 级起始，Ⅰ–Ⅱ 皮上无苔生物学成立）/ decayed 腐朽（皮剥落谱灰暗端 + **苔覆 u 域重力梯度带**〔上面 70–90% → 侧面 20–50% 递减 → 底面 0–5%——Spec §6 + 覆位语境链第三数据点〕——deadwood-bark-decayed 新键：树桩侧面带 v 位置带语境不同即新键，剥落/灰白语言承接）；**断面年轮面恒色不入卡**（组 1 两卡同值 stump-face 共享键——027.2 同则）；木变埋深不变同则（跨卡几何逐位同构——微陷长轴接触跨卡同构）
+  asset_stepping_stone: [DEFAULT_COLOR_PRESET_ID, 'ochre', 'moss'], // T027.5 自然小物第五例——汀步石**石色/覆着**三卡（natural-prop family 第五消费者·散布消费最强候选；size:6 多槽 × 卡正交——槽谱位跨卡几何共享；色值链沿 027.1 承接 Spec §5 色域承接节：灰青为主青石第一石种）：default 灰青 #67707a（青石板为汀步第一石种 [P4][13][20]——Spec §5）/ ochre 黄褐 #b08a4f（黄木纹/虎皮黄碎拼次要带——快照簇）/ moss 苔面 #7b8760（**踩踏排除带覆位**：踏面中央排除〔低覆/光秃〕+ 顶面边缘/石缝富集 + 侧面/水线苔藻带 [P6][P1] 双问 + 「苔痕点点」低-中覆点缀级 [1]——stepping-moss 新键：rock-moss 下部带画在侧壁下部 = 座埋段语义错 ∥ pebble-moss 上部带画在顶面全域 = 踏面满苔与踩踏排除正相反——**覆位语境链第四数据点**：主导因子从受光/重力变为功能踩踏排除）；干石双卡同键 stepping-grain（**rock-grain 直复用否决**——竖向侵蚀槽 vnoise(u×34,v×2.4) 在汀步极坐标顶面帧读作放射长纹+极点星爆，四个表面谱位无一支持 + 侧面矮环带无雨水竖直侵蚀语境——027.3 读向矛盾分基面先例同构）；石变埋深不变同则（跨卡几何逐位同构——功能踏面座置跨卡同构）
   asset_seedstack: [], // DEV 管线验证资产：显式无卡
 };
 
@@ -75,7 +76,7 @@ const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 describe('程序化资产色卡契约（T024.1，D44 #2 整表锁）', () => {
   const metas = collectProceduralAssetMetas();
 
-  it('78 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73；T026.4 自行车六卡 73→74；T027.1 景观石三卡 74→75；T027.2 树桩双卡 75→76；T027.3 野石三卡 76→77；T027.4 枯倒木双卡 77→78）', () => {
+  it('79 资产色卡映射整表：卡 id 集合与 EXPECTED_PRESETS 逐资产全等（T026.3 车辆批二三件 70→73；T026.4 自行车六卡 73→74；T027.1 景观石三卡 74→75；T027.2 树桩双卡 75→76；T027.3 野石三卡 76→77；T027.4 枯倒木双卡 77→78；T027.5 汀步石三卡 78→79）', () => {
     expect(metas.length).toBe(Object.keys(EXPECTED_PRESETS).length); // 双向：多登/漏登皆红
     for (const meta of metas) {
       expect(Object.keys(EXPECTED_PRESETS)).toContain(meta.id);

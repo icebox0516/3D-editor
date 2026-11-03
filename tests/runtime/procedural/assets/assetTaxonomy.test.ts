@@ -70,6 +70,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_tree_stump: { category: 'nature', family: 'natural-prop' }, // T027.2 自然小物第二例——树桩（natural-prop family 第二消费者〔零契约层零扩〕：木本衍生残体——皮语言引用 broadleaf camphor 第 3 语言非复制 + 断面年轮恒色共享键 stump-face；size:6 多槽〔坐凳桩/大径宽桩/矮桩留蔸/中桩遗留/高桩撕裂断/萌蘖桩——体量域 Spec §2 锚 + 萌蘖 P4 语素〕+ 径裂真几何 V 槽 ≤1/3 柱径锚 + 埋深沿 027.1 双域断言 + 双卡皮相〔default 新鲜/decayed 腐朽——断面恒色不入卡〕）
   asset_field_rock: { category: 'nature', family: 'natural-prop' }, // T027.3 自然小物第三例——野石/砾石（natural-prop family 第三消费者〔零契约层零扩〕：**散布消费主力**——自然散布语义与置石观赏语义域界正交〔无观赏面/无三不等/姿态随机——族门横向差异预埋〕；size:6 槽谱〔粒径两段离散：漂石端 0.3–1.2 + 卵石端 0.02–0.2——不复用置石带独立锚定；砾石端 ≤6cm 归表面配方线记档〕× 磨圆四级谱〔棱角/次棱/次圆/圆——沉积学锚 + 参数域钳制护栏〕；埋深语义第三例〔自然嵌土比值带 1/6–1/3——较置石 ≥10cm 绝对强条改比值带语义〕+ **单值材质零分组形态**〔散布主力 1 draw call 合批档〕+ 三卡〔default 灰青/ochre 黄褐——rock-grain 风化粗面 ∥ pebble-smooth 河磨光滑面按谱位分基面 + moss 苔面 pebble-moss 野外语境上部覆位〕）
   asset_deadwood: { category: 'nature', family: 'natural-prop' }, // T027.4 自然小物第四例——枯倒木（natural-prop family 第四消费者〔零契约层零扩〕：木本衍生残体躺卧轴——与树桩姿态轴正交域界〔DB44 45° 倾斜界权威断言：竖桩 ≤45° 高 <1m ↔ 倒木 >45° 长 ≥1m——族门横向预埋〕；size:6 槽谱〔形态类四型 × 径级 × 长径比：折倒/风倒带根盘/纵裂两半/伐倒截段 ×2/腐朽碎段——长木类 L/D 6.5–11 与短段类 2–3 参数域互不相交护栏〕+ **第四种 minY 语义「长轴接触」**〔minY 沿全长 ≈0 + 微陷 5–15cm——置石座埋/野石球嵌/树桩根盘接地三先例之后〕+ 双卡皮相〔default 新鲜 Ⅰ–Ⅱ stump-bark 直复用 / decayed 腐朽 Ⅲ–Ⅴ **deadwood-bark-decayed 新键**——苔覆 u 域重力梯度带=覆位语境链第三数据点；断面 stump-face 两卡共享恒色〕+ 散布消费候选〔有机散布件——与野石同轴互补〕）
+  asset_stepping_stone: { category: 'nature', family: 'natural-prop' }, // T027.5 自然小物第五例——汀步石（natural-prop family 第五消费者〔零契约层零扩〕：**园路铺装功能轴**——功能踏面 vs 置石观赏面 vs 野石随机散布三轴域界〔族门横向预埋——体量带与点石带重叠但第一尺寸轴不同：汀步以进深〔行走方向〕/置石以高〕；人机工程锚全 Verified〔中心距 45–70 常用 55–65 五源聚簇 + 净缝 10–30 + 踏面进深 30–50 + 厚 5–8 + 厚:进深 1:5–1:8〕；size:6 槽谱〔形态谱双形制：自然劈裂·水汀步大石/自然劈裂·土面步石/自然劈裂·长板大块端/规则方板/规则长条板/规则圆墩 Φ500——形制护栏 毛边↔切边参数域钳制互不相交〕+ **第五种 minY 语义「功能踏面」**〔maxY=踏面出露高〔水 6–10/土 2–6〕+ minY=−(厚−出露) 座置埋入——五接触候选唯一水平度强条；MIN_Y_RATIO_OVERRIDES 逐资产例外首例〕+ **027.1「共骨架」预判复核否决记档**〔非契约层成立 ∥ 共享几何工具函数不成立——汀步 2D 轮廓挤出+fan 径向场 vs 景观石 3D 径向噪声团块，真共享层=rock-grain 材质语言已在 facilityMaterials〕+ 三卡〔default/ochre stepping-grain 新键〔rock-grain 直复用否决——极坐标顶面帧放射纹读向矛盾〕∥ moss stepping-moss 新键〔**苔覆位第四数据点踩踏排除带**——踏面中央排除+边缘富集+侧面水线带〕〕+ 散布消费最强候选〔成链步距节奏 T003 联动记档〕）
   asset_seedstack: { category: 'dev' }, // DEV 管线验证资产：无族可归，不填 family / proceduralProfile
 };
 
@@ -190,8 +191,16 @@ describe('proceduralProfile 尺寸声明（数值纪律 + 实测落带）', () =
           const h = profile.heightRange;
           // 高度定义前提：原点 = 底面中心；底面纵向位置两态——贴地（minY = 0，全库常态）
           // 或埋深（minY ∈ 有界负域：下端埋土语义资产——T027.1 景观石首例「山有脉石有根」
-          // Spec §2 #4 锚 ≥10cm；埋深上界 = 声明高带的 30%（实测最大 0.496/2.77 ≈ 18%，容差带）
-          const minYBound = -(h?.max ?? 0) * 0.3;
+          // Spec §2 #4 锚 ≥10cm；埋深上界 = 声明高带的 30%（实测最大 0.496/2.77 ≈ 18%，容差带）。
+          // 逐资产例外（T027.5 汀步石第五种 minY 语义「功能踏面」）：扁平铺装件全厚即高带 +
+          // 水汀步「石体大部分浸于水中、露水面稍许」Verified（stepping-stone Spec §4——埋置段
+          // 与出露段同量级），埋置/高带比天然 ~0.3–0.55，30% 启发式按高形置石标定不适用——
+          // 声明带已含埋置段（heightRange = 全厚口径），意图（防声明漏报埋深）不破。仅表内
+          // 资产放宽，其余资产默认 0.3 零变化。
+          const MIN_Y_RATIO_OVERRIDES: Readonly<Record<string, number>> = {
+            asset_stepping_stone: 0.55,
+          };
+          const minYBound = -(h?.max ?? 0) * (MIN_Y_RATIO_OVERRIDES[meta.id] ?? 0.3);
           expect(bb.min.y, `${meta.id} slot-${slot} minY 应为 0（贴地）或 ≥ ${minYBound.toFixed(3)}（埋深语义）`).toBeGreaterThanOrEqual(minYBound - RANGE_EPSILON);
           expect(bb.min.y, `${meta.id} slot-${slot} minY 不应高于地面（>0 = 悬浮）`).toBeLessThanOrEqual(RANGE_EPSILON);
           const height = bb.max.y - bb.min.y;

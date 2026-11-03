@@ -9,7 +9,11 @@
  * 读向矛盾 ⇒ 磨圆谱位分基面，见配方注释）；
  * T027.4 枯倒木增补 deadwood-bark-decayed——自然物域「直复用 + 新键」首例
  * （stump-bark / stump-face 跨资产直复用承证 + 倒木苔覆 u 域周向重力梯度带
- * 新键——覆位语境链第三数据点，见配方注释）。
+ * 新键——覆位语境链第三数据点，见配方注释）；
+ * T027.5 汀步石增补 stepping-grain / stepping-moss——自然小物域功能踏面首消费
+ *   （rock-grain 直复用否决：竖向侵蚀槽 u×34/v×2.4 在汀步极坐标顶面帧读作
+ *   放射纹 + fan 极点星爆、矮侧面无竖直侵蚀语境 ⇒ 分基面新键〔027.3 pebble
+ *   读向矛盾先例同构〕；苔覆 = 踩踏排除带——覆位语境链第四数据点）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -477,6 +481,126 @@ facColorMul = mix(facDwBarkCol, facDwMossCol, facDwMoss);
 facRoughDelta = mix(facBarkRgh - facDwPeel * 0.04, facBarkRgh + 0.05 + (facDwMossEdge - 0.5) * 0.06, facDwMoss);`,
 };
 
+/** 汀步石面公共段（stepping-grain / stepping-moss 共用主体——单源定义，ROCK/
+ *  PEBBLE_SURFACE_GLSL 同构）：**v 域二分区顶/侧处理分离**（Step 1 冻结 uv 契约：
+ *  顶面〔踏面〕v ∈ [0.5,1] 且 v = 0.5+0.5·ρ 极坐标径向场；侧面+底面 v ∈ [0,0.5)
+ *  且 v = 0.499·(y−minY)/全高线性 y 场；u = θ 环绕单缝——几何保证分支三角形单侧
+ *  落 v 域，warp 内零发散）。
+ *  顶面（踏面——第一身份面，功能糙面防滑 Spec §5 Inferred：剁斧麻面/火烧麻点/
+ *  劈裂面三谱位共同读向 = **各向同性麻点**）：极坐标转**平面参照**采样（x,z =
+ *  ρ·cosθ/sinθ——缝连续 ±π 同值 + 极点安全 ρ=0 恒单点）——从根上消灭放射纹
+ *  与 fan 极点星爆（rock-grain u×34 环向 × v×2.4 径向在极坐标帧的读向失真，
+ *  027.3 pebble「读向矛盾分基面」先例同构否决直复用）；矿物斑与剁斧/火烧麻点
+ *  **全部层都在平面参照域采样**（首帧实测教训：uv 域 hash 麻点 560 环向格线在
+ *  fan 极点收敛成星爆——与 rock-grain 失真同机理，已改 plane 域同源采样修复）。
+ *  平行层理条带（板岩劈裂顶面读向）无位置坐标 varying 不可表达——几何
+ *  crownWaves 层理起伏条带已承载该读向，材质侧记档不重复。
+ *  侧面（机切/劈裂**平整**面 Spec §5 处理分离 + 全高仅 6–15cm 矮环带）：弱幅
+ *  劈裂竖纹（u 环向 40 周期 × v 低频——劈裂侧理弱读向；机切段近无纹取弱幅折中）
+ *  + 低频矿物斑 + **下部湿度暗带**（v 带中心 0.24 = 0.499×B/T 中位 0.48——B/T
+ *  跨槽 [0.35,0.63] → 水线 v ∈ [0.176,0.314] 全值域覆盖；水汀步浸水/水线藻膜
+ *  〔P1〕+ 草地近土阴湿〔P6〕+ 座埋暗带三语义合一，湿色衰减 [GR§4 湿润相] 同构
+ *  −0.16 明度 + 湿面糙度微降；per-instance 水线漂移 = 零 uniform 纪律下的宽带
+ *  覆盖取舍记档）。
+ *  顶糙侧平幅度分离（Spec §5「同一石板两面异处理」——石板级物理处理非苔覆卡
+ *  语义 ⇒ 进基面三卡同分）：顶面麻点糙度 0.16 主导 vs 侧面 0.08 收半 + 竖纹 0.05。
+ *  成本 10× hash21 等效（3× vnoise + 1× hash——分支互斥实际每片元 4–7×，按
+ *  全式记档；rock-moss 同档）。 */
+const STEPPING_SURFACE_GLSL = /* glsl */ `
+// shared stepping-stone surface: v-split tread/side treatment (frozen uv contract from asset Step 1)
+float facStepKick = 0.0; // micro speck, per-face domain: tread plane-referenced (pole-safe) / side linear uv
+float facStepWet = 1.0; // lower moisture band factor (waterline/submerged/soil-contact merged); tread keeps 1.0
+float facStepLum = 1.0;
+float facStepRgh = 0.0;
+if (vUv.y >= 0.5) {
+  // tread (polar u=theta, v=0.5+0.5*rho): plane-referenced isotropic mottle + anti-slip speckle (roughness-led)
+  float facStepRho = (vUv.y - 0.5) * 2.0;
+  float facStepTheta = (vUv.x - 0.5) * 6.28318;
+  vec2 facStepPlane = vec2(cos(facStepTheta), sin(facStepTheta)) * facStepRho; // seam-continuous at +-pi, pole-safe at rho=0
+  float facStepTreadMottle = facVnoise(facStepPlane * 3.0 + vec2(7.7, 3.1));
+  facStepKick = facHash21(facStepPlane * 130.0 + vec2(11.9, 5.3)); // speck in the SAME plane domain -- uv-domain hash would converge into a 560-lobe starburst at the fan pole (first browser pass measured, fixed)
+  facStepLum = 0.90 + 0.13 * facStepTreadMottle + 0.03 * (facStepKick - 0.5);
+  facStepRgh = (facStepKick - 0.5) * 0.16 + (facStepTreadMottle - 0.5) * 0.10; // rough chopped/burned anti-slip face
+} else {
+  // side (linear y field v = 0.499*(y-minY)/T): plain machine-cut/split face (weak vertical parting) + lower moisture band
+  facStepKick = facHash21(vUv * 560.0); // side domain has no convergence point (u spreads around, v linear in y)
+  float facStepSideMottle = facVnoise(vUv * vec2(3.0, 1.4));
+  float facStepParting = facVnoise(vec2(vUv.x * 40.0, vUv.y * 1.2)); // vertical split parting, weak amp (plain-side semantic)
+  float facStepWetBand = 1.0 - smoothstep(0.10, 0.34, vUv.y); // waterline band: covers per-instance waterline v in [0.176,0.314]
+  facStepWet = 1.0 - 0.16 * facStepWetBand;
+  facStepLum = (0.92 + 0.12 * facStepSideMottle - 0.05 * (1.0 - facStepParting)) * facStepWet;
+  facStepRgh = (facStepKick - 0.5) * 0.08 + (facStepSideMottle - 0.5) * 0.08 + (facStepParting - 0.5) * 0.05 - 0.04 * facStepWetBand;
+}`;
+
+/** 汀步石面（T027.5 汀步石 default/ochre 卡）：功能踏面基面——中性明度/糙度乘子
+ *  （干石任意底色承载，跨卡底色差异走材质 uniform 共享 program，rock-grain 跨卡
+ *  同则）。
+ *  **rock-grain 直复用否决记档（本任务核心裁决位之一，027.4 承接评估范式）**：
+ *  ①顶面（极坐标 uθ/vρ 帧）——ROCK_SURFACE_GLSL 竖向侵蚀槽 vnoise(u×34, v×2.4)
+ *  在顶面域（v ∈ [0.5,1]，噪声 y 输入 [1.2,2.4] 仅 1.2 周期）读作 **34 条放射长
+ *  纹 + fan 极点星爆**（u 环向 34 周期向 ρ→0 收敛汇聚）——汀步四个表面谱位（劈裂
+ *  层理平行纹/剁斧麻点/火烧麻点/机切平整，Spec §3/§5）无一支持放射读向；极点
+ *  星爆为极坐标采样 artifact（stump-face 放射纤维向心衰减先例防御）；②侵蚀槽
+ *  语言根基 = 雨水沿世界竖直向下侵蚀的风化立石（ROCK 段注释原文 + 027.3 裁决
+ *  引语），汀步 = 水平踏面板（厚径 1:5–1:8 + 顶面平，Spec §3）无竖直侵蚀语境，
+ *  侧面全高仅 6–15cm 矮环带为机切/劈裂**平整**面（Spec §5 处理分离）；③顶面 =
+ *  汀步第一身份面（功能踏面、俯视最大投影面、主消费视距 1–2m）——读向失真直接
+ *  伤害身份判定；④共享 program 约束——ROCK 段正服务 garden_rock 消费中，配方键
+ *  不变不能为汀步单方改共享段 ⇒ 失真唯一最小修复形态 = 分基面新键（pebble-smooth
+ *  先例同构）。**直复用成立条件（若撤销否决）**：顶面为风化立石式竖直侵蚀语义
+ *  （无踏面身份）且侧面高耸侵蚀竖纹可读——汀步两者皆不满足。
+ *  差异化位（vs 谱系既有配方）：rock-grain = 竖向侵蚀槽 × 矿物斑 × 粗颗粒（方向
+ *  条痕）；pebble-smooth = 零方向槽缎面微蚀（颗粒幅度收敛）；本配方 = **顶/侧
+ *  处理分离**（踏面各向同性麻点糙面 × 侧面弱竖纹平整面 × 下部湿度暗带）——
+ *  v 二分区双面异处理为谱系新维度。成本 10× hash21 等效。 */
+const PATTERN_STEPPING: FacilityPattern = {
+  key: 'stepping-grain',
+  body: /* glsl */ `${STEPPING_SURFACE_GLSL}
+// stepping stone: neutral luminance/roughness modulation only (tread/side split carried by the shared section)
+facColorMul = vec3(facStepLum);
+facRoughDelta = facStepRgh;`,
+};
+
+/** 汀步苔面石（T027.5 汀步石 moss 卡）：踏面基面 + **踩踏排除带苔覆**——覆位语境
+ *  链第四数据点（Spec §6 #14 承重锚：踏面中央排除〔低覆/光秃——踩踏频率依赖非
+ *  绝对零〕+ 顶面边缘/石缝富集 + 侧面/水线苔藻带；水汀步富集位 = 侧面/水线 ∥
+ *  草地步石富集位 = 顶面边缘——同排除带不同富集位，moss 单卡取统一表达：顶面
+ *  边缘富集带 + 侧面湿度梯度带双承载）。
+ *  **既有苔键直复用否决记档（027.3 覆位语境判据：语境不同即新键 + 027.4 先例）**：
+ *  rock-moss 下部带（1−smoothstep(0.34,0.58,v)）在汀步 uv 帧下画在 v<0.5 侧壁
+ *  下部 = 座埋段/近地面苔——覆位语义错误；pebble-moss 上部带（smoothstep(0.42,
+ *  0.60,v)）画在 v>0.5 顶面全域 = **踏面满苔**——与踩踏排除带语义正相反（苔 =
+ *  打滑 = 清除对象，Spec §6 功能语义反证 Verified——踏面中央必须光秃可踏）⇒
+ *  覆位主导因子第四异（置石观赏受光/重力 ∥ 野石阴湿 ∥ 倒木重力梯度 ∥ **汀步
+ *  功能踩踏排除**）⇒ 独立配方键。
+ *  覆率剖面（烘 GLSL 常量，deadwood 阈值破碎模型同构）：顶面排除带 cov 下限
+ *  0.06 + 破碎点缀斑 +0.10（踏面中央低覆**非零有点**——踩踏频率依赖动态边界，
+ *  「苔痕点点」点缀级）→ 边缘富集带 0.88（低-中覆非满覆）；侧面湿度梯度带
+ *  0.38（水线藻苔）→ 出露上缘 0.10（近顶面边缘富集延续弱化）；破碎噪声 ±0.09
+ *  带位破碎 + 苔斑明度复用（单 vnoise 双用）。
+ *  moss 卡底色语义（沿 027.1 rock-moss 终态裁定同构）：底色 = #7b8760 苔绿基底
+ *  （swatch 同源保持），苔被由底色直接承载（乘子≈1 × 湿度带），排除带/低覆位
+ *  按通道比 ×(0.685, 0.669, 1.664) 还原灰青石本色（汀步 default 卡 #67707a 与
+ *  garden_rock default 同色值 ⇒ 与 rock-moss **同源同值**——线性工作色域换算
+ *  已回验逐位一致）；苔绿↔石色混合域全烘进 GLSL 常量（零 uniform 纪律不破）。
+ *  糙度：苔被 +0.05（回收处 clamp 1.0）、还原石 −0.05（对齐 default 卡 0.90）。
+ *  成本 13× hash21 等效（4× vnoise + 1× hash——stump-bark-decayed/deadwood
+ *  同档顶格；分支互斥实际每片元 7–10×）。 */
+const PATTERN_STEPPING_MOSS: FacilityPattern = {
+  key: 'stepping-moss',
+  body: /* glsl */ `${STEPPING_SURFACE_GLSL}
+// trampled-exclusion moss coat (context-chain 4th data point): tread center excluded -> tread rim enriched; side moisture-gradient algae band
+float facStepMossN = facVnoise(vUv * vec2(6.0, 3.5)); // single broken noise: band-edge breakup + moss patchiness
+float facStepMossV = vUv.y + (facStepMossN - 0.5) * 0.18;
+float facStepCovTread = 0.06 + 0.14 * smoothstep(0.60, 0.74, facStepMossN) + 0.68 * smoothstep(0.62, 0.90, facStepMossV); // exclusion floor 0.06 + dotted low patches up to 0.20 (trample-dependent, not zero; bare-dominant) -> rim enrichment 0.88 (dotted moss, not full)
+float facStepCovSide = 0.38 - 0.28 * smoothstep(0.28, 0.48, facStepMossV); // waterline algae band -> exposed upper rim weak
+float facStepCov = mix(facStepCovSide, facStepCovTread, step(0.5, vUv.y));
+vec3 facStepMossStone = vec3(0.685, 0.669, 1.664) * facStepLum; // bare: grey-cyan stone restored from moss-green base (linear working-space channel ratio, sRGB #7b8760 -> #67707a, rock-moss same-source same-value)
+float facStepMossCoat = (0.90 + 0.13 * facStepMossN) * (0.985 + 0.03 * (facStepKick - 0.5)) * facStepWet; // moss: base hue kept + patchiness; waterline darkening carried through the coat (algae film)
+facColorMul = mix(facStepMossStone, vec3(facStepMossCoat), facStepCov);
+facRoughDelta = mix(facStepRgh - 0.05, facStepRgh + 0.05 + (facStepMossN - 0.5) * 0.06, facStepCov);`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -577,4 +701,18 @@ export function createFacilityStumpFaceMaterial(params: FacilityBaseParams): THR
  *  配方键；default 卡直复用 createFacilityStumpBarkMaterial——本资产双卡异键分置） */
 export function createFacilityDeadwoodBarkDecayedMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_DEADWOOD_BARK_DECAYED);
+}
+
+/** 汀步石面（T027.5 汀步石 default/ochre 卡）：底材 + 顶/侧处理分离踏面基面配方
+ *  （踏面各向同性麻点糙面 + 侧面弱竖纹平整面 + 下部湿度暗带——中性乘子，跨卡
+ *  底色差异走材质 uniform 共享 program；rock-grain 直复用否决 ⇒ 分基面新键） */
+export function createFacilitySteppingStoneMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STEPPING);
+}
+
+/** 汀步苔面石（T027.5 汀步石 moss 卡）：底材 + 踏面基面 + 踩踏排除带苔覆配方
+ *  （踏面中央排除/边缘富集 + 侧面水线苔藻带——苔绿基底承载苔被、排除带按
+ *  通道比还原灰青石本色；与既有苔键覆位语境互异 ⇒ 独立配方键） */
+export function createFacilitySteppingMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STEPPING_MOSS);
 }

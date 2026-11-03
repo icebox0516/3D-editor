@@ -471,6 +471,7 @@ describe('registerAssets', () => {
       'asset_shrub_viburnum', // T014.3 珊瑚树（灌木族第三成员——shrub family 第三例·taxonomy 2→3：多干丛生 + 荚蒾属首例 + 3–6m 大体量宽幅首例〔双卡 blossom = L4 满门圆锥序 + 裸枝内浓外稀 presetSplitsGeometry〕+ 对生大叶对列卡同语言第二成员 + 果不建模〔Non-showy 权威〕）
       'asset_shuttle', // T026.3 园区电动接驳车（**车辆批二·automobile family 第二例**：单厢构型〔机舱段退化 10% + 整圈透明侧窗带——窗带内米色座椅色块低模表达〕+ 高/轮径 ≈4.0 高顶锚 + 窄体 1.49 独立特征位 + 三卡〔白主 + 青绿/明黄〕1918 tri + vehicleFamilyHarness 第二消费者〔D49 #2〕）
       'asset_speedbump',
+      'asset_stepping_stone', // T027.5 汀步石（自然小物第五例——园路铺装功能轴·natural-prop family 第五消费者〔零扩〕·散布消费最强候选：人机工程锚全 Verified〔中心距 45–70 常用 55–65/净缝 10–30/进深 30–50/厚 5–8/厚径 1:5–1:8〕+ 形态谱双形制 size:6〔自然劈裂块石 ∥ 规则方板/圆墩〕+ 第五种 minY 语义「功能踏面」〔maxY=出露高 + minY=−(厚−出露) + 水平度强条——MIN_Y_RATIO_OVERRIDES 例外首例〕+ 027.1「共骨架」预判复核否决〔真共享层=rock-grain 材质语言〕+ 双新键 stepping-grain/stepping-moss〔苔覆位第四数据点踩踏排除带〕）——字典序插入 asset_speedbump < asset_stepping_stone < asset_suv（s-p-e < s-t-e < s-u）
       'asset_suv', // T026.3 中型 SUV（**车辆批二·automobile family 第三例**：中型 SUV 带内取值 + 高/轮径 2.30 谱位上移段 + 两厢尾门三段比 21:62:17 + 下体黑色塑料包边身份辅锚 + 车顶行李架双轨 + 六卡〔白主 + 黑/灰/银/红/蓝〕2648 tri + vehicleFamilyHarness 第三消费者〔D49 #2〕）
       'asset_trafficcone',
       'asset_tree_3a',

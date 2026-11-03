@@ -42,6 +42,13 @@
  *   重力梯度 vs v 高度位置带——覆位语境链第三数据点）+ 与既有配方键互异、源组装
  *   （剥落谱承接 + u 域梯度方向标记〔abs(vUv.x - 0.5)〕+ 不含 stump v 位置带 +
  *   苔绿通道比常量 + 皮面公共段内嵌 + 展开配平同口径）。
+ * - T027.5 Step 2 增补（stepping-grain / stepping-moss 汀步石面——自然小物域功能踏面
+ *   首消费：rock-grain 直复用**否决**〔竖向侵蚀槽在极坐标顶面帧读作放射纹 + fan 极点
+ *   星爆 ⇒ 分基面新键，027.3 pebble 先例同构〕，资产 build 行同 Step 交付）：注入存在性
+ *   与零纹理、两新键互异 + 与既有配方键互异 + stepping-grain 跨底色共享键（default/
+ *   ochre 干石两卡）、源组装（v 域二分区分支标记〔顶/侧处理分离〕+ 平面参照极转笛卡尔
+ *   变量〔放射纹失真修复的源级证据〕+ 湿度暗带 + 踩踏排除带覆率剖面 + 通道比常量 +
+ *   跨底色源逐字一致 + 展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -58,6 +65,8 @@ import {
   createFacilityRockMaterial,
   createFacilityRockMossMaterial,
   createFacilityRubberMoldMaterial,
+  createFacilitySteppingMossMaterial,
+  createFacilitySteppingStoneMaterial,
   createFacilityStumpBarkDecayedMaterial,
   createFacilityStumpBarkMaterial,
   createFacilityStumpFaceMaterial,
@@ -221,6 +230,23 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
     expect(decayed).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
     for (const slot of TEXTURE_SLOTS) expect(decayed[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
   });
+
+  it('stepping-grain / stepping-moss 工厂直出（T027.5）：挂 onBeforeCompile + USE_UV + 各自 facility 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 汀步三卡代表值（default 灰青 / moss 苔绿——实配在 asset_stepping_stone build 行）
+    const stone = createFacilitySteppingStoneMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const moss = createFacilitySteppingMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(stone, moss);
+    expect(isInjected(stone)).toBe(true);
+    expect(isInjected(moss)).toBe(true);
+    expect(stone.defines?.USE_UV).toBe('');
+    expect(moss.defines?.USE_UV).toBe('');
+    expect(stone.customProgramCacheKey()).toBe('facility:stepping-grain');
+    expect(moss.customProgramCacheKey()).toBe('facility:stepping-moss');
+    for (const material of [stone, moss]) {
+      expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+      for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+    }
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () => {
@@ -360,6 +386,43 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     );
     expect(existingKeys.size).toBe(9);
     for (const key of [
+      'facility:deadwood-bark-decayed',
+      'facility:pebble-smooth',
+      'facility:pebble-moss',
+      'facility:rock-grain',
+      'facility:rock-moss',
+      'facility:rubber-mold',
+      'facility:stump-bark',
+      'facility:stump-bark-decayed',
+      'facility:stump-face',
+    ]) {
+      expect(existingKeys.has(key)).toBe(false);
+    }
+  });
+
+  it('stepping-grain / stepping-moss（T027.5）：两新键互异、与既有配方键互异（含 rock-grain——直复用否决的键级证据）；stepping-grain 跨底色共享键（汀步干石 default/ochre 两卡）', () => {
+    // 消费语义：干石两卡（灰青/黄褐）同配方不同底色（rock-grain 跨 garden_rock 两卡
+    // 同则——但本资产不走 rock-grain：极坐标顶面帧放射纹失真 ⇒ 分基面新键）；踩踏
+    // 排除带苔覆烘进 GLSL 常量 ⇒ moss 卡独立配方键（rock-moss/pebble-moss 苔带同则
+    // ——覆位语境链第四数据点：rock-moss 下部带/pebble-moss 上部带在汀步 uv 帧下
+    // 覆位语义皆错 ⇒ 新键）
+    const grey = createFacilitySteppingStoneMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilitySteppingStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.85 });
+    const moss = createFacilitySteppingMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(grey, ochre, moss);
+    expect(grey.customProgramCacheKey()).toBe('facility:stepping-grain');
+    expect(ochre.customProgramCacheKey()).toBe(grey.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    expect(moss.customProgramCacheKey()).toBe('facility:stepping-moss');
+    expect(moss.customProgramCacheKey()).not.toBe(grey.customProgramCacheKey()); // 踩踏排除带苔覆 = 独立配方
+    expect(grey.customProgramCacheKey()).not.toBe('facility:rock-grain'); // rock-grain 直复用否决（分基面新键——027.3 pebble 先例同构）
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），两新键与全部自然域键均不在其中
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const key of [
+      'facility:stepping-grain',
+      'facility:stepping-moss',
       'facility:deadwood-bark-decayed',
       'facility:pebble-smooth',
       'facility:pebble-moss',
@@ -603,6 +666,38 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非旋压类配方，顶点保持原样
   });
 
+  it('汀步石面/苔面石配方（T027.5）：组装后含 v 二分区分支（顶/侧处理分离）+ 平面参照极转笛卡尔（放射纹失真修复源级证据）+ 湿度暗带与踩踏排除带变量；通道比常量烘入；跨底色注入源逐字一致；顶点无 vFacNormal', () => {
+    const grey = createFacilitySteppingStoneMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const ochre = createFacilitySteppingStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.85 });
+    crafted.push(grey, ochre);
+    const assembled = assemble(grey);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:stepping-grain');
+    expect(assembled.fragmentShader).toContain('if (vUv.y >= 0.5)'); // v 域二分区分支（顶面踏面/侧面处理分离——Spec §5 同板两面异处理）
+    expect(assembled.fragmentShader).toContain('facStepPlane'); // 平面参照极转笛卡尔采样（消灭放射纹 + fan 极点星爆——rock-grain 直复用否决的修复证据）
+    expect(assembled.fragmentShader).toContain('facStepWetBand'); // 下部湿度暗带（水线/浸水/座埋三语义合一）
+    expect(assembled.fragmentShader).toContain('facStepParting'); // 侧面弱竖纹（机切/劈裂平整面）
+    expect(assembled.fragmentShader).not.toContain('facRockStreak'); // 零竖向侵蚀槽（不含 rock 公共段——分基面独立主体）
+    expect(assembled.fragmentShader).not.toContain('facRockMottle');
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = 冻结 uv 帧（顶面极坐标 v=0.5+0.5ρ / 侧底线性 y 场）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(ochre).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(ochre).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非旋压类配方，顶点保持原样
+
+    const moss = createFacilitySteppingMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(moss);
+    const mossAssembled = assemble(moss);
+    expect(mossAssembled.fragmentShader).toContain('// facility-pattern:stepping-moss');
+    expect(mossAssembled.fragmentShader).toContain('facStepCovTread'); // 踩踏排除带覆率剖面（踏面中央排除 → 边缘富集——覆位语境链第四数据点）
+    expect(mossAssembled.fragmentShader).toContain('facStepCovSide'); // 侧面湿度梯度苔藻带（水线藻苔 → 出露上缘弱覆）
+    expect(mossAssembled.fragmentShader).toContain('smoothstep(0.62, 0.90'); // 排除带位（踏面中央 v≥0.5 低覆 → 边缘 v→1 富集）
+    expect(mossAssembled.fragmentShader).toContain('vec3(0.685, 0.669, 1.664)'); // 排除带还原本色通道比（线性工作色域 #7b8760→#67707a——与 rock-moss 同源同值，汀步 default 卡同色值）
+    expect(mossAssembled.fragmentShader).toContain('facStepPlane'); // 踏面基面公共段内嵌（苔面同享基面质感——单源无复制）
+    expect(mossAssembled.fragmentShader).toContain('float facVnoise');
+  });
+
   it('树桩三配方（T027.2）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
     // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
     const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
@@ -703,6 +798,32 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
     expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
     expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+  });
+
+  it('汀步石面/苔面石配方（T027.5）：完整片元源 include 全展开、配平差值不变（v 二分区分支两侧花括号配平）、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const stone = createFacilitySteppingStoneMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
+    const moss = createFacilitySteppingMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(stone, moss);
+    for (const material of [stone, moss]) {
+      const assembled = assemble(material);
+      const expanded = expandIncludes(assembled.fragmentShader);
+      expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+      expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+      expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
+      expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+      // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+      expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+      expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+      expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+      expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+    }
   });
 
   it('长椅板条 uv 错域：相邻坐板/坐板与靠背的 uv 域互异（板间差异来源）', () => {
