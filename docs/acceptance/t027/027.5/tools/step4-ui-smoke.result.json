@@ -1,0 +1,80 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": true,
+    "chipText": "nature5",
+    "active": true,
+    "cards": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_stepping_stone",
+      "asset_tree_stump"
+    ]
+  },
+  "card": {
+    "name": "汀步石",
+    "order": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_stepping_stone",
+      "asset_tree_stump"
+    ],
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 3,
+    "titles": [
+      "当前色卡：灰青",
+      "切换到「黄褐」",
+      "切换到「苔面」"
+    ],
+    "swatches": [
+      "rgb(103, 112, 122)",
+      "rgb(176, 138, 79)",
+      "rgb(123, 135, 96)"
+    ],
+    "store": null
+  },
+  "placeStats": {
+    "prep": {
+      "dc": 5,
+      "tri": 1038
+    },
+    "ghost": {
+      "dc": 6,
+      "tri": 1294
+    },
+    "afterPlaced": {
+      "dc": 6,
+      "tri": 1934
+    },
+    "afterEscStable": {
+      "dc": 5,
+      "tri": 1550
+    },
+    "afterMossPlaced": {
+      "dc": 8,
+      "tri": 2190
+    }
+  },
+  "mossClick": {
+    "clicked": true,
+    "store": "{\"asset_stepping_stone\":\"moss\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      false,
+      true
+    ],
+    "store": "{\"asset_stepping_stone\":\"moss\"}"
+  },
+  "consoleLog": []
+}

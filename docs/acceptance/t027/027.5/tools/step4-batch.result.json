@@ -1,0 +1,242 @@
+{
+  "expectHelper": "helper-on",
+  "expectDomain": {
+    "triSum": 7396,
+    "bucketKeys": [
+      "asset_stepping_stone:5",
+      "asset_stepping_stone:2",
+      "asset_garden_rock:?",
+      "asset_stepping_stone:0",
+      "asset_stepping_stone:3",
+      "asset_stepping_stone:4"
+    ]
+  },
+  "expectChain": {
+    "triSum": 2400,
+    "bucketKeys": [
+      "asset_stepping_stone:3",
+      "asset_stepping_stone:0",
+      "asset_stepping_stone:4",
+      "asset_stepping_stone:1"
+    ]
+  },
+  "results": [
+    {
+      "label": "empty-baseline",
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 14,
+      "textures": 5,
+      "programs": 5,
+      "objects": 0
+    },
+    {
+      "label": "slot0-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 7,
+      "file": "slot-0-identity.png"
+    },
+    {
+      "label": "slot1-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 7,
+      "file": "slot-1-identity.png"
+    },
+    {
+      "label": "slot2-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 7,
+      "file": "slot-2-identity.png"
+    },
+    {
+      "label": "slot3-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 782,
+      "obj": 1,
+      "prog": 8,
+      "file": "slot-3-identity.png"
+    },
+    {
+      "label": "slot4-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 782,
+      "obj": 1,
+      "prog": 8,
+      "file": "slot-4-identity.png"
+    },
+    {
+      "label": "slot5-identity",
+      "placed": true,
+      "dc": 5,
+      "tri": 526,
+      "obj": 1,
+      "prog": 8,
+      "file": "slot-5-identity.png"
+    },
+    {
+      "label": "contact-sheet",
+      "placed": true,
+      "dc": 25,
+      "tri": 13934,
+      "obj": 18,
+      "prog": 10,
+      "file": "contact-sheet-6slots-3cards.png"
+    },
+    {
+      "label": "domain-stepping-vs-gardenrock",
+      "placed": true,
+      "dc": 23,
+      "tri": 14806,
+      "obj": 16,
+      "prog": 12,
+      "file": "domain-stepping-vs-gardenrock.png"
+    },
+    {
+      "label": "domain-stepping-vs-gardenrock-side",
+      "placed": true,
+      "dc": 23,
+      "tri": 14806,
+      "obj": 16,
+      "prog": 12,
+      "file": "domain-stepping-vs-gardenrock-side.png"
+    },
+    {
+      "label": "domain-three-way",
+      "placed": true,
+      "dc": 19,
+      "tri": 12006,
+      "obj": 15,
+      "prog": 13,
+      "file": "domain-three-way.png"
+    },
+    {
+      "label": "moss-exclusion-slot0-top",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 13,
+      "file": "moss-exclusion-slot0-top.png"
+    },
+    {
+      "label": "default-exclusion-slot0-top",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 13,
+      "file": "default-exclusion-slot0-top.png"
+    },
+    {
+      "label": "moss-exclusion-slot5-top",
+      "placed": true,
+      "dc": 5,
+      "tri": 526,
+      "obj": 1,
+      "prog": 13,
+      "file": "moss-exclusion-slot5-top.png"
+    },
+    {
+      "label": "default-exclusion-slot5-top",
+      "placed": true,
+      "dc": 5,
+      "tri": 526,
+      "obj": 1,
+      "prog": 13,
+      "file": "default-exclusion-slot5-top.png"
+    },
+    {
+      "label": "waterline-slot0-moss-low",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 13,
+      "file": "waterline-slot0-moss-low.png"
+    },
+    {
+      "label": "waterline-slot0-default-low",
+      "placed": true,
+      "dc": 5,
+      "tri": 878,
+      "obj": 1,
+      "prog": 13,
+      "file": "waterline-slot0-default-low.png"
+    },
+    {
+      "label": "scale-chain-human",
+      "placed": true,
+      "dc": 21,
+      "tri": 5998,
+      "obj": 6,
+      "prog": 15,
+      "file": "scale-chain-human.png"
+    },
+    {
+      "label": "chain-straight",
+      "placed": true,
+      "dc": 11,
+      "tri": 4814,
+      "obj": 6,
+      "prog": 15,
+      "file": "chain-straight.png"
+    },
+    {
+      "label": "chain-staggered",
+      "placed": true,
+      "dc": 11,
+      "tri": 4814,
+      "obj": 6,
+      "prog": 15,
+      "file": "chain-staggered.png"
+    },
+    {
+      "label": "garden-path-context",
+      "placed": true,
+      "dc": 23,
+      "tri": 4096,
+      "obj": 8,
+      "prog": 22,
+      "file": "garden-path-context.png"
+    },
+    {
+      "label": "scene-group-stepping",
+      "placed": true,
+      "dc": 29,
+      "tri": 79290,
+      "obj": 12,
+      "prog": 29,
+      "file": "scene-group-stepping.png"
+    },
+    {
+      "label": "batch-same-slot-6run",
+      "placed": true,
+      "dc": 5,
+      "tri": 5198,
+      "obj": 6,
+      "prog": 29,
+      "file": "batch-same-slot-6run.png"
+    },
+    {
+      "label": "tri-batch-9-chain",
+      "placed": true,
+      "dc": 7,
+      "tri": 5902,
+      "obj": 9,
+      "prog": 29,
+      "file": "tri-batch-9-chain.png"
+    }
+  ],
+  "turntableConsole": []
+}

@@ -1,0 +1,63 @@
+{
+  "canary": {
+    "canvases": [
+      [
+        1292,
+        932
+      ],
+      [
+        88,
+        88
+      ],
+      [
+        198,
+        138
+      ]
+    ],
+    "dpr": 1,
+    "inner": [
+      1920,
+      1080
+    ]
+  },
+  "armed": "armed",
+  "clicks": [
+    [
+      900,
+      640
+    ],
+    [
+      840,
+      610
+    ],
+    [
+      780,
+      580
+    ]
+  ],
+  "statsPrep": {
+    "drawCalls": 5,
+    "triangles": 1038,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 7,
+    "objects": 2
+  },
+  "statsAfter": {
+    "drawCalls": 12,
+    "triangles": 3966,
+    "geometries": 18,
+    "textures": 5,
+    "programs": 10,
+    "objects": 2
+  },
+  "statsStable": {
+    "drawCalls": 11,
+    "triangles": 3534,
+    "geometries": 18,
+    "textures": 5,
+    "programs": 10,
+    "objects": 2
+  },
+  "consoleLog": []
+}

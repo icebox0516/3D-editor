@@ -1,0 +1,16 @@
+== ① moss-exclusion radial bands ==
+moss-exclusion-slot0-top.png
+{"blob":"284x334@812,372","bands":[{"band":"core(0-0.55R)","n":5632,"greenPct":13.7,"gmb":-10,"avg":[99,116,126]},{"band":"mid(0.55-0.8R)","n":6302,"greenPct":81.1,"gmb":12,"avg":[107,126,114]},{"band":"ring(0.8-1R)","n":6684,"greenPct":68.5,"gmb":3,"avg":[136,154,151]}]}
+default-exclusion-slot0-top.png
+{"blob":"286x334@812,372","bands":[{"band":"core(0-0.55R)","n":5676,"greenPct":0,"gmb":-24,"avg":[94,109,134]},{"band":"mid(0.55-0.8R)","n":6312,"greenPct":0,"gmb":-24,"avg":[93,109,133]},{"band":"ring(0.8-1R)","n":6748,"greenPct":0,"gmb":-23,"avg":[127,143,166]}]}
+moss-exclusion-slot5-top.png
+{"blob":"178x166@866,452","bands":[{"band":"core(0-0.55R)","n":1752,"greenPct":11.9,"gmb":-11,"avg":[99,116,127]},{"band":"mid(0.55-0.8R)","n":1952,"greenPct":80.4,"gmb":13,"avg":[108,127,114]},{"band":"ring(0.8-1R)","n":2080,"greenPct":80.6,"gmb":9,"avg":[110,129,121]}]}
+default-exclusion-slot5-top.png
+{"blob":"178x166@866,452","bands":[{"band":"core(0-0.55R)","n":1752,"greenPct":0,"gmb":-24,"avg":[94,110,134]},{"band":"mid(0.55-0.8R)","n":1952,"greenPct":0,"gmb":-24,"avg":[94,110,134]},{"band":"ring(0.8-1R)","n":2080,"greenPct":0,"gmb":-23,"avg":[98,115,138]}]}
+== ② waterline vertical bands ==
+waterline-slot0-moss-low.png
+{"blob":"356x110@778,484","bands":[{"band":"top 1/3","n":3382,"lum":147,"gmb":-5,"greenPct":30.4},{"band":"mid 1/3","n":3382,"lum":126,"gmb":-13,"greenPct":0},{"band":"bot 1/3 (waterline)","n":3382,"lum":124,"gmb":-13,"greenPct":0}]}
+waterline-slot0-default-low.png
+{"blob":"356x110@778,484","bands":[{"band":"top 1/3","n":3382,"lum":142,"gmb":-23,"greenPct":0},{"band":"mid 1/3","n":3382,"lum":126,"gmb":-13,"greenPct":0},{"band":"bot 1/3 (waterline)","n":3382,"lum":124,"gmb":-13,"greenPct":0}]}
+== ③ ui-06 central green arbitration ==
+[{"blob":"200x140@1388,626","greenPct":0,"gmb":-9,"avg":[74,78,88]},{"blob":"308x128@776,318","greenPct":29.4,"gmb":-9,"avg":[104,122,122]},{"blob":"102x78@1068,424","greenPct":0,"gmb":-23,"avg":[95,111,135]},{"blob":"48x76@698,854","greenPct":0,"gmb":7,"avg":[78,71,62]},{"blob":"32x64@390,862","greenPct":0,"gmb":-8,"avg":[76,82,90]}]

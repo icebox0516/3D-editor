@@ -1,0 +1,149 @@
+{
+  "restoredFrom": "chain-{straight,staggered,curve}.png（前任 2026-11-03 20:22–20:23 拍摄，VLM 判读 + 标尺对坐标与 v3b 注释逐位互证）",
+  "results": [
+    {
+      "name": "straight",
+      "file": "chain-straight.png",
+      "ruler": {
+        "a": [
+          939,
+          631
+        ],
+        "b": [
+          970,
+          671
+        ],
+        "px62": 51,
+        "blobsInWindow": 5
+      },
+      "placedDetected": 3,
+      "addedStones": [
+        {
+          "cx": 885,
+          "cy": 543,
+          "w": 130,
+          "h": 126
+        },
+        {
+          "cx": 784,
+          "cy": 431,
+          "w": 56,
+          "h": 38
+        },
+        {
+          "cx": 815,
+          "cy": 471,
+          "w": 34,
+          "h": 26
+        }
+      ],
+      "note": "placedDetected = 帧上像素复算的新增石斑数（连通域合并时相邻石可能连体计数偏保守；v3b 点击计数 straight 5 / staggered 6 / curve 6 由脚本自报——result 丢失，以帧上复算为准）"
+    },
+    {
+      "name": "staggered",
+      "file": "chain-staggered.png",
+      "ruler": {
+        "a": [
+          939,
+          631
+        ],
+        "b": [
+          970,
+          671
+        ],
+        "px62": 51,
+        "blobsInWindow": 8
+      },
+      "placedDetected": 6,
+      "addedStones": [
+        {
+          "cx": 927,
+          "cy": 573,
+          "w": 62,
+          "h": 74
+        },
+        {
+          "cx": 859,
+          "cy": 565,
+          "w": 42,
+          "h": 70
+        },
+        {
+          "cx": 795,
+          "cy": 486,
+          "w": 66,
+          "h": 28
+        },
+        {
+          "cx": 733,
+          "cy": 406,
+          "w": 34,
+          "h": 36
+        },
+        {
+          "cx": 866,
+          "cy": 497,
+          "w": 40,
+          "h": 26
+        },
+        {
+          "cx": 805,
+          "cy": 415,
+          "w": 34,
+          "h": 26
+        }
+      ],
+      "note": "placedDetected = 帧上像素复算的新增石斑数（连通域合并时相邻石可能连体计数偏保守；v3b 点击计数 straight 5 / staggered 6 / curve 6 由脚本自报——result 丢失，以帧上复算为准）"
+    },
+    {
+      "name": "curve",
+      "file": "chain-curve.png",
+      "ruler": {
+        "a": [
+          939,
+          631
+        ],
+        "b": [
+          970,
+          671
+        ],
+        "px62": 51,
+        "blobsInWindow": 6
+      },
+      "placedDetected": 5,
+      "addedStones": [
+        {
+          "cx": 911,
+          "cy": 580,
+          "w": 98,
+          "h": 140
+        },
+        {
+          "cx": 861,
+          "cy": 498,
+          "w": 74,
+          "h": 48
+        },
+        {
+          "cx": 763,
+          "cy": 448,
+          "w": 86,
+          "h": 44
+        },
+        {
+          "cx": 726,
+          "cy": 411,
+          "w": 76,
+          "h": 62
+        },
+        {
+          "cx": 810,
+          "cy": 476,
+          "w": 36,
+          "h": 28
+        }
+      ],
+      "note": "placedDetected = 帧上像素复算的新增石斑数（连通域合并时相邻石可能连体计数偏保守；v3b 点击计数 straight 5 / staggered 6 / curve 6 由脚本自报——result 丢失，以帧上复算为准）"
+    }
+  ]
+}
