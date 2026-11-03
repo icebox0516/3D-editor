@@ -22,7 +22,7 @@
 | 2 | 树桩（枯木桩） | 027.2 | `asset_tree_stump.asset.ts` | `docs/research/tree-stump-reference.md` **@1.0** | **done（2026-11-01 单会话全链 + [1308] 恢复轮——木本衍生残体：皮引用 camphor + 径裂真几何 + 三新配方木质语言 + natural-prop 第二消费者）** → [027.2-tree-stump.md](027.2-tree-stump.md) |
 | 3 | 岩石/砾石组（野石/漂石/卵石） | 027.3 | `asset_field_rock.asset.ts` | `docs/research/field-rock-reference.md` **@1.0** | **done（2026-11-01 单会话全链——散布消费主力：粒径两段离散〔漂石 0.3–1.2 ∥ 卵石 0.02–0.2 独立锚定——砾石端 ≤6cm 归表面配方线裁定〕+ 磨圆四级谱 + 单值材质零分组 + pebble-smooth/pebble-moss 两新配方〔谱位分基面 + 野外语境上部苔带〕）** → [027.3-field-rock.md](027.3-field-rock.md) |
 | 4 | 枯倒木（倒木/枯枝组） | 027.4 | `asset_deadwood.asset.ts` | `docs/research/deadwood-reference.md` **@1.0** | **done（2026-11-01 全链 + [1308]×2 恢复窗——躺卧残体轴：DB44 45° 域界 + 形态类四型 size:6 + 长轴接触第四种 minY 语义 + **域内首次跨资产材质承接**〔stump-bark/stump-face 直复用 ∥ deadwood-bark-decayed 新键——苔覆 u 域重力梯度带=覆位语境链第三数据点〕）** → [027.4-deadwood.md](027.4-deadwood.md) |
-| 5 | 汀步石（步石组） | 027.5 | — | — | 规划（池外——园路浅溪置石语义，与景观石共骨架） |
+| 5 | 汀步石（步石组） | 027.5 | `asset_stepping_stone.asset.ts` | `docs/research/stepping-stone-reference.md`（Step 0 落盘中） | **in-progress（2026-11-02 立项——园路铺装功能轴 + 027.1「共骨架」预判复核 + 材质承接评估）** → [027.5-stepping-stone.md](027.5-stepping-stone.md) |
 | 6 | 假山叠石（叠山组景） | 027.6 | — | — | 规划（池外——园林叠山语汇·多石组合结构） |
 | — | 族门 | 027.7（随成员顺延） | — | — | 占位 |
 
