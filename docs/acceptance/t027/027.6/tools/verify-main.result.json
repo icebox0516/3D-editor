@@ -1,0 +1,269 @@
+{
+  "canary": {
+    "canvases": [
+      {
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "w": 88,
+        "h": 88
+      },
+      {
+        "w": 200,
+        "h": 140
+      }
+    ],
+    "webgl2": true
+  },
+  "probe": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "pairs": {
+      "0": 8,
+      "1": 110,
+      "2": 15,
+      "3": 4,
+      "4": 50,
+      "5": 64
+    },
+    "contactBase": 212,
+    "contactOrder": [
+      1,
+      4,
+      5,
+      2,
+      3,
+      0
+    ],
+    "run4": {
+      "base": 37,
+      "slot": 3,
+      "len": 4
+    },
+    "run3": {
+      "base": 37,
+      "slot": 3,
+      "len": 4
+    }
+  },
+  "results": {
+    "identity": [
+      {
+        "slot": 0,
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-0-identity.png"
+      },
+      {
+        "slot": 1,
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-1-identity.png"
+      },
+      {
+        "slot": 2,
+        "placed": true,
+        "dc": 5,
+        "tri": 5966,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-2-identity.png"
+      },
+      {
+        "slot": 3,
+        "placed": true,
+        "dc": 5,
+        "tri": 3326,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-3-identity.png"
+      },
+      {
+        "slot": 4,
+        "placed": true,
+        "dc": 5,
+        "tri": 2750,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-4-identity.png"
+      },
+      {
+        "slot": 5,
+        "placed": true,
+        "dc": 5,
+        "tri": 2750,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-5-identity.png"
+      }
+    ],
+    "contract": [
+      {
+        "run": {
+          "base": 37,
+          "slot": 3,
+          "len": 4
+        },
+        "singlePlaced": true,
+        "multiPlaced": true,
+        "mixedPlaced": true,
+        "single": {
+          "dc": 5,
+          "tri": 3326
+        },
+        "multi": {
+          "dc": 5,
+          "tri": 13262
+        },
+        "mixed12": {
+          "dc": 14,
+          "tri": 51902
+        }
+      }
+    ],
+    "frames": [
+      {
+        "placed": true,
+        "dc": 15,
+        "tri": 26486,
+        "obj": 6,
+        "prog": 7,
+        "file": "contact-sheet-6slots-default.png"
+      },
+      {
+        "placed": true,
+        "dc": 11,
+        "tri": 10502,
+        "obj": 4,
+        "prog": 8,
+        "file": "domain-rockery-vs-gardenrock.png"
+      },
+      {
+        "placed": true,
+        "dc": 11,
+        "tri": 10502,
+        "obj": 4,
+        "prog": 8,
+        "file": "domain-rockery-vs-gardenrock-side.png"
+      },
+      {
+        "placed": true,
+        "dc": 15,
+        "tri": 13086,
+        "obj": 8,
+        "prog": 10,
+        "file": "domain-four-assets.png"
+      },
+      {
+        "slot": 0,
+        "moss": {
+          "dc": 5,
+          "tri": 5606
+        },
+        "default": {
+          "dc": 5,
+          "tri": 5606
+        },
+        "sameTri": true
+      },
+      {
+        "slot": 1,
+        "moss": {
+          "dc": 5,
+          "tri": 6158
+        },
+        "default": {
+          "dc": 5,
+          "tri": 6158
+        },
+        "sameTri": true
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 11,
+        "file": "moss-slot0-summit.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 11,
+        "file": "seam-rim-slot1-default.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5966,
+        "obj": 1,
+        "prog": 11,
+        "file": "foot-burial-slot2-low.png"
+      },
+      {
+        "placed": true,
+        "dc": 9,
+        "tri": 13934,
+        "obj": 3,
+        "prog": 11,
+        "file": "cards-slot0-default-weathered-moss.png"
+      },
+      {
+        "placed": true,
+        "dc": 17,
+        "tri": 9966,
+        "obj": 4,
+        "prog": 13,
+        "file": "scale-human-anchor.png"
+      },
+      {
+        "placed": true,
+        "dc": 15,
+        "tri": 140010,
+        "obj": 4,
+        "prog": 17,
+        "file": "scale-tree-context.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 17,
+        "file": "structure-slot0-near-az35.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 17,
+        "file": "structure-slot1-near-az35.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 17,
+        "file": "structure-slot1-near-az110.png"
+      }
+    ]
+  },
+  "turntableConsole": []
+}

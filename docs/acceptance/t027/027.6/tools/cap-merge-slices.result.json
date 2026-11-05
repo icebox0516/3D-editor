@@ -1,0 +1,422 @@
+{
+  "slot0": {
+    "slot": 0,
+    "H": 3.742,
+    "vertexAccount": {
+      "consumed": 1962,
+      "total": 1962,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 1,
+        "planB": -0.025,
+        "planT": 1.343,
+        "actB": -0.025,
+        "actT": 1.653,
+        "cx": -0.39,
+        "cz": 0.7,
+        "spanX": 0.95,
+        "spanZ": 0.91,
+        "n": 216,
+        "i": 3
+      },
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 1,
+        "planB": -0.025,
+        "planT": 1.343,
+        "actB": -0.025,
+        "actT": 1.634,
+        "cx": -0.7,
+        "cz": 0.34,
+        "spanX": 0.91,
+        "spanZ": 0.98,
+        "n": 216,
+        "i": 4
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 1.019,
+        "planT": 2.242,
+        "actB": 1.019,
+        "actT": 2.129,
+        "cx": -0.35,
+        "cz": 0.5,
+        "spanX": 0.82,
+        "spanZ": 0.78,
+        "n": 216,
+        "i": 5
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 1.019,
+        "planT": 2.242,
+        "actB": 1.019,
+        "actT": 2.137,
+        "cx": -0.59,
+        "cz": 0.21,
+        "spanX": 0.88,
+        "spanZ": 0.87,
+        "n": 216,
+        "i": 6
+      },
+      {
+        "tier": 3,
+        "peak": 0,
+        "course": 1,
+        "planB": 2.001,
+        "planT": 2.947,
+        "actB": 2.588,
+        "actT": 3.742,
+        "cx": -0.48,
+        "cz": 0.45,
+        "spanX": 0.61,
+        "spanZ": 0.63,
+        "n": 216,
+        "i": 7
+      }
+    ],
+    "cap": {
+      "tier": 3,
+      "actBottom": 2.588,
+      "actTop": 3.742,
+      "planBottom": 2.001,
+      "planTop": 2.947
+    },
+    "lowerActTopMax": 2.137,
+    "netGap": 0.451
+  },
+  "slot1": {
+    "slot": 1,
+    "H": 3.28,
+    "vertexAccount": {
+      "consumed": 2196,
+      "total": 2196,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.144,
+        "planT": 1.13,
+        "actB": -0.144,
+        "actT": 1.162,
+        "cx": -0.78,
+        "cz": 0.68,
+        "spanX": 1.52,
+        "spanZ": 1.44,
+        "n": 216,
+        "i": 3
+      },
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.144,
+        "planT": 1.13,
+        "actB": -0.144,
+        "actT": 1.218,
+        "cx": -0.8,
+        "cz": 0.02,
+        "spanX": 1.47,
+        "spanZ": 1.43,
+        "n": 216,
+        "i": 4
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 0.957,
+        "planT": 1.947,
+        "actB": 0.957,
+        "actT": 1.887,
+        "cx": -0.83,
+        "cz": 0.16,
+        "spanX": 0.76,
+        "spanZ": 1.48,
+        "n": 150,
+        "i": 5
+      },
+      {
+        "tier": 3,
+        "peak": 0,
+        "course": 2,
+        "planB": 1.727,
+        "planT": 2.598,
+        "actB": 2.37,
+        "actT": 3.28,
+        "cx": -0.83,
+        "cz": 0.2,
+        "spanX": 0.69,
+        "spanZ": 0.76,
+        "n": 150,
+        "i": 6
+      }
+    ],
+    "cap": {
+      "tier": 3,
+      "actBottom": 2.37,
+      "actTop": 3.28,
+      "planBottom": 1.727,
+      "planTop": 2.598
+    },
+    "lowerActTopMax": 1.887,
+    "netGap": 0.483
+  },
+  "slot2": {
+    "slot": 2,
+    "H": 2.79,
+    "vertexAccount": {
+      "consumed": 2178,
+      "total": 2178,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.102,
+        "planT": 0.978,
+        "actB": -0.102,
+        "actT": 1.016,
+        "cx": 0.98,
+        "cz": -0.82,
+        "spanX": 1.05,
+        "spanZ": 1.14,
+        "n": 216,
+        "i": 4
+      },
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.102,
+        "planT": 0.978,
+        "actB": -0.102,
+        "actT": 1.017,
+        "cx": 1.3,
+        "cz": -0.21,
+        "spanX": 1.45,
+        "spanZ": 1.48,
+        "n": 216,
+        "i": 5
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 0.766,
+        "planT": 1.572,
+        "actB": 0.766,
+        "actT": 1.521,
+        "cx": 0.93,
+        "cz": -0.42,
+        "spanX": 1.49,
+        "spanZ": 1.69,
+        "n": 150,
+        "i": 6
+      },
+      {
+        "tier": 3,
+        "peak": 0,
+        "course": 2,
+        "planB": 1.367,
+        "planT": 2.141,
+        "actB": 2.255,
+        "actT": 2.79,
+        "cx": 1,
+        "cz": -0.46,
+        "spanX": 1.18,
+        "spanZ": 1.22,
+        "n": 150,
+        "i": 7
+      }
+    ],
+    "cap": {
+      "tier": 3,
+      "actBottom": 2.255,
+      "actTop": 2.79,
+      "planBottom": 1.367,
+      "planTop": 2.141
+    },
+    "lowerActTopMax": 1.521,
+    "netGap": 0.734
+  },
+  "slot3": {
+    "slot": 3,
+    "H": 2.2,
+    "vertexAccount": {
+      "consumed": 1170,
+      "total": 1170,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.044,
+        "planT": 1.044,
+        "actB": -0.044,
+        "actT": 1.106,
+        "cx": 0.45,
+        "cz": 0,
+        "spanX": 0.54,
+        "spanZ": 0.68,
+        "n": 216,
+        "i": 2
+      },
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 2,
+        "planB": -0.044,
+        "planT": 1.044,
+        "actB": -0.044,
+        "actT": 1.088,
+        "cx": 0.37,
+        "cz": 0.26,
+        "spanX": 0.59,
+        "spanZ": 0.47,
+        "n": 216,
+        "i": 3
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 0.85,
+        "planT": 1.827,
+        "actB": 1.618,
+        "actT": 2.2,
+        "cx": 0.39,
+        "cz": 0.13,
+        "spanX": 0.41,
+        "spanZ": 0.59,
+        "n": 150,
+        "i": 4
+      }
+    ],
+    "cap": {
+      "tier": 2,
+      "actBottom": 1.618,
+      "actTop": 2.2,
+      "planBottom": 0.85,
+      "planTop": 1.827
+    },
+    "lowerActTopMax": 1.106,
+    "netGap": 0.512
+  },
+  "slot4": {
+    "slot": 4,
+    "H": 1.507,
+    "vertexAccount": {
+      "consumed": 1032,
+      "total": 1032,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 0,
+        "planB": -0.06,
+        "planT": 0.685,
+        "actB": -0.06,
+        "actT": 0.631,
+        "cx": -0.2,
+        "cz": 0.12,
+        "spanX": 0.98,
+        "spanZ": 1.26,
+        "n": 150,
+        "i": 2
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 2,
+        "planB": 0.542,
+        "planT": 1.225,
+        "actB": 0.759,
+        "actT": 1.507,
+        "cx": -0.26,
+        "cz": 0.11,
+        "spanX": 0.31,
+        "spanZ": 0.62,
+        "n": 150,
+        "i": 3
+      }
+    ],
+    "cap": {
+      "tier": 2,
+      "actBottom": 0.759,
+      "actTop": 1.507,
+      "planBottom": 0.542,
+      "planTop": 1.225
+    },
+    "lowerActTopMax": 0.631,
+    "netGap": 0.128
+  },
+  "slot5": {
+    "slot": 5,
+    "H": 1.234,
+    "vertexAccount": {
+      "consumed": 1032,
+      "total": 1032,
+      "match": true
+    },
+    "mainBlocks": [
+      {
+        "tier": 1,
+        "peak": 0,
+        "course": 1,
+        "planB": -0.031,
+        "planT": 0.544,
+        "actB": -0.031,
+        "actT": 0.674,
+        "cx": -0.23,
+        "cz": -0.17,
+        "spanX": 0.55,
+        "spanZ": 0.74,
+        "n": 150,
+        "i": 2
+      },
+      {
+        "tier": 2,
+        "peak": 0,
+        "course": 0,
+        "planB": 0.4,
+        "planT": 0.982,
+        "actB": 0.936,
+        "actT": 1.234,
+        "cx": -0.24,
+        "cz": -0.15,
+        "spanX": 0.59,
+        "spanZ": 0.97,
+        "n": 150,
+        "i": 3
+      }
+    ],
+    "cap": {
+      "tier": 2,
+      "actBottom": 0.936,
+      "actTop": 1.234,
+      "planBottom": 0.4,
+      "planTop": 0.982
+    },
+    "lowerActTopMax": 0.674,
+    "netGap": 0.262
+  }
+}

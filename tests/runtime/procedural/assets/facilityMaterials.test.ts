@@ -49,6 +49,15 @@
  *   ochre 干石两卡）、源组装（v 域二分区分支标记〔顶/侧处理分离〕+ 平面参照极转笛卡尔
  *   变量〔放射纹失真修复的源级证据〕+ 湿度暗带 + 踩踏排除带覆率剖面 + 通道比常量 +
  *   跨底色源逐字一致 + 展开配平同口径）。
+ * - T027.6 Step 2 增补（rockery-grain / rockery-moss 假山黄石面——叠山多石复合结构
+ *   首消费：rock-grain 直复用**否决**〔竖向侵蚀槽 u×34 的 u 是空间环绕坐标，本资产
+ *   u = 缝场语义场 ⇒ 读作等缝距轮廓环——帧域第三次检验 ⇒ 分基面新键〕；苔覆 =
+ *   缝场主导复合富集带——覆位语境链第五数据点，资产 build 行同 Step 交付）：注入
+ *   存在性与零纹理、两新键互异 + 与既有配方键互异（含 rock-grain/rock-moss——直
+ *   复用否决的键级证据）+ rockery-grain 跨底色共享键（default 土黄/weathered 灰褐
+ *   两卡）、源组装（缝带勾缝深色 + 山脚埋土过渡 + 缝场苔覆覆率剖面三因子〔顶部
+ *   排除 > 缝富集 > 下部湿带〕+ 暖色通道比常量〔#7b8760→#b08a4f——假山 default〕
+ *   + 不含 rock 公共段〔独立主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -64,6 +73,8 @@ import {
   createFacilityPebbleSmoothMaterial,
   createFacilityRockMaterial,
   createFacilityRockMossMaterial,
+  createFacilityRockeryMossMaterial,
+  createFacilityRockeryStoneMaterial,
   createFacilityRubberMoldMaterial,
   createFacilitySteppingMossMaterial,
   createFacilitySteppingStoneMaterial,
@@ -247,6 +258,23 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
       for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
     }
   });
+
+  it('rockery-grain / rockery-moss 工厂直出（T027.6）：挂 onBeforeCompile + USE_UV + 各自 facility 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 假山三卡代表值（default 土黄 #b08a4f / moss 苔绿——实配在 asset_rockery build 行）
+    const stone = createFacilityRockeryStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.88 });
+    const moss = createFacilityRockeryMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(stone, moss);
+    expect(isInjected(stone)).toBe(true);
+    expect(isInjected(moss)).toBe(true);
+    expect(stone.defines?.USE_UV).toBe('');
+    expect(moss.defines?.USE_UV).toBe('');
+    expect(stone.customProgramCacheKey()).toBe('facility:rockery-grain');
+    expect(moss.customProgramCacheKey()).toBe('facility:rockery-moss');
+    for (const material of [stone, moss]) {
+      expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+      for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+    }
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () => {
@@ -421,6 +449,46 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     );
     expect(existingKeys.size).toBe(9);
     for (const key of [
+      'facility:stepping-grain',
+      'facility:stepping-moss',
+      'facility:deadwood-bark-decayed',
+      'facility:pebble-smooth',
+      'facility:pebble-moss',
+      'facility:rock-grain',
+      'facility:rock-moss',
+      'facility:rubber-mold',
+      'facility:stump-bark',
+      'facility:stump-bark-decayed',
+      'facility:stump-face',
+    ]) {
+      expect(existingKeys.has(key)).toBe(false);
+    }
+  });
+
+  it('rockery-grain / rockery-moss（T027.6）：两新键互异、与既有配方键互异（含 rock-grain/rock-moss——直复用否决的键级证据）；rockery-grain 跨底色共享键（假山干石 default 土黄/weathered 灰褐两卡）', () => {
+    // 消费语义：干石两卡（土黄/灰褐）同配方不同底色（rock-grain 跨 garden_rock 两卡
+    // 同则——但本资产不走 rock-grain：缝场帧 u×34 读作等缝距轮廓环 ⇒ 分基面新键）；
+    // 缝场主导复合富集苔覆烘进 GLSL 常量 ⇒ moss 卡独立配方键（rock-moss/pebble-moss
+    // 苔带同则——覆位语境链第五数据点：四既有苔键无一以缝场为主导因子）
+    const ochre = createFacilityRockeryStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.88 });
+    const weathered = createFacilityRockeryStoneMaterial({ color: 0x8a7a66, metalness: 0, roughness: 0.92 });
+    const moss = createFacilityRockeryMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(ochre, weathered, moss);
+    expect(ochre.customProgramCacheKey()).toBe('facility:rockery-grain');
+    expect(weathered.customProgramCacheKey()).toBe(ochre.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    expect(moss.customProgramCacheKey()).toBe('facility:rockery-moss');
+    expect(moss.customProgramCacheKey()).not.toBe(ochre.customProgramCacheKey()); // 缝场苔覆带 = 独立配方
+    // rock-grain / rock-moss 直复用否决的键级证据（027.5 先例同位断言）
+    expect(ochre.customProgramCacheKey()).not.toBe('facility:rock-grain');
+    expect(moss.customProgramCacheKey()).not.toBe('facility:rock-moss');
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），两新键与全部自然域键均不在其中
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const key of [
+      'facility:rockery-grain',
+      'facility:rockery-moss',
       'facility:stepping-grain',
       'facility:stepping-moss',
       'facility:deadwood-bark-decayed',
@@ -698,6 +766,40 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(mossAssembled.fragmentShader).toContain('float facVnoise');
   });
 
+  it('假山黄石面/苔面配方（T027.6）：组装后含缝带勾缝深色/山脚埋土过渡与缝场苔覆覆率剖面三因子（顶部排除 > 缝富集 > 下部湿带——合成次序冻结声明）；暖色通道比常量烘入；零侵蚀槽（不含 rock 公共段——独立主体）；跨底色注入源逐字一致；顶点无 vFacNormal（阴面因子裁定不表达）', () => {
+    const ochre = createFacilityRockeryStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.88 });
+    const weathered = createFacilityRockeryStoneMaterial({ color: 0x8a7a66, metalness: 0, roughness: 0.92 });
+    crafted.push(ochre, weathered);
+    const assembled = assemble(ochre);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:rockery-grain');
+    expect(assembled.fragmentShader).toContain('facRkMottle'); // 各向同性矿物色斑（缝场帧安全低频）
+    expect(assembled.fragmentShader).toContain('facRkSeam'); // 缝带勾缝深色（u 高带——缝壁/叠压面：缝色深暗 + 掺色仿缝）
+    expect(assembled.fragmentShader).toContain('facRkSoil'); // 山脚埋土过渡（v 低带——地平线 v ∈ [0.049,0.081])
+    expect(assembled.fragmentShader).not.toContain('facRockStreak'); // 零竖向侵蚀槽（不含 rock 公共段——缝场帧等缝距轮廓环失真 ⇒ 分基面独立主体）
+    expect(assembled.fragmentShader).not.toContain('facRockMottle');
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = 冻结 uv 帧（u 缝场 σ / v 全局高度归一）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(weathered).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(weathered).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 阴面因子裁定不表达——顶点保持原样
+
+    const moss = createFacilityRockeryMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(moss);
+    const mossAssembled = assemble(moss);
+    expect(mossAssembled.fragmentShader).toContain('// facility-pattern:rockery-moss');
+    expect(mossAssembled.fragmentShader).toContain('facRkCovSeam'); // 缝场富集覆率剖面（缝壁/叠压面 ~0.88 主导——覆位语境链第五数据点）
+    expect(mossAssembled.fragmentShader).toContain('facRkCovMoist'); // 下部/近水湿带（「下密上疏」）
+    expect(mossAssembled.fragmentShader).toContain('facRkCovTop'); // 收顶受光排除（「向阳突山无」——乘法压制 = 合成次序最高优先）
+    expect(mossAssembled.fragmentShader).toContain('smoothstep(0.90, 0.985, vUv.x'); // 缝带顶档 ramp 位（u 顶端带骑 rim 线——缝场主导因子的方向与带位证据；带位 = σ 实测分布校准：contactσ d=0 饱和 0.90 之下不涂）
+    expect(mossAssembled.fragmentShader).toContain('smoothstep(0.55, 0.88, vUv.x'); // 缝壁中档带（姐妹缝壁/悬挑凹面——两档缝带防「绿边环绕亮缝」反转）
+    expect(mossAssembled.fragmentShader).toContain('vec3(2.192, 1.049, 0.668)'); // 露石位还原本色通道比（线性工作色域 #7b8760→#b08a4f——假山 default 暖石色，与 rock-moss 冷灰青比互异）
+    expect(mossAssembled.fragmentShader).toContain('facRkMottle'); // 叠山块面公共段内嵌（苔面同享基面质感——单源无复制）
+    expect(mossAssembled.fragmentShader).not.toContain('facRockStreak');
+    expect(mossAssembled.fragmentShader).toContain('float facVnoise');
+  });
+
   it('树桩三配方（T027.2）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
     // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
     const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
@@ -807,6 +909,32 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
     const stone = createFacilitySteppingStoneMaterial({ color: 0x67707a, metalness: 0, roughness: 0.9 });
     const moss = createFacilitySteppingMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
+    crafted.push(stone, moss);
+    for (const material of [stone, moss]) {
+      const assembled = assemble(material);
+      const expanded = expandIncludes(assembled.fragmentShader);
+      expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+      expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+      expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
+      expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+      // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+      expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+      expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+      expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+      expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+      expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+    }
+  });
+
+  it('假山黄石面/苔面石配方（T027.6）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const stone = createFacilityRockeryStoneMaterial({ color: 0xb08a4f, metalness: 0, roughness: 0.88 });
+    const moss = createFacilityRockeryMossMaterial({ color: 0x7b8760, metalness: 0, roughness: 0.95 });
     crafted.push(stone, moss);
     for (const material of [stone, moss]) {
       const assembled = assemble(material);

@@ -1,0 +1,83 @@
+{
+  "expand": {
+    "expanded": true
+  },
+  "chip": {
+    "found": true,
+    "chipText": "nature6",
+    "active": true,
+    "cards": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_rockery",
+      "asset_stepping_stone",
+      "asset_tree_stump"
+    ]
+  },
+  "card": {
+    "name": "假山叠石",
+    "order": [
+      "asset_deadwood",
+      "asset_field_rock",
+      "asset_garden_rock",
+      "asset_rockery",
+      "asset_stepping_stone",
+      "asset_tree_stump"
+    ],
+    "thumbSrcOk": true,
+    "thumbLoaded": true,
+    "naturalW": 128,
+    "naturalH": 96
+  },
+  "dots": {
+    "count": 3,
+    "titles": [
+      "当前色卡：土黄",
+      "切换到「灰褐」",
+      "切换到「苔面」"
+    ],
+    "swatches": [
+      "rgb(176, 138, 79)",
+      "rgb(138, 122, 102)",
+      "rgb(123, 135, 96)"
+    ],
+    "store": null
+  },
+  "placeStats": {
+    "prep": {
+      "dc": 7,
+      "tri": 11750
+    },
+    "ghost": {
+      "dc": 8,
+      "tri": 13118
+    },
+    "afterPlaced": {
+      "dc": 10,
+      "tri": 17462
+    },
+    "afterEscStable": {
+      "dc": 9,
+      "tri": 14486
+    },
+    "afterMossPlaced": {
+      "dc": 10,
+      "tri": 13574
+    }
+  },
+  "mossClick": {
+    "clicked": true,
+    "store": "{\"asset_rockery\":\"moss\"}"
+  },
+  "activeReload": {
+    "active": [
+      false,
+      false,
+      true
+    ],
+    "store": "{\"asset_rockery\":\"moss\"}"
+  },
+  "consoleLog": [],
+  "consoleRawCount": 0
+}

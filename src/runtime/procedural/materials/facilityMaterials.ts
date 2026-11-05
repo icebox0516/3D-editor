@@ -13,7 +13,13 @@
  * T027.5 汀步石增补 stepping-grain / stepping-moss——自然小物域功能踏面首消费
  *   （rock-grain 直复用否决：竖向侵蚀槽 u×34/v×2.4 在汀步极坐标顶面帧读作
  *   放射纹 + fan 极点星爆、矮侧面无竖直侵蚀语境 ⇒ 分基面新键〔027.3 pebble
- *   读向矛盾先例同构〕；苔覆 = 踩踏排除带——覆位语境链第四数据点）。
+ *   读向矛盾先例同构〕；苔覆 = 踩踏排除带——覆位语境链第四数据点）；
+ * T027.6 假山叠石增补 rockery-grain / rockery-moss——叠山多石复合结构首消费
+ *   （rock-grain 直复用否决：竖向侵蚀槽 vnoise(u×34, v×2.4) 的 u 是空间环绕
+ *   坐标，本资产 u = 缝场语义场（seam 距离），u×34 高频各向异性读作等缝距
+ *   轮廓环〔iso-σ contour rings〕与黄石块面节理读向不符 ⇒ 分基面新键〔读向
+ *   失真帧域第三次检验：柱面帧成立 → 极坐标帧失真 027.5 → 语义距离场帧失真〕；
+ *   苔覆 = 缝场主导复合富集带——覆位语境链第五数据点，见配方注释）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -601,6 +607,118 @@ facColorMul = mix(facStepMossStone, vec3(facStepMossCoat), facStepCov);
 facRoughDelta = mix(facStepRgh - 0.05, facStepRgh + 0.05 + (facStepMossN - 0.5) * 0.06, facStepCov);`,
 };
 
+/** 假山黄石面公共段（rockery-grain / rockery-moss 共用主体——单源定义，ROCK/PEBBLE/
+ *  STEPPING_SURFACE_GLSL 同构）：**u = 缝场 σ / v = 全局高度归一**（Step 1 冻结 uv 帧
+ *  ——多石复合结构独有缝场通道：u 0 块面深处 → 1 缝壁/叠压面全域；v 0 连续拉底底
+ *  → 1 主峰收顶，地平线 v = burial/全高 ∈ [0.049,0.081]）。
+ *  **缝带带位实测校准（首轮浏览器像素取证，2026-11-04）**：contactσ 候选判据 = 块
+ *  级垂直区间相交 + 顶点水平 AABB 距——下层块 AABB 常覆盖上层块整面（d=0）⇒ 可见
+ *  表面 89% 像素 σ ≥ 0.8（[0.9,1] 52% + [0.8,0.9) 36%，槽 0 正视探针 43257px），
+ *  contactσ d=0 饱和值恒为 0.90；缝带 ramp 若骑 0.5–0.9 会把整个叠压体涂满（缝/
+ *  面对比度塌缩——苔覆键同理）。**带位上移骑 rim 线**：ramp(0.90, 0.985)——
+ *  ①块缘 rim 线（rimσ→1.0，e₂ < 0.045·最短边 ≈ 1–6cm 现实缝宽量级）+ 面内 rimσ
+ *  插值梯度 ⇒ 深色带沿块缘走线（「缝色深暗」[P1][P2] 的边线形态）；②AABB 覆盖
+ *  渗漏面（恰 0.90）落 ramp 起点之下不涂——面保持本色；③姐妹缝壁中段（contactσ
+ *  0.24–0.86 随缝宽）与悬挑凹面 σ 中带归 moss 中档带（缝壁若不上苔会读作「绿边
+ *  环绕亮缝」的反转），基面卡缝带单档 rim 线不动（中带 36% 像素含渗漏面，涂则
+ *  整体变暗）。
+ *  黄石叠山基面（Spec §5/摘要 #8）：各向同性矿物色斑（低频——u 为语义场非空间
+ *  坐标，任何 u 向高频各向异性读作等缝距轮廓环 ⇒ 零方向槽；块面节理读向由几何侧
+ *  承载〔块长轴沿层向 course 横直斜交错 + flatShading 棱面——帧契约 c 款等价方案〕）
+ *  + 细颗粒哑光起伏 + **缝带勾缝深色**（u 顶端带：中性明度衰减保持石相 = 黄石掺色
+ *  仿缝 [10]；横缝〔层界叠压〕/竖缝〔姐妹块隙〕/斜缝〔斜置块边棱〕三向皆经 rim 线
+ *  收口——已知取舍：帧内无水平向坐标 varying，水平缝沿线方向不可破碎记档）+
+ *  山脚埋土过渡（v 低带——地平线落 ramp [0.04,0.30] 内，facRockSoil/facPebSoil 同则）。
+ *  成本 7× hash21 等效（2× vnoise + 1× hash——rock-grain 同档）。 */
+const ROCKERY_SURFACE_GLSL = /* glsl */ `
+// shared rockery yellowstone surface (u = seam field sigma, v = global height norm): isotropic mineral mottle + fine matte grain + rim-line mortar darkening (u top band, above the 0.90 contact-field saturation) + foot-burial transition (v low); zero directional runnels (u is a semantic field, not a spatial coordinate)
+float facRkMottle = facVnoise(vUv * vec2(3.6, 2.4));
+float facRkGrain = facHash21(vUv * 460.0);
+float facRkSeamEdge = facVnoise(vUv * vec2(4.2, 2.6));
+float facRkSeam = smoothstep(0.90, 0.985, vUv.x + (facRkSeamEdge - 0.5) * 0.12); // rim-line mortar band: block rims + contact slivers + overhang undersides; AABB-bleed faces (exactly 0.90) stay below the ramp start
+float facRkSoil = 1.0 - 0.08 * (1.0 - smoothstep(0.04, 0.30, vUv.y)); // foot-burial darkening (terrain horizon v in [0.049,0.081] inside ramp)
+float facRkLum = (0.90 + 0.15 * facRkMottle) * (0.985 + 0.03 * (facRkGrain - 0.5)) * (1.0 - 0.20 * facRkSeam);
+float facRkRgh = (facRkGrain - 0.5) * 0.13 + (facRkMottle - 0.5) * 0.10 + facRkSeam * 0.06; // mortar seams read slightly rougher matte`;
+
+/** 假山黄石面（T027.6 假山叠石 default 土黄 / weathered 灰褐卡）：叠山块面基面——
+ *  中性明度/糙度乘子（干石任意底色承载，跨卡底色差异走材质 uniform 共享 program，
+ *  rock-grain 跨卡同则）。
+ *  **rock-grain 直复用否决记档（本任务核心裁决位之一，027.5 三问范式）**：
+ *  ①语言域——rock-grain 竖向侵蚀槽 = 风化立石语言（雨水沿世界竖直侵蚀单石暴露面，
+ *  ROCK 段注释原文）；黄石叠山 = 棱角块面「宜整不宜碎」[5 耦园] + 横直斜交错节理
+ *  [5]——节理读向由几何侧承载（帧契约 c 款），材质侧方向条带无对应现实位；
+ *  ②**uv 帧读向（承重否决位）**——rock-grain 侵蚀槽 vnoise(u×34, v×2.4) 的 u 是
+ *  空间环绕坐标（garden_rock 柱面方位角）；本资产 u = **缝场语义场**（seam 距离
+ *  σ），u×34 高频各向异性沿 σ 梯度 34 周期 → 读作**等缝距轮廓环**（iso-σ contour
+ *  rings——块面内平行于块缘/叠压线的同心环带），与黄石块面节理读向完全不符
+ *  （027.5 极坐标帧放射纹失真同构——帧域维度第三次检验：柱面帧〔027.1 同帧直复用
+ *  成立〕→ 极坐标帧〔027.5 失真否决〕→ 语义距离场帧〔本例失真否决〕）；
+ *  ③覆位语境独立评估（rockery-moss 键，非本键范围）。
+ *  共享 program 约束：ROCK 段正服务 garden_rock 消费中，配方键不变不能为假山单方
+ *  改共享段 ⇒ 最小修复形态 = 分基面新键（pebble-smooth/stepping-grain 先例同构）。
+ *  **直复用成立条件（若撤销否决）**：u 为空间坐标帧且黄石叠山面有竖直侵蚀竖纹
+ *  可读——u 语义已由几何侧冻结为缝场（苔覆键核心依赖），两条件皆不满足。
+ *  差异化位（vs 谱系既有配方）：rock-grain = 矿物斑 × 竖向侵蚀槽 × 粗颗粒（方向性
+ *  条痕）；pebble-smooth = 零方向槽缎面微蚀；stepping-grain = 顶/侧处理分离踏面——
+ *  本配方 = 矿物斑 × 细颗粒 × **缝带勾缝深色**（u 高带语义场调制）× 山脚埋土过渡
+ *  的叠山块面语言（缝场调制为谱系新维度——多石复合结构独有）。成本 7× hash21 等效。 */
+const PATTERN_ROCKERY: FacilityPattern = {
+  key: 'rockery-grain',
+  body: /* glsl */ `${ROCKERY_SURFACE_GLSL}
+// rockery stone: neutral luminance/roughness modulation only (mortar seam band + foot transition carried by the shared section)
+facColorMul = vec3(facRkLum * facRkSoil);
+facRoughDelta = facRkRgh;`,
+};
+
+/** 假山苔面（T027.6 假山叠石 moss 卡）：叠山块面基面 + **缝场主导复合富集苔被带**
+ *  ——覆位语境链第五数据点（Spec §6 承重锚：石缝富集 + 阴面/背光凹面 + 下部/近水
+ *  带，顶部受光凸面排除——「山阴深谷有，向阳突山无」[6 直拉] + 狮子林石缝古树 [8]
+ *  + 四照片判读一致 [P1][P2][Q1]）。
+ *  **既有苔键直复用否决记档（027.3 覆位语境判据：语境不同即新键）**：rock-moss
+ *  下部带 / pebble-moss 上部带 / deadwood-bark-decayed u 周向重力梯度 / stepping-moss
+ *  踩踏排除带——四键无一以**缝场**为主导因子（覆位主导因子第五异：观赏受光 ∥ 野外
+ *  阴湿 ∥ 倒木重力 ∥ 汀步功能踩踏 ∥ **叠山结构缝隙**——多石复合体独有的缝隙水土
+ *  微生境，苔覆不沿上下简单分布而沿缝隙网络 + 背光凹面 + 湿度位分布）⇒ 独立配方键。
+ *  覆率剖面（烘 GLSL 常量，deadwood 阈值破碎模型同构；**掩码合成次序按几何侧声明
+ *  「顶部受光排除 > 缝富集 > 下部/近水带」**；带位按 σ 实测分布校准——见公共段注释）：
+ *  块面基线 0.10 点缀（「石面次之」——AABB 渗漏面与低 σ 面全域）→ **两级缝带**：
+ *  缝壁中档 0.40（ramp(0.55, 0.88)——姐妹缝壁/悬挑凹面中带，低于 rim 档防「绿边
+ *  环绕亮缝」反转）+ 块缘/接触高档 0.88（ramp(0.90, 0.985)——rim 线「缝中最浓」）
+ *  + 下部湿带 +0.34（v < 0.42 衰减——「下密上疏」[P1]，地平线带满值）→ 顶部排除
+ *  ×0.05（v > 0.78 收顶干带——「向阳突山无」[6]，乘法压制实现最高优先序）；
+ *  单 vnoise 双用（带位破碎 + 苔斑明度复用）。
+ *  **阴面因子裁定（裁决位 3）：不表达——三因子已足**：①「背光凹面」读向部分由
+ *  moss 缝壁中档带承接（悬挑凹面/缝壁 σ 中带 ≥ 块面基线）；②四照片承重主张（缝/
+ *  凹最浓、下密上疏、顶部排除）三因子全覆盖，山体侧向不对称为中距次级读向；
+ *  ③表达面成本/风险不对称——物体空间固定方位带在用户显式旋转下错误（零 yaw 契约
+ *  禁的是 jitter、不禁用户旋转），世界空间法线带需 instanceMatrix 感知 varying 跨
+ *  出注入契约（objectNormal 通路为物体空间）；记档升级路径：uv 帧 d 款已预留正交
+ *  叠加空间（vNormal varying 可后续按真实渲染证据增补）。
+ *  moss 卡底色语义（沿 027.1 rock-moss 终态裁定同构）：底色 = #7b8760 苔绿基底
+ *  （swatch 同源保持），苔被由底色直接承载（乘子≈1），露石位按**线性工作色域**
+ *  通道比 ×(2.192, 1.049, 0.668) 还原黄石土黄本色（sRGB 目标 #b08a4f——**假山
+ *  default 卡暖石色**，与 rock-moss 冷灰青比 (0.685,0.669,1.664) 互异——各归本
+ *  资产 default；027.1 首证 EOTF 换算同则逐位回验，sRGB 直除 (1.431,1.022,0.823)
+ *  会把暖端削弱三分之一、露石位读作橄榄绿非土黄）；苔绿↔石色混合域全烘进 GLSL
+ *  常量（零 uniform 纪律不破）。
+ *  糙度：苔被 +0.05（回收处 clamp 1.0）、还原石 −0.05（0.90 ≈ default 卡 0.88——
+ *  ±0.05 谱系约定档）。成本 10× hash21 等效（3× vnoise + 1× hash——rock-moss 同档）。 */
+const PATTERN_ROCKERY_MOSS: FacilityPattern = {
+  key: 'rockery-moss',
+  body: /* glsl */ `${ROCKERY_SURFACE_GLSL}
+// rockery moss (context-chain 5th data point): seam-network enrichment (u-dominant) + lower/near-water moisture band, under summit sunlit-cap exclusion -- composition order frozen by asset Step 1 (top exclusion > seam > lower)
+float facRkMossN = facVnoise(vUv * vec2(5.0, 3.0)); // single broken noise: band-edge breakup + moss patchiness
+float facRkCovSeam = 0.10 + 0.30 * smoothstep(0.55, 0.88, vUv.x + (facRkMossN - 0.5) * 0.10) + 0.48 * smoothstep(0.90, 0.985, vUv.x + (facRkMossN - 0.5) * 0.12); // face dotted floor -> gap-wall/concave mid tier 0.40 -> rim-line/contact top tier 0.88 (fissure micro-habitat dominant; tiers follow the measured sigma distribution)
+float facRkCovMoist = 0.34 * (1.0 - smoothstep(0.14, 0.42, vUv.y + (facRkMossN - 0.5) * 0.18)); // lower/near-water boost (terrain horizon v in [0.049,0.081] at full value)
+float facRkCovTop = 1.0 - 0.95 * smoothstep(0.78, 1.0, vUv.y + (facRkMossN - 0.5) * 0.10); // summit sunlit-cap exclusion (multiplied = highest precedence)
+float facRkCov = clamp((facRkCovSeam + facRkCovMoist) * facRkCovTop, 0.0, 1.0);
+float facRkMoss = smoothstep(facRkMossN - 0.12, facRkMossN + 0.12, facRkCov); // threshold model (deadwood precedent): patchy coverage tracks profile
+vec3 facRkMossStone = vec3(2.192, 1.049, 0.668) * (facRkLum * facRkSoil); // bare: yellowstone ochre restored from moss-green base (linear working-space channel ratio, sRGB #7b8760 -> #b08a4f -- rockery default card, warm ratio distinct from rock-moss cool ratio)
+float facRkMossCoat = (0.90 + 0.13 * facRkMossN) * (0.985 + 0.03 * (facRkGrain - 0.5)); // moss: base hue kept + patchiness on the same grain
+facColorMul = mix(facRkMossStone, vec3(facRkMossCoat), facRkMoss);
+facRoughDelta = mix(facRkRgh - 0.05, facRkRgh + 0.05 + (facRkMossN - 0.5) * 0.06, facRkMoss);`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -715,4 +833,18 @@ export function createFacilitySteppingStoneMaterial(params: FacilityBaseParams):
  *  通道比还原灰青石本色；与既有苔键覆位语境互异 ⇒ 独立配方键） */
 export function createFacilitySteppingMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STEPPING_MOSS);
+}
+
+/** 假山黄石面（T027.6 假山叠石 default 土黄 / weathered 灰褐卡）：底材 + 矿物斑/
+ *  细颗粒/缝带勾缝深色/山脚埋土过渡配方（中性乘子——干石任意底色承载，跨卡底色
+ *  差异走材质 uniform 共享 program；rock-grain 直复用否决 ⇒ 分基面新键） */
+export function createFacilityRockeryStoneMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCKERY);
+}
+
+/** 假山苔面（T027.6 假山叠石 moss 卡）：底材 + 叠山块面基面 + 缝场主导复合富集苔被
+ *  配方（缝带富集 + 下部湿带 + 收顶排除，合成次序按几何侧冻结声明；苔绿基底承载
+ *  苔被、露石位按通道比还原黄石土黄本色——与既有苔键覆位语境互异 ⇒ 独立配方键） */
+export function createFacilityRockeryMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCKERY_MOSS);
 }

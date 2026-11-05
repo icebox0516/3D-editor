@@ -455,6 +455,7 @@ describe('registerAssets', () => {
       'asset_people_worker', // T026.2 工作人员（制服四卡 default 荧光黄绿 GB 20653 + 反光条）
       'asset_planter',
       'asset_road_barrier',
+      'asset_rockery', // T027.6 假山叠石（自然小物第六例——组景构筑轴·natural-prop family 第六消费者〔零契约层零扩〕：**多石复合结构语言域内首例**〔真几何分块叠压错缝 3–4 层 + 缝宽 1–6cm + 靠压真贯〕+ **第六种 minY 语义「整体拉底」**〔连续埋置基底——六例唯一多石共享〕+ 双新键 rockery-grain/rockery-moss〔rock-grain 直复用否决〔u 缝场语义帧等缝距轮廓环——帧域第三次检验〕+ **苔覆位第五数据点石缝富集带**〕+ 黄石单谱位〔湖石孔洞通透维持 027.1 太湖石条件位〕+ 手放置主景件零 yaw 契约）——字典序插入 asset_road_barrier < asset_rockery < asset_sedan（roa < roc < sed）
       'asset_sedan',
       'asset_seedstack',
       'asset_shrub_camellia', // T014.8 山茶（灌木族第八成员——shrub family 第八例·taxonomy 7→8：族内观花子域第四例〔卡序惯例纯消费第二例〕+ 山茶科灌木首例〔第八科〕+ 冬春花轴首例〔花期轴第四式〕+ 常绿朵级大花首例·族内最大花档〔6–10cm 真比例上端〕+ 贴枝近无梗挂点第三式 + 单瓣 6(±1) 瓣定档〔双卡 default 盛花 ∥ foliage 无花 presetSplitsGeometry〕）

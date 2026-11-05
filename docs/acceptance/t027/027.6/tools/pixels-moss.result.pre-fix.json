@@ -1,0 +1,617 @@
+{
+  "pixConsole": [],
+  "result": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "slot0": {
+      "moss": {
+        "rockPixels": 37710,
+        "mossFracTotal": 0.474,
+        "byV": [
+          {
+            "n": 8711,
+            "mossFrac": 0.516
+          },
+          {
+            "n": 5525,
+            "mossFrac": 0.761
+          },
+          {
+            "n": 4993,
+            "mossFrac": 0.303
+          },
+          {
+            "n": 4491,
+            "mossFrac": 0.786
+          },
+          {
+            "n": 4009,
+            "mossFrac": 0.222
+          },
+          {
+            "n": 3869,
+            "mossFrac": 0.213
+          },
+          {
+            "n": 2033,
+            "mossFrac": 0.812
+          },
+          {
+            "n": 1141,
+            "mossFrac": 0.606
+          },
+          {
+            "n": 1512,
+            "mossFrac": 0.056
+          },
+          {
+            "n": 1426,
+            "mossFrac": 0
+          }
+        ],
+        "byU": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "n": 14374,
+            "mossFrac": 0.461
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0.42,
+            0,
+            0.25,
+            0.92
+          ],
+          [
+            0.95,
+            0.35,
+            0,
+            0.32,
+            0.78
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.3
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.76
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.21
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.21
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.79
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.57
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.06
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ]
+        ],
+        "sigmaLum": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          80.2,
+          75.3,
+          72.8
+        ]
+      },
+      "def": {
+        "rockPixels": 37710,
+        "mossFracTotal": 0,
+        "byV": [
+          {
+            "n": 8711,
+            "mossFrac": 0
+          },
+          {
+            "n": 5525,
+            "mossFrac": 0
+          },
+          {
+            "n": 4993,
+            "mossFrac": 0
+          },
+          {
+            "n": 4491,
+            "mossFrac": 0
+          },
+          {
+            "n": 4009,
+            "mossFrac": 0
+          },
+          {
+            "n": 3869,
+            "mossFrac": 0
+          },
+          {
+            "n": 2033,
+            "mossFrac": 0
+          },
+          {
+            "n": 1141,
+            "mossFrac": 0
+          },
+          {
+            "n": 1512,
+            "mossFrac": 0
+          },
+          {
+            "n": 1426,
+            "mossFrac": 0
+          }
+        ],
+        "byU": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "n": 14374,
+            "mossFrac": 0
+          }
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ]
+        ],
+        "sigmaLum": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          80.6,
+          77.4,
+          73.4
+        ]
+      }
+    },
+    "slot1": {
+      "moss": {
+        "rockPixels": 40059,
+        "mossFracTotal": 0.451,
+        "byV": [
+          {
+            "n": 9557,
+            "mossFrac": 0.513
+          },
+          {
+            "n": 5462,
+            "mossFrac": 0.644
+          },
+          {
+            "n": 4709,
+            "mossFrac": 0.292
+          },
+          {
+            "n": 4811,
+            "mossFrac": 0.315
+          },
+          {
+            "n": 4907,
+            "mossFrac": 0.587
+          },
+          {
+            "n": 4709,
+            "mossFrac": 0.311
+          },
+          {
+            "n": 1753,
+            "mossFrac": 0.936
+          },
+          {
+            "n": 1062,
+            "mossFrac": 0.653
+          },
+          {
+            "n": 1570,
+            "mossFrac": 0.062
+          },
+          {
+            "n": 1519,
+            "mossFrac": 0
+          }
+        ],
+        "byU": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "n": 15911,
+            "mossFrac": 0.445
+          }
+        ],
+        "matrix": [
+          [
+            1,
+            0.43,
+            0,
+            0.28,
+            0.89
+          ],
+          [
+            0.97,
+            0.29,
+            0,
+            0.18,
+            0.74
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.29
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.29
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.55
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.3
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.92
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.61
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0.06
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ]
+        ],
+        "sigmaLum": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          80.2,
+          75.6,
+          72.8
+        ]
+      },
+      "def": {
+        "rockPixels": 40059,
+        "mossFracTotal": 0,
+        "byV": [
+          {
+            "n": 9557,
+            "mossFrac": 0
+          },
+          {
+            "n": 5462,
+            "mossFrac": 0
+          },
+          {
+            "n": 4709,
+            "mossFrac": 0
+          },
+          {
+            "n": 4811,
+            "mossFrac": 0
+          },
+          {
+            "n": 4907,
+            "mossFrac": 0
+          },
+          {
+            "n": 4709,
+            "mossFrac": 0
+          },
+          {
+            "n": 1753,
+            "mossFrac": 0
+          },
+          {
+            "n": 1062,
+            "mossFrac": 0
+          },
+          {
+            "n": 1570,
+            "mossFrac": 0
+          },
+          {
+            "n": 1519,
+            "mossFrac": 0
+          }
+        ],
+        "byU": [
+          null,
+          null,
+          null,
+          null,
+          {
+            "n": 15911,
+            "mossFrac": 0
+          }
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ],
+          [
+            null,
+            null,
+            null,
+            null,
+            0
+          ]
+        ],
+        "sigmaLum": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          80.5,
+          77.5,
+          73.4
+        ]
+      }
+    }
+  }
+}

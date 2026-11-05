@@ -1,0 +1,125 @@
+{
+  "canary": {
+    "canvases": [
+      {
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "w": 88,
+        "h": 88
+      },
+      {
+        "w": 200,
+        "h": 140
+      }
+    ],
+    "webgl2": true
+  },
+  "probe": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    },
+    "contactBase": 212,
+    "contactOrder": [
+      1,
+      4,
+      5,
+      2,
+      3,
+      0
+    ]
+  },
+  "results": {
+    "identity": [
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-0-identity.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-1-identity.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5966,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-2-identity.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 3326,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-3-identity.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 2750,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-4-identity.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 2750,
+        "obj": 1,
+        "prog": 7,
+        "file": "slot-5-identity.png"
+      }
+    ],
+    "frames": [
+      {
+        "placed": true,
+        "dc": 15,
+        "tri": 26486,
+        "obj": 6,
+        "prog": 7,
+        "file": "contact-sheet-6slots-default.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 7,
+        "file": "cap-slot1-front.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 7,
+        "file": "cap-slot1-side.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 3326,
+        "obj": 1,
+        "prog": 7,
+        "file": "cap-slot3-lowangle.png"
+      }
+    ]
+  },
+  "turntableConsole": []
+}

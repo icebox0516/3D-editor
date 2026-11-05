@@ -1,0 +1,206 @@
+{
+  "slot0": {
+    "moss": [
+      [
+        {
+          "n": 622,
+          "mossFrac": 1
+        },
+        {
+          "n": 6811,
+          "mossFrac": 0.3
+        },
+        {
+          "n": 4681,
+          "mossFrac": 0.645
+        },
+        {
+          "n": 5521,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        {
+          "n": 4247,
+          "mossFrac": 0
+        },
+        {
+          "n": 2469,
+          "mossFrac": 0.279
+        },
+        {
+          "n": 3090,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        {
+          "n": 1451,
+          "mossFrac": 0
+        },
+        {
+          "n": 838,
+          "mossFrac": 0.029
+        },
+        {
+          "n": 937,
+          "mossFrac": 0.142
+        }
+      ]
+    ],
+    "def": [
+      [
+        {
+          "n": 622,
+          "mossFrac": 0
+        },
+        {
+          "n": 6811,
+          "mossFrac": 0
+        },
+        {
+          "n": 4681,
+          "mossFrac": 0
+        },
+        {
+          "n": 5521,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        {
+          "n": 4247,
+          "mossFrac": 0
+        },
+        {
+          "n": 2469,
+          "mossFrac": 0
+        },
+        {
+          "n": 3090,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        {
+          "n": 1451,
+          "mossFrac": 0
+        },
+        {
+          "n": 838,
+          "mossFrac": 0
+        },
+        {
+          "n": 937,
+          "mossFrac": 0
+        }
+      ]
+    ]
+  },
+  "slot1": {
+    "moss": [
+      [
+        {
+          "n": 777,
+          "mossFrac": 1
+        },
+        {
+          "n": 7725,
+          "mossFrac": 0.196
+        },
+        {
+          "n": 4457,
+          "mossFrac": 0.613
+        },
+        {
+          "n": 4377,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        {
+          "n": 3603,
+          "mossFrac": 0
+        },
+        {
+          "n": 2727,
+          "mossFrac": 0.295
+        },
+        {
+          "n": 4614,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        {
+          "n": 1491,
+          "mossFrac": 0
+        },
+        {
+          "n": 902,
+          "mossFrac": 0.032
+        },
+        {
+          "n": 1000,
+          "mossFrac": 0.145
+        }
+      ]
+    ],
+    "def": [
+      [
+        {
+          "n": 777,
+          "mossFrac": 0
+        },
+        {
+          "n": 7725,
+          "mossFrac": 0
+        },
+        {
+          "n": 4457,
+          "mossFrac": 0
+        },
+        {
+          "n": 4377,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        {
+          "n": 3603,
+          "mossFrac": 0
+        },
+        {
+          "n": 2727,
+          "mossFrac": 0
+        },
+        {
+          "n": 4614,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        {
+          "n": 1491,
+          "mossFrac": 0
+        },
+        {
+          "n": 902,
+          "mossFrac": 0
+        },
+        {
+          "n": 1000,
+          "mossFrac": 0
+        }
+      ]
+    ]
+  }
+}

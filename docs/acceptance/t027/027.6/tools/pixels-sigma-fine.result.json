@@ -1,0 +1,182 @@
+{
+  "slot0": {
+    "moss": [
+      [
+        {
+          "n": 619,
+          "mossFrac": 1
+        },
+        {
+          "n": 660,
+          "mossFrac": 0.624
+        },
+        {
+          "n": 10813,
+          "mossFrac": 0.426
+        },
+        {
+          "n": 5543,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 7875,
+          "mossFrac": 0.091
+        },
+        {
+          "n": 2929,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 2107,
+          "mossFrac": 0.007
+        },
+        {
+          "n": 1093,
+          "mossFrac": 0.126
+        }
+      ]
+    ],
+    "def": [
+      [
+        {
+          "n": 619,
+          "mossFrac": 0
+        },
+        {
+          "n": 660,
+          "mossFrac": 0
+        },
+        {
+          "n": 10813,
+          "mossFrac": 0
+        },
+        {
+          "n": 5543,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 7875,
+          "mossFrac": 0
+        },
+        {
+          "n": 2929,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 2107,
+          "mossFrac": 0
+        },
+        {
+          "n": 1093,
+          "mossFrac": 0
+        }
+      ]
+    ]
+  },
+  "slot1": {
+    "moss": [
+      [
+        {
+          "n": 776,
+          "mossFrac": 1
+        },
+        {
+          "n": 797,
+          "mossFrac": 0.529
+        },
+        {
+          "n": 11374,
+          "mossFrac": 0.333
+        },
+        {
+          "n": 4389,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 7704,
+          "mossFrac": 0.119
+        },
+        {
+          "n": 4685,
+          "mossFrac": 1
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 2226,
+          "mossFrac": 0.01
+        },
+        {
+          "n": 1151,
+          "mossFrac": 0.121
+        }
+      ]
+    ],
+    "def": [
+      [
+        {
+          "n": 776,
+          "mossFrac": 0
+        },
+        {
+          "n": 797,
+          "mossFrac": 0
+        },
+        {
+          "n": 11374,
+          "mossFrac": 0
+        },
+        {
+          "n": 4389,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 7704,
+          "mossFrac": 0
+        },
+        {
+          "n": 4685,
+          "mossFrac": 0
+        }
+      ],
+      [
+        null,
+        null,
+        {
+          "n": 2226,
+          "mossFrac": 0
+        },
+        {
+          "n": 1151,
+          "mossFrac": 0
+        }
+      ]
+    ]
+  }
+}

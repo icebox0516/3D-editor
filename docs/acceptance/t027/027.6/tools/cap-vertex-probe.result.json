@@ -1,0 +1,193 @@
+{
+  "slot0": {
+    "slot": 0,
+    "H": 4.126,
+    "capPlan": {
+      "bottom": 2.353,
+      "top": 3.382,
+      "h": 1.214
+    },
+    "capActual": {
+      "minY": 1.277,
+      "maxY": 4.126,
+      "n": 204
+    },
+    "lowerInfo": [
+      {
+        "tier": 2,
+        "planTop": 2.602,
+        "planBottom": 1.237,
+        "actMinY": 0.096,
+        "actMaxY": 3.634,
+        "n": 209
+      },
+      {
+        "tier": 2,
+        "planTop": 2.602,
+        "planBottom": 1.237,
+        "actMinY": 0.068,
+        "actMaxY": 3.621,
+        "n": 251
+      }
+    ],
+    "projLowerMaxY": 2.625,
+    "gapCapBottomVsProjLower": -1.348,
+    "tiers": [
+      [],
+      [
+        {
+          "planB": -0.03,
+          "planT": 1.46,
+          "actB": -0.23,
+          "actT": 2.61
+        },
+        {
+          "planB": -0.03,
+          "planT": 1.46,
+          "actB": -0.23,
+          "actT": 2.61
+        }
+      ],
+      [
+        {
+          "planB": 1.24,
+          "planT": 2.6,
+          "actB": 0.1,
+          "actT": 3.63
+        },
+        {
+          "planB": 1.24,
+          "planT": 2.6,
+          "actB": 0.07,
+          "actT": 3.62
+        }
+      ],
+      [
+        {
+          "planB": 2.35,
+          "planT": 3.38,
+          "actB": 1.28,
+          "actT": 4.13
+        }
+      ]
+    ]
+  },
+  "slot1": {
+    "slot": 1,
+    "H": 3.332,
+    "capPlan": {
+      "bottom": 1.773,
+      "top": 2.663,
+      "h": 1.051
+    },
+    "capActual": {
+      "minY": 1.021,
+      "maxY": 3.587,
+      "n": 220
+    },
+    "lowerInfo": [
+      {
+        "tier": 2,
+        "planTop": 2.01,
+        "planBottom": 1.066,
+        "actMinY": 0.244,
+        "actMaxY": 2.63,
+        "n": 271
+      }
+    ],
+    "projLowerMaxY": 2.057,
+    "gapCapBottomVsProjLower": -1.036,
+    "tiers": [
+      [],
+      [
+        {
+          "planB": -0.05,
+          "planT": 1.28,
+          "actB": -0.3,
+          "actT": 2.36
+        },
+        {
+          "planB": -0.05,
+          "planT": 1.28,
+          "actB": -0.31,
+          "actT": 2.34
+        }
+      ],
+      [
+        {
+          "planB": 1.07,
+          "planT": 2.01,
+          "actB": 0.24,
+          "actT": 2.63
+        }
+      ],
+      [
+        {
+          "planB": 1.77,
+          "planT": 2.66,
+          "actB": 1.02,
+          "actT": 3.59
+        }
+      ]
+    ]
+  },
+  "slot3": {
+    "slot": 3,
+    "H": 2.216,
+    "capPlan": {
+      "bottom": 0.934,
+      "top": 1.793,
+      "h": 0.479
+    },
+    "capActual": {
+      "minY": 0.491,
+      "maxY": 2.429,
+      "n": 111
+    },
+    "lowerInfo": [
+      {
+        "tier": 1,
+        "planTop": 1.115,
+        "planBottom": -0.1,
+        "actMinY": -0.27,
+        "actMaxY": 2.135,
+        "n": 459
+      },
+      {
+        "tier": 1,
+        "planTop": 1.115,
+        "planBottom": -0.1,
+        "actMinY": -0.303,
+        "actMaxY": 2.169,
+        "n": 493
+      }
+    ],
+    "projLowerMaxY": 1.283,
+    "gapCapBottomVsProjLower": -0.792,
+    "tiers": [
+      [],
+      [
+        {
+          "planB": -0.1,
+          "planT": 1.12,
+          "actB": -0.27,
+          "actT": 2.13
+        },
+        {
+          "planB": -0.1,
+          "planT": 1.12,
+          "actB": -0.3,
+          "actT": 2.17
+        }
+      ],
+      [
+        {
+          "planB": 0.93,
+          "planT": 1.79,
+          "actB": 0.49,
+          "actT": 2.43
+        }
+      ]
+    ]
+  }
+}

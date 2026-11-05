@@ -1,0 +1,74 @@
+{
+  "canary": {
+    "canvases": [
+      {
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "w": 88,
+        "h": 88
+      },
+      {
+        "w": 200,
+        "h": 140
+      }
+    ],
+    "webgl2": true
+  },
+  "probe": {
+    "first": {
+      "0": 6,
+      "1": 3,
+      "2": 1,
+      "3": 4,
+      "4": 2,
+      "5": 10
+    }
+  },
+  "results": {
+    "frames": [
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 7,
+        "file": "mossAB-slot0-moss.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 8,
+        "file": "mossAB-slot0-default.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 8,
+        "file": "mossAB-slot1-moss-lowfoot.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 6158,
+        "obj": 1,
+        "prog": 8,
+        "file": "mossAB-slot1-default-lowfoot.png"
+      },
+      {
+        "placed": true,
+        "dc": 5,
+        "tri": 5606,
+        "obj": 1,
+        "prog": 8,
+        "file": "moss-slot0-summit.png"
+      }
+    ]
+  },
+  "batchConsole": []
+}
