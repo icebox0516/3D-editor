@@ -1,0 +1,40 @@
+{
+  "batch": "perf-bucket-sameslot-rerun",
+  "port": "http://localhost:5275",
+  "empty": {
+    "dc": 3,
+    "tri": 14
+  },
+  "placePath": [],
+  "sameSlot": {
+    "s1_oneEach": {
+      "objects": 3,
+      "dc": 9,
+      "tri": 7470,
+      "geometries": 17,
+      "bucketsHigh": 3,
+      "instances": {
+        "high": 3,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    "s2_eightEach": {
+      "objects": 24,
+      "dc": 9,
+      "tri": 59662,
+      "geometries": 17,
+      "bucketsHigh": 3,
+      "instances": {
+        "high": 24,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  },
+  "consoleRaw": []
+}

@@ -1,0 +1,169 @@
+{
+  "canary": {
+    "client": [
+      1292,
+      932
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "inner": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "frames": [
+    {
+      "id": "asset_garden_rock",
+      "dist": 22,
+      "spacing": 5.5,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 5710,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 8,
+        "objects": 6
+      }
+    },
+    {
+      "id": "asset_tree_stump",
+      "dist": 7,
+      "spacing": 1.6,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 27,
+        "triangles": 9022,
+        "geometries": 26,
+        "textures": 5,
+        "programs": 11,
+        "objects": 6
+      }
+    },
+    {
+      "id": "asset_field_rock",
+      "dist": 8,
+      "spacing": 2,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 8,
+        "triangles": 3490,
+        "geometries": 29,
+        "textures": 5,
+        "programs": 12,
+        "objects": 6
+      }
+    },
+    {
+      "id": "asset_deadwood",
+      "dist": 20,
+      "spacing": 4.5,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 27,
+        "triangles": 6458,
+        "geometries": 35,
+        "textures": 5,
+        "programs": 12,
+        "objects": 6
+      }
+    },
+    {
+      "id": "asset_stepping_stone",
+      "dist": 11,
+      "spacing": 2.6,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 4654,
+        "geometries": 41,
+        "textures": 5,
+        "programs": 14,
+        "objects": 6
+      }
+    },
+    {
+      "id": "asset_rockery",
+      "dist": 32,
+      "spacing": 7,
+      "seedBase": 212,
+      "slotOrder": [
+        1,
+        4,
+        5,
+        2,
+        3,
+        0
+      ],
+      "placed": true,
+      "stats": {
+        "drawCalls": 15,
+        "triangles": 26486,
+        "geometries": 47,
+        "textures": 5,
+        "programs": 15,
+        "objects": 6
+      }
+    }
+  ],
+  "sheet": {
+    "file": "frames/_contact/contact-sheet-6entries.png",
+    "cols": 3,
+    "rows": 2,
+    "cell": [
+      620,
+      447
+    ]
+  },
+  "consoleLog": []
+}

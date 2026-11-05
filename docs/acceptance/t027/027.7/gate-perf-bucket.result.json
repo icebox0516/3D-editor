@@ -1,0 +1,125 @@
+{
+  "batch": "perf-bucket",
+  "port": "http://localhost:5275",
+  "empty": {
+    "dc": 3,
+    "tri": 14
+  },
+  "placePath": [
+    {
+      "assetId": "asset_field_rock",
+      "count": 6,
+      "dc": 7,
+      "tri": 2990,
+      "bucketsHigh": 2,
+      "instances": {
+        "high": 2,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 4
+      }
+    },
+    {
+      "assetId": "asset_field_rock",
+      "count": 60,
+      "dc": 9,
+      "tri": 42870,
+      "bucketsHigh": 3,
+      "instances": {
+        "high": 22,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 38
+      }
+    },
+    {
+      "assetId": "asset_stepping_stone",
+      "count": 6,
+      "dc": 13,
+      "tri": 4910,
+      "bucketsHigh": 5,
+      "instances": {
+        "high": 6,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "assetId": "asset_stepping_stone",
+      "count": 60,
+      "dc": 15,
+      "tri": 47470,
+      "bucketsHigh": 6,
+      "instances": {
+        "high": 59,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 1
+      }
+    },
+    {
+      "assetId": "asset_rockery",
+      "count": 6,
+      "dc": 13,
+      "tri": 27062,
+      "bucketsHigh": 5,
+      "instances": {
+        "high": 6,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "assetId": "asset_rockery",
+      "count": 60,
+      "dc": 15,
+      "tri": 275222,
+      "bucketsHigh": 6,
+      "instances": {
+        "high": 60,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  ],
+  "sameSlot": {
+    "s1_oneEach": {
+      "objects": 3,
+      "dc": 7,
+      "tri": 6470,
+      "geometries": 16,
+      "bucketsHigh": 2,
+      "instances": {
+        "high": 2,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 1
+      }
+    },
+    "s2_eightEach": {
+      "objects": 24,
+      "dc": 7,
+      "tri": 51662,
+      "geometries": 16,
+      "bucketsHigh": 2,
+      "instances": {
+        "high": 16,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 8
+      }
+    }
+  },
+  "consoleRaw": []
+}

@@ -1,0 +1,712 @@
+{
+  "batch": "perf-resource",
+  "port": "http://localhost:5275",
+  "rounds": 10,
+  "moduleLevel": {
+    "asset_field_rock": [
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      },
+      {
+        "tri": 500,
+        "posHash": "98d3e1f8",
+        "idxHash": "053dc344",
+        "matN": 1
+      }
+    ],
+    "asset_tree_stump": [
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      },
+      {
+        "tri": 768,
+        "posHash": "ecaa0f98",
+        "idxHash": "4c2ba3cc",
+        "matN": 2
+      }
+    ],
+    "asset_rockery": [
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      },
+      {
+        "tri": 2796,
+        "posHash": "13bba274",
+        "idxHash": "c7242cbc",
+        "matN": 1
+      }
+    ]
+  },
+  "sceneLevel": {
+    "asset_field_rock": [
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      },
+      {
+        "up": {
+          "dc": 9,
+          "tri": 33382,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 17,
+          "textures": 5,
+          "programs": 8
+        }
+      }
+    ],
+    "asset_tree_stump": [
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      },
+      {
+        "up": {
+          "dc": 25,
+          "tri": 69422,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 22,
+          "textures": 5,
+          "programs": 11
+        }
+      }
+    ],
+    "asset_rockery": [
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      },
+      {
+        "up": {
+          "dc": 15,
+          "tri": 224918,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12,
+          "objects": 50
+        },
+        "down": {
+          "dc": 3,
+          "tri": 14,
+          "geometries": 28,
+          "textures": 5,
+          "programs": 12
+        }
+      }
+    ]
+  },
+  "consoleRaw": []
+}

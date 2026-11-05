@@ -1,0 +1,12 @@
+# T027.7 console 双 dump 合并（恢复代理 B'——件④ 重验轮 + 件⑤ 各批）
+# 首批（前任 B capture 轮）见 gate-mixed-console-{error,warn}.txt（0 字节 = 零错误零警告）
+# 采集口径：每批 boot 即覆写 console.error/warn 收集器，批末读出
+
+## batch: reverify-boot+perf-loop (gate-perf-loop.result.json) — error 0 / warn 0 / raw 0
+## batch: 重验轮 boot 段（reverify-boot，perf-loop 会话首 4s 空闲）— error 0 / warn 0
+## batch: perf-bucket(place路径) (gate-perf-bucket.result.json) — error 0 / warn 0 / raw 0
+## batch: perf-bucket-sameslot(同槽模板路径) (gate-perf-bucket-sameslot.result.json) — error 0 / warn 0 / raw 0
+## batch: perf-resource (gate-perf-resource.result.json) — error 0 / warn 0 / raw 0
+## batch: perf-shadow-ab+mixed-reverify-round(件④同链openScene) (gate-perf-shadow-ab.result.json) — error 0 / warn 0 / raw 0
+
+# 合计 error 0

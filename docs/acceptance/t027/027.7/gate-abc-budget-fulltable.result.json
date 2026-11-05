@@ -1,0 +1,5816 @@
+{
+  "canary": {
+    "canvas": null,
+    "window": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "summary": {
+    "combos": 96,
+    "inBudget": 96,
+    "outOfBudget": [],
+    "slotTriVsDeclared": {
+      "allEq": true,
+      "mismatches": []
+    },
+    "metaRecon": {
+      "declaredCount": 5,
+      "allEqMax": true,
+      "mismatches": [],
+      "undeclared": [
+        "asset_rockery"
+      ]
+    },
+    "identity": {
+      "allSlotsBitwiseIdenticalAcrossCards": true,
+      "mismatches": [],
+      "checkedSlotCardCombos": 36
+    },
+    "unknownCardFallback": {
+      "allFallBackDefault": true,
+      "tested": 36
+    },
+    "layerGroups": {
+      "singleValueZeroGroups": [
+        "asset_field_rock",
+        "asset_stepping_stone",
+        "asset_rockery"
+      ],
+      "constantGroups": [
+        {
+          "entry": "asset_garden_rock",
+          "perSlot": [
+            {
+              "slot": 0,
+              "groups": 6,
+              "seq": "0,1,2,3,4,5",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 1,
+              "groups": 0,
+              "seq": "",
+              "groupTriSumEq": false
+            },
+            {
+              "slot": 2,
+              "groups": 0,
+              "seq": "",
+              "groupTriSumEq": false
+            },
+            {
+              "slot": 3,
+              "groups": 0,
+              "seq": "",
+              "groupTriSumEq": false
+            },
+            {
+              "slot": 4,
+              "groups": 0,
+              "seq": "",
+              "groupTriSumEq": false
+            },
+            {
+              "slot": 5,
+              "groups": 0,
+              "seq": "",
+              "groupTriSumEq": false
+            }
+          ],
+          "groupsSameAcrossCards": true
+        },
+        {
+          "entry": "asset_tree_stump",
+          "perSlot": [
+            {
+              "slot": 0,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 1,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 2,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 3,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 4,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 5,
+              "groups": 3,
+              "seq": "0,1,2",
+              "groupTriSumEq": true
+            }
+          ],
+          "groupsSameAcrossCards": true
+        },
+        {
+          "entry": "asset_deadwood",
+          "perSlot": [
+            {
+              "slot": 0,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 1,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 2,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 3,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 4,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            },
+            {
+              "slot": 5,
+              "groups": 2,
+              "seq": "0,1",
+              "groupTriSumEq": true
+            }
+          ],
+          "groupsSameAcrossCards": true
+        }
+      ],
+      "note": "tree_stump slot0–4 组 [0,1]（0 皮 preset 面 / 1 断面 stump-face 恒色）+ slot5 [0,1,2]（+2 萌条纯底材）；deadwood 全槽 [0,1]（组数恒 2 不随卡变——027.2 先例）；四石资产单值零分组（组数恒 0/材质数 1 不随卡变）"
+    },
+    "presetsD44": {
+      "cardFacesTotal": 16,
+      "allNonEmpty": true,
+      "allDefaultFirst": true,
+      "perEntry": [
+        {
+          "id": "asset_garden_rock",
+          "cards": [
+            "default",
+            "ochre",
+            "moss"
+          ]
+        },
+        {
+          "id": "asset_tree_stump",
+          "cards": [
+            "default",
+            "decayed"
+          ]
+        },
+        {
+          "id": "asset_field_rock",
+          "cards": [
+            "default",
+            "ochre",
+            "moss"
+          ]
+        },
+        {
+          "id": "asset_deadwood",
+          "cards": [
+            "default",
+            "decayed"
+          ]
+        },
+        {
+          "id": "asset_stepping_stone",
+          "cards": [
+            "default",
+            "ochre",
+            "moss"
+          ]
+        },
+        {
+          "id": "asset_rockery",
+          "cards": [
+            "default",
+            "weathered",
+            "moss"
+          ]
+        }
+      ]
+    },
+    "singleLevelDeclaration": {
+      "allEntriesNoLevels": true,
+      "allEntriesNoRepresentations": true,
+      "entriesWithAny": [],
+      "levelFallback": {
+        "allLowEqDefault": true,
+        "allHighEqDefault": true,
+        "detail": [
+          {
+            "id": "asset_garden_rock",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          },
+          {
+            "id": "asset_tree_stump",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          },
+          {
+            "id": "asset_field_rock",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          },
+          {
+            "id": "asset_deadwood",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          },
+          {
+            "id": "asset_stepping_stone",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          },
+          {
+            "id": "asset_rockery",
+            "lowEqDefault": true,
+            "highEqDefault": true
+          }
+        ]
+      }
+    },
+    "taxonomy": [
+      {
+        "id": "asset_garden_rock",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      },
+      {
+        "id": "asset_tree_stump",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      },
+      {
+        "id": "asset_field_rock",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      },
+      {
+        "id": "asset_deadwood",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      },
+      {
+        "id": "asset_stepping_stone",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      },
+      {
+        "id": "asset_rockery",
+        "taxonomy": {
+          "category": "nature",
+          "family": "natural-prop"
+        },
+        "shapeFamily": {
+          "size": 6
+        }
+      }
+    ],
+    "buildErrors": [],
+    "consoleErrorsOrWarnings": [
+      "warn:THREE.WebGLProgram: Program Info Log: (210,86-138): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision"
+    ]
+  },
+  "slotTable": [
+    {
+      "entry": "asset_garden_rock",
+      "domain": "自然小物/置石（观赏）",
+      "budgetLine": 1200,
+      "metaTriangleCount": 720,
+      "metaDeclared": true,
+      "maxSlotTri": 720,
+      "eqMetaTriangleCount": true,
+      "metaNote": null,
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 588,
+          "measured": 588,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 6,
+          "groupSeq": "0,1,2,3,4,5",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -1.226,
+            "minY": -0.496,
+            "minZ": -1.093,
+            "maxX": 1.353,
+            "maxY": 2.273,
+            "maxZ": 1.274
+          },
+          "maxY": 2.273,
+          "minY": -0.496
+        },
+        {
+          "slot": 1,
+          "declared": 720,
+          "measured": 720,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -1.338,
+            "minY": -0.36,
+            "minZ": -1.44,
+            "maxX": 1.326,
+            "maxY": 1.559,
+            "maxZ": 1.549
+          },
+          "maxY": 1.559,
+          "minY": -0.36
+        },
+        {
+          "slot": 2,
+          "declared": 720,
+          "measured": 720,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.435,
+            "minY": -0.223,
+            "minZ": -0.269,
+            "maxX": 0.405,
+            "maxY": 0.919,
+            "maxZ": 0.334
+          },
+          "maxY": 0.919,
+          "minY": -0.223
+        },
+        {
+          "slot": 3,
+          "declared": 320,
+          "measured": 320,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.369,
+            "minY": -0.151,
+            "minZ": -0.287,
+            "maxX": 0.327,
+            "maxY": 0.668,
+            "maxZ": 0.317
+          },
+          "maxY": 0.668,
+          "minY": -0.151
+        },
+        {
+          "slot": 4,
+          "declared": 320,
+          "measured": 320,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.167,
+            "minY": -0.116,
+            "minZ": -0.257,
+            "maxX": 0.171,
+            "maxY": 0.427,
+            "maxZ": 0.259
+          },
+          "maxY": 0.427,
+          "minY": -0.116
+        },
+        {
+          "slot": 5,
+          "declared": 180,
+          "measured": 180,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.195,
+            "minY": -0.101,
+            "minZ": -0.297,
+            "maxX": 0.192,
+            "maxY": 0.225,
+            "maxZ": 0.275
+          },
+          "maxY": 0.225,
+          "minY": -0.101
+        }
+      ]
+    },
+    {
+      "entry": "asset_tree_stump",
+      "domain": "自然小物/树桩（竖桩）",
+      "budgetLine": 1200,
+      "metaTriangleCount": 1048,
+      "metaDeclared": true,
+      "maxSlotTri": 1048,
+      "eqMetaTriangleCount": true,
+      "metaNote": null,
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.193,
+            "minY": -0.089,
+            "minZ": -0.197,
+            "maxX": 0.189,
+            "maxY": 0.45,
+            "maxZ": 0.205
+          },
+          "maxY": 0.45,
+          "minY": -0.089
+        },
+        {
+          "slot": 1,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.323,
+            "minY": -0.081,
+            "minZ": -0.326,
+            "maxX": 0.326,
+            "maxY": 0.382,
+            "maxZ": 0.329
+          },
+          "maxY": 0.382,
+          "minY": -0.081
+        },
+        {
+          "slot": 2,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.121,
+            "minY": -0.051,
+            "minZ": -0.122,
+            "maxX": 0.12,
+            "maxY": 0.233,
+            "maxZ": 0.123
+          },
+          "maxY": 0.233,
+          "minY": -0.051
+        },
+        {
+          "slot": 3,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.18,
+            "minY": -0.081,
+            "minZ": -0.16,
+            "maxX": 0.181,
+            "maxY": 0.558,
+            "maxZ": 0.159
+          },
+          "maxY": 0.558,
+          "minY": -0.081
+        },
+        {
+          "slot": 4,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.12,
+            "minY": -0.12,
+            "minZ": -0.128,
+            "maxX": 0.118,
+            "maxY": 0.981,
+            "maxZ": 0.127
+          },
+          "maxY": 0.981,
+          "minY": -0.12
+        },
+        {
+          "slot": 5,
+          "declared": 1048,
+          "measured": 1048,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 3,
+          "groupSeq": "0,1,2",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.199,
+            "minY": -0.097,
+            "minZ": -0.21,
+            "maxX": 0.219,
+            "maxY": 0.656,
+            "maxZ": 0.223
+          },
+          "maxY": 0.656,
+          "minY": -0.097
+        }
+      ]
+    },
+    {
+      "entry": "asset_field_rock",
+      "domain": "自然小物/野石（散布主力）",
+      "budgetLine": 1200,
+      "metaTriangleCount": 768,
+      "metaDeclared": true,
+      "maxSlotTri": 768,
+      "eqMetaTriangleCount": true,
+      "metaNote": null,
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 500,
+          "measured": 500,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.196,
+            "minY": -0.063,
+            "minZ": -0.18,
+            "maxX": 0.141,
+            "maxY": 0.224,
+            "maxZ": 0.152
+          },
+          "maxY": 0.224,
+          "minY": -0.063
+        },
+        {
+          "slot": 1,
+          "declared": 768,
+          "measured": 768,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.397,
+            "minY": -0.147,
+            "minZ": -0.387,
+            "maxX": 0.339,
+            "maxY": 0.406,
+            "maxZ": 0.405
+          },
+          "maxY": 0.406,
+          "minY": -0.147
+        },
+        {
+          "slot": 2,
+          "declared": 720,
+          "measured": 720,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.409,
+            "minY": -0.129,
+            "minZ": -0.439,
+            "maxX": 0.478,
+            "maxY": 0.565,
+            "maxZ": 0.377
+          },
+          "maxY": 0.565,
+          "minY": -0.129
+        },
+        {
+          "slot": 3,
+          "declared": 320,
+          "measured": 320,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.052,
+            "minY": -0.024,
+            "minZ": -0.067,
+            "maxX": 0.064,
+            "maxY": 0.072,
+            "maxZ": 0.062
+          },
+          "maxY": 0.072,
+          "minY": -0.024
+        },
+        {
+          "slot": 4,
+          "declared": 180,
+          "measured": 180,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.047,
+            "minY": -0.024,
+            "minZ": -0.047,
+            "maxX": 0.04,
+            "maxY": 0.061,
+            "maxZ": 0.057
+          },
+          "maxY": 0.061,
+          "minY": -0.024
+        },
+        {
+          "slot": 5,
+          "declared": 180,
+          "measured": 180,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.031,
+            "minY": -0.015,
+            "minZ": -0.033,
+            "maxX": 0.035,
+            "maxY": 0.043,
+            "maxZ": 0.039
+          },
+          "maxY": 0.043,
+          "minY": -0.015
+        }
+      ]
+    },
+    {
+      "entry": "asset_deadwood",
+      "domain": "自然小物/枯倒木（躺卧）",
+      "budgetLine": 1200,
+      "metaTriangleCount": 788,
+      "metaDeclared": true,
+      "maxSlotTri": 788,
+      "eqMetaTriangleCount": true,
+      "metaNote": null,
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 600,
+          "measured": 600,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": 0,
+            "minY": -0.051,
+            "minZ": -0.127,
+            "maxX": 2.007,
+            "maxY": 0.193,
+            "maxZ": 0.117
+          },
+          "maxY": 0.193,
+          "minY": -0.051
+        },
+        {
+          "slot": 1,
+          "declared": 788,
+          "measured": 788,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.111,
+            "minY": -0.08,
+            "minZ": -0.554,
+            "maxX": 2.381,
+            "maxY": 0.451,
+            "maxZ": 0.554
+          },
+          "maxY": 0.451,
+          "minY": -0.08
+        },
+        {
+          "slot": 2,
+          "declared": 470,
+          "measured": 470,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": 0,
+            "minY": -0.059,
+            "minZ": -0.127,
+            "maxX": 1.961,
+            "maxY": 0.052,
+            "maxZ": 0.12
+          },
+          "maxY": 0.052,
+          "minY": -0.059
+        },
+        {
+          "slot": 3,
+          "declared": 520,
+          "measured": 520,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.006,
+            "minY": -0.077,
+            "minZ": -0.142,
+            "maxX": 0.654,
+            "maxY": 0.195,
+            "maxZ": 0.143
+          },
+          "maxY": 0.195,
+          "minY": -0.077
+        },
+        {
+          "slot": 4,
+          "declared": 520,
+          "measured": 520,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.005,
+            "minY": -0.062,
+            "minZ": -0.083,
+            "maxX": 0.43,
+            "maxY": 0.097,
+            "maxZ": 0.085
+          },
+          "maxY": 0.097,
+          "minY": -0.062
+        },
+        {
+          "slot": 5,
+          "declared": 324,
+          "measured": 324,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 2,
+          "groupSeq": "0,1",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": 0,
+            "minY": -0.097,
+            "minZ": -0.115,
+            "maxX": 0.693,
+            "maxY": 0.147,
+            "maxZ": 0.119
+          },
+          "maxY": 0.147,
+          "minY": -0.097
+        }
+      ]
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "domain": "自然小物/汀步（功能踏面）",
+      "budgetLine": 1200,
+      "metaTriangleCount": 432,
+      "metaDeclared": true,
+      "maxSlotTri": 432,
+      "eqMetaTriangleCount": true,
+      "metaNote": null,
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 432,
+          "measured": 432,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.494,
+            "minY": -0.045,
+            "minZ": -0.375,
+            "maxX": 0.563,
+            "maxY": 0.082,
+            "maxZ": 0.356
+          },
+          "maxY": 0.082,
+          "minY": -0.045
+        },
+        {
+          "slot": 1,
+          "declared": 432,
+          "measured": 432,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.227,
+            "minY": -0.047,
+            "minZ": -0.238,
+            "maxX": 0.202,
+            "maxY": 0.028,
+            "maxZ": 0.273
+          },
+          "maxY": 0.028,
+          "minY": -0.047
+        },
+        {
+          "slot": 2,
+          "declared": 432,
+          "measured": 432,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.535,
+            "minY": -0.05,
+            "minZ": -0.321,
+            "maxX": 0.49,
+            "maxY": 0.045,
+            "maxZ": 0.311
+          },
+          "maxY": 0.045,
+          "minY": -0.05
+        },
+        {
+          "slot": 3,
+          "declared": 384,
+          "measured": 384,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.454,
+            "minY": -0.027,
+            "minZ": -0.377,
+            "maxX": 0.447,
+            "maxY": 0.033,
+            "maxZ": 0.374
+          },
+          "maxY": 0.033,
+          "minY": -0.027
+        },
+        {
+          "slot": 4,
+          "declared": 384,
+          "measured": 384,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.676,
+            "minY": -0.03,
+            "minZ": -0.229,
+            "maxX": 0.666,
+            "maxY": 0.031,
+            "maxZ": 0.235
+          },
+          "maxY": 0.031,
+          "minY": -0.03
+        },
+        {
+          "slot": 5,
+          "declared": 256,
+          "measured": 256,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.248,
+            "minY": -0.034,
+            "minZ": -0.245,
+            "maxX": 0.238,
+            "maxY": 0.028,
+            "maxZ": 0.241
+          },
+          "maxY": 0.028,
+          "minY": -0.034
+        }
+      ]
+    },
+    {
+      "entry": "asset_rockery",
+      "domain": "自然小物/假山（组景构筑）",
+      "budgetLine": 3500,
+      "metaTriangleCount": null,
+      "metaDeclared": false,
+      "maxSlotTri": 3072,
+      "eqMetaTriangleCount": null,
+      "metaNote": "meta 不声明 triangleCount——027.6 任务书 meta 最小化位（模块头面数账承证；族门记档差异非缺口）",
+      "allSlotsEqDeclared": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "declared": 2796,
+          "measured": 2796,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -1.318,
+            "minY": -0.214,
+            "minZ": -1.293,
+            "maxX": 1.296,
+            "maxY": 3.742,
+            "maxZ": 1.333
+          },
+          "maxY": 3.742,
+          "minY": -0.214
+        },
+        {
+          "slot": 1,
+          "declared": 3072,
+          "measured": 3072,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -1.581,
+            "minY": -0.234,
+            "minZ": -1.712,
+            "maxX": 1.526,
+            "maxY": 3.28,
+            "maxZ": 1.741
+          },
+          "maxY": 3.28,
+          "minY": -0.234
+        },
+        {
+          "slot": 2,
+          "declared": 2976,
+          "measured": 2976,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -2.021,
+            "minY": -0.198,
+            "minZ": -2.003,
+            "maxX": 2.024,
+            "maxY": 2.79,
+            "maxZ": 2.018
+          },
+          "maxY": 2.79,
+          "minY": -0.198
+        },
+        {
+          "slot": 3,
+          "declared": 1656,
+          "measured": 1656,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.9,
+            "minY": -0.13,
+            "minZ": -0.856,
+            "maxX": 0.868,
+            "maxY": 2.2,
+            "maxZ": 0.823
+          },
+          "maxY": 2.2,
+          "minY": -0.13
+        },
+        {
+          "slot": 4,
+          "declared": 1368,
+          "measured": 1368,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -0.977,
+            "minY": -0.124,
+            "minZ": -0.768,
+            "maxX": 0.976,
+            "maxY": 1.507,
+            "maxZ": 0.8
+          },
+          "maxY": 1.507,
+          "minY": -0.124
+        },
+        {
+          "slot": 5,
+          "declared": 1368,
+          "measured": 1368,
+          "eqDeclared": true,
+          "triSameAcrossCards": true,
+          "groups": 0,
+          "groupSeq": "",
+          "groupsSameAcrossCards": true,
+          "bbox": {
+            "minX": -1.05,
+            "minY": -0.071,
+            "minZ": -0.995,
+            "maxX": 1.06,
+            "maxY": 1.234,
+            "maxZ": 1.004
+          },
+          "maxY": 1.234,
+          "minY": -0.071
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "entry": "asset_garden_rock",
+      "slot": 0,
+      "seed": 1213750540,
+      "card": "default",
+      "tris": 588,
+      "vertices": 296,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 588,
+      "groupTriSumEqTotal": true,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "378c843f",
+        "normal": "8168c6b2",
+        "uv": "7e362fda",
+        "index": "7438e4e1"
+      },
+      "hash": "378c843f|8168c6b2|7e362fda|7438e4e1",
+      "bbox": {
+        "minX": -1.226,
+        "minY": -0.496,
+        "minZ": -1.093,
+        "maxX": 1.353,
+        "maxY": 2.273,
+        "maxZ": 1.274
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 0,
+      "seed": 1213750540,
+      "card": "ochre",
+      "tris": 588,
+      "vertices": 296,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 588,
+      "groupTriSumEqTotal": true,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "378c843f",
+        "normal": "8168c6b2",
+        "uv": "7e362fda",
+        "index": "7438e4e1"
+      },
+      "hash": "378c843f|8168c6b2|7e362fda|7438e4e1",
+      "bbox": {
+        "minX": -1.226,
+        "minY": -0.496,
+        "minZ": -1.093,
+        "maxX": 1.353,
+        "maxY": 2.273,
+        "maxZ": 1.274
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 0,
+      "seed": 1213750540,
+      "card": "moss",
+      "tris": 588,
+      "vertices": 296,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 588,
+      "groupTriSumEqTotal": true,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "378c843f",
+        "normal": "8168c6b2",
+        "uv": "7e362fda",
+        "index": "7438e4e1"
+      },
+      "hash": "378c843f|8168c6b2|7e362fda|7438e4e1",
+      "bbox": {
+        "minX": -1.226,
+        "minY": -0.496,
+        "minZ": -1.093,
+        "maxX": 1.353,
+        "maxY": 2.273,
+        "maxZ": 1.274
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 1,
+      "seed": 621945795,
+      "card": "default",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d49e199",
+        "normal": "e07fe102",
+        "uv": "fc970cd5",
+        "index": "2117ddf3"
+      },
+      "hash": "8d49e199|e07fe102|fc970cd5|2117ddf3",
+      "bbox": {
+        "minX": -1.338,
+        "minY": -0.36,
+        "minZ": -1.44,
+        "maxX": 1.326,
+        "maxY": 1.559,
+        "maxZ": 1.549
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 1,
+      "seed": 621945795,
+      "card": "ochre",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d49e199",
+        "normal": "e07fe102",
+        "uv": "fc970cd5",
+        "index": "2117ddf3"
+      },
+      "hash": "8d49e199|e07fe102|fc970cd5|2117ddf3",
+      "bbox": {
+        "minX": -1.338,
+        "minY": -0.36,
+        "minZ": -1.44,
+        "maxX": 1.326,
+        "maxY": 1.559,
+        "maxZ": 1.549
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 1,
+      "seed": 621945795,
+      "card": "moss",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d49e199",
+        "normal": "e07fe102",
+        "uv": "fc970cd5",
+        "index": "2117ddf3"
+      },
+      "hash": "8d49e199|e07fe102|fc970cd5|2117ddf3",
+      "bbox": {
+        "minX": -1.338,
+        "minY": -0.36,
+        "minZ": -1.44,
+        "maxX": 1.326,
+        "maxY": 1.559,
+        "maxZ": 1.549
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 2,
+      "seed": 3422226475,
+      "card": "default",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7232fa55",
+        "normal": "2315f7a5",
+        "uv": "1ea7b41f",
+        "index": "2117ddf3"
+      },
+      "hash": "7232fa55|2315f7a5|1ea7b41f|2117ddf3",
+      "bbox": {
+        "minX": -0.435,
+        "minY": -0.223,
+        "minZ": -0.269,
+        "maxX": 0.405,
+        "maxY": 0.919,
+        "maxZ": 0.334
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 2,
+      "seed": 3422226475,
+      "card": "ochre",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7232fa55",
+        "normal": "2315f7a5",
+        "uv": "1ea7b41f",
+        "index": "2117ddf3"
+      },
+      "hash": "7232fa55|2315f7a5|1ea7b41f|2117ddf3",
+      "bbox": {
+        "minX": -0.435,
+        "minY": -0.223,
+        "minZ": -0.269,
+        "maxX": 0.405,
+        "maxY": 0.919,
+        "maxZ": 0.334
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 2,
+      "seed": 3422226475,
+      "card": "moss",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7232fa55",
+        "normal": "2315f7a5",
+        "uv": "1ea7b41f",
+        "index": "2117ddf3"
+      },
+      "hash": "7232fa55|2315f7a5|1ea7b41f|2117ddf3",
+      "bbox": {
+        "minX": -0.435,
+        "minY": -0.223,
+        "minZ": -0.269,
+        "maxX": 0.405,
+        "maxY": 0.919,
+        "maxZ": 0.334
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 3,
+      "seed": 3314733982,
+      "card": "default",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1b12baf1",
+        "normal": "4d7e391a",
+        "uv": "b2d5d779",
+        "index": "f4d2cd6a"
+      },
+      "hash": "1b12baf1|4d7e391a|b2d5d779|f4d2cd6a",
+      "bbox": {
+        "minX": -0.369,
+        "minY": -0.151,
+        "minZ": -0.287,
+        "maxX": 0.327,
+        "maxY": 0.668,
+        "maxZ": 0.317
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 3,
+      "seed": 3314733982,
+      "card": "ochre",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1b12baf1",
+        "normal": "4d7e391a",
+        "uv": "b2d5d779",
+        "index": "f4d2cd6a"
+      },
+      "hash": "1b12baf1|4d7e391a|b2d5d779|f4d2cd6a",
+      "bbox": {
+        "minX": -0.369,
+        "minY": -0.151,
+        "minZ": -0.287,
+        "maxX": 0.327,
+        "maxY": 0.668,
+        "maxZ": 0.317
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 3,
+      "seed": 3314733982,
+      "card": "moss",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1b12baf1",
+        "normal": "4d7e391a",
+        "uv": "b2d5d779",
+        "index": "f4d2cd6a"
+      },
+      "hash": "1b12baf1|4d7e391a|b2d5d779|f4d2cd6a",
+      "bbox": {
+        "minX": -0.369,
+        "minY": -0.151,
+        "minZ": -0.287,
+        "maxX": 0.327,
+        "maxY": 0.668,
+        "maxZ": 0.317
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 4,
+      "seed": 3619302952,
+      "card": "default",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "fca21802",
+        "normal": "95674904",
+        "uv": "e77210ca",
+        "index": "f4d2cd6a"
+      },
+      "hash": "fca21802|95674904|e77210ca|f4d2cd6a",
+      "bbox": {
+        "minX": -0.167,
+        "minY": -0.116,
+        "minZ": -0.257,
+        "maxX": 0.171,
+        "maxY": 0.427,
+        "maxZ": 0.259
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 4,
+      "seed": 3619302952,
+      "card": "ochre",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "fca21802",
+        "normal": "95674904",
+        "uv": "e77210ca",
+        "index": "f4d2cd6a"
+      },
+      "hash": "fca21802|95674904|e77210ca|f4d2cd6a",
+      "bbox": {
+        "minX": -0.167,
+        "minY": -0.116,
+        "minZ": -0.257,
+        "maxX": 0.171,
+        "maxY": 0.427,
+        "maxZ": 0.259
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 4,
+      "seed": 3619302952,
+      "card": "moss",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "fca21802",
+        "normal": "95674904",
+        "uv": "e77210ca",
+        "index": "f4d2cd6a"
+      },
+      "hash": "fca21802|95674904|e77210ca|f4d2cd6a",
+      "bbox": {
+        "minX": -0.167,
+        "minY": -0.116,
+        "minZ": -0.257,
+        "maxX": 0.171,
+        "maxY": 0.427,
+        "maxZ": 0.259
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 5,
+      "seed": 1773640419,
+      "card": "default",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1469e999",
+        "normal": "3570cca9",
+        "uv": "0fe20ea3",
+        "index": "b0a104ae"
+      },
+      "hash": "1469e999|3570cca9|0fe20ea3|b0a104ae",
+      "bbox": {
+        "minX": -0.195,
+        "minY": -0.101,
+        "minZ": -0.297,
+        "maxX": 0.192,
+        "maxY": 0.225,
+        "maxZ": 0.275
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 5,
+      "seed": 1773640419,
+      "card": "ochre",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1469e999",
+        "normal": "3570cca9",
+        "uv": "0fe20ea3",
+        "index": "b0a104ae"
+      },
+      "hash": "1469e999|3570cca9|0fe20ea3|b0a104ae",
+      "bbox": {
+        "minX": -0.195,
+        "minY": -0.101,
+        "minZ": -0.297,
+        "maxX": 0.192,
+        "maxY": 0.225,
+        "maxZ": 0.275
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 5,
+      "seed": 1773640419,
+      "card": "moss",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1469e999",
+        "normal": "3570cca9",
+        "uv": "0fe20ea3",
+        "index": "b0a104ae"
+      },
+      "hash": "1469e999|3570cca9|0fe20ea3|b0a104ae",
+      "bbox": {
+        "minX": -0.195,
+        "minY": -0.101,
+        "minZ": -0.297,
+        "maxX": 0.192,
+        "maxY": 0.225,
+        "maxZ": 0.275
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 0,
+      "seed": 271253890,
+      "card": "default",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f57aeb8",
+        "normal": "776a6ee1",
+        "uv": "245b0492",
+        "index": "c27b3de5"
+      },
+      "hash": "0f57aeb8|776a6ee1|245b0492|c27b3de5",
+      "bbox": {
+        "minX": -0.193,
+        "minY": -0.089,
+        "minZ": -0.197,
+        "maxX": 0.189,
+        "maxY": 0.45,
+        "maxZ": 0.205
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 0,
+      "seed": 271253890,
+      "card": "decayed",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f57aeb8",
+        "normal": "776a6ee1",
+        "uv": "245b0492",
+        "index": "c27b3de5"
+      },
+      "hash": "0f57aeb8|776a6ee1|245b0492|c27b3de5",
+      "bbox": {
+        "minX": -0.193,
+        "minY": -0.089,
+        "minZ": -0.197,
+        "maxX": 0.189,
+        "maxY": 0.45,
+        "maxZ": 0.205
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 1,
+      "seed": 3640250910,
+      "card": "default",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "a36fae00",
+        "normal": "953b646c",
+        "uv": "1cc5e459",
+        "index": "c27b3de5"
+      },
+      "hash": "a36fae00|953b646c|1cc5e459|c27b3de5",
+      "bbox": {
+        "minX": -0.323,
+        "minY": -0.081,
+        "minZ": -0.326,
+        "maxX": 0.326,
+        "maxY": 0.382,
+        "maxZ": 0.329
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 1,
+      "seed": 3640250910,
+      "card": "decayed",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "a36fae00",
+        "normal": "953b646c",
+        "uv": "1cc5e459",
+        "index": "c27b3de5"
+      },
+      "hash": "a36fae00|953b646c|1cc5e459|c27b3de5",
+      "bbox": {
+        "minX": -0.323,
+        "minY": -0.081,
+        "minZ": -0.326,
+        "maxX": 0.326,
+        "maxY": 0.382,
+        "maxZ": 0.329
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 2,
+      "seed": 148741919,
+      "card": "default",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3e765666",
+        "normal": "dbac11da",
+        "uv": "2dbf0f81",
+        "index": "c27b3de5"
+      },
+      "hash": "3e765666|dbac11da|2dbf0f81|c27b3de5",
+      "bbox": {
+        "minX": -0.121,
+        "minY": -0.051,
+        "minZ": -0.122,
+        "maxX": 0.12,
+        "maxY": 0.233,
+        "maxZ": 0.123
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 2,
+      "seed": 148741919,
+      "card": "decayed",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3e765666",
+        "normal": "dbac11da",
+        "uv": "2dbf0f81",
+        "index": "c27b3de5"
+      },
+      "hash": "3e765666|dbac11da|2dbf0f81|c27b3de5",
+      "bbox": {
+        "minX": -0.121,
+        "minY": -0.051,
+        "minZ": -0.122,
+        "maxX": 0.12,
+        "maxY": 0.233,
+        "maxZ": 0.123
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 3,
+      "seed": 3334995264,
+      "card": "default",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3af9f81d",
+        "normal": "2ecbda31",
+        "uv": "eec2b56a",
+        "index": "c27b3de5"
+      },
+      "hash": "3af9f81d|2ecbda31|eec2b56a|c27b3de5",
+      "bbox": {
+        "minX": -0.18,
+        "minY": -0.081,
+        "minZ": -0.16,
+        "maxX": 0.181,
+        "maxY": 0.558,
+        "maxZ": 0.159
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 3,
+      "seed": 3334995264,
+      "card": "decayed",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3af9f81d",
+        "normal": "2ecbda31",
+        "uv": "eec2b56a",
+        "index": "c27b3de5"
+      },
+      "hash": "3af9f81d|2ecbda31|eec2b56a|c27b3de5",
+      "bbox": {
+        "minX": -0.18,
+        "minY": -0.081,
+        "minZ": -0.16,
+        "maxX": 0.181,
+        "maxY": 0.558,
+        "maxZ": 0.159
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 4,
+      "seed": 2711898824,
+      "card": "default",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "e76a8716",
+        "normal": "24b45a80",
+        "uv": "784edbe4",
+        "index": "c27b3de5"
+      },
+      "hash": "e76a8716|24b45a80|784edbe4|c27b3de5",
+      "bbox": {
+        "minX": -0.12,
+        "minY": -0.12,
+        "minZ": -0.128,
+        "maxX": 0.118,
+        "maxY": 0.981,
+        "maxZ": 0.127
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 4,
+      "seed": 2711898824,
+      "card": "decayed",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "e76a8716",
+        "normal": "24b45a80",
+        "uv": "784edbe4",
+        "index": "c27b3de5"
+      },
+      "hash": "e76a8716|24b45a80|784edbe4|c27b3de5",
+      "bbox": {
+        "minX": -0.12,
+        "minY": -0.12,
+        "minZ": -0.128,
+        "maxX": 0.118,
+        "maxY": 0.981,
+        "maxZ": 0.127
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 5,
+      "seed": 472452656,
+      "card": "default",
+      "tris": 1048,
+      "vertices": 940,
+      "groups": 3,
+      "groupMaterialIndexSeq": "0,1,2",
+      "groupTriSum": 1048,
+      "groupTriSumEqTotal": true,
+      "materialCount": 3,
+      "attrHashes": {
+        "position": "1d6d010f",
+        "normal": "08e85117",
+        "uv": "1917e08d",
+        "index": "41320de5"
+      },
+      "hash": "1d6d010f|08e85117|1917e08d|41320de5",
+      "bbox": {
+        "minX": -0.199,
+        "minY": -0.097,
+        "minZ": -0.21,
+        "maxX": 0.219,
+        "maxY": 0.656,
+        "maxZ": 0.223
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 5,
+      "seed": 472452656,
+      "card": "decayed",
+      "tris": 1048,
+      "vertices": 940,
+      "groups": 3,
+      "groupMaterialIndexSeq": "0,1,2",
+      "groupTriSum": 1048,
+      "groupTriSumEqTotal": true,
+      "materialCount": 3,
+      "attrHashes": {
+        "position": "1d6d010f",
+        "normal": "08e85117",
+        "uv": "1917e08d",
+        "index": "41320de5"
+      },
+      "hash": "1d6d010f|08e85117|1917e08d|41320de5",
+      "bbox": {
+        "minX": -0.199,
+        "minY": -0.097,
+        "minZ": -0.21,
+        "maxX": 0.219,
+        "maxY": 0.656,
+        "maxZ": 0.223
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 0,
+      "seed": 1683831024,
+      "card": "default",
+      "tris": 500,
+      "vertices": 252,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "be657dd4",
+        "normal": "ca58f95f",
+        "uv": "746bdc25",
+        "index": "86393c33"
+      },
+      "hash": "be657dd4|ca58f95f|746bdc25|86393c33",
+      "bbox": {
+        "minX": -0.196,
+        "minY": -0.063,
+        "minZ": -0.18,
+        "maxX": 0.141,
+        "maxY": 0.224,
+        "maxZ": 0.152
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 0,
+      "seed": 1683831024,
+      "card": "ochre",
+      "tris": 500,
+      "vertices": 252,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "be657dd4",
+        "normal": "ca58f95f",
+        "uv": "746bdc25",
+        "index": "86393c33"
+      },
+      "hash": "be657dd4|ca58f95f|746bdc25|86393c33",
+      "bbox": {
+        "minX": -0.196,
+        "minY": -0.063,
+        "minZ": -0.18,
+        "maxX": 0.141,
+        "maxY": 0.224,
+        "maxZ": 0.152
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 0,
+      "seed": 1683831024,
+      "card": "moss",
+      "tris": 500,
+      "vertices": 252,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "be657dd4",
+        "normal": "ca58f95f",
+        "uv": "746bdc25",
+        "index": "86393c33"
+      },
+      "hash": "be657dd4|ca58f95f|746bdc25|86393c33",
+      "bbox": {
+        "minX": -0.196,
+        "minY": -0.063,
+        "minZ": -0.18,
+        "maxX": 0.141,
+        "maxY": 0.224,
+        "maxZ": 0.152
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 1,
+      "seed": 1611454306,
+      "card": "default",
+      "tris": 768,
+      "vertices": 386,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d04d724",
+        "normal": "9df05501",
+        "uv": "14bbf55f",
+        "index": "6b0a2fdd"
+      },
+      "hash": "8d04d724|9df05501|14bbf55f|6b0a2fdd",
+      "bbox": {
+        "minX": -0.397,
+        "minY": -0.147,
+        "minZ": -0.387,
+        "maxX": 0.339,
+        "maxY": 0.406,
+        "maxZ": 0.405
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 1,
+      "seed": 1611454306,
+      "card": "ochre",
+      "tris": 768,
+      "vertices": 386,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d04d724",
+        "normal": "9df05501",
+        "uv": "14bbf55f",
+        "index": "6b0a2fdd"
+      },
+      "hash": "8d04d724|9df05501|14bbf55f|6b0a2fdd",
+      "bbox": {
+        "minX": -0.397,
+        "minY": -0.147,
+        "minZ": -0.387,
+        "maxX": 0.339,
+        "maxY": 0.406,
+        "maxZ": 0.405
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 1,
+      "seed": 1611454306,
+      "card": "moss",
+      "tris": 768,
+      "vertices": 386,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d04d724",
+        "normal": "9df05501",
+        "uv": "14bbf55f",
+        "index": "6b0a2fdd"
+      },
+      "hash": "8d04d724|9df05501|14bbf55f|6b0a2fdd",
+      "bbox": {
+        "minX": -0.397,
+        "minY": -0.147,
+        "minZ": -0.387,
+        "maxX": 0.339,
+        "maxY": 0.406,
+        "maxZ": 0.405
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 2,
+      "seed": 2848734768,
+      "card": "default",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d6ab2da8",
+        "normal": "10ad4940",
+        "uv": "905ec02c",
+        "index": "2117ddf3"
+      },
+      "hash": "d6ab2da8|10ad4940|905ec02c|2117ddf3",
+      "bbox": {
+        "minX": -0.409,
+        "minY": -0.129,
+        "minZ": -0.439,
+        "maxX": 0.478,
+        "maxY": 0.565,
+        "maxZ": 0.377
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 2,
+      "seed": 2848734768,
+      "card": "ochre",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d6ab2da8",
+        "normal": "10ad4940",
+        "uv": "905ec02c",
+        "index": "2117ddf3"
+      },
+      "hash": "d6ab2da8|10ad4940|905ec02c|2117ddf3",
+      "bbox": {
+        "minX": -0.409,
+        "minY": -0.129,
+        "minZ": -0.439,
+        "maxX": 0.478,
+        "maxY": 0.565,
+        "maxZ": 0.377
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 2,
+      "seed": 2848734768,
+      "card": "moss",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d6ab2da8",
+        "normal": "10ad4940",
+        "uv": "905ec02c",
+        "index": "2117ddf3"
+      },
+      "hash": "d6ab2da8|10ad4940|905ec02c|2117ddf3",
+      "bbox": {
+        "minX": -0.409,
+        "minY": -0.129,
+        "minZ": -0.439,
+        "maxX": 0.478,
+        "maxY": 0.565,
+        "maxZ": 0.377
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 3,
+      "seed": 1880682742,
+      "card": "default",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9749eac9",
+        "normal": "5242892e",
+        "uv": "3aadf008",
+        "index": "f4d2cd6a"
+      },
+      "hash": "9749eac9|5242892e|3aadf008|f4d2cd6a",
+      "bbox": {
+        "minX": -0.052,
+        "minY": -0.024,
+        "minZ": -0.067,
+        "maxX": 0.064,
+        "maxY": 0.072,
+        "maxZ": 0.062
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 3,
+      "seed": 1880682742,
+      "card": "ochre",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9749eac9",
+        "normal": "5242892e",
+        "uv": "3aadf008",
+        "index": "f4d2cd6a"
+      },
+      "hash": "9749eac9|5242892e|3aadf008|f4d2cd6a",
+      "bbox": {
+        "minX": -0.052,
+        "minY": -0.024,
+        "minZ": -0.067,
+        "maxX": 0.064,
+        "maxY": 0.072,
+        "maxZ": 0.062
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 3,
+      "seed": 1880682742,
+      "card": "moss",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9749eac9",
+        "normal": "5242892e",
+        "uv": "3aadf008",
+        "index": "f4d2cd6a"
+      },
+      "hash": "9749eac9|5242892e|3aadf008|f4d2cd6a",
+      "bbox": {
+        "minX": -0.052,
+        "minY": -0.024,
+        "minZ": -0.067,
+        "maxX": 0.064,
+        "maxY": 0.072,
+        "maxZ": 0.062
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 4,
+      "seed": 3163229323,
+      "card": "default",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "f47d2d04",
+        "normal": "d3628acc",
+        "uv": "bce22e38",
+        "index": "b0a104ae"
+      },
+      "hash": "f47d2d04|d3628acc|bce22e38|b0a104ae",
+      "bbox": {
+        "minX": -0.047,
+        "minY": -0.024,
+        "minZ": -0.047,
+        "maxX": 0.04,
+        "maxY": 0.061,
+        "maxZ": 0.057
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 4,
+      "seed": 3163229323,
+      "card": "ochre",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "f47d2d04",
+        "normal": "d3628acc",
+        "uv": "bce22e38",
+        "index": "b0a104ae"
+      },
+      "hash": "f47d2d04|d3628acc|bce22e38|b0a104ae",
+      "bbox": {
+        "minX": -0.047,
+        "minY": -0.024,
+        "minZ": -0.047,
+        "maxX": 0.04,
+        "maxY": 0.061,
+        "maxZ": 0.057
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 4,
+      "seed": 3163229323,
+      "card": "moss",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "f47d2d04",
+        "normal": "d3628acc",
+        "uv": "bce22e38",
+        "index": "b0a104ae"
+      },
+      "hash": "f47d2d04|d3628acc|bce22e38|b0a104ae",
+      "bbox": {
+        "minX": -0.047,
+        "minY": -0.024,
+        "minZ": -0.047,
+        "maxX": 0.04,
+        "maxY": 0.061,
+        "maxZ": 0.057
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 5,
+      "seed": 2554371065,
+      "card": "default",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "5847742b",
+        "normal": "a753efbc",
+        "uv": "0b7bd27f",
+        "index": "b0a104ae"
+      },
+      "hash": "5847742b|a753efbc|0b7bd27f|b0a104ae",
+      "bbox": {
+        "minX": -0.031,
+        "minY": -0.015,
+        "minZ": -0.033,
+        "maxX": 0.035,
+        "maxY": 0.043,
+        "maxZ": 0.039
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 5,
+      "seed": 2554371065,
+      "card": "ochre",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "5847742b",
+        "normal": "a753efbc",
+        "uv": "0b7bd27f",
+        "index": "b0a104ae"
+      },
+      "hash": "5847742b|a753efbc|0b7bd27f|b0a104ae",
+      "bbox": {
+        "minX": -0.031,
+        "minY": -0.015,
+        "minZ": -0.033,
+        "maxX": 0.035,
+        "maxY": 0.043,
+        "maxZ": 0.039
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 5,
+      "seed": 2554371065,
+      "card": "moss",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "5847742b",
+        "normal": "a753efbc",
+        "uv": "0b7bd27f",
+        "index": "b0a104ae"
+      },
+      "hash": "5847742b|a753efbc|0b7bd27f|b0a104ae",
+      "bbox": {
+        "minX": -0.031,
+        "minY": -0.015,
+        "minZ": -0.033,
+        "maxX": 0.035,
+        "maxY": 0.043,
+        "maxZ": 0.039
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 0,
+      "seed": 2881609114,
+      "card": "default",
+      "tris": 600,
+      "vertices": 353,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 600,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1fa0a188",
+        "normal": "3da5255e",
+        "uv": "ca5d846b",
+        "index": "cc6e6e43"
+      },
+      "hash": "1fa0a188|3da5255e|ca5d846b|cc6e6e43",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.051,
+        "minZ": -0.127,
+        "maxX": 2.007,
+        "maxY": 0.193,
+        "maxZ": 0.117
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 0,
+      "seed": 2881609114,
+      "card": "decayed",
+      "tris": 600,
+      "vertices": 353,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 600,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1fa0a188",
+        "normal": "3da5255e",
+        "uv": "ca5d846b",
+        "index": "cc6e6e43"
+      },
+      "hash": "1fa0a188|3da5255e|ca5d846b|cc6e6e43",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.051,
+        "minZ": -0.127,
+        "maxX": 2.007,
+        "maxY": 0.193,
+        "maxZ": 0.117
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 1,
+      "seed": 1115742233,
+      "card": "default",
+      "tris": 788,
+      "vertices": 488,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 788,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "89d812d8",
+        "normal": "cc17c40b",
+        "uv": "fc2565f0",
+        "index": "4dd24977"
+      },
+      "hash": "89d812d8|cc17c40b|fc2565f0|4dd24977",
+      "bbox": {
+        "minX": -0.111,
+        "minY": -0.08,
+        "minZ": -0.554,
+        "maxX": 2.381,
+        "maxY": 0.451,
+        "maxZ": 0.554
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 1,
+      "seed": 1115742233,
+      "card": "decayed",
+      "tris": 788,
+      "vertices": 488,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 788,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "89d812d8",
+        "normal": "cc17c40b",
+        "uv": "fc2565f0",
+        "index": "4dd24977"
+      },
+      "hash": "89d812d8|cc17c40b|fc2565f0|4dd24977",
+      "bbox": {
+        "minX": -0.111,
+        "minY": -0.08,
+        "minZ": -0.554,
+        "maxX": 2.381,
+        "maxY": 0.451,
+        "maxZ": 0.554
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 2,
+      "seed": 3825178485,
+      "card": "default",
+      "tris": 470,
+      "vertices": 293,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 470,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f77aa1c",
+        "normal": "10c11c41",
+        "uv": "4a60a5e8",
+        "index": "f98e72ff"
+      },
+      "hash": "0f77aa1c|10c11c41|4a60a5e8|f98e72ff",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.059,
+        "minZ": -0.127,
+        "maxX": 1.961,
+        "maxY": 0.052,
+        "maxZ": 0.12
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 2,
+      "seed": 3825178485,
+      "card": "decayed",
+      "tris": 470,
+      "vertices": 293,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 470,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f77aa1c",
+        "normal": "10c11c41",
+        "uv": "4a60a5e8",
+        "index": "f98e72ff"
+      },
+      "hash": "0f77aa1c|10c11c41|4a60a5e8|f98e72ff",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.059,
+        "minZ": -0.127,
+        "maxX": 1.961,
+        "maxY": 0.052,
+        "maxZ": 0.12
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 3,
+      "seed": 1402408199,
+      "card": "default",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "57f79d78",
+        "normal": "9323c51c",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "57f79d78|9323c51c|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.006,
+        "minY": -0.077,
+        "minZ": -0.142,
+        "maxX": 0.654,
+        "maxY": 0.195,
+        "maxZ": 0.143
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 3,
+      "seed": 1402408199,
+      "card": "decayed",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "57f79d78",
+        "normal": "9323c51c",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "57f79d78|9323c51c|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.006,
+        "minY": -0.077,
+        "minZ": -0.142,
+        "maxX": 0.654,
+        "maxY": 0.195,
+        "maxZ": 0.143
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 4,
+      "seed": 2328003068,
+      "card": "default",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1c618e4a",
+        "normal": "647321bb",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "1c618e4a|647321bb|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.005,
+        "minY": -0.062,
+        "minZ": -0.083,
+        "maxX": 0.43,
+        "maxY": 0.097,
+        "maxZ": 0.085
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 4,
+      "seed": 2328003068,
+      "card": "decayed",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1c618e4a",
+        "normal": "647321bb",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "1c618e4a|647321bb|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.005,
+        "minY": -0.062,
+        "minZ": -0.083,
+        "maxX": 0.43,
+        "maxY": 0.097,
+        "maxZ": 0.085
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 5,
+      "seed": 1936805405,
+      "card": "default",
+      "tris": 324,
+      "vertices": 207,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 324,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "55928bcf",
+        "normal": "e6bcfe15",
+        "uv": "540bd631",
+        "index": "4ce319a4"
+      },
+      "hash": "55928bcf|e6bcfe15|540bd631|4ce319a4",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.097,
+        "minZ": -0.115,
+        "maxX": 0.693,
+        "maxY": 0.147,
+        "maxZ": 0.119
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 5,
+      "seed": 1936805405,
+      "card": "decayed",
+      "tris": 324,
+      "vertices": 207,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 324,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "55928bcf",
+        "normal": "e6bcfe15",
+        "uv": "540bd631",
+        "index": "4ce319a4"
+      },
+      "hash": "55928bcf|e6bcfe15|540bd631|4ce319a4",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.097,
+        "minZ": -0.115,
+        "maxX": 0.693,
+        "maxY": 0.147,
+        "maxZ": 0.119
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 0,
+      "seed": 892965179,
+      "card": "default",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "65de52b7",
+        "normal": "55b4c50a",
+        "uv": "d1a8affb",
+        "index": "0ee97015"
+      },
+      "hash": "65de52b7|55b4c50a|d1a8affb|0ee97015",
+      "bbox": {
+        "minX": -0.494,
+        "minY": -0.045,
+        "minZ": -0.375,
+        "maxX": 0.563,
+        "maxY": 0.082,
+        "maxZ": 0.356
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 0,
+      "seed": 892965179,
+      "card": "ochre",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "65de52b7",
+        "normal": "55b4c50a",
+        "uv": "d1a8affb",
+        "index": "0ee97015"
+      },
+      "hash": "65de52b7|55b4c50a|d1a8affb|0ee97015",
+      "bbox": {
+        "minX": -0.494,
+        "minY": -0.045,
+        "minZ": -0.375,
+        "maxX": 0.563,
+        "maxY": 0.082,
+        "maxZ": 0.356
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 0,
+      "seed": 892965179,
+      "card": "moss",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "65de52b7",
+        "normal": "55b4c50a",
+        "uv": "d1a8affb",
+        "index": "0ee97015"
+      },
+      "hash": "65de52b7|55b4c50a|d1a8affb|0ee97015",
+      "bbox": {
+        "minX": -0.494,
+        "minY": -0.045,
+        "minZ": -0.375,
+        "maxX": 0.563,
+        "maxY": 0.082,
+        "maxZ": 0.356
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 1,
+      "seed": 1973207265,
+      "card": "default",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "df03b3ce",
+        "normal": "62b14887",
+        "uv": "6c4db2cb",
+        "index": "0ee97015"
+      },
+      "hash": "df03b3ce|62b14887|6c4db2cb|0ee97015",
+      "bbox": {
+        "minX": -0.227,
+        "minY": -0.047,
+        "minZ": -0.238,
+        "maxX": 0.202,
+        "maxY": 0.028,
+        "maxZ": 0.273
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 1,
+      "seed": 1973207265,
+      "card": "ochre",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "df03b3ce",
+        "normal": "62b14887",
+        "uv": "6c4db2cb",
+        "index": "0ee97015"
+      },
+      "hash": "df03b3ce|62b14887|6c4db2cb|0ee97015",
+      "bbox": {
+        "minX": -0.227,
+        "minY": -0.047,
+        "minZ": -0.238,
+        "maxX": 0.202,
+        "maxY": 0.028,
+        "maxZ": 0.273
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 1,
+      "seed": 1973207265,
+      "card": "moss",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "df03b3ce",
+        "normal": "62b14887",
+        "uv": "6c4db2cb",
+        "index": "0ee97015"
+      },
+      "hash": "df03b3ce|62b14887|6c4db2cb|0ee97015",
+      "bbox": {
+        "minX": -0.227,
+        "minY": -0.047,
+        "minZ": -0.238,
+        "maxX": 0.202,
+        "maxY": 0.028,
+        "maxZ": 0.273
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 2,
+      "seed": 1388417808,
+      "card": "default",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "6c21364b",
+        "normal": "7cae4a04",
+        "uv": "ff0f050c",
+        "index": "0ee97015"
+      },
+      "hash": "6c21364b|7cae4a04|ff0f050c|0ee97015",
+      "bbox": {
+        "minX": -0.535,
+        "minY": -0.05,
+        "minZ": -0.321,
+        "maxX": 0.49,
+        "maxY": 0.045,
+        "maxZ": 0.311
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 2,
+      "seed": 1388417808,
+      "card": "ochre",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "6c21364b",
+        "normal": "7cae4a04",
+        "uv": "ff0f050c",
+        "index": "0ee97015"
+      },
+      "hash": "6c21364b|7cae4a04|ff0f050c|0ee97015",
+      "bbox": {
+        "minX": -0.535,
+        "minY": -0.05,
+        "minZ": -0.321,
+        "maxX": 0.49,
+        "maxY": 0.045,
+        "maxZ": 0.311
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 2,
+      "seed": 1388417808,
+      "card": "moss",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "6c21364b",
+        "normal": "7cae4a04",
+        "uv": "ff0f050c",
+        "index": "0ee97015"
+      },
+      "hash": "6c21364b|7cae4a04|ff0f050c|0ee97015",
+      "bbox": {
+        "minX": -0.535,
+        "minY": -0.05,
+        "minZ": -0.321,
+        "maxX": 0.49,
+        "maxY": 0.045,
+        "maxZ": 0.311
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 3,
+      "seed": 481597490,
+      "card": "default",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9cc82b0e",
+        "normal": "0fe00cfa",
+        "uv": "07605a38",
+        "index": "cb8ffb85"
+      },
+      "hash": "9cc82b0e|0fe00cfa|07605a38|cb8ffb85",
+      "bbox": {
+        "minX": -0.454,
+        "minY": -0.027,
+        "minZ": -0.377,
+        "maxX": 0.447,
+        "maxY": 0.033,
+        "maxZ": 0.374
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 3,
+      "seed": 481597490,
+      "card": "ochre",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9cc82b0e",
+        "normal": "0fe00cfa",
+        "uv": "07605a38",
+        "index": "cb8ffb85"
+      },
+      "hash": "9cc82b0e|0fe00cfa|07605a38|cb8ffb85",
+      "bbox": {
+        "minX": -0.454,
+        "minY": -0.027,
+        "minZ": -0.377,
+        "maxX": 0.447,
+        "maxY": 0.033,
+        "maxZ": 0.374
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 3,
+      "seed": 481597490,
+      "card": "moss",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9cc82b0e",
+        "normal": "0fe00cfa",
+        "uv": "07605a38",
+        "index": "cb8ffb85"
+      },
+      "hash": "9cc82b0e|0fe00cfa|07605a38|cb8ffb85",
+      "bbox": {
+        "minX": -0.454,
+        "minY": -0.027,
+        "minZ": -0.377,
+        "maxX": 0.447,
+        "maxY": 0.033,
+        "maxZ": 0.374
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 4,
+      "seed": 2033762789,
+      "card": "default",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e2b32611",
+        "normal": "f0f357d3",
+        "uv": "6340b62a",
+        "index": "cb8ffb85"
+      },
+      "hash": "e2b32611|f0f357d3|6340b62a|cb8ffb85",
+      "bbox": {
+        "minX": -0.676,
+        "minY": -0.03,
+        "minZ": -0.229,
+        "maxX": 0.666,
+        "maxY": 0.031,
+        "maxZ": 0.235
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 4,
+      "seed": 2033762789,
+      "card": "ochre",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e2b32611",
+        "normal": "f0f357d3",
+        "uv": "6340b62a",
+        "index": "cb8ffb85"
+      },
+      "hash": "e2b32611|f0f357d3|6340b62a|cb8ffb85",
+      "bbox": {
+        "minX": -0.676,
+        "minY": -0.03,
+        "minZ": -0.229,
+        "maxX": 0.666,
+        "maxY": 0.031,
+        "maxZ": 0.235
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 4,
+      "seed": 2033762789,
+      "card": "moss",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e2b32611",
+        "normal": "f0f357d3",
+        "uv": "6340b62a",
+        "index": "cb8ffb85"
+      },
+      "hash": "e2b32611|f0f357d3|6340b62a|cb8ffb85",
+      "bbox": {
+        "minX": -0.676,
+        "minY": -0.03,
+        "minZ": -0.229,
+        "maxX": 0.666,
+        "maxY": 0.031,
+        "maxZ": 0.235
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 5,
+      "seed": 3997840483,
+      "card": "default",
+      "tris": 256,
+      "vertices": 320,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e79db669",
+        "normal": "cfd82554",
+        "uv": "6626febe",
+        "index": "7c09a545"
+      },
+      "hash": "e79db669|cfd82554|6626febe|7c09a545",
+      "bbox": {
+        "minX": -0.248,
+        "minY": -0.034,
+        "minZ": -0.245,
+        "maxX": 0.238,
+        "maxY": 0.028,
+        "maxZ": 0.241
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 5,
+      "seed": 3997840483,
+      "card": "ochre",
+      "tris": 256,
+      "vertices": 320,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e79db669",
+        "normal": "cfd82554",
+        "uv": "6626febe",
+        "index": "7c09a545"
+      },
+      "hash": "e79db669|cfd82554|6626febe|7c09a545",
+      "bbox": {
+        "minX": -0.248,
+        "minY": -0.034,
+        "minZ": -0.245,
+        "maxX": 0.238,
+        "maxY": 0.028,
+        "maxZ": 0.241
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 5,
+      "seed": 3997840483,
+      "card": "moss",
+      "tris": 256,
+      "vertices": 320,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e79db669",
+        "normal": "cfd82554",
+        "uv": "6626febe",
+        "index": "7c09a545"
+      },
+      "hash": "e79db669|cfd82554|6626febe|7c09a545",
+      "bbox": {
+        "minX": -0.248,
+        "minY": -0.034,
+        "minZ": -0.245,
+        "maxX": 0.238,
+        "maxY": 0.028,
+        "maxZ": 0.241
+      },
+      "budgetLine": 1200,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 0,
+      "seed": 3678397050,
+      "card": "default",
+      "tris": 2796,
+      "vertices": 1962,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "701fce69",
+        "normal": "769eb9e3",
+        "uv": "711287a5",
+        "index": "eb01ba79"
+      },
+      "hash": "701fce69|769eb9e3|711287a5|eb01ba79",
+      "bbox": {
+        "minX": -1.318,
+        "minY": -0.214,
+        "minZ": -1.293,
+        "maxX": 1.296,
+        "maxY": 3.742,
+        "maxZ": 1.333
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 0,
+      "seed": 3678397050,
+      "card": "weathered",
+      "tris": 2796,
+      "vertices": 1962,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "701fce69",
+        "normal": "769eb9e3",
+        "uv": "711287a5",
+        "index": "eb01ba79"
+      },
+      "hash": "701fce69|769eb9e3|711287a5|eb01ba79",
+      "bbox": {
+        "minX": -1.318,
+        "minY": -0.214,
+        "minZ": -1.293,
+        "maxX": 1.296,
+        "maxY": 3.742,
+        "maxZ": 1.333
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 0,
+      "seed": 3678397050,
+      "card": "moss",
+      "tris": 2796,
+      "vertices": 1962,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "701fce69",
+        "normal": "769eb9e3",
+        "uv": "711287a5",
+        "index": "eb01ba79"
+      },
+      "hash": "701fce69|769eb9e3|711287a5|eb01ba79",
+      "bbox": {
+        "minX": -1.318,
+        "minY": -0.214,
+        "minZ": -1.293,
+        "maxX": 1.296,
+        "maxY": 3.742,
+        "maxZ": 1.333
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 1,
+      "seed": 2325588251,
+      "card": "default",
+      "tris": 3072,
+      "vertices": 2196,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "4de394d5",
+        "normal": "8d68aa74",
+        "uv": "dd001bd9",
+        "index": "87d86681"
+      },
+      "hash": "4de394d5|8d68aa74|dd001bd9|87d86681",
+      "bbox": {
+        "minX": -1.581,
+        "minY": -0.234,
+        "minZ": -1.712,
+        "maxX": 1.526,
+        "maxY": 3.28,
+        "maxZ": 1.741
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 1,
+      "seed": 2325588251,
+      "card": "weathered",
+      "tris": 3072,
+      "vertices": 2196,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "4de394d5",
+        "normal": "8d68aa74",
+        "uv": "dd001bd9",
+        "index": "87d86681"
+      },
+      "hash": "4de394d5|8d68aa74|dd001bd9|87d86681",
+      "bbox": {
+        "minX": -1.581,
+        "minY": -0.234,
+        "minZ": -1.712,
+        "maxX": 1.526,
+        "maxY": 3.28,
+        "maxZ": 1.741
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 1,
+      "seed": 2325588251,
+      "card": "moss",
+      "tris": 3072,
+      "vertices": 2196,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "4de394d5",
+        "normal": "8d68aa74",
+        "uv": "dd001bd9",
+        "index": "87d86681"
+      },
+      "hash": "4de394d5|8d68aa74|dd001bd9|87d86681",
+      "bbox": {
+        "minX": -1.581,
+        "minY": -0.234,
+        "minZ": -1.712,
+        "maxX": 1.526,
+        "maxY": 3.28,
+        "maxZ": 1.741
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 2,
+      "seed": 2675749270,
+      "card": "default",
+      "tris": 2976,
+      "vertices": 2178,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d523cfcb",
+        "normal": "4ec16f6d",
+        "uv": "99852c27",
+        "index": "47331919"
+      },
+      "hash": "d523cfcb|4ec16f6d|99852c27|47331919",
+      "bbox": {
+        "minX": -2.021,
+        "minY": -0.198,
+        "minZ": -2.003,
+        "maxX": 2.024,
+        "maxY": 2.79,
+        "maxZ": 2.018
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 2,
+      "seed": 2675749270,
+      "card": "weathered",
+      "tris": 2976,
+      "vertices": 2178,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d523cfcb",
+        "normal": "4ec16f6d",
+        "uv": "99852c27",
+        "index": "47331919"
+      },
+      "hash": "d523cfcb|4ec16f6d|99852c27|47331919",
+      "bbox": {
+        "minX": -2.021,
+        "minY": -0.198,
+        "minZ": -2.003,
+        "maxX": 2.024,
+        "maxY": 2.79,
+        "maxZ": 2.018
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 2,
+      "seed": 2675749270,
+      "card": "moss",
+      "tris": 2976,
+      "vertices": 2178,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d523cfcb",
+        "normal": "4ec16f6d",
+        "uv": "99852c27",
+        "index": "47331919"
+      },
+      "hash": "d523cfcb|4ec16f6d|99852c27|47331919",
+      "bbox": {
+        "minX": -2.021,
+        "minY": -0.198,
+        "minZ": -2.003,
+        "maxX": 2.024,
+        "maxY": 2.79,
+        "maxZ": 2.018
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 3,
+      "seed": 1208332183,
+      "card": "default",
+      "tris": 1656,
+      "vertices": 1170,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d8896568",
+        "normal": "5eeeee80",
+        "uv": "2c13208c",
+        "index": "c28f987d"
+      },
+      "hash": "d8896568|5eeeee80|2c13208c|c28f987d",
+      "bbox": {
+        "minX": -0.9,
+        "minY": -0.13,
+        "minZ": -0.856,
+        "maxX": 0.868,
+        "maxY": 2.2,
+        "maxZ": 0.823
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 3,
+      "seed": 1208332183,
+      "card": "weathered",
+      "tris": 1656,
+      "vertices": 1170,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d8896568",
+        "normal": "5eeeee80",
+        "uv": "2c13208c",
+        "index": "c28f987d"
+      },
+      "hash": "d8896568|5eeeee80|2c13208c|c28f987d",
+      "bbox": {
+        "minX": -0.9,
+        "minY": -0.13,
+        "minZ": -0.856,
+        "maxX": 0.868,
+        "maxY": 2.2,
+        "maxZ": 0.823
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 3,
+      "seed": 1208332183,
+      "card": "moss",
+      "tris": 1656,
+      "vertices": 1170,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d8896568",
+        "normal": "5eeeee80",
+        "uv": "2c13208c",
+        "index": "c28f987d"
+      },
+      "hash": "d8896568|5eeeee80|2c13208c|c28f987d",
+      "bbox": {
+        "minX": -0.9,
+        "minY": -0.13,
+        "minZ": -0.856,
+        "maxX": 0.868,
+        "maxY": 2.2,
+        "maxZ": 0.823
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 4,
+      "seed": 3264389590,
+      "card": "default",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7204e3ff",
+        "normal": "6d357995",
+        "uv": "6a7d37c2",
+        "index": "26756a05"
+      },
+      "hash": "7204e3ff|6d357995|6a7d37c2|26756a05",
+      "bbox": {
+        "minX": -0.977,
+        "minY": -0.124,
+        "minZ": -0.768,
+        "maxX": 0.976,
+        "maxY": 1.507,
+        "maxZ": 0.8
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 4,
+      "seed": 3264389590,
+      "card": "weathered",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7204e3ff",
+        "normal": "6d357995",
+        "uv": "6a7d37c2",
+        "index": "26756a05"
+      },
+      "hash": "7204e3ff|6d357995|6a7d37c2|26756a05",
+      "bbox": {
+        "minX": -0.977,
+        "minY": -0.124,
+        "minZ": -0.768,
+        "maxX": 0.976,
+        "maxY": 1.507,
+        "maxZ": 0.8
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 4,
+      "seed": 3264389590,
+      "card": "moss",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7204e3ff",
+        "normal": "6d357995",
+        "uv": "6a7d37c2",
+        "index": "26756a05"
+      },
+      "hash": "7204e3ff|6d357995|6a7d37c2|26756a05",
+      "bbox": {
+        "minX": -0.977,
+        "minY": -0.124,
+        "minZ": -0.768,
+        "maxX": 0.976,
+        "maxY": 1.507,
+        "maxZ": 0.8
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 5,
+      "seed": 897088994,
+      "card": "default",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "2b9ced9a",
+        "normal": "e43e029a",
+        "uv": "9c7ce48c",
+        "index": "26756a05"
+      },
+      "hash": "2b9ced9a|e43e029a|9c7ce48c|26756a05",
+      "bbox": {
+        "minX": -1.05,
+        "minY": -0.071,
+        "minZ": -0.995,
+        "maxX": 1.06,
+        "maxY": 1.234,
+        "maxZ": 1.004
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 5,
+      "seed": 897088994,
+      "card": "weathered",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "2b9ced9a",
+        "normal": "e43e029a",
+        "uv": "9c7ce48c",
+        "index": "26756a05"
+      },
+      "hash": "2b9ced9a|e43e029a|9c7ce48c|26756a05",
+      "bbox": {
+        "minX": -1.05,
+        "minY": -0.071,
+        "minZ": -0.995,
+        "maxX": 1.06,
+        "maxY": 1.234,
+        "maxZ": 1.004
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 5,
+      "seed": 897088994,
+      "card": "moss",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "2b9ced9a",
+        "normal": "e43e029a",
+        "uv": "9c7ce48c",
+        "index": "26756a05"
+      },
+      "hash": "2b9ced9a|e43e029a|9c7ce48c|26756a05",
+      "bbox": {
+        "minX": -1.05,
+        "minY": -0.071,
+        "minZ": -0.995,
+        "maxX": 1.06,
+        "maxY": 1.234,
+        "maxZ": 1.004
+      },
+      "budgetLine": 3500,
+      "inBudget": true
+    }
+  ],
+  "entryAudit": [
+    {
+      "id": "asset_garden_rock",
+      "metaTriangleCount": 720,
+      "metaTriangleCountDeclared": true,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.32,
+          "max": 2.77
+        },
+        "widthRange": {
+          "min": 0.52,
+          "max": 2.99
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.12,
+        "rotationJitter": 180
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "灰青",
+          "swatch": "#67707a"
+        },
+        {
+          "id": "ochre",
+          "label": "黄褐",
+          "swatch": "#b08a4f"
+        },
+        {
+          "id": "moss",
+          "label": "苔面",
+          "swatch": "#7b8760"
+        }
+      ]
+    },
+    {
+      "id": "asset_tree_stump",
+      "metaTriangleCount": 1048,
+      "metaTriangleCountDeclared": true,
+      "presetCount": 2,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.28,
+          "max": 1.1
+        },
+        "widthRange": {
+          "min": 0.25,
+          "max": 0.65
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.1,
+        "rotationJitter": 180
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "新鲜",
+          "swatch": "#6e6357"
+        },
+        {
+          "id": "decayed",
+          "label": "腐朽",
+          "swatch": "#57524b"
+        }
+      ]
+    },
+    {
+      "id": "asset_field_rock",
+      "metaTriangleCount": 768,
+      "metaTriangleCountDeclared": true,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.058,
+          "max": 0.694
+        },
+        "widthRange": {
+          "min": 0.071,
+          "max": 0.887
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.18,
+        "rotationJitter": 180
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "灰青",
+          "swatch": "#727d85"
+        },
+        {
+          "id": "ochre",
+          "label": "黄褐",
+          "swatch": "#b08a4f"
+        },
+        {
+          "id": "moss",
+          "label": "苔面",
+          "swatch": "#7b8760"
+        }
+      ]
+    },
+    {
+      "id": "asset_deadwood",
+      "metaTriangleCount": 788,
+      "metaTriangleCountDeclared": true,
+      "presetCount": 2,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.111,
+          "max": 0.531
+        },
+        "widthRange": {
+          "min": 0.435,
+          "max": 2.492
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.12,
+        "rotationJitter": 180
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "新鲜",
+          "swatch": "#6e6357"
+        },
+        {
+          "id": "decayed",
+          "label": "腐朽",
+          "swatch": "#57524b"
+        }
+      ]
+    },
+    {
+      "id": "asset_stepping_stone",
+      "metaTriangleCount": 432,
+      "metaTriangleCountDeclared": true,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.061,
+          "max": 0.127
+        },
+        "widthRange": {
+          "min": 0.429,
+          "max": 1.342
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.08,
+        "rotationJitter": 180
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "灰青",
+          "swatch": "#67707a"
+        },
+        {
+          "id": "ochre",
+          "label": "黄褐",
+          "swatch": "#b08a4f"
+        },
+        {
+          "id": "moss",
+          "label": "苔面",
+          "swatch": "#7b8760"
+        }
+      ]
+    },
+    {
+      "id": "asset_rockery",
+      "metaTriangleCount": null,
+      "metaTriangleCountDeclared": false,
+      "presetCount": 3,
+      "presetsNonEmpty": true,
+      "defaultFirst": true,
+      "levelsDeclared": false,
+      "representationsDeclared": false,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.305,
+          "max": 3.956
+        },
+        "widthRange": {
+          "min": 1.768,
+          "max": 4.045
+        }
+      },
+      "variants": {
+        "scaleJitter": 0.05,
+        "rotationJitter": 0
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "土黄",
+          "swatch": "#b08a4f"
+        },
+        {
+          "id": "weathered",
+          "label": "灰褐",
+          "swatch": "#8a7a66"
+        },
+        {
+          "id": "moss",
+          "label": "苔面",
+          "swatch": "#7b8760"
+        }
+      ]
+    }
+  ],
+  "identity": [
+    {
+      "entry": "asset_garden_rock",
+      "slot": 0,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 1,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 2,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 3,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 4,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 5,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 0,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 1,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 2,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 3,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 4,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 5,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 0,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 1,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 2,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 3,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 4,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 5,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 0,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 1,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 2,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 3,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 4,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 5,
+      "cards": [
+        "default",
+        "decayed"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "decayed": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 0,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 1,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 2,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 3,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 4,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 5,
+      "cards": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "ochre": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 0,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 1,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 2,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 3,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 4,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 5,
+      "cards": [
+        "default",
+        "weathered",
+        "moss"
+      ],
+      "hashesEqualAll": true,
+      "perCardEqDefault": {
+        "default": true,
+        "weathered": true,
+        "moss": true
+      }
+    }
+  ],
+  "unknownRows": [
+    {
+      "entry": "asset_garden_rock",
+      "slot": 0,
+      "seed": 1213750540,
+      "card": "__unknown__(→default)",
+      "tris": 588,
+      "vertices": 296,
+      "groups": 6,
+      "groupMaterialIndexSeq": "0,1,2,3,4,5",
+      "groupTriSum": 588,
+      "groupTriSumEqTotal": true,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "378c843f",
+        "normal": "8168c6b2",
+        "uv": "7e362fda",
+        "index": "7438e4e1"
+      },
+      "hash": "378c843f|8168c6b2|7e362fda|7438e4e1",
+      "bbox": {
+        "minX": -1.226,
+        "minY": -0.496,
+        "minZ": -1.093,
+        "maxX": 1.353,
+        "maxY": 2.273,
+        "maxZ": 1.274
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 1,
+      "seed": 621945795,
+      "card": "__unknown__(→default)",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d49e199",
+        "normal": "e07fe102",
+        "uv": "fc970cd5",
+        "index": "2117ddf3"
+      },
+      "hash": "8d49e199|e07fe102|fc970cd5|2117ddf3",
+      "bbox": {
+        "minX": -1.338,
+        "minY": -0.36,
+        "minZ": -1.44,
+        "maxX": 1.326,
+        "maxY": 1.559,
+        "maxZ": 1.549
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 2,
+      "seed": 3422226475,
+      "card": "__unknown__(→default)",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7232fa55",
+        "normal": "2315f7a5",
+        "uv": "1ea7b41f",
+        "index": "2117ddf3"
+      },
+      "hash": "7232fa55|2315f7a5|1ea7b41f|2117ddf3",
+      "bbox": {
+        "minX": -0.435,
+        "minY": -0.223,
+        "minZ": -0.269,
+        "maxX": 0.405,
+        "maxY": 0.919,
+        "maxZ": 0.334
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 3,
+      "seed": 3314733982,
+      "card": "__unknown__(→default)",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1b12baf1",
+        "normal": "4d7e391a",
+        "uv": "b2d5d779",
+        "index": "f4d2cd6a"
+      },
+      "hash": "1b12baf1|4d7e391a|b2d5d779|f4d2cd6a",
+      "bbox": {
+        "minX": -0.369,
+        "minY": -0.151,
+        "minZ": -0.287,
+        "maxX": 0.327,
+        "maxY": 0.668,
+        "maxZ": 0.317
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 4,
+      "seed": 3619302952,
+      "card": "__unknown__(→default)",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "fca21802",
+        "normal": "95674904",
+        "uv": "e77210ca",
+        "index": "f4d2cd6a"
+      },
+      "hash": "fca21802|95674904|e77210ca|f4d2cd6a",
+      "bbox": {
+        "minX": -0.167,
+        "minY": -0.116,
+        "minZ": -0.257,
+        "maxX": 0.171,
+        "maxY": 0.427,
+        "maxZ": 0.259
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_garden_rock",
+      "slot": 5,
+      "seed": 1773640419,
+      "card": "__unknown__(→default)",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "1469e999",
+        "normal": "3570cca9",
+        "uv": "0fe20ea3",
+        "index": "b0a104ae"
+      },
+      "hash": "1469e999|3570cca9|0fe20ea3|b0a104ae",
+      "bbox": {
+        "minX": -0.195,
+        "minY": -0.101,
+        "minZ": -0.297,
+        "maxX": 0.192,
+        "maxY": 0.225,
+        "maxZ": 0.275
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 0,
+      "seed": 271253890,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f57aeb8",
+        "normal": "776a6ee1",
+        "uv": "245b0492",
+        "index": "c27b3de5"
+      },
+      "hash": "0f57aeb8|776a6ee1|245b0492|c27b3de5",
+      "bbox": {
+        "minX": -0.193,
+        "minY": -0.089,
+        "minZ": -0.197,
+        "maxX": 0.189,
+        "maxY": 0.45,
+        "maxZ": 0.205
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 1,
+      "seed": 3640250910,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "a36fae00",
+        "normal": "953b646c",
+        "uv": "1cc5e459",
+        "index": "c27b3de5"
+      },
+      "hash": "a36fae00|953b646c|1cc5e459|c27b3de5",
+      "bbox": {
+        "minX": -0.323,
+        "minY": -0.081,
+        "minZ": -0.326,
+        "maxX": 0.326,
+        "maxY": 0.382,
+        "maxZ": 0.329
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 2,
+      "seed": 148741919,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3e765666",
+        "normal": "dbac11da",
+        "uv": "2dbf0f81",
+        "index": "c27b3de5"
+      },
+      "hash": "3e765666|dbac11da|2dbf0f81|c27b3de5",
+      "bbox": {
+        "minX": -0.121,
+        "minY": -0.051,
+        "minZ": -0.122,
+        "maxX": 0.12,
+        "maxY": 0.233,
+        "maxZ": 0.123
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 3,
+      "seed": 3334995264,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "3af9f81d",
+        "normal": "2ecbda31",
+        "uv": "eec2b56a",
+        "index": "c27b3de5"
+      },
+      "hash": "3af9f81d|2ecbda31|eec2b56a|c27b3de5",
+      "bbox": {
+        "minX": -0.18,
+        "minY": -0.081,
+        "minZ": -0.16,
+        "maxX": 0.181,
+        "maxY": 0.558,
+        "maxZ": 0.159
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 4,
+      "seed": 2711898824,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 464,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 768,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "e76a8716",
+        "normal": "24b45a80",
+        "uv": "784edbe4",
+        "index": "c27b3de5"
+      },
+      "hash": "e76a8716|24b45a80|784edbe4|c27b3de5",
+      "bbox": {
+        "minX": -0.12,
+        "minY": -0.12,
+        "minZ": -0.128,
+        "maxX": 0.118,
+        "maxY": 0.981,
+        "maxZ": 0.127
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_tree_stump",
+      "slot": 5,
+      "seed": 472452656,
+      "card": "__unknown__(→default)",
+      "tris": 1048,
+      "vertices": 940,
+      "groups": 3,
+      "groupMaterialIndexSeq": "0,1,2",
+      "groupTriSum": 1048,
+      "groupTriSumEqTotal": true,
+      "materialCount": 3,
+      "attrHashes": {
+        "position": "1d6d010f",
+        "normal": "08e85117",
+        "uv": "1917e08d",
+        "index": "41320de5"
+      },
+      "hash": "1d6d010f|08e85117|1917e08d|41320de5",
+      "bbox": {
+        "minX": -0.199,
+        "minY": -0.097,
+        "minZ": -0.21,
+        "maxX": 0.219,
+        "maxY": 0.656,
+        "maxZ": 0.223
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 0,
+      "seed": 1683831024,
+      "card": "__unknown__(→default)",
+      "tris": 500,
+      "vertices": 252,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "be657dd4",
+        "normal": "ca58f95f",
+        "uv": "746bdc25",
+        "index": "86393c33"
+      },
+      "hash": "be657dd4|ca58f95f|746bdc25|86393c33",
+      "bbox": {
+        "minX": -0.196,
+        "minY": -0.063,
+        "minZ": -0.18,
+        "maxX": 0.141,
+        "maxY": 0.224,
+        "maxZ": 0.152
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 1,
+      "seed": 1611454306,
+      "card": "__unknown__(→default)",
+      "tris": 768,
+      "vertices": 386,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "8d04d724",
+        "normal": "9df05501",
+        "uv": "14bbf55f",
+        "index": "6b0a2fdd"
+      },
+      "hash": "8d04d724|9df05501|14bbf55f|6b0a2fdd",
+      "bbox": {
+        "minX": -0.397,
+        "minY": -0.147,
+        "minZ": -0.387,
+        "maxX": 0.339,
+        "maxY": 0.406,
+        "maxZ": 0.405
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 2,
+      "seed": 2848734768,
+      "card": "__unknown__(→default)",
+      "tris": 720,
+      "vertices": 362,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d6ab2da8",
+        "normal": "10ad4940",
+        "uv": "905ec02c",
+        "index": "2117ddf3"
+      },
+      "hash": "d6ab2da8|10ad4940|905ec02c|2117ddf3",
+      "bbox": {
+        "minX": -0.409,
+        "minY": -0.129,
+        "minZ": -0.439,
+        "maxX": 0.478,
+        "maxY": 0.565,
+        "maxZ": 0.377
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 3,
+      "seed": 1880682742,
+      "card": "__unknown__(→default)",
+      "tris": 320,
+      "vertices": 162,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9749eac9",
+        "normal": "5242892e",
+        "uv": "3aadf008",
+        "index": "f4d2cd6a"
+      },
+      "hash": "9749eac9|5242892e|3aadf008|f4d2cd6a",
+      "bbox": {
+        "minX": -0.052,
+        "minY": -0.024,
+        "minZ": -0.067,
+        "maxX": 0.064,
+        "maxY": 0.072,
+        "maxZ": 0.062
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 4,
+      "seed": 3163229323,
+      "card": "__unknown__(→default)",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "f47d2d04",
+        "normal": "d3628acc",
+        "uv": "bce22e38",
+        "index": "b0a104ae"
+      },
+      "hash": "f47d2d04|d3628acc|bce22e38|b0a104ae",
+      "bbox": {
+        "minX": -0.047,
+        "minY": -0.024,
+        "minZ": -0.047,
+        "maxX": 0.04,
+        "maxY": 0.061,
+        "maxZ": 0.057
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_field_rock",
+      "slot": 5,
+      "seed": 2554371065,
+      "card": "__unknown__(→default)",
+      "tris": 180,
+      "vertices": 92,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "5847742b",
+        "normal": "a753efbc",
+        "uv": "0b7bd27f",
+        "index": "b0a104ae"
+      },
+      "hash": "5847742b|a753efbc|0b7bd27f|b0a104ae",
+      "bbox": {
+        "minX": -0.031,
+        "minY": -0.015,
+        "minZ": -0.033,
+        "maxX": 0.035,
+        "maxY": 0.043,
+        "maxZ": 0.039
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 0,
+      "seed": 2881609114,
+      "card": "__unknown__(→default)",
+      "tris": 600,
+      "vertices": 353,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 600,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1fa0a188",
+        "normal": "3da5255e",
+        "uv": "ca5d846b",
+        "index": "cc6e6e43"
+      },
+      "hash": "1fa0a188|3da5255e|ca5d846b|cc6e6e43",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.051,
+        "minZ": -0.127,
+        "maxX": 2.007,
+        "maxY": 0.193,
+        "maxZ": 0.117
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 1,
+      "seed": 1115742233,
+      "card": "__unknown__(→default)",
+      "tris": 788,
+      "vertices": 488,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 788,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "89d812d8",
+        "normal": "cc17c40b",
+        "uv": "fc2565f0",
+        "index": "4dd24977"
+      },
+      "hash": "89d812d8|cc17c40b|fc2565f0|4dd24977",
+      "bbox": {
+        "minX": -0.111,
+        "minY": -0.08,
+        "minZ": -0.554,
+        "maxX": 2.381,
+        "maxY": 0.451,
+        "maxZ": 0.554
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 2,
+      "seed": 3825178485,
+      "card": "__unknown__(→default)",
+      "tris": 470,
+      "vertices": 293,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 470,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "0f77aa1c",
+        "normal": "10c11c41",
+        "uv": "4a60a5e8",
+        "index": "f98e72ff"
+      },
+      "hash": "0f77aa1c|10c11c41|4a60a5e8|f98e72ff",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.059,
+        "minZ": -0.127,
+        "maxX": 1.961,
+        "maxY": 0.052,
+        "maxZ": 0.12
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 3,
+      "seed": 1402408199,
+      "card": "__unknown__(→default)",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "57f79d78",
+        "normal": "9323c51c",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "57f79d78|9323c51c|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.006,
+        "minY": -0.077,
+        "minZ": -0.142,
+        "maxX": 0.654,
+        "maxY": 0.195,
+        "maxZ": 0.143
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 4,
+      "seed": 2328003068,
+      "card": "__unknown__(→default)",
+      "tris": 520,
+      "vertices": 311,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 520,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "1c618e4a",
+        "normal": "647321bb",
+        "uv": "b3cadac8",
+        "index": "e3721f77"
+      },
+      "hash": "1c618e4a|647321bb|b3cadac8|e3721f77",
+      "bbox": {
+        "minX": -0.005,
+        "minY": -0.062,
+        "minZ": -0.083,
+        "maxX": 0.43,
+        "maxY": 0.097,
+        "maxZ": 0.085
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_deadwood",
+      "slot": 5,
+      "seed": 1936805405,
+      "card": "__unknown__(→default)",
+      "tris": 324,
+      "vertices": 207,
+      "groups": 2,
+      "groupMaterialIndexSeq": "0,1",
+      "groupTriSum": 324,
+      "groupTriSumEqTotal": true,
+      "materialCount": 2,
+      "attrHashes": {
+        "position": "55928bcf",
+        "normal": "e6bcfe15",
+        "uv": "540bd631",
+        "index": "4ce319a4"
+      },
+      "hash": "55928bcf|e6bcfe15|540bd631|4ce319a4",
+      "bbox": {
+        "minX": 0,
+        "minY": -0.097,
+        "minZ": -0.115,
+        "maxX": 0.693,
+        "maxY": 0.147,
+        "maxZ": 0.119
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 0,
+      "seed": 892965179,
+      "card": "__unknown__(→default)",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "65de52b7",
+        "normal": "55b4c50a",
+        "uv": "d1a8affb",
+        "index": "0ee97015"
+      },
+      "hash": "65de52b7|55b4c50a|d1a8affb|0ee97015",
+      "bbox": {
+        "minX": -0.494,
+        "minY": -0.045,
+        "minZ": -0.375,
+        "maxX": 0.563,
+        "maxY": 0.082,
+        "maxZ": 0.356
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 1,
+      "seed": 1973207265,
+      "card": "__unknown__(→default)",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "df03b3ce",
+        "normal": "62b14887",
+        "uv": "6c4db2cb",
+        "index": "0ee97015"
+      },
+      "hash": "df03b3ce|62b14887|6c4db2cb|0ee97015",
+      "bbox": {
+        "minX": -0.227,
+        "minY": -0.047,
+        "minZ": -0.238,
+        "maxX": 0.202,
+        "maxY": 0.028,
+        "maxZ": 0.273
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 2,
+      "seed": 1388417808,
+      "card": "__unknown__(→default)",
+      "tris": 432,
+      "vertices": 540,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "6c21364b",
+        "normal": "7cae4a04",
+        "uv": "ff0f050c",
+        "index": "0ee97015"
+      },
+      "hash": "6c21364b|7cae4a04|ff0f050c|0ee97015",
+      "bbox": {
+        "minX": -0.535,
+        "minY": -0.05,
+        "minZ": -0.321,
+        "maxX": 0.49,
+        "maxY": 0.045,
+        "maxZ": 0.311
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 3,
+      "seed": 481597490,
+      "card": "__unknown__(→default)",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "9cc82b0e",
+        "normal": "0fe00cfa",
+        "uv": "07605a38",
+        "index": "cb8ffb85"
+      },
+      "hash": "9cc82b0e|0fe00cfa|07605a38|cb8ffb85",
+      "bbox": {
+        "minX": -0.454,
+        "minY": -0.027,
+        "minZ": -0.377,
+        "maxX": 0.447,
+        "maxY": 0.033,
+        "maxZ": 0.374
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 4,
+      "seed": 2033762789,
+      "card": "__unknown__(→default)",
+      "tris": 384,
+      "vertices": 480,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e2b32611",
+        "normal": "f0f357d3",
+        "uv": "6340b62a",
+        "index": "cb8ffb85"
+      },
+      "hash": "e2b32611|f0f357d3|6340b62a|cb8ffb85",
+      "bbox": {
+        "minX": -0.676,
+        "minY": -0.03,
+        "minZ": -0.229,
+        "maxX": 0.666,
+        "maxY": 0.031,
+        "maxZ": 0.235
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "slot": 5,
+      "seed": 3997840483,
+      "card": "__unknown__(→default)",
+      "tris": 256,
+      "vertices": 320,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "e79db669",
+        "normal": "cfd82554",
+        "uv": "6626febe",
+        "index": "7c09a545"
+      },
+      "hash": "e79db669|cfd82554|6626febe|7c09a545",
+      "bbox": {
+        "minX": -0.248,
+        "minY": -0.034,
+        "minZ": -0.245,
+        "maxX": 0.238,
+        "maxY": 0.028,
+        "maxZ": 0.241
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 0,
+      "seed": 3678397050,
+      "card": "__unknown__(→default)",
+      "tris": 2796,
+      "vertices": 1962,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "701fce69",
+        "normal": "769eb9e3",
+        "uv": "711287a5",
+        "index": "eb01ba79"
+      },
+      "hash": "701fce69|769eb9e3|711287a5|eb01ba79",
+      "bbox": {
+        "minX": -1.318,
+        "minY": -0.214,
+        "minZ": -1.293,
+        "maxX": 1.296,
+        "maxY": 3.742,
+        "maxZ": 1.333
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 1,
+      "seed": 2325588251,
+      "card": "__unknown__(→default)",
+      "tris": 3072,
+      "vertices": 2196,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "4de394d5",
+        "normal": "8d68aa74",
+        "uv": "dd001bd9",
+        "index": "87d86681"
+      },
+      "hash": "4de394d5|8d68aa74|dd001bd9|87d86681",
+      "bbox": {
+        "minX": -1.581,
+        "minY": -0.234,
+        "minZ": -1.712,
+        "maxX": 1.526,
+        "maxY": 3.28,
+        "maxZ": 1.741
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 2,
+      "seed": 2675749270,
+      "card": "__unknown__(→default)",
+      "tris": 2976,
+      "vertices": 2178,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d523cfcb",
+        "normal": "4ec16f6d",
+        "uv": "99852c27",
+        "index": "47331919"
+      },
+      "hash": "d523cfcb|4ec16f6d|99852c27|47331919",
+      "bbox": {
+        "minX": -2.021,
+        "minY": -0.198,
+        "minZ": -2.003,
+        "maxX": 2.024,
+        "maxY": 2.79,
+        "maxZ": 2.018
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 3,
+      "seed": 1208332183,
+      "card": "__unknown__(→default)",
+      "tris": 1656,
+      "vertices": 1170,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "d8896568",
+        "normal": "5eeeee80",
+        "uv": "2c13208c",
+        "index": "c28f987d"
+      },
+      "hash": "d8896568|5eeeee80|2c13208c|c28f987d",
+      "bbox": {
+        "minX": -0.9,
+        "minY": -0.13,
+        "minZ": -0.856,
+        "maxX": 0.868,
+        "maxY": 2.2,
+        "maxZ": 0.823
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 4,
+      "seed": 3264389590,
+      "card": "__unknown__(→default)",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "7204e3ff",
+        "normal": "6d357995",
+        "uv": "6a7d37c2",
+        "index": "26756a05"
+      },
+      "hash": "7204e3ff|6d357995|6a7d37c2|26756a05",
+      "bbox": {
+        "minX": -0.977,
+        "minY": -0.124,
+        "minZ": -0.768,
+        "maxX": 0.976,
+        "maxY": 1.507,
+        "maxZ": 0.8
+      },
+      "unknownFallsBackDefault": true
+    },
+    {
+      "entry": "asset_rockery",
+      "slot": 5,
+      "seed": 897088994,
+      "card": "__unknown__(→default)",
+      "tris": 1368,
+      "vertices": 1032,
+      "groups": 0,
+      "groupMaterialIndexSeq": "",
+      "groupTriSum": 0,
+      "groupTriSumEqTotal": false,
+      "materialCount": 1,
+      "attrHashes": {
+        "position": "2b9ced9a",
+        "normal": "e43e029a",
+        "uv": "9c7ce48c",
+        "index": "26756a05"
+      },
+      "hash": "2b9ced9a|e43e029a|9c7ce48c|26756a05",
+      "bbox": {
+        "minX": -1.05,
+        "minY": -0.071,
+        "minZ": -0.995,
+        "maxX": 1.06,
+        "maxY": 1.234,
+        "maxZ": 1.004
+      },
+      "unknownFallsBackDefault": true
+    }
+  ]
+}

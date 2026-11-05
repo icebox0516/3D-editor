@@ -1,0 +1,202 @@
+{
+  "tree_stump_d9": [
+    {
+      "afterMs": 300,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 700,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 1500,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 3000,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  ],
+  "tree_stump_d5": [
+    {
+      "afterMs": 300,
+      "dc": 5,
+      "tri": 782,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 700,
+      "dc": 5,
+      "tri": 782,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 1500,
+      "dc": 5,
+      "tri": 782,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 3000,
+      "dc": 5,
+      "tri": 782,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  ],
+  "tree_stump_d9_again": [
+    {
+      "afterMs": 300,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 700,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 1500,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 3000,
+      "dc": 7,
+      "tri": 1550,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  ],
+  "garden_rock_d9": [
+    {
+      "afterMs": 300,
+      "dc": 5,
+      "tri": 1454,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 700,
+      "dc": 5,
+      "tri": 1454,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 1500,
+      "dc": 5,
+      "tri": 1454,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    },
+    {
+      "afterMs": 3000,
+      "dc": 5,
+      "tri": 1454,
+      "instances": {
+        "high": 1,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "batch": "perf-shadow-ab + mixed-reverify-round",
+  "scene": "treestone-20obj",
+  "pose": {
+    "distance": 30,
+    "azimuthDeg": 35,
+    "elevationDeg": 14
+  },
+  "freezeTime": 25,
+  "shadowOff": {
+    "dc": 18,
+    "tri": 112990,
+    "geometries": 24,
+    "textures": 5,
+    "programs": 31,
+    "fps": 55.2,
+    "p95": 18.6,
+    "p50": 18.2,
+    "max": 18.9,
+    "frames": 166,
+    "eqTries": 1,
+    "postSample": {
+      "dc": 18,
+      "tri": 112990
+    },
+    "dist": {
+      "instances": {
+        "high": 15,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 5
+      },
+      "buckets": {
+        "high": 10,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 4
+      },
+      "transitionInstances": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "shadowOn": {
+    "dc": 33,
+    "tri": 225966,
+    "geometries": 24,
+    "textures": 5,
+    "programs": 33,
+    "fps": 55.2,
+    "p95": 18.8,
+    "p50": 18.2,
+    "max": 18.9,
+    "frames": 166,
+    "eqTries": 1,
+    "postSample": {
+      "dc": 33,
+      "tri": 225966
+    },
+    "dist": {
+      "instances": {
+        "high": 15,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 5
+      },
+      "buckets": {
+        "high": 10,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 4
+      },
+      "transitionInstances": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "shadowOff2": {
+    "dc": 18,
+    "tri": 112990,
+    "geometries": 24,
+    "textures": 5,
+    "programs": 33,
+    "fps": 55.1,
+    "p95": 18.6,
+    "p50": 18.2,
+    "max": 19.1,
+    "frames": 166,
+    "eqTries": 1,
+    "postSample": {
+      "dc": 18,
+      "tri": 112990
+    },
+    "dist": {
+      "instances": {
+        "high": 15,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 5
+      },
+      "buckets": {
+        "high": 10,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 4
+      },
+      "transitionInstances": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "shadowOn2": {
+    "dc": 33,
+    "tri": 225966,
+    "geometries": 24,
+    "textures": 5,
+    "programs": 33,
+    "fps": 55.3,
+    "p95": 18.7,
+    "p50": 18.2,
+    "max": 18.8,
+    "frames": 166,
+    "eqTries": 1,
+    "postSample": {
+      "dc": 33,
+      "tri": 225966
+    },
+    "dist": {
+      "instances": {
+        "high": 15,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 5
+      },
+      "buckets": {
+        "high": 10,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 4
+      },
+      "transitionInstances": 0,
+      "dualSubmitBuckets": 0
+    }
+  },
+  "delta": {
+    "dcOnMinusOff": 15,
+    "triOnMinusOff": 112976,
+    "p95OnMinusOff": 0.2,
+    "p95OnMinusOff2": 0.2
+  },
+  "deltaSettled": {
+    "note": "权威 A/B：B2 on − A2 off（差值 = 太阳 shadow pass 全 caster 场景加渲一遍；vsync 钳制下 p95 绝对差不硬判）",
+    "dc": 15,
+    "tri": 112976,
+    "p95": 0.1,
+    "p50": 0
+  },
+  "consoleRaw": []
+}

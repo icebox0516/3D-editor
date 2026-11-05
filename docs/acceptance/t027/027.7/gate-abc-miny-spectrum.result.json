@@ -1,0 +1,460 @@
+{
+  "canary": {
+    "client": [
+      1292,
+      932
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "inner": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "crossCheckVsBudgetFulltable": {
+    "compared": 36,
+    "bitwiseEq": 36,
+    "mismatches": []
+  },
+  "spectrum": [
+    {
+      "entry": "asset_garden_rock",
+      "semantic": "置石座埋",
+      "axis": "minY<0 座埋段（观赏高 = maxY 露出口径）",
+      "rule": "埋深按档比例化：主景 0.28–0.50 / 腰石 0.14–0.26 / 点石 0.10–0.14（全槽 |minY| ≥ 0.10 下限）",
+      "bandLabel": "|minY| ∈ [0.10, 0.50]（档比例化）",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.4962,
+          "maxY": 2.2728,
+          "fullHeight": 2.769,
+          "buriedAbs": 0.4962,
+          "buriedRatio": 0.1792,
+          "exposedMaxY": 2.2728,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.3603,
+          "maxY": 1.5586,
+          "fullHeight": 1.9189,
+          "buriedAbs": 0.3603,
+          "buriedRatio": 0.1878,
+          "exposedMaxY": 1.5586,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.2229,
+          "maxY": 0.9193,
+          "fullHeight": 1.1422,
+          "buriedAbs": 0.2229,
+          "buriedRatio": 0.1951,
+          "exposedMaxY": 0.9193,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.1505,
+          "maxY": 0.6682,
+          "fullHeight": 0.8187,
+          "buriedAbs": 0.1505,
+          "buriedRatio": 0.1838,
+          "exposedMaxY": 0.6682,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.1155,
+          "maxY": 0.4272,
+          "fullHeight": 0.5427,
+          "buriedAbs": 0.1155,
+          "buriedRatio": 0.2128,
+          "exposedMaxY": 0.4272,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.1006,
+          "maxY": 0.2247,
+          "fullHeight": 0.3253,
+          "buriedAbs": 0.1006,
+          "buriedRatio": 0.3093,
+          "exposedMaxY": 0.2247,
+          "passBand": true
+        }
+      ]
+    },
+    {
+      "entry": "asset_tree_stump",
+      "semantic": "根盘接地",
+      "axis": "minY=−B 严格负域（底面平盖）",
+      "rule": "全槽 ≥5cm 根盘浅埋 + 上界 |minY| ≤ 0.30 × heightRange.max（=0.33）",
+      "bandLabel": "|minY| ∈ [0.05, 0.33]（≤0.30×H_max 公共断言）",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.0891,
+          "maxY": 0.4498,
+          "fullHeight": 0.5389,
+          "buriedAbs": 0.0891,
+          "buriedRatio": 0.1653,
+          "exposedMaxY": 0.4498,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.0815,
+          "maxY": 0.3823,
+          "fullHeight": 0.4638,
+          "buriedAbs": 0.0815,
+          "buriedRatio": 0.1757,
+          "exposedMaxY": 0.3823,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.051,
+          "maxY": 0.2333,
+          "fullHeight": 0.2843,
+          "buriedAbs": 0.051,
+          "buriedRatio": 0.1794,
+          "exposedMaxY": 0.2333,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.081,
+          "maxY": 0.5577,
+          "fullHeight": 0.6387,
+          "buriedAbs": 0.081,
+          "buriedRatio": 0.1268,
+          "exposedMaxY": 0.5577,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.1196,
+          "maxY": 0.9812,
+          "fullHeight": 1.1008,
+          "buriedAbs": 0.1196,
+          "buriedRatio": 0.1086,
+          "exposedMaxY": 0.9812,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.097,
+          "maxY": 0.6561,
+          "fullHeight": 0.7531,
+          "buriedAbs": 0.097,
+          "buriedRatio": 0.1288,
+          "exposedMaxY": 0.6561,
+          "passBand": true
+        }
+      ]
+    },
+    {
+      "entry": "asset_field_rock",
+      "semantic": "野石球嵌",
+      "axis": "埋入比 |minY|/全高（构造即断言 minY=−比×H）",
+      "rule": "工程包络 [1/6, 1/3] ≈ [0.167, 0.333]（Spec #16 下缘 1/5–1/3；全槽 realized 落带测试锁）",
+      "bandLabel": "|minY|/H ∈ [1/6, 1/3]",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.0633,
+          "maxY": 0.2238,
+          "fullHeight": 0.2871,
+          "buriedAbs": 0.0633,
+          "buriedRatio": 0.2205,
+          "exposedMaxY": 0.2238,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.1473,
+          "maxY": 0.406,
+          "fullHeight": 0.5533,
+          "buriedAbs": 0.1473,
+          "buriedRatio": 0.2662,
+          "exposedMaxY": 0.406,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.1294,
+          "maxY": 0.5649,
+          "fullHeight": 0.6943,
+          "buriedAbs": 0.1294,
+          "buriedRatio": 0.1864,
+          "exposedMaxY": 0.5649,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.0244,
+          "maxY": 0.0719,
+          "fullHeight": 0.0963,
+          "buriedAbs": 0.0244,
+          "buriedRatio": 0.2534,
+          "exposedMaxY": 0.0719,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.0236,
+          "maxY": 0.0614,
+          "fullHeight": 0.085,
+          "buriedAbs": 0.0236,
+          "buriedRatio": 0.2776,
+          "exposedMaxY": 0.0614,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.0149,
+          "maxY": 0.0428,
+          "fullHeight": 0.0577,
+          "buriedAbs": 0.0149,
+          "buriedRatio": 0.2582,
+          "exposedMaxY": 0.0428,
+          "passBand": true
+        }
+      ]
+    },
+    {
+      "entry": "asset_deadwood",
+      "semantic": "倒木长轴接触",
+      "axis": "minY 沿全长 ≈0 + 微陷（底母线恒贴）",
+      "rule": "微陷带 5–15cm（sinkRaw [0.05,0.13]）+ 物理钳 ≤0.75R0（小径级槽陷深 ≤3/4 半径优先于绝对下界——记档例外）",
+      "bandLabel": "|minY| ≤ 0.15（下界 0.05 允小径物理钳例外）",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.0514,
+          "maxY": 0.193,
+          "fullHeight": 0.2444,
+          "buriedAbs": 0.0514,
+          "buriedRatio": 0.2103,
+          "exposedMaxY": 0.193,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.0803,
+          "maxY": 0.4506,
+          "fullHeight": 0.5309,
+          "buriedAbs": 0.0803,
+          "buriedRatio": 0.1513,
+          "exposedMaxY": 0.4506,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.0591,
+          "maxY": 0.0518,
+          "fullHeight": 0.1109,
+          "buriedAbs": 0.0591,
+          "buriedRatio": 0.5329,
+          "exposedMaxY": 0.0518,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.0766,
+          "maxY": 0.1947,
+          "fullHeight": 0.2713,
+          "buriedAbs": 0.0766,
+          "buriedRatio": 0.2823,
+          "exposedMaxY": 0.1947,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.062,
+          "maxY": 0.0974,
+          "fullHeight": 0.1594,
+          "buriedAbs": 0.062,
+          "buriedRatio": 0.389,
+          "exposedMaxY": 0.0974,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.0966,
+          "maxY": 0.1473,
+          "fullHeight": 0.2439,
+          "buriedAbs": 0.0966,
+          "buriedRatio": 0.3961,
+          "exposedMaxY": 0.1473,
+          "passBand": true
+        }
+      ]
+    },
+    {
+      "entry": "asset_stepping_stone",
+      "semantic": "汀步功能踏面",
+      "axis": "maxY=踏面出露 E / minY=−(厚−出露) 座置埋入 B",
+      "rule": "E 双带：水语境 6–10 / 土面 2–6（cm）；B = T−E 垫层构造段（无埋深强条）；MIN_Y_RATIO_OVERRIDES 0.55 例外护栏",
+      "bandLabel": "maxY=E ∈ [0.02,0.10] 出露双带；B/T ≤ 0.55 例外护栏",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.045,
+          "maxY": 0.0823,
+          "fullHeight": 0.1273,
+          "buriedAbs": 0.045,
+          "buriedRatio": 0.3535,
+          "exposedMaxY": 0.0823,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.047,
+          "maxY": 0.0278,
+          "fullHeight": 0.0748,
+          "buriedAbs": 0.047,
+          "buriedRatio": 0.6283,
+          "exposedMaxY": 0.0278,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.0496,
+          "maxY": 0.0454,
+          "fullHeight": 0.095,
+          "buriedAbs": 0.0496,
+          "buriedRatio": 0.5221,
+          "exposedMaxY": 0.0454,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.0274,
+          "maxY": 0.0331,
+          "fullHeight": 0.0605,
+          "buriedAbs": 0.0274,
+          "buriedRatio": 0.4529,
+          "exposedMaxY": 0.0331,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.0299,
+          "maxY": 0.0313,
+          "fullHeight": 0.0612,
+          "buriedAbs": 0.0299,
+          "buriedRatio": 0.4886,
+          "exposedMaxY": 0.0313,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.0335,
+          "maxY": 0.0278,
+          "fullHeight": 0.0613,
+          "buriedAbs": 0.0335,
+          "buriedRatio": 0.5465,
+          "exposedMaxY": 0.0278,
+          "passBand": true
+        }
+      ]
+    },
+    {
+      "entry": "asset_rockery",
+      "semantic": "假山整体拉底",
+      "axis": "minY=连续拉底基底底（多石共享埋置基底）",
+      "rule": "埋深带 = H 分数 [0.053, 0.087]（基础低于地平 0.2–0.3m @ H≈3.5m 比例化——027.1 参数化先例）",
+      "bandLabel": "|minY|/H ∈ [0.053, 0.087]",
+      "allSlotsPass": true,
+      "perSlot": [
+        {
+          "slot": 0,
+          "minY": -0.2137,
+          "maxY": 3.742,
+          "fullHeight": 3.9557,
+          "buriedAbs": 0.2137,
+          "buriedRatio": 0.054,
+          "exposedMaxY": 3.742,
+          "passBand": true
+        },
+        {
+          "slot": 1,
+          "minY": -0.2336,
+          "maxY": 3.2797,
+          "fullHeight": 3.5133,
+          "buriedAbs": 0.2336,
+          "buriedRatio": 0.0665,
+          "exposedMaxY": 3.2797,
+          "passBand": true
+        },
+        {
+          "slot": 2,
+          "minY": -0.1981,
+          "maxY": 2.7896,
+          "fullHeight": 2.9877,
+          "buriedAbs": 0.1981,
+          "buriedRatio": 0.0663,
+          "exposedMaxY": 2.7896,
+          "passBand": true
+        },
+        {
+          "slot": 3,
+          "minY": -0.1296,
+          "maxY": 2.2002,
+          "fullHeight": 2.3298,
+          "buriedAbs": 0.1296,
+          "buriedRatio": 0.0556,
+          "exposedMaxY": 2.2002,
+          "passBand": true
+        },
+        {
+          "slot": 4,
+          "minY": -0.1243,
+          "maxY": 1.5074,
+          "fullHeight": 1.6317,
+          "buriedAbs": 0.1243,
+          "buriedRatio": 0.0762,
+          "exposedMaxY": 1.5074,
+          "passBand": true
+        },
+        {
+          "slot": 5,
+          "minY": -0.0715,
+          "maxY": 1.2339,
+          "fullHeight": 1.3054,
+          "buriedAbs": 0.0715,
+          "buriedRatio": 0.0548,
+          "exposedMaxY": 1.2339,
+          "passBand": true
+        }
+      ]
+    }
+  ],
+  "consoleLog": [],
+  "conclusion": {
+    "sixSemanticsDistinct": "置石座埋（|minY| 绝对带档比例化）∥ 树桩根盘浅埋（≥5cm 上界 0.30×H_max）∥ 野石球嵌（比值带 [1/6,1/3] 构造锚）∥ 倒木长轴接触（微陷上界 0.15 + 小径物理钳例外）∥ 汀步功能踏面（maxY=出露双带 + B/T ≤0.55 例外护栏）∥ 假山整体拉底（H 分数 [0.053,0.087]）——六轴分立非冲突，各判据带全槽落带",
+    "allEntriesPass": true,
+    "perEntry": {
+      "asset_garden_rock": true,
+      "asset_tree_stump": true,
+      "asset_field_rock": true,
+      "asset_deadwood": true,
+      "asset_stepping_stone": true,
+      "asset_rockery": true
+    },
+    "crossCheckNote": "与件① budget-fulltable default 卡 bbox 全 36 槽逐位一致（两路独立采集）"
+  }
+}

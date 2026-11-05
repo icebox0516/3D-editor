@@ -1,0 +1,146 @@
+{
+  "canary": {
+    "client": [
+      1292,
+      932
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "inner": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "frames": [
+    {
+      "key": "rock-grain_garden_rock",
+      "id": "asset_garden_rock",
+      "slot": 0,
+      "preset": "default",
+      "dist": 5,
+      "el": 12,
+      "label": "rock-grain 置石粗面（竖向侵蚀槽）",
+      "seedBase": 6,
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 1190,
+        "geometries": 15,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      },
+      "file": "frames/_grain/rock-grain_garden_rock.png"
+    },
+    {
+      "key": "pebble-smooth_field_rock",
+      "id": "asset_field_rock",
+      "slot": 2,
+      "preset": "default",
+      "dist": 2.2,
+      "el": 12,
+      "label": "pebble-smooth 大水冲石圆槽（河磨光滑零方向槽）",
+      "seedBase": 1,
+      "placed": true,
+      "stats": {
+        "drawCalls": 4,
+        "triangles": 734,
+        "geometries": 16,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      },
+      "file": "frames/_grain/pebble-smooth_field_rock.png"
+    },
+    {
+      "key": "stepping-grain_stepping_stone",
+      "id": "asset_stepping_stone",
+      "slot": 0,
+      "preset": "default",
+      "dist": 2.5,
+      "el": 25,
+      "label": "stepping-grain 汀步踏面（剁斧麻点·极坐标顶面帧）",
+      "seedBase": 6,
+      "placed": true,
+      "stats": {
+        "drawCalls": 4,
+        "triangles": 446,
+        "geometries": 17,
+        "textures": 5,
+        "programs": 7,
+        "objects": 1
+      },
+      "file": "frames/_grain/stepping-grain_stepping_stone.png"
+    },
+    {
+      "key": "rockery-grain_rockery",
+      "id": "asset_rockery",
+      "slot": 0,
+      "preset": "default",
+      "dist": 7,
+      "el": 12,
+      "label": "rockery-grain 假山黄石（矿物斑+rim 勾缝·缝场帧）",
+      "seedBase": 6,
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 5606,
+        "geometries": 18,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "frames/_grain/rockery-grain_rockery.png"
+    },
+    {
+      "key": "stump-bark_tree_stump",
+      "id": "asset_tree_stump",
+      "slot": 0,
+      "preset": "default",
+      "dist": 1.6,
+      "el": 10,
+      "label": "stump-bark 树桩新鲜皮（camphor 纵裂）",
+      "seedBase": 6,
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 782,
+        "geometries": 19,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "frames/_grain/stump-bark_tree_stump.png"
+    },
+    {
+      "key": "stump-bark_deadwood",
+      "id": "asset_deadwood",
+      "slot": 0,
+      "preset": "default",
+      "dist": 3.2,
+      "el": 10,
+      "label": "stump-bark 倒木直复用（域内跨资产首例）",
+      "seedBase": 6,
+      "placed": true,
+      "stats": {
+        "drawCalls": 5,
+        "triangles": 614,
+        "geometries": 20,
+        "textures": 5,
+        "programs": 8,
+        "objects": 1
+      },
+      "file": "frames/_grain/stump-bark_deadwood.png"
+    }
+  ],
+  "sheets": [
+    "frames/_grain/grain-4keys-sheet.png",
+    "frames/_grain/wood-bark-pair.png"
+  ],
+  "consoleLog": []
+}

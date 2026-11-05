@@ -1,0 +1,857 @@
+{
+  "canary": {
+    "canvases": [
+      [
+        1292,
+        932,
+        1292,
+        932
+      ],
+      [
+        88,
+        88,
+        88,
+        88
+      ],
+      [
+        200,
+        140,
+        198,
+        138
+      ]
+    ],
+    "rect": {
+      "x": 308,
+      "y": 66,
+      "w": 1292,
+      "h": 932
+    },
+    "viewport": [
+      1920,
+      1080
+    ],
+    "webgl2": true,
+    "hasPerf": true
+  },
+  "seedFirst": {
+    "0": 6,
+    "1": 3,
+    "2": 1,
+    "3": 4,
+    "4": 2,
+    "5": 10
+  },
+  "geoSpec": {
+    "asset_garden_rock": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 588,
+          "minY": -0.496,
+          "maxY": 2.273,
+          "spanX": 2.579,
+          "spanZ": 2.367
+        },
+        "2": {
+          "tri": 720,
+          "minY": -0.223,
+          "maxY": 0.919,
+          "spanX": 0.841,
+          "spanZ": 0.603
+        }
+      }
+    },
+    "asset_tree_stump": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 768,
+          "minY": -0.089,
+          "maxY": 0.45,
+          "spanX": 0.382,
+          "spanZ": 0.403
+        },
+        "4": {
+          "tri": 768,
+          "minY": -0.12,
+          "maxY": 0.981,
+          "spanX": 0.238,
+          "spanZ": 0.255
+        },
+        "5": {
+          "tri": 1048,
+          "minY": -0.097,
+          "maxY": 0.656,
+          "spanX": 0.418,
+          "spanZ": 0.434
+        }
+      }
+    },
+    "asset_field_rock": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 500,
+          "minY": -0.063,
+          "maxY": 0.224,
+          "spanX": 0.337,
+          "spanZ": 0.332
+        },
+        "3": {
+          "tri": 320,
+          "minY": -0.024,
+          "maxY": 0.072,
+          "spanX": 0.115,
+          "spanZ": 0.13
+        },
+        "4": {
+          "tri": 180,
+          "minY": -0.024,
+          "maxY": 0.061,
+          "spanX": 0.087,
+          "spanZ": 0.105
+        }
+      }
+    },
+    "asset_deadwood": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 600,
+          "minY": -0.051,
+          "maxY": 0.193,
+          "spanX": 2.007,
+          "spanZ": 0.244
+        },
+        "3": {
+          "tri": 520,
+          "minY": -0.077,
+          "maxY": 0.195,
+          "spanX": 0.661,
+          "spanZ": 0.285
+        }
+      }
+    },
+    "asset_stepping_stone": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 432,
+          "minY": -0.045,
+          "maxY": 0.082,
+          "spanX": 1.058,
+          "spanZ": 0.731
+        }
+      }
+    },
+    "asset_rockery": {
+      "size": 6,
+      "slots": {
+        "0": {
+          "tri": 2796,
+          "minY": -0.214,
+          "maxY": 3.742,
+          "spanX": 2.614,
+          "spanZ": 2.626
+        },
+        "2": {
+          "tri": 2976,
+          "minY": -0.198,
+          "maxY": 2.79,
+          "spanX": 4.045,
+          "spanZ": 4.021
+        }
+      }
+    },
+    "asset_tree_camphor": {
+      "size": 8,
+      "slots": {
+        "0": {
+          "tri": 33702,
+          "minY": 0,
+          "maxY": 8.582,
+          "spanX": 6.857,
+          "spanZ": 5.845
+        }
+      }
+    },
+    "asset_people_standing": {
+      "size": 1,
+      "slots": {
+        "0": {
+          "tri": 976,
+          "minY": 0,
+          "maxY": 1.678,
+          "spanX": 0.431,
+          "spanZ": 0.334
+        }
+      }
+    },
+    "asset_herb_ophiopogon": {
+      "size": 8,
+      "slots": {
+        "0": {
+          "tri": 400,
+          "minY": 0,
+          "maxY": 0.277,
+          "spanX": 0.213,
+          "spanZ": 0.2
+        }
+      }
+    }
+  },
+  "scenes": {
+    "treestone": {
+      "injected": {
+        "objects": 20
+      },
+      "menuResult": {
+        "ok": true,
+        "step": "clicked"
+      },
+      "frames": {
+        "az35": {
+          "pose": {
+            "distance": 30,
+            "azimuthDeg": 35,
+            "elevationDeg": 14
+          },
+          "stats": {
+            "drawCalls": 33,
+            "triangles": 225966,
+            "geometries": 24,
+            "textures": 5,
+            "programs": 21,
+            "objects": 0
+          },
+          "file": "gate-mixed-treestone.png"
+        },
+        "az90": {
+          "pose": {
+            "distance": 32,
+            "azimuthDeg": 90,
+            "elevationDeg": 10
+          },
+          "stats": {
+            "drawCalls": 33,
+            "triangles": 225966,
+            "geometries": 24,
+            "textures": 5,
+            "programs": 21,
+            "objects": 0
+          },
+          "file": "gate-mixed-treestone-side.png"
+        },
+        "near": {
+          "pose": {
+            "distance": 13,
+            "azimuthDeg": 35,
+            "elevationDeg": 8
+          },
+          "stats": {
+            "drawCalls": 34,
+            "triangles": 225284,
+            "geometries": 27,
+            "textures": 5,
+            "programs": 28,
+            "objects": 0
+          },
+          "file": "gate-mixed-treestone-near.png"
+        }
+      },
+      "cleanup": "template-removed",
+      "layout": [
+        {
+          "id": "t-cam-1",
+          "asset": "asset_tree_camphor",
+          "seed": null,
+          "pos": {
+            "x": -8,
+            "y": 0.03,
+            "z": -10
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-cam-2",
+          "asset": "asset_tree_camphor",
+          "seed": null,
+          "pos": {
+            "x": 0,
+            "y": 0.03,
+            "z": -11
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-cam-3",
+          "asset": "asset_tree_camphor",
+          "seed": null,
+          "pos": {
+            "x": 8,
+            "y": 0.03,
+            "z": -10
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-rk",
+          "asset": "asset_rockery",
+          "seed": 1,
+          "pos": {
+            "x": -4,
+            "y": 0.03,
+            "z": -4
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-gr-0",
+          "asset": "asset_garden_rock",
+          "seed": 6,
+          "pos": {
+            "x": 3.5,
+            "y": 0.03,
+            "z": -3.5
+          },
+          "ryDeg": 25
+        },
+        {
+          "id": "t-gr-2",
+          "asset": "asset_garden_rock",
+          "seed": 1,
+          "pos": {
+            "x": 5.4,
+            "y": 0.03,
+            "z": -2
+          },
+          "ryDeg": -15
+        },
+        {
+          "id": "t-fr-0",
+          "asset": "asset_field_rock",
+          "seed": 6,
+          "pos": {
+            "x": -4.6,
+            "y": 0.03,
+            "z": -0.8
+          },
+          "ryDeg": 40
+        },
+        {
+          "id": "t-fr-4",
+          "asset": "asset_field_rock",
+          "seed": 2,
+          "pos": {
+            "x": -1.9,
+            "y": 0.03,
+            "z": 3.9
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-fr-3",
+          "asset": "asset_field_rock",
+          "seed": 4,
+          "pos": {
+            "x": -4.3,
+            "y": 0.03,
+            "z": 4.4
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ss-0",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": -3,
+            "y": 0.03,
+            "z": 3
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ss-1",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": -2.35,
+            "y": 0.03,
+            "z": 3
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ss-2",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": -1.7,
+            "y": 0.03,
+            "z": 3
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ss-3",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": -1.05,
+            "y": 0.03,
+            "z": 3
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ss-4",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": -0.4,
+            "y": 0.03,
+            "z": 3
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-ts-0",
+          "asset": "asset_tree_stump",
+          "seed": 6,
+          "pos": {
+            "x": 6.2,
+            "y": 0.03,
+            "z": 2.6
+          },
+          "ryDeg": 20
+        },
+        {
+          "id": "t-ts-5",
+          "asset": "asset_tree_stump",
+          "seed": 10,
+          "pos": {
+            "x": 7.4,
+            "y": 0.03,
+            "z": 1
+          },
+          "ryDeg": -30
+        },
+        {
+          "id": "t-dw-0",
+          "asset": "asset_deadwood",
+          "seed": 6,
+          "pos": {
+            "x": 0.6,
+            "y": 0.03,
+            "z": -0.2
+          },
+          "ryDeg": 25
+        },
+        {
+          "id": "t-dw-3",
+          "asset": "asset_deadwood",
+          "seed": 4,
+          "pos": {
+            "x": 3,
+            "y": 0.03,
+            "z": 0.9
+          },
+          "ryDeg": -10
+        },
+        {
+          "id": "t-oph-1",
+          "asset": "asset_herb_ophiopogon",
+          "seed": null,
+          "pos": {
+            "x": -6.5,
+            "y": 0.03,
+            "z": 1.5
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "t-oph-2",
+          "asset": "asset_herb_ophiopogon",
+          "seed": null,
+          "pos": {
+            "x": 2.2,
+            "y": 0.03,
+            "z": 4.6
+          },
+          "ryDeg": 0
+        }
+      ]
+    },
+    "domains-stone": {
+      "injected": {
+        "objects": 9
+      },
+      "menuResult": {
+        "ok": true,
+        "step": "clicked"
+      },
+      "frames": {
+        "az35": {
+          "pose": {
+            "distance": 30,
+            "azimuthDeg": 35,
+            "elevationDeg": 14
+          },
+          "stats": {
+            "drawCalls": 9,
+            "triangles": 10238,
+            "geometries": 17,
+            "textures": 5,
+            "programs": 9,
+            "objects": 0
+          },
+          "file": "gate-mixed-domains-stone.png"
+        },
+        "az90": {
+          "pose": {
+            "distance": 30,
+            "azimuthDeg": 90,
+            "elevationDeg": 12
+          },
+          "stats": {
+            "drawCalls": 9,
+            "triangles": 10238,
+            "geometries": 17,
+            "textures": 5,
+            "programs": 9,
+            "objects": 0
+          },
+          "file": "gate-mixed-domains-stone-side.png"
+        }
+      },
+      "cleanup": "template-removed",
+      "layout": [
+        {
+          "id": "d1-gr",
+          "asset": "asset_garden_rock",
+          "seed": 6,
+          "pos": {
+            "x": -12,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 20
+        },
+        {
+          "id": "d1-fr-0",
+          "asset": "asset_field_rock",
+          "seed": 6,
+          "pos": {
+            "x": -4.5,
+            "y": 0.03,
+            "z": 0.4
+          },
+          "ryDeg": 15
+        },
+        {
+          "id": "d1-fr-1",
+          "asset": "asset_field_rock",
+          "seed": 6,
+          "pos": {
+            "x": -3.6,
+            "y": 0.03,
+            "z": -0.5
+          },
+          "ryDeg": -25
+        },
+        {
+          "id": "d1-fr-2",
+          "asset": "asset_field_rock",
+          "seed": 6,
+          "pos": {
+            "x": -5.2,
+            "y": 0.03,
+            "z": -0.6
+          },
+          "ryDeg": 50
+        },
+        {
+          "id": "d1-ss-0",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 2,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "d1-ss-1",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 2.65,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "d1-ss-2",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 3.3,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "d1-ss-3",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 3.95,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "d1-rk",
+          "asset": "asset_rockery",
+          "seed": 6,
+          "pos": {
+            "x": 11,
+            "y": 0.03,
+            "z": -0.5
+          },
+          "ryDeg": 0
+        }
+      ]
+    },
+    "domains-wood": {
+      "injected": {
+        "objects": 4
+      },
+      "menuResult": {
+        "ok": true,
+        "step": "clicked"
+      },
+      "frames": {
+        "az35": {
+          "pose": {
+            "distance": 12,
+            "azimuthDeg": 35,
+            "elevationDeg": 18
+          },
+          "stats": {
+            "drawCalls": 17,
+            "triangles": 4806,
+            "geometries": 18,
+            "textures": 5,
+            "programs": 8,
+            "objects": 0
+          },
+          "file": "gate-mixed-domains-wood.png"
+        },
+        "az90": {
+          "pose": {
+            "distance": 12,
+            "azimuthDeg": 90,
+            "elevationDeg": 14
+          },
+          "stats": {
+            "drawCalls": 19,
+            "triangles": 5326,
+            "geometries": 18,
+            "textures": 5,
+            "programs": 8,
+            "objects": 0
+          },
+          "file": "gate-mixed-domains-wood-side.png"
+        }
+      },
+      "cleanup": "template-removed",
+      "layout": [
+        {
+          "id": "d2-ts-0",
+          "asset": "asset_tree_stump",
+          "seed": 6,
+          "pos": {
+            "x": -4,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 15
+        },
+        {
+          "id": "d2-ts-4",
+          "asset": "asset_tree_stump",
+          "seed": 2,
+          "pos": {
+            "x": -1.6,
+            "y": 0.03,
+            "z": 0.3
+          },
+          "ryDeg": -20
+        },
+        {
+          "id": "d2-dw-0",
+          "asset": "asset_deadwood",
+          "seed": 6,
+          "pos": {
+            "x": 1.8,
+            "y": 0.03,
+            "z": -0.2
+          },
+          "ryDeg": 20
+        },
+        {
+          "id": "d2-dw-3",
+          "asset": "asset_deadwood",
+          "seed": 4,
+          "pos": {
+            "x": 4.6,
+            "y": 0.03,
+            "z": 0.5
+          },
+          "ryDeg": -15
+        }
+      ]
+    },
+    "human-scale": {
+      "injected": {
+        "objects": 8
+      },
+      "menuResult": {
+        "ok": true,
+        "step": "clicked"
+      },
+      "frames": {
+        "az90": {
+          "pose": {
+            "distance": 17,
+            "azimuthDeg": 90,
+            "elevationDeg": 8
+          },
+          "stats": {
+            "drawCalls": 29,
+            "triangles": 14198,
+            "geometries": 21,
+            "textures": 5,
+            "programs": 12,
+            "objects": 0
+          },
+          "file": "gate-mixed-human-scale.png"
+        },
+        "az35": {
+          "pose": {
+            "distance": 17,
+            "azimuthDeg": 35,
+            "elevationDeg": 10
+          },
+          "stats": {
+            "drawCalls": 29,
+            "triangles": 14198,
+            "geometries": 21,
+            "textures": 5,
+            "programs": 12,
+            "objects": 0
+          },
+          "file": "gate-mixed-human-scale-az35.png"
+        }
+      },
+      "cleanup": "template-removed",
+      "layout": [
+        {
+          "id": "h-rk",
+          "asset": "asset_rockery",
+          "seed": 6,
+          "pos": {
+            "x": -9,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "h-gr",
+          "asset": "asset_garden_rock",
+          "seed": 6,
+          "pos": {
+            "x": -4.5,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 20
+        },
+        {
+          "id": "h-dw",
+          "asset": "asset_deadwood",
+          "seed": 6,
+          "pos": {
+            "x": -1.8,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "h-p",
+          "asset": "asset_people_standing",
+          "seed": null,
+          "pos": {
+            "x": 0,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 180
+        },
+        {
+          "id": "h-ts",
+          "asset": "asset_tree_stump",
+          "seed": 6,
+          "pos": {
+            "x": 1.8,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 10
+        },
+        {
+          "id": "h-fr",
+          "asset": "asset_field_rock",
+          "seed": 6,
+          "pos": {
+            "x": 3.6,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "h-ss-0",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 5.4,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        },
+        {
+          "id": "h-ss-1",
+          "asset": "asset_stepping_stone",
+          "seed": 6,
+          "pos": {
+            "x": 6,
+            "y": 0.03,
+            "z": 0
+          },
+          "ryDeg": 0
+        }
+      ]
+    }
+  },
+  "consoleRaw": []
+}

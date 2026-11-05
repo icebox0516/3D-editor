@@ -1,0 +1,35 @@
+{
+  "asset_field_rock": {
+    "5": "high",
+    "10": "high",
+    "15": "high",
+    "20": "high",
+    "25": "culled",
+    "30": "culled",
+    "36": "culled",
+    "42": "culled",
+    "50": "culled"
+  },
+  "asset_stepping_stone": {
+    "5": "high",
+    "10": "high",
+    "15": "high",
+    "20": "high",
+    "25": "high",
+    "30": "high",
+    "36": "high",
+    "42": "high",
+    "50": "high"
+  },
+  "asset_rockery": {
+    "5": "high",
+    "10": "high",
+    "15": "high",
+    "20": "high",
+    "25": "high",
+    "30": "high",
+    "36": "high",
+    "42": "high",
+    "50": "high"
+  }
+}
