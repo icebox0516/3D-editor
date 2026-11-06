@@ -1,0 +1,5 @@
+[19748:36452:1106/183411.579:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\admin\.agent-browser\chrome-for-testing\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+[19748:5064:1106/183411.611:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.
+
+DevTools listening on ws://127.0.0.1:9357/devtools/browser/0b585b78-cb9f-49dc-873e-79664e350d05
+[19748:36292:1106/183411.617:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.

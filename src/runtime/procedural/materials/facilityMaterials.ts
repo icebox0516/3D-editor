@@ -19,7 +19,10 @@
  *   坐标，本资产 u = 缝场语义场（seam 距离），u×34 高频各向异性读作等缝距
  *   轮廓环〔iso-σ contour rings〕与黄石块面节理读向不符 ⇒ 分基面新键〔读向
  *   失真帧域第三次检验：柱面帧成立 → 极坐标帧失真 027.5 → 语义距离场帧失真〕；
- *   苔覆 = 缝场主导复合富集带——覆位语境链第五数据点，见配方注释）。
+ *   苔覆 = 缝场主导复合富集带——覆位语境链第五数据点，见配方注释）；
+ * T028.1 廊架增补 timber-planed——建筑件域（architecture）材质面首消费（防腐木
+ *   刨面 + 木油罩面；wood-slats 直复用否决：盒式六面帧上木纹读向随构件轴向
+ *   混向〔柱 v 轴 / 梁凳 u 轴 / 格栅双轴互斥〕⇒ 物体法线面族分闸新键，见配方注释）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -719,6 +722,60 @@ facColorMul = mix(facRkMossStone, vec3(facRkMossCoat), facRkMoss);
 facRoughDelta = mix(facRkRgh - 0.05, facRkRgh + 0.05 + (facRkMossN - 0.5) * 0.06, facRkMoss);`,
 };
 
+/** 防腐木刨面（T028.1 廊架木面组——建筑件域材质面首消费）：加工木材 + 木油罩面的
+ *  刨光木面——「木纹沿构件轴向」为第一读向（Spec §5 防腐木主调「表面木纹显著 +
+ *  两遍户外防腐木油/清漆罩面」+ §9 近距保留「木纹与色域」）。
+ *  **wood-slats 直复用否决记档（本任务核心裁决位，027 承接评估三问范式）**：
+ *  ①语义域——wood-slats = 长椅板条（单板板间色差依赖资产侧板条 uv 烘偏移错域；
+ *  本资产 Step 1 几何冻结为 Box 默认 0–1 uv，无错域可依赖，板间色差位失义）；
+ *  ②**帧域检验（承重否决位——盒式六面帧，027.5/027.6 帧域检验链第四次：柱面 →
+ *  极坐标 → 语义距离场 → 盒式六面）**——wood-slats 纤维沿 u（facVnoise(u×7, v×96)
+ *  沿 u 拉长），而本资产构件轴向在六面 uv 帧上**混向**：柱（Y 长轴）四侧面 v=Y
+ *  ⇒ 纤维应沿 v〔wood-slats 读作水平横纹——柱为 2.5m 竖向身份面，横纹即失真〕；
+ *  梁/坐凳（X 长轴）±Z 侧面与 ±Y 面 u=X ⇒ 纤维应沿 u〔wood-slats 此面成立〕；
+ *  格栅条（Z 长轴）±X 面 u=Z 但 ±Y 面 v=Z ⇒ 单部件内双面族轴向互斥——任何
+ *  单轴配方在盒式六面帧上必有身份面失真 ⇒ 独立新键 + **物体法线面族分闸**
+ *  （metal-lathe-lid objectNormal 通路既有先例）：侧面族（|ny|<0.8）纹沿 v
+ *  （柱列竖纹成立——中距第一木面身份承重）/ ±Y 面族（|ny|≥0.8）纹沿 u（坐凳
+ *  坐面/梁顶沿长轴成立——近距承重面）。已记档取舍：梁/坐凳 ±Z 侧面与格栅各面
+ *  落入横向细纹（低高度带 0.1–0.45m + 幅度收敛 ⇒ 读作细木理非显性错向；长椅
+ *  纵梁 ±Y 面取舍同则先例）；端面年轮不表达（端帽小件 0.05–0.45m，v 纹近似
+ *  读作端理细纹——stump-face 极坐标环带在 Box 线性 uv 帧不成立，不为小件面
+ *  破坏面族分闸简洁性）。
+ *  结构 = fbm 扭曲生长带（across 8 周期 × warp——15cm 柱面 ≈8 道平坦锯纹弧带
+ *  在现实带内；6.5m 梁面同一频率读作 ~80cm 长木理色区——归一化 uv 跨件尺度
+ *  折衷记档）+ 沿轴纤维细条（across 高频弱幅）+ 逐面底色微变（低频 vUv 采样——
+ *  面↔面平锯/四锯纹色差近似）。木油光泽档：底材 roughness 0.55（缎面）由
+ *  资产侧注入，配方只做带位/纤维微调（晚材带微亮 = −0.08）。
+ *  **首轮实测校准（2026-11-06 浏览器像素取证，027.5 同型先例）**：初版带对比
+ *  0.82+0.18·tri²（±9%）经色调映射后中/近距读平（柱面竖纹方向已实证正确——
+ *  超近距探针 fine elongated vertical grain 确认，仅对比度 moderate-to-faint）⇒
+ *  幅度域校准：带 0.74+0.26·tri²（wood-slats 量级稍温和）、纤维 0.96+0.08→
+ *  0.93+0.14 + across 频率 120→90（1.25mm→1.7mm 间距，3m 内纤维级存活）、
+ *  糙度调制 ±0.08→±0.12 / 带位 −0.05→−0.08、底材 0.62→0.55——结构/方向/
+ *  成本零变化。
+ *  差异化位（vs 谱系既有配方）：wood-slats = 板条年轮环带 + 板间色差（uv 错域
+ *  依赖）；stump-face = 极坐标断面同心环（帧域互斥）——本配方 = **轴向纤维 ×
+ *  面族分闸**的建筑构件刨面语言（objectNormal 分闸为木面首例）。跨卡底色
+ *  （红棕/碳化棕）走材质 uniform 共享 program（rock-grain 跨卡同则）。
+ *  成本 15× hash21 等效（fbm 6 + 3× vnoise 9——wood-slats 同档顶格）。 */
+const PATTERN_TIMBER_PLANED: FacilityPattern = {
+  key: 'timber-planed',
+  objectNormal: true,
+  body: /* glsl */ `
+// planed pressure-treated timber + oil finish: grain follows the member axis (box six-face uv frame, axis mixed per part)
+// -> face-family gate by object normal: side faces grain along v (column-true vertical), +-Y faces grain along u (bench seat / beam top along X)
+float facTimberTop = step(0.8, abs(vFacNormal.y));
+vec2 facTimberUv = mix(vUv.yx, vUv.xy, facTimberTop); // (along, across) per face family
+float facTimberWarp = facFbm2(facTimberUv * vec2(2.1, 1.4)) * 1.3 + facVnoise(vec2(facTimberUv.x * 2.4, 5.1)) * 0.9;
+float facTimberArcTri = abs(fract(facTimberUv.y * 8.0 + facTimberWarp) * 2.0 - 1.0); // warped growth bands across the member (flatsawn arcs)
+float facTimberArc = 0.74 + 0.26 * facTimberArcTri * facTimberArcTri;
+float facTimberFiber = facVnoise(vec2(facTimberUv.x * 4.0, facTimberUv.y * 90.0)); // fine fiber streaks along the member axis
+float facTimberTone = facVnoise(vUv * 0.9 + vec2(21.3, 8.7)); // per-face board tone (flatsawn/quartersawn face variety)
+facColorMul = facTimberArc * (0.93 + 0.14 * facTimberFiber) * mix(vec3(0.92, 0.88, 0.84), vec3(1.08, 1.04, 0.98), facTimberTone);
+facRoughDelta = (facTimberFiber - 0.5) * 0.12 - (1.0 - facTimberArc) * 0.08; // oiled satin: latewood bands glossier`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -847,4 +904,11 @@ export function createFacilityRockeryStoneMaterial(params: FacilityBaseParams): 
  *  苔被、露石位按通道比还原黄石土黄本色——与既有苔键覆位语境互异 ⇒ 独立配方键） */
 export function createFacilityRockeryMossMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_ROCKERY_MOSS);
+}
+
+/** 防腐木刨面（T028.1 廊架木面组——两卡共享键）：底材（色卡基调色走材质 uniform
+ *  + 木油缎面 roughness）+ 木纹沿构件轴向（物体法线面族分闸）/生长带/纤维/逐面
+ *  底色微变配方（wood-slats 直复用否决 ⇒ 独立配方键，见配方注释） */
+export function createFacilityPlanedTimberMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_TIMBER_PLANED);
 }

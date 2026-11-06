@@ -1,0 +1,69 @@
+{
+  "shots": [
+    {
+      "label": "passage-stand-az35",
+      "placed": true,
+      "dc": 17,
+      "tri": 3478,
+      "obj": 2,
+      "file": "scale-passage-stand-az35.png"
+    },
+    {
+      "label": "passage-stand-az90",
+      "placed": true,
+      "dc": 17,
+      "tri": 3478,
+      "obj": 2,
+      "file": "scale-passage-stand-az90.png"
+    },
+    {
+      "label": "passage-walk-az35",
+      "placed": true,
+      "dc": 17,
+      "tri": 3478,
+      "obj": 2,
+      "file": "scale-passage-walk-az55.png"
+    },
+    {
+      "label": "passage-near",
+      "placed": true,
+      "dc": 17,
+      "tri": 3478,
+      "obj": 2,
+      "file": "scale-passage-near-az120.png"
+    },
+    {
+      "label": "passage-two-people",
+      "placed": true,
+      "dc": 27,
+      "tri": 5430,
+      "obj": 3,
+      "file": "scale-passage-two-people.png"
+    },
+    {
+      "label": "with-tree",
+      "placed": true,
+      "dc": 11,
+      "tri": 68930,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    },
+    {
+      "label": "with-parasol",
+      "placed": true,
+      "dc": 35,
+      "tri": 3174,
+      "obj": 2,
+      "file": "scale-with-parasol.png"
+    },
+    {
+      "label": "six-bucket",
+      "placed": true,
+      "dc": 7,
+      "tri": 9086,
+      "obj": 6,
+      "file": "six-buckets-az35.png"
+    }
+  ],
+  "console": []
+}

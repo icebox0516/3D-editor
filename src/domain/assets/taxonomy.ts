@@ -18,6 +18,10 @@
  *        （public-facility / road-facility / fire-safety）在大类层归并（family 保住细分粒度）；
  *      - nature：预留值——D21 明确点名近期消费者（固定尺寸湖泊，T016/T017 引入）；
  *        T027.1 景观石（natural-prop）为大类首例真实消费者；
+ *      - architecture：建筑件域（构件组合构筑物）——T028.1 廊架首消费者
+ *        （structure family 同界）；与 facility 域界判据三线 = 体量档〔人可
+ *        通行/其下空间语义〕+ 多构件组合与关系约束 + 家族契约层需求
+ *        （ArchitectureShapeProfile 草案）——判据定档留痕 T028.1 模块头；
  *      - dev：DEV 管线验证资产（asset_seedstack；浏览器产品栏按 category 'dev' 过滤）。
  */
 
@@ -28,6 +32,7 @@ export const ASSET_TAXONOMY_CATEGORIES = [
   'vehicle',
   'character',
   'facility',
+  'architecture', // 建筑件域（T028.1 廊架首消费者——值域依据见模块头）
   'device',
   'nature',
   'dev',
@@ -73,6 +78,15 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // 为预留值（D21 点名），本值为 family 层首例，沿 automobile/bicycle/people
   // 同型先例）
   'natural-prop',
+  // 构筑物（T028.1 廊架首消费者——建筑件域首例；园林构筑物聚簇〔廊架/亭/
+  // 连廊等 T028 构件组合构筑物〕；与构件契约层 architecture/pergolaShapeProfile
+  // 草案同界；family 名取域实质语义「构筑物」非大类名重复〔vehicle/people 域
+  // 先例：automobile/people 非 vehicle/character 重复〕——GB 51192 将棚架列
+  // 游憩设施〔非建筑类〕vs 浙江规程将花架并列建（构）筑物的管理归类双口径
+  // 记档，工程语义 = 人可通行通透格架构筑物；配对约束：仅配 architecture
+  // ——大类为本轮 T028.1 新增值，本值为 family 层首例，沿 automobile/bicycle/
+  // people/natural-prop 同型先例）
+  'structure',
   // 设施（细分粒度 = GLB models 目录既有三目录，大类归并 family 保留）
   'public-facility',
   'road-facility',

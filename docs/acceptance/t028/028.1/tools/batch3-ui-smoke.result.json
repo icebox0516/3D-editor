@@ -1,0 +1,36 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "廊架",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：红棕",
+      "切换到「碳化棕」"
+    ],
+    "dotSwatches": [
+      "rgb(138, 90, 58)",
+      "rgb(94, 58, 40)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "切换到「碳化棕」",
+    "activeAfter": [
+      true,
+      false
+    ],
+    "store": "{\"asset_pergola\":\"carbonized\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterB": 3038,
+    "dcAfterB": 11,
+    "switchCheck": {
+      "store": "{}"
+    }
+  },
+  "console": []
+}

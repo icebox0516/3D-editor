@@ -58,6 +58,15 @@
  *   两卡）、源组装（缝带勾缝深色 + 山脚埋土过渡 + 缝场苔覆覆率剖面三因子〔顶部
  *   排除 > 缝富集 > 下部湿带〕+ 暖色通道比常量〔#7b8760→#b08a4f——假山 default〕
  *   + 不含 rock 公共段〔独立主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
+ * - T028.1 Step 2 增补（timber-planed 防腐木刨面——建筑件域材质面首消费：
+ *   wood-slats 直复用**否决**〔盒式六面帧木纹读向随构件轴向混向——柱 v 轴/梁凳
+ *   u 轴/格栅双轴互斥 ⇒ 物体法线面族分闸新键，帧域检验链第四次〕，资产 build 行
+ *   同 Step 交付）：注入存在性与零纹理、与 wood-slats 及既有配方键互异（直复用
+ *   否决的键级证据）+ timber-planed 跨底色共享键（default 红棕/carbonized 碳化棕
+ *   两卡）+ pergola build 接线（0 组新键 / 1 组 metal-brush-pole 谱系直复用）、
+ *   源组装（面族分闸方向标记〔abs(vFacNormal.y)〕+ 生长带/沿轴纤维/逐面底色变量
+ *   + 顶点 vFacNormal〔objectNormal 通路第二个消费者〕+ 不含 facWood 变量〔独立
+ *   主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -71,6 +80,7 @@ import {
   createFacilityDeadwoodBarkDecayedMaterial,
   createFacilityPebbleMossMaterial,
   createFacilityPebbleSmoothMaterial,
+  createFacilityPlanedTimberMaterial,
   createFacilityRockMaterial,
   createFacilityRockMossMaterial,
   createFacilityRockeryMossMaterial,
@@ -82,6 +92,7 @@ import {
   createFacilityStumpBarkMaterial,
   createFacilityStumpFaceMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
+import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { build as buildParkbench, meta as parkbenchMeta } from '../../../../src/runtime/procedural/assets/parkbench.asset';
 import { build as buildTrashbin, meta as trashbinMeta } from '../../../../src/runtime/procedural/assets/trashbin.asset';
@@ -274,6 +285,18 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
       expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
       for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
     }
+  });
+
+  it('timber-planed 工厂直出（T028.1）：挂 onBeforeCompile + USE_UV + facility:timber-planed 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 廊架木面两卡代表值（default 红棕 #8a5a3a / carbonized 碳化棕 #5e3a28
+    // ——实配在 asset_pergola build 行；木油缎面 roughness 0.55（首轮实测校准））
+    const timber = createFacilityPlanedTimberMaterial({ color: 0x8a5a3a, metalness: 0, roughness: 0.55 });
+    crafted.push(timber);
+    expect(isInjected(timber)).toBe(true);
+    expect(timber.defines?.USE_UV).toBe('');
+    expect(timber.customProgramCacheKey()).toBe('facility:timber-planed');
+    expect(timber).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+    for (const slot of TEXTURE_SLOTS) expect(timber[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
   });
 });
 
@@ -487,6 +510,51 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     );
     expect(existingKeys.size).toBe(9);
     for (const key of [
+      'facility:rockery-grain',
+      'facility:rockery-moss',
+      'facility:stepping-grain',
+      'facility:stepping-moss',
+      'facility:deadwood-bark-decayed',
+      'facility:pebble-smooth',
+      'facility:pebble-moss',
+      'facility:rock-grain',
+      'facility:rock-moss',
+      'facility:rubber-mold',
+      'facility:stump-bark',
+      'facility:stump-bark-decayed',
+      'facility:stump-face',
+    ]) {
+      expect(existingKeys.has(key)).toBe(false);
+    }
+  });
+
+  it('timber-planed（T028.1）：与既有配方键互异（含 wood-slats——直复用否决的键级证据）；跨底色共享键（廊架木面 default 红棕/carbonized 碳化棕两卡）；pergola build 接线 0 组新键 / 1 组 metal-brush-pole 直复用', () => {
+    // 消费语义：廊架木面两卡（红棕/碳化棕）同配方不同底色（rock-grain 跨卡同则）——
+    // 但本资产不走 wood-slats：盒式六面帧上木纹读向随构件轴向混向（柱 v 轴/梁凳
+    // u 轴/格栅双轴互斥）⇒ 物体法线面族分闸新键（027.5/027.6 帧域检验链第四次）
+    const red = createFacilityPlanedTimberMaterial({ color: 0x8a5a3a, metalness: 0, roughness: 0.55 });
+    const carbonized = createFacilityPlanedTimberMaterial({ color: 0x5e3a28, metalness: 0, roughness: 0.55 });
+    crafted.push(red, carbonized);
+    expect(red.customProgramCacheKey()).toBe('facility:timber-planed');
+    expect(carbonized.customProgramCacheKey()).toBe(red.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    expect(red.customProgramCacheKey()).not.toBe('facility:wood-slats'); // wood-slats 直复用否决（盒式六面帧轴向混向——分基面新键）
+    // pergola build 接线（资产侧键级证据）：0 木面组 = timber-planed 新键（跨卡同键）/
+    // 1 金属组 = metal-brush-pole 直复用（与 streetlamp 杆件共享 program）；木变栓不变
+    const defaultSource = buildTracked(buildPergola);
+    const [defaultWood, defaultSteel] = materialsOf(defaultSource);
+    const carbonizedSource = buildTracked(() => buildPergola({ preset: 'carbonized' }));
+    const [carbonizedWood, carbonizedSteel] = materialsOf(carbonizedSource);
+    expect(defaultWood!.customProgramCacheKey()).toBe('facility:timber-planed');
+    expect(carbonizedWood!.customProgramCacheKey()).toBe('facility:timber-planed'); // 跨卡共享 program
+    expect(defaultSteel!.customProgramCacheKey()).toBe('facility:metal-brush-pole'); // 金属面谱系直复用
+    expect(carbonizedSteel!.customProgramCacheKey()).toBe(defaultSteel!.customProgramCacheKey()); // 栓不变
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），新键与全部自然域键均不在其中
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const key of [
+      'facility:timber-planed',
       'facility:rockery-grain',
       'facility:rockery-moss',
       'facility:stepping-grain',
@@ -798,6 +866,52 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(mossAssembled.fragmentShader).toContain('facRkMottle'); // 叠山块面公共段内嵌（苔面同享基面质感——单源无复制）
     expect(mossAssembled.fragmentShader).not.toContain('facRockStreak');
     expect(mossAssembled.fragmentShader).toContain('float facVnoise');
+  });
+
+  it('防腐木刨面配方（T028.1）：组装后含物体法线面族分闸（盒式六面帧轴向混向的帧域修复证据）+ 生长带/沿轴纤维/逐面底色变量；跨底色注入源逐字一致；顶点含 vFacNormal（非旋压域首例消费）；不含 wood-slats 配方变量', () => {
+    const red = createFacilityPlanedTimberMaterial({ color: 0x8a5a3a, metalness: 0, roughness: 0.55 });
+    const carbonized = createFacilityPlanedTimberMaterial({ color: 0x5e3a28, metalness: 0, roughness: 0.55 });
+    crafted.push(red, carbonized);
+    const assembled = assemble(red);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:timber-planed');
+    expect(assembled.fragmentShader).toContain('abs(vFacNormal.y)'); // 面族分闸方向证据（±Y 面 u 纹 / 侧面 v 纹——柱竖纹/坐面长轴纹成立位）
+    expect(assembled.fragmentShader).toContain('facTimberArc'); // fbm 扭曲生长带（平坦锯纹弧带读向）
+    expect(assembled.fragmentShader).toContain('facTimberFiber'); // 沿构件轴向纤维细条
+    expect(assembled.fragmentShader).toContain('facTimberTone'); // 逐面底色微变（平锯/四锯面差近似）
+    expect(assembled.fragmentShader).not.toContain('facWood'); // wood-slats 直复用否决的源级证据（独立主体，零共享段）
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = Box 每面 0–1（Step 1 冻结帧）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(carbonized).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(carbonized).vertexShader).toBe(assembled.vertexShader);
+    // 物体法线面族分闸 = objectNormal 通路消费（金属旋压盖件 lathe 先例后第二个消费者）
+    expect(assembled.vertexShader).toContain('varying vec3 vFacNormal;');
+    expect(assembled.vertexShader).toContain('vFacNormal = objectNormal;');
+    expect(assembled.fragmentShader).toContain('vFacNormal');
+  });
+
+  it('防腐木刨面配方（T028.1）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const timber = createFacilityPlanedTimberMaterial({ color: 0x8a5a3a, metalness: 0, roughness: 0.55 });
+    crafted.push(timber);
+    const assembled = assemble(timber);
+    const expanded = expandIncludes(assembled.fragmentShader);
+    expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+    expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+    expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径（vFacNormal 注入配平）
+    expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+    // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+    expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+    expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+    expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+    expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
   });
 
   it('树桩三配方（T027.2）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {

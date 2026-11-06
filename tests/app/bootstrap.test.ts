@@ -398,8 +398,9 @@ describe('程序化资产收割接线（T002.1，D7/D17）', () => {
 describe('registerAssets', () => {
   it('幂等：重复 id 跳过，返回新增数量', () => {
     const facade = createEditor(null, { assets: [treeAsset] });
-    // 假 GLB id 须避开真实资产 id 命名空间（manifest 的 asset_bench 与程序化的 asset_parkbench 等）
-    const other: ModelAsset = { ...treeAsset, id: 'asset_pergola', name: '凉亭', category: 'public-facility' };
+    // 假 GLB id 须避开真实资产 id 命名空间（manifest 的 asset_bench 与程序化的 asset_parkbench 等；
+    // 2026-11-06 T028.1 真实 asset_pergola 落地后原假 id 撞名第三次重演——改用 testmock 前缀永久避开）
+    const other: ModelAsset = { ...treeAsset, id: 'asset_testmock_pavilion', name: '凉亭', category: 'public-facility' };
     expect(registerAssets(facade, [treeAsset, other])).toBe(1);
     // createEditor 内 manifest→procedural 收割先行（glob 按文件名序：asset_* 前缀 < 设施裸名 h/p/s/t；
     // T022 删 v1 四低模植物 flower/oak/pine/shrub——seedstack 后直接 tree_3a；T008.2 起各树按字典序
@@ -453,6 +454,7 @@ describe('registerAssets', () => {
       'asset_people_standing', // T026.2 行人/工作人员（**人物域首成员——people family 首例·character 大类程序化首消费者**：便装站立〔男 P50 1.678 锚〕+ 便装六卡 default 深藏青）
       'asset_people_walking', // T026.2 便装行走瞬间帧（女 P50 1.570 锚 + 走姿静止帧可信度判据测试锁）
       'asset_people_worker', // T026.2 工作人员（制服四卡 default 荧光黄绿 GB 20653 + 反光条）
+      'asset_pergola', // T028.1 廊架（**建筑件域首例——architecture 大类首消费者 + structure family 首例**：ArchitectureShapeProfile 契约草案 23 字段 + 构件组合结构语言首证 + 与 T025 域界三线定档 + 木色卡双卡）——字典序插入 asset_people_worker < asset_pergola < asset_planter（peo < per < pla）
       'asset_planter',
       'asset_road_barrier',
       'asset_rockery', // T027.6 假山叠石（自然小物第六例——组景构筑轴·natural-prop family 第六消费者〔零契约层零扩〕：**多石复合结构语言域内首例**〔真几何分块叠压错缝 3–4 层 + 缝宽 1–6cm + 靠压真贯〕+ **第六种 minY 语义「整体拉底」**〔连续埋置基底——六例唯一多石共享〕+ 双新键 rockery-grain/rockery-moss〔rock-grain 直复用否决〔u 缝场语义帧等缝距轮廓环——帧域第三次检验〕+ **苔覆位第五数据点石缝富集带**〕+ 黄石单谱位〔湖石孔洞通透维持 027.1 太湖石条件位〕+ 手放置主景件零 yaw 契约）——字典序插入 asset_road_barrier < asset_rockery < asset_sedan（roa < roc < sed）
@@ -509,7 +511,7 @@ describe('registerAssets', () => {
       'asset_signpost',
       'asset_streetlamp',
       'asset_trashbin',
-      'asset_pergola',
+      'asset_testmock_pavilion',
     ]);
     facade.dispose();
   });

@@ -73,6 +73,7 @@ const EXPECTED_TAXONOMY: Record<string, { category: AssetTaxonomyCategory; famil
   asset_stepping_stone: { category: 'nature', family: 'natural-prop' }, // T027.5 自然小物第五例——汀步石（natural-prop family 第五消费者〔零契约层零扩〕：**园路铺装功能轴**——功能踏面 vs 置石观赏面 vs 野石随机散布三轴域界〔族门横向预埋——体量带与点石带重叠但第一尺寸轴不同：汀步以进深〔行走方向〕/置石以高〕；人机工程锚全 Verified〔中心距 45–70 常用 55–65 五源聚簇 + 净缝 10–30 + 踏面进深 30–50 + 厚 5–8 + 厚:进深 1:5–1:8〕；size:6 槽谱〔形态谱双形制：自然劈裂·水汀步大石/自然劈裂·土面步石/自然劈裂·长板大块端/规则方板/规则长条板/规则圆墩 Φ500——形制护栏 毛边↔切边参数域钳制互不相交〕+ **第五种 minY 语义「功能踏面」**〔maxY=踏面出露高〔水 6–10/土 2–6〕+ minY=−(厚−出露) 座置埋入——五接触候选唯一水平度强条；MIN_Y_RATIO_OVERRIDES 逐资产例外首例〕+ **027.1「共骨架」预判复核否决记档**〔非契约层成立 ∥ 共享几何工具函数不成立——汀步 2D 轮廓挤出+fan 径向场 vs 景观石 3D 径向噪声团块，真共享层=rock-grain 材质语言已在 facilityMaterials〕+ 三卡〔default/ochre stepping-grain 新键〔rock-grain 直复用否决——极坐标顶面帧放射纹读向矛盾〕∥ moss stepping-moss 新键〔**苔覆位第四数据点踩踏排除带**——踏面中央排除+边缘富集+侧面水线带〕〕+ 散布消费最强候选〔成链步距节奏 T003 联动记档〕）
   asset_rockery: { category: 'nature', family: 'natural-prop' }, // T027.6 自然小物第六例——假山叠石（natural-prop family 第六消费者〔零契约层零扩〕：**组景构筑轴——多石复合结构语言域内首例**〔官方定义级域界：假山=构筑物 vs 置石=造景手法〔浙江规程术语 2.0.18/2.0.19〕——结构/体量/语义三轴族门预埋；027.1 石组裁定分立复核：石组=散置成组成立 ∥ 假山=叠合为一座不可拆〕；真几何分块叠合 size:6〔峰型构图 独峰/主宾三峰/群峰环抱 × 体量档 庭院 2–5m 主消费带+小品端 × 收顶 峰/峦/平 × 起脚 点/连/块面——**分层叠压 3–4 层 + 错缝不贯通 zig-zag + 缝宽 1–6cm 横竖斜三向 + 靠压真贯叠压 [0.16,0.28] + 悬挑受限 + 块数谱 5–11「宜整不宜碎」+ 块度级配拉底最大**〕+ **第六种 minY 语义「整体拉底」**〔连续埋置基底 H 分数 [0.053,0.087] ≈ 0.2–0.3m 带比例化 + 拉底露出比 [0.38,0.52]「大部分埋下小部分露出」——六例唯一**多石共享连续埋置基底**；maxY=主峰收顶石「合凑收压」〕+ 主宾构图强条〔主/次 ≥1.47 + 次峰高比 [0.52,0.68] + 主峰心距 [0.30,0.48]R 忌居中〕+ 黄石单谱位〔主代理裁定：湖石孔洞通透身份级维持 027.1 太湖石条件位〕+ 三卡〔default 土黄/weathered 灰褐 rockery-grain 新键〔**rock-grain 直复用否决**——u=缝场语义帧上 vnoise(u×34,v×2.4) 读作等缝距轮廓环，帧域第三次检验：柱面帧成立→极坐标帧失真→语义距离场帧失真〕∥ moss rockery-moss 新键〔**苔覆位第五数据点石缝富集带**——主导因子第五异「结构缝隙」〕〕+ 手放置主景件〔rotationJitter 0 零 yaw 契约〕）
   asset_seedstack: { category: 'dev' }, // DEV 管线验证资产：无族可归，不填 family / proceduralProfile
+  asset_pergola: { category: 'architecture', family: 'structure' }, // T028.1 建筑件域首例——廊架（**architecture 大类首消费者 + structure family 首例值**〔园林构筑物聚簇——廊架/亭/连廊等 T028 成员；family 取域实质语义「构筑物」非大类名重复，vehicle/people 同型〕：**构件组合结构语言首证**——柱/梁/±檩层/格栅参数化阵列 + 净高/柱距/架深/格栅间距四域关系约束〔ArchitectureShapeProfile 契约草案 23 字段全【家族共性候选】——D37 六步第 3 步，岗亭/亭/连廊为转正候选〕；与 T025 facility 域界三线定档〔体量档人可通行净高 2.5 ≥ 2.2 + 多构件组合关系约束 vs 单体段式 + 家族契约层——判据回写记档 facility-device-candidates.md〕；人机工程尺度锚消费〔通行净高 2.2 下限/2.3–2.8 常用带——天津导则 A.5.3 官方锚 + 人可通行横照验证位〕；Spec @1.0 终审 PASS）
 };
 
 /** family → 唯一合法大类（配对约束表；Record 完整性 = 新增 family 值必须同步本表，编译期强制） */
@@ -85,6 +86,7 @@ const FAMILY_MAJOR: Record<AssetTaxonomyFamily, AssetTaxonomyCategory> = {
   bicycle: 'vehicle', // T026.4 自行车首消费者（非机动车聚簇——family 层首例配对，沿 automobile 同型；大类 vehicle 已有值）
   people: 'character', // T026.2 行人/工作人员首消费者（人物族——人物域首例；大类 character 已有值〔GLB manifest 目录证据〕，family 层首例配对，沿 automobile 同型）
   'natural-prop': 'nature', // T027.1 景观石首消费者（自然小物域首例——nature 大类首个真实消费者；最小配对行 = 编译期强制同步，EXPECTED_TAXONOMY 登表行归 Step 3 接线）
+  structure: 'architecture', // T028.1 廊架首消费者（建筑件域首例——architecture 大类本轮 T028.1 新增、structure family 首例值；最小配对行 = 编译期强制同步，EXPECTED_TAXONOMY 登表行归 Step 3 接线，沿 natural-prop 先例）
   'public-facility': 'facility',
   'road-facility': 'facility',
   'fire-safety': 'facility',

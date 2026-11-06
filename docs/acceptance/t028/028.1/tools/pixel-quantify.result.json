@@ -1,0 +1,139 @@
+{
+  "colorCards": {
+    "leftMean": {
+      "n": 12908,
+      "r": 120,
+      "g": 97,
+      "b": 81
+    },
+    "rightMean": {
+      "n": 1276,
+      "r": 151,
+      "g": 118,
+      "b": 75
+    },
+    "delta": {
+      "dR": -31,
+      "dG": -21,
+      "dB": 6
+    },
+    "deltaMag": 38,
+    "verdict": "INCONCLUSIVE"
+  },
+  "slatBand": {
+    "scanRow": 187,
+    "transitions": 98,
+    "darkRunCount": 16,
+    "lightRunCount": 6,
+    "darkRunWidths": [
+      308,
+      31,
+      5,
+      4,
+      4,
+      5,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      5,
+      4
+    ],
+    "lightRunWidths": [
+      1292,
+      2,
+      7,
+      2,
+      3,
+      6
+    ],
+    "meanDarkW": 24.2,
+    "meanLightW": 218.7,
+    "openRatio": 0.772,
+    "gapToSlatRatio": 9.04
+  },
+  "passageRatio": {
+    "personClusterPx": 38901,
+    "xMed": 1463,
+    "yTop": 107,
+    "yBot": 1000,
+    "hPerson": 893,
+    "yBeamMed": null,
+    "hClear": 1000,
+    "pixelRatio": 0.893,
+    "expectedRatio": 0.672,
+    "deviationPct": 32.9,
+    "note": "透视/深度差容差 ±15% 内判读通过"
+  },
+  "boltBlobs": {
+    "scanRegion": [
+      300,
+      100,
+      1620,
+      980
+    ],
+    "blobCount": 14,
+    "blobs": [
+      {
+        "cx": 505,
+        "cy": 111,
+        "w": 6,
+        "h": 10,
+        "area": 36
+      },
+      {
+        "cx": 373,
+        "cy": 112,
+        "w": 10,
+        "h": 8,
+        "area": 40
+      },
+      {
+        "cx": 409,
+        "cy": 112,
+        "w": 10,
+        "h": 8,
+        "area": 48
+      },
+      {
+        "cx": 449,
+        "cy": 112,
+        "w": 10,
+        "h": 8,
+        "area": 36
+      },
+      {
+        "cx": 473,
+        "cy": 112,
+        "w": 6,
+        "h": 8,
+        "area": 36
+      },
+      {
+        "cx": 543,
+        "cy": 112,
+        "w": 6,
+        "h": 8,
+        "area": 28
+      },
+      {
+        "cx": 923,
+        "cy": 282,
+        "w": 6,
+        "h": 8,
+        "area": 24
+      },
+      {
+        "cx": 1255,
+        "cy": 351,
+        "w": 10,
+        "h": 6,
+        "area": 28
+      }
+    ]
+  }
+}

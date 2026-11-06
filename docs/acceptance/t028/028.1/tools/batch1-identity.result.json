@@ -1,0 +1,149 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "shots": [
+    {
+      "label": "baseline",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "baseline.png"
+    },
+    {
+      "label": "identity-mid",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-az35-mid.png"
+    },
+    {
+      "label": "identity-backlit",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-az245-backlit.png"
+    },
+    {
+      "label": "identity-shadow",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-az215-shadow.png"
+    },
+    {
+      "label": "identity-side",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-az110-side.png"
+    },
+    {
+      "label": "identity-slats-top",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-slats-zenith.png"
+    },
+    {
+      "label": "identity-near",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "identity-near-az55.png"
+    },
+    {
+      "label": "card-default",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "card-default.png"
+    },
+    {
+      "label": "card-carbonized",
+      "placed": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "prog": 8,
+      "geo": 15,
+      "file": "card-carbonized.png"
+    },
+    {
+      "label": "cards-pair",
+      "placed": true,
+      "dc": 11,
+      "tri": 3038,
+      "obj": 2,
+      "prog": 8,
+      "geo": 15,
+      "file": "cards-pair-az90.png"
+    }
+  ],
+  "emptyBaseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "contract": {
+    "single": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 8,
+      "objects": 1
+    },
+    "triDelta": 0,
+    "triDeltaOverDeclared": 0,
+    "six": {
+      "drawCalls": 7,
+      "triangles": 1526,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 8,
+      "objects": 6
+    },
+    "afterClear": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 8,
+      "objects": 0
+    }
+  },
+  "turntableConsole": []
+}

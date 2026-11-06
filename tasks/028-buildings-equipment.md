@@ -1,6 +1,6 @@
 # T028 建筑/设备生产任务集合（园区建筑件 + 大型设备）
 
-> 状态：**pending（2026-10-01 立项——用户指令批量立项批之一；首成员未立）** ｜ 前置：T025 冻结中（设施小件域，用户分支进行——**域界见待裁决位 1**）/ 设备库 = `docs/research/facility-device-candidates.md` §2 三线分层 ｜ Workflow：**待裁决（归首成员裁定）**——建筑件体量/结构面大概率超出 simple-asset 轻量口径（道闸「中等·独立子任务」先例为中间档参照）；真实消费者触发再定剖面 ｜ 裁定真相源：D26 / D30+D43 / D33。
+> 状态：**in-progress（2026-10-01 立项；首成员 028.1 廊架 done 2026-11-06——域界定档三线已定 + Workflow 已裁定；余成员规划中，各自动工会话立任务书 D16）** ｜ 前置：T025 冻结中（设施小件域，用户分支进行——域界定档已由 028.1 首例裁定并回写 `docs/research/facility-device-candidates.md` §4）/ 设备库 = `docs/research/facility-device-candidates.md` §2 三线分层 ｜ Workflow：**architecture（028.1 首例裁定 2026-11-06——simple-asset 分裂反查双命中：家族契约层需求 + 构件阵列降档位；新剖面由首例消费者触发创建 D43，剖面文件 `.zcode/skills/asset-production/workflows/architecture.md` 不入 git）** ｜ 裁定真相源：D26 / D30+D43 / D33。
 
 ## Goal
 
@@ -19,7 +19,7 @@
 
 | # | 成员 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
-| 1 | 廊架（双柱单臂标准形制） | 028.1 | `asset_pergola`（命名随 Workflow 裁定回填） | `docs/research/pergola-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——建筑件首例：与 T025 域界定档 + 构件组合结构语言首证）** → [028.1-pergola.md](028.1-pergola.md) |
+| 1 | 廊架（双柱单臂标准形制） | 028.1 | `asset_pergola.asset.ts` | `docs/research/pergola-reference.md` **@1.0** | **done（2026-11-06 全链——建筑件域首例：architecture 大类〔值域 8→9〕+ structure family 双首例值 + 构件组合结构语言首证〔ArchitectureShapeProfile 草案 23 字段 + 净高/柱距/架深/格栅间距四域关系约束〕+ 与 T025 域界定档三线定档回写 + timber-planed 新键〔盒式六面帧帧域检验第四案例——物体法线面族分闸〕+ 木色卡双卡〔木变栓不变〕；验收 PASS〔新 Family 首例完整档，观察位 4 条记档〕+ 三门槛 477 文件 9012 全绿）** → [028.1-pergola.md](028.1-pergola.md) |
 | 2 | 岗亭 | 028.2 | — | — | 规划（有人值守语义——内部可视性低配；构件契约第二消费者候选） |
 | 3 | 配电柜（户外景观型） | 028.3 | — | — | 规划（设备大件——金属语言；与 T025 批 C 设备小件域界对照成员） |
 | 4 | 亭（四角/攒尖经典形制） | 028.4 | — | — | 规划（原留池提升·用户扩充 2026-10-01——园林建筑标志形制·屋顶语言首证） |

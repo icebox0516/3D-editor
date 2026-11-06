@@ -1,0 +1,79 @@
+{
+  "colorCardsV2": {
+    "windowDefault": {
+      "n": 64347,
+      "r": 121,
+      "g": 96,
+      "b": 81
+    },
+    "windowCarbonized": {
+      "n": 984,
+      "r": 99,
+      "g": 80,
+      "b": 73
+    },
+    "dR": 22,
+    "dG": 16,
+    "dB": 8,
+    "deltaMag": 28,
+    "verdict": "default-lighter(carbonized-darker) PASS"
+  },
+  "slatBandV2": {
+    "scanRow": 460,
+    "darkCount": 11,
+    "lightCount": 10,
+    "darkWidths": [
+      13,
+      12,
+      18,
+      16,
+      16,
+      52,
+      16,
+      16,
+      14,
+      18,
+      10
+    ],
+    "lightWidths": [
+      30,
+      7,
+      34,
+      35,
+      3,
+      31,
+      14,
+      6,
+      8,
+      11
+    ],
+    "meanDark": 18.3,
+    "meanLight": 17.9,
+    "openRatio": 0.471,
+    "gapToSlat": 0.98,
+    "note": "几何预期 gap:slat = 0.30:0.05 = 6:1（屏幕比受 el55 透视与条向缩短影响，数量级主导）"
+  },
+  "passageV2": {
+    "n": 11088,
+    "xMed": 1409,
+    "yTop": 848,
+    "yBot": 984,
+    "hPerson": 136,
+    "yBeam": null,
+    "pixelRatio": null,
+    "expected": 0.672,
+    "deviationPct": null
+  },
+  "boltCrops": [
+    {
+      "file": "probe-bolt-crop-a.png",
+      "w": 360,
+      "h": 270
+    },
+    {
+      "file": "probe-bolt-crop-b.png",
+      "w": 360,
+      "h": 270
+    }
+  ]
+}
