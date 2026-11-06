@@ -1,0 +1,21 @@
+{
+  "shots": [
+    {
+      "label": "az90-police",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "file": "identity-az90-long-police.png"
+    },
+    {
+      "label": "az90-inside-person",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-inside-az90-rig2.png"
+    }
+  ],
+  "console": []
+}

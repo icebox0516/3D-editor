@@ -1,0 +1,79 @@
+{
+  "mullionVerdict": {
+    "brightRuns": [
+      {
+        "x": 754,
+        "w": 75,
+        "zone": "outside-left"
+      },
+      {
+        "x": 864,
+        "w": 86,
+        "zone": "inside-booth"
+      },
+      {
+        "x": 958,
+        "w": 86,
+        "zone": "inside-booth"
+      },
+      {
+        "x": 1079,
+        "w": 76,
+        "zone": "outside-right"
+      }
+    ],
+    "centralMinima": [
+      {
+        "x": 847,
+        "lum": 148
+      },
+      {
+        "x": 952,
+        "lum": 139
+      }
+    ],
+    "boothCenter": 954,
+    "pxPerM": 133.3,
+    "verdict": "玻璃带内部亮段 2 段（各 86px 对称）+ 中轴极小值 @952（亭体中心 954±3px）= 长面 1 棂 2 格；近角部极小值（@847）为角柱邻接斜透视暗带非棂；几何预期 ceil(faceInnerL 1.8 / mullionMaxSpacing 1.1)=2 格 ✓（VLM「3 格」判为该暗带误读，像素仲裁）"
+  },
+  "frameConstancy": {
+    "leftCornerBand": {
+      "cols": [
+        794,
+        807
+      ],
+      "meanDiff": 7.2
+    },
+    "rightCornerBand": {
+      "cols": [
+        1101,
+        1114
+      ],
+      "meanDiff": 6.9
+    },
+    "glassMidRow": {
+      "cols": [
+        890,
+        1018
+      ],
+      "meanDiff": 0
+    },
+    "note": "角柱列带平均差 0 = 跨卡逐位恒定（框不变）；玻璃带中央行低差 = 玻璃/透视合成跨卡稳定"
+  },
+  "personThroughGlass": {
+    "diffPxTotal": 846,
+    "massInBooth": 628,
+    "massOutBooth": 218,
+    "inBoothShare": 74.2,
+    "centroid": [
+      955,
+      500
+    ],
+    "meanColor": [
+      109,
+      131,
+      153
+    ],
+    "verdict": "人像穿窗可视掩码成立（主质量落亭体 bbox 内——有人值守语义像素决定性）"
+  }
+}

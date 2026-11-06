@@ -1,0 +1,94 @@
+{
+  "panelDiffAz90": {
+    "bbox": [
+      794,
+      260,
+      1114,
+      592
+    ],
+    "changedPx": 13449,
+    "changedPct": 4.85,
+    "bandRows": {
+      "headerBottom": 350,
+      "skirtTop": 484,
+      "glassMid": 417
+    },
+    "skirtMean": {
+      "default": [
+        168,
+        194,
+        220
+      ],
+      "police": [
+        91,
+        117,
+        156
+      ]
+    },
+    "headerMean": {
+      "default": [
+        168,
+        196,
+        222
+      ],
+      "police": [
+        188,
+        217,
+        240
+      ]
+    },
+    "skirtBlueDirection": {
+      "dR": -77,
+      "dG": -77,
+      "dB": -64,
+      "note": "police 裙板应显著偏蓝：dB−dR > 0 且 dR 大负值（银白→警察蓝）"
+    },
+    "headerDirection": {
+      "dR": 20,
+      "dG": 21,
+      "dB": 18,
+      "note": "police 上楣白 #e8eaec vs default 银白 #c9ced4：应近中性微升（白更亮）"
+    },
+    "glassRowMinima": {
+      "count": 1,
+      "items": [
+        {
+          "x": 845,
+          "l": 149
+        }
+      ],
+      "note": "几何预期 3 = 两侧角柱 2 + 中央棂 1（长面 1 棂 2 格）"
+    },
+    "glassLightRuns": [
+      829,
+      87,
+      87,
+      35
+    ],
+    "cornerColDiffMean": {
+      "left": 0,
+      "right": 0,
+      "note": "角柱列带跨卡平均差 ≈ 0 = 框不变（板变框玻不变）"
+    }
+  },
+  "personThroughGlass": {
+    "diffPx": 846,
+    "bbox": [
+      678,
+      302,
+      1512,
+      776
+    ],
+    "centroid": [
+      955,
+      500
+    ],
+    "meanColor": [
+      109,
+      131,
+      153
+    ],
+    "note": "差分像素 = 人像经半透玻璃可见的投影；人像簇落在亭体中部（az90 rig bbox 约 x746–1190〔v3 A 节〕）",
+    "verdict": "人像穿窗可视掩码成立（有人值守语义像素决定性）"
+  }
+}

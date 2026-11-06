@@ -40,11 +40,38 @@
  *      前缀强约束，草案期不占家族名）；接口名 = ArchitectureShapeProfile
  *      （域语义名，简报沿 vehicle/people 域先例口径）。转正时（D37 六步第
  *      6 步）随家族裁定定稿命名与文件归属，改名 = 纯机械迁移。
+ *
+ * ── 第二消费者对账记档（T028.2 岗亭，2026-11-06——D37 六步第 6 步消费证据面；
+ *      转正/撤标裁定与文件名归并结论归主代理收口，任务书待裁决位 1）──
+ * 岗亭（asset_guard_booth）按**组**消费本契约（消费点 = ../assets/
+ *      asset_guard_booth.asset.ts 的 GUARD_BOOTH_PROFILE 常量与 build 构件
+ *      生成，grep 可证）：
+ *   - **消费 ArchitectureFrameProfile 全四字段**：bays=1（单跨箱体——角柱间
+ *     单开间，柱列延展位退化）/ columnSpacing=亭体长边跨距 / frameDepth=亭体
+ *     进深 / clearHeight=值守内空净高。**clearHeight 语义位移记档**：廊架
+ *     「通行净高 = 最低头顶结构构件底」→ 岗亭「内空净高 = 吊顶底」——同为
+ *     人体工程学净空承重位（站姿 ≥2.1 不碰头），谱位差异候选期记档不预建断言；
+ *   - **消费 ArchitectureColumnProfile 双字段**：四角柱 100×100 方管主档
+ *     （截面两向全消费）；
+ *   - **廊架特有四组（Purlin/Louver/Bench/Fastener）岗亭不消费**（满焊骨架
+ *     无螺栓节点、无格栅层、无檩层、无坐凳）——撤标 or 维持候选归转正裁定
+ *     （亭/连廊第三消费者待证）；
+ *   - **新增围护四组 13 字段**（Enclosure/Glazing/Door/Roofline——全【家族
+ *     共性候选】，见下文各接口；围护面板/窗棂/门位/檐顶出挑为岗亭/门禁房/
+ *     有顶连廊等围护型建筑件的共享结构语言位）。
+ * 草案期形态记档：本文件 = 建筑件构件参数**组库**（十一组）；合并接口
+ *      ArchitectureShapeProfile 保持 = 首例（廊架）消费形（七组），**不随第
+ *      二消费者扩并**——岗亭消费面 = 组交集类型（Frame & Column & 围护四组，
+ *      见 GUARD_BOOTH_PROFILE 声明处），首例资产零改动（028.1 已收口资产不
+ *      回填未消费字段——无投机字段纪律的结构性保证）；合并形定稿（全组必填
+ *      or 组库制）归转正裁定。
  */
 
 /**
  * 框架布局（消费点 = 资产 build 柱列/梁位摆布与通道空间生成——开间延展、
  * 双排柱列、通行净空是建筑件体量身份面；四字段中三个为构件间关系约束位）。
+ * 第二消费者记注（T028.2 岗亭）：四字段全消费（单跨箱体 bays=1 + 长边跨距/
+ * 进深 + 值守内空净高——clearHeight 语义位移见文件头对账）。
  */
 export interface ArchitectureFrameProfile {
   /** 开间数（柱列延展段数；每排柱数 = bays + 1）——柱列节奏（多开间韵律）为
@@ -68,6 +95,8 @@ export interface ArchitectureFrameProfile {
 /**
  * 立柱（消费点 = 资产 build 柱阵列生成——柱脚贴地 minY=0 就位语义由生成器
  * 保证，不入参数位；方柱主流，圆柱/仿古为大尺度变体读向）。
+ * 第二消费者记注（T028.2 岗亭）：双字段全消费（四角柱钢框架——方管/槽钢
+ * 截面档由资产 config 按 Spec 定档）。
  */
 export interface ArchitectureColumnProfile {
   /** 柱截面宽（米，垂直行走方向水平尺寸）。【家族共性候选】（连续） */
@@ -155,8 +184,88 @@ export interface ArchitectureFastenerProfile {
 }
 
 /**
+ * 围护箱体分段（T028.2 岗亭新增——第二消费者真实消费触发创建，全【家族共性
+ * 候选】；消费点 = 资产 build 箱体四段立面生成〔底架/墙裙/窗带/上楣〕）。
+ * 围护型建筑件（岗亭/门禁房/有顶连廊端屋等）的箱体立面分段语言位——「下实
+ * 上玻」双段立面 + 底架接地 + 上楣封头为全围护箱体的身份面；开敞型构件组合
+ * （廊架/亭）无此组。
+ */
+export interface ArchitectureEnclosureProfile {
+  /** 底架高（米，接地构造层——钢龙骨底架 + 地板构造；底面贴地 minY=0 就位
+   *  语义由生成器保证，本字段定其高度）。【家族共性候选】（连续） */
+  baseHeight: number;
+  /** 墙裙高（米，围护下段实面高 = 窗台离内坪高）——**构件间关系约束位**：
+   *  值守视域带下沿承重（站/坐姿眼高带与窗洞对位——人体工程锚，错尺度即
+   *  失真；带值由资产 config 按 Spec 定档）。【家族共性候选】（连续——关系
+   *  约束位） */
+  sillHeight: number;
+  /** 通长窗带高（米，窗台至窗顶/门顶段）——**构件间关系约束位**（窗顶与门顶
+   *  齐平语义的窗侧份额；玻璃面占立面比身份读向）。【家族共性候选】（连续
+   *  ——关系约束位） */
+  bandHeight: number;
+  /** 围护面可视厚度（米，墙裙/上楣围护板的几何面厚——可视定档非物理板厚，
+   *  物理板厚为做法域数值留资产 config/Spec）。【家族共性候选】（连续） */
+  panelThickness: number;
+}
+
+/**
+ * 窗棂分格（T028.2 岗亭新增——全【家族共性候选】；消费点 = 资产 build 窗带
+ * 分格棂件与玻璃面生成）。围护开洞的分格做法位——棂件截面/最大分格宽/玻璃
+ * 可视厚度；分格数 = ceil(带宽 / mullionMaxSpacing) 派生（确定性直构无 rng）。
+ */
+export interface ArchitectureGlazingProfile {
+  /** 窗棂截面宽（米）。【家族共性候选】（连续） */
+  mullionWidth: number;
+  /** 窗棂最大分格宽（米，单格玻璃单元宽上限——带宽超此值即均分加棂）——
+   *  **构件间关系约束位**（窗单元宽锚由资产 config 按 Spec 定档）。
+   *  【家族共性候选】（连续——关系约束位） */
+  mullionMaxSpacing: number;
+  /** 玻璃面可视厚度（米）。【家族共性候选】（连续） */
+  glassThickness: number;
+}
+
+/**
+ * 门位（T028.2 岗亭新增——全【家族共性候选】；消费点 = 资产 build 门洞/
+ * 门扇生成；门在立面上的方位〔端侧/正面〕为资产级定档不入契约位）。人可入
+ * 语义 = 建筑件「人可入值守/通行」体量判据的构件承载面（门高人机工程承重）。
+ */
+export interface ArchitectureDoorProfile {
+  /** 门开关（true = 立面开门——开关位本身即消费点，沿檩层先例）。
+   *  【家族共性候选】（开关位） */
+  hasDoor: boolean;
+  /** 门宽（米）。【家族共性候选】（连续） */
+  doorWidth: number;
+  /** 门高（米，离内坪——**构件间关系约束位**：窗顶与门顶齐平语义的门侧份额
+   *  〔sillHeight + bandHeight = doorHeight 为跨组一致性约束，构建期/测试双
+   *  守护〕）。【家族共性候选】（连续——关系约束位） */
+  doorHeight: number;
+}
+
+/**
+ * 檐顶线（T028.2 岗亭新增——全【家族共性候选】；消费点 = 资产 build 檐顶
+ * 盖板生成；顶形谱〔平顶/缓单坡/四坡/弧顶〕为变体轴读向不入契约位，本组只
+ * 承载平顶基线的出挑/段高参数位）。
+ */
+export interface ArchitectureRooflineProfile {
+  /** 檐口四周出挑（米，檐顶盖板越箱体外皮外伸量）——**构件间关系约束位**
+   *  （出挑带由资产 config 按 Spec 定档）。【家族共性候选】（连续——关系
+   *  约束位） */
+  eaveOverhang: number;
+  /** 顶部构造/设备空间段高（米，内空顶至墙结构顶——吊顶构造 + 设备预留
+   *  合并段；高度链 = baseHeight + clearHeight + 本字段 + capHeight = 总高）。
+   *  【家族共性候选】（连续） */
+  roofSpaceHeight: number;
+  /** 檐顶组合高（米，墙结构顶至檐顶盖板顶——檐口板 + 压顶线脚合并段）。
+   *  【家族共性候选】（连续） */
+  capHeight: number;
+}
+
+/**
  * 建筑件家族 shapeProfile：七组扁平 extends 合并（字段访问路径扁平——
  * profile.clearHeight / profile.slatSpacing 直读；vehicle/people 契约同构）。
+ * 草案期 = **首例（廊架）消费形**——不随第二消费者扩并（岗亭按组交集消费：
+ * Frame & Column & 围护四组，见文件头第二消费者对账；合并形定稿归转正裁定
+ * ——全组必填 or 组库制，D37 六步第 6 步）。
  * 首实例的定档值、Spec 推导与实测校准记录见 ../assets/asset_pergola.asset.ts
  * （本契约只定字段语义与纪律，不落数值）；preset 为 preset 维消费位——
  * **零契约字段**（preset 不进 profile = 跨卡几何恒等的结构性保证，schema

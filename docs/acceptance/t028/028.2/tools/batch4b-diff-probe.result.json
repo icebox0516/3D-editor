@@ -1,0 +1,29 @@
+{
+  "shots": [
+    {
+      "label": "az90b-default",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "file": "identity-az90b-default.png"
+    },
+    {
+      "label": "az90b-police",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "file": "identity-az90b-police.png"
+    },
+    {
+      "label": "az90b-inside",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-inside-az90b.png"
+    }
+  ],
+  "console": []
+}

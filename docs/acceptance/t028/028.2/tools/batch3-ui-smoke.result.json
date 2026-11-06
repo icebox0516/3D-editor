@@ -1,0 +1,37 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "岗亭",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：门卫银白",
+      "切换到「警务蓝白」"
+    ],
+    "dotSwatches": [
+      "rgb(201, 206, 212)",
+      "rgb(43, 74, 117)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "切换到「警务蓝白」",
+    "activeAfter": [
+      true,
+      false
+    ],
+    "store": "{\"asset_guard_booth\":\"police\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 1130,
+    "triAfterB": 1502,
+    "dcAfterB": 23,
+    "switchCheck": {
+      "store": "{}"
+    }
+  },
+  "console": []
+}

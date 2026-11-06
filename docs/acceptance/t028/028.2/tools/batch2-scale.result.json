@@ -1,0 +1,69 @@
+{
+  "shots": [
+    {
+      "label": "duty-inside",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-inside-az35.png"
+    },
+    {
+      "label": "duty-inside-az90",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-inside-az90.png"
+    },
+    {
+      "label": "duty-door",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-door-az12.png"
+    },
+    {
+      "label": "duty-beside",
+      "placed": true,
+      "dc": 23,
+      "tri": 2710,
+      "obj": 2,
+      "file": "duty-beside-az35.png"
+    },
+    {
+      "label": "duty-two-people",
+      "placed": true,
+      "dc": 33,
+      "tri": 4662,
+      "obj": 3,
+      "file": "duty-two-people.png"
+    },
+    {
+      "label": "diff-pergola",
+      "placed": true,
+      "dc": 17,
+      "tri": 2270,
+      "obj": 2,
+      "file": "diff-vs-pergola.png"
+    },
+    {
+      "label": "diff-parasol",
+      "placed": true,
+      "dc": 41,
+      "tri": 2406,
+      "obj": 2,
+      "file": "diff-vs-parasol.png"
+    },
+    {
+      "label": "with-tree",
+      "placed": true,
+      "dc": 17,
+      "tri": 68162,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    }
+  ],
+  "console": []
+}

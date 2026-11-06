@@ -1,0 +1,40 @@
+{
+  "empty": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "camphorSeed3": {
+    "drawCalls": 7,
+    "triangles": 74470,
+    "geometries": 16,
+    "textures": 5,
+    "programs": 13,
+    "objects": 1
+  },
+  "personSeed2": {
+    "drawCalls": 13,
+    "triangles": 1966,
+    "geometries": 17,
+    "textures": 5,
+    "programs": 15,
+    "objects": 1
+  },
+  "mixed": {
+    "drawCalls": 27,
+    "triangles": 77166,
+    "geometries": 18,
+    "textures": 5,
+    "programs": 20,
+    "objects": 3
+  },
+  "decomposition": {
+    "camphorSlotTri": 37228,
+    "personTri": 976,
+    "expectedMixed": 77166,
+    "mixedMatches": true
+  }
+}

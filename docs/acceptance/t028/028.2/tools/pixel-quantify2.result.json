@@ -1,0 +1,86 @@
+{
+  "mullionScan": {
+    "boothBands": {
+      "top": 340,
+      "valley": 408,
+      "bottom": 408,
+      "hPx": 69,
+      "peakSilverRow": 483
+    },
+    "boothCols": [
+      310,
+      1598
+    ],
+    "scanRow": 408,
+    "darkMinimaCount": 0,
+    "darkMinima": [],
+    "glassLightRuns": [
+      787,
+      300,
+      477
+    ],
+    "bandLum": {
+      "skirt": 211.5,
+      "glass": 206.5,
+      "header": null
+    },
+    "note": "几何预期：长面 1 棂 2 格（1.8/1.1→ceil 2）→ 中央极小值 1 + 两侧角柱极小值 2；玻璃亮段 2 段"
+  },
+  "colorCards": {
+    "left": {
+      "bands": {
+        "top": 288,
+        "bottom": 354,
+        "valleyY": 354
+      },
+      "skirtBlue": {
+        "n": 0,
+        "mean": null
+      },
+      "skirtSilver": {
+        "n": 10152,
+        "mean": [
+          203,
+          212,
+          223
+        ]
+      },
+      "headerSilver": {
+        "n": 0,
+        "mean": null
+      }
+    },
+    "right": {
+      "bands": {
+        "top": 265,
+        "bottom": 349,
+        "valleyY": 265
+      },
+      "skirtBlue": {
+        "n": 0,
+        "mean": null
+      },
+      "skirtSilver": {
+        "n": 0,
+        "mean": null
+      },
+      "headerSilver": {
+        "n": 10327,
+        "mean": [
+          211,
+          219,
+          228
+        ]
+      }
+    },
+    "verdict": "INCONCLUSIVE"
+  },
+  "personCluster": {
+    "clusterPx": 2690,
+    "centroid": [
+      1184,
+      625
+    ],
+    "verdict": "人像簇存在（亭内值守人穿窗可见仲裁成立）"
+  }
+}

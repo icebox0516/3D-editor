@@ -1,0 +1,105 @@
+{
+  "mullionScan": {
+    "boothRowBand": [
+      358,
+      375
+    ],
+    "hBooth": 17,
+    "sillY": 364,
+    "bandTopY": 370,
+    "scanRow": 367,
+    "darkRuns": [],
+    "glassLightRuns": [
+      1450
+    ],
+    "darkRunCount": 0,
+    "note": "暗条 = 角柱×2 + 窗棂；几何预期长面 1 棂 2 格 → 中部暗条 1 条 + 两侧角柱 2 条"
+  },
+  "bandLum": {
+    "skirtBand": 200.9,
+    "glassBand": 194.2,
+    "headerBand": 193.7,
+    "note": "空亭暗腔读向：玻璃带应显著暗于墙裙/上楣实面（半透见内腔）"
+  },
+  "colorCards": {
+    "leftBlueN": 1895,
+    "leftSilverN": 10483,
+    "rightBlueN": 4387,
+    "rightSilverN": 11358,
+    "leftBlueMean": [
+      108,
+      132,
+      156
+    ],
+    "rightBlueMean": [
+      88,
+      114,
+      147
+    ],
+    "leftSilverMean": [
+      203,
+      212,
+      223
+    ],
+    "rightSilverMean": [
+      209,
+      217,
+      227
+    ],
+    "verdict": "INCONCLUSIVE"
+  },
+  "panelDiff": {
+    "changedPx": 21386,
+    "unchangedPx": 269884,
+    "changedPct": 7.34,
+    "bbox": [
+      746,
+      324,
+      1190,
+      786
+    ],
+    "changedMeanPolice": [
+      137,
+      168,
+      199
+    ],
+    "unchangedShareInBbox": 58.7,
+    "note": "bbox 内不变化份额 = 框/玻/底架/背景在亭体范围内恒定；变化均值 ≈ 警务双段混合（下蓝上白）"
+  },
+  "uiLR": {
+    "leftBlue": 1213,
+    "rightBlue": 214,
+    "verdict": "left=police / right=default（与放置顺序 A 警务@x900 一致）"
+  },
+  "personCluster": {
+    "clusterPx": 9742,
+    "centroid": [
+      1404,
+      837
+    ],
+    "verdict": "人像簇存在（亭内值守人可见——玻璃半透穿窗可视仲裁成立）"
+  },
+  "baselineCrossSession": {
+    "thisSession": {
+      "lum": 199.8,
+      "silverPct": 3.44,
+      "silverMean": [
+        203,
+        211,
+        222
+      ]
+    },
+    "step2Session": {
+      "lum": 199.8,
+      "silverPct": 3.44,
+      "silverMean": [
+        203,
+        211,
+        222
+      ]
+    },
+    "lumDelta": 0,
+    "silverPctDelta": 0,
+    "note": "同参数（az35/el12/d7 + freezeTime25）独立会话/独立 Chrome 实例；统计量逐位/±1 色阶一致 = 确定性构建 + 风相位冻结跨会话成立"
+  }
+}

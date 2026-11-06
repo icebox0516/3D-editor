@@ -67,6 +67,12 @@
  *   源组装（面族分闸方向标记〔abs(vFacNormal.y)〕+ 生长带/沿轴纤维/逐面底色变量
  *   + 顶点 vFacNormal〔objectNormal 通路第二个消费者〕+ 不含 facWood 变量〔独立
  *   主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
+ * - T028.2 Step 2 增补（岗亭——建筑件域第二成员**零新键**：paint-matte-fade ×2 槽
+ *   / metal-brush-pole / cast-iron 三既有键谱系直复用 + 玻璃半透 plain 无注入〔域内
+ *   首例透明混合新位，质感承重面全在 uniform——最小集纪律不建键〕，资产 build 行
+ *   同 Step 1 交付）：guard_booth build 接线（0/1 组 paint-matte-fade 跨卡共享键〔裙板/
+ *   上楣同配方异底材〕+ 2/4 组 metal-brush-pole/cast-iron 直复用 + 与既有消费者同键的
+ *   直复用证据 + 3 组玻璃 plain 半透断言 + 零新键键级证据〔岗亭全部注入键 ⊆ 既有九键集〕）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -92,6 +98,7 @@ import {
   createFacilityStumpBarkMaterial,
   createFacilityStumpFaceMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
+import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { build as buildParkbench, meta as parkbenchMeta } from '../../../../src/runtime/procedural/assets/parkbench.asset';
@@ -570,6 +577,50 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
       'facility:stump-face',
     ]) {
       expect(existingKeys.has(key)).toBe(false);
+    }
+  });
+
+  it('guard_booth 接线（T028.2）：0/1 组 paint-matte-fade 跨卡共享键（裙板/上楣同配方异底材）+ 2/4 组 metal-brush-pole/cast-iron 谱系直复用（零新键——与既有消费者同键）+ 3 组玻璃 plain 无注入（域内首例半透，质感承重面全在 uniform）', () => {
+    // 消费语义（Step 2 三裁定，零新键零注入）：围护板喷漆两槽直复用牌面喷涂漆键
+    // （镀锌板氟碳/烤漆做法域与标识牌喷涂同构——橘皮颗粒 + 轻日晒褪色，竖直面帧
+    // v=高度轴成立；檐顶 ±Y 面褪色沿进深向幅度 ±0.035 消费距不可辨记档）；
+    // 框架直复用杆件拉丝键（沙光/镀锌型材读向——角柱/窗棂/门梃 9/13 部件 v=长轴
+    // 竖纹成立，3 窗台压条 + 1 门横杆横长窄条拉丝沿短轴 = 5cm 带高内非显性错向
+    // 已知取舍，身份面零伤害）；底架直复用铸铁键（接地构造层深色金属，浇铸斑
+    // 语义偏移在 0.09m 贴地带不可读）；玻璃半透域内首例 = plain 无注入（透明混合
+    // 新位——opacity/roughness/tint 全在 uniform，最小集纪律不建配方键）
+    const [skirt, header, frame, glass, base] = materialsOf(buildTracked(buildGuardBooth));
+    expect(skirt.customProgramCacheKey()).toBe('facility:paint-matte-fade'); // 0 裙板 = 喷涂漆直复用
+    expect(header.customProgramCacheKey()).toBe(skirt.customProgramCacheKey()); // 1 上楣/檐顶 = 同配方异底材（共享 program）
+    expect(frame.customProgramCacheKey()).toBe('facility:metal-brush-pole'); // 2 框架 = 杆件拉丝直复用
+    expect(base.customProgramCacheKey()).toBe('facility:cast-iron'); // 4 底架 = 铸铁直复用
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：牌面漆 ↔ 标识牌、拉丝 ↔ 路灯杆）
+    const sign = materialsOf(buildTracked(buildSignpost));
+    const lamp = materialsOf(buildTracked(buildStreetlamp));
+    expect(skirt.customProgramCacheKey()).toBe(sign[2]!.customProgramCacheKey()); // paint-matte-fade ↔ 标识牌牌面
+    expect(frame.customProgramCacheKey()).toBe(lamp[0]!.customProgramCacheKey()); // metal-brush-pole ↔ 路灯杆
+    // 3 玻璃 = plain 半透（域内首例透明混合新位）：无注入、无 USE_UV、零纹理、半透参数 uniform 承载
+    expect(isInjected(glass)).toBe(false);
+    expect(glass.defines?.USE_UV).toBeUndefined();
+    expect(glass).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+    expect(glass.transparent).toBe(true);
+    expect(glass.opacity).toBe(0.35);
+    for (const slot of TEXTURE_SLOTS) expect(glass[slot], `${slot} 应为空`).toBeNull(); // 纯参数化零纹理
+    // 警务卡：0/1 组键不变（跨卡共享 program——底色差异走材质 uniform）+ 上白下蓝双段卡值 + 框玻底跨卡恒定
+    const [policeSkirt, policeHeader, policeFrame, , policeBase] = materialsOf(buildTracked(() => buildGuardBooth({ preset: 'police' })));
+    expect(policeSkirt.customProgramCacheKey()).toBe(skirt.customProgramCacheKey()); // 跨卡共享 program
+    expect(policeHeader.customProgramCacheKey()).toBe(header.customProgramCacheKey());
+    expect(policeSkirt.color.getHexString()).not.toBe(skirt.color.getHexString()); // 下段警察蓝
+    expect(policeHeader.color.getHexString()).not.toBe(header.color.getHexString()); // 上段警务白
+    expect(policeFrame.customProgramCacheKey()).toBe(frame.customProgramCacheKey()); // 板变框玻不变（D44 #1 建筑件第二例）
+    expect(policeBase.customProgramCacheKey()).toBe(base.customProgramCacheKey());
+    // 零新键键级证据：岗亭全部注入键 ⊆ 既有九键集（本资产零配方键新增——五资产键集仍收敛 9 个）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const key of [skirt, header, frame, base].map((m) => m.customProgramCacheKey())) {
+      expect(existingKeys.has(key), `${key} 应为既有键（零新键）`).toBe(true);
     }
   });
 });

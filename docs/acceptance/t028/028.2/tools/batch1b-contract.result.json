@@ -1,0 +1,69 @@
+{
+  "empty": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "singleDefault": {
+    "drawCalls": 13,
+    "triangles": 758,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 10,
+    "objects": 1,
+    "triDelta": 744
+  },
+  "singlePolice": {
+    "drawCalls": 13,
+    "triangles": 758,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 10,
+    "objects": 1
+  },
+  "policeTriEqualsDefault": true,
+  "twoCards": {
+    "drawCalls": 23,
+    "triangles": 1502,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 10,
+    "objects": 2
+  },
+  "sixSameSlot": {
+    "drawCalls": 13,
+    "triangles": 4478,
+    "geometries": 15,
+    "textures": 5,
+    "programs": 10,
+    "objects": 6
+  },
+  "mixedBoothPersonTree": {
+    "drawCalls": 27,
+    "triangles": 77166,
+    "geometries": 17,
+    "textures": 5,
+    "programs": 16,
+    "objects": 3
+  },
+  "afterClear": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 17,
+    "textures": 5,
+    "programs": 16,
+    "objects": 0
+  },
+  "expected": {
+    "singleTri": 758,
+    "singleDc": 13,
+    "twoCardsTri": 1502,
+    "twoCardsDc": 23,
+    "sixTri": 4478,
+    "sixDc": 13,
+    "mixedTri": 69870
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "shots": [
+    {
+      "label": "baseline",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "baseline.png"
+    },
+    {
+      "label": "identity-mid",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-az35-mid.png"
+    },
+    {
+      "label": "identity-long",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-az90-long.png"
+    },
+    {
+      "label": "identity-door",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-az0-door.png"
+    },
+    {
+      "label": "identity-backlit",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-az245-backlit.png"
+    },
+    {
+      "label": "identity-shadow",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-az215-shadow.png"
+    },
+    {
+      "label": "identity-zenith",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-zenith.png"
+    },
+    {
+      "label": "identity-near",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "identity-near-az55.png"
+    },
+    {
+      "label": "card-default",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "card-default.png"
+    },
+    {
+      "label": "card-police",
+      "placed": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "prog": 10,
+      "geo": 15,
+      "file": "card-police.png"
+    },
+    {
+      "label": "cards-pair",
+      "placed": true,
+      "dc": 23,
+      "tri": 1502,
+      "obj": 2,
+      "prog": 10,
+      "geo": 15,
+      "file": "cards-pair-az90.png"
+    }
+  ],
+  "emptyBaseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "contract": {
+    "singleDefault": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 10,
+      "objects": 1
+    },
+    "triDeltaDefault": 0,
+    "triDeltaOverDeclared": 0,
+    "singlePolice": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 10,
+      "objects": 1
+    },
+    "policeTriEqualsDefault": true,
+    "twoCards": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 10,
+      "objects": 2
+    },
+    "sixSameSlot": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 10,
+      "objects": 6
+    },
+    "mixedBoothPersonTree": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 15,
+      "textures": 5,
+      "programs": 10,
+      "objects": 3
+    },
+    "afterClear": {
+      "drawCalls": 3,
+      "triangles": 14,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 16,
+      "objects": 0
+    }
+  },
+  "turntableConsole": []
+}
