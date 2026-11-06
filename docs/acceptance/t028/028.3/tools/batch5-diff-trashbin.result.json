@@ -1,0 +1,19 @@
+{
+  "shots": [
+    {
+      "label": "diff-vs-trashbin-d9",
+      "dc": 47,
+      "tri": 1374,
+      "obj": 2,
+      "file": "diff-vs-trashbin-d9.png"
+    },
+    {
+      "label": "identity-d6-az35",
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "file": "identity-d6-az35.png"
+    }
+  ],
+  "console": []
+}

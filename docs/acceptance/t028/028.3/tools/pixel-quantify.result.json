@@ -1,0 +1,146 @@
+{
+  "baselineCrossSession": {
+    "baseline": {
+      "file": "frames/baseline.png",
+      "lum": 205.9,
+      "greyPct": 1.6,
+      "greyMean": [
+        200,
+        206,
+        214
+      ]
+    },
+    "retake": {
+      "file": "frames/baseline-retake.png",
+      "lum": 205.9,
+      "greyPct": 1.6,
+      "greyMean": [
+        200,
+        206,
+        214
+      ]
+    },
+    "step2Mid": {
+      "file": "_step2/frames/cabinet-default-mid.png",
+      "lum": 205.9,
+      "greyPct": 1.6,
+      "greyMean": [
+        200,
+        206,
+        214
+      ]
+    },
+    "retakePixDiff": {
+      "diff": 0,
+      "total": 1108734,
+      "pct": 0
+    },
+    "step2PixDiff": {
+      "diff": 0,
+      "total": 1108734,
+      "pct": 0
+    },
+    "verdict": "TRIPLE-STATS-EQUAL"
+  },
+  "cardDiff": {
+    "default": {
+      "lum": 205.9,
+      "greyPct": 1.6,
+      "greyMean": [
+        200,
+        206,
+        214
+      ]
+    },
+    "teal": {
+      "lum": 202.36,
+      "greyPct": 1.6,
+      "greyMean": [
+        200,
+        206,
+        214
+      ]
+    },
+    "diffPixels": 87593,
+    "diffBbox": [
+      817,
+      247,
+      1105,
+      761
+    ],
+    "diffMeanMag": 158,
+    "tealPct": 0,
+    "tealMean": [
+      127,
+      171,
+      126
+    ],
+    "outsideBboxDiff": 0,
+    "verdict": "DIFF-CONFINED-TO-CABINET-BBOX"
+  },
+  "shadowScan": {
+    "darkRuns": 24,
+    "runsWithBrightPixels": 0,
+    "maxBrightInRun": 0,
+    "widestRun": 181,
+    "sample": [
+      {
+        "y": 725,
+        "x0": 858,
+        "w": 44,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 730,
+        "x0": 859,
+        "w": 51,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 735,
+        "x0": 859,
+        "w": 58,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 740,
+        "x0": 859,
+        "w": 67,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 745,
+        "x0": 859,
+        "w": 79,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 745,
+        "x0": 1015,
+        "w": 44,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 750,
+        "x0": 859,
+        "w": 87,
+        "brightInRun": 0,
+        "brightPct": 0
+      },
+      {
+        "y": 750,
+        "x0": 1000,
+        "w": 59,
+        "brightInRun": 0,
+        "brightPct": 0
+      }
+    ],
+    "verdict": "SOLID-SHADOW (0 bright segment inside dark runs)"
+  }
+}

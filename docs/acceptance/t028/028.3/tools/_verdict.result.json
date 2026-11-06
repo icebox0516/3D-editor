@@ -1,0 +1,62 @@
+{
+  "task": "T028.3 配电柜·户外景观型（power_cabinet）视觉验收取证（Step 3b）",
+  "date": "2026-11-07",
+  "depth": "第二例起增量验收深度（spine §4 三必做 + architecture Workflow Step 3 适用项 + 域界对照/契约转正位/GAP-H 三必答）",
+  "environment": {
+    "vite": "5173 (v8.2.2)",
+    "chrome": "151.0.7922.34 (CDP 9361 直驱, --disable-gpu-vsync --disable-frame-rate-limit)",
+    "viewport": "1920x1080 DPR=1",
+    "lighting": "day 预设固定灯光 + freezeTime(25)",
+    "canary": { "canvases": ["1292x932", "88x88", "200x140"], "pass": true }
+  },
+  "verdict": {
+    "overall": "PASS",
+    "identity": "PASS — Spec §1 四要件全证（封闭箱体+基座出露/整面门扇+竖把手/百叶带/警示组合）+ 近缘差分三向（vs 岗亭/vs T025 设备小件/vs trashbin 误读疑点差分收敛）+ 中距不退化",
+    "baseline": "PASS — 三统计逐位相等 + 1,108,734 像素逐位零差（批内复拍 + 跨会话 vs _step2 双重）",
+    "contractGap": "PASS 附 1 项记档 — GAP-H 承接窗裁定留痕未回填任务书（事实路径=维持资产侧自有断言 8 it；architectureFamilyHarness 未建）归主代理收口；契约转正位维持候选（可留第四消费者窗）",
+    "colorCards": "PASS — 逐卡可辨 + 差分像素全部落柜体 bbox 内（bbox 外零差）+ tealMean [127,171,126] + programs 恒 10（板变框不变 D44 #1 第三例）",
+    "scale": "PASS — 柜顶过人头顶一头高（0.22–0.33 ⊃ 0.28 设计值）+ 俯视读表/把手站立可及检修读向 + 树 6–8× 协调",
+    "uiSmoke": "PASS — building 分栏 + swatch 逐位（197,199,196/45,190,165）+ localStorage + 878 tri/27 dc 精算 + 像素 L/R 青绿屏左（14:1）",
+    "domainBoundary": "PASS — 四件互不混淆 + 体量层级/构件丰富度三线判据可读 + 三谱位分化（廊架通行/岗亭入驻/配电柜检修）落档",
+    "console": "PASS — 五批全零（批1 含转台 6 向两卡并置）",
+    "grounding": "PASS — 基座贴地 minY=0 全机位零悬浮",
+    "geometryIssues": [],
+    "materialIssues": []
+  },
+  "contractAccounting": {
+    "baseline": { "dc": 3, "tri": 14 },
+    "single": { "dc": 15, "tri": 446, "formula": "3+6*2 / 14+2*216" },
+    "singleTeal": { "dc": 15, "tri": 446, "note": "与 default 逐位相等（跨卡几何同构）" },
+    "twoCards": { "dc": 27, "tri": 878, "formula": "3+6*2桶*2 / 14+4*216" },
+    "sixSameSlot": { "dc": 15, "tri": 2606, "note": "dc 与单柜逐位相同=同槽合桶不增" },
+    "mixed": { "dc": 29, "tri": 21094, "formula": "14+2*(216+976+9348) 逐位命中（樟树 9348=该布局槽实测反推——槽敏感性 028.2 同型）" },
+    "afterClear": { "dc": 3, "tri": 14, "obj": 0, "rounds": 7 }
+  },
+  "pixelQuantification": {
+    "baselineCrossSession": "TRIPLE-STATS-EQUAL + retakePixDiff 0/1108734 + step2PixDiff 0/1108734",
+    "cardDiff": "DIFF-CONFINED-TO-CABINET-BBOX [817,247]-[1105,761]，bbox 外零差",
+    "shadowScan": "SOLID-SHADOW（地面暗段内亮像素 0——封闭箱体整块实影 vs 廊架条状光斑）",
+    "doorGloss": "NO-SPEC-HIGHLIGHT（1320 采样高光 0 + 相邻差 0.55——VLM「镜面感」误读仲裁否决）",
+    "uiLR": "TEAL-ON-LEFT（左 278 vs 右 20——放置顺序像素承证）",
+    "humanAnchorPixel": "FAILED-METHOD（三版掩码被 UI/地面/天空污染——如实记档；比例由构造确定性 + worker 帧 VLM 承证）"
+  },
+  "healthChecks": {
+    "checkLayers": "OK 1050 文件全过（本会话实测）",
+    "typecheck": "tsc --noEmit 零输出（本会话实测）",
+    "npmTest": "本会话未运行（归收口轮四门槛——Step 2 会话已实测本资产两测试文件 74 passed；接线四文件加行本轮 grep 确认）"
+  },
+  "observations": [
+    "O-1 VLM「镜面感」误读——像素仲裁否决（哑光渐变），028.2 O-3 同型实例",
+    "O-2 中距牺牲项：d9 门缝不可辨 + 孤立轻度垃圾箱歧义（并置差分收敛不误读）——族门横向复核",
+    "O-3 zenith「檐板间隙」= 投影阴影带误读（几何共面 + 高度链测试锁）",
+    "O-4 把手中心 0.976 vs P1 总高换算带 0.84–0.88 偏上 ~0.1m（站立可及读向成立）——转正窗/族门裁定",
+    "O-5 人锚像素裁定掩码三版污染失败——方法记档（纯色舞台/抠色列带建议）",
+    "O-6 VLM 通道 400 三帧（scale-beside/ui-place/d6）以像素/单调性替代；VLM 目测数值不可靠实例集记档",
+    "O-7 樟树槽敏感性再现（9348 vs 6722——028.2 同型）"
+  ],
+  "artifacts": {
+    "frames": 22,
+    "tools": ["cdp.mjs", "batch1-identity", "batch2-scale", "batch3-ui-smoke", "batch4-contract", "batch5-diff-trashbin", "pixel-quantify", "pixel-quantify2", "pixel-quantify3"],
+    "step2Archive": "_step2/（前序会话——本轮不重跑）"
+  }
+}

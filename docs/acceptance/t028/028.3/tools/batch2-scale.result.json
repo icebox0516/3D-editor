@@ -1,0 +1,69 @@
+{
+  "shots": [
+    {
+      "label": "scale-beside-az35",
+      "placed": true,
+      "dc": 25,
+      "tri": 2398,
+      "obj": 2,
+      "file": "scale-beside-az35.png"
+    },
+    {
+      "label": "scale-worker-front-az90",
+      "placed": true,
+      "dc": 27,
+      "tri": 2526,
+      "obj": 2,
+      "file": "scale-worker-front-az90.png"
+    },
+    {
+      "label": "scale-two-people",
+      "placed": true,
+      "dc": 37,
+      "tri": 4478,
+      "obj": 3,
+      "file": "scale-two-people.png"
+    },
+    {
+      "label": "scale-with-tree",
+      "placed": true,
+      "dc": 19,
+      "tri": 67850,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    },
+    {
+      "label": "diff-vs-guard-booth",
+      "placed": true,
+      "dc": 25,
+      "tri": 1190,
+      "obj": 2,
+      "file": "diff-vs-guard-booth.png"
+    },
+    {
+      "label": "diff-vs-guard-booth-front",
+      "placed": true,
+      "dc": 25,
+      "tri": 1190,
+      "obj": 2,
+      "file": "diff-vs-guard-booth-az90.png"
+    },
+    {
+      "label": "domain-vs-smalls",
+      "placed": true,
+      "dc": 93,
+      "tri": 5662,
+      "obj": 4,
+      "file": "domain-vs-smalls.png"
+    },
+    {
+      "label": "domain-vs-smalls-near",
+      "placed": true,
+      "dc": 93,
+      "tri": 5662,
+      "obj": 4,
+      "file": "domain-vs-smalls-near.png"
+    }
+  ],
+  "console": []
+}

@@ -1,6 +1,6 @@
 # T028 建筑/设备生产任务集合（园区建筑件 + 大型设备）
 
-> 状态：**in-progress（2026-10-01 立项；028.1 廊架 done 2026-11-06 + 028.2 岗亭 done 2026-11-07——域界定档三线已定 + Workflow 已裁定 + 契约第二消费者对账完；余成员规划中，各自动工会话立任务书 D16）** ｜ 前置：T025 冻结中（设施小件域，用户分支进行——域界定档已由 028.1 首例裁定并回写 `docs/research/facility-device-candidates.md` §4）/ 设备库 = `docs/research/facility-device-candidates.md` §2 三线分层 ｜ Workflow：**architecture（028.1 首例裁定 2026-11-06——simple-asset 分裂反查双命中：家族契约层需求 + 构件阵列降档位；新剖面由首例消费者触发创建 D43，剖面文件 `.zcode/skills/asset-production/workflows/architecture.md` 不入 git）** ｜ 裁定真相源：D26 / D30+D43 / D33。
+> 状态：**in-progress（2026-10-01 立项；028.1 廊架 done 2026-11-06 + 028.2 岗亭 done 2026-11-07 + 028.3 配电柜 done 2026-11-07——域界定档三线已定 + Workflow 已裁定 + 契约第三消费者对账完〔转正定稿/文件名归并留主代理窗〕；余成员规划中，各自动工会话立任务书 D16）** ｜ 前置：T025 冻结中（设施小件域，用户分支进行——域界定档已由 028.1 首例裁定并回写 `docs/research/facility-device-candidates.md` §4）/ 设备库 = `docs/research/facility-device-candidates.md` §2 三线分层 ｜ Workflow：**architecture（028.1 首例裁定 2026-11-06——simple-asset 分裂反查双命中：家族契约层需求 + 构件阵列降档位；新剖面由首例消费者触发创建 D43，剖面文件 `.zcode/skills/asset-production/workflows/architecture.md` 不入 git）** ｜ 裁定真相源：D26 / D30+D43 / D33。
 
 ## Goal
 
@@ -21,7 +21,7 @@
 |---|------|--------|----------|------|------|
 | 1 | 廊架（双柱单臂标准形制） | 028.1 | `asset_pergola.asset.ts` | `docs/research/pergola-reference.md` **@1.0** | **done（2026-11-06 全链——建筑件域首例：architecture 大类〔值域 8→9〕+ structure family 双首例值 + 构件组合结构语言首证〔ArchitectureShapeProfile 草案 23 字段 + 净高/柱距/架深/格栅间距四域关系约束〕+ 与 T025 域界定档三线定档回写 + timber-planed 新键〔盒式六面帧帧域检验第四案例——物体法线面族分闸〕+ 木色卡双卡〔木变栓不变〕；验收 PASS〔新 Family 首例完整档，观察位 4 条记档〕+ 三门槛 477 文件 9012 全绿）** → [028.1-pergola.md](028.1-pergola.md) |
 | 2 | 岗亭 | 028.2 | `asset_guard_booth.asset.ts` | `docs/research/guard-booth-reference.md` **@1.0** | **done（2026-11-07 全链——构件契约第二消费者〔围护四组 13 新增字段 + clearHeight 语义位移记档〕+ 有人值守视域对位首证〔GB 10000 眼高带落窗洞带〕+ 材质零新键三直复用 + 玻璃半透 plain 不注入 + 有人值守像素承证；验收 PASS〔第二例增量深度〕+ 三门槛 478 文件 9022 全绿；GAP-H harness 未交付记档）** → [028.2-guard-booth.md](028.2-guard-booth.md) |
-| 3 | 配电柜（户外景观型） | 028.3 | — | — | 规划（设备大件——金属语言；与 T025 批 C 设备小件域界对照成员） |
+| 3 | 配电柜（户外景观型） | 028.3 | `asset_power_cabinet.asset.ts` | `docs/research/power-cabinet-reference.md` **@1.0** | **done（2026-11-07 全链——金属语言主调首证〔全金属基调面 = metalness uniform 承载，四裁定谱系直复用零新键零注入〕+ 设备大件域界对照成员〔与 T025 批 C 设备小件同场对照帧 PASS + 通行/入驻/检修三谱位分化落档〕+ 构件契约第三消费者〔组交集 + 字段级部分消费首证——不消费七组 + clearHeight 不消费承重 + 新增 Body/LouverBand/Signage 三组 7 字段；十一组→十四组 43 字段；转正定稿留 028.4/028.5 第四消费者证据〕；双卡「板变框不变」〔D44 #1 第三例像素承证——bbox 外零差〕；216 tri/6 groups；验收 PASS〔第二例增量深度，零几何/零材质待修项〕+ 三门槛 479 文件 9031 全绿；GAP-H 维持资产侧重轨裁定记档）** → [028.3-power-cabinet.md](028.3-power-cabinet.md) |
 | 4 | 亭（四角/攒尖经典形制） | 028.4 | — | — | 规划（原留池提升·用户扩充 2026-10-01——园林建筑标志形制·屋顶语言首证） |
 | 5 | 花架连廊 | 028.5 | — | — | 规划（原留池提升——廊架构件语言直线复用） |
 | 6 | 景观桥（平桥/拱桥） | 028.6 | — | — | 规划（池外——园桥语义·拱曲线结构语言，水域场景消费） |

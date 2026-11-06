@@ -1,0 +1,67 @@
+{
+  "uiLR": {
+    "tealLeft": 278,
+    "tealRight": 20,
+    "tealBBox": [
+      332,
+      183,
+      1637,
+      965
+    ],
+    "tealSide": "LEFT",
+    "greyLeft": 476,
+    "greyRight": 60,
+    "verdict": "TEAL-ON-LEFT (matches place order A@x900)"
+  },
+  "humanAnchorV2": {
+    "navyPx": 36734,
+    "navyBands": [
+      [
+        1066,
+        1158
+      ],
+      [
+        875,
+        959
+      ],
+      [
+        767,
+        840
+      ],
+      [
+        1616,
+        1639
+      ],
+      [
+        1601,
+        1602
+      ]
+    ],
+    "personBox": {
+      "x0": 1066,
+      "x1": 1158,
+      "y0": 396,
+      "y1": 1000,
+      "n": 15530
+    },
+    "yellowSign": {
+      "x": [
+        906,
+        1639
+      ],
+      "y": [
+        131,
+        470
+      ],
+      "n": 192
+    },
+    "cabBox": {
+      "cx": 1273,
+      "top": 131,
+      "bottom": 997,
+      "h": 867
+    },
+    "ratio": 0.697,
+    "note": "personBox 为深藏青掩码盒（含上衣+裤，可能不含头部肤色）；cabBox 为黄三角列全高扫（檐板顶到基座底）。两者列带不同深（±1.1m @d6 az55）——比值含 ~4% 透视差。"
+  }
+}

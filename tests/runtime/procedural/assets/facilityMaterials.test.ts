@@ -73,6 +73,13 @@
  *   同 Step 1 交付）：guard_booth build 接线（0/1 组 paint-matte-fade 跨卡共享键〔裙板/
  *   上楣同配方异底材〕+ 2/4 组 metal-brush-pole/cast-iron 直复用 + 与既有消费者同键的
  *   直复用证据 + 3 组玻璃 plain 半透断言 + 零新键键级证据〔岗亭全部注入键 ⊆ 既有九键集〕）。
+ * - T028.3 Step 2 增补（配电柜——建筑件域第三成员**零新键**：paint-matte-fade /
+ *   grain-fine ×2 槽 / metal-brush-pole 三既有键谱系直复用 + 警示黄/牌面白 plain
+ *   无注入〔GB 2894 安全色块纯色读向——最小集纪律不建键〕，资产 build 行同 Step 1
+ *   交付）：power_cabinet build 接线（0 组 paint-matte-fade 跨卡共享键〔板面喷塑——
+ *   板变框不变 D44 #1 建筑件第三例〕+ 1/3 组 grain-fine 同配方异底材共享键〔深色
+ *   构件/混凝土基座〕+ 2 组 metal-brush-pole 直复用 + 与既有消费者同键的直复用证据
+ *   + 4/5 组安全色块 plain 断言 + 零新键键级证据〔配电柜全部注入键 ⊆ 既有九键集〕）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -100,6 +107,7 @@ import {
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
+import { build as buildPowerCabinet } from '../../../../src/runtime/procedural/assets/asset_power_cabinet.asset';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { build as buildParkbench, meta as parkbenchMeta } from '../../../../src/runtime/procedural/assets/parkbench.asset';
 import { build as buildTrashbin, meta as trashbinMeta } from '../../../../src/runtime/procedural/assets/trashbin.asset';
@@ -621,6 +629,65 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     expect(existingKeys.size).toBe(9);
     for (const key of [skirt, header, frame, base].map((m) => m.customProgramCacheKey())) {
       expect(existingKeys.has(key), `${key} 应为既有键（零新键）`).toBe(true);
+    }
+  });
+
+  it('power_cabinet 接线（T028.3）：0 组 paint-matte-fade 跨卡共享键（板面喷塑——板变框不变）+ 1/3 组 grain-fine 同配方异底材（深色构件/混凝土基座）+ 2 组 metal-brush-pole 谱系直复用（零新键——与既有消费者同键）+ 4/5 组警示黄/牌面白 plain 无注入（GB 2894 安全色块）', () => {
+    // 消费语义（Step 2 四裁定，零新键零注入）：板面喷塑直复用喷涂漆键（静电粉末
+    // 喷涂桔纹 Spec §5 与标识牌/岗亭围护板做法域同构——消费者序 标识牌→岗亭→
+    // 配电柜；柜体/门扇竖直面帧 v=高度轴日晒褪色成立，檐板 ±Y 面沿进深向 ±0.035
+    // 于 1.90m+ 高带消费距不可辨——028.2 檐顶同取舍记档）；深色构件与基座直复用
+    // 细颗粒键两槽共享 program（百叶暗背板/叶片/黑边衬底哑光涂装 + C25 混凝土细
+    // 骨料——底色/糙度差异走材质 uniform；rock-grain 直复用否决：竖向侵蚀槽为
+    // 风化立石语言，0.25m 贴地窄带读作密集竖纹且无混凝土语境）；五金直复用杆件
+    // 拉丝键（竖把手 0.32m Y 长轴四侧面 v=Y 竖纹成立，锁芯块 3–5cm 小件方向
+    // 非显性——028.1 螺栓 O-1 消费距极限同则）；警示黄/牌面白 plain 不注入
+    //（GB 2894 安全色块纯色读向——注入颗粒伤害标准安全色辨识，028.2 玻璃 plain 同则）
+    const [panel, dark, hardware, plinth, yellow, plate] = materialsOf(buildTracked(buildPowerCabinet));
+    expect(panel.customProgramCacheKey()).toBe('facility:paint-matte-fade'); // 0 板面 = 喷涂漆直复用
+    expect(dark.customProgramCacheKey()).toBe('facility:grain-fine'); // 1 深色构件 = 细颗粒直复用
+    expect(plinth.customProgramCacheKey()).toBe(dark.customProgramCacheKey()); // 3 基座 = 同配方异底材（共享 program）
+    expect(plinth.color.getHexString()).not.toBe(dark.color.getHexString()); // 异底材证据（#9a958c 混凝土灰 vs #1f2326 深色构件）
+    expect(hardware.customProgramCacheKey()).toBe('facility:metal-brush-pole'); // 2 五金 = 杆件拉丝直复用
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：喷塑漆 ↔ 标识牌牌面、细颗粒 ↔ 垃圾桶翻盖板、拉丝 ↔ 路灯杆）
+    const sign = materialsOf(buildTracked(buildSignpost));
+    const bin = materialsOf(buildTracked(buildTrashbin));
+    const lamp = materialsOf(buildTracked(buildStreetlamp));
+    expect(panel.customProgramCacheKey()).toBe(sign[2]!.customProgramCacheKey()); // paint-matte-fade ↔ 标识牌牌面
+    expect(dark.customProgramCacheKey()).toBe(bin[15]!.customProgramCacheKey()); // grain-fine ↔ 翻盖板
+    expect(hardware.customProgramCacheKey()).toBe(lamp[0]!.customProgramCacheKey()); // metal-brush-pole ↔ 路灯杆
+    // 4 警示黄 / 5 牌面白 = plain 安全色块（无注入、无 USE_UV、零纹理、色值承重）
+    for (const [material, hex] of [[yellow, 'f2c00e'], [plate, 'f4f3ee']] as const) {
+      expect(isInjected(material)).toBe(false);
+      expect(material.defines?.USE_UV).toBeUndefined();
+      expect(material).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+      expect(material.color.getHexString()).toBe(hex);
+      for (const slot of TEXTURE_SLOTS) expect(material[slot], `${slot} 应为空`).toBeNull(); // 纯参数化零纹理
+    }
+    // 青绿卡：0 组键不变（跨卡共享 program——底色差异走材质 uniform）+ 其余五层跨卡键与色恒定（板变框不变——D44 #1 建筑件第三例：廊架 028.1 → 岗亭 028.2 → 配电柜）
+    const [greenPanel, greenDark, greenHardware, greenPlinth, greenYellow, greenPlate] = materialsOf(
+      buildTracked(() => buildPowerCabinet({ preset: 'teal-green' })),
+    );
+    expect(greenPanel.customProgramCacheKey()).toBe(panel.customProgramCacheKey()); // 跨卡共享 program
+    expect(greenPanel.color.getHexString()).not.toBe(panel.color.getHexString()); // 电气灰 ↔ 青绿
+    expect(greenPanel.color.getHexString()).toBe('2dbea5');
+    for (const [green, base] of [
+      [greenDark, dark],
+      [greenHardware, hardware],
+      [greenPlinth, plinth],
+      [greenYellow, yellow],
+      [greenPlate, plate],
+    ] as const) {
+      expect(green.customProgramCacheKey()).toBe(base.customProgramCacheKey()); // 板变框不变
+      expect(green.color.getHexString()).toBe(base.color.getHexString());
+    }
+    // 零新键键级证据：配电柜全部注入键 ⊆ 既有九键集（本资产零配方键新增——五资产键集仍收敛 9 个）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    for (const material of [panel, dark, hardware, plinth]) {
+      expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
     }
   });
 });

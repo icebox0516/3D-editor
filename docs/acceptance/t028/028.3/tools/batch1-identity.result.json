@@ -1,0 +1,122 @@
+{
+  "shots": [
+    {
+      "label": "baseline",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "baseline.png"
+    },
+    {
+      "label": "baseline-retake",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "baseline-retake.png"
+    },
+    {
+      "label": "identity-mid",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-az35-mid.png"
+    },
+    {
+      "label": "identity-door",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-az90-door.png"
+    },
+    {
+      "label": "identity-backlit",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-az245-backlit.png"
+    },
+    {
+      "label": "identity-shadow",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-az215-shadow.png"
+    },
+    {
+      "label": "identity-side",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-az0-side.png"
+    },
+    {
+      "label": "identity-zenith",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-zenith.png"
+    },
+    {
+      "label": "identity-near",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "identity-near-az55.png"
+    },
+    {
+      "label": "card-default",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "card-default.png"
+    },
+    {
+      "label": "card-teal-green",
+      "placed": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "prog": 10,
+      "file": "card-teal-green.png"
+    },
+    {
+      "label": "cards-pair",
+      "placed": true,
+      "dc": 27,
+      "tri": 878,
+      "obj": 2,
+      "prog": 10,
+      "file": "cards-pair-az90.png"
+    }
+  ],
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "turntableConsole": [],
+  "batchConsole": []
+}

@@ -1,0 +1,37 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "配电柜",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：电气灰",
+      "切换到「青绿」"
+    ],
+    "dotSwatches": [
+      "rgb(197, 199, 196)",
+      "rgb(45, 190, 165)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "切换到「青绿」",
+    "activeAfter": [
+      true,
+      false
+    ],
+    "store": "{\"asset_power_cabinet\":\"teal-green\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 662,
+    "triAfterB": 878,
+    "dcAfterB": 27,
+    "switchCheck": {
+      "store": "{}"
+    }
+  },
+  "console": []
+}

@@ -1,0 +1,68 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "results": [
+    {
+      "label": "default-mid",
+      "placed": true,
+      "stats": {
+        "dc": 15,
+        "tri": 446,
+        "obj": 1,
+        "prog": 10
+      },
+      "file": "cabinet-default-mid.png"
+    },
+    {
+      "label": "green-mid",
+      "placed": true,
+      "stats": {
+        "dc": 15,
+        "tri": 446,
+        "obj": 1,
+        "prog": 10
+      },
+      "file": "cabinet-green-mid.png"
+    },
+    {
+      "label": "two-cards",
+      "placed": true,
+      "stats": {
+        "dc": 27,
+        "tri": 878,
+        "obj": 2,
+        "prog": 10
+      },
+      "file": "cabinet-two-cards.png"
+    },
+    {
+      "label": "front-near",
+      "placed": true,
+      "stats": {
+        "dc": 15,
+        "tri": 446,
+        "obj": 1,
+        "prog": 10
+      },
+      "file": "cabinet-front-near.png"
+    },
+    {
+      "label": "hardware-near",
+      "placed": true,
+      "stats": {
+        "dc": 15,
+        "tri": 446,
+        "obj": 1,
+        "prog": 10
+      },
+      "file": "cabinet-hardware-near.png"
+    }
+  ],
+  "turntableConsole": []
+}
