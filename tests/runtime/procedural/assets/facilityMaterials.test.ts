@@ -92,6 +92,13 @@
  *   DoubleSide 檐下仰视接线面）、源组装（u×26 构造周期条纹频率 + 搭接缝行 +
  *   垂脊暗带变量 + 零侵蚀槽〔不含 rock 公共段〕+ 不含 grain-fine 变量〔独立
  *   主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
+ * - T028.5 Step 2 增补（花架连廊——建筑件域第五成员**零新键**：木面 timber-planed
+ *   廊架键直复用 + 金属 metal-brush-pole 廊架同值直复用，资产 build 行同 Step 1
+ *   交付）：pergola_corridor build 接线（0 组 timber-planed 与廊架/亭木构同键
+ *   跨资产共享〔建筑件域最强同构复用的键级证据〕+ 底材逐位同值 + 1 组
+ *   metal-brush-pole 与廊架螺栓/路灯杆同键 + 跨卡共享 program〔木变栓不变——
+ *   D44 #1 建筑件第五例〕+ 未知卡回退默认卡 + 零新键键级证据〔连廊注入键 ⊆
+ *   既有消费者键并集 11 键零扩张〕）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -121,6 +128,7 @@ import {
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
 import { build as buildPavilion } from '../../../../src/runtime/procedural/assets/asset_garden_pavilion.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
+import { build as buildPergolaCorridor } from '../../../../src/runtime/procedural/assets/asset_pergola_corridor.asset';
 import { build as buildPowerCabinet } from '../../../../src/runtime/procedural/assets/asset_power_cabinet.asset';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { build as buildParkbench, meta as parkbenchMeta } from '../../../../src/runtime/procedural/assets/parkbench.asset';
@@ -767,6 +775,62 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     );
     expect(existingKeys.size).toBe(9);
     expect(existingKeys.has('facility:tile-course')).toBe(false);
+  });
+
+  it('pergola_corridor 接线（T028.5）：0 组 timber-planed 与廊架同键跨资产共享（建筑件域最强同构复用的键级证据）+ 跨卡共享 program（木变栓不变）+ 1 组 metal-brush-pole 廊架同值直复用 + 未知卡回退默认卡 + 零新键', () => {
+    // 消费语义（Step 2 两裁定，零新键零注入）：木面组 67 部件 timber-planed 直复用
+    //（028.1 廊架键——Spec §5 防腐木主调沿承 Verified + 任务书身份①「廊架构件
+    // 语言直线复用」的材质侧承证；盒式六面帧面族分闸成立位与廊架同构：柱列竖纹
+    //〔10 柱 Y 长轴四侧面 along=v=Y〕+ 纵梁顶/坐凳坐面 ±Y 面沿长轴 along=u=X；
+    // 取舍位同型：格栅各面横纹细理 / 梁凳侧面 0.1–0.45m 低高度带竖纹细理 / 端面
+    // 端理；梁位谱位差新失真位记档——连廊横梁（每柱线横向跨廊宽）长轴 Z 落 v
+    // ⇒ ±Y 顶/底面木纹横过梁宽 0.07m 窄带（纵梁叠盖 + 格栅上方遮挡 + 消费距
+    // ≥3m 物理视觉极限——028.1 螺栓 O-1 同则，不为小件面建新键）；金属组
+    // metal-brush-pole 廊架同值直复用（#9aa0a6/0.85/0.4 逐位一致——螺栓轴向
+    // X vs 廊架 Z = 沿轴拉丝语义同构位移位，Φ12mm 小件方向非显性 O-1 同则）
+    const [corridorWood, corridorSteel] = materialsOf(buildTracked(buildPergolaCorridor));
+    expect(corridorWood.customProgramCacheKey()).toBe('facility:timber-planed'); // 0 木面组 = 廊架键直复用
+    expect(corridorSteel.customProgramCacheKey()).toBe('facility:metal-brush-pole'); // 1 金属组 = 杆件拉丝直复用
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：timber ↔ 廊架木面〔建筑件域最强同构对——
+    // 同语言不同形制共享 program〕+ 亭木构〔第三消费者〕、拉丝 ↔ 廊架螺栓 + 路灯杆）
+    const [pergolaWood, pergolaSteel] = materialsOf(buildTracked(buildPergola));
+    const [, pavilionWood] = materialsOf(buildTracked(buildPavilion)); // 亭分层序 = [瓦面, 木构, 宝顶]——木构在组 1
+    const lamp = materialsOf(buildTracked(buildStreetlamp));
+    expect(corridorWood.customProgramCacheKey()).toBe(pergolaWood.customProgramCacheKey()); // timber-planed ↔ 廊架
+    expect(corridorWood.customProgramCacheKey()).toBe(pavilionWood.customProgramCacheKey()); // timber-planed ↔ 亭木构
+    expect(corridorSteel.customProgramCacheKey()).toBe(pergolaSteel.customProgramCacheKey()); // metal-brush-pole ↔ 廊架螺栓
+    expect(corridorSteel.customProgramCacheKey()).toBe(lamp[0]!.customProgramCacheKey()); // metal-brush-pole ↔ 路灯杆
+    // 廊架同值直复用的底材逐位证据（非仅键同——连廊接线值 = 廊架 build 行原值）
+    expect(corridorWood.roughness).toBe(pergolaWood.roughness); // 木油缎面 0.55（028.1 首轮实测校准值沿承）
+    expect(corridorWood.metalness).toBe(pergolaWood.metalness);
+    expect(corridorSteel.color.getHexString()).toBe(pergolaSteel.color.getHexString()); // 不锈钢 #9aa0a6
+    expect(corridorSteel.metalness).toBe(pergolaSteel.metalness); // 0.85
+    expect(corridorSteel.roughness).toBe(pergolaSteel.roughness); // 0.4
+    // 碳化卡：木变栓不变（D44 #1「冠变干不变」建筑件第五例：廊架→岗亭→配电柜→亭→连廊）
+    const [carbonizedWood, carbonizedSteel] = materialsOf(buildTracked(() => buildPergolaCorridor({ preset: 'carbonized' })));
+    expect(carbonizedWood.customProgramCacheKey()).toBe(corridorWood.customProgramCacheKey()); // 跨卡共享 program（底色走 uniform）
+    expect(carbonizedWood.color.getHexString()).not.toBe(corridorWood.color.getHexString()); // 红棕 ↔ 碳化棕
+    expect(carbonizedWood.color.getHexString()).toBe('5e3a28'); // 028.1 双卡沿承值（Spec §5 色卡节——无新卡证据不建卡）
+    expect(carbonizedSteel.customProgramCacheKey()).toBe(corridorSteel.customProgramCacheKey()); // 栓不变
+    expect(carbonizedSteel.color.getHexString()).toBe(corridorSteel.color.getHexString());
+    // 未知卡回退默认卡：两卡防御面（build 只认本资产两卡，缺省路径逐位一致——回退路径验证跨卡共享 program）
+    const [unknownWood, unknownSteel] = materialsOf(buildTracked(() => buildPergolaCorridor({ preset: 'nonexistent-card' })));
+    expect(unknownWood.customProgramCacheKey()).toBe(corridorWood.customProgramCacheKey());
+    expect(unknownWood.color.getHexString()).toBe(corridorWood.color.getHexString()); // 回退默认卡（读侧之外第二层防御）
+    expect(unknownSteel.customProgramCacheKey()).toBe(corridorSteel.customProgramCacheKey());
+    expect(unknownSteel.color.getHexString()).toBe(corridorSteel.color.getHexString());
+    // 零新键键级证据：连廊全部注入键 ⊆ 既有消费者键并集（五资产 9 键 + 廊架
+    // timber-planed + 亭 tile-course = 11——连廊零贡献零扩张 = 本资产零配方键新增）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    for (const material of [...materialsOf(buildTracked(buildPergola)), ...materialsOf(buildTracked(buildPavilion))]) {
+      if (isInjected(material)) existingKeys.add(material.customProgramCacheKey());
+    }
+    expect(existingKeys.size).toBe(11);
+    for (const material of [corridorWood, corridorSteel]) {
+      expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
+    }
   });
 });
 

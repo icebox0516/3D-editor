@@ -1,0 +1,90 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "results": [
+    {
+      "label": "mid",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-mid.png"
+    },
+    {
+      "label": "two",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 5790,
+        "obj": 2,
+        "prog": 8
+      },
+      "file": "corridor-two.png"
+    },
+    {
+      "label": "column-near",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-column-near.png"
+    },
+    {
+      "label": "lattice-near",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-lattice-near.png"
+    },
+    {
+      "label": "underside",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-underside.png"
+    },
+    {
+      "label": "topview",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-topview.png"
+    },
+    {
+      "label": "carbonized",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2902,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "corridor-carbonized.png"
+    }
+  ],
+  "turntableConsole": []
+}

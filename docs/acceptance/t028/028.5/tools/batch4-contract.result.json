@@ -1,0 +1,65 @@
+{
+  "scenes": [
+    {
+      "label": "env-baseline",
+      "dc": 3,
+      "tri": 14,
+      "geo": 15,
+      "prog": 8,
+      "obj": 0
+    },
+    {
+      "label": "single-default",
+      "placed": true,
+      "dc": 7,
+      "tri": 2902,
+      "geo": 15,
+      "prog": 8,
+      "obj": 1,
+      "file": "contract-single-default.png"
+    },
+    {
+      "label": "single-unknown-card",
+      "placed": true,
+      "dc": 7,
+      "tri": 2902,
+      "geo": 15,
+      "prog": 8,
+      "obj": 1,
+      "file": "contract-single-unknown-card.png"
+    },
+    {
+      "label": "six-same-slot",
+      "placed": true,
+      "dc": 7,
+      "tri": 17342,
+      "geo": 15,
+      "prog": 8,
+      "obj": 6,
+      "file": "contract-six.png"
+    },
+    {
+      "label": "mix-corridor-pergola-people-tree",
+      "placed": true,
+      "dc": 25,
+      "tri": 70718,
+      "geo": 19,
+      "prog": 18,
+      "obj": 4,
+      "file": "contract-mix.png"
+    },
+    {
+      "label": "after-clear",
+      "dc": 3,
+      "tri": 14,
+      "geo": 19,
+      "prog": 18,
+      "obj": 0
+    }
+  ],
+  "envBaseline": {
+    "dc": 3,
+    "tri": 14
+  },
+  "console": []
+}

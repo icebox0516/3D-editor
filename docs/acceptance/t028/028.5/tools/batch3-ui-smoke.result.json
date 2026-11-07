@@ -1,0 +1,36 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "花架连廊",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：红棕",
+      "切换到「碳化棕」"
+    ],
+    "dotSwatches": [
+      "rgb(138, 90, 58)",
+      "rgb(94, 58, 40)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "当前色卡：碳化棕",
+    "activeAfter": [
+      false,
+      true
+    ],
+    "store": "{\"asset_pergola_corridor\":\"carbonized\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 4346,
+    "triAfterB": 5790,
+    "dcAfterA": 9,
+    "dcAfterB": 11,
+    "storeAfterPlace": "{}"
+  },
+  "storeAfterReload": "{}"
+}

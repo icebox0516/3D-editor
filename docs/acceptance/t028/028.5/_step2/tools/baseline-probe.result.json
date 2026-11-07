@@ -1,0 +1,26 @@
+{
+  "before": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "afterClear": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "mixed": {
+    "drawCalls": 7,
+    "triangles": 2902,
+    "geometries": 16,
+    "textures": 5,
+    "programs": 8,
+    "objects": 1
+  }
+}
