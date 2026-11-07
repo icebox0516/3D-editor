@@ -1,0 +1,8 @@
+[20428:13428:1107/192438.884:ERROR:sandbox\policy\win\sandbox_win.cc:805] Sandbox cannot access executable C:\Users\admin\AppData\Local\ms-playwright\chromium-1248\chrome-win64\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+[20428:34688:1107/192438.934:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.
+
+DevTools listening on ws://127.0.0.1:9364/devtools/browser/322a5cb5-61d0-41f7-a8e8-e18817028d6e
+[20428:16400:1107/192439.108:ERROR:content\browser\network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.
+[20428:16400:1107/192759.468:ERROR:ui\compositor\compositor_animation_observer.cc:65] CompositorAnimationObserver is active for too long (180.319s) location=Button@ui\views\controls\button\button.cc:669
+[20428:16400:1107/192759.468:ERROR:ui\compositor\compositor_animation_observer.cc:65] CompositorAnimationObserver is active for too long (92.0471s) location=BoundsAnimator@ui\views\animation\bounds_animator.cc:24
+[20428:16400:1107/192759.468:ERROR:ui\compositor\compositor_animation_observer.cc:65] CompositorAnimationObserver is active for too long (92.0193s) location=TabIcon@chrome\browser\ui\views\tabs\tab\tab_icon.cc:92

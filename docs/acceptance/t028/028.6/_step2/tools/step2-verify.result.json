@@ -1,0 +1,90 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "results": [
+    {
+      "label": "mid",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-mid.png"
+    },
+    {
+      "label": "side",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-side.png"
+    },
+    {
+      "label": "two",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 5518,
+        "obj": 2,
+        "prog": 8
+      },
+      "file": "bridge-two.png"
+    },
+    {
+      "label": "rail-near",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-rail-near.png"
+    },
+    {
+      "label": "soffit",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-soffit.png"
+    },
+    {
+      "label": "topview",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-topview.png"
+    },
+    {
+      "label": "marble",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 2766,
+        "obj": 1,
+        "prog": 8
+      },
+      "file": "bridge-marble.png"
+    }
+  ],
+  "turntableConsole": []
+}

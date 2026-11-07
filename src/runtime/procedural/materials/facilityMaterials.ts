@@ -77,7 +77,18 @@
  *   廊架同值直复用〔#9aa0a6/0.85/0.4 逐位一致——螺栓轴向 X vs 廊架轴向 Z =
  *   沿轴拉丝语义同构位移位，Φ12mm 小件方向非显性 O-1 同则；消费者序
  *   路灯杆→标识牌柱→岗亭框架→配电柜五金→廊架螺栓→连廊螺栓〕，见
- *   asset_pergola_corridor 模块头）。
+ *   asset_pergola_corridor 模块头）；
+ * T028.6 景观桥消费谱系一新增一直复用——建筑件域第六成员**一新增两槽一直复用**
+ *   （Step 2 两裁定：桥身石面组〔桥身 Extrude + 拱圈块石 ×17 部件〕**新键
+ *   stone-course**〔rock-grain 否决：竖向侵蚀槽为风化立石语言〔028.3/028.5/
+ *   028.6 假山三连否决先例〕+ 帧域双失真——ROCK 段设计帧「u 环绕/v 全高归一」
+ *   vs 桥身 Extrude WorldUVGenerator 世界米尺度帧，u×34 在世界域 = 34 周期/m
+ *   密集竖纹 + facRockSoil 基部暗带画在拱脚贴水位语义错误 ⇒ 分基面新键——帧域
+ *   检验链第六案例〔世界尺度帧〕；tile-course 否决：构造周期律族内方向互异
+ *   〔瓦垄沿 u 檐口向 ↔ 条石 bed joint 沿 v 水平行〕；grain-fine 否决〔组 0〕：
+ *   零方向槽不能承载侧墙条石层理第一读向〕+ 石栏杆组〔64 部件〕**grain-fine
+ *   直复用**〔细料石机切微颗粒——做法域中性键第五消费者：灯壳→翻盖板→配电柜
+ *   百叶/基座→亭宝顶→桥石栏杆〕，见 asset_garden_bridge 模块头与配方注释）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -893,6 +904,82 @@ facColorMul = vec3(facTileCourse * (1.0 - 0.07 * facTileLapSeam) * facTileHip * 
 facRoughDelta = (0.5 - facTileTri) * 0.10 + (facTileGrain - 0.5) * 0.05 + 0.04 * facTileLapSeam;`, // ridge crests slightly glossier (water-run faces), valleys dustier
 };
 
+/** 石桥条石砌筑面（T028.6 asset_garden_bridge 桥身石面组——园桥语义首证 + 拱曲线
+ *  结构语言首证的材质承重面）：石拱桥砌筑做法 = 「拱券块石 + 侧墙条石」（Spec @1.0
+ *  §5 石桥主调 Verified 行原文 + §8 近距「侧墙条石砌缝、拱券镶边石层理」）——
+ *  「水平 bed joint 行 + per-course 错缝竖缝」为桥身侧面（桥纵剖大面——第一身份面）
+ *  的主读向。
+ *  **rock-grain 直复用否决记档（本任务核心裁决位之一，027 承接评估三问范式）**：
+ *  ①语义域——rock-grain 竖向侵蚀槽 = 风化立石语言（雨水沿世界竖直侵蚀单石暴露
+ *  面，ROCK 段注释原文；028.3 配电柜混凝土 / 028.5 汀步 / 028.6 假山三连否决
+ *  先例）；石拱桥桥身 = 人工砌筑构造体（条石层理构造排布律——bed joint 水平缝 +
+ *  错缝竖缝），无竖直侵蚀竖纹语境；②**帧域双失真（承重否决位——世界尺度帧，
+ *  帧域检验链第六案例：柱面〔027.1〕→ 极坐标〔027.5〕→ 语义距离场〔027.6〕→
+ *  盒式六面〔028.1〕→ 构造排布〔028.4〕→ 本例世界尺度帧）**——rock-grain 设计帧
+ *  为「u 环绕/v 全高归一」（garden_rock 柱面 0–1 归一域），本资产桥身 Extrude
+ *  WorldUVGenerator 为**世界米尺度帧**（盖面〔桥纵剖大面〕u=x∈±4.75/v=y∈0..2.75、
+ *  侧带 v=1−z，1 uv 单位 = 1m）：u×34 侵蚀槽在世界域 = 34 周期/m 竖纹——9.5m
+ *  桥身侧面 320+ 条高频噪声条纹（风化竖纹尺度失真 ~10×）+ facRockSoil 基部暗带
+ *  smoothstep(0.04,0.30,v) 画在 v=y 米域 = 拱脚 8.7cm 窄暗带（归一域 30% 高度
+ *  意图几何尺度缩 9×）且埋土语义画在拱脚贴水位（Spec P1「拱脚贴水」）语义错误；
+ *  ③共享 program 约束——ROCK 段正服务 garden_rock 消费中，配方键不变不能为桥身
+ *  单方改共享段 ⇒ 分基面新键（pebble-smooth/stepping-grain/rockery-grain 先例
+ *  同构）。**直复用成立条件（若撤销否决）**：桥身为风化立石语义且归一化 uv 帧
+ *  ——石砌语义与世界米帧两条件皆不满足。
+ *  tile-course 否决（构造周期律族内）：瓦垄条纹沿 u（檐口向）+ 搭接缝行/垂脊暗带
+ *  为陶瓦构造层；条石层理 = 沿桥长水平 bed joint 行（v 向行条纹）——方向相反 +
+ *  构造层语义互斥（瓦垄搭接 ↔ 石砌灰缝）⇒ 族内独立键。grain-fine 否决〔组 0〕：
+ *  全各向同性零方向槽，侧墙条石层理第一读向零承载（028.4 瓦面否决同型——
+ *  「构造排布条纹需构造周期律而非噪声」）。
+ *  结构（uv 帧 = Step 1 冻结：桥身 Extrude 世界米域主帧 + 拱圈块石 Box 0–1 副域
+ *  ——同组混合尺度域为本资产独有帧位，参数按世界域主设计、Box 副域自然密度
+ *  演绎）：bed joint 水平行 = fract(v/0.32) 三角波平方（0.32m 层高工程定档——
+ *  Spec 无条石层高硬锚记档，028.4 垄距 0.18m 工程定档同则；桥高 2.75 ≈ 8.6 层）
+ *  + 行位扰动（per-course vnoise ±0.22 周期——手工砌筑行线微错位，行可数性保持，
+ *  vs rock-grain 风化破碎）+ 错缝竖缝（fract(u/0.52 + per-course hash 相位)——
+ *  running bond 错缝，0.52m 条石长工程定档；head joint 幅度 −9% 弱于 bed joint
+ *  −14%〔主缝/次缝层级〕）+ 块间色差/矿物斑（低频 vnoise vUv×0.8：世界域
+ *  ~1.2m 石材矿物斑/风化斑〔§8 近距〕+ Box 0–1 域每拱圈块整体色调——同参数
+ *  双域双重合理：大幅面矿物斑 + 块石间色差）+ 细凿颗粒（hash 480×）+ 拱脚
+ *  湿暗带（v<0.55 渐变 −8%——拱脚贴水 P1/水线渍痕语义；世界域 v=y 成立，
+ *  Box 域拱圈块下部同构）。
+ *  Box 副域已知取舍记档：①拱圈块石各面 0–1——±Y 拱腹/拱背大面（1.06×2.4）上
+ *  ~3 行/面读作拱腹镶边层理（Spec P1「拱券层理」/§4 层级 1「拱边镶边石层叠收分」
+ *  现实读向兼容）；②竖直边侧带 u=y 错域——竖缝画成端面水平线（2.75/0.52 ≈ 5
+ *  条）与层理行（v=1−z 水平线）两组不同间距水平纹叠加，端面次级面近距读作
+ *  不规则层理记档；③拱腹弧带边向混合——纹向随边摆动读作弧面砌缝（拱腹砌缝
+ *  随拱轴走向）兼容。
+ *  糙度：缝行微糙 +0.05（灰浆积尘）、颗粒 ±0.08、斑 ±0.06——底材 0.85 哑光域
+ *  保持（Step 1 冻结值）。
+ *  差异化位（vs 谱系既有配方）：rock-grain = 矿物斑 × 竖向侵蚀槽 × 粗颗粒（风化
+ *  方向条痕）；tile-course = 构造等距可数排布条纹（u 向垄 + 陶瓦搭接层）；
+ *  rockery-grain = 缝场 rim 线勾缝（u 语义场调制）——本配方 = **水平层理行 ×
+ *  per-course 错缝竖缝**（世界米尺度帧上的双向构造排布律 + 层内错缝相位 + 拱脚
+ *  湿带）的石砌体语言（世界尺度帧 + per-course 错缝相位为谱系新维度）。跨卡底色
+ *  （青灰/汉白玉——整桥换石材，两组同值同变）走材质 uniform 共享 program
+ *  （rock-grain 跨卡同则）。
+ *  成本 9× hash21 等效（2× vnoise + 3× hash——stepping-grain 10× 同档内）。 */
+const PATTERN_STONE_COURSE: FacilityPattern = {
+  key: 'stone-course',
+  body: /* glsl */ `
+// ashlar stone masonry on the extruded bridge body (world-scale uv: elevation faces u=x/v=y in meters, extrusion band v=1-z;
+// arch voussoir boxes join with 0-1 uv -- dual density domains by design, see pattern doc):
+// horizontal bed joints (~0.32m construct-laid courses) with per-course hand-laid row-line breakup
+// + running-bond head joints (per-course hash phase offset) + block-tone mineral mottle + fine chiseled grain + spring-line water darkening
+float facStoneRow = vUv.y / 0.32; // course coordinate in the meter domain
+float facStoneCourseId = floor(facStoneRow);
+float facStoneWarp = facVnoise(vec2(vUv.x * 0.9, facStoneCourseId * 0.61)) * 0.22; // per-course misalignment (rows stay countable, vs rock-grain weathering breakup)
+float facStoneBed = abs(fract(facStoneRow + facStoneWarp) * 2.0 - 1.0); // 1 mid-course / 0 bed joint
+float facStonePhase = facHash21(vec2(facStoneCourseId, 7.31)); // per-course bond offset (running bond)
+float facStoneHead = abs(fract(vUv.x / 0.52 + facStonePhase) * 2.0 - 1.0); // 1 mid-block / 0 head joint
+float facStoneJoint = (0.86 + 0.14 * facStoneBed * facStoneBed) * (0.91 + 0.09 * facStoneHead * facStoneHead); // bed joint primary / head joint secondary
+float facStoneTone = facVnoise(vUv * 0.8 + vec2(3.7, 9.1)); // world domain ~1.2m mineral/weathering patches / 0-1 voussoir faces read as per-block tone
+float facStoneGrain = facHash21(vUv * 480.0);
+float facStoneWet = 1.0 - 0.08 * (1.0 - smoothstep(0.0, 0.55, vUv.y)); // arch-spring waterline staining (v = world y on elevations; voussoir lower half analog)
+facColorMul = vec3((0.90 + 0.10 * facStoneTone) * facStoneJoint * facStoneWet * (0.985 + 0.03 * (facStoneGrain - 0.5)));
+facRoughDelta = (facStoneGrain - 0.5) * 0.08 + (facStoneTone - 0.5) * 0.06 + (1.0 - facStoneJoint) * 0.05; // mortar joints read slightly rougher (dust-holding)`,
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -1036,4 +1123,12 @@ export function createFacilityPlanedTimberMaterial(params: FacilityBaseParams): 
  *  见配方注释） */
 export function createFacilityTileCourseMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_TILE_COURSE);
+}
+
+/** 石桥条石砌筑面（T028.6 asset_garden_bridge 桥身石面组——preset 消费面，跨卡共享键）：
+ *  底材（石桥卡色 + 哑光糙度）+ 水平 bed joint 层理行/per-course 错缝竖缝/块间色差
+ *  矿物斑/拱脚湿暗带配方（rock-grain 风化立石语言 + 世界尺度帧双失真 / tile-course
+ *  构造周期族内方向互异 / grain-fine 零方向槽三级否决 ⇒ 独立配方键，见配方注释） */
+export function createFacilityStoneCourseMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_STONE_COURSE);
 }

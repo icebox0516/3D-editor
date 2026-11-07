@@ -1,0 +1,36 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "景观桥",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：青灰",
+      "切换到「汉白玉」"
+    ],
+    "dotSwatches": [
+      "rgb(141, 144, 139)",
+      "rgb(220, 214, 200)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "当前色卡：汉白玉",
+    "activeAfter": [
+      false,
+      true
+    ],
+    "store": "{\"asset_garden_bridge\":\"marble-white\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 4142,
+    "triAfterB": 5518,
+    "dcAfterA": 9,
+    "dcAfterB": 11,
+    "storeAfterPlace": "{}"
+  },
+  "storeAfterReload": "{}"
+}

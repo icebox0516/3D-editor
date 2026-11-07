@@ -1,0 +1,101 @@
+{
+  "shots": [
+    {
+      "label": "rail-closeup-az100",
+      "placed": true,
+      "dc": 7,
+      "tri": 2766,
+      "obj": 1,
+      "file": "identity-rail-closeup-az100.png"
+    },
+    {
+      "label": "crown-closeup",
+      "placed": true,
+      "dc": 7,
+      "tri": 2766,
+      "obj": 1,
+      "file": "identity-crown-closeup.png"
+    },
+    {
+      "label": "diff-vs-stepping-stone",
+      "placed": true,
+      "dc": 9,
+      "tri": 3534,
+      "obj": 2,
+      "file": "diff-vs-stepping-stone.png"
+    },
+    {
+      "label": "diff-vs-pergola",
+      "placed": true,
+      "dc": 11,
+      "tri": 4278,
+      "obj": 2,
+      "file": "diff-vs-pergola.png"
+    },
+    {
+      "label": "diff-vs-corridor",
+      "placed": true,
+      "dc": 11,
+      "tri": 5654,
+      "obj": 2,
+      "file": "diff-vs-corridor.png"
+    },
+    {
+      "label": "diff-vs-pavilion",
+      "placed": true,
+      "dc": 13,
+      "tri": 5638,
+      "obj": 2,
+      "file": "diff-vs-pavilion.png"
+    },
+    {
+      "label": "diff-six-kinds",
+      "placed": true,
+      "dc": 33,
+      "tri": 11550,
+      "obj": 6,
+      "file": "diff-six-kinds.png"
+    },
+    {
+      "label": "scale-under-arch-az90",
+      "placed": true,
+      "dc": 17,
+      "tri": 4718,
+      "obj": 2,
+      "file": "scale-under-arch-az90.png"
+    },
+    {
+      "label": "scale-under-arch-az35",
+      "placed": true,
+      "dc": 17,
+      "tri": 4718,
+      "obj": 2,
+      "file": "scale-under-arch-az35.png"
+    },
+    {
+      "label": "scale-at-steps-az35",
+      "placed": true,
+      "dc": 17,
+      "tri": 4718,
+      "obj": 2,
+      "file": "scale-at-steps-az35.png"
+    },
+    {
+      "label": "scale-at-steps-az90",
+      "placed": true,
+      "dc": 17,
+      "tri": 4718,
+      "obj": 2,
+      "file": "scale-at-steps-az90.png"
+    },
+    {
+      "label": "with-tree",
+      "placed": true,
+      "dc": 11,
+      "tri": 70170,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    }
+  ],
+  "console": []
+}

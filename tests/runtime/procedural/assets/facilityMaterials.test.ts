@@ -99,6 +99,20 @@
  *   metal-brush-pole 与廊架螺栓/路灯杆同键 + 跨卡共享 program〔木变栓不变——
  *   D44 #1 建筑件第五例〕+ 未知卡回退默认卡 + 零新键键级证据〔连廊注入键 ⊆
  *   既有消费者键并集 11 键零扩张〕）。
+ * - T028.6 Step 2 增补（景观桥——建筑件域第六成员**一新增一直复用**：桥身
+ *   新键 stone-course〔rock-grain 风化立石语言 + 世界尺度帧双失真〔桥身
+ *   Extrude WorldUVGenerator 世界米域 vs ROCK 段归一帧——u×34 = 34 周期/m
+ *   密集竖纹 + facRockSoil 基部暗带画在拱脚贴水位〕/ tile-course 构造周期族内
+ *   方向互异 / grain-fine 零方向槽三级否决 ⇒ 分基面新键——帧域检验链第六案例〕+
+ *   石栏杆 grain-fine 直复用〔细料石机切微颗粒——做法域中性键第五消费者〕，
+ *   资产 build 行 Step 2 重接线）：注入存在性与零纹理、与既有配方键互异
+ *   （三级否决的键级证据）+ stone-course 跨底色共享键（青灰 default/汉白玉
+ *   marble-white 整桥换石材两卡）、garden_bridge build 接线（0 组新键跨卡
+ *   共享 + 1 组 grain-fine 与配电柜/亭宝顶同键异底材跨资产共享 + 双组随卡
+ *   同变〔全石资产退化态〕+ roughness 0.85/0.8 Step 1 冻结微差 + 未知卡回退
+ *   默认卡）、源组装（bed joint 构造周期频率 + per-course 错缝相位 + 矿物斑/
+ *   拱脚湿带变量 + 零侵蚀槽〔不含 rock 公共段〕+ 跨底色源逐字一致 + 展开配平
+ *   同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -120,11 +134,13 @@ import {
   createFacilityRubberMoldMaterial,
   createFacilitySteppingMossMaterial,
   createFacilitySteppingStoneMaterial,
+  createFacilityStoneCourseMaterial,
   createFacilityStumpBarkDecayedMaterial,
   createFacilityStumpBarkMaterial,
   createFacilityStumpFaceMaterial,
   createFacilityTileCourseMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
+import { build as buildGardenBridge } from '../../../../src/runtime/procedural/assets/asset_garden_bridge.asset';
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
 import { build as buildPavilion } from '../../../../src/runtime/procedural/assets/asset_garden_pavilion.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
@@ -346,6 +362,18 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
     expect(tile.customProgramCacheKey()).toBe('facility:tile-course');
     expect(tile).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
     for (const slot of TEXTURE_SLOTS) expect(tile[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+  });
+
+  it('stone-course 工厂直出（T028.6）：挂 onBeforeCompile + USE_UV + facility:stone-course 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 桥身石面卡代表值（default 青灰 #8d908b——实配在 asset_garden_bridge build 行；
+    // 哑光 roughness 0.85 = Step 1 冻结值〔块石砌筑粗面〕）
+    const stone = createFacilityStoneCourseMaterial({ color: 0x8d908b, metalness: 0, roughness: 0.85 });
+    crafted.push(stone);
+    expect(isInjected(stone)).toBe(true);
+    expect(stone.defines?.USE_UV).toBe('');
+    expect(stone.customProgramCacheKey()).toBe('facility:stone-course');
+    expect(stone).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+    for (const slot of TEXTURE_SLOTS) expect(stone[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
   });
 });
 
@@ -832,6 +860,70 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
       expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
     }
   });
+
+  it('stone-course（T028.6）：与既有配方键互异（含 rock-grain〔世界尺度帧 + 风化语义双否决〕/tile-course〔构造周期族内方向互异〕/grain-fine〔组 0 零方向槽〕——三级否决的键级证据）；跨底色共享键（整桥换石材两卡）；garden_bridge build 接线 0 组新键 + 1 组 grain-fine 直复用（双组随卡同变——全石资产退化态）', () => {
+    // 消费语义（Step 2 两裁定，一新增一直复用）：桥身 = 条石砌筑层理（Spec §5
+    // 石桥主调「拱券块石 + 侧墙条石」Verified——bed joint 水平行 + per-course
+    // 错缝竖缝构造排布律）——rock-grain 竖向侵蚀槽为风化立石语言（028.3/028.5/
+    // 028.6 假山三连否决先例）且设计帧为「u 环绕/v 全高归一」归一域，桥身
+    // Extrude WorldUVGenerator 为世界米尺度帧（盖面 u=x/v=y、侧带 v=1−z）：
+    // u×34 在世界域 = 34 周期/m 密集竖纹 + facRockSoil 基部暗带画在拱脚贴水位
+    //（P1）语义错误 ⇒ 分基面新键（帧域检验链第六案例：世界尺度帧）；tile-course
+    // 构造周期条纹沿 u（檐口向）+ 陶瓦搭接/垂脊构造层，条石层理 = v 向水平行
+    // 方向相反族内互异；grain-fine 零方向槽不能承载层理第一读向（028.4 同型）。
+    // 石栏杆 = 细料石机切微颗粒（grain-fine 做法域中性键第五消费者——栏杆件
+    // 中小件各向同性安全，宝顶 0.28m 小件先例同则）
+    const grey = createFacilityStoneCourseMaterial({ color: 0x8d908b, metalness: 0, roughness: 0.85 });
+    const marble = createFacilityStoneCourseMaterial({ color: 0xdcd6c8, metalness: 0, roughness: 0.85 }); // 汉白玉暖白副卡（Spec #24 双卡域）
+    crafted.push(grey, marble);
+    expect(grey.customProgramCacheKey()).toBe('facility:stone-course');
+    expect(marble.customProgramCacheKey()).toBe(grey.customProgramCacheKey()); // 整桥换石材：底色差异走材质 uniform，不占 program
+    // 三级直复用否决的键级证据
+    expect(grey.customProgramCacheKey()).not.toBe('facility:rock-grain'); // rock-grain 否决：风化立石语言 + 世界尺度帧双失真（帧域检验链第六案例）
+    expect(grey.customProgramCacheKey()).not.toBe('facility:tile-course'); // tile-course 否决：构造周期族内方向互异（u 向垄 ↔ v 向行）
+    expect(grey.customProgramCacheKey()).not.toBe('facility:grain-fine'); // grain-fine 否决〔组 0〕：零方向槽不能承载侧墙条石层理
+    // garden_bridge build 接线（资产侧键级证据）：0 桥身石面组 = stone-course 新键
+    //（跨卡共享 program）/ 1 石栏杆组 = grain-fine 直复用
+    const [bridgeMain, bridgeRail] = materialsOf(buildTracked(buildGardenBridge));
+    expect(bridgeMain.customProgramCacheKey()).toBe('facility:stone-course');
+    expect(bridgeRail.customProgramCacheKey()).toBe('facility:grain-fine');
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：grain-fine ↔ 配电柜深色构件/基座 + 亭宝顶——异底材 ×3 槽跨资产共享）
+    const [, cabinetDark, , cabinetPlinth] = materialsOf(buildTracked(buildPowerCabinet));
+    const [, , pavilionFinial] = materialsOf(buildTracked(buildPavilion)); // 亭分层序 = [瓦面, 木构, 宝顶]
+    expect(bridgeRail.customProgramCacheKey()).toBe(cabinetDark.customProgramCacheKey());
+    expect(bridgeRail.customProgramCacheKey()).toBe(cabinetPlinth.customProgramCacheKey());
+    expect(bridgeRail.customProgramCacheKey()).toBe(pavilionFinial.customProgramCacheKey());
+    expect(bridgeRail.color.getHexString()).not.toBe(cabinetDark.color.getHexString()); // 异底材证据（#8d908b 青灰石 vs #1f2326 深色构件）
+    // Step 1 冻结底材微差：主体粗面 0.85 / 栏杆细料石微光 0.8（分组立注入位证据）
+    expect(bridgeMain.roughness).toBe(0.85);
+    expect(bridgeRail.roughness).toBe(0.8);
+    // 汉白玉卡：双组随卡同变（全石资产退化态——无跨卡恒定材质组，整桥换石材）+
+    // 两组键不变（跨卡共享 program——底色走 uniform）
+    const [marbleMain, marbleRail] = materialsOf(buildTracked(() => buildGardenBridge({ preset: 'marble-white' })));
+    expect(marbleMain.customProgramCacheKey()).toBe(bridgeMain.customProgramCacheKey());
+    expect(marbleRail.customProgramCacheKey()).toBe(bridgeRail.customProgramCacheKey());
+    expect(marbleMain.color.getHexString()).not.toBe(bridgeMain.color.getHexString()); // 青灰 ↔ 汉白玉
+    expect(marbleMain.color.getHexString()).toBe('dcd6c8'); // Spec #24 白/暖白域工程定档（D44 #7）
+    expect(marbleRail.color.getHexString()).toBe(marbleMain.color.getHexString()); // 双组同值同变
+    expect(bridgeMain.color.getHexString()).toBe('8d908b'); // default 卡青灰锚（芝麻灰花岗岩/青石域，Spec #24）
+    // 未知卡回退默认卡：双组键与色不变（回退路径验证跨卡共享 program）
+    const [unknownMain, unknownRail] = materialsOf(buildTracked(() => buildGardenBridge({ preset: 'nonexistent-card' })));
+    expect(unknownMain.customProgramCacheKey()).toBe(bridgeMain.customProgramCacheKey());
+    expect(unknownMain.color.getHexString()).toBe(bridgeMain.color.getHexString());
+    expect(unknownRail.customProgramCacheKey()).toBe(bridgeRail.customProgramCacheKey());
+    expect(unknownRail.color.getHexString()).toBe(bridgeRail.color.getHexString());
+    // 新键键级证据：stone-course ∉ 既有消费者键并集（11 键——本资产贡献第 12 键）；
+    // grain-fine ∈ 并集（直复用零扩张）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    for (const material of [...materialsOf(buildTracked(buildPergola)), ...materialsOf(buildTracked(buildPavilion))]) {
+      if (isInjected(material)) existingKeys.add(material.customProgramCacheKey());
+    }
+    expect(existingKeys.size).toBe(11);
+    expect(existingKeys.has('facility:stone-course')).toBe(false); // 新键不在既有并集——防配方键撞车串 program
+    expect(existingKeys.has(bridgeRail.customProgramCacheKey())).toBe(true); // grain-fine 直复用 ⊆ 既有键集
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：无共享与零纹理资源', () => {
@@ -1204,6 +1296,54 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     const tile = createFacilityTileCourseMaterial({ color: 0x667079, metalness: 0, roughness: 0.85 });
     crafted.push(tile);
     const assembled = assemble(tile);
+    const expanded = expandIncludes(assembled.fragmentShader);
+    expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+    expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+    expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
+    expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+    // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+    expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+    expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+    expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+    expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+  });
+
+  it('石桥条石砌筑配方（T028.6）：组装后含 bed joint 构造周期（v/0.32 频率证据）+ per-course 错缝相位 + 矿物斑/拱脚湿带变量；零侵蚀槽（不含 rock 公共段——独立主体）；跨底色源逐字一致；顶点无 vFacNormal', () => {
+    const grey = createFacilityStoneCourseMaterial({ color: 0x8d908b, metalness: 0, roughness: 0.85 });
+    const marble = createFacilityStoneCourseMaterial({ color: 0xdcd6c8, metalness: 0, roughness: 0.85 });
+    crafted.push(grey, marble);
+    const assembled = assemble(grey);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:stone-course');
+    expect(assembled.fragmentShader).toContain('facStoneBed'); // bed joint 水平层理行（构造周期律——Spec §5 侧墙条石第一读向）
+    expect(assembled.fragmentShader).toContain('vUv.y / 0.32'); // 层高频率证据（0.32m 层高工程定档 × 世界米尺度帧——桥高 2.75 ≈ 8.6 层）
+    expect(assembled.fragmentShader).toContain('facStonePhase'); // per-course 错缝相位（running bond——层内竖缝错位）
+    expect(assembled.fragmentShader).toContain('facStoneHead'); // 错缝竖缝（head joint 次缝 −9% 弱于 bed joint −14%）
+    expect(assembled.fragmentShader).toContain('facStoneWarp'); // 行位扰动（手工砌筑行线微错位——可数性保持 vs rock-grain 风化破碎）
+    expect(assembled.fragmentShader).toContain('facStoneTone'); // 块间色差/矿物斑（世界域 ~1.2m 斑 + Box 域每拱圈块色调——双域同参数）
+    expect(assembled.fragmentShader).toContain('facStoneWet'); // 拱脚湿暗带（拱脚贴水 P1/水线渍痕——世界域 v=y 成立）
+    expect(assembled.fragmentShader).not.toContain('facRockStreak'); // 零竖向侵蚀槽（rock-grain 直复用否决的源级证据——独立主体不含 rock 公共段）
+    expect(assembled.fragmentShader).not.toContain('facRockMottle');
+    expect(assembled.fragmentShader).not.toContain('facRockSoil'); // 零基部埋土暗带（归一域语义画在拱脚贴水位 = 帧域失真否决位）
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = Step 1 冻结 uv 帧（Extrude 世界米域 + Box 0–1 副域混合尺度帧）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(marble).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(marble).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非面族分闸类配方，顶点保持原样
+  });
+
+  it('石桥条石砌筑配方（T028.6）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const stone = createFacilityStoneCourseMaterial({ color: 0x8d908b, metalness: 0, roughness: 0.85 });
+    crafted.push(stone);
+    const assembled = assemble(stone);
     const expanded = expandIncludes(assembled.fragmentShader);
     expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
     expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变

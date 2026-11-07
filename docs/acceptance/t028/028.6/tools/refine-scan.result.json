@@ -1,0 +1,98 @@
+{
+  "archHole": {
+    "cols": {
+      "cx860": {
+        "holeTop": 505,
+        "holeBottom": 505,
+        "heightPx": 1
+      },
+      "cx910": {
+        "holeTop": 522,
+        "holeBottom": 622,
+        "heightPx": 101
+      },
+      "cx960": {
+        "holeTop": 518,
+        "holeBottom": 623,
+        "heightPx": 106
+      },
+      "cx1010": {
+        "holeTop": 524,
+        "holeBottom": 624,
+        "heightPx": 101
+      },
+      "cx1060": {
+        "holeTop": 539,
+        "holeBottom": 625,
+        "heightPx": 87
+      }
+    },
+    "rows": {
+      "y545": {
+        "brightLo": 600,
+        "brightHi": 1350,
+        "midSpan": [
+          834,
+          1073
+        ],
+        "widthPx": 240
+      },
+      "y560": {
+        "brightLo": 600,
+        "brightHi": 1350,
+        "midSpan": [
+          810,
+          1097
+        ],
+        "widthPx": 288
+      },
+      "y575": {
+        "brightLo": 600,
+        "brightHi": 1350,
+        "midSpan": [
+          791,
+          1116
+        ],
+        "widthPx": 326
+      },
+      "y590": {
+        "brightLo": 600,
+        "brightHi": 1350,
+        "midSpan": [
+          774,
+          1133
+        ],
+        "widthPx": 360
+      },
+      "y605": {
+        "brightLo": 600,
+        "brightHi": 1350,
+        "midSpan": [
+          760,
+          1147
+        ],
+        "widthPx": 388
+      }
+    }
+  },
+  "panelBandScan": {
+    "y440": {
+      "mean": 189.8,
+      "valleys": [
+        "850(144.1,w18)",
+        "886(140.4,w84)",
+        "952(142.1,w10)",
+        "1020(138.7,w86)",
+        "1058(141.9,w18)"
+      ]
+    },
+    "y460": {
+      "mean": 177.2,
+      "valleys": [
+        "798(138.9,w156)",
+        "956(142.5,w8)",
+        "1038(136.4,w154)"
+      ]
+    }
+  }
+}

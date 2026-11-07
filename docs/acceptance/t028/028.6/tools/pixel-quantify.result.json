@@ -1,0 +1,121 @@
+{
+  "baselineStats": {
+    "baseline": {
+      "lum": 127.952,
+      "greyPct": 44.216,
+      "greyMean": [
+        32.7,
+        35,
+        40.5
+      ],
+      "sampled": 518400
+    },
+    "retake": {
+      "lum": 127.954,
+      "greyPct": 44.216,
+      "greyMean": [
+        32.7,
+        35.1,
+        40.5
+      ],
+      "sampled": 518400
+    },
+    "step2mid": {
+      "lum": 127.949,
+      "greyPct": 44.223,
+      "greyMean": [
+        32.7,
+        35.1,
+        40.5
+      ],
+      "sampled": 518400
+    }
+  },
+  "retakeDiff": {
+    "diffPixels": 212,
+    "diffViewport": 3,
+    "total": 2073600,
+    "bboxViewport": [
+      1241,
+      161,
+      1313,
+      318
+    ],
+    "meanDeltaViewport": [
+      0,
+      -0.3,
+      0
+    ]
+  },
+  "crossSessionDiff": {
+    "diffPixels": 8405,
+    "diffViewport": 249,
+    "total": 2073600,
+    "bboxViewport": [
+      1616,
+      131,
+      1640,
+      259
+    ],
+    "meanDeltaViewport": [
+      -2.6,
+      -1.9,
+      -0.8
+    ]
+  },
+  "unknownCardDiff": {
+    "diffPixels": 154,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null
+  },
+  "cardDiff": {
+    "diffPixels": 89147,
+    "diffViewport": 80991,
+    "total": 2073600,
+    "bboxViewport": [
+      774,
+      131,
+      1640,
+      735
+    ],
+    "meanDeltaViewport": [
+      62.9,
+      62.2,
+      59.1
+    ]
+  },
+  "archScan": {
+    "widestRow": {
+      "y": 300,
+      "brightRun": 1101,
+      "xStart": 400,
+      "xEnd": 1500
+    },
+    "holeCenterX": 950,
+    "holeTopY": null,
+    "holeBottomY": 418,
+    "holeWidthPx": 1101,
+    "holeHeightPx": null,
+    "ratioWH": null,
+    "accountRatio": "构造账目 span/rise = 8.0/2.2 = 3.64（矢跨比 1/3.64 ∈ #8 陡拱带 1/2–1/4 主消费带）"
+  },
+  "postScan": {
+    "rows": {
+      "y250": {
+        "mean": 198.8,
+        "valleys": []
+      },
+      "y280": {
+        "mean": 212.2,
+        "valleys": []
+      },
+      "y310": {
+        "mean": 226.9,
+        "valleys": []
+      }
+    },
+    "note": "近侧栏杆带柱位暗谷（设计每侧 7 柱：桥头 ±4.375/±3.15/±1.45/0——段距 1.23–1.80 非等距〔踏面吸附〕，非等距校验不适用，柱位存在性承证）"
+  }
+}
