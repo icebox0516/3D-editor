@@ -45,7 +45,21 @@
  *   竖纹成立，锁芯块 3–5cm 小件拉丝方向非显性——028.1 螺栓 O-1 消费距极限
  *   同则〕；警示黄/牌面白 plain 不注入〔GB 2894 安全色块纯色读向——注入颗粒
  *   伤害标准安全色辨识，最小集纪律不建键，028.2 玻璃 plain 同则〕，见
- *   asset_power_cabinet 模块头）。
+ *   asset_power_cabinet 模块头）；
+ * T028.4 亭消费谱系两直复用 + 新键 tile-course——建筑件域第四成员**一新增两复用**
+ *   （Step 2 三裁定：木构组 timber-planed 直复用〔028.1 廊架键——碳化木亭柱梁
+ *   Spec §5 木主域深棕红棕 Verified，盒式六面帧轴向混向面族分闸承接：柱 Y 长轴
+ *   四侧面 v 竖纹 / 檐檩圆柱侧面沿轴纤维 / 角梁近竖直高度基 ±Y 面沿长轴 / 坐凳
+ *   ±Y 面沿长轴全成立；椽头 0.11m 小件方向非显性——028.1 螺栓 O-1 消费距极限
+ *   同则记档〕+ 宝顶组 grain-fine 直复用〔无釉哑光陶质微颗粒 = Spec #25「粗糙
+ *   陶土质感」域；0.28m 小件中距顶点收束读向无方向性需求，各向同性安全
+ *   ——消费者序 灯壳→垃圾桶翻盖板→配电柜百叶/基座→亭宝顶〕；瓦面组 **新键
+ *   tile-course**〔grain-fine 否决——全各向同性零方向槽〔028.3 消费注释定位
+ *   「条数节奏由几何横条承载」〕而瓦垄几何已裁归材质面〔Step 1 模块头〕⇒
+ *   第一身份面瓦垄读向零承载；rock-grain 否决——竖向侵蚀槽方向恰同型但噪声
+ *   破碎沟脊不可数 + facRockSoil 埋土暗带画在檐口语义错误；wood-slats 否决
+ *   ——年轮环带横向条纹垂直于垄向 ⇒ 分基面新键〔帧域检验链第五案例〕；角部
+ *   扇形放射由面片局部走向承载〔Step 1 冻结 uv 帧 + 声明〕，见配方注释〕）。
  *
  * 技术路线：纯 onBeforeCompile 注入（L2）——MeshStandardMaterial 不换血，保留
  *   InstancedMesh 合批（instanceMatrix）、instanceColor 变体乘算（three r186 通路：
@@ -799,6 +813,68 @@ facColorMul = facTimberArc * (0.93 + 0.14 * facTimberFiber) * mix(vec3(0.92, 0.8
 facRoughDelta = (facTimberFiber - 0.5) * 0.12 - (1.0 - facTimberArc) * 0.08; // oiled satin: latewood bands glossier`,
 };
 
+/** 亭瓦瓦垄面（T028.4 asset_garden_pavilion 瓦面组——屋顶语言首证的材质承重面）：
+ *  小青瓦/筒瓦垄构造排布——「瓦垄顺坡向平行、角部放射」为屋面层第一身份面
+ *  读向（Spec §1 #9 / §4 层级 6「远中近全档〔第一身份面〕」/ §9 近距；[P1][P4]
+ *  瓦垄清晰可数 + 角部扇形放射双槽双问）。
+ *  **grain-fine（Step 1 基线）直复用否决记档**：grain-fine = 全各向同性橘皮
+ *  微起伏 + 白噪微点（028.3 消费注释定位原文「条数节奏由几何横条承载」）——
+ *  零方向槽 ⇒ 瓦垄条纹读向零承载；而瓦垄几何已被 Step 1 裁定不做（26 垄 ×4 面
+ *  波形将破 1500 tri 域内单体线——资产模块头「瓦垄归 Step 2 材质面 uv 帧候选」）
+ *  ⇒ 直复用 = 第一身份面中近距瓦垄可数读向丢失。
+ *  **rock-grain 直复用否决记档（方向巧合同型的语义否决）**：rock-grain 竖向
+ *  侵蚀槽 vnoise(u×34, v×2.4) 帧域形态恰为「v 长条 × u 重复」——与瓦垄同型；
+ *  但 ①语义——侵蚀槽 = 风化立石语言（ROCK 段注释原文），瓦垄 = 陶瓦构造搭接
+ *  排布（铺设规则等距、[P1][P4] 中近距可数），smoothstep(0.30,0.62) 噪声阈值
+ *  沟脊宽窄随机读作风化破碎不可数；②附带层——facRockSoil 基部埋土暗带（v 低
+ *  端接地变暗）画在檐口 = 埋深语义错误 + 矿物斑 0.15 幅度为岩面语感 vs 陶瓦
+ *  均匀底色；③共享 program 约束——ROCK 段正服务 garden_rock 消费中，键不变
+ *  不能为亭瓦单方改共享段 ⇒ 分基面新键（pebble-smooth/stepping-grain/rockery-
+ *  grain 先例同构——帧域检验链第五案例：柱面→极坐标→语义距离场→盒式六面→
+ *  本例「构造排布条纹需构造周期律而非噪声」）。**直复用成立条件（若撤销
+ *  否决）**：瓦面为风化侵蚀语义或垄可数性不承重——Spec #9 两者皆反。
+ *  wood-slats 顺带否决：年轮环带 fract(v×9) 为横向闭合条纹（垂直于垄向）读向
+ *  直接错误。
+ *  结构（uv 帧 = Step 1 冻结：u 沿檐口 0–1 / v 檐口→顶点 0–1，每面独立 [0,1]；
+ *  四面网格角部外扩/起翘 ⇒ 等距 u 条纹随面片局部走向扇开 = 角部放射近似承载
+ *  ——分层表冻结声明）：瓦垄 = fract(u×26) 三角波平方（垄亮/沟暗圆润陶弧；
+ *  26 周期/坡 × 檐口全长 2×2.39=4.78m ≈ 0.18m 垄距——小青瓦垄距常识带工程
+ *  定档，Spec 无垄距硬锚记档）+ 轻微铺设不齐（vnoise 垄位扰动 ±0.15 周期——
+ *  手工铺设微错位，可数性保持，vs rock-grain 风化破碎）+ 横向搭接缝行
+ *  （fract(v×12) 窄暗线 ~3cm——小青瓦上下搭接露长档近距细节）+ 垂脊暗带
+ *  （u 两端 smoothstep 窄带 −12%——四面交界角线 = 4 垂脊深色线汇于宝顶
+ *  #23 承重锚的材质侧呼应，现实垂脊脊筒/灰浆色深于瓦面 [P1]；屋面平滑法线下
+ *  交线折角阴影弱，暗带补偿攒尖轮廓剪影）+ 无釉陶面微颗粒（hash 高频弱幅
+ *  ——grain-fine 陶质微起伏收缩版）。
+ *  糙度：垄凸微光 −0.05（水流受光面）/ 沟谷微糙 +0.05（积尘）/ 缝行 +0.04
+ *  ——底材 0.85 哑光域保持（Spec #25 无釉哑光）。DoubleSide 檐下仰视底面渲
+ *  同一配方：垄条纹在望板底面读作沿坡向拼板缝、垂脊带读作角部枋影——檐下
+ *  仰视主读向由椽头带几何承载，轻微语义位移记档（parasol 伞面 DoubleSide
+ *  双面同纹同则）。
+ *  差异化位（vs 谱系既有配方）：wood-slats = 板条年轮环带（横向闭合条纹）；
+ *  rock-grain = 噪声破碎侵蚀槽（风化不可数）；stump-bark = 纵裂皮沟（皮语言）
+ *  ——本配方 = **构造等距可数排布条纹**（fract 周期律 + 轻扰动）的瓦垄语言
+ *  （构造周期律为谱系新维度）。跨卡底色（青灰 default / 树脂深灰黑候选域）走
+ *  材质 uniform 共享 program（rock-grain 跨卡同则）。
+ *  成本 4× hash21 等效（1× vnoise + 1× hash——rubber-mold 同档）。 */
+const PATTERN_TILE_COURSE: FacilityPattern = {
+  key: 'tile-course',
+  body: /* glsl */ `
+// tiled roof face (u along the eave / v eave->apex, per-face frame frozen by asset Step 1; corner fan-out carried by the per-face mesh walk):
+// countable construct-laid courses (ridge/valley striping running down-slope, 26 per face at ~0.18m real pitch, gentle hand-laid misalignment keeps them countable)
+// + cross-lap seam rows + hip-line darkening at the u seams (four hips converge on the finial) + unglazed ceramic micro grain
+float facTileWarp = facVnoise(vec2(vUv.x * 26.0, vUv.y * 1.3)); // hand-laid course misalignment (gentle -- countability kept, vs rock-grain weathering breakup)
+float facTilePos = vUv.x * 26.0 + (facTileWarp - 0.5) * 0.30;
+float facTileTri = abs(fract(facTilePos) * 2.0 - 1.0); // 1 = ridge crest / 0 = valley
+float facTileCourse = 0.84 + 0.16 * facTileTri * facTileTri; // shallow unglazed ceramic relief, mid-range countable
+float facTileLapF = fract(vUv.y * 12.0 + (facTileWarp - 0.5) * 0.25);
+float facTileLapSeam = 1.0 - smoothstep(0.0, 0.06, min(facTileLapF, 1.0 - facTileLapF)); // 1 at each lap edge -> ~3cm dark seam line
+float facTileHip = 1.0 - 0.12 * (1.0 - smoothstep(0.0, 0.04, min(vUv.x, 1.0 - vUv.x))); // hip-ridge darkening at face seams (4 hips -> finial, #23)
+float facTileGrain = facHash21(vUv * 620.0);
+facColorMul = vec3(facTileCourse * (1.0 - 0.07 * facTileLapSeam) * facTileHip * (0.985 + 0.03 * (facTileGrain - 0.5)));
+facRoughDelta = (0.5 - facTileTri) * 0.10 + (facTileGrain - 0.5) * 0.05 + 0.04 * facTileLapSeam;`, // ridge crests slightly glossier (water-run faces), valleys dustier
+};
+
 // ── 材质工厂（每次调用 new 材质 + 独立注入闭包；配方 key 不变则共享 program）──
 
 /** 长椅木条：底材暖褐 + 木纹配方（板间差异依赖资产侧板条 uv 烘偏移） */
@@ -934,4 +1010,12 @@ export function createFacilityRockeryMossMaterial(params: FacilityBaseParams): T
  *  底色微变配方（wood-slats 直复用否决 ⇒ 独立配方键，见配方注释） */
 export function createFacilityPlanedTimberMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
   return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_TIMBER_PLANED);
+}
+
+/** 亭瓦瓦垄面（T028.4 asset_garden_pavilion 瓦面组——preset 消费面，跨卡共享键）：底材
+ *  （青灰陶瓦卡色 + 无釉哑光糙度）+ 构造等距瓦垄/搭接缝行/垂脊暗带/陶面微颗粒
+ *  配方（grain-fine 零方向槽与 rock-grain 噪声破碎侵蚀槽皆否决 ⇒ 独立配方键，
+ *  见配方注释） */
+export function createFacilityTileCourseMaterial(params: FacilityBaseParams): THREE.MeshStandardMaterial {
+  return injectFacilityPattern(new THREE.MeshStandardMaterial(params), PATTERN_TILE_COURSE);
 }

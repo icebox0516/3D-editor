@@ -80,6 +80,18 @@
  *   板变框不变 D44 #1 建筑件第三例〕+ 1/3 组 grain-fine 同配方异底材共享键〔深色
  *   构件/混凝土基座〕+ 2 组 metal-brush-pole 直复用 + 与既有消费者同键的直复用证据
  *   + 4/5 组安全色块 plain 断言 + 零新键键级证据〔配电柜全部注入键 ⊆ 既有九键集〕）。
+ * - T028.4 Step 2 增补（亭——建筑件域第四成员**一新增两复用**：瓦面新键
+ *   tile-course〔grain-fine 全各向同性零方向槽不能承载瓦垄 u 向构造周期条纹
+ *   + rock-grain 噪声破碎侵蚀槽不可数 ⇒ 分基面新键——帧域检验链第五案例〕+
+ *   木构 timber-planed 直复用 + 宝顶 grain-fine 直复用，瓦面 build 行 Step 2
+ *   重接线）：注入存在性与零纹理、与既有配方键互异（含 grain-fine〔Step 1 基线
+ *   否决〕/rock-grain〔方向同型的语义否决〕/wood-slats——三级否决的键级证据）+
+ *   tile-course 跨底色共享键（青灰 default/树脂深灰黑代表值）、pavilion build
+ *   接线（0 组新键跨卡共享 + 1 组 timber-planed 直复用〔瓦变木不变——D44 #1
+ *   建筑件第四例〕+ 2 组 grain-fine 与配电柜同键异底材跨资产共享 +
+ *   DoubleSide 檐下仰视接线面）、源组装（u×26 构造周期条纹频率 + 搭接缝行 +
+ *   垂脊暗带变量 + 零侵蚀槽〔不含 rock 公共段〕+ 不含 grain-fine 变量〔独立
+ *   主体〕+ 跨底色源逐字一致 + 展开配平同口径）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -104,8 +116,10 @@ import {
   createFacilityStumpBarkDecayedMaterial,
   createFacilityStumpBarkMaterial,
   createFacilityStumpFaceMaterial,
+  createFacilityTileCourseMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
+import { build as buildPavilion } from '../../../../src/runtime/procedural/assets/asset_garden_pavilion.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
 import { build as buildPowerCabinet } from '../../../../src/runtime/procedural/assets/asset_power_cabinet.asset';
 import { build as buildStreetlamp, meta as streetlampMeta } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
@@ -312,6 +326,18 @@ describe('设施材质阶段（T002.4 阶段二）：注入存在性', () => {
     expect(timber.customProgramCacheKey()).toBe('facility:timber-planed');
     expect(timber).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
     for (const slot of TEXTURE_SLOTS) expect(timber[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
+  });
+
+  it('tile-course 工厂直出（T028.4）：挂 onBeforeCompile + USE_UV + facility:tile-course 缓存键，仍为 MeshStandardMaterial 且零纹理', () => {
+    // 底材参数 = 亭瓦面卡代表值（default 青灰 #667079——实配在 asset_garden_pavilion build 行；
+    // 无釉哑光 roughness 0.85 = Spec #25 灰青无釉哑光陶土质感域）
+    const tile = createFacilityTileCourseMaterial({ color: 0x667079, metalness: 0, roughness: 0.85 });
+    crafted.push(tile);
+    expect(isInjected(tile)).toBe(true);
+    expect(tile.defines?.USE_UV).toBe('');
+    expect(tile.customProgramCacheKey()).toBe('facility:tile-course');
+    expect(tile).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+    for (const slot of TEXTURE_SLOTS) expect(tile[slot], `${slot} 应为空`).toBeNull(); // 纯注入零纹理
   });
 });
 
@@ -690,6 +716,58 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
       expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
     }
   });
+
+  it('tile-course（T028.4）：与既有配方键互异（含 grain-fine〔Step 1 基线否决〕/rock-grain〔方向同型的语义否决〕/wood-slats——三级否决的键级证据）；跨底色共享键；pavilion build 接线 0 组新键 + 1 组 timber-planed 直复用（瓦变木不变）+ 2 组 grain-fine 与配电柜同键异底材', () => {
+    // 消费语义（Step 2 三裁定，一新增两复用）：瓦面 = 构造等距可数瓦垄条纹
+    // （Spec §1 #9 / §4 层级 6 第一身份面读向）——grain-fine 全各向同性零方向槽
+    //（028.3 消费注释定位「条数节奏由几何横条承载」，而本资产瓦垄几何已裁归
+    // 材质面〔Step 1 模块头〕⇒ 零承载）/ rock-grain 竖向侵蚀槽方向恰同型但噪声
+    // 破碎不可数 + facRockSoil 埋土暗带画在檐口语义错误 / wood-slats 年轮环带
+    // 横向条纹垂直于垄向 ⇒ 分基面新键（帧域检验链第五案例）；木构 = 028.1 廊架键
+    // 直复用（碳化木 Spec §5 木主域，盒式六面帧面族分闸承接）；宝顶 = grain-fine
+    // 陶质微颗粒直复用（0.28m 小件各向同性安全——Step 1「与瓦面同配方」设计随
+    // 瓦面换键解体，独持 grain-fine）
+    const tile = createFacilityTileCourseMaterial({ color: 0x667079, metalness: 0, roughness: 0.85 });
+    const resin = createFacilityTileCourseMaterial({ color: 0x2f3236, metalness: 0, roughness: 0.88 }); // 树脂深灰黑候选域代表值（[Q4] 快筛不建卡——仅 program 共享证据）
+    crafted.push(tile, resin);
+    expect(tile.customProgramCacheKey()).toBe('facility:tile-course');
+    expect(resin.customProgramCacheKey()).toBe(tile.customProgramCacheKey()); // 底色差异走材质 uniform，不占 program
+    // 三级直复用否决的键级证据
+    expect(tile.customProgramCacheKey()).not.toBe('facility:grain-fine'); // grain-fine（Step 1 基线）否决：零方向槽不能承载瓦垄条纹
+    expect(tile.customProgramCacheKey()).not.toBe('facility:rock-grain'); // rock-grain 否决：噪声破碎侵蚀槽不可数（方向同型的语义否决）
+    expect(tile.customProgramCacheKey()).not.toBe('facility:wood-slats'); // wood-slats 否决：年轮环带横向条纹垂直于垄向
+    // pavilion build 接线（资产侧键级证据）：0 瓦面组 = tile-course 新键（跨卡共享
+    // program）/ 1 木构组 = timber-planed 直复用 / 2 宝顶组 = grain-fine 直复用
+    const [tileMat, woodMat, finialMat] = materialsOf(buildTracked(buildPavilion));
+    expect(tileMat.customProgramCacheKey()).toBe('facility:tile-course');
+    expect(woodMat.customProgramCacheKey()).toBe('facility:timber-planed');
+    expect(finialMat.customProgramCacheKey()).toBe('facility:grain-fine');
+    expect(tileMat.side).toBe(THREE.DoubleSide); // 檐下仰视望板底面（parasol 伞面同型接线面）
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：timber ↔ 廊架木面、grain-fine ↔ 配电柜深色构件/基座）
+    const [pergolaWood] = materialsOf(buildTracked(buildPergola));
+    const [, cabinetDark, , cabinetPlinth] = materialsOf(buildTracked(buildPowerCabinet));
+    expect(woodMat.customProgramCacheKey()).toBe(pergolaWood.customProgramCacheKey()); // timber-planed ↔ 廊架
+    expect(finialMat.customProgramCacheKey()).toBe(cabinetDark.customProgramCacheKey()); // grain-fine ↔ 配电柜
+    expect(finialMat.customProgramCacheKey()).toBe(cabinetPlinth.customProgramCacheKey()); // 同配方异底材 ×2 槽共享 program
+    expect(finialMat.color.getHexString()).not.toBe(cabinetDark.color.getHexString()); // 异底材证据（#4a4f55 深陶灰 vs #1f2326 深色构件）
+    // 未知卡回退默认卡：三层键与色不变（瓦变木/宝不变——D44 #1 建筑件第四例；单卡资产以回退路径验证跨卡共享 program）
+    const [unknownTile, unknownWood, unknownFinial] = materialsOf(buildTracked(() => buildPavilion({ preset: 'nonexistent-card' })));
+    expect(unknownTile.customProgramCacheKey()).toBe(tileMat.customProgramCacheKey()); // 跨卡共享 program
+    expect(unknownTile.color.getHexString()).toBe(tileMat.color.getHexString()); // 回退默认卡（读侧之外第二层防御）
+    for (const [mat, base] of [
+      [unknownWood, woodMat],
+      [unknownFinial, finialMat],
+    ] as const) {
+      expect(mat.customProgramCacheKey()).toBe(base.customProgramCacheKey());
+      expect(mat.color.getHexString()).toBe(base.color.getHexString());
+    }
+    // 与既有配方互异：五资产全部注入键零扰动（仍收敛 9 个），新键不在其中——防配方键撞车串 program
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    expect(existingKeys.size).toBe(9);
+    expect(existingKeys.has('facility:tile-course')).toBe(false);
+  });
 });
 
 describe('设施材质阶段（T002.4 阶段二）：无共享与零纹理资源', () => {
@@ -1021,6 +1099,51 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
     expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
     expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
     expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径（vFacNormal 注入配平）
+    expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
+    // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
+    expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <color_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <roughnessmap_fragment>')).toBe(1);
+    expect(countOccurrences(assembled.fragmentShader, '#include <metalnessmap_fragment>')).toBe(1);
+    expect(assembled.fragmentShader).toContain('roughnessFactor = clamp(roughnessFactor + facRoughDelta');
+    expect(assembled.fragmentShader).toContain('metalnessFactor = clamp(metalnessFactor + facMetalDelta');
+    expect(assembled.fragmentShader).not.toContain('vColor'); // instanceColor 乘算链不被触碰
+  });
+
+  it('亭瓦瓦垄配方（T028.4）：组装后含构造周期条纹（u×26 频率证据）+ 轻铺设不齐 + 搭接缝行 + 垂脊暗带变量；零侵蚀槽（不含 rock 公共段）+ 不含 grain-fine 变量（独立主体）；跨底色源逐字一致；顶点无 vFacNormal', () => {
+    const tile = createFacilityTileCourseMaterial({ color: 0x667079, metalness: 0, roughness: 0.85 });
+    const resin = createFacilityTileCourseMaterial({ color: 0x2f3236, metalness: 0, roughness: 0.88 });
+    crafted.push(tile, resin);
+    const assembled = assemble(tile);
+    expect(assembled.fragmentShader).toContain('// facility-pattern:tile-course');
+    expect(assembled.fragmentShader).toContain('facTileCourse'); // 垄/沟构造周期条纹（fract 三角波平方——垄亮沟暗圆润陶弧）
+    expect(assembled.fragmentShader).toContain('facTileWarp'); // 轻微铺设不齐（可数性保持——vs rock-grain 风化破碎）
+    expect(assembled.fragmentShader).toContain('facTileLapSeam'); // 横向搭接缝行（小青瓦上下搭接露长档近距细节）
+    expect(assembled.fragmentShader).toContain('facTileHip'); // 垂脊暗带（u 两端窄带——4 垂脊深色线汇于宝顶 #23 材质侧呼应）
+    expect(assembled.fragmentShader).toContain('vUv.x * 26.0'); // 瓦垄频率证据（26 周期/坡 × 檐口 4.78m ≈ 0.18m 垄距工程定档）
+    expect(assembled.fragmentShader).not.toContain('facRockStreak'); // 零噪声侵蚀槽（rock-grain 直复用否决的源级证据——独立主体不含 rock 公共段）
+    expect(assembled.fragmentShader).not.toContain('facPeel'); // 不含 grain-fine 橘皮变量（Step 1 基线否决的源级证据）
+    expect(assembled.fragmentShader).toContain('facHash21'); // 公共噪声库注入
+    expect(assembled.fragmentShader).toContain('float facVnoise'); // 库完整性（非仅标记）
+    expect(assembled.fragmentShader).toContain('vUv'); // 程序化纹理域 = Step 1 冻结 uv 帧（u 沿檐 / v 檐口→顶点）
+    // 底色差异只走材质 uniform——同配方注入后的 shader 源逐字一致（program 收敛的源级证据）
+    expect(assemble(resin).fragmentShader).toBe(assembled.fragmentShader);
+    expect(assemble(resin).vertexShader).toBe(assembled.vertexShader);
+    expect(assembled.vertexShader).not.toContain('vFacNormal'); // 非面族分闸类配方，顶点保持原样
+  });
+
+  it('亭瓦瓦垄配方（T028.4）：完整片元源 include 全展开、配平差值不变、原生 chunk 原句保留、零 vColor 介入', () => {
+    // 与五资产 it.each 同口径：配平断言为注入前后差值不变（隔离本注入的结构完整性）
+    const braceDelta = (source: string): number => countOccurrences(source, '{') - countOccurrences(source, '}');
+    const pristineFragment = braceDelta(expandIncludes(THREE.ShaderLib.physical.fragmentShader));
+    const pristineVertex = braceDelta(THREE.ShaderLib.physical.vertexShader);
+    const tile = createFacilityTileCourseMaterial({ color: 0x667079, metalness: 0, roughness: 0.85 });
+    crafted.push(tile);
+    const assembled = assemble(tile);
+    const expanded = expandIncludes(assembled.fragmentShader);
+    expect(expanded).not.toContain('#include <'); // 展开完备（无未知/残留 chunk）
+    expect(braceDelta(expanded)).toBe(pristineFragment); // 片元结构配平差值不变
+    expect(braceDelta(assembled.vertexShader)).toBe(pristineVertex); // 顶点同口径
     expect(expanded).toContain('facColorMul'); // 配方代码在最终源内
     // 原生 chunk 原句保留（各恰一次——替换式注入未删改原句）+ delta 回收语句
     expect(countOccurrences(assembled.fragmentShader, '#include <map_fragment>')).toBe(1);

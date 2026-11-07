@@ -1,0 +1,25 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "四角亭",
+    "dotCount": 0,
+    "dotTitles": [],
+    "dotSwatches": [],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "dotCount": 0,
+    "store": null
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 4322,
+    "triAfterB": 5758,
+    "dcAfterA": 12,
+    "dcAfterB": 9
+  },
+  "console": []
+}

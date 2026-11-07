@@ -1,0 +1,44 @@
+{
+  "task": "T028.4 亭·四角攒尖（garden_pavilion）Step 3b 视觉验收取证",
+  "date": "2026-11-07",
+  "depth": "第二例起增量验收深度（D37 六步第 6 步 + D46 限定）+ 屋顶语言首证必答 + 契约转正位/GAP-H 必答 + 域界定档核对（不重裁）",
+  "env": {
+    "vite": "5173 (v8.2.2)",
+    "chrome": "chrome-for-testing 151.0.7922.34 (CDP 9362)",
+    "viewport": "1920x1080 DPR=1",
+    "lighting": "day 预设固定灯光 + freezeTime(25)",
+    "canary": "canvases 1292x932(主) + 88x88(轴) + 200x140(小地图) — 通过"
+  },
+  "verdict": {
+    "overall": "PASS",
+    "geometryIssues": [],
+    "materialIssues": [],
+    "contractGaps": [
+      "GAP-H 承接窗开工前裁定留痕未回填任务书（三选一无裁定记录；事实执行路径 = 维持资产侧自有断言重轨〔asset_garden_pavilion.test.ts:9-11 自记 + 9 it 交付〕；tests/support 仍两族 harness——归主代理收口，非资产缺陷）"
+    ]
+  },
+  "checks": {
+    "三必做①身份判定": "PASS — 识别四要件全证（攒尖 4 垂脊汇宝顶/凹曲屋面〔像素双帧弦残差全正 +13.8/+14.1 与 +11.7/+11.7〕/翼角起翘〔三通道：几何测试锁 + VLM 三帧 + az0 左角像素 +28.6~31.9px〕/柱列+额枋+坐憩件〔近距双横带清晰〕）；近缘差分三向全过（vs 廊架：实体屋面无透光+实心投影 vs 格栅漏空+条纹光斑；vs 岗亭：开敞柱列可看穿 vs 封闭箱体；vs 遮阳伞：建筑构件谱 vs 家具构件谱 + 面阔 1.5-1.8× 伞径）；四件同场互不混淆 + 体量层级 + 宝顶全场最高；中距不退化（d9 四要素剪影可辨）",
+    "三必做②统一基线帧": "PASS — baseline.png（az35/el10/d9+freezeTime25）；三统计（lum 126.814/126.813/126.808 跨会话）+ 视口区逐位零差三组：批内复拍 diffViewport 0（165 差异全 UI）、跨会话 vs _step2/pavilion-mid diffViewport 0（1625 全 UI）、未知卡 diffViewport 0（1617 全 UI）",
+    "三必做③契约缺口记档": "PASS — GAP-H 1 项记档归主代理；契约对账全表精算全命中",
+    "色卡链横向（单卡首例适配）": "PASS — 瓦色域均色 [98.3,117.2,141.9] vs swatch [102,112,121] 灰蓝族吻合（ΔB+21 = day 环境光色温特性）；未知卡回退 tri/dc 逐位同 + 帧视口区逐位零差；UI 单卡不渲染色点条（dotCount 0 探针查明——UI 单卡行为非缺陷）",
+    "尺度横照（人可入驻）": "PASS — 1.68m 站姿人同点亭中心：站定/净空充裕不碰头（构造账目净空 0.72m）/无穿模/无玩具感巨人感；步态帧同构；树顶 y432 高于瓦顶 y510 像素定位（VLM 400 像素替代）；体量层级四件可读",
+    "冒烟": "PASS — building 分栏 + 卡名「四角亭」+ dotCount 0（单卡）；点击放置 ×2 真实命令管线：triA 4322=14+2×1436+ghost1436 → triB 5758=14+4×1436、dc 9 同槽合桶不增、Y 0.00 贴地、大纲 OBJECTS 2；console 0",
+    "console 零错误零警告（含转台）": "PASS — 本会话四批 CDP 收集器全空（批 1 含转台 az 0/60/120/180/240/300 双亭）+ 批 5 纯本地",
+    "就位语义": "PASS — 柱脚贴地 minY=0（无台基形制）+ 全机位 VLM 零悬浮 + Y 0.00 状态栏 + 阴影紧贴接触面",
+    "屋顶语言身份必答": "PASS — 凹曲线（像素双帧全正 + VLM 三机位 + 五段弦坡角递增测试锁）+ 翼角（三通道 + 角部瓦垄扇形放射 + 椽头随放射转向 + 老角梁可见）+ 宝顶中距可读 + 垂脊四面交线可辨",
+    "域界定档核对": "PASS — 三线判据成立（人可入驻 2.40 ∈ 带内 + 多构件 68 部件 + 契约第四消费者两组新增）；与候选文档 §4 零冲突；clearHeight 四例谱位链闭合（廊架通行↔岗亭值守↔配电柜不消费↔亭通行入驻）",
+    "树健康快检": "PASS — npm run check:layers OK 1052 文件；npm run typecheck 零错；npm test 未在本会话运行（归收口轮——028.3 同型记档）"
+  },
+  "contractLedger": {
+    "envBaseline": { "dc": 3, "tri": 14, "obj": 0, "note": "after-clear 实测；place({count:0}) 被 bootstrap.ts:770 Math.max(1,·) 钳 1——记档 O-9" },
+    "single": { "dc": 9, "tri": 2886, "formula": "3 + 3 groups×2 pass / 14 + 2×1436" },
+    "unknownCard": { "dc": 9, "tri": 2886, "pixel": "视口区逐位零差" },
+    "sixSameSlot": { "dc": 9, "tri": 17246, "formula": "14 + 12×1436；dc 与单亭逐位相同" },
+    "mix": { "dc": 23, "tri": 79294, "formula": "14 + 2×(1436+976+37228樟槽)" },
+    "uiPlaceTwo": { "triA": 4322, "triB": 5758, "dcB": 9 },
+    "afterClear": { "dc": 3, "tri": 14, "obj": 0 }
+  },
+  "observations": ["O-1 中距坐凳不可辨+「台基」误读（近距仲裁否决）", "O-2 VLM 400 ×4 帧实例（像素替代）", "O-3 VLM 目测数值不可靠实例集（方向正确数值以账目为准）", "O-4 角梁端头出头 2.6cm d6 物理极限", "O-5 檐口右角像素检测方法局限 + VLM「翼角略急」主观读向（三通道承证闭合）", "O-6 宝顶天空背景抗锯齿细碎（不返工）", "O-7 UI framed 帧第二亭取景框外（tri 精算承证）", "O-8 樟树槽敏感性再现", "O-9 DEV place({count:0}) 钳 1 记档"],
+  "artifacts": { "frames": 26, "tools": ["cdp.mjs(9362)", "batch1-identity", "batch2-diff-scale", "batch3-ui-smoke", "batch4-contract", "pixel-quantify", "probe-card-dom", "probe-canvas-rect"], "results": ["batch1-identity.result.json", "batch2-diff-scale.result.json", "batch3-ui-smoke.result.json", "batch4-contract.result.json", "pixel-quantify.result.json", "verdict.result.json"] }
+}

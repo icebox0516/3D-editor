@@ -1,0 +1,103 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "results": [
+    {
+      "label": "baseline",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "baseline.png"
+    },
+    {
+      "label": "baseline-retake",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "baseline-retake.png"
+    },
+    {
+      "label": "az215-backlit",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "identity-az215-backlit.png"
+    },
+    {
+      "label": "az90-side",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "identity-az90-side.png"
+    },
+    {
+      "label": "near-az35",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "identity-near-az35.png"
+    },
+    {
+      "label": "roof-silhouette-az90",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "roof-silhouette-az90-low.png"
+    },
+    {
+      "label": "roof-silhouette-az0",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "roof-silhouette-az0-low.png"
+    },
+    {
+      "label": "corner-az45",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "corner-az45.png"
+    },
+    {
+      "label": "eave-underside-az35",
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "eave-underside-az35.png"
+    }
+  ],
+  "turntableConsole": []
+}

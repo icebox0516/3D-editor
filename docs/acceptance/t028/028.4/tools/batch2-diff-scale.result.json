@@ -1,0 +1,85 @@
+{
+  "shots": [
+    {
+      "label": "diff-vs-pergola",
+      "placed": true,
+      "dc": 13,
+      "tri": 4398,
+      "obj": 2,
+      "file": "diff-vs-pergola.png"
+    },
+    {
+      "label": "diff-vs-pergola-az90",
+      "placed": true,
+      "dc": 13,
+      "tri": 4398,
+      "obj": 2,
+      "file": "diff-vs-pergola-az90.png"
+    },
+    {
+      "label": "diff-vs-guard-booth",
+      "placed": true,
+      "dc": 19,
+      "tri": 3630,
+      "obj": 2,
+      "file": "diff-vs-guard-booth.png"
+    },
+    {
+      "label": "diff-vs-parasol",
+      "placed": true,
+      "dc": 37,
+      "tri": 4534,
+      "obj": 2,
+      "file": "diff-vs-parasol.png"
+    },
+    {
+      "label": "diff-four-kinds",
+      "placed": true,
+      "dc": 51,
+      "tri": 6790,
+      "obj": 4,
+      "file": "diff-four-kinds.png"
+    },
+    {
+      "label": "in-stand-az35",
+      "placed": true,
+      "dc": 19,
+      "tri": 4838,
+      "obj": 2,
+      "file": "scale-in-stand-az35.png"
+    },
+    {
+      "label": "in-stand-az90",
+      "placed": true,
+      "dc": 19,
+      "tri": 4838,
+      "obj": 2,
+      "file": "scale-in-stand-az90.png"
+    },
+    {
+      "label": "in-walk-az55",
+      "placed": true,
+      "dc": 19,
+      "tri": 4838,
+      "obj": 2,
+      "file": "scale-in-walk-az55.png"
+    },
+    {
+      "label": "in-near-az120",
+      "placed": true,
+      "dc": 19,
+      "tri": 4838,
+      "obj": 2,
+      "file": "scale-in-near-az120.png"
+    },
+    {
+      "label": "with-tree",
+      "placed": true,
+      "dc": 13,
+      "tri": 70290,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    }
+  ],
+  "console": []
+}

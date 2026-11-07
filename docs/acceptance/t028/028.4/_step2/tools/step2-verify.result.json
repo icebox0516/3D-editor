@@ -1,0 +1,68 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "results": [
+    {
+      "label": "mid",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "pavilion-mid.png"
+    },
+    {
+      "label": "two",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 5758,
+        "obj": 2,
+        "prog": 9
+      },
+      "file": "pavilion-two.png"
+    },
+    {
+      "label": "roof-near",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "pavilion-roof-near.png"
+    },
+    {
+      "label": "corner-near",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "pavilion-corner-near.png"
+    },
+    {
+      "label": "eave-underside",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 2886,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "pavilion-eave-underside.png"
+    }
+  ],
+  "turntableConsole": []
+}
