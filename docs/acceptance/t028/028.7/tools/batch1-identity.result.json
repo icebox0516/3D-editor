@@ -1,0 +1,84 @@
+{
+  "shots": [
+    {
+      "label": "baseline",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "baseline.png"
+    },
+    {
+      "label": "baseline-retake",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "baseline-retake.png"
+    },
+    {
+      "label": "front-az90",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-front-az90.png"
+    },
+    {
+      "label": "window-near",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-window-near.png"
+    },
+    {
+      "label": "through-az90",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-through-az90.png"
+    },
+    {
+      "label": "through-az65",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-through-az65.png"
+    },
+    {
+      "label": "plinth-cap",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-plinth-cap.png"
+    },
+    {
+      "label": "az0-along",
+      "placed": true,
+      "dc": 7,
+      "tri": 342,
+      "prog": 7,
+      "file": "identity-az0-along.png"
+    }
+  ],
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "envBaseline": {
+    "dc": 3,
+    "tri": 14,
+    "geo": 15,
+    "prog": 7,
+    "obj": 0
+  },
+  "turntableConsole": []
+}

@@ -1,0 +1,77 @@
+{
+  "shots": [
+    {
+      "label": "diff-vs-barrier",
+      "placed": true,
+      "dc": 9,
+      "tri": 774,
+      "obj": 2,
+      "file": "diff-vs-barrier.png"
+    },
+    {
+      "label": "diff-vs-pergola",
+      "placed": true,
+      "dc": 11,
+      "tri": 1854,
+      "obj": 2,
+      "file": "diff-vs-pergola.png"
+    },
+    {
+      "label": "diff-vs-corridor",
+      "placed": true,
+      "dc": 11,
+      "tri": 3230,
+      "obj": 2,
+      "file": "diff-vs-corridor.png"
+    },
+    {
+      "label": "diff-vs-bridge",
+      "placed": true,
+      "dc": 11,
+      "tri": 3094,
+      "obj": 2,
+      "file": "diff-vs-bridge.png"
+    },
+    {
+      "label": "diff-vs-pavilion",
+      "placed": true,
+      "dc": 13,
+      "tri": 3214,
+      "obj": 2,
+      "file": "diff-vs-pavilion.png"
+    },
+    {
+      "label": "diff-six-kinds",
+      "placed": true,
+      "dc": 27,
+      "tri": 10798,
+      "obj": 6,
+      "file": "diff-six-kinds.png"
+    },
+    {
+      "label": "scale-person-az35",
+      "placed": true,
+      "dc": 17,
+      "tri": 2294,
+      "obj": 2,
+      "file": "scale-person-az35.png"
+    },
+    {
+      "label": "scale-person-az90",
+      "placed": true,
+      "dc": 17,
+      "tri": 2294,
+      "obj": 2,
+      "file": "scale-person-az90.png"
+    },
+    {
+      "label": "scale-with-tree",
+      "placed": true,
+      "dc": 11,
+      "tri": 67746,
+      "obj": 2,
+      "file": "scale-with-tree.png"
+    }
+  ],
+  "console": []
+}

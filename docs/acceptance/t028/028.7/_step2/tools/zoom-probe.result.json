@@ -1,0 +1,14 @@
+CDP driver error: page eval failed: {
+  "exceptionId": 1,
+  "text": "Uncaught",
+  "lineNumber": 5,
+  "columnNumber": 53,
+  "scriptId": "567",
+  "exception": {
+    "type": "object",
+    "subtype": "error",
+    "className": "TypeError",
+    "description": "TypeError: Cannot read properties of null (reading 'getImageData')\n    at <anonymous>:6:54\n    at <anonymous>:8:5",
+    "objectId": "-5566382040042568557.2.2"
+  }
+}

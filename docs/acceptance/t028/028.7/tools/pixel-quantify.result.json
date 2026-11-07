@@ -1,0 +1,213 @@
+{
+  "baselineStats": {
+    "baseline": {
+      "lum": 130.445,
+      "greyPct": 43.78,
+      "greyMean": [
+        31,
+        33.3,
+        38.6
+      ],
+      "sampled": 518400
+    },
+    "retake": {
+      "lum": 130.446,
+      "greyPct": 43.781,
+      "greyMean": [
+        31,
+        33.3,
+        38.6
+      ],
+      "sampled": 518400
+    },
+    "step2mid": {
+      "lum": 130.442,
+      "greyPct": 43.782,
+      "greyMean": [
+        31,
+        33.3,
+        38.7
+      ],
+      "sampled": 518400
+    }
+  },
+  "retakeDiff": {
+    "diffPixels": 134,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null
+  },
+  "crossSessionDiff": {
+    "diffPixels": 8432,
+    "diffViewport": 252,
+    "total": 2073600,
+    "bboxViewport": [
+      588,
+      131,
+      1640,
+      291
+    ],
+    "meanDeltaViewport": [
+      -2.6,
+      -1.9,
+      -0.8
+    ]
+  },
+  "unknownCardDiff": {
+    "diffPixels": 101,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null
+  },
+  "cardDiff": {
+    "diffPixels": 93400,
+    "diffViewport": 85201,
+    "total": 2073600,
+    "bboxViewport": [
+      820,
+      131,
+      1640,
+      716
+    ],
+    "meanDeltaViewport": [
+      -76.7,
+      -81.4,
+      -85.7
+    ]
+  },
+  "windowScan": {
+    "holeRow": 648,
+    "holeLeftX": null,
+    "holeRightX": null,
+    "holeWidthPx": null,
+    "holeCenterX": 0,
+    "holeTopY": null,
+    "holeBottomY": null,
+    "holeHeightPx": null,
+    "ratioWH": null,
+    "account": "设计 windowSize 0.80 见方（正方形）——el8 俯角竖向压缩 ≈cos8° 预期宽/高 ≈1.01；直棂 5 条均布（0.80/5=0.16 中距）"
+  },
+  "slatScan": {
+    "rows": {
+      "y618": {
+        "mean": null,
+        "valleys": []
+      },
+      "y648": {
+        "mean": null,
+        "valleys": []
+      },
+      "y678": {
+        "mean": null,
+        "valleys": []
+      }
+    },
+    "note": "洞内直棂暗谷计数（设计 5 条棂；VLM 目测 6/9–11 读向仲裁——028.6 O-1 目测不可靠同型）"
+  },
+  "flatBandScan": {
+    "rows": [
+      {
+        "y": 528,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 1.51,
+        "crossings": 3,
+        "rangeLum": [
+          "214",
+          "220"
+        ]
+      },
+      {
+        "y": 558,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "220",
+          "220"
+        ]
+      },
+      {
+        "y": 588,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "220",
+          "220"
+        ]
+      },
+      {
+        "y": 618,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "219",
+          "219"
+        ]
+      },
+      {
+        "y": 648,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 1.08,
+        "crossings": 3,
+        "rangeLum": [
+          "214",
+          "219"
+        ]
+      },
+      {
+        "y": 678,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "219",
+          "219"
+        ]
+      },
+      {
+        "y": 708,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "219",
+          "219"
+        ]
+      },
+      {
+        "y": 738,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "219",
+          "219"
+        ]
+      },
+      {
+        "y": 768,
+        "x0": 350,
+        "x1": 410,
+        "detrendStd": 0,
+        "crossings": 0,
+        "rangeLum": [
+          "219",
+          "219"
+        ]
+      }
+    ],
+    "note": "洞外平坦白墙带行去趋势残差（_step2 zoom-probe std=0.00 同型二次承证——周期条纹应表现为 crossings 高 + std 高；照明平滑渐变 = 低 crossings）"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "景墙",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：白粉墙",
+      "切换到「芝麻灰」"
+    ],
+    "dotSwatches": [
+      "rgb(232, 230, 222)",
+      "rgb(141, 144, 139)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "当前色卡：芝麻灰",
+    "activeAfter": [
+      false,
+      true
+    ],
+    "store": "{\"asset_garden_wall\":\"sesame-grey\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 506,
+    "triAfterB": 670,
+    "dcAfterA": 9,
+    "dcAfterB": 11,
+    "storeAfterSelect": "{\"asset_garden_wall\":\"sesame-grey\"}",
+    "storeAfterBackToDefault": "{}",
+    "storeAfterPlace": "{}"
+  },
+  "storeAfterReload": "{}"
+}

@@ -113,6 +113,17 @@
  *   默认卡）、源组装（bed joint 构造周期频率 + per-course 错缝相位 + 矿物斑/
  *   拱脚湿带变量 + 零侵蚀槽〔不含 rock 公共段〕+ 跨底色源逐字一致 + 展开配平
  *   同口径）。
+ * - T028.7 Step 2 增补（景墙——建筑件域第七成员**零新键**：墙面/横带两组
+ *   grain-fine 同键异底材直复用〔白粉墙粉刷抹面细腻矿物基面 + 混凝土勒脚/
+ *   压顶带——028.3 细骨料做法域同构；stone-course 抹灰盖缝/密缝干挂双卡皆无
+ *   外露砌缝语义 + 混合帧层理行落在漏窗构件语义错误 / 砖缝新键砖域卡未建 +
+ *   砖缝被抹灰覆盖无消费面 / rock-grain 风化立石语言 + 世界米帧失真 / plain
+ *   抹面微起伏非安全色纯色位特例——四级否决〕，资产 build 行 Step 2 重接线）：
+ *   garden_wall build 接线（0/1 组同键异底材共享 program + 0 组跨卡共享键
+ *   〔墙变带不变——D44 #1 建筑件第七例〕+ 1 组跨卡键与色恒定 + 与配电柜/
+ *   亭宝顶/桥栏杆同键跨资产共享〔消费者序第六资产〕+ Step 1 冻结底材值
+ *   0.9/0.85 + 未知卡回退默认卡 + 零新键键级证据〔景墙注入键 ⊆ 既有消费者
+ *   键并集 12 键零扩张〕）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -141,6 +152,7 @@ import {
   createFacilityTileCourseMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
 import { build as buildGardenBridge } from '../../../../src/runtime/procedural/assets/asset_garden_bridge.asset';
+import { build as buildGardenWall } from '../../../../src/runtime/procedural/assets/asset_garden_wall.asset';
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
 import { build as buildPavilion } from '../../../../src/runtime/procedural/assets/asset_garden_pavilion.asset';
 import { build as buildPergola } from '../../../../src/runtime/procedural/assets/asset_pergola.asset';
@@ -923,6 +935,76 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     expect(existingKeys.size).toBe(11);
     expect(existingKeys.has('facility:stone-course')).toBe(false); // 新键不在既有并集——防配方键撞车串 program
     expect(existingKeys.has(bridgeRail.customProgramCacheKey())).toBe(true); // grain-fine 直复用 ⊆ 既有键集
+  });
+
+  it('garden_wall 接线（T028.7）：0/1 组 grain-fine 同键异底材共享 program（四级否决零新键）+ 与配电柜/亭宝顶/桥栏杆同键跨资产共享（消费者序第六资产）+ 墙变带不变（D44 #1 建筑件第七例）+ Step 1 冻结底材值 + 未知卡回退默认卡', () => {
+    // 消费语义（Step 2 两裁定，零新键零注入）：墙面组 = 白粉墙粉刷抹面
+    //（石灰/纸筋灰细腻矿物基面——grain-fine 各向同性橘皮微起伏 + 白噪微点
+    // 与抹面细麻点同构，做法域同构位 = 028.3 配电柜 C25 混凝土细骨料基座）；
+    // 横带组 = 混凝土勒脚/压顶带（细骨料面 028.3 基座做法域先例）。四级否决：
+    // stone-course——白粉墙抹灰盖缝（#26「双面抹灰」砌缝被面层覆盖）+ 芝麻灰
+    // 大板密缝干挂（[22]「密缝」缝不显）两卡皆无外露砌筑条纹语义，且同组混合
+    // 帧上 bed joint 行落在 Box 0–1 副域漏窗构件（P1 堆塑白）语义错误；
+    // 砖缝新键——砖域卡未建（#31 第三色读向）+ 砖缝被抹灰覆盖无消费面；
+    // rock-grain——风化立石语言（三连否决先例）+ 世界米帧 u×34 = 34 周期/m
+    // 失真；plain——粉刷抹面微起伏是近距现实语义（非 028.3 警示黄安全色
+    // 纯色位特例）。grain-fine 各向同性零方向槽 = 世界米帧 + Box 0–1 帧混合
+    // 域均帧安全（028.3 百叶/基座帧安全先例——帧域检验链无失真位）
+    const [face, band] = materialsOf(buildTracked(buildGardenWall));
+    expect(face.customProgramCacheKey()).toBe('facility:grain-fine'); // 0 墙面组 = 细颗粒直复用
+    expect(band.customProgramCacheKey()).toBe(face.customProgramCacheKey()); // 1 横带 = 同配方异底材（共享 program）
+    expect(band.color.getHexString()).toBe('4d5052'); // 深色横带（P2 双问三段结构色判读）
+    expect(band.color.getHexString()).not.toBe(face.color.getHexString()); // 异底材证据（白粉墙 vs 深色横带）
+    expect(face.metalness).toBe(0); // 两组非金属基面
+    expect(band.metalness).toBe(0);
+    // Step 1 冻结底材值（分组立注入位证据——粉刷哑光 0.9 vs 横带 0.85，
+    // 028.6 桥 0.85/0.8 冻结微差同型）
+    expect(face.roughness).toBe(0.9);
+    expect(band.roughness).toBe(0.85);
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：grain-fine ↔
+    // 配电柜深色构件/基座 + 亭宝顶 + 桥石栏杆——做法域中性键消费者序第六资产：
+    // 灯壳→翻盖板→配电柜百叶/基座→亭宝顶→桥石栏杆→景墙）
+    const [, cabinetDark, , cabinetPlinth] = materialsOf(buildTracked(buildPowerCabinet));
+    const [, , pavilionFinial] = materialsOf(buildTracked(buildPavilion)); // 亭分层序 = [瓦面, 木构, 宝顶]
+    const [, bridgeRail] = materialsOf(buildTracked(buildGardenBridge));
+    expect(face.customProgramCacheKey()).toBe(cabinetDark.customProgramCacheKey());
+    expect(face.customProgramCacheKey()).toBe(cabinetPlinth.customProgramCacheKey());
+    expect(face.customProgramCacheKey()).toBe(pavilionFinial.customProgramCacheKey());
+    expect(face.customProgramCacheKey()).toBe(bridgeRail.customProgramCacheKey());
+    expect(face.color.getHexString()).not.toBe(cabinetDark.color.getHexString()); // 异底材证据（#e8e6de 白粉墙 vs #1f2326 深色构件）
+    // 芝麻灰卡：墙变带不变（D44 #1 建筑件第七例——028.3 板变框不变/028.4 瓦变
+    // 木不变/028.5 木变栓不变/028.6 全石退化态后回归恒定横带结构色态）：
+    // 0 组键不变（跨卡共享 program——底色走 uniform）+ 1 组键与色恒定
+    const [greyFace, greyBand] = materialsOf(buildTracked(() => buildGardenWall({ preset: 'sesame-grey' })));
+    expect(greyFace.customProgramCacheKey()).toBe(face.customProgramCacheKey()); // 跨卡共享 program
+    expect(greyFace.color.getHexString()).not.toBe(face.color.getHexString()); // 白粉墙 ↔ 芝麻灰
+    expect(greyFace.color.getHexString()).toBe('8d908b'); // 芝麻灰贴面现代档（Spec #30 + [B28] 桥同域互证）
+    expect(greyFace.roughness).toBe(face.roughness); // 底材微差跨卡恒定
+    expect(greyBand.customProgramCacheKey()).toBe(band.customProgramCacheKey()); // 带不变
+    expect(greyBand.color.getHexString()).toBe(band.color.getHexString());
+    // 未知卡回退默认卡：两组键与色不变（回退路径验证跨卡共享 program）
+    const [unknownFace, unknownBand] = materialsOf(buildTracked(() => buildGardenWall({ preset: 'nonexistent-card' })));
+    expect(unknownFace.customProgramCacheKey()).toBe(face.customProgramCacheKey());
+    expect(unknownFace.color.getHexString()).toBe(face.color.getHexString());
+    expect(unknownFace.color.getHexString()).toBe('e8e6de'); // default 白粉墙卡锚（Spec #29 域 Verified / 色值 Inferred 工程定档）
+    expect(unknownBand.customProgramCacheKey()).toBe(band.customProgramCacheKey());
+    expect(unknownBand.color.getHexString()).toBe(band.color.getHexString());
+    // 零新键键级证据：景墙全部注入键 ⊆ 既有消费者键并集（12 键——五资产 9 +
+    // timber-planed + tile-course + stone-course，本资产零贡献零扩张）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    for (const material of [
+      ...materialsOf(buildTracked(buildPergola)),
+      ...materialsOf(buildTracked(buildPavilion)),
+      ...materialsOf(buildTracked(buildGardenBridge)),
+    ]) {
+      if (isInjected(material)) existingKeys.add(material.customProgramCacheKey());
+    }
+    expect(existingKeys.size).toBe(12);
+    for (const material of [face, band]) {
+      expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
+    }
   });
 });
 

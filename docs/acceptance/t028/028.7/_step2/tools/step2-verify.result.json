@@ -1,0 +1,87 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "baseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "results": [
+    {
+      "label": "mid",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 342,
+        "obj": 1,
+        "prog": 7
+      },
+      "file": "wall-mid.png"
+    },
+    {
+      "label": "front",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 342,
+        "obj": 1,
+        "prog": 7
+      },
+      "file": "wall-front.png"
+    },
+    {
+      "label": "two",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 670,
+        "obj": 2,
+        "prog": 7
+      },
+      "file": "wall-two.png"
+    },
+    {
+      "label": "near",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 342,
+        "obj": 1,
+        "prog": 7
+      },
+      "file": "wall-near.png"
+    },
+    {
+      "label": "plinth",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 342,
+        "obj": 1,
+        "prog": 7
+      },
+      "file": "wall-plinth.png"
+    },
+    {
+      "label": "grey",
+      "placed": true,
+      "stats": {
+        "dc": 7,
+        "tri": 342,
+        "obj": 1,
+        "prog": 7
+      },
+      "file": "wall-grey.png"
+    }
+  ],
+  "turntableConsole": []
+}
