@@ -1,0 +1,56 @@
+{
+  "turntable": [
+    {
+      "az": 0,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    },
+    {
+      "az": 60,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    },
+    {
+      "az": 120,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    },
+    {
+      "az": 180,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    },
+    {
+      "az": 240,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    },
+    {
+      "az": 300,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8
+    }
+  ],
+  "shots": [
+    {
+      "label": "g1-bridge-railing-near",
+      "dc": 7,
+      "tri": 2766,
+      "file": "g1-bridge-railing-near.png"
+    },
+    {
+      "label": "cards-gate-front",
+      "dc": 15,
+      "tri": 350,
+      "file": "cards-gate-front.png"
+    }
+  ],
+  "console": [],
+  "collectorInit": "on"
+}

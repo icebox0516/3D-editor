@@ -1,0 +1,435 @@
+{
+  "tiers": [
+    {
+      "id": "asset_pergola",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 7,
+          "tri": 1526,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 7,
+          "tri": 30254,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 7,
+          "tri": 151214,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1045.3,
+        "mean": 0.96,
+        "p95": 2.1,
+        "max": 56.1,
+        "frames": 3137
+      }
+    },
+    {
+      "id": "asset_guard_booth",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 13,
+          "tri": 758,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 13,
+          "tri": 14894,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 13,
+          "tri": 74414,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1015.3,
+        "mean": 0.98,
+        "p95": 2.1,
+        "max": 10.5,
+        "frames": 3046
+      }
+    },
+    {
+      "id": "asset_power_cabinet",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 15,
+          "tri": 446,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 15,
+          "tri": 8654,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 3,
+          "tri": 14,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1244.3,
+        "mean": 0.8,
+        "p95": 1.7,
+        "max": 11.1,
+        "frames": 3733
+      }
+    },
+    {
+      "id": "asset_garden_pavilion",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 9,
+          "tri": 2886,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 9,
+          "tri": 57454,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 9,
+          "tri": 287214,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1310.3,
+        "mean": 0.76,
+        "p95": 1.7,
+        "max": 11.6,
+        "frames": 3931
+      }
+    },
+    {
+      "id": "asset_pergola_corridor",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 7,
+          "tri": 2902,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 7,
+          "tri": 57774,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 7,
+          "tri": 288814,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1156,
+        "mean": 0.87,
+        "p95": 1.8,
+        "max": 12.4,
+        "frames": 3468
+      }
+    },
+    {
+      "id": "asset_garden_bridge",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 7,
+          "tri": 2766,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 7,
+          "tri": 55054,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 7,
+          "tri": 275214,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1114.7,
+        "mean": 0.9,
+        "p95": 2,
+        "max": 10.6,
+        "frames": 3345
+      }
+    },
+    {
+      "id": "asset_garden_wall",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 7,
+          "tri": 342,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 7,
+          "tri": 6574,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 7,
+          "tri": 32814,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1166.8,
+        "mean": 0.86,
+        "p95": 1.8,
+        "max": 11.5,
+        "frames": 3501
+      }
+    },
+    {
+      "id": "asset_entrance_gate",
+      "tiers": [
+        {
+          "count": 1,
+          "dc": 9,
+          "tri": 182,
+          "obj": 1
+        },
+        {
+          "count": 20,
+          "dc": 9,
+          "tri": 3374,
+          "obj": 20
+        },
+        {
+          "count": 100,
+          "dc": 9,
+          "tri": 16814,
+          "obj": 100
+        }
+      ],
+      "fpsAt100": {
+        "fps": 1119.9,
+        "mean": 0.89,
+        "p95": 1.8,
+        "max": 10.5,
+        "frames": 3360
+      }
+    }
+  ],
+  "eightScene": {
+    "dc": 53,
+    "tri": 11710,
+    "obj": 8
+  },
+  "cycles10": [
+    {
+      "i": 0,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 1,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 2,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 3,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 4,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 5,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 6,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 7,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 8,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    },
+    {
+      "i": 9,
+      "placed": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 3374
+      },
+      "cleared": {
+        "geo": 22,
+        "tex": 5,
+        "prog": 15,
+        "tri": 14
+      }
+    }
+  ],
+  "shadowAB": {
+    "asset": "asset_pergola_corridor",
+    "count": 100,
+    "off": {
+      "mean": 0.6,
+      "p95": 1.4,
+      "fps": 1673.3
+    },
+    "on": {
+      "mean": 0.85,
+      "p95": 1.8,
+      "fps": 1182.6
+    },
+    "deltaMeanMs": 0.25
+  },
+  "env": {
+    "baseline": {
+      "dc": 3,
+      "tri": 14,
+      "geo": 15,
+      "prog": 8,
+      "tex": 5
+    },
+    "afterClear": {
+      "dc": 3,
+      "tri": 14,
+      "obj": 0,
+      "geo": 22,
+      "prog": 18
+    }
+  },
+  "consoleMidDump": [],
+  "consoleEndDump": [],
+  "collectorInit": "collector-b4-on"
+}

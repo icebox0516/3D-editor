@@ -1,0 +1,1020 @@
+{
+  "assets": [
+    {
+      "id": "asset_pergola",
+      "name": "廊架",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "红棕",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "carbonized",
+          "label": "碳化棕",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 756,
+      "triRuntime": 756,
+      "groupsRuntime": [
+        372,
+        384
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.8,
+          "max": 2.8
+        },
+        "widthRange": {
+          "min": 6.5,
+          "max": 6.5
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 2.795,
+        "H": 2.795,
+        "W": 6.5,
+        "X": 6.5,
+        "Z": 3.4
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0
+      ],
+      "constantGroups": [
+        1
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 756,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 756,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "carbonized",
+          "tri": 756,
+          "colors": [
+            "#5e3a28",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 756,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 372,
+          "color": "#8a5a3a",
+          "roughness": 0.55,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 384,
+          "color": "#9aa0a6",
+          "roughness": 0.4,
+          "metalness": 0.85,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_guard_booth",
+      "name": "岗亭",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "门卫银白",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "police",
+          "label": "警务蓝白",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 372,
+      "triRuntime": 372,
+      "groupsRuntime": [
+        60,
+        72,
+        156,
+        72,
+        12
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.8,
+          "max": 2.8
+        },
+        "widthRange": {
+          "min": 2.4,
+          "max": 2.4
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 2.8,
+        "H": 2.8,
+        "W": 2.4,
+        "X": 2.4,
+        "Z": 1.9
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0,
+        1
+      ],
+      "constantGroups": [
+        2,
+        3,
+        4
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 372,
+          "colors": [
+            "#c9ced4",
+            "#c9ced4",
+            "#878d93",
+            "#a9c3ce",
+            "#3a3f44"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 372,
+          "colors": [
+            "#c9ced4",
+            "#c9ced4",
+            "#878d93",
+            "#a9c3ce",
+            "#3a3f44"
+          ]
+        },
+        {
+          "card": "police",
+          "tri": 372,
+          "colors": [
+            "#2b4a75",
+            "#e8eaec",
+            "#878d93",
+            "#a9c3ce",
+            "#3a3f44"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 372,
+          "colors": [
+            "#c9ced4",
+            "#c9ced4",
+            "#878d93",
+            "#a9c3ce",
+            "#3a3f44"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 60,
+          "color": "#c9ced4",
+          "roughness": 0.42,
+          "metalness": 0.05,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 72,
+          "color": "#c9ced4",
+          "roughness": 0.42,
+          "metalness": 0.05,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 2,
+          "materialIndex": 2,
+          "tri": 156,
+          "color": "#878d93",
+          "roughness": 0.4,
+          "metalness": 0.85,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 3,
+          "materialIndex": 3,
+          "tri": 72,
+          "color": "#a9c3ce",
+          "roughness": 0.06,
+          "metalness": 0.05,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 4,
+          "materialIndex": 4,
+          "tri": 12,
+          "color": "#3a3f44",
+          "roughness": 0.6,
+          "metalness": 0.7,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_power_cabinet",
+      "name": "配电柜",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "电气灰",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "teal-green",
+          "label": "青绿",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 216,
+      "triRuntime": 216,
+      "groupsRuntime": [
+        36,
+        120,
+        24,
+        12,
+        12,
+        12
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 1.96,
+          "max": 1.96
+        },
+        "widthRange": {
+          "min": 0.9,
+          "max": 0.9
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 1.96,
+        "H": 1.96,
+        "W": 0.9,
+        "X": 0.9,
+        "Z": 0.6
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0
+      ],
+      "constantGroups": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 216,
+          "colors": [
+            "#c5c7c4",
+            "#1f2326",
+            "#8a8f94",
+            "#9a958c",
+            "#f2c00e",
+            "#f4f3ee"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 216,
+          "colors": [
+            "#c5c7c4",
+            "#1f2326",
+            "#8a8f94",
+            "#9a958c",
+            "#f2c00e",
+            "#f4f3ee"
+          ]
+        },
+        {
+          "card": "teal-green",
+          "tri": 216,
+          "colors": [
+            "#2dbea5",
+            "#1f2326",
+            "#8a8f94",
+            "#9a958c",
+            "#f2c00e",
+            "#f4f3ee"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 216,
+          "colors": [
+            "#c5c7c4",
+            "#1f2326",
+            "#8a8f94",
+            "#9a958c",
+            "#f2c00e",
+            "#f4f3ee"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 36,
+          "color": "#c5c7c4",
+          "roughness": 0.6,
+          "metalness": 0.2,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 120,
+          "color": "#1f2326",
+          "roughness": 0.75,
+          "metalness": 0.1,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 2,
+          "materialIndex": 2,
+          "tri": 24,
+          "color": "#8a8f94",
+          "roughness": 0.38,
+          "metalness": 0.85,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 3,
+          "materialIndex": 3,
+          "tri": 12,
+          "color": "#9a958c",
+          "roughness": 0.92,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 4,
+          "materialIndex": 4,
+          "tri": 12,
+          "color": "#f2c00e",
+          "roughness": 0.5,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 5,
+          "materialIndex": 5,
+          "tri": 12,
+          "color": "#f4f3ee",
+          "roughness": 0.55,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_garden_pavilion",
+      "name": "四角亭",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "青灰瓦",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 1436,
+      "triRuntime": 1436,
+      "groupsRuntime": [
+        432,
+        896,
+        108
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 4.6,
+          "max": 4.6
+        },
+        "widthRange": {
+          "min": 4.83,
+          "max": 4.83
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 4.6,
+        "H": 4.6,
+        "W": 4.832,
+        "X": 4.832,
+        "Z": 4.832
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [],
+      "constantGroups": [
+        0,
+        1,
+        2
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 1436,
+          "colors": [
+            "#667079",
+            "#684630",
+            "#4a4f55"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 1436,
+          "colors": [
+            "#667079",
+            "#684630",
+            "#4a4f55"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 1436,
+          "colors": [
+            "#667079",
+            "#684630",
+            "#4a4f55"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 432,
+          "color": "#667079",
+          "roughness": 0.85,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 896,
+          "color": "#684630",
+          "roughness": 0.55,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 2,
+          "materialIndex": 2,
+          "tri": 108,
+          "color": "#4a4f55",
+          "roughness": 0.8,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_pergola_corridor",
+      "name": "花架连廊",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "红棕",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "carbonized",
+          "label": "碳化棕",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 1444,
+      "triRuntime": 1444,
+      "groupsRuntime": [
+        804,
+        640
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 3.65,
+          "max": 3.65
+        },
+        "widthRange": {
+          "min": 16.15,
+          "max": 16.15
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 3.645,
+        "H": 3.645,
+        "W": 16.15,
+        "X": 16.15,
+        "Z": 2.7
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0
+      ],
+      "constantGroups": [
+        1
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 1444,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 1444,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "carbonized",
+          "tri": 1444,
+          "colors": [
+            "#5e3a28",
+            "#9aa0a6"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 1444,
+          "colors": [
+            "#8a5a3a",
+            "#9aa0a6"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 804,
+          "color": "#8a5a3a",
+          "roughness": 0.55,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 640,
+          "color": "#9aa0a6",
+          "roughness": 0.4,
+          "metalness": 0.85,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_garden_bridge",
+      "name": "景观桥",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "青灰",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "marble-white",
+          "label": "汉白玉",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 1376,
+      "triRuntime": 1376,
+      "groupsRuntime": [
+        464,
+        912
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 3.87,
+          "max": 3.87
+        },
+        "widthRange": {
+          "min": 9.5,
+          "max": 9.5
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 3.87,
+        "H": 3.87,
+        "W": 9.5,
+        "X": 9.5,
+        "Z": 2.4
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0,
+        1
+      ],
+      "constantGroups": [],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 1376,
+          "colors": [
+            "#8d908b",
+            "#8d908b"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 1376,
+          "colors": [
+            "#8d908b",
+            "#8d908b"
+          ]
+        },
+        {
+          "card": "marble-white",
+          "tri": 1376,
+          "colors": [
+            "#dcd6c8",
+            "#dcd6c8"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 1376,
+          "colors": [
+            "#8d908b",
+            "#8d908b"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 464,
+          "color": "#8d908b",
+          "roughness": 0.85,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 912,
+          "color": "#8d908b",
+          "roughness": 0.8,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_garden_wall",
+      "name": "景墙",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "白粉墙",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "sesame-grey",
+          "label": "芝麻灰",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 164,
+      "triRuntime": 164,
+      "groupsRuntime": [
+        140,
+        24
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.4,
+          "max": 2.4
+        },
+        "widthRange": {
+          "min": 4.12,
+          "max": 4.12
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 2.4,
+        "H": 2.4,
+        "W": 4.12,
+        "X": 4.12,
+        "Z": 0.36
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0
+      ],
+      "constantGroups": [
+        1
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 164,
+          "colors": [
+            "#e8e6de",
+            "#4d5052"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 164,
+          "colors": [
+            "#e8e6de",
+            "#4d5052"
+          ]
+        },
+        {
+          "card": "sesame-grey",
+          "tri": 164,
+          "colors": [
+            "#8d908b",
+            "#4d5052"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 164,
+          "colors": [
+            "#e8e6de",
+            "#4d5052"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 140,
+          "color": "#e8e6de",
+          "roughness": 0.9,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 24,
+          "color": "#4d5052",
+          "roughness": 0.85,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    },
+    {
+      "id": "asset_entrance_gate",
+      "name": "入口门架",
+      "taxonomy": {
+        "category": "architecture",
+        "family": "structure"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "银白",
+          "swatch": "#undefined"
+        },
+        {
+          "id": "dark-grey",
+          "label": "深灰",
+          "swatch": "#undefined"
+        }
+      ],
+      "presetsNonEmpty": true,
+      "triMeta": 84,
+      "triRuntime": 84,
+      "groupsRuntime": [
+        36,
+        36,
+        12
+      ],
+      "groupSumEqualsTri": true,
+      "levelsDeclared": null,
+      "representations": null,
+      "scaleJitter": 0,
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 5,
+          "max": 5
+        },
+        "widthRange": {
+          "min": 9.76,
+          "max": 9.76
+        }
+      },
+      "runtimeBounds": {
+        "minY": 0,
+        "maxY": 5,
+        "H": 5,
+        "W": 9.76,
+        "X": 9.76,
+        "Z": 0.8
+      },
+      "crossCardGeometryIsomorphic": true,
+      "crossCardTriIdentical": true,
+      "varyingGroups": [
+        0
+      ],
+      "constantGroups": [
+        1,
+        2
+      ],
+      "unknownCardFallsBack": true,
+      "perCard": [
+        {
+          "card": "(default)",
+          "tri": 84,
+          "colors": [
+            "#c9cdd1",
+            "#3a3d41",
+            "#34383b"
+          ]
+        },
+        {
+          "card": "default",
+          "tri": 84,
+          "colors": [
+            "#c9cdd1",
+            "#3a3d41",
+            "#34383b"
+          ]
+        },
+        {
+          "card": "dark-grey",
+          "tri": 84,
+          "colors": [
+            "#3f4347",
+            "#3a3d41",
+            "#34383b"
+          ]
+        },
+        {
+          "card": "no-such-card",
+          "tri": 84,
+          "colors": [
+            "#c9cdd1",
+            "#3a3d41",
+            "#34383b"
+          ]
+        }
+      ],
+      "groupDetail": [
+        {
+          "gi": 0,
+          "materialIndex": 0,
+          "tri": 36,
+          "color": "#c9cdd1",
+          "roughness": 0.6,
+          "metalness": 0.2,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 1,
+          "materialIndex": 1,
+          "tri": 36,
+          "color": "#3a3d41",
+          "roughness": 0.65,
+          "metalness": 0.2,
+          "matType": "MeshStandardMaterial"
+        },
+        {
+          "gi": 2,
+          "materialIndex": 2,
+          "tri": 12,
+          "color": "#34383b",
+          "roughness": 0.6,
+          "metalness": 0,
+          "matType": "MeshStandardMaterial"
+        }
+      ]
+    }
+  ],
+  "timestamp": "2026-11-08T02:56:55.333Z"
+}

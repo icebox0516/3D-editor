@@ -1,0 +1,62 @@
+{
+  "familyBaselineStats": {
+    "baseline": {
+      "lum": 134.795,
+      "greyPct": 45.87,
+      "greyMean": [
+        38.9,
+        41.4,
+        46.9
+      ],
+      "sampled": 518400
+    },
+    "retake": {
+      "lum": 134.796,
+      "greyPct": 45.869,
+      "greyMean": [
+        38.9,
+        41.4,
+        46.9
+      ],
+      "sampled": 518400
+    }
+  },
+  "retakeDiff": {
+    "diffPixels": 158,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null,
+    "xHistBuckets": []
+  },
+  "gateSessionStats": {
+    "current": {
+      "lum": 130.356,
+      "greyPct": 44.288,
+      "greyMean": [
+        33,
+        35.3,
+        40.8
+      ],
+      "sampled": 518400
+    },
+    "prior0288": {
+      "lum": 130.355,
+      "greyPct": 44.289,
+      "greyMean": [
+        33,
+        35.3,
+        40.8
+      ],
+      "sampled": 518400
+    }
+  },
+  "crossSessionGateDiff": {
+    "diffPixels": 154,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null,
+    "xHistBuckets": []
+  }
+}

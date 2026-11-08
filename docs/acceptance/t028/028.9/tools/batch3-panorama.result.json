@@ -1,0 +1,43 @@
+{
+  "scenes": [
+    {
+      "label": "pano-mid",
+      "dc": 116,
+      "tri": 96867,
+      "obj": 25,
+      "file": "pano-campus-az35.png"
+    },
+    {
+      "label": "pano-az110",
+      "dc": 114,
+      "tri": 82522,
+      "obj": 25,
+      "file": "pano-campus-az110.png"
+    },
+    {
+      "label": "pano-high",
+      "dc": 116,
+      "tri": 96867,
+      "obj": 25,
+      "file": "pano-campus-high.png"
+    },
+    {
+      "label": "scale-trio",
+      "dc": 112,
+      "tri": 74448,
+      "obj": 25,
+      "file": "pano-scale-trio.png"
+    },
+    {
+      "label": "scale-trio-az65",
+      "dc": 114,
+      "tri": 82522,
+      "obj": 25,
+      "file": "pano-scale-trio-az65.png"
+    }
+  ],
+  "kinds": 25,
+  "placed": true,
+  "console": [],
+  "collectorInit": "collector-b3-on"
+}

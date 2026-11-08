@@ -1,0 +1,166 @@
+{
+  "scenes": [
+    {
+      "label": "eight-mid",
+      "ok": true,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8,
+      "file": "contact-eight-mid.png"
+    },
+    {
+      "label": "eight-az110",
+      "ok": true,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8,
+      "file": "contact-eight-az110.png"
+    },
+    {
+      "label": "eight-far",
+      "ok": true,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8,
+      "file": "contact-eight-far.png"
+    },
+    {
+      "label": "family-baseline",
+      "ok": true,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8,
+      "file": "baseline-family.png"
+    },
+    {
+      "label": "family-baseline-retake",
+      "ok": true,
+      "dc": 53,
+      "tri": 11710,
+      "obj": 8,
+      "file": "baseline-family-retake.png"
+    },
+    {
+      "label": "gate-session",
+      "ok": true,
+      "dc": 9,
+      "tri": 182,
+      "obj": 1,
+      "file": "baseline-gate-session.png"
+    },
+    {
+      "label": "mat-wood-pergola",
+      "ok": true,
+      "dc": 7,
+      "tri": 1526,
+      "obj": 1,
+      "file": "mat-wood-pergola.png"
+    },
+    {
+      "label": "mat-ceramic-pavilion",
+      "ok": true,
+      "dc": 9,
+      "tri": 2886,
+      "obj": 1,
+      "file": "mat-ceramic-pavilion.png"
+    },
+    {
+      "label": "mat-stone-bridge",
+      "ok": true,
+      "dc": 7,
+      "tri": 2766,
+      "obj": 1,
+      "file": "mat-stone-bridge.png"
+    },
+    {
+      "label": "mat-stone-wall",
+      "ok": true,
+      "dc": 7,
+      "tri": 342,
+      "obj": 1,
+      "file": "mat-stone-wall.png"
+    },
+    {
+      "label": "mat-metal-gate",
+      "ok": true,
+      "dc": 9,
+      "tri": 182,
+      "obj": 1,
+      "file": "mat-metal-gate.png"
+    },
+    {
+      "label": "mat-metal-booth",
+      "ok": true,
+      "dc": 13,
+      "tri": 758,
+      "obj": 1,
+      "file": "mat-metal-booth.png"
+    },
+    {
+      "label": "mat-metal-cabinet",
+      "ok": true,
+      "dc": 15,
+      "tri": 446,
+      "obj": 1,
+      "file": "mat-metal-cabinet.png"
+    },
+    {
+      "label": "cards-pergola",
+      "ok": true,
+      "dc": 11,
+      "tri": 3038,
+      "obj": 2,
+      "file": "cards-pergola.png"
+    },
+    {
+      "label": "cards-booth",
+      "ok": true,
+      "dc": 23,
+      "tri": 1502,
+      "obj": 2,
+      "file": "cards-booth.png"
+    },
+    {
+      "label": "cards-cabinet",
+      "ok": true,
+      "dc": 27,
+      "tri": 878,
+      "obj": 2,
+      "file": "cards-cabinet.png"
+    },
+    {
+      "label": "cards-corridor",
+      "ok": true,
+      "dc": 11,
+      "tri": 5790,
+      "obj": 2,
+      "file": "cards-corridor.png"
+    },
+    {
+      "label": "cards-bridge",
+      "ok": true,
+      "dc": 11,
+      "tri": 5518,
+      "obj": 2,
+      "file": "cards-bridge.png"
+    },
+    {
+      "label": "cards-wall",
+      "ok": true,
+      "dc": 11,
+      "tri": 670,
+      "obj": 2,
+      "file": "cards-wall.png"
+    },
+    {
+      "label": "cards-gate",
+      "ok": true,
+      "dc": 15,
+      "tri": 350,
+      "obj": 2,
+      "file": "cards-gate.png"
+    }
+  ],
+  "console": [],
+  "collectorInit": "collector-on"
+}
