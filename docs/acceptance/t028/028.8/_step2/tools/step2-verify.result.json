@@ -1,0 +1,98 @@
+{
+  "canary": {
+    "canvases": [
+      "1292x932",
+      "88x88",
+      "200x140"
+    ],
+    "perf": "object"
+  },
+  "baseline": {
+    "drawCalls": 3,
+    "triangles": 14,
+    "geometries": 14,
+    "textures": 5,
+    "programs": 5,
+    "objects": 0
+  },
+  "results": [
+    {
+      "label": "mid",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-mid.png"
+    },
+    {
+      "label": "front",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-front.png"
+    },
+    {
+      "label": "through",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-through.png"
+    },
+    {
+      "label": "two",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 350,
+        "obj": 2,
+        "prog": 9
+      },
+      "file": "gate-two.png"
+    },
+    {
+      "label": "near",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-near.png"
+    },
+    {
+      "label": "plinth",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-plinth.png"
+    },
+    {
+      "label": "grey",
+      "placed": true,
+      "stats": {
+        "dc": 9,
+        "tri": 182,
+        "obj": 1,
+        "prog": 9
+      },
+      "file": "gate-grey.png"
+    }
+  ],
+  "turntableConsole": []
+}

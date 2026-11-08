@@ -1,0 +1,10 @@
+[25436:22096:1108/061631.556:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\admin\.agent-browser\chrome-for-testing\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+
+DevTools listening on ws://127.0.0.1:9367/devtools/browser/8dc4e0bf-5bb0-4186-82e2-ee42501e3473
+[25436:26264:1108/061631.597:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.
+[25436:25664:1108/061631.611:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.
+[8944:21380:1108/101542.924:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\admin\.agent-browser\chrome-for-testing\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+[8944:29324:1108/101542.957:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.
+
+DevTools listening on ws://127.0.0.1:9366/devtools/browser/5982813d-3ae0-4454-b7b8-f4b62b2ad623
+[8944:14040:1108/101542.969:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.

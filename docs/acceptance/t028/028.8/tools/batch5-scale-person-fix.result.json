@@ -1,0 +1,26 @@
+{
+  "shots": [
+    {
+      "label": "person-mid-az90",
+      "placed": true,
+      "dc": 19,
+      "tri": 2134,
+      "file": "scale-person-mid-az90-v2.png"
+    },
+    {
+      "label": "person-mid-az60",
+      "placed": true,
+      "dc": 19,
+      "tri": 2134,
+      "file": "scale-person-mid-az60-v2.png"
+    },
+    {
+      "label": "person-mid-az35",
+      "placed": true,
+      "dc": 19,
+      "tri": 2134,
+      "file": "scale-person-mid-az35-v2.png"
+    }
+  ],
+  "console": []
+}

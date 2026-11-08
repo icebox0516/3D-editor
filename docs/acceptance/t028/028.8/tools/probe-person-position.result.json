@@ -1,0 +1,32 @@
+{
+  "frame": "scale-person-in-gate-az90.png",
+  "capTrim": {
+    "y": 394,
+    "x": "677-1230",
+    "spanPx": 554,
+    "rows": 3
+  },
+  "gateCenter": 953.5,
+  "sH": 56.76,
+  "pillarInnerFaces": {
+    "left": 739,
+    "right": 1169,
+    "note": "y530 亮度阶（与 front 帧同口径探针带）"
+  },
+  "personCluster": {
+    "x": "970-992",
+    "center": 981,
+    "y": "576-635"
+  },
+  "reconcile": {
+    "predictedPersonX": 981.9,
+    "measuredPersonX": 981,
+    "deltaPx": -0.9,
+    "insideOpening": true,
+    "marginsPx": {
+      "left": 231,
+      "right": 177
+    }
+  },
+  "design": "place spacing 0.5 → 门架 x=−0.25 / 人 x=+0.25（bootstrap.ts:806-808 网格居中公式）；人中心预测 = 门架中心 + 0.5m×sH；人在门洞内判据 = 中性簇整体落于柱内面之间"
+}

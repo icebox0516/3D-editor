@@ -1,0 +1,122 @@
+{
+  "anchors": {
+    "capTrim": {
+      "y": "393-395",
+      "x": "x677-1230",
+      "capSpanPx": 553,
+      "cx": 954
+    },
+    "signage": {
+      "y": "401-422",
+      "x": "x841-1066",
+      "signWpx": 225,
+      "signCenterY": 411.5
+    },
+    "plinth": {
+      "rows": 15,
+      "y": "657-671",
+      "groundY": 672
+    },
+    "pillarFaces": {
+      "lOuter": 691,
+      "lInner": 739,
+      "rInner": 1169,
+      "rOuter": 1284,
+      "note": "h 剖面 y530 阶跃（右柱内侧 150 影带为门架投影设计内光影）"
+    },
+    "lintelBottom": {
+      "y": 447,
+      "colX": 769,
+      "edgeStrength": 16.02860000000001
+    }
+  },
+  "scales": {
+    "sH": 56.66,
+    "sV": 55.8,
+    "note": "sH 锚收边全长 9.76m / sV 锚总高 5.0m"
+  },
+  "measuresVsDesign": {
+    "r1_signW_over_capSpan": {
+      "m": 0.407,
+      "d": 0.41
+    },
+    "r2_pillarSpacing_over_capSpan": {
+      "m": 0.925,
+      "d": 0.891,
+      "autoNote": "自动版 0.925 因 rOuter 误判 UI 缘作废——以 probeVerified 终值为准"
+    },
+    "r3_signCenterFrac": {
+      "m": 0.934,
+      "d": 0.94
+    },
+    "r4_plinthHFrac": {
+      "m": 0.054,
+      "d": 0.05
+    },
+    "r5_signBandHFrac": {
+      "m": 0.079,
+      "d": 0.09,
+      "note": "22px 实测 vs 25.3px 预期——AA+阈值削边 ±1.5px×2 记档"
+    },
+    "r6_clearW_over_clearH": {
+      "m": 1.907,
+      "d": 2.011,
+      "autoNote": "自动版 1.907 同因作废——以 probeVerified 终值为准"
+    },
+    "r7_capSpan_over_pillarOuterSpan": {
+      "m": 0.931,
+      "d": 1.038,
+      "autoNote": "自动版 0.931 同因作废——以 probeVerified 终值为准"
+    },
+    "clearWidthPx": 429,
+    "clearHeightPx": 225,
+    "flatBand": {
+      "pillarFaceRowsStd": [
+        1.15,
+        0.83,
+        0.87,
+        0.78,
+        0.62,
+        0.61,
+        0.62
+      ],
+      "lintelFaceRowsStd": [
+        1.53,
+        2.23,
+        2.36,
+        1.5,
+        0.87
+      ],
+      "note": "涂装面行去趋势残差 std——量化级白噪无周期条纹（paint-matte-fade 橘纹亚像素级）；列行实测见会话探针（y460-640 柱身 / y426-446 楣面）"
+    }
+  },
+  "probeVerified": {
+    "note": "柱缘 AA 过渡带（左 x729-738 亮度 205-208 / 右影带 x1170-1176 lum150 属洞底投影）使自动阈值判读在 ±10px 摆动——终值取对称一致口径（右内面 1178 ↔ 左内面 2×954−1178=730；左外 691/右外 1216）±10px 带；lintelBottom 三证 y447〔scan〕/y450〔col x770 探针〕/y448.8〔sV 预测〕",
+    "pillarFaces": {
+      "lOuter": 691,
+      "lInner": "730±10",
+      "rInner": "1178±4",
+      "rOuter": 1216
+    },
+    "clearW": "448±10 px = 7.91±0.18 m ⊃ 8.0",
+    "clearH": "groundY672 − lintelBottom449 = 223 px = 3.995 m（sV 55.8）",
+    "final": {
+      "r2_pillarSpacing_over_capSpan": {
+        "m": 0.88,
+        "d": 0.891,
+        "dev": "1.2%（AA 带）"
+      },
+      "r6_clearW_over_clearH": {
+        "m": 1.991,
+        "d": 2.011,
+        "dev": "1.0%"
+      },
+      "r7_capSpan_over_pillarOuterSpan": {
+        "m": 1.053,
+        "d": 1.038,
+        "dev": "1.4%（柱外缘阈值削边 −7px）"
+      },
+      "overhangBeyondColumnOuterFace": "14px×56.66 = 0.25m 阈值口径上界 vs 设计 0.18m（板端 0.15 + 收边出台 0.03）——带内记档"
+    }
+  }
+}

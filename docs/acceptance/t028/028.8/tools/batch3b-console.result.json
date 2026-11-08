@@ -1,0 +1,16 @@
+{
+  "flow": {
+    "swatches": [
+      "rgb(201, 205, 209)",
+      "rgb(63, 67, 71)"
+    ],
+    "storeAfterSelect": "{\"asset_entrance_gate\":\"dark-grey\"}",
+    "storeAfterBack": "{}"
+  },
+  "statsAfter": {
+    "dc": 15,
+    "tri": 350,
+    "obj": 0
+  },
+  "console": []
+}

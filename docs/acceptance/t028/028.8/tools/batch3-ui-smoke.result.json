@@ -1,0 +1,39 @@
+{
+  "renderCheck": {
+    "cardFound": true,
+    "chipBuilding": true,
+    "cardName": "入口门架",
+    "dotCount": 2,
+    "dotTitles": [
+      "当前色卡：银白",
+      "切换到「深灰」"
+    ],
+    "dotSwatches": [
+      "rgb(201, 205, 209)",
+      "rgb(63, 67, 71)"
+    ],
+    "storeBefore": null
+  },
+  "selectCheck": {
+    "clicked": "当前色卡：深灰",
+    "activeAfter": [
+      false,
+      true
+    ],
+    "store": "{\"asset_entrance_gate\":\"dark-grey\"}"
+  },
+  "placeFlow": {
+    "objectsBefore": 0,
+    "objectsAfterA": 0,
+    "objectsAfterB": 0,
+    "triAfterA": 266,
+    "triAfterB": 350,
+    "dcAfterA": 12,
+    "dcAfterB": 15,
+    "storeAfterSelect": "{\"asset_entrance_gate\":\"dark-grey\"}",
+    "storeAfterBackToDefault": "{}",
+    "storeAfterPlace": "{}"
+  },
+  "storeAfterReload": "{}",
+  "console": []
+}

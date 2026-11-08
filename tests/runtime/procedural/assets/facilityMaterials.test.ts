@@ -124,6 +124,20 @@
  *   亭宝顶/桥栏杆同键跨资产共享〔消费者序第六资产〕+ Step 1 冻结底材值
  *   0.9/0.85 + 未知卡回退默认卡 + 零新键键级证据〔景墙注入键 ⊆ 既有消费者
  *   键并集 12 键零扩张〕）。
+ * - T028.8 Step 2 增补（入口门架——建筑件域第八成员**零新键**：涂装组
+ *   换键 paint-matte-fade 直复用〔氟碳喷涂铝单板 Spec §5 现代主调与喷涂
+ *   漆/静电粉末喷涂做法域同构——028.2/028.3 先例链第四消费者：标识牌→
+ *   岗亭→配电柜→门架；grain-fine 占位否决 = 各向同性无褪色层，大面日晒
+ *   褪色为喷涂漆谱系键第一身份层〕+ 深色结构组 grain-fine 直复用保持
+ *   〔深色哑光涂装微颗粒 028.3 百叶暗背板/黑边衬底做法域同构——消费者序
+ *   第七资产〕+ 牌位组 plain 不注入〔028.3 牌面白同则——标识面纯色读向，
+ *   文字/LOGO 承载位色带纯色辨识承重，最小集纪律不占 program 槽〕，资产
+ *   build 行 Step 2 重接线）：entrance_gate build 接线（0 组 paint-matte-
+ *   fade 跨卡共享键〔柱楣变硷边不变——D44 #1 建筑件第八例〕+ 1 组
+ *   grain-fine 与配电柜/亭宝顶/桥栏杆/景墙同键跨资产共享 + 2 组牌位
+ *   plain 断言〔无注入/无 USE_UV/零纹理/色值承重〕+ Step 1 冻结底材值
+ *   + 未知卡回退默认卡 + 零新键键级证据〔门架注入键 ⊆ 既有消费者键并集
+ *   12 键零扩张〕）。
  * 边界：测试内 build 出的 geometry/material 登记后由 afterEach 统一 dispose 兜底，
  *      不跨测试泄漏 GPU 资源；同槽共享材质实例 Set 去重后只 dispose 一次。
  */
@@ -151,6 +165,7 @@ import {
   createFacilityStumpFaceMaterial,
   createFacilityTileCourseMaterial,
 } from '../../../../src/runtime/procedural/materials/facilityMaterials';
+import { build as buildEntranceGate } from '../../../../src/runtime/procedural/assets/asset_entrance_gate.asset';
 import { build as buildGardenBridge } from '../../../../src/runtime/procedural/assets/asset_garden_bridge.asset';
 import { build as buildGardenWall } from '../../../../src/runtime/procedural/assets/asset_garden_wall.asset';
 import { build as buildGuardBooth } from '../../../../src/runtime/procedural/assets/asset_guard_booth.asset';
@@ -1003,6 +1018,94 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     }
     expect(existingKeys.size).toBe(12);
     for (const material of [face, band]) {
+      expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
+    }
+  });
+
+  it('entrance_gate 接线（T028.8）：0 组 paint-matte-fade 跨卡共享键（柱楣变硷边不变——D44 #1 建筑件第八例）+ 1 组 grain-fine 同键跨资产共享（消费者序第七资产）+ 2 组牌位 plain 不注入（028.3 牌面白同则）+ Step 1 冻结底材值 + 未知卡回退默认卡 + 零新键', () => {
+    // 消费语义（Step 2 三裁定，零新键）：金属涂装组 = 氟碳喷涂铝单板
+    //（Spec §5 现代主调 [17][P1]）——paint-matte-fade 直复用（氟碳喷涂与
+    // 喷涂漆/静电粉末喷涂做法域同构，消费者序 标识牌→岗亭→配电柜→门架；
+    // 橘皮颗粒 + 轻日晒褪色承载氟碳三涂面；盒式六面帧 v=高度轴成立位：
+    // 柱身四侧面/门楣 ±Z 大面（第一身份面）竖直褪色成立，楣 ±Y 顶底面沿
+    // 进深向 ±0.035 于 4.0m+ 高带消费距不可辨——028.2 檐顶/028.3 檐板同
+    // 取舍记档；grain-fine 占位否决——各向同性无褪色层，大面日晒褪色为
+    // 喷涂漆谱系键第一身份层）；深色结构组 = grain-fine 直复用保持（深色
+    // 哑光涂装微颗粒——028.3 百叶暗背板/黑边衬底做法域同构，柱础 0.25m
+    // 矮带 + 收边 0.06m 薄板小件面各向同性帧安全）；牌位组 = plain 不注入
+    //（028.3 牌面白同则——标识面纯色读向，文字/LOGO 承载位〔文字不建模〕
+    // 色带纯色辨识承重，最小集纪律 12 tri 小面不占 program 槽）
+    const [coating, structure, signage] = materialsOf(buildTracked(buildEntranceGate));
+    expect(coating.customProgramCacheKey()).toBe('facility:paint-matte-fade'); // 0 涂装组 = 喷涂漆直复用（Step 1 grain-fine 占位换键）
+    expect(structure.customProgramCacheKey()).toBe('facility:grain-fine'); // 1 深色结构 = 细颗粒直复用保持（Step 1 冻结底材）
+    expect(structure.customProgramCacheKey()).not.toBe(coating.customProgramCacheKey()); // 两注入键分置（大面褪色涂装层 ≠ 中性微颗粒层——028.3 板面/深色构件同构分置）
+    // 直复用 = 与既有消费者同键（跨资产共享 program 的键级证据：paint-matte-fade ↔
+    // 标识牌牌面/岗亭裙板/配电柜板面〔先例链第四消费者〕、grain-fine ↔ 配电柜
+    // 深色构件/基座 + 亭宝顶 + 桥石栏杆 + 景墙横带——消费者序第七资产：灯壳→
+    // 翻盖板→配电柜百叶/基座→亭宝顶→桥石栏杆→景墙墙面/横带→门架深色结构）
+    const sign = materialsOf(buildTracked(buildSignpost));
+    const [boothSkirt] = materialsOf(buildTracked(buildGuardBooth));
+    const [cabinetPanel, cabinetDark, , cabinetPlinth] = materialsOf(buildTracked(buildPowerCabinet));
+    const [, , pavilionFinial] = materialsOf(buildTracked(buildPavilion)); // 亭分层序 = [瓦面, 木构, 宝顶]
+    const [, bridgeRail] = materialsOf(buildTracked(buildGardenBridge));
+    const [, wallBand] = materialsOf(buildTracked(buildGardenWall)); // 景墙分层序 = [墙面, 横带]
+    expect(coating.customProgramCacheKey()).toBe(sign[2]!.customProgramCacheKey()); // paint-matte-fade ↔ 标识牌牌面
+    expect(coating.customProgramCacheKey()).toBe(boothSkirt.customProgramCacheKey()); // ↔ 岗亭围护板
+    expect(coating.customProgramCacheKey()).toBe(cabinetPanel.customProgramCacheKey()); // ↔ 配电柜板面
+    expect(structure.customProgramCacheKey()).toBe(cabinetDark.customProgramCacheKey()); // grain-fine ↔ 配电柜深色构件
+    expect(structure.customProgramCacheKey()).toBe(cabinetPlinth.customProgramCacheKey()); // ↔ 配电柜基座（异底材共享）
+    expect(structure.customProgramCacheKey()).toBe(pavilionFinial.customProgramCacheKey()); // ↔ 亭宝顶
+    expect(structure.customProgramCacheKey()).toBe(bridgeRail.customProgramCacheKey()); // ↔ 桥石栏杆
+    expect(structure.customProgramCacheKey()).toBe(wallBand.customProgramCacheKey()); // ↔ 景墙横带
+    expect(structure.color.getHexString()).not.toBe(cabinetDark.color.getHexString()); // 异底材证据（#3a3d41 深灰结构 vs #1f2326 深色构件）
+    // 2 牌位 = plain 纯色位（无注入、无 USE_UV、零纹理、色值承重——028.3 牌面白同则）
+    expect(isInjected(signage)).toBe(false);
+    expect(signage.defines?.USE_UV).toBeUndefined();
+    expect(signage).toBeInstanceOf(THREE.MeshStandardMaterial); // InstancedMesh/instanceColor 前提
+    expect(signage.color.getHexString()).toBe('34383b'); // 深色牌面（[4] 标识承载位工程定档）
+    for (const slot of TEXTURE_SLOTS) expect(signage[slot], `${slot} 应为空`).toBeNull(); // 纯参数化零纹理
+    // Step 1 冻结底材值（分组立注入位证据——半哑金属涂装 0.2/0.6 + 深色结构
+    // 0.2/0.65 + 牌面 0/0.6；换键时底材冻结不动的兑现）
+    expect(coating.metalness).toBe(0.2);
+    expect(coating.roughness).toBe(0.6);
+    expect(structure.metalness).toBe(0.2);
+    expect(structure.roughness).toBe(0.65);
+    expect(signage.metalness).toBe(0);
+    expect(signage.roughness).toBe(0.6);
+    // 深灰卡：柱楣变硷边不变（D44 #1 建筑件第八例——028.3 板变框不变/028.4 瓦变
+    // 木不变/028.5 木变栓不变/028.7 墙变带不变后：门架基调面 = 柱身 + 门楣金属
+    // 涂装面）：0 组键不变（跨卡共享 program——底色走 uniform）+ 1/2 组键与色恒定
+    const [greyCoating, greyStructure, greySignage] = materialsOf(buildTracked(() => buildEntranceGate({ preset: 'dark-grey' })));
+    expect(greyCoating.customProgramCacheKey()).toBe(coating.customProgramCacheKey()); // 跨卡共享 program
+    expect(greyCoating.color.getHexString()).not.toBe(coating.color.getHexString()); // 银白 ↔ 深灰
+    expect(greyCoating.color.getHexString()).toBe('3f4347'); // 深灰卡（Spec #21 灰/黑涂装域工程定档）
+    expect(coating.color.getHexString()).toBe('c9cdd1'); // default 银白卡锚（Spec #21 银白/闪银域）
+    expect(greyStructure.customProgramCacheKey()).toBe(structure.customProgramCacheKey()); // 硷边不变
+    expect(greyStructure.color.getHexString()).toBe(structure.color.getHexString());
+    expect(greySignage.customProgramCacheKey()).toBe(signage.customProgramCacheKey()); // 牌位不变
+    expect(greySignage.color.getHexString()).toBe(signage.color.getHexString());
+    // 未知卡回退默认卡：三层键与色不变（回退路径验证跨卡共享 program）
+    const [unknownCoating, unknownStructure, unknownSignage] = materialsOf(buildTracked(() => buildEntranceGate({ preset: 'nonexistent-card' })));
+    expect(unknownCoating.customProgramCacheKey()).toBe(coating.customProgramCacheKey());
+    expect(unknownCoating.color.getHexString()).toBe(coating.color.getHexString());
+    expect(unknownStructure.customProgramCacheKey()).toBe(structure.customProgramCacheKey());
+    expect(unknownStructure.color.getHexString()).toBe(structure.color.getHexString());
+    expect(unknownSignage.customProgramCacheKey()).toBe(signage.customProgramCacheKey());
+    expect(unknownSignage.color.getHexString()).toBe(signage.color.getHexString());
+    // 零新键键级证据：门架全部注入键 ⊆ 既有消费者键并集（12 键——五资产 9 +
+    // timber-planed + tile-course + stone-course，本资产零贡献零扩张）
+    const existingKeys = new Set(
+      cases.flatMap(({ build }) => materialsOf(buildTracked(build))).filter(isInjected).map((m) => m.customProgramCacheKey()),
+    );
+    for (const material of [
+      ...materialsOf(buildTracked(buildPergola)),
+      ...materialsOf(buildTracked(buildPavilion)),
+      ...materialsOf(buildTracked(buildGardenBridge)),
+    ]) {
+      if (isInjected(material)) existingKeys.add(material.customProgramCacheKey());
+    }
+    expect(existingKeys.size).toBe(12);
+    for (const material of [coating, structure]) {
       expect(existingKeys.has(material.customProgramCacheKey()), `${material.customProgramCacheKey()} 应为既有键（零新键）`).toBe(true);
     }
   });

@@ -1,0 +1,28 @@
+{
+  "shots": [
+    {
+      "label": "person-in-gate-az90",
+      "placed": true,
+      "dc": 19,
+      "tri": 2134,
+      "obj": 2,
+      "file": "scale-person-in-gate-az90.png"
+    },
+    {
+      "label": "person-in-gate-az60",
+      "placed": true,
+      "dc": 19,
+      "tri": 2134,
+      "obj": 2,
+      "file": "scale-person-in-gate-az60.png"
+    }
+  ],
+  "peopleMeta": {
+    "peopleTri": 976,
+    "peopleH": {
+      "min": 1.68,
+      "max": 1.68
+    }
+  },
+  "console": []
+}

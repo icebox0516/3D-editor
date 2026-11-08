@@ -1,0 +1,202 @@
+{
+  "baselineStats": {
+    "baseline": {
+      "lum": 130.355,
+      "greyPct": 44.289,
+      "greyMean": [
+        33,
+        35.3,
+        40.8
+      ],
+      "sampled": 518400
+    },
+    "retake": {
+      "lum": 130.357,
+      "greyPct": 44.288,
+      "greyMean": [
+        33,
+        35.3,
+        40.8
+      ],
+      "sampled": 518400
+    },
+    "step2mid": {
+      "lum": 130.352,
+      "greyPct": 44.289,
+      "greyMean": [
+        33,
+        35.3,
+        40.8
+      ],
+      "sampled": 518400
+    }
+  },
+  "retakeDiff": {
+    "diffPixels": 135,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null
+  },
+  "crossSessionDiff": {
+    "diffPixels": 8428,
+    "diffViewport": 249,
+    "total": 2073600,
+    "bboxViewport": [
+      1616,
+      131,
+      1640,
+      259
+    ],
+    "meanDeltaViewport": [
+      -2.6,
+      -1.9,
+      -0.8
+    ]
+  },
+  "unknownCardDiff": {
+    "diffPixels": 124,
+    "diffViewport": 0,
+    "total": 2073600,
+    "bboxViewport": null,
+    "meanDeltaViewport": null
+  },
+  "cardDiff": {
+    "diffPixels": 50947,
+    "diffViewport": 42768,
+    "total": 2073600,
+    "bboxViewport": [
+      811,
+      131,
+      1640,
+      731
+    ],
+    "meanDeltaViewport": [
+      -107.2,
+      -120.7,
+      -133.1
+    ]
+  },
+  "gateScan": {
+    "pillarRuns": [
+      "x308-1167",
+      "x1172-1599"
+    ],
+    "cx": 954,
+    "lcx": 738,
+    "rcx": 1386,
+    "clearWidthPx": 5,
+    "lintelBrightBands": [
+      "y125-186",
+      "y217-392",
+      "y423-635",
+      "y647-997"
+    ],
+    "lintelBottomY": 997,
+    "groundTopY": null,
+    "clearHeightPx": null,
+    "ratioWoverH": null,
+    "darkBandsHole": [
+      "y393-395",
+      "y397-422",
+      "y998-1000"
+    ],
+    "lintelBand": "y125-186",
+    "signageBands": [],
+    "signWidthRuns": null,
+    "lintelSpan": {
+      "y": 156,
+      "runs": [
+        [
+          308,
+          725
+        ],
+        [
+          836,
+          1599
+        ]
+      ]
+    },
+    "shaftBotY_left": 997,
+    "plinthBands_left": [
+      "y998-1000"
+    ],
+    "capTrimBand": "y393-395",
+    "account": "设计账目：净宽 8.0/净高 4.0 = 2.0（el6 竖压 cos6°≈0.995 → 预期 W/H px ≈2.01）；牌位带中心 4.7/总高 5.0 = 94%（楣段上部带）；牌宽 4.0/净宽 8.0 = 50%；柱础 0.25/5.0 = 5%；楣全长 9.7 vs 柱外缘跨 9.4（出挑外 0.15×2）"
+  },
+  "flatBandScan": {
+    "rows": [
+      {
+        "y": 737,
+        "n": 844,
+        "detrendStd": 1,
+        "crossings": 4,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 777,
+        "n": 844,
+        "detrendStd": 1,
+        "crossings": 4,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 817,
+        "n": 844,
+        "detrendStd": 1.01,
+        "crossings": 4,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 857,
+        "n": 844,
+        "detrendStd": 0.99,
+        "crossings": 4,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 897,
+        "n": 844,
+        "detrendStd": 1.02,
+        "crossings": 6,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 937,
+        "n": 844,
+        "detrendStd": 1.39,
+        "crossings": 7,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      },
+      {
+        "y": 977,
+        "n": 844,
+        "detrendStd": 0.95,
+        "crossings": 4,
+        "rangeLum": [
+          "200",
+          "219"
+        ]
+      }
+    ],
+    "note": "柱身涂装亮带行去趋势残差（周期条纹应表现为 crossings 高 + std 高；光照平滑渐变 = 低 crossings）——paint-matte-fade 橘纹为亚像素级，行级应近平坦"
+  }
+}
