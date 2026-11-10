@@ -1,6 +1,6 @@
 # T030 竹族生产任务集合（竹类植物 · 消费场景四式）
 
-> 状态：**pending（2026-10-01 立项——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」；首成员 030.1 已立书）** ｜ 前置：asset-production 体系（spine + workflows）✅ / T024 色卡 ✅ / T021 表示链 ✅ / T013·T014 植物新域先例（立项排布参照） ｜ 候选面 = 用户指令常见竹子集（毛竹/紫竹/孝顺竹系/早园竹系/佛肚竹系/地被竹系——**池外候选**，立项时逐个过 Research Gate，D37；候选池非立项前置） ｜ Workflow：**待裁决（归首例——倾向新 `bamboo` 剖面：分节圆柱/定长节间/枝盘等规则几何需要参数位，D36 分裂反查）** ｜ 裁定真相源：D33（仅当形态域超出既有契约才另立 Epic——竹成立）/ D26 / D30+D43 / D44。
+> 状态：**进行中（2026-10-01 立项——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」；**030.1 毛竹 done 2026-11-10**——族基建就位：bamboo Family 第五列 + bambooShapeProfile 草案 + precedents/bamboo.md + lod-spec §5.2 竹族行 + 独立 canopy 通道先例；后续成员 030.2 起轻轨候选 D46）** ｜ 前置：asset-production 体系（spine + workflows）✅ / T024 色卡 ✅ / T021 表示链 ✅ / T013·T014 植物新域先例（立项排布参照） ｜ 候选面 = 用户指令常见竹子集（毛竹/紫竹/孝顺竹系/早园竹系/佛肚竹系/地被竹系——**池外候选**，立项时逐个过 Research Gate，D37；候选池非立项前置） ｜ Workflow：**tree（T030.1 开工前主代理裁定 2026-11-09——`bamboo` Family 参数位第五列，不立新剖面；留痕 tree.md §1）** ｜ 裁定真相源：D33（仅当形态域超出既有契约才另立 Epic——竹成立）/ D26 / D30+D43 / D44。
 >
 > 本文件口径（D24/D36 瘦身）：只维护族级规则、成员清单、勾选表与族门口径。
 
@@ -25,7 +25,7 @@
 
 | # | 竹种 | 子任务 | 资产入口 | Spec | 状态 |
 |---|------|--------|----------|------|------|
-| 1 | 毛竹 *Phyllostachys edulis*（FRPS 旧口径 *P. pubescens*） | 030.1 | `asset_bamboo_moso`（命名随 Workflow 裁定回填） | `docs/research/moso-reference.md`（Step 0 落盘） | **pending（2026-10-01 立项——族首例：竹形态轴首证 + 竹林/竹径主场景）** → [030.1-moso.md](030.1-moso.md) |
+| 1 | 毛竹 *Phyllostachys edulis*（FRPS 旧口径 *P. pubescens*） | 030.1 | `asset_bamboo_moso`（Workflow 裁定确认 2026-11-09） | `docs/research/moso-reference.md` @1.0 | **done（2026-11-09 全链〔会话于 Step 4 取证后中断〕+ 2026-11-10 恢复轮判读收口——偏差记档见任务书；竹形态轴首证 + 独立 canopy 通道首例 + bamboo Family 第五列首例；四门槛 488/9163 全绿）** → [030.1-moso.md](030.1-moso.md) |
 | 2 | 紫竹 *Phyllostachys nigra* | 030.2 | — | — | 规划（紫黑秆观赏特征最强·庭园经典） |
 | 3 | 孝顺竹 *Bambusa multiplex*（含凤尾竹变型口径记档） | 030.3 | — | — | 规划（丛生中小型——**点缀丛/竹篱主力**，丛生式首证） |
 | 4 | 早园竹 *Phyllostachys propinqua* | 030.4 | — | — | 规划（散生中小型——竹径/园区背景，江浙主力） |

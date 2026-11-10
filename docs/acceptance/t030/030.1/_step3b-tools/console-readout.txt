@@ -1,0 +1,106 @@
+=== T030.1 Step 3b GLSL 真实编译验证（Vite dev :5173 + headless Chrome CDP :9333）===
+page: http://localhost:5173/docs/acceptance/t030/030.1/_step3b-tools/verify.html
+date: 2026-11-09T10:24:16.967Z
+
+=== window.__mosoVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "moso:culm+dither",
+        "moso:leaf+dither",
+        "moso:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "high",
+      "preset": "powder",
+      "cacheKeys": [
+        "moso:culm:powder+dither",
+        "moso:leaf+dither",
+        "moso:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "moso:culm:mid+dither",
+        "moso:leaf:mid+dither",
+        "moso:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "powder",
+      "cacheKeys": [
+        "moso:culm:mid:powder+dither",
+        "moso:leaf:mid+dither",
+        "moso:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "moso:culm:low+dither",
+        "moso:leaf:low+dither",
+        "moso:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "powder",
+      "cacheKeys": [
+        "moso:culm:low:powder+dither",
+        "moso:leaf:low+dither",
+        "moso:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "moso:culm:low+dither",
+        "moso:leaf:low+dither",
+        "moso:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "powder",
+      "cacheKeys": [
+        "moso:culm:low:powder+dither",
+        "moso:leaf:low+dither",
+        "moso:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 197
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true

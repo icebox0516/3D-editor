@@ -54,6 +54,14 @@ export const ASSET_TAXONOMY_FAMILIES = [
   // 草本（T015.1 鸢尾首消费者——地被/草本族首成员 taxonomy.family = 'herb'；
   // 配对约束同植物族：仅配 plant）
   'herb',
+  // 竹类（T030.1 毛竹首消费者——竹族首成员 taxonomy.family = 'bamboo' 首例值
+  // （待裁决位 8：归 Step 3a 入口面——mosoShapeProfile 模块头「taxonomy
+  // bamboo family 首例值 / EXPECTED 注册扩充归 Step 3a 入口面」；禾本科竹亚科
+  // 乔木状散生/丛生竹聚簇，与草本族同科大分生境〔独秆分节骨架 + 环状枝盘 +
+  // 丛单元组装场参考系，bambooShapeProfile 契约草案同界定界〕；配对约束同
+  // 植物族：仅配 plant——最小枚举行 = 编译期强制同步，EXPECTED_TAXONOMY 登表
+  // 行归合并/接线轮，沿 iris/natural-prop 先例）
+  'bamboo',
   // 机动车聚簇（T026.1 轿车首消费者——车辆域首例；与车身契约层
   // vehicle/vehicleShapeProfile 同界〔轿车/SUV/接驳车/货车 T026 成员〕；
   // 配对约束：仅配 vehicle——大类 vehicle 已有值，本值为 family 层首例）

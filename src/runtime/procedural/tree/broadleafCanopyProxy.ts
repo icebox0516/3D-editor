@@ -143,6 +143,10 @@ interface BroadleafCanopySpecies {
  */
 const CANOPY_SPECIES: Record<string, BroadleafCanopySpecies> = {};
 for (const row of Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]) {
+  // 独立 canopy 通道行跳过（T030.1 毛竹首例——row.independentCanopy 工厂直出，
+  // 簇场收割面结构性不适用：canopy 源请求由 CanopySourceCache 分流至独立工厂，
+  // 本表/alist 不含该行〔treeCanopyChain 双向对账含独立通道面〕）
+  if (row.independentCanopy) continue;
   CANOPY_SPECIES[row.assetId] = {
     profiles: row.canopy.profiles,
     buildLow: (rng, p) => row.canopy.build(rng, p, 'low'),

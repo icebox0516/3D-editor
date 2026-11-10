@@ -1,0 +1,200 @@
+{
+  "frame": "1920x1080",
+  "mode": "powder",
+  "diffMask": {
+    "materialPixels": 8350,
+    "skyExcluded": 10413,
+    "bbox": {
+      "minX": 750,
+      "minY": 202,
+      "maxX": 1044,
+      "maxY": 1073
+    },
+    "selfBoxPct": 3.2
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "greenPct": 60.5,
+  "greenPx": 5051,
+  "powderWinPct": 13.6,
+  "powderWinPx": 1139,
+  "branchPct": 25.9,
+  "greenMean": {
+    "rgb": [
+      125.4,
+      168.9,
+      140.6
+    ],
+    "gMinusR": 43.4,
+    "luma": 152.7
+  },
+  "powderMean": {
+    "rgb": [
+      165.7,
+      190.7,
+      187.2
+    ],
+    "luma": 182.8,
+    "spread": 25.6
+  },
+  "bandProfile": [
+    {
+      "rows": "180-239",
+      "diff": 137,
+      "greenPct": 86,
+      "greenPx": 118,
+      "powderPct": 0,
+      "powderPx": 0,
+      "otherPct": 14
+    },
+    {
+      "rows": "240-299",
+      "diff": 1208,
+      "greenPct": 58,
+      "greenPx": 705,
+      "powderPct": 0,
+      "powderPx": 0,
+      "otherPct": 42
+    },
+    {
+      "rows": "300-359",
+      "diff": 1713,
+      "greenPct": 67,
+      "greenPx": 1143,
+      "powderPct": 23,
+      "powderPx": 393,
+      "otherPct": 10
+    },
+    {
+      "rows": "360-419",
+      "diff": 1163,
+      "greenPct": 61,
+      "greenPx": 706,
+      "powderPct": 23,
+      "powderPx": 267,
+      "otherPct": 16
+    },
+    {
+      "rows": "420-479",
+      "diff": 1144,
+      "greenPct": 61,
+      "greenPx": 699,
+      "powderPct": 22,
+      "powderPx": 257,
+      "otherPct": 16
+    },
+    {
+      "rows": "480-539",
+      "diff": 971,
+      "greenPct": 70,
+      "greenPx": 679,
+      "powderPct": 16,
+      "powderPx": 151,
+      "otherPct": 15
+    },
+    {
+      "rows": "540-599",
+      "diff": 700,
+      "greenPct": 94,
+      "greenPx": 656,
+      "powderPct": 2,
+      "powderPx": 14,
+      "otherPct": 4
+    },
+    {
+      "rows": "600-659",
+      "diff": 310,
+      "greenPct": 93,
+      "greenPx": 289,
+      "powderPct": 4,
+      "powderPx": 12,
+      "otherPct": 3
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 1004,
+      "greenPct": 6,
+      "greenPx": 56,
+      "powderPct": 4,
+      "powderPx": 45,
+      "otherPct": 90
+    }
+  ],
+  "anchors": {
+    "leafUpper": {
+      "hex": "#3e6f45",
+      "rgb": [
+        62,
+        111,
+        69
+      ],
+      "gMinusR": 49,
+      "note": "叶上面深绿（近轴面）"
+    },
+    "leafLower": {
+      "hex": "#7fa570",
+      "rgb": [
+        127,
+        165,
+        112
+      ],
+      "gMinusR": 38,
+      "note": "叶下面淡绿（离轴面）"
+    },
+    "culmYoung": {
+      "hex": "#55854d",
+      "rgb": [
+        85,
+        133,
+        77
+      ],
+      "gMinusR": 48,
+      "note": "幼秆绿（龄相 lerp 幼端 = 秆材质构造色/trunkColor 同源）"
+    },
+    "culmOld": {
+      "hex": "#7d9a55",
+      "rgb": [
+        125,
+        154,
+        85
+      ],
+      "gMinusR": 29,
+      "note": "老秆绿黄（龄相 lerp 老端）"
+    },
+    "culmPowder": {
+      "hex": "#aebfaa",
+      "rgb": [
+        174,
+        191,
+        170
+      ],
+      "luma": 186,
+      "spread": 21,
+      "note": "新竹白粉灰绿（powder 卡主锚——白粉亮端窗）"
+    },
+    "crown": {
+      "hex": "#5f7f56",
+      "rgb": [
+        95,
+        127,
+        86
+      ],
+      "gMinusR": 32,
+      "note": "混龄远读冠色（default 卡远距混相——CROWN_PRESETS default 行）"
+    },
+    "crownPowder": {
+      "hex": "#9db398",
+      "rgb": [
+        157,
+        179,
+        152
+      ],
+      "gMinusR": 22,
+      "note": "新竹白粉远读冠色（powder 卡——CROWN_PRESETS powder 行）"
+    }
+  },
+  "bands": null
+}

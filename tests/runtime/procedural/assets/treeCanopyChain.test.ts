@@ -41,6 +41,7 @@ import { collectProceduralAssetMetas } from '../../../../src/runtime/procedural/
 // T032 阶段三：TREES 自单源物种表派生（meta 侧 = glob 收割的 representations 声明面——
 // 与注册表双向对账，判别力裁决见文件头）
 import { SPECIES_REGISTRY } from '../../../../src/runtime/procedural/tree/speciesRegistry';
+import type { SpeciesRow } from '../../../../src/runtime/procedural/tree/speciesRegistry';
 import { meta as seedstack } from '../../../../src/runtime/procedural/assets/asset_seedstack.asset';
 import { meta as streetlamp } from '../../../../src/runtime/procedural/assets/streetlamp.asset';
 import { meta as hydrant } from '../../../../src/runtime/procedural/assets/hydrant.asset';
@@ -59,8 +60,13 @@ const metaOf = (id: string) => {
   if (!m) throw new Error(`canopy 链声明面缺物种: ${id}（*.asset.ts representations 或单源表失配）`);
   return m;
 };
-/** 树种 meta 列表（T032 阶段三：序 = 单源表声明序——TREES 手维列表退役，声明面 ↔ 注册面双向对账见下） */
-const TREES = Object.values(SPECIES_REGISTRY).map((row) => metaOf(row.assetId));
+/** 树种 meta 列表（T032 阶段三：序 = 单源表声明序——TREES 手维列表退役，声明面 ↔ 注册面双向对账见下）。
+ *  T030.1 起两通道分置：proxy 簇场行（BROADLEAF_CANOPY_ASSET_IDS）∥ 独立 canopy 通道行
+ *  （row.independentCanopy 工厂直出——毛竹首例：buildMosoCanopyGeometry 秆线管 + 整丛
+ *  叶幕壳，簇场收割面结构性不适用；CanopySourceCache 分流消费）；声明面双向对账 = 两通道并集 */
+const PROXY_ROWS = (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]).filter((row) => !row.independentCanopy);
+const INDEPENDENT_ROWS = (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[]).filter((row) => row.independentCanopy);
+const TREES = PROXY_ROWS.map((row) => metaOf(row.assetId));
 
 /** 正交视图：配 orthoHeight 使 r=1 时 m 恰为给定制 */
 function orthoAtM(m: number) {
@@ -81,15 +87,27 @@ function select(
   });
 }
 
-describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa **shrub family 六例**入链）', () => {
-  it('声明面：32 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致', () => {
+describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa **shrub family 六例**入链；T030.1 moso **bamboo family 首例入链·独立 canopy 通道首例**）', () => {
+  it('声明面：32 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致（T030.1 起两通道并集：proxy 簇场表 ∪ 独立 canopy 通道行）', () => {
     expect(TREES.length).toBeGreaterThan(0); // 非空哨兵（类级丢失由下条双向对账 + taxonomy 整表锁拦截）
-    expect(canopyDeclaredMetas.map((m) => m.id).sort(), '声明面 ↔ 单源表双向对账（多登/漏登/失配皆红）').toEqual([...BROADLEAF_CANOPY_ASSET_IDS].sort());
-    expect(TREES.map((meta) => meta.id)).toEqual(BROADLEAF_CANOPY_ASSET_IDS); // 声明 ⊆ 工厂可产
+    expect(canopyDeclaredMetas.map((m) => m.id).sort(), '声明面 ↔ (proxy 单源表 ∪ 独立通道行) 双向对账（多登/漏登/失配皆红——T030.1 起声明 canopy 能力 ⇔ proxy 可产 ∨ 行声明 independentCanopy）').toEqual([...BROADLEAF_CANOPY_ASSET_IDS, ...INDEPENDENT_ROWS.map((row) => row.assetId)].sort());
+    expect(TREES.map((meta) => meta.id)).toEqual(BROADLEAF_CANOPY_ASSET_IDS); // 声明 ⊆ 工厂可产（proxy 通道）
     for (const meta of TREES) {
       expect(meta.representations, `${meta.id} canopy 链声明`).toEqual(['high', 'mid', 'canopy']);
       expect(meta.levels?.map((l) => l.id), `${meta.id} 构建档位保持三档`).toEqual(['high', 'mid', 'low']);
       expect(meta.shapeFamily?.size, `${meta.id} 形态族 8 槽`).toBe(8);
+    }
+    // 独立 canopy 通道行（T030.1 毛竹首例）：行声明工厂 + meta 声明同链（representations/
+    // levels/shapeFamily 与 proxy 行同锁——构建面零触碰）+ canopy 工厂接入表不含该行
+    // （proxy 簇场结构性不适用——CanopySourceCache 分流消费）
+    expect(INDEPENDENT_ROWS.map((row) => row.assetId)).toEqual(['asset_bamboo_moso']);
+    for (const row of INDEPENDENT_ROWS) {
+      expect(typeof row.independentCanopy, `${row.assetId} 独立 canopy 工厂`).toBe('function');
+      expect(BROADLEAF_CANOPY_ASSET_IDS, `${row.assetId} 不进 proxy 簇场接入表`).not.toContain(row.assetId);
+      const meta = metaOf(row.assetId);
+      expect(meta.representations, `${row.assetId} canopy 链声明（独立通道同链）`).toEqual(['high', 'mid', 'canopy']);
+      expect(meta.levels?.map((l) => l.id), `${row.assetId} 构建档位保持三档`).toEqual(['high', 'mid', 'low']);
+      expect(meta.shapeFamily?.size, `${row.assetId} 形态族 8 槽`).toBe(8);
     }
   });
 

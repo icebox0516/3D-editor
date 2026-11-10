@@ -130,6 +130,16 @@ import { COREOPSIS_SHAPE_PROFILES, COREOPSIS_PRESET_COLOR_ANCHORS } from './core
 import { buildCosmosGeometry } from './cosmos/cosmosGeometry';
 import { COSMOS_SHAPE_PROFILES, COSMOS_PRESET_COLOR_ANCHORS } from './cosmos/cosmosShapeProfile';
 import type { HerbShapeProfile } from './herb/herbShapeProfile';
+// T030.1 毛竹（竹族首成员——bamboo family 首例值，cosmos 行后表尾；**独立 canopy
+// 通道首例**——buildMosoCanopyGeometry 工厂经行字段 independentCanopy 接线，
+// canopy 簇场收割面不适用〔无 stats.clusters——竹族丛内合并预算关键位，裁定 5/6〕）
+import { mulberry32 } from '../../../core/random';
+import { morphSeedOf } from '../../../domain/assets';
+import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { buildMosoCanopyGeometry } from './moso/mosoGeometry';
+import { MOSO_SHAPE_PROFILES, MOSO_PRESET_COLOR_ANCHORS } from './moso/mosoShapeProfile';
+import type { MosoCardPresetId } from './moso/mosoShapeProfile';
+import type { BambooShapeProfile } from './bamboo/bambooShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
 import { MICROMALUS_PRESET_COLOR_ANCHORS } from './micromalus/micromalusShapeProfile';
@@ -190,6 +200,7 @@ import { createHylotelephiumHandle } from './hylotelephium/hylotelephiumStage';
 import { createMiscanthusHandle } from './miscanthus/miscanthusStage';
 import { createCoreopsisHandle } from './coreopsis/coreopsisStage';
 import { createCosmosHandle } from './cosmos/cosmosStage';
+import { createMosoHandle } from './moso/mosoStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -237,6 +248,7 @@ import { createHylotelephiumCanopyMaterial, createHylotelephiumScapeMaterial } f
 import { createMiscanthusCanopyMaterial, createMiscanthusScapeMaterial } from './miscanthus/miscanthusMaterials';
 import { createCoreopsisCanopyMaterial, createCoreopsisScapeMaterial } from './coreopsis/coreopsisMaterials';
 import { createCosmosCanopyMaterial, createCosmosScapeMaterial } from './cosmos/cosmosMaterials';
+import { createMosoCulmMaterial, createMosoLeafCardMaterial, createMosoMaterials } from './moso/mosoMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -322,7 +334,7 @@ export interface SpeciesRow {
   /** 资产 id（须与 *.asset.ts meta.id 一致——taxonomy/treeCanopyChain 双向对账锁） */
   readonly assetId: string;
   /** 形态族（taxonomy family——与 meta.taxonomy.family 对账锁） */
-  readonly family: 'broadleaf' | 'conifer' | 'shrub' | 'herb';
+  readonly family: 'broadleaf' | 'conifer' | 'shrub' | 'herb' | 'bamboo';
   /** meta 色卡 id 序（与 meta.presets 逐 id 全等——assetColorPresets 整表锁） */
   readonly presets: readonly string[];
   /** canopy 链接入（← broadleafCanopyProxy CANOPY_SPECIES 行） */
@@ -336,6 +348,21 @@ export interface SpeciesRow {
     /** 测试锁位：Low 壳卡发射是否覆盖全簇表（'subset' = 隔簇抽取/花面壳——aLeafRand 对账走簇场散列重建分支） */
     readonly lowCardCoverage: 'all-clusters' | 'subset';
   };
+  /**
+   * **独立 canopy 表示源工厂（可选——非 BroadleafCanopyProxy 簇场通道物种的声明位，
+   *  T030.1 毛竹首例）**：canopy 内容由物种私有工厂直出（毛竹 = buildMosoCanopy
+   *  Geometry 秆线管 + 整丛叶幕壳 180 恒值——竹族丛内合并预算关键位〔裁定 5/6〕；
+   *  簇场收割面结构性不适用：无 stats.clusters + 远档身份 = 5 秆线剪影非单干柱 +
+   *  通用壳卡）。声明本位的行**不进 proxy 簇场接入表**（CANOPY_SPECIES 派生跳过
+   *  ⇒ BROADLEAF_CANOPY_ASSET_IDS / BROADLEAF_CANOPY_MATERIAL_ASSET_IDS 不含
+   *  本行——canopy 材质经物种工厂自带非 broadleafCanopyMaterials）；canopy 源请求
+   *  路由至本工厂（CanopySourceCache 分流消费——registry 单源数据驱动，禁每物种
+   *  Runtime 算法）。morphSeed = 槽路由完成后的形态种子（消费方传 morphSeedOf
+   *  (assetId, slot)——工厂内部自做 morphSeed→profile 路由，与各资产 build 同口径）；
+   *  preset = 已归一色卡 id（几何恒等的色层路由归物种工厂——毛竹双卡 culm 材质
+   *  随卡分叉 / geometry 与深度跨卡共享〔D44 #3 同构〕）。
+   */
+  readonly independentCanopy?: (morphSeed: number, preset: string | undefined) => InstanceSource;
   /** canopy 材质参数（← broadleafCanopyMaterials 物种表行） */
   readonly canopyMaterial: BroadleafCanopySpeciesMaterialSpec;
   /** 种子级冠色覆写（← BROADLEAF_CANOPY_CROWN_PRESETS 行；无行物种省略——物种表 default 兜底） */
@@ -4306,6 +4333,100 @@ export const SPECIES_REGISTRY = {
     stage: createCosmosHandle,
     materials: { leaf: createCosmosCanopyMaterial, bark: createCosmosScapeMaterial },
     flutterTier: 1,
+    variationForm: 'sdf-node',
+  },
+  // ── T030.1 毛竹（bamboo family 首例值——竹族首成员 + 竹形态轴首证；cosmos 后表尾）──
+  moso: {
+    assetId: 'asset_bamboo_moso',
+    family: 'bamboo',
+    presets: ['default', 'powder'],
+    canopy: {
+      profiles: MOSO_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；毛竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildMosoCanopyGeometry 秆线管 + 整丛叶幕壳 180 恒值〕）
+        throw new Error('asset_bamboo_moso canopy = 独立工厂通道（independentCanopy——buildMosoCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——锁位
+      // 声明沿 herb 'subset' 先例；独立通道下为登记面数据非 proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道首例（T030.1 Step 3c 接线——asset 模块头「Runtime 通道接线
+    // 归 3c/合并轮」的落位）**：canopy 表示源 = buildMosoCanopyGeometry 独立工厂
+    // （秆线管 4×4×2×5 = 160 + 整丛叶幕壳双卡 2×2×5 = 20 → **180 恒值** ⊂ ≤600
+    // 竹族行〔裁定 6 丛内合并预算关键位〕；同一 rng 消费流 3635/丛——与三构建档
+    // 恒等 + 档间轮廓体量连续）+ createMosoMaterials(profile, 'canopy', preset)
+    // （level 宽型收 'canopy' → low 最近配方——材质工厂 F5 冻结签名；**双卡色层
+    // 路由**：culm 随卡分叉〔default 微白 ∥ powder 强档〕/ canopy 叶面跨卡恒等 /
+    // canopyDepth 不随卡分叉 ⇒ CanopySourceCache 跨卡共享 geometry/深度单份
+    // 〔D44 #3 同构——几何函数零 preset 参 F5 的结构性保证〕）。morphSeed→profile
+    // 路由与 asset build 内 profileForSeed 同口径（O(8) 纯查表，非槽种子回落
+    // slot-0）；未知卡宽防御回退 default（Renderer 侧 declaredPresetOf 归一在上游）
+    independentCanopy: (morphSeed, preset) => {
+      let profile: BambooShapeProfile = MOSO_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < MOSO_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_moso', slot)) {
+          profile = MOSO_SHAPE_PROFILES[Math.min(slot, MOSO_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: MosoCardPresetId = preset === 'powder' ? 'powder' : 'default';
+      const { geometry } = buildMosoCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createMosoMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 首例行（T030.1 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 MOSO_PRESET_COLOR_ANCHORS 七键〕+ 本行登记面转录；沿「3b 先锁色、
+      // 物种表行 3c 落地回填」先例第二十例〕**。**毛竹 canopy 表示 = 独立工厂通道**
+      // （上行 independentCanopy——本表数据 = 物种登记面非 proxy 编译源〔
+      // BROADLEAF_CANOPY_MATERIAL_SPECIES 派生跳过独立通道行〕）：风动 = **两尺度
+      // 二分（裁定 9）**——秆级低频大挠度悬臂（幅 0.085m 顶 × 1.95 rad/s〔0.31Hz〕
+      // × aBend 烘焙模态 × mosGate 梢段响应集中门控 + 沿秆相位滞后 0.14 rad/m 悬臂
+      // 弹性波 + 秆间空间波）∥ 叶簇高频细颤（≤5mm × 19+6 rad/s per-card hash 变奏
+      // ——MOSO_WIND 常数逐数转录；**h² 缓摆公式不适用竹秆**〔悬臂模态/门控归
+      // moso 材质 GLSL——结构差异记档，sway 槽记悬臂幅/频对〕）；**树高锚 12.5m
+      // 同源**（heightScale 0.08 = 1/MOSO_TREE_HEIGHT——MOSO_SLOT0 heightDomain
+      // [11, 3] 域中值直读；3c 实测 slot-0 包络 13.6701 / 主秆弧高 13.8023 偏差
+      // +9.4% / +10.4% 越出 2% 带——锚同步轮记档上报，
+      // 裁定权在主代理〔miscanthus +4.9% 谱系续点；锚语义 = 8 槽全典型带代表锚〕）。
+      // 冠色 = **default 卡混龄远读冠色 ANCHORS.crown 0x5f7f56**（青绿秆基调 ×
+      // 深浅叶两面 × 龄相绿→绿黄混置的远距混相〔Spec §7 Inferred 判读〕——meta
+      // swatch ↔ CROWN_PRESETS default 行 ↔ 本表三处同源）；干柱色 = 秆材质构造色
+      // ANCHORS.culmYoung 0x55854d（createMosoCulmMaterial 底参同源——per-culm
+      // 龄相 lerp 幼端记账位）。variation = 叶卡变奏转录（MOSO_LEAF_VAR/
+      // TRANSLUCENCY 逐数：**sdf-node 形态**——hue/luma 源 = SDF 最近叶归属 hash
+      // 〔mosLh〕+ vMosoJit 非 vLeafRand 直调，K/C 位记 sin 相位常数〔6.28318/
+      // 4.71 环相 ↔ 4.19/3.7 luma 相；transVar 7.7/2.3——形式差异记档非编译源〕；
+      // 透射 0.30 草质带（值域链 nandina 0.24 < … < **moso 0.30** = iris = hem
+      // 0.30 < hosta 0.32——薄披针纸质叶背光透亮）× 黄绿透光色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 0.08, swayPhaseK: 103.717, swayPhaseC: 5.1, swayAmplitude: 0.085, swayFrequency: 1.95, flutterPhaseK: 93.713, flutterPhaseC: 3.7, flutterAmplitude: 0.005, flutterFrequencyBase: 19, flutterFrequencySpan: 6 },
+      crownColor: MOSO_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: MOSO_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.3 },
+    },
+    crownPresets: {
+      // bamboo family 首键（T030.1 Step 3c——**双卡 default+powder 两行**〔观秆
+      // 色卡双行需求——iris 双行同构〕；**色值经 MOSO_PRESET_COLOR_ANCHORS import
+      // 消费——三处同源**（meta swatch ↔ 本表 ↔ profile 冻结表七键），禁手写字面量〕；
+      // 无 autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发）。**独立
+      // canopy 通道记档**：两行 = 远读冠色登记面（BROADLEAF_CANOPY_CROWN_PRESETS
+      // 表行 + coverage 判读锚）；远景实渲色 = moso 材质独立通道（
+      // createMosoMaterials 'canopy' → low 最近配方——culm 色层随卡路由），非
+      // broadleafCanopyMaterials 编译源。default = ANCHORS.crown **0x5f7f56 混龄
+      // 远读冠色**（(95,127,86) RGB 近衡绿灰远读——青绿秆基调 × 深浅叶两面 ×
+      // 龄相绿→绿黄混置）/ powder = ANCHORS.crownPowder **0x9db398 新竹白粉远读
+      // 端**（(157,179,152) culmPowder 主导的亮灰绿——观秆变体卡远距读向端）。
+      default: {
+        crownColor: MOSO_PRESET_COLOR_ANCHORS.crown,
+      },
+      powder: {
+        crownColor: MOSO_PRESET_COLOR_ANCHORS.crownPowder,
+      },
+    },
+    stage: createMosoHandle,
+    materials: { leaf: createMosoLeafCardMaterial, bark: createMosoCulmMaterial },
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

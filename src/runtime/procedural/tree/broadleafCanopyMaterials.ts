@@ -129,7 +129,12 @@ const f3 = (v: readonly [number, number, number]): string => `vec3(${v.map(f).jo
  */
 export const BROADLEAF_CANOPY_MATERIAL_SPECIES: Readonly<Record<string, BroadleafCanopySpeciesMaterialSpec>> =
   Object.fromEntries(
-    Object.values(SPECIES_REGISTRY).map((row) => [row.assetId, row.canopyMaterial as BroadleafCanopySpeciesMaterialSpec]),
+    (Object.values(SPECIES_REGISTRY) as readonly SpeciesRow[])
+      // 独立 canopy 通道行跳过（T030.1 毛竹首例——canopy 材质经物种工厂自带
+      // 〔createMosoMaterials 'canopy'〕，本表非其编译源；与 broadleafCanopyProxy
+      // CANOPY_SPECIES 派生同口径——「材质表与几何面接入表同序」断言保持成立）
+      .filter((row) => !row.independentCanopy)
+      .map((row) => [row.assetId, row.canopyMaterial as BroadleafCanopySpeciesMaterialSpec]),
   );
 
 /** canopy 材质可用树种 assetId 清单（与几何面接入表同序；接线 / 测试枚举面） */
