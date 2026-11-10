@@ -1,38 +1,38 @@
 /**
  * tests/runtime/procedural/tree/moso/mosoStructure.test.ts —— 毛竹丛单元结构
  * 真实性测试（T030.1 Step 3a——分件组织对称 miscanthus/cedrus Structure 先例；
- * **竹族首例无族级 Harness**〔D20.3 首例不强制预建——bambooFamilyHarness 归
- * 第二例 030.2 立项前 D49 #2〕，本件承载资产语义 + 参数面自检 A1/A2/A5）。
- * 本地快照 = Step 3a 探针实测 2026-11-09；规范种子 morphSeedOf。**不 import
- * 入口/材质模块**（mosoMaterials 3b 并行交付——入口对账归入口测试件；rng 档
- * 间恒等 32 组合锁在 Lod 分件）。
+ * **族级断言已迁移 bambooFamilyHarness 消费〔T030.1h 2026-11-10——D49 #4 族级
+ * Harness 存在时禁逐成员复制族级断言〕**：A2 跨槽恒等 / A5 节间归一不变量 /
+ * rank 配对 / 枝盘涌现带 / 确定性 / 组装健康 / 8 槽包围盒带七面改走
+ * bambooFamilyHarness〔期望值唯一源 = bamboo-engineering-baseline.json schema
+ * 1.0-bamboo——数值面纯搬家零期望值改动〕；本件保留资产语义面 + 参数面自检
+ * A1 + 冻结接口 F2/F3）。本地快照 = Step 3a 探针实测 2026-11-09；规范种子
+ * morphSeedOf。**不 import 入口/材质模块**（mosoMaterials 3b 并行交付——入口
+ * 对账归入口测试件；rng 档间恒等 32 组合锁在 Lod 分件）。
  *
  * 断言面（竹族首成员——独秆分节 + 环状枝盘 + 丛单元组装场参考系首证）：
  * - **A1 算术摘要一致性**（模块头摘要数字 vs profile 数据行逐位——笔误拦截，
  *   012.1 childPlan 笔误实证先例）：culmCount 5 / nodeCount 60 /
  *   branchesPerNode 2 / clusterCardT.length 2 / radial 6 / segs 12 / 卡候选
  *   1200 = 5×60×2×2 / rng 3635 = 5×(7+720)；
- * - **A2 计数/身份类跨槽恒等**：8 槽 diff——结构计数类（culmCount/nodeCount/
- *   branchesPerNode/clusterCardT/culmTopology）与身份类（culmTaper/internode
- *   全组/culumMaterial 全组/卡宽与长宽比域）逐位全等；槽差异 ⊆ 连续形态
- *   白名单（heightDomain/直径域/倾角域/branchStart 域/tipDroop 域/
- *   branchReach 域/culumAgeMix/clumpRadius/whorlKeepRatio）；
- * - **A5 internode 归一不变量**：Σ(节间长) = 涌现秆高（曲线缩放恒等）+ 三段
- *   序 base < mid > tip（基密-中长-梢短身份序：严格增至峰位再递减）；
+ * - **A2 计数/身份类跨槽恒等 + 槽差异 ⊆ 连续形态白名单**（harness ④——白名单
+ *   自基线 familyContinuousKeys， BambooShapeProfile 契约连续参数全集）；
+ * - **A5 internode 归一不变量**（harness ⑤——Σ(节间长) = 涌现秆高 + 峰位窗 +
+ *   三段序 base < mid > tip 身份序，8 槽全秆）；
  * - 几何结构：丛单元 5 秆 posHash 散布 ⊂ clumpRadius 2.2 圆域 + 秆位互异 /
- *   秆高-胸径 rank 配对（正相关消费侧）/ 枝盘涌现 32–38 ⊂ 21–43 Spec 锚带 /
- *   弯垂曲线单调性（轴水平偏移沿弧长非降——静止弯垂两段姿态）/ 龄相 ageT ⊂
- *   中龄锚 ± 谱宽半幅带；
+ *   秆高-胸径 rank 配对（harness ⑥——正相关消费侧）/ 枝盘涌现带（harness ③
+ *   ——moso 实测带 ⊂ Spec 锚带）/ 弯垂曲线单调性（轴水平偏移沿弧长非降——
+ *   静止弯垂两段姿态）/ 龄相 ageT ⊂ 中龄锚 ± 谱宽半幅带；
  * - 冻结接口 F2：双域 v 域常量（秆管 [0, 0.97] ⊂ [0,1) ∥ 叶簇卡 [2, 2.97]
  *   ⊂ [2,3)）+ 阈值 1.5 + 域间隙 (0.97, 2.0) 零几何 + 卡 u = 横向空间坐标
  *   {0,1}；F3：卡组 aLeafRand 同卡 6 顶点同值 ∈ [0,1)（posHash 卡色统计
  *   jitter）/ 秆组 aLeafRand = per-culm ageT 常值 ∈ (0,1)（3b 秆色 lerp 单源
  *   通道）/ aBend 两域语义（秆组 = 弧长² 悬臂 ∈ [0,1] / 卡组根→尖非降）；
  *   绕向 winding·normal = +1；
- * - 确定性：同 seed 两次构建全属性逐位相等 + stats 全等；profile 缺省 =
- *   slot-0 显式逐位一致；
- * - 就位 minY（丛单元语义——地面秆基贴地）+ 恰 2 组 + 组账守恒 + 8 槽包围盒
- *   实测带对账（heightRange/widthRange 声明带）。
+ * - 确定性（harness 确定性面——同 seed 两次构建全属性逐位相等 + stats 全等）；
+ *   profile 缺省 = slot-0 显式逐位一致；
+ * - 就位 minY + 恰 2 组 + 组账守恒（harness 组合健康面）+ 8 槽包围盒实测带
+ *   对账（harness ⑨——heightRange/widthRange 声明带同数）。
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import * as THREE from 'three';
@@ -49,9 +49,19 @@ import {
   MOSO_SLOT0_PROFILE,
 } from '../../../../../src/runtime/procedural/tree/moso/mosoShapeProfile';
 import type { BambooShapeProfile } from '../../../../../src/runtime/procedural/tree/bamboo/bambooShapeProfile';
+import {
+  assertBboxBandAgainstBaseline,
+  assertBuildDeterminism,
+  assertClumpAssemblyHealth,
+  assertHeightDiameterRankPair,
+  assertInternodeInvariants,
+  assertProfileSlotUniformity,
+  assertWhorlBandAgainstBaseline,
+} from '../../../../support/procedural-tree/bambooFamilyHarness';
 
 const ASSET_ID = 'asset_bamboo_moso';
 const SEED0 = morphSeedOf(ASSET_ID, 0);
+const MEMBER = 'moso';
 
 // ── A1 模块头摘要数字（mosoShapeProfile 模块头算术摘要——测试唯一期望源）──
 const EXPECTED_CULM_COUNT = 5;
@@ -62,34 +72,6 @@ const EXPECTED_RADIAL = 6;
 const EXPECTED_SEGS = 12;
 const EXPECTED_CARD_CANDIDATES = 1200; // 5 秆 × 60 节 × 2 枝 × 2 卡位
 const EXPECTED_RNG_DRAWS = 3635; // 5 × (7 draw/秆 + 240 候选 × 3 draw)
-
-/** A2 连续形态白名单（槽差异合法面——profile A2 断言清单） */
-const CONTINUOUS_KEYS = new Set([
-  'heightDomain',
-  'culmDiameterMin',
-  'culmDiameterSpan',
-  'culmLeanMin',
-  'culmLeanSpan',
-  'branchStartMin',
-  'branchStartSpan',
-  'tipDroopMin',
-  'tipDroopSpan',
-  'branchReachMin',
-  'branchReachSpan',
-  'culmAgeMix',
-  'clumpRadius',
-  'whorlKeepRatio',
-  'nodeRidgeScale',
-]);
-
-/** 枝盘涌现带（profile：枝下高比 0.36–0.46 × 节数 60 结构性涌现 32–38） */
-const WHORL_BAND: [number, number] = [32, 38];
-/** Spec 终审修正锚带（冠部枝盘 21–43 盘——§3 差值域） */
-const WHORL_SPEC_ANCHOR: [number, number] = [21, 43];
-/** 8 槽 High 包围盒实测带（Step 3a 探针 2026-11-09——与入口 proceduralProfile
- *  声明带同数：h 11.247–15.333 / w 6.048–6.757） */
-const BBOX_H_BAND: [number, number] = [11.24, 15.34];
-const BBOX_W_BAND: [number, number] = [6.04, 6.76];
 
 const built: MosoGeometryResult[] = [];
 
@@ -113,7 +95,7 @@ describe('A1 参数面自检：模块头算术摘要 vs 数据行逐位一致（
     expect(MOSO_SLOT0_PROFILE.culmTopology.segs).toBe(EXPECTED_SEGS);
   });
 
-  it('拓扑展开：卡候选 1200 = 5×60×2×2（几何实测回显）+ rng 账 3635 = 5×(7+720)（公式面——真流闭包实测锁在 Lod 分件 A3）', () => {
+  it('拓扑展开：卡候选 1200 = 5×60×2×2（几何实测回显）+ rng 账 3635 = 5×(7+720)（公式面——真流闭包实测锁在 Lod 分件 A3 / harness rngLedger）', () => {
     expect(EXPECTED_CULM_COUNT * EXPECTED_NODE_COUNT * EXPECTED_BRANCHES_PER_NODE * EXPECTED_CLUSTER_CARD_T_LEN).toBe(EXPECTED_CARD_CANDIDATES);
     const r = buildTracked(SEED0, MOSO_SLOT0_PROFILE);
     expect(r.stats.cardCandidates).toBe(EXPECTED_CARD_CANDIDATES);
@@ -122,82 +104,20 @@ describe('A1 参数面自检：模块头算术摘要 vs 数据行逐位一致（
   });
 });
 
-describe('A2 计数/身份类跨槽恒等 + 槽差异 ⊆ 连续形态白名单', () => {
-  it('8 槽：结构计数类与身份类字段逐位全等（culmTaper/internode 全组/culumMaterial 全组/卡尺寸域/culmTopology）', () => {
-    for (let slot = 1; slot < 8; slot++) {
-      const p = MOSO_SHAPE_PROFILES[slot]!;
-      expect(p.culmCount).toBe(MOSO_SLOT0_PROFILE.culmCount);
-      expect(p.nodeCount).toBe(MOSO_SLOT0_PROFILE.nodeCount);
-      expect(p.branchesPerNode).toBe(MOSO_SLOT0_PROFILE.branchesPerNode);
-      expect(p.clusterCardT).toEqual(MOSO_SLOT0_PROFILE.clusterCardT);
-      expect(p.culmTopology).toEqual(MOSO_SLOT0_PROFILE.culmTopology);
-      expect(p.culmTaper).toBe(MOSO_SLOT0_PROFILE.culmTaper);
-      expect(p.internode).toEqual(MOSO_SLOT0_PROFILE.internode);
-      expect(p.culmMaterial).toEqual(MOSO_SLOT0_PROFILE.culmMaterial);
-      expect(p.leafCardWidthMin).toBe(MOSO_SLOT0_PROFILE.leafCardWidthMin);
-      expect(p.leafCardWidthSpan).toBe(MOSO_SLOT0_PROFILE.leafCardWidthSpan);
-      expect(p.leafCardAspectMin).toBe(MOSO_SLOT0_PROFILE.leafCardAspectMin);
-      expect(p.leafCardAspectSpan).toBe(MOSO_SLOT0_PROFILE.leafCardAspectSpan);
-    }
-  });
-
-  it('槽差异键 ⊆ 连续形态白名单（伪差异禁止——差异全部落连续参数）', () => {
-    const keysOf = (p: BambooShapeProfile): string[] => {
-      const keys: string[] = [];
-      for (const key of Object.keys(p) as (keyof BambooShapeProfile)[]) {
-        if (key === 'internode' || key === 'culmMaterial' || key === 'culmTopology') {
-          if (JSON.stringify(p[key]) !== JSON.stringify(MOSO_SLOT0_PROFILE[key])) keys.push(key);
-        } else if (p[key] !== MOSO_SLOT0_PROFILE[key]) {
-          keys.push(key as string);
-        }
-      }
-      return keys;
-    };
-    for (let slot = 1; slot < 8; slot++) {
-      const diffs = keysOf(MOSO_SHAPE_PROFILES[slot]!);
-      for (const key of diffs) {
-        expect(CONTINUOUS_KEYS.has(key), `slot-${slot} 差异键 ${key} 不在连续形态白名单`).toBe(true);
-      }
-      expect(diffs.length, `slot-${slot} 应有真实差异（非全等复制槽）`).toBeGreaterThan(0);
-    }
+describe('A2 计数/身份类跨槽恒等 + 槽差异 ⊆ 连续形态白名单（bambooFamilyHarness ④）', () => {
+  it('8 槽：结构计数类与身份类字段跨槽逐位全等 + 槽差异 ⊆ 家族连续白名单（基线 familyContinuousKeys）+ 非全等复制槽', () => {
+    assertProfileSlotUniformity(MEMBER, MOSO_SHAPE_PROFILES);
   });
 });
 
-describe('A5 internode 归一不变量（曲线缩放恒等 + 三段序身份）', () => {
-  it('Σ(节间长) = 涌现秆高（逐秆逐槽——归一缩放恒等）', () => {
+describe('A5 internode 归一不变量（曲线缩放恒等 + 三段序身份——bambooFamilyHarness ⑤）', () => {
+  it('8 槽全秆：Σ(节间长) = 涌现秆高（归一缩放恒等）+ 节间数 = nodeCount + 峰位窗（peakPos × nodeCount − 0.5 ± 1）+ 三段序 base < mid > tip 严格增至峰位再递减', () => {
+    const culms = [];
     for (let slot = 0; slot < 8; slot++) {
       const r = buildTracked(morphSeedOf(ASSET_ID, slot), MOSO_SHAPE_PROFILES[slot]!);
-      for (const culm of r.stats.culms) {
-        const sum = culm.internodes.reduce((a, b) => a + b, 0);
-        expect(Math.abs(sum - culm.height), `slot-${slot} 秆 ${culm.index} Σ节间 ${sum} ≠ 秆高 ${culm.height}`).toBeLessThan(1e-9);
-        expect(culm.internodes.length).toBe(EXPECTED_NODE_COUNT);
-      }
+      culms.push(...r.stats.culms);
     }
-  });
-
-  it('三段序 base < mid > tip：严格增至峰位（≈ 0.55 工程位）再递减——基密-中长-梢短身份序', () => {
-    const r = buildTracked(SEED0, MOSO_SLOT0_PROFILE);
-    for (const culm of r.stats.culms) {
-      const ins = culm.internodes;
-      let argmax = 0;
-      for (let i = 1; i < ins.length; i++) if (ins[i]! > ins[argmax]!) argmax = i;
-      // 峰位 0.55 × 60 − 0.5 = 32.5 ⇒ argmax ∈ {32, 33}
-      expect(argmax).toBeGreaterThanOrEqual(32);
-      expect(argmax).toBeLessThanOrEqual(33);
-      for (let i = 1; i <= argmax; i++) {
-        expect(ins[i]!, `秆 ${culm.index} 基段应严格增长（i=${i}）`).toBeGreaterThan(ins[i - 1]!);
-      }
-      for (let i = argmax + 1; i < ins.length; i++) {
-        expect(ins[i]!, `秆 ${culm.index} 梢段应递减（i=${i}）`).toBeLessThan(ins[i - 1]!);
-      }
-      // 三段身份：基段均长 < 中段均长 > 梢段均长
-      const segMean = (a: number, b: number): number => ins.slice(a, b).reduce((x, y) => x + y, 0) / (b - a);
-      const baseMean = segMean(0, 6);
-      const midMean = segMean(27, 40);
-      const tipMean = segMean(54, 60);
-      expect(baseMean).toBeLessThan(midMean);
-      expect(tipMean).toBeLessThan(midMean);
-    }
+    assertInternodeInvariants(MEMBER, culms, MOSO_SLOT0_PROFILE.nodeCount, MOSO_SLOT0_PROFILE.internode.internodePeakPos);
   });
 });
 
@@ -215,29 +135,18 @@ describe('丛单元结构（5 秆 posHash 散布 + rank 配对 + 枝盘涌现 + 
     expect(seen.size).toBe(EXPECTED_CULM_COUNT);
   });
 
-  it('秆高-胸径 rank 配对：高秆配粗径（正相关读向 [4][5] Inferred 的消费侧工程位）', () => {
+  it('秆高-胸径 rank 配对：高秆配粗径（正相关读向 [4][5] Inferred 的消费侧工程位——bambooFamilyHarness ⑥）', () => {
     const r = buildTracked(SEED0, MOSO_SLOT0_PROFILE);
-    const culms = r.stats.culms;
-    for (let i = 0; i < culms.length; i++) {
-      for (let j = i + 1; j < culms.length; j++) {
-        const a = culms[i]!;
-        const b = culms[j]!;
-        if (a.height < b.height) expect(a.diameter, `秆高序与胸径序应正相关（${a.height} < ${b.height}）`).toBeLessThanOrEqual(b.diameter);
-        else if (a.height > b.height) expect(a.diameter).toBeGreaterThanOrEqual(b.diameter);
-      }
-    }
+    assertHeightDiameterRankPair(MEMBER, r.stats.culms);
   });
 
-  it(`枝盘涌现：逐秆 32–38 盘 ⊂ Spec 终审锚带 21–43（枝下高比 × 节数结构性涌现——8 槽）`, () => {
+  it('枝盘涌现：逐秆 ⊆ moso 实测带 ⊂ Spec 终审锚带（枝下高比 × 节数结构性涌现——8 槽，bambooFamilyHarness ③）', () => {
+    const whorlCounts: number[] = [];
     for (let slot = 0; slot < 8; slot++) {
       const r = buildTracked(morphSeedOf(ASSET_ID, slot), MOSO_SHAPE_PROFILES[slot]!);
-      for (const culm of r.stats.culms) {
-        expect(culm.whorlCount, `slot-${slot} 秆 ${culm.index} 枝盘 ${culm.whorlCount} 越涌现带`).toBeGreaterThanOrEqual(WHORL_BAND[0]);
-        expect(culm.whorlCount).toBeLessThanOrEqual(WHORL_BAND[1]);
-        expect(culm.whorlCount).toBeGreaterThanOrEqual(WHORL_SPEC_ANCHOR[0]);
-        expect(culm.whorlCount).toBeLessThanOrEqual(WHORL_SPEC_ANCHOR[1]);
-      }
+      for (const culm of r.stats.culms) whorlCounts.push(culm.whorlCount);
     }
+    assertWhorlBandAgainstBaseline(MEMBER, whorlCounts);
   });
 
   it('弯垂曲线单调性：轴水平偏移自秆基沿弧长非降（静止弯垂两段姿态——通直段 + 梢段悬臂平方弯垂）', () => {
@@ -364,14 +273,18 @@ describe('冻结接口 F2/F3：双域 v 域 + attribute 契约 + 绕向', () => 
 });
 
 describe('确定性与就位', () => {
-  it('同 seed 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等 + stats 全等（确定性纪律）', () => {
+  it('同 seed 两次构建：position/normal/uv/aLeafRand/aBend 逐位相等 + stats 全等（确定性纪律——bambooFamilyHarness 确定性面）', () => {
     const a = buildTracked(SEED0, MOSO_SLOT0_PROFILE);
     const b = buildMosoGeometry(mulberry32(SEED0), MOSO_SLOT0_PROFILE, 'high');
     built.push(b);
-    for (const name of ['position', 'normal', 'uv', 'aLeafRand', 'aBend'] as const) {
-      expect(a.geometry.getAttribute(name).array, `属性 ${name} 应逐位相等`).toEqual(b.geometry.getAttribute(name).array);
-    }
-    expect(a.stats).toEqual(b.stats);
+    const attrsOf = (r: MosoGeometryResult): Record<string, ArrayLike<number>> => {
+      const out: Record<string, ArrayLike<number>> = {};
+      for (const name of ['position', 'normal', 'uv', 'aLeafRand', 'aBend'] as const) {
+        out[name] = r.geometry.getAttribute(name).array as ArrayLike<number>;
+      }
+      return out;
+    };
+    assertBuildDeterminism(MEMBER, { attrArrays: attrsOf(a), stats: a.stats }, { attrArrays: attrsOf(b), stats: b.stats });
   });
 
   it('profile 缺省 = slot-0 显式：逐位一致（单测直调便捷路径）', () => {
@@ -382,29 +295,32 @@ describe('确定性与就位', () => {
     expect(a.stats).toEqual(b.stats);
   });
 
-  it('minY 精确 0（丛单元贴地语义——地面秆基贴地）+ 恰 2 组 + 组账守恒', () => {
+  it('minY 精确 0（丛单元贴地语义）+ 恰 2 组 + 组账守恒（bambooFamilyHarness 组合健康面）', () => {
     const r = buildTracked(SEED0, MOSO_SLOT0_PROFILE);
     r.geometry.computeBoundingBox();
-    expect(r.geometry.boundingBox!.min.y).toBe(0);
-    expect(r.geometry.groups.length).toBe(2);
-    const posCount = r.geometry.getAttribute('position').count;
-    expect(r.geometry.groups[0]!.count + r.geometry.groups[1]!.count).toBe(posCount);
-    expect(r.stats.culmTriangles).toBe(r.geometry.groups[0]!.count / 3);
-    expect(r.stats.cardTriangles).toBe(r.geometry.groups[1]!.count / 3);
-    expect(r.stats.totalTriangles).toBe(posCount / 3);
+    assertClumpAssemblyHealth({
+      tag: 'slot-0 high',
+      groupCount: r.geometry.groups.length,
+      group0MaterialIndex: r.geometry.groups[0]!.materialIndex,
+      group1MaterialIndex: r.geometry.groups[1]!.materialIndex,
+      group0Tris: r.geometry.groups[0]!.count / 3,
+      group1Tris: r.geometry.groups[1]!.count / 3,
+      positionCount: r.geometry.getAttribute('position').count,
+      culmTriangles: r.stats.culmTriangles,
+      cardTriangles: r.stats.cardTriangles,
+      totalTriangles: r.stats.totalTriangles,
+      minY: r.geometry.boundingBox!.min.y,
+    });
   });
 
-  it(`8 槽包围盒实测带 ⊂ 声明带（h ⊂ [${BBOX_H_BAND}] / w ⊂ [${BBOX_W_BAND}]——入口 proceduralProfile 对账同数）`, () => {
+  it('8 槽包围盒实测带 ⊂ 声明带（h/w 绝对米制成员带——与入口 proceduralProfile 对账同数；bambooFamilyHarness ⑨）', () => {
+    const bboxBySlot: Record<string, { h: number; w: number }> = {};
     for (let slot = 0; slot < 8; slot++) {
       const r = buildTracked(morphSeedOf(ASSET_ID, slot), MOSO_SHAPE_PROFILES[slot]!);
       r.geometry.computeBoundingBox();
       const b = r.geometry.boundingBox!;
-      const h = b.max.y - b.min.y;
-      const w = Math.max(b.max.x - b.min.x, b.max.z - b.min.z);
-      expect(h, `slot-${slot} bbox 高 ${h} 越声明带`).toBeGreaterThanOrEqual(BBOX_H_BAND[0] - 0.005);
-      expect(h).toBeLessThanOrEqual(BBOX_H_BAND[1] + 0.005);
-      expect(w, `slot-${slot} bbox 宽 ${w} 越声明带`).toBeGreaterThanOrEqual(BBOX_W_BAND[0] - 0.005);
-      expect(w).toBeLessThanOrEqual(BBOX_W_BAND[1] + 0.005);
+      bboxBySlot[String(slot)] = { h: b.max.y - b.min.y, w: Math.max(b.max.x - b.min.x, b.max.z - b.min.z) };
     }
+    assertBboxBandAgainstBaseline(MEMBER, bboxBySlot);
   });
 });

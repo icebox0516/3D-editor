@@ -1,6 +1,6 @@
 # T030 竹族生产任务集合（竹类植物 · 消费场景四式）
 
-> 状态：**进行中（2026-10-01 立项——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」；**030.1 毛竹 done 2026-11-10**——族基建就位：bamboo Family 第五列 + bambooShapeProfile 草案 + precedents/bamboo.md + lod-spec §5.2 竹族行 + 独立 canopy 通道先例；后续成员 030.2 起轻轨候选 D46）** ｜ 前置：asset-production 体系（spine + workflows）✅ / T024 色卡 ✅ / T021 表示链 ✅ / T013·T014 植物新域先例（立项排布参照） ｜ 候选面 = 用户指令常见竹子集（毛竹/紫竹/孝顺竹系/早园竹系/佛肚竹系/地被竹系——**池外候选**，立项时逐个过 Research Gate，D37；候选池非立项前置） ｜ Workflow：**tree（T030.1 开工前主代理裁定 2026-11-09——`bamboo` Family 参数位第五列，不立新剖面；留痕 tree.md §1）** ｜ 裁定真相源：D33（仅当形态域超出既有契约才另立 Epic——竹成立）/ D26 / D30+D43 / D44。
+> 状态：**进行中（2026-10-01 立项——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」；**030.1 毛竹 done 2026-11-10**——族基建就位：bamboo Family 第五列 + bambooShapeProfile 草案 + precedents/bamboo.md + lod-spec §5.2 竹族行 + 独立 canopy 通道先例；**族级基建 030.1h bambooFamilyHarness done 2026-11-10〔D49 #2——030.2 立项门解除：工程基线 `docs/procedural-assets/baselines/bamboo-engineering-baseline.json`（schema 1.0-bamboo）+ 纯函数断言集 harness + mutation 判别力锁四类 41 it + moso 三分件消费迁移，herb/shrub 同构三层〕**；后续成员 030.2 起轻轨候选 D46）** ｜ 前置：asset-production 体系（spine + workflows）✅ / T024 色卡 ✅ / T021 表示链 ✅ / T013·T014 植物新域先例（立项排布参照） ｜ 候选面 = 用户指令常见竹子集（毛竹/紫竹/孝顺竹系/早园竹系/佛肚竹系/地被竹系——**池外候选**，立项时逐个过 Research Gate，D37；候选池非立项前置） ｜ Workflow：**tree（T030.1 开工前主代理裁定 2026-11-09——`bamboo` Family 参数位第五列，不立新剖面；留痕 tree.md §1）** ｜ 裁定真相源：D33（仅当形态域超出既有契约才另立 Epic——竹成立）/ D26 / D30+D43 / D44。
 >
 > 本文件口径（D24/D36 瘦身）：只维护族级规则、成员清单、勾选表与族门口径。
 
@@ -55,3 +55,5 @@
 ## 完成记录
 
 （立项 2026-10-01——用户指令「常见竹子和竹径、竹林背景、竹篱、点缀丛等常见」；首成员 030.1 已立书，候选为池外选型——逐成员过 Research Gate）
+
+（**族级基建 030.1h bambooFamilyHarness done 2026-11-10**〔单派遣单会话段，015.1h herb 同构〕——bamboo 族级 Harness 就位，030.2 紫竹立项门解除〔D49 #2〕：工程基线 JSON〔schema 1.0-bamboo，green 字面量誊写 + 32 组合真实构建对账双法收口绿〕+ 纯函数断言集 harness〔16 断言面，数值零硬编码〕+ mutation 判别力锁四类 41 it + moso Structure/Lod/入口三分件消费迁移〔零期望值改动数值面纯搬家；mosoMaterials 审查零族级断言零迁移〕；事实集单源见 commit message 与 [030.1h-bamboo-family-harness.md](030.1h-bamboo-family-harness.md) 完成记录，D48）
