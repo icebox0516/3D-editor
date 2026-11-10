@@ -87,7 +87,7 @@ function select(
   });
 }
 
-describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa **shrub family 六例**入链；T030.1 moso **bamboo family 首例入链·独立 canopy 通道首例**）', () => {
+describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.2 转正例 / T012.3 第三例 / T012.4 第四例 / T012.6 第五例 / T013.1–T013.8 花木族八成员 / T014.1 euonymus + T014.2 pittosporum + T014.3 viburnum + T014.4 nandina + T014.5 hibiscus + T014.6 rosa **shrub family 六例**入链；T030.1 moso **bamboo family 首例入链·独立 canopy 通道首例**；T030.2 nigra **bamboo family 第二例入链·独立 canopy 通道第二例**）', () => {
   it('声明面：32 树种 representations = ["high","mid","canopy"] 且 levels 三档保持 [high,mid,low]（构建面零触碰）——声明集与 canopy 工厂接入表逐 id 一致（T030.1 起两通道并集：proxy 簇场表 ∪ 独立 canopy 通道行）', () => {
     expect(TREES.length).toBeGreaterThan(0); // 非空哨兵（类级丢失由下条双向对账 + taxonomy 整表锁拦截）
     expect(canopyDeclaredMetas.map((m) => m.id).sort(), '声明面 ↔ (proxy 单源表 ∪ 独立通道行) 双向对账（多登/漏登/失配皆红——T030.1 起声明 canopy 能力 ⇔ proxy 可产 ∨ 行声明 independentCanopy）').toEqual([...BROADLEAF_CANOPY_ASSET_IDS, ...INDEPENDENT_ROWS.map((row) => row.assetId)].sort());
@@ -97,10 +97,10 @@ describe('32 树种 canopy 能力声明（T021.7；T012.1 conifer 首例 / T012.
       expect(meta.levels?.map((l) => l.id), `${meta.id} 构建档位保持三档`).toEqual(['high', 'mid', 'low']);
       expect(meta.shapeFamily?.size, `${meta.id} 形态族 8 槽`).toBe(8);
     }
-    // 独立 canopy 通道行（T030.1 毛竹首例）：行声明工厂 + meta 声明同链（representations/
-    // levels/shapeFamily 与 proxy 行同锁——构建面零触碰）+ canopy 工厂接入表不含该行
-    // （proxy 簇场结构性不适用——CanopySourceCache 分流消费）
-    expect(INDEPENDENT_ROWS.map((row) => row.assetId)).toEqual(['asset_bamboo_moso']);
+    // 独立 canopy 通道行（T030.1 毛竹首例 + T030.2 紫竹第二例）：行声明工厂 + meta 声明
+    // 同链（representations/levels/shapeFamily 与 proxy 行同锁——构建面零触碰）+ canopy
+    // 工厂接入表不含该行（proxy 簇场结构性不适用——CanopySourceCache 分流消费）
+    expect(INDEPENDENT_ROWS.map((row) => row.assetId)).toEqual(['asset_bamboo_moso', 'asset_bamboo_nigra']);
     for (const row of INDEPENDENT_ROWS) {
       expect(typeof row.independentCanopy, `${row.assetId} 独立 canopy 工厂`).toBe('function');
       expect(BROADLEAF_CANOPY_ASSET_IDS, `${row.assetId} 不进 proxy 簇场接入表`).not.toContain(row.assetId);

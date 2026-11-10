@@ -1,0 +1,1 @@
+{"success":true,"data":{"origin":"http://localhost:5173/","result":{"cardTriangles":2064,"culmTriangles":10097,"levels":[{"cardTriangles":1240,"culmTriangles":5565,"level":"high"},{"cardTriangles":648,"culmTriangles":3212,"level":"mid"},{"cardTriangles":176,"culmTriangles":1320,"level":"low"}],"mounted":true}},"error":null}

@@ -1,0 +1,17 @@
+{
+  "frame": "1920x1080",
+  "diffPx": 2778,
+  "meanDeltaRGB": [
+    -6.7,
+    -10.8,
+    -3
+  ],
+  "bbox": {
+    "minX": 900,
+    "minY": 203,
+    "maxX": 1003,
+    "maxY": 642
+  },
+  "upperHalfPx": 1915,
+  "lowerHalfPx": 863
+}

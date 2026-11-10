@@ -139,6 +139,9 @@ import type { InstanceSource } from '../../instancing/InstancedAssetPool';
 import { buildMosoCanopyGeometry } from './moso/mosoGeometry';
 import { MOSO_SHAPE_PROFILES, MOSO_PRESET_COLOR_ANCHORS } from './moso/mosoShapeProfile';
 import type { MosoCardPresetId } from './moso/mosoShapeProfile';
+import { buildNigraCanopyGeometry } from './nigra/nigraGeometry';
+import { NIGRA_SHAPE_PROFILES, NIGRA_PRESET_COLOR_ANCHORS } from './nigra/nigraShapeProfile';
+import type { NigraCardPresetId } from './nigra/nigraShapeProfile';
 import type { BambooShapeProfile } from './bamboo/bambooShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -201,6 +204,7 @@ import { createMiscanthusHandle } from './miscanthus/miscanthusStage';
 import { createCoreopsisHandle } from './coreopsis/coreopsisStage';
 import { createCosmosHandle } from './cosmos/cosmosStage';
 import { createMosoHandle } from './moso/mosoStage';
+import { createNigraHandle } from './nigra/nigraStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -249,6 +253,7 @@ import { createMiscanthusCanopyMaterial, createMiscanthusScapeMaterial } from '.
 import { createCoreopsisCanopyMaterial, createCoreopsisScapeMaterial } from './coreopsis/coreopsisMaterials';
 import { createCosmosCanopyMaterial, createCosmosScapeMaterial } from './cosmos/cosmosMaterials';
 import { createMosoCulmMaterial, createMosoLeafCardMaterial, createMosoMaterials } from './moso/mosoMaterials';
+import { createNigraCulmMaterial, createNigraLeafCardMaterial, createNigraMaterials } from './nigra/nigraMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -4427,6 +4432,115 @@ export const SPECIES_REGISTRY = {
     },
     stage: createMosoHandle,
     materials: { leaf: createMosoLeafCardMaterial, bark: createMosoCulmMaterial },
+    variationForm: 'sdf-node',
+  },
+  // ── T030.2 紫竹（bamboo family 第二例——竹族第二成员·观秆色卡谱系首位承证；
+  //    moso 后表尾第二行，independentCanopy 通道第二例）──
+  nigra: {
+    assetId: 'asset_bamboo_nigra',
+    family: 'bamboo',
+    presets: ['default', 'mature'],
+    canopy: {
+      profiles: NIGRA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；紫竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildNigraCanopyGeometry 秆线管 + 整丛叶幕壳 396 恒值〕——moso 首例同构）
+        throw new Error('asset_bamboo_nigra canopy = 独立工厂通道（independentCanopy——buildNigraCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——moso
+      // 首例同值；独立通道下为登记面数据非 proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道第二例（T030.2 Step 3c 接线——任务书位 5 裁定沿 moso
+    // 先例复用）**：canopy 表示源 = buildNigraCanopyGeometry 独立工厂（秆线管
+    // radial 4 × 4 段 × 2 = 32/秆 + 整丛叶幕壳交叉双竖壳卡 2 × 2 = 4/秆 × 11 秆
+    // → **396 恒值** = 352 + 44 ⊆ ≤600 竹族行〔密集小丛 11 秆定档规避位 4 预警
+    // 15–20 秆外推 480–640 撞带——Step 3a 探针实测 + 3c 探针复核与基线 nigra 行
+    // 逐位〕；同一 rng 消费流 4829/丛——与三构建档恒等 + 档间轮廓体量连续）+
+    // createNigraMaterials(profile, 'canopy', preset)（level 宽型收 'canopy' →
+    // low 最近配方——材质工厂 F5 冻结签名；**双卡色层路由**：culm 随卡分叉
+    // 〔default 常态混龄直读 ∥ mature ageT 重映射紫黑主导——零几何差分〕/
+    // canopy 叶面跨卡恒等 / canopyDepth 不随卡分叉 ⇒ CanopySourceCache 跨卡
+    // 共享 geometry/深度单份〔D44 #3 同构——几何函数零 preset 参 F5 的结构性
+    // 保证〕）。morphSeed→profile 路由与 asset build 内 profileForSeed 同口径
+    // （O(8) 纯查表，非槽种子回落 slot-0）；未知卡宽防御回退 default（Renderer
+    // 侧 declaredPresetOf 归一在上游）——CanopySourceCache 分流消费零每物种
+    // Runtime 算法（registry 单源数据驱动）
+    independentCanopy: (morphSeed, preset) => {
+      let profile: BambooShapeProfile = NIGRA_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < NIGRA_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_nigra', slot)) {
+          profile = NIGRA_SHAPE_PROFILES[Math.min(slot, NIGRA_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: NigraCardPresetId = preset === 'mature' ? 'mature' : 'default';
+      const { geometry } = buildNigraCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createNigraMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 第二例行（T030.2 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 NIGRA_PRESET_COLOR_ANCHORS 八键〕+ 本行登记面转录；沿「3b 先锁
+      // 色、物种表行 3c 落地回填」先例第二十一例〕**。**紫竹 canopy 表示 = 独立
+      // 工厂通道**（上行 independentCanopy——本表数据 = 物种登记面非 proxy 编译
+      // 源〔BROADLEAF_CANOPY_MATERIAL_SPECIES 派生跳过独立通道行〕）：风动 =
+      // **两尺度二分（位 7——沿承 moso 裁定 9 + 密丛相位谱适配）**——秆级低频
+      // 大挠度悬臂（幅 0.085m 顶 × 1.95 rad/s〔0.31Hz〕语义值不外推〔幅度域无
+      // 专项来源——秆细偏柔读向由几何 tipDroop 静态弯垂带上移承载〕× aBend 烘焙
+      // 模态 × 梢段响应集中门控 + **沿秆相位滞后 0.29167 rad/m**〔= 0.14 × 12.5/
+      // 6.0 归一秆高——全秆滞后恒量 1.75 rad 悬臂弹性波〕+ **密丛空间波波长
+      // ~4.2m**〔x 1.24 / z 0.82——密集小丛秆距 0.35–0.45m / 丛径 1.6m 适配，
+      // vs moso 7.5m 对秆距 1.5–2m：波长收保丛内秆间相位互异可读〕）∥ 叶簇
+      // 高频细颤（≤5mm × 19+6 rad/s per-card hash 变奏——NIGRA_WIND 常数逐数
+      // 转录；**h² 缓摆公式不适用竹秆**〔悬臂模态/门控归 nigra 材质 GLSL——
+      // moso 结构差异记档同承，sway 槽记悬臂幅/频对〕）；**树高锚 6.0m 同源**
+      // （heightScale 0.16667 = 1/NIGRA_TREE_HEIGHT——NIGRA_SLOT0 heightDomain
+      // [5.0, 2.0] 域中值直读；**3c 实测 slot-0 包络 6.7762 / 主秆弧高 6.8882
+      // 偏差 +12.9% / +14.8% 越出 2% 带——锚同步轮记档上报**〔moso +9.4%/+10.4%
+      // 谱系续点第二例；锚语义 = 8 槽全典型带代表锚非单槽锚；裁定权在主代理，
+      // 回调位 = NIGRA_WIND_H_SCALE 派生行 + NIGRA_BRANCH_MID 冠带门行，记档归
+      // Step 4 判读输入〕）。冠色 = **default 卡混龄远读冠色 ANCHORS.crown
+      // 0x53754c**（翠绿叶幕主导 × 绿/转色/紫黑三色秆线混置调暗〔Spec §7 远景
+      // 「秆色深暗线列节奏 + 翠绿叶幕二段对比」Inferred〕——meta swatch ↔
+      // CROWN_PRESETS default 行 ↔ 本表三处同源）；干柱色 = 秆材质构造色
+      // ANCHORS.culmYoung 0x6b774c（createNigraCulmMaterial 底参同源——S1–S4
+      // 龄相谱分段插值幼端记账位）。variation = 叶卡变奏转录（NIGRA_LEAF_VAR/
+      // TRANSLUCENCY 逐数：**sdf-node 形态**——hue/luma 源 = SDF 最近叶归属
+      // hash〔nigLh〕+ vNigraJit 非 vLeafRand 直调，K/C 位记 sin 相位常数
+      // 〔6.28318/4.71 环相 ↔ 4.19/3.7 luma 相；transVar 7.7/2.3——与 moso
+      // 逐位同值谱位，形式差异记档非编译源〕；透射 0.30 草质带同值档〔值域链
+      // nandina 0.24 < … < moso = iris = hem = **nigra 0.30** < hosta 0.32——
+      // 薄披针纸质叶背光透亮「质薄」Verified〕× 黄绿透光色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 0.16667, swayPhaseK: 107.317, swayPhaseC: 6.3, swayAmplitude: 0.085, swayFrequency: 1.95, flutterPhaseK: 89.717, flutterPhaseC: 5.3, flutterAmplitude: 0.005, flutterFrequencyBase: 19, flutterFrequencySpan: 6 },
+      crownColor: NIGRA_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: NIGRA_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.3 },
+    },
+    crownPresets: {
+      // bamboo family 第二键（T030.2 Step 3c——**双卡 default+mature 两行**〔观秆
+      // 色卡双行需求——moso crown/crownPowder 双行同构〕；**色值经
+      // NIGRA_PRESET_COLOR_ANCHORS import 消费——三处同源**（meta swatch ↔
+      // 本表 ↔ profile 冻结表八键），禁手写字面量〕；无 autumn/winter（常绿竹
+      // 四季常青 Spec §5——键控无先例不触发）。**独立 canopy 通道记档**：两行
+      // = 远读冠色登记面（BROADLEAF_CANOPY_CROWN_PRESETS 表行 + coverage 判读
+      // 锚）；远景实渲色 = nigra 材质独立通道（createNigraMaterials 'canopy' →
+      // low 最近配方——culm 色层随卡路由），非 broadleafCanopyMaterials 编译
+      // 源。default = ANCHORS.crown **0x53754c 混龄远读冠色**（(83,117,76)
+      // 翠绿叶幕主导 + 绿/转色/紫黑三色秆线混置调暗）/ mature = ANCHORS.
+      // crownMature **0x465048 成熟紫黑远读端**（(70,80,72) 紫黑秆主导深调 +
+      // 叶绿顶盖混合的深灰紫绿——观秆变体卡远距读向端；**卡方向差异记档**：
+      // moso powder 幼相特化 ∥ nigra mature 成熟相特化——物种观秆价值位差异）。
+      default: {
+        crownColor: NIGRA_PRESET_COLOR_ANCHORS.crown,
+      },
+      mature: {
+        crownColor: NIGRA_PRESET_COLOR_ANCHORS.crownMature,
+      },
+    },
+    stage: createNigraHandle,
+    materials: { leaf: createNigraLeafCardMaterial, bark: createNigraCulmMaterial },
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

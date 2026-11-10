@@ -4,9 +4,10 @@
 
 ## Current
 
-- [ ] T030 竹族（进行中 2026-11-09：Workflow 裁定 = tree + `bamboo` Family 参数位第五列〔不立新剖面，留痕 tree.md §1〕；**030.1 毛竹 done 2026-11-10——族基建就位〔契约草案/先例索引/lod-spec 竹族行/独立 canopy 通道先例〕；030.1h 族级 Harness done 2026-11-10〔D49 #2——030.2 立项门解除〕，后续成员可轻轨 D46**）→ [tasks/030-bamboo.md](tasks/030-bamboo.md)
+- [ ] T030 竹族（进行中 2026-11-09：Workflow 裁定 = tree + `bamboo` Family 参数位第五列〔不立新剖面，留痕 tree.md §1〕；**030.1 毛竹 done 2026-11-10——族基建就位〔契约草案/先例索引/lod-spec 竹族行/独立 canopy 通道先例〕；030.1h 族级 Harness done 2026-11-10〔D49 #2——030.2 立项门解除〕；030.2 紫竹 done 2026-11-10——BambooShapeProfile 契约转正定稿〔D37.2〕+ 观秆色卡谱系首位 + Harness 首个新成员消费（基线 nigra 行回填），后续成员轻轨 D46**）→ [tasks/030-bamboo.md](tasks/030-bamboo.md)
   - [x] T030.1 毛竹（done 2026-11-10：11-09 全链〔Step 4 取证后**会话中断**〕+ 11-10 恢复轮判读收口〔偏差五项记档〕——竹形态轴首证 + 独立 canopy 通道首例 + 双卡秆变叶不变 + 竹林/竹径语境横照 PASS；9163 基线）→ [tasks/030.1-moso.md](tasks/030.1-moso.md)
   - [x] T030.1h 族级共享 Harness（done 2026-11-10：bambooFamilyHarness + bamboo-engineering-baseline.json〔schema 1.0-bamboo〕+ mutation 判别力锁四类 41 it + moso 三分件消费迁移〔mosoMaterials 零族级断言零迁移〕——herb/shrub 同构三层，双法收口对账绿；基线 9202）→ [tasks/030.1h-bamboo-family-harness.md](tasks/030.1h-bamboo-family-harness.md)
+  - [x] T030.2 紫竹（done 2026-11-10：族内第二成员 D30 增量口径全链——观秆色卡谱系首位〔default 常态混龄三色相 + mature 成熟紫黑相，S1–S4 四点谱分段插值〕+ 散生第二例〔密集端 11 秆 × 丛径 1.6m，近缘差分三轴成立〕+ **BambooShapeProfile 契约转正定稿〔D37.2——两例全字段消费零增删〕** + Harness 首个新成员消费〔基线 nigra 行回填，A4 四档 6805/3860/1496/396 全落锁定带〕+ 独立 canopy 通道第二例〔恒 396〕+ 点缀丛/列植语境横照 PASS；观察位 11 条非阻塞归族门；9280 基线）→ [tasks/030.2-nigra.md](tasks/030.2-nigra.md)
 - [ ] T025 园区设施扩充（**❄ 冻结 2026-10-01——用户在自有分支上进行批 D/道闸/收官门，主线会话不触碰本 epic**；恢复入口 = 分支合入后按 D33.7 重估：批 A 交通静态六件〔simple-asset workflow 首例〕+ 批 B 休憩四件套 + 批 C 设备 P1 三件 done 已合入 main）→ [tasks/025-facility-expansion.md](tasks/025-facility-expansion.md)
   - [x] T025.1 批 A 交通静态六件（done 2026-09-29：六件交付 + shapeFamily 缺口发现→修复→验证闭环〔锥双卡黄卡生效〕+ 冒烟/取证/README；四门槛 280 文件/4348 测全绿）→ [tasks/025.1-traffic-static.md](tasks/025.1-traffic-static.md)
   - [x] T025.2 批 B 休憩四件套（done 2026-09-29：四件交付 + 遮阳伞三卡色卡链〔设施第二色卡消费〕+ Spec 终审四路硬数值重拉 + 冒烟/取证/README；四门槛 285 文件/4486 测全绿）→ [tasks/025.2-rest-static.md](tasks/025.2-rest-static.md)

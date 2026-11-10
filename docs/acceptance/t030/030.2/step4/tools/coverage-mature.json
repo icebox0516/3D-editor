@@ -1,0 +1,211 @@
+{
+  "frame": "1920x1080",
+  "mode": "mature",
+  "diffMask": {
+    "materialPixels": 13091,
+    "skyExcluded": 12868,
+    "bbox": {
+      "minX": 750,
+      "minY": 206,
+      "maxX": 1037,
+      "maxY": 1073
+    },
+    "selfBoxPct": 5.2
+  },
+  "skyRef": [
+    90,
+    147,
+    211
+  ],
+  "greenPct": 56.8,
+  "greenPx": 7438,
+  "nigraWinPct": 8.4,
+  "nigraWinPx": 1104,
+  "branchPct": 34.7,
+  "greenMean": {
+    "rgb": [
+      109.8,
+      153.8,
+      126.3
+    ],
+    "gMinusR": 43.9,
+    "luma": 137.5
+  },
+  "nigraMean": {
+    "rgb": [
+      57.8,
+      58.4,
+      64.9
+    ],
+    "luma": 59,
+    "spread": 9.5
+  },
+  "bandProfile": [
+    {
+      "rows": "180-239",
+      "diff": 466,
+      "greenPct": 94,
+      "greenPx": 439,
+      "nigraPct": 1,
+      "nigraPx": 6,
+      "otherPct": 5
+    },
+    {
+      "rows": "240-299",
+      "diff": 2786,
+      "greenPct": 71,
+      "greenPx": 1991,
+      "nigraPct": 0,
+      "nigraPx": 12,
+      "otherPct": 28
+    },
+    {
+      "rows": "300-359",
+      "diff": 4279,
+      "greenPct": 73,
+      "greenPx": 3131,
+      "nigraPct": 0,
+      "nigraPx": 14,
+      "otherPct": 27
+    },
+    {
+      "rows": "360-419",
+      "diff": 2525,
+      "greenPct": 59,
+      "greenPx": 1498,
+      "nigraPct": 1,
+      "nigraPx": 15,
+      "otherPct": 40
+    },
+    {
+      "rows": "420-479",
+      "diff": 936,
+      "greenPct": 35,
+      "greenPx": 324,
+      "nigraPct": 3,
+      "nigraPx": 24,
+      "otherPct": 63
+    },
+    {
+      "rows": "480-539",
+      "diff": 452,
+      "greenPct": 0,
+      "greenPx": 0,
+      "nigraPct": 20,
+      "nigraPx": 92,
+      "otherPct": 80
+    },
+    {
+      "rows": "540-599",
+      "diff": 391,
+      "greenPct": 0,
+      "greenPx": 0,
+      "nigraPct": 70,
+      "nigraPx": 274,
+      "otherPct": 30
+    },
+    {
+      "rows": "600-659",
+      "diff": 259,
+      "greenPct": 0,
+      "greenPx": 0,
+      "nigraPct": 36,
+      "nigraPx": 94,
+      "otherPct": 64
+    },
+    {
+      "rows": "1020-1079",
+      "diff": 997,
+      "greenPct": 6,
+      "greenPx": 55,
+      "nigraPct": 57,
+      "nigraPx": 573,
+      "otherPct": 37
+    }
+  ],
+  "anchors": {
+    "leafUpper": {
+      "hex": "#46753f",
+      "rgb": [
+        70,
+        117,
+        63
+      ],
+      "gMinusR": 47,
+      "note": "叶上面翠绿（近轴面——「绿叶、紫竿」高对比并置的叶侧锚）"
+    },
+    "leafLower": {
+      "hex": "#86a878",
+      "rgb": [
+        134,
+        168,
+        120
+      ],
+      "gMinusR": 34,
+      "note": "叶下面淡绿（离轴面）"
+    },
+    "culmYoung": {
+      "hex": "#6b774c",
+      "rgb": [
+        107,
+        119,
+        76
+      ],
+      "gMinusR": 12,
+      "note": "幼秆绿（S1 龄相谱幼端 = 秆材质构造色/trunkColor 同源）"
+    },
+    "culmStageS2": {
+      "hex": "#727152",
+      "rgb": [
+        114,
+        113,
+        82
+      ],
+      "gMinusR": -1,
+      "note": "转色初期黄绿（S2——非绿支落 branch：点斑纹理归 3b SDF 内部）"
+    },
+    "culmStageS3": {
+      "hex": "#615141",
+      "rgb": [
+        97,
+        81,
+        65
+      ],
+      "gMinusR": -16,
+      "note": "转色密斑棕褐（S3——非绿支落 branch）"
+    },
+    "culmOld": {
+      "hex": "#574f53",
+      "rgb": [
+        87,
+        79,
+        83
+      ],
+      "luma": 82,
+      "spread": 8,
+      "note": "成熟紫黑（S4 老端锚 = mature 卡 ageT 重映射紫黑主导端——紫黑暗端窗）"
+    },
+    "crown": {
+      "hex": "#53754c",
+      "rgb": [
+        83,
+        117,
+        76
+      ],
+      "gMinusR": 34,
+      "note": "混龄远读冠色（default 卡——CROWN_PRESETS default 行）"
+    },
+    "crownMature": {
+      "hex": "#465048",
+      "rgb": [
+        70,
+        80,
+        72
+      ],
+      "gMinusR": 10,
+      "gMinusB": 8,
+      "note": "成熟紫黑远读冠色（mature 卡——CROWN_PRESETS mature 行；g−bl = 8 双阈边缘带外：远读混相边缘锚如实记档）"
+    }
+  },
+  "bands": null
+}

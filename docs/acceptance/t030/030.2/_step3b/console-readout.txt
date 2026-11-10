@@ -1,0 +1,106 @@
+=== T030.2 Step 3b GLSL 真实编译验证（Vite dev :5173 + headless Chrome CDP :9334）===
+page: http://localhost:5173/docs/acceptance/t030/030.2/_step3b/verify.html
+date: 2026-11-10T15:11:13.512Z
+
+=== window.__nigraVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "nigra:culm+dither",
+        "nigra:leaf+dither",
+        "nigra:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "high",
+      "preset": "mature",
+      "cacheKeys": [
+        "nigra:culm:mature+dither",
+        "nigra:leaf+dither",
+        "nigra:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "nigra:culm:mid+dither",
+        "nigra:leaf:mid+dither",
+        "nigra:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "mature",
+      "cacheKeys": [
+        "nigra:culm:mid:mature+dither",
+        "nigra:leaf:mid+dither",
+        "nigra:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "nigra:culm:low+dither",
+        "nigra:leaf:low+dither",
+        "nigra:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "mature",
+      "cacheKeys": [
+        "nigra:culm:low:mature+dither",
+        "nigra:leaf:low+dither",
+        "nigra:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "nigra:culm:low+dither",
+        "nigra:leaf:low+dither",
+        "nigra:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "mature",
+      "cacheKeys": [
+        "nigra:culm:low:mature+dither",
+        "nigra:leaf:low+dither",
+        "nigra:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 692
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true
