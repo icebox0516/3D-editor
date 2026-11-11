@@ -1,0 +1,79 @@
+{
+ "hedge-az90": {
+  "diffPx": 114752,
+  "mainBand": [
+   180,
+   1072
+  ],
+  "mainBandHeightPx": 892,
+  "bandHSpanPx": [
+   0,
+   1088
+  ],
+  "midBandFillPctWithinSpan": 24.0,
+  "densityQuartilesPx": {
+   "Q1-top": 42835,
+   "Q2": 58247,
+   "Q3": 12122,
+   "Q4-bottom": 1500
+  },
+  "bottomOverTopDensity": 0.04
+ },
+ "hedge-az0": {
+  "diffPx": 98250,
+  "mainBand": [
+   170,
+   1072
+  ],
+  "mainBandHeightPx": 902,
+  "bandHSpanPx": [
+   847,
+   1166
+  ],
+  "midBandFillPctWithinSpan": 69.9,
+  "densityQuartilesPx": {
+   "Q1-top": 36548,
+   "Q2": 47091,
+   "Q3": 13058,
+   "Q4-bottom": 1500
+  },
+  "bottomOverTopDensity": 0.04
+ },
+ "clump": {
+  "bodyBand": [
+   228,
+   647
+  ],
+  "bodyHeightPx": 419,
+  "widthSegPx": {
+   "bottom15": 186,
+   "mid": 159,
+   "top15": 134
+  },
+  "topOverBottomWidth": 0.72,
+  "greenProfilePctByBand": {
+   "y192-255": 36.7,
+   "y256-319": 72.4,
+   "y320-383": 76.4,
+   "y384-447": 65.7,
+   "y448-511": 73.6,
+   "y512-575": 39.8,
+   "y576-639": 28.5,
+   "y640-703": 0.6
+  }
+ },
+ "scale": {
+  "greenMaskY": [
+   10,
+   1072
+  ],
+  "greenMaskHeightPx": 1062,
+  "greenMaskX": [
+   18,
+   1904
+  ],
+  "gridPxPer5m": 151.5,
+  "impliedCulmHeightM": 35.05,
+  "impliedCrownWidthM": 62.24
+ }
+}

@@ -1,14 +1,15 @@
 {
   "schemaVersion": "1.0-bamboo",
   "baselineVersion": "1.0",
-  "generator": "green 测试字面量誊写（T030.1h：moso 三分件既有 green 锁——四档实测带 / rng 3635 / 枝盘涌现带 / 档间比率带 / bbox 带 / canopy 通道账目 / 双卡恒等行——零发明）+ 迁移后 32 组合（8 槽 × 四档）真实构建对账基线双法收口（对账绿即双法一致；无一次性探针、无常驻生成器，见 notes.note-no-generator）",
+  "generator": "scripts/bamboo-baseline.mjs（T030.3 待裁决位⑦常驻生成器——8 槽 × 四档 32 组合真实构建实测派生 + 校验模式对在盘行再生成对账；首建 = T030.1h green 测试字面量誊写〔零发明〕+ 迁移后 32 组合真实构建对账双法收口——生成器校验即该对账的常驻化；既有 moso/nigra 行冻结不覆写，新成员行 = 生成器首产，见 notes.note-no-generator）",
   "family": "bamboo",
   "familyLabel": "竹族",
-  "scope": "T030.1 毛竹（bamboo 族首例）全链工程数值；T030.1h 建 bambooFamilyHarness 时 green 字面量誊写落盘（2026-11-10——单成员起步，030.2 紫竹立项门 D49 #2 解除）+ 迁移后 32 组合真实构建对账双法收口；T030.2 紫竹成员行 Step 3a 实测回填（2026-11-10——D49 #4 新成员实测带回填消费路径首例，见 notes.note-nigra-row-backfill）。消费方 = bambooFamilyHarness（T030.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub/herb 基线（schema 1.0-shrub / 1.0-herb）同构但字段面按竹族断言面适配：无卡维度（preset 维零 profile 字段 ⇒ 双卡几何恒等，triSweep 为 8 槽 × 四档 32 组合面 vs herb 16 键双卡面）/ High·Mid 为实测带（枝盘 rng 涌现 ⇒ 跨槽非恒值，带沿 = 实测 min/max 精确锁 vs herb 全表逐位同值）/ Low·Canopy 为跨槽恒值（结构计数派生）/ 枝盘涌现带与 A5 节间归一不变量为竹族特有 / 独立 canopy 通道账目（vs BroadleafCanopyProxy 族）——schema 版本注明 1.0-bamboo。",
+  "scope": "T030.1 毛竹（bamboo 族首例）全链工程数值；T030.1h 建 bambooFamilyHarness 时 green 字面量誊写落盘（2026-11-10——单成员起步，030.2 紫竹立项门 D49 #2 解除）+ 迁移后 32 组合真实构建对账双法收口；T030.2 紫竹成员行 Step 3a 实测回填（2026-11-10——D49 #4 新成员实测带回填消费路径首例，见 notes.note-nigra-row-backfill）。消费方 = bambooFamilyHarness（T030.1h——族级断言期望值唯一源）+ 同族后续成员轻轨初值先验。现实事实在各成员 Reference Spec——双源分离。与 shrub/herb 基线（schema 1.0-shrub / 1.0-herb）同构但字段面按竹族断言面适配：无卡维度（preset 维零 profile 字段 ⇒ 双卡几何恒等，triSweep 为 8 槽 × 四档 32 组合面 vs herb 16 键双卡面）/ High·Mid 为实测带（枝盘 rng 涌现 ⇒ 跨槽非恒值，带沿 = 实测 min/max 精确锁 vs herb 全表逐位同值）/ Low·Canopy 为跨槽恒值（结构计数派生）/ 枝盘涌现带与 A5 节间归一不变量为竹族特有 / 独立 canopy 通道账目（vs BroadleafCanopyProxy 族）——schema 版本注明 1.0-bamboo。T030.3 起行生产与校验由常驻生成器接管（待裁决位⑦——既有行冻结不覆写，新成员行生成回填）。",
   "sources": {
     "taskRecords": {
       "moso": "tasks/030.1-moso.md 完成记录",
-      "nigra": "tasks/030.2-nigra.md 完成记录"
+      "nigra": "tasks/030.2-nigra.md 完成记录",
+      "multiplex": "tasks/030.3-multiplex.md 完成记录"
     },
     "precedents": "docs/procedural-assets/precedents/bamboo.md",
     "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 竹类行（High ≤ 8000 / Mid 2000–4000 / Low 700–1600 / Canopy ≤ 600——丛单元口径候选带，2026-11-09 一次锁定；本基线断言面消费全部四档带〔canopy 为竹族独立通道非 proxy〕）",
@@ -16,7 +17,8 @@
   },
   "members": [
     "moso",
-    "nigra"
+    "nigra",
+    "multiplex"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和：秆组 + 卡组）；High/Canopy 锁单上限、Mid/Low 锁区间——下限防省面观感塌方（竹族丛单元口径：大型丛〔数秆 10–14m 级〕+ 秆几何主导 + 2 面/卡叶簇构型）",
@@ -42,19 +44,45 @@
     "unit": "四档总面实数 × 8 槽（32 组合——**无卡维度**：preset 维零 profile 字段 ⇒ 双卡几何逐位恒等，totals 不读 preset；High/Mid = 实测带〔带沿 = 实测 min/max 精确锁——枝盘数逐秆 rng 涌现 ⇒ 跨槽非恒值〕，Low/Canopy = 跨槽恒值〔结构计数派生：Low = 连续管 144×5 + 梢团卡 16×5、Canopy = 独立通道 180〕）",
     "members": {
       "moso": {
-        "highBand": [7070, 7290],
-        "midBand": [3721, 3769],
+        "highBand": [
+          7070,
+          7290
+        ],
+        "midBand": [
+          3721,
+          3769
+        ],
         "lowConstant": 800,
         "canopyConstant": 180,
         "metaTriangleCount": 7070,
         "metaEqualsSlot0High": true
       },
       "nigra": {
-        "highBand": [6697, 6841],
-        "midBand": [3828, 3868],
+        "highBand": [
+          6697,
+          6841
+        ],
+        "midBand": [
+          3828,
+          3868
+        ],
         "lowConstant": 1496,
         "canopyConstant": 396,
         "metaTriangleCount": 6805,
+        "metaEqualsSlot0High": true
+      },
+      "multiplex": {
+        "highBand": [
+          5863,
+          7051
+        ],
+        "midBand": [
+          2940,
+          3288
+        ],
+        "lowConstant": 1496,
+        "canopyConstant": 328,
+        "metaTriangleCount": 6919,
         "metaEqualsSlot0High": true
       }
     },
@@ -69,6 +97,9 @@
       },
       "nigra": {
         "rngConstantAcrossCombos": 4829
+      },
+      "multiplex": {
+        "rngConstantAcrossCombos": 4433
       }
     },
     "newMemberRule": "第二成员起（030.2 起）rng 全组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面——组合数不限于三十二，跨槽 × 跨档全恒等；双卡同流由 preset 维零 profile 字段结构性承担）",
@@ -78,11 +109,26 @@
     "constraint": "逐秆枝盘涌现带（枝下高比域 × 节数的结构性涌现——冠部枝盘数非独立 profile 字段，mosoShapeProfile 契约记档；带越即回调 branchStart 域）；specAnchor = 成员 Reference Spec 终审锚带（moso = moso-reference.md §3 冠部枝盘差值域 21–43 盘——成员 Spec 事实非族带）",
     "members": {
       "moso": {
-        "band": [32, 38],
-        "specAnchor": [21, 43]
+        "band": [
+          32,
+          38
+        ],
+        "specAnchor": [
+          21,
+          43
+        ]
       },
       "nigra": {
-        "band": [12, 16]
+        "band": [
+          12,
+          16
+        ]
+      },
+      "multiplex": {
+        "band": [
+          13,
+          20
+        ]
       }
     },
     "rule": "基线成员：逐秆盘数 ⊆ band 且 ⊆ specAnchor（若声明）；新成员：成员行实测回填后生效（回填前只检非负有限——涌现带为成员实测带非族带，竹种间枝盘谱差异归各自 Spec）",
@@ -114,23 +160,77 @@
     "unit": "档间 bbox 轮廓连续比率带（y 比 mid/low/canopy 共带 + xz 比分档带——竹族四档面 vs herb 三档；lod-spec 档间不变量义务「同一丛远近都是那丛」）",
     "members": {
       "moso": {
-        "y": [0.99, 1.01],
-        "xzMid": [0.93, 1.01],
-        "xzLow": [0.75, 1.0],
-        "xzCanopy": [1.05, 1.32]
+        "y": [
+          0.99,
+          1.01
+        ],
+        "xzMid": [
+          0.93,
+          1.01
+        ],
+        "xzLow": [
+          0.75,
+          1
+        ],
+        "xzCanopy": [
+          1.05,
+          1.32
+        ]
       },
       "nigra": {
-        "y": [0.999777, 1.000009],
-        "xzMid": [0.904908, 1],
-        "xzLow": [0.850523, 1],
-        "xzCanopy": [1.074789, 1.242517]
+        "y": [
+          0.999777,
+          1.000009
+        ],
+        "xzMid": [
+          0.904908,
+          1
+        ],
+        "xzLow": [
+          0.850523,
+          1
+        ],
+        "xzCanopy": [
+          1.074789,
+          1.242517
+        ]
+      },
+      "multiplex": {
+        "y": [
+          0.999783,
+          1.002721
+        ],
+        "xzMid": [
+          0.953201,
+          1
+        ],
+        "xzLow": [
+          0.974411,
+          1
+        ],
+        "xzCanopy": [
+          1.231959,
+          1.265813
+        ]
       }
     },
     "familyEnvelope": {
-      "y": [0.99, 1.01],
-      "xzMid": [0.904908, 1.01],
-      "xzLow": [0.75, 1.0],
-      "xzCanopy": [1.05, 1.32]
+      "y": [
+        0.99,
+        1.01
+      ],
+      "xzMid": [
+        0.904908,
+        1.01
+      ],
+      "xzLow": [
+        0.75,
+        1
+      ],
+      "xzCanopy": [
+        1.05,
+        1.32
+      ]
     },
     "rule": "成员行 = 各自实测带外沿值；第二例起 familyEnvelope = 成员带 min–max 机械包络沿 shrub/herb 先例更新；y 比 = thinStations 恒保末站 ⇒ 秆顶档间同高（三远档共带）；xzMid = stride 2 卡减不塌轮廓；xzLow = 连续管 + 梢团代表域；xzCanopy = 壳卡 0.3m 余量外扩（远读剪影吞并语义——实测带 [1.093, 1.297] 外沿留余量锁）；新成员档间连续从 familyEnvelope 包络起步（包络外即红）",
     "source": "mosoLod 档间轮廓体量连续比率带锁定值（Step 3a 探针 2026-11-09 + 本会话 bbox 探针复测：y 顶站保留恒 1.000 / canopy 实测带 [1.093, 1.297] ⊂ [1.05, 1.32]）。nigra 行（T030.2 Step 3a 探针 2026-11-10，8 槽实测带 floor6/ceil6 外沿——y [0.999777, 1.000009] 顶站保留同构；xzMid 下沿 0.904908 较 moso 0.93 低——密集小丛卡宽/枝展比大（卡 0.30–0.40m vs 枝展 0.45–0.75m ≈ 50–60%，moso ≈ 20–28%）⇒ bbox 由卡尖极值主导、stride 2 弃盘的极值贡献比 moso 大；xzLow 上沿 1 = 散布圆域主导槽位（管体本身跨槽恒源）；xzCanopy [1.074789, 1.242517] ⊂ moso 带 [1.05, 1.32]——壳卡余量外扩语义同构）；familyEnvelope 机械包络更新（xzMid 下沿 0.93 → 0.904908——本表 rule 第二例机械包络条款首次执行，y/xzLow/xzCanopy 三带包络不变）"
@@ -139,13 +239,36 @@
     "constraint": "8 槽 High 包围盒实测带（绝对米制成员带——**不迁移族带**：竹族体量跨成员差大〔毛竹 10–16m ↔ 紫竹 2–5m 级〕，与 herb 档间连续用比率带同理；与入口 meta.proceduralProfile 声明带同数——外沿取整对账 min 向下 / max 向上）",
     "members": {
       "moso": {
-        "heightBand": [11.24, 15.34],
-        "widthBand": [6.04, 6.76],
+        "heightBand": [
+          11.24,
+          15.34
+        ],
+        "widthBand": [
+          6.04,
+          6.76
+        ],
         "tolerance": 0.005
       },
       "nigra": {
-        "heightBand": [5.27, 7.78],
-        "widthBand": [2.97, 4.07],
+        "heightBand": [
+          5.27,
+          7.78
+        ],
+        "widthBand": [
+          2.97,
+          4.07
+        ],
+        "tolerance": 0.005
+      },
+      "multiplex": {
+        "heightBand": [
+          4.88,
+          6.89
+        ],
+        "widthBand": [
+          2.86,
+          3.95
+        ],
         "tolerance": 0.005
       }
     },
@@ -164,6 +287,11 @@
         "total": 396,
         "culmLines": 352,
         "shellCards": 44
+      },
+      "multiplex": {
+        "total": 328,
+        "culmLines": 256,
+        "shellCards": 72
       }
     },
     "rule": "恒检（任何成员）：total = culmLines + shellCards（守恒）+ total ≤ budgetRow.canopy.max；基线成员另锁三值逐位（跨槽恒值——结构计数派生）；新成员：守恒 + 上限恒检（恒等语义必测），数值行实测回填后升档",
@@ -181,6 +309,11 @@
         "altPreset": "mature",
         "geometryIdenticalAcrossPresets": true,
         "presetSplitsGeometryUndeclared": true
+      },
+      "multiplex": {
+        "altPreset": "alphonse",
+        "geometryIdenticalAcrossPresets": true,
+        "presetSplitsGeometryUndeclared": true
       }
     },
     "rule": "双卡 position 恒等语义任何成员恒检（家族结构性保证——观秆类 preset = 色层路由）；geometryIdenticalAcrossPresets=true 时另锁指纹/uv 同构消费面；presetSplitsGeometryUndeclared=true 时 meta 声明位必须缺省；未来成员若形态二态卡（如竹篱消费形制）走行内 false 记档 + 资产测试侧自锁差分账目",
@@ -188,8 +321,18 @@
   },
   "presets": {
     "members": {
-      "moso": ["default", "powder"],
-      "nigra": ["default", "mature"]
+      "moso": [
+        "default",
+        "powder"
+      ],
+      "nigra": [
+        "default",
+        "mature"
+      ],
+      "multiplex": [
+        "default",
+        "alphonse"
+      ]
     },
     "note": "D44 族门承接（非空 + default 居首）；moso 双卡 = default 常态混龄竹林相身份卡 + powder 新竹白粉观秆变体（D44 #7 建卡惯例——观秆色卡零几何差分见 dualCard）；nigra 双卡 = default 常态混龄点缀丛身份卡 + mature 成熟紫黑观秆变体（Spec §6 两态证据成立 Verified 建卡——观秆色卡谱系首位承证；零几何差分见 dualCard）；无 autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发，两成员同判）；注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts，本表为 harness 侧族级断言期望值",
     "source": "asset_bamboo_moso meta presets 声明（恰 [default, powder]——T030.1 Step 3a）。nigra 行 = asset_bamboo_nigra meta presets 声明（恰 [default, mature]——T030.2 Step 3a）"
@@ -207,7 +350,7 @@
     {
       "id": "note-no-generator",
       "fact": "基线生成方式",
-      "detail": "无一次性探针、无常驻生成器（沿 herb 015.1h 追认版口径）——T030.1h 数值全部从 moso 既有 green 测试字面量誊写（零发明），双法收口 = 迁移后 moso 三分件经 bambooFamilyHarness 以 32 组合（8 槽 × 四档）真实构建对账基线（对账绿即字面量 ↔ 真实构建一致）；后续成员行 = 其自身测试实测后回填本表；表损坏修复走各成员测试实测回填，勿手改数值"
+      "detail": "常驻生成器已建（T030.3 待裁决位⑦——scripts/bamboo-baseline.mjs，npm run bamboo:baseline）：数值行唯一生产 = 8 槽 × 四档 32 组合真实构建实测派生（vite ssrLoadModule 宿主零新增依赖）；校验模式对在盘成员再生成对账〔带沿精确锁面逐位 / 工程锁定带面带内——030.1h 双法收口先例常驻化〕，差异 = 缺陷信号上报非静默改写（既有行冻结不覆写）；新成员行 = generate --member <id> 首产（MEMBER_DEFS 加条目后运行，multiplex 接入注释位已留）。历史记档：T030.1h 首建时无常驻生成器（沿 herb 015.1h 追认版口径——green 字面量誊写零发明 + 32 组合真实构建对账双法收口）；表损坏修复走生成器校验定位 + 各成员测试实测，勿手改数值"
     },
     {
       "id": "note-budget-bamboo-row",
@@ -248,6 +391,11 @@
       "id": "note-nigra-row-backfill",
       "fact": "nigra 成员行回填（T030.2 Step 3a 2026-11-10）+ familyEnvelope 机械包络首次更新",
       "detail": "紫竹行 = 030.1h「新成员实测回填后生效」消费路径首例：8 槽 × 四档 32 组合真实构建实测（探针测后即删沿 030.1 先例）誊写回填本表——triSweep High [6697, 6841] / Mid [3828, 3868] / 恒 1496 / 恒 396 + rng 4829 + 枝盘带 [12, 16]（无 specAnchor——Spec §2 Unknown 工程推导值不冒充现实锚；实测带沿逐位贴结构包络 ceil(0.55–0.65×36) ⇒ [12,16]，profile 模块头「≈13–16」为估算近似）+ bbox 带 h [5.27, 7.78] / w [2.97, 4.07]（note-bbox-band-member-only 预告「紫竹 2–5m 级」按实测修正为 5.3–7.8m——物种口径 4–8m 主窗，北京 2–3m 区域缩小相不取〔030.2 位 7〕；成员带不迁移族带的判定制不变）+ canopy 通道 396 = 352 + 44 + 双卡 mature 几何恒等行 + presets [default, mature]。familyEnvelope = 成员带机械包络条款首次执行：xzMid 下沿 0.93 → 0.904908（密集小丛卡宽/枝展比大 ⇒ bbox 卡尖极值主导、stride 2 弃盘极值贡献比 moso 大；y/xzLow/xzCanopy 三带包络不变——nigra xzCanopy [1.075, 1.243] ⊂ moso 带）。记档：首版探针计数包装 rng 缺陷（每次调用新建 mulberry32 取首值 ⇒ 流退化常量）产出假值一度误填，测试实跑即红拦截（bbox 越带）——重测 v2 单流包装后回填；rng 计数与面数账不受该缺陷影响（计数/拓扑与值无关）"
+    },
+    {
+      "id": "note-multiplex-row-generator-backfill",
+      "fact": "multiplex 成员行生成回填（常驻生成器首产）",
+      "detail": "scripts/bamboo-baseline.mjs generate --member multiplex——8 槽 × 四档 32 组合真实构建实测派生（vite ssrLoadModule 宿主零新增依赖）；关闭「green 实测 → 手动誊写 JSON」人工双源面（T030.3 待裁决位⑦）；既有行冻结不覆写，校验模式对账差异 = 缺陷信号上报；spanRatio 行 = 实测带沿 floor6/ceil6（observed 风格沿 030.2 nigra 先例）；familyEnvelope 随成员带机械包络重算"
     }
   ]
 }

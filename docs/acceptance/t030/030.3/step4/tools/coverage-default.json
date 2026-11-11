@@ -1,0 +1,124 @@
+{
+ "frame": "1920x1080",
+ "mode": "default",
+ "diffMask": {
+  "materialPixels": 33192,
+  "skyExcluded": 15839,
+  "bbox": {
+   "minX": 750,
+   "minY": 232,
+   "maxX": 1055,
+   "maxY": 1073
+  },
+  "selfBoxPct": 12.9
+ },
+ "skyRef": [
+  90,
+  147,
+  211
+ ],
+ "green": {
+  "pct": 79.6,
+  "mean": [
+   110,
+   163,
+   131,
+   143.5
+  ]
+ },
+ "stripeWin": {
+  "px": 67,
+  "pct": 0.2,
+  "mean": [
+   217,
+   188,
+   128,
+   190,
+   89
+  ]
+ },
+ "branchPct": 20.2,
+ "bandProfile": [
+  {
+   "rows": "180-239",
+   "diff": 46,
+   "greenPct": 91,
+   "greenPx": 42,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 9
+  },
+  {
+   "rows": "240-299",
+   "diff": 1833,
+   "greenPct": 81,
+   "greenPx": 1484,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 19
+  },
+  {
+   "rows": "300-359",
+   "diff": 7891,
+   "greenPct": 79,
+   "greenPx": 6257,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 21
+  },
+  {
+   "rows": "360-419",
+   "diff": 5879,
+   "greenPct": 88,
+   "greenPx": 5202,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 12
+  },
+  {
+   "rows": "420-479",
+   "diff": 5074,
+   "greenPct": 87,
+   "greenPx": 4424,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 13
+  },
+  {
+   "rows": "480-539",
+   "diff": 4871,
+   "greenPct": 91,
+   "greenPx": 4428,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 9
+  },
+  {
+   "rows": "540-599",
+   "diff": 4579,
+   "greenPct": 69,
+   "greenPx": 3157,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 31
+  },
+  {
+   "rows": "600-659",
+   "diff": 2018,
+   "greenPct": 67,
+   "greenPx": 1360,
+   "stripePct": 0,
+   "stripePx": 0,
+   "otherPct": 33
+  },
+  {
+   "rows": "1020-1079",
+   "diff": 1001,
+   "greenPct": 5,
+   "greenPx": 55,
+   "stripePct": 7,
+   "stripePx": 67,
+   "otherPct": 88
+  }
+ ]
+}

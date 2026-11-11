@@ -1,0 +1,78 @@
+{
+ "clump": {
+  "top": 228,
+  "bottom": 1073,
+  "heightPx": 845,
+  "widthEnvelope": {
+   "bottomBandWidth": 288,
+   "maxWidth": 288,
+   "maxWidthRow": 1067,
+   "bottomToMaxRatio": 1.0
+  },
+  "greenProfilePctByBand": {
+   "y192-255": 36.7,
+   "y256-319": 72.4,
+   "y320-383": 76.4,
+   "y384-447": 65.7,
+   "y448-511": 73.6,
+   "y512-575": 39.8,
+   "y576-639": 28.5,
+   "y640-703": 0.6,
+   "y1024-1087": 3.7
+  }
+ },
+ "hedge-az90": {
+  "maskTop": 66,
+  "maskBottom": 1073,
+  "mainBandTop": 66,
+  "mainBandBottom": 1072,
+  "mainBandHeightPx": 1006,
+  "midBandViewportCoverPct": 20.9,
+  "densityQuartilesPx": {
+   "Q1-top": 262620,
+   "Q2": 111850,
+   "Q3": 36480,
+   "Q4-bottom": 1500
+  },
+  "bottomOverTopDensity": 0.01
+ },
+ "hedge-az0": {
+  "maskTop": 66,
+  "maskBottom": 1073,
+  "mainBandTop": 66,
+  "mainBandBottom": 1072,
+  "mainBandHeightPx": 1006,
+  "midBandViewportCoverPct": 18.0,
+  "densityQuartilesPx": {
+   "Q1-top": 289273,
+   "Q2": 172301,
+   "Q3": 30994,
+   "Q4-bottom": 1500
+  },
+  "bottomOverTopDensity": 0.01
+ },
+ "grid": {
+  "detectedCols": [
+   318,
+   325,
+   477,
+   484,
+   635,
+   642,
+   794,
+   801,
+   952
+  ],
+  "spacings": [
+   7,
+   152,
+   7,
+   151,
+   7,
+   152,
+   7,
+   151
+  ],
+  "medianSpacingPx": 151
+ }
+}

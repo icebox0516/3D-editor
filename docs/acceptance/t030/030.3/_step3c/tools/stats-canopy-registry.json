@@ -1,0 +1,1 @@
+{"success":true,"data":{"origin":"http://localhost:5173/","result":"{\"assetId\":\"asset_bamboo_multiplex\",\"independentCanopy\":\"function\",\"culmLines\":256,\"shellCards\":72,\"total\":328,\"geoFnvA\":4163882421,\"geoFnvB\":4163882421,\"geometryIdentical\":true,\"depthIdentical\":\"two-instances\",\"materialArray\":2}"},"error":null}

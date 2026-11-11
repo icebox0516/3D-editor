@@ -1,0 +1,106 @@
+=== T030.3 Step 3b GLSL 真实编译验证（Vite dev :5173 + headless Chrome CDP :9336）===
+page: http://localhost:5173/docs/acceptance/t030/030.3/_step3b/verify.html
+date: 2026-11-11T10:11:57.650Z
+
+=== window.__multiplexVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "multiplex:culm+dither",
+        "multiplex:leaf+dither",
+        "multiplex:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "high",
+      "preset": "alphonse",
+      "cacheKeys": [
+        "multiplex:culm:alphonse+dither",
+        "multiplex:leaf+dither",
+        "multiplex:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "multiplex:culm:mid+dither",
+        "multiplex:leaf:mid+dither",
+        "multiplex:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "alphonse",
+      "cacheKeys": [
+        "multiplex:culm:mid:alphonse+dither",
+        "multiplex:leaf:mid+dither",
+        "multiplex:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "multiplex:culm:low+dither",
+        "multiplex:leaf:low+dither",
+        "multiplex:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "alphonse",
+      "cacheKeys": [
+        "multiplex:culm:low:alphonse+dither",
+        "multiplex:leaf:low+dither",
+        "multiplex:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "multiplex:culm:low+dither",
+        "multiplex:leaf:low+dither",
+        "multiplex:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "alphonse",
+      "cacheKeys": [
+        "multiplex:culm:low:alphonse+dither",
+        "multiplex:leaf:low+dither",
+        "multiplex:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 1891
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true

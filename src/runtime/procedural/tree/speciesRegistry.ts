@@ -142,6 +142,9 @@ import type { MosoCardPresetId } from './moso/mosoShapeProfile';
 import { buildNigraCanopyGeometry } from './nigra/nigraGeometry';
 import { NIGRA_SHAPE_PROFILES, NIGRA_PRESET_COLOR_ANCHORS } from './nigra/nigraShapeProfile';
 import type { NigraCardPresetId } from './nigra/nigraShapeProfile';
+import { buildMultiplexCanopyGeometry } from './multiplex/multiplexGeometry';
+import { MULTIPLEX_SHAPE_PROFILES, MULTIPLEX_PRESET_COLOR_ANCHORS } from './multiplex/multiplexShapeProfile';
+import type { MultiplexCardPresetId } from './multiplex/multiplexShapeProfile';
 import type { BambooShapeProfile } from './bamboo/bambooShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -205,6 +208,7 @@ import { createCoreopsisHandle } from './coreopsis/coreopsisStage';
 import { createCosmosHandle } from './cosmos/cosmosStage';
 import { createMosoHandle } from './moso/mosoStage';
 import { createNigraHandle } from './nigra/nigraStage';
+import { createMultiplexHandle } from './multiplex/multiplexStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -254,6 +258,7 @@ import { createCoreopsisCanopyMaterial, createCoreopsisScapeMaterial } from './c
 import { createCosmosCanopyMaterial, createCosmosScapeMaterial } from './cosmos/cosmosMaterials';
 import { createMosoCulmMaterial, createMosoLeafCardMaterial, createMosoMaterials } from './moso/mosoMaterials';
 import { createNigraCulmMaterial, createNigraLeafCardMaterial, createNigraMaterials } from './nigra/nigraMaterials';
+import { createMultiplexCulmMaterial, createMultiplexLeafCardMaterial, createMultiplexMaterials } from './multiplex/multiplexMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -4541,6 +4546,127 @@ export const SPECIES_REGISTRY = {
     },
     stage: createNigraHandle,
     materials: { leaf: createNigraLeafCardMaterial, bark: createNigraCulmMaterial },
+    variationForm: 'sdf-node',
+  },
+  // ── T030.3 孝顺竹（bamboo family 第三例——竹族第三成员·丛生式首证 + 竹篱
+  //    消费场景承证位；nigra 后表尾第三行，independentCanopy 通道第三例 +
+  //    丛剪影合并首例）──
+  multiplex: {
+    assetId: 'asset_bamboo_multiplex',
+    family: 'bamboo',
+    presets: ['default', 'alphonse'],
+    canopy: {
+      profiles: MULTIPLEX_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；孝顺竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildMultiplexCanopyGeometry 丛剪影合并 328 恒值〕——moso/nigra 同构第三例）
+        throw new Error('asset_bamboo_multiplex canopy = 独立工厂通道（independentCanopy——buildMultiplexCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——moso/
+      // nigra 同值第三例；独立通道下为登记面数据非 proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道第三例（T030.3 Step 3c 接线——任务书位 4 裁定沿 moso/
+    // nigra 先例复用 + precedents/bamboo.md「后续丛生竹/地被竹复用本通道」明文
+    // 的丛生竹首兑现）**：canopy 表示源 = buildMultiplexCanopyGeometry 独立工厂
+    // （**丛剪影合并首例**——位 3 裁定②主位：外缘 8 代表管〔11 秆按距丛心降序
+    // 稳定取前 8 + 最高秆强制在位——剪影外沿；radial 4 × 4 段 = 32 tri/管〕× 8
+    // = 256 + 伞形整丛叶幕壳〔2 带 × 9 方位 × 交叉双竖壳卡 = 36 卡 × 2 tri〕= 72
+    // → **328 恒值** ⊆ ≤600 竹族行〔成年丛 40–100 秆逐秆外推秆线管 40×32 =
+    // 1280 ≫600 由丛剪影合并构型规避——vs nigra 逐秆 36/秆 ×11 = 396 的合并
+    // 构型位 3 预警正主位；Step 3a 探针实测 + 3c 探针复核与基线 multiplex 行
+    // 逐位；同一 rng 消费流 4433/丛——与三构建档恒等 + 档间轮廓体量连续〕）+
+    // createMultiplexMaterials(profile, 'canopy', preset)（level 宽型收 'canopy'
+    // → low 最近配方——材质工厂 F5 冻结签名；**双卡色层路由**：culm 随卡分叉
+    // 〔default 原变种绿秆弱龄相直读 ∥ alphonse 品种条纹轴向图案——零几何差分〕
+    // / canopy 叶面跨卡恒等 / canopyDepth 不随卡分叉 ⇒ CanopySourceCache 跨卡
+    // 共享 geometry/深度单份〔D44 #3 同构——几何函数零 preset 参 F5 的结构性
+    // 保证〕）。morphSeed→profile 路由与 asset build 内 profileForSeed 同口径
+    // （O(8) 纯查表，非槽种子回落 slot-0）；未知卡宽防御回退 default（Renderer
+    // 侧 declaredPresetOf 归一在上游）——CanopySourceCache 分流消费零每物种
+    // Runtime 算法（registry 单源数据驱动——moso/nigra 第三例同构）
+    independentCanopy: (morphSeed, preset) => {
+      let profile: BambooShapeProfile = MULTIPLEX_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < MULTIPLEX_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_multiplex', slot)) {
+          profile = MULTIPLEX_SHAPE_PROFILES[Math.min(slot, MULTIPLEX_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: MultiplexCardPresetId = preset === 'alphonse' ? 'alphonse' : 'default';
+      const { geometry } = buildMultiplexCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createMultiplexMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 第三例行（T030.3 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 MULTIPLEX_PRESET_COLOR_ANCHORS 十键〕+ 本行登记面转录；沿「3b 先
+      // 锁色、物种表行 3c 落地回填」先例第二十二例〕**。**孝顺竹 canopy 表示 =
+      // 独立工厂通道**（上行 independentCanopy——本表数据 = 物种登记面非 proxy
+      // 编译源〔BROADLEAF_CANOPY_MATERIAL_SPECIES 派生跳过独立通道行〕）：风动
+      // = **两尺度二分（位 6——沿承 moso 裁定 9 + 满秆门控适配）**——秆级低频
+      // 大挠度悬臂（幅 0.085m 顶 × 1.95 rad/s〔0.31Hz〕语义值不外推〔幅度无源
+      // 沿 moso Unknown 处置——秆径族内最细偏柔读向由几何 tipDroop 静态弯垂带
+      // 承载〕× aBend 烘焙模态 × **梢段门控 smoothstep(0.0, 0.72) multiplex
+      // 适配**〔满秆枝叶风载沿全秆分布 → 下段保留响应 vs nigra (0.05, 0.85)〕
+      // + **沿秆相位滞后 0.31818 rad/m**〔= 0.14 × 12.5/5.5 归一秆高——全秆
+      // 滞后恒量 1.75 rad 悬臂弹性波〕+ **密丛空间波波长 ~3.3m**〔x 1.60 /
+      // z 1.06——抱团密丛 clumpRadius 0.45 秆距 ~0.27m 适配，丛径 0.9m 内秆间
+      // 互异可读〕）∥ 叶簇高频细颤（≤5mm × 19+6 rad/s per-card hash 变奏
+      // ——MULTIPLEX_WIND 常数逐数转录；**h² 缓摆公式不适用竹秆**〔悬臂模态/
+      // 门控归 multiplex 材质 GLSL——moso 结构差异记档同承第三例，sway 槽记
+      // 悬臂幅/频对〕）；**树高锚 5.5m 同源**（heightScale 0.18182 = 1/
+      // MULTIPLEX_TREE_HEIGHT——MULTIPLEX_SLOT0 heightDomain [4.5, 2.0] 域中值
+      // 直读；**3c 实测 slot-0 包络 6.3528 偏差 +15.5% 越出 2% 带——锚同步轮
+      // 记档上报**〔moso +9.4%/+10.4% / nigra +12.9%/+14.8% 谱系续点第三例
+      // ——弯垂弧长-垂直高差读向的族内系统性偏差；锚语义 = 8 槽全典型带代表
+      // 锚非单槽锚；裁定权在主代理，回调位 = MULTIPLEX_WIND_H_SCALE 派生行 +
+      // MULTIPLEX_BRANCH_MID 冠带门行，记档归 Step 4 判读输入〕）。冠色 =
+      // **default 卡混龄远读冠色 ANCHORS.crown 0x4d7a4d**（密叶幕绿主导 × 绿
+      // 秆线 + 深浅龄相微差调暗〔Spec §7 远景「密丛竖线列节奏 + 伞形叶幕团块
+      // 连续带状绿量」Verified〕——meta swatch ↔ CROWN_PRESETS default 行 ↔
+      // 本表三处同源）；干柱色 = 秆材质构造色 ANCHORS.culmYoung 0x4f7a58
+      // （createMultiplexCulmMaterial 底参同源——弱龄相谱 lerp 幼端记账位
+      // 〔观秆识别轴族内最弱端，身份承重在丛构式轴〕）。variation = 叶卡变奏
+      // 转录（MULTIPLEX_LEAF_VAR/TRANSLUCENCY 逐数：**sdf-node 形态**——hue/
+      // luma 源 = SDF 最近叶归属 hash〔mulLh〕+ vMultiplexJit 非 vLeafRand
+      // 直调，K/C 位记 sin 相位常数〔6.28318/4.71 环相 ↔ 4.19/3.7 luma 相；
+      // transVar 7.7/2.3——与 moso/nigra 逐位同值谱位，形式差异记档非编译源〕
+      // ；透射 **0.28 柔毛遮光档**〔「下表面粉绿密被短柔毛」Verified——柔毛
+      // 遮光读向较竹族 0.30 草质带微下浮一档；值域链 nandina 0.24 < zeph 0.26
+      // < oph = multiplex 0.28 < moso = iris = hem = nigra 0.30〕× 黄绿透光
+      // 色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 0.18182, swayPhaseK: 109.317, swayPhaseC: 7.1, swayAmplitude: 0.085, swayFrequency: 1.95, flutterPhaseK: 91.417, flutterPhaseC: 4.9, flutterAmplitude: 0.005, flutterFrequencyBase: 19, flutterFrequencySpan: 6 },
+      crownColor: MULTIPLEX_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: MULTIPLEX_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.28 },
+    },
+    crownPresets: {
+      // bamboo family 第三键（T030.3 Step 3c——**双卡 default+alphonse 两行**
+      // 〔观秆品种卡双行需求——moso crown/crownPowder / nigra crown/crownMature
+      // 双行同构〕；**色值经 MULTIPLEX_PRESET_COLOR_ANCHORS import 消费——三处
+      // 同源**（meta swatch ↔ 本表 ↔ profile 冻结表十键），禁手写字面量〕；无
+      // autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发，三成员同判
+      // 第三例）。**独立 canopy 通道记档**：两行 = 远读冠色登记面
+      // （BROADLEAF_CANOPY_CROWN_PRESETS 表行 + coverage 判读锚）；远景实渲色
+      // = multiplex 材质独立通道（createMultiplexMaterials 'canopy' → low
+      // 最近配方——culm 色层随卡路由），非 broadleafCanopyMaterials 编译源。
+      // default = ANCHORS.crown **0x4d7a4d 混龄远读冠色**（(77,122,77) 密叶幕
+      // 绿主导 + 绿秆线 + 深浅龄相微差调暗）/ alphonse = ANCHORS.crownAlphonse
+      // **0x8a9a5e 花秆黄绿远读端**（(138,154,94) 黄底秆线 + 绿叶幕混合的黄绿
+      // 远读调——观秆品种卡远距读向端；**卡方向差异记档**：moso powder 幼相
+      // 特化 ∥ nigra mature 成熟相特化 ∥ multiplex alphonse 品种相〔跨基因型
+      // ——条纹全龄稳定非龄相〕三卡谱位）。
+      default: {
+        crownColor: MULTIPLEX_PRESET_COLOR_ANCHORS.crown,
+      },
+      alphonse: {
+        crownColor: MULTIPLEX_PRESET_COLOR_ANCHORS.crownAlphonse,
+      },
+    },
+    stage: createMultiplexHandle,
+    materials: { leaf: createMultiplexLeafCardMaterial, bark: createMultiplexCulmMaterial },
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

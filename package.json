@@ -14,7 +14,8 @@
     "check:tasks": "node scripts/check-task-authoring.mjs",
     "assets:generate": "node scripts/generate-assets.mjs",
     "assets:scan": "node scripts/scan-assets.mjs",
-    "conifer:baseline": "node scripts/conifer-baseline.mjs generate docs/procedural-assets/baselines"
+    "conifer:baseline": "node scripts/conifer-baseline.mjs generate docs/procedural-assets/baselines",
+    "bamboo:baseline": "node scripts/bamboo-baseline.mjs generate docs/procedural-assets/baselines"
   },
   "dependencies": {
     "lucide-react": "^1.44.0",
