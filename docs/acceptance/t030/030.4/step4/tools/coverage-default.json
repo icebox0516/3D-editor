@@ -1,0 +1,142 @@
+{
+ "frame": "1920x1080",
+ "mode": "default",
+ "diffMask": {
+  "materialPixels": 20829,
+  "skyExcluded": 18463,
+  "bbox": {
+   "minX": 750,
+   "minY": 152,
+   "maxX": 1053,
+   "maxY": 1073
+  },
+  "selfBoxPct": 7.4
+ },
+ "skyRef": [
+  90,
+  147,
+  211
+ ],
+ "green": {
+  "pct": 76.3,
+  "mean": [
+   124,
+   171,
+   139,
+   153
+  ]
+ },
+ "powderWin": {
+  "px": 35,
+  "pct": 0.2,
+  "mean": [
+   228,
+   231,
+   231,
+   230.4,
+   3
+  ]
+ },
+ "branchPct": 23.6,
+ "bandProfile": [
+  {
+   "rows": "120-179",
+   "diff": 176,
+   "greenPct": 99,
+   "greenPx": 174,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 1
+  },
+  {
+   "rows": "180-239",
+   "diff": 972,
+   "greenPct": 91,
+   "greenPx": 888,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 9
+  },
+  {
+   "rows": "240-299",
+   "diff": 3407,
+   "greenPct": 81,
+   "greenPx": 2754,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 19
+  },
+  {
+   "rows": "300-359",
+   "diff": 4525,
+   "greenPct": 82,
+   "greenPx": 3732,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 18
+  },
+  {
+   "rows": "360-419",
+   "diff": 2984,
+   "greenPct": 74,
+   "greenPx": 2201,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 26
+  },
+  {
+   "rows": "420-479",
+   "diff": 3031,
+   "greenPct": 77,
+   "greenPx": 2329,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 23
+  },
+  {
+   "rows": "480-539",
+   "diff": 2613,
+   "greenPct": 78,
+   "greenPx": 2049,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 22
+  },
+  {
+   "rows": "540-599",
+   "diff": 1042,
+   "greenPct": 79,
+   "greenPx": 818,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 21
+  },
+  {
+   "rows": "600-659",
+   "diff": 949,
+   "greenPct": 82,
+   "greenPx": 775,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 18
+  },
+  {
+   "rows": "660-719",
+   "diff": 120,
+   "greenPct": 91,
+   "greenPx": 109,
+   "powderPct": 0,
+   "powderPx": 0,
+   "otherPct": 9
+  },
+  {
+   "rows": "1020-1079",
+   "diff": 1010,
+   "greenPct": 5,
+   "greenPx": 55,
+   "powderPct": 3,
+   "powderPx": 35,
+   "otherPct": 91
+  }
+ ]
+}

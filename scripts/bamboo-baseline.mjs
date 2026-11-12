@@ -121,6 +121,23 @@ const MEMBER_DEFS = {
     spanRatioStyle: 'observed', // 沿 030.2 nigra 实测带沿先例（待裁决位 3/8——伞形轮廓带异于散生两例）
     specAnchor: null, // multiplex-reference 消费摘要无枝盘数值直句（满秆枝叶低首盘文字锚——工程推导带 13–20 不冒充现实锚，nigra 无锚先例同判）
   },
+  // ── T030.4 Step 3a 接入（2026-11-12——propinqua 生成回填首产〔生成器第二例消费〕，
+  //    待裁决位 7：specAnchor = null——全秆自然枝盘数 Spec §2 Unknown〔钩梢留枝
+  //    10–12 档为管理保留下限口径 Single-source 不承重〕，nigra 先例同判）──
+  // 导出名已核对：buildPropinquaGeometry / buildPropinquaCanopyGeometry /
+  // PROPINQUA_SHAPE_PROFILES（propinquaGeometry.ts / propinquaShapeProfile.ts 实际导出）
+  propinqua: {
+    assetId: 'asset_bamboo_propinqua',
+    geometryModule: '/src/runtime/procedural/tree/propinqua/propinquaGeometry.ts',
+    buildTierFn: 'buildPropinquaGeometry',
+    buildCanopyFn: 'buildPropinquaCanopyGeometry',
+    profileModule: '/src/runtime/procedural/tree/propinqua/propinquaShapeProfile.ts',
+    profilesKey: 'PROPINQUA_SHAPE_PROFILES',
+    entryModule: '/src/runtime/procedural/assets/asset_bamboo_propinqua.asset.ts',
+    taskRecord: 'tasks/030.4-propinqua.md 完成记录',
+    spanRatioStyle: 'observed', // 沿 nigra/multiplex 实测带沿先例（生成新成员唯一可产风格 :77-78）
+    specAnchor: null, // propinqua-reference §2 全秆节数 Unknown——涌现带 17–20 为工程推导值不冒充现实锚（nigra :107 先例同判，位 7）
+  },
 };
 export { MEMBER_DEFS };
 

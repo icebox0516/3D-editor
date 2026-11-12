@@ -9,7 +9,8 @@
     "taskRecords": {
       "moso": "tasks/030.1-moso.md 完成记录",
       "nigra": "tasks/030.2-nigra.md 完成记录",
-      "multiplex": "tasks/030.3-multiplex.md 完成记录"
+      "multiplex": "tasks/030.3-multiplex.md 完成记录",
+      "propinqua": "tasks/030.4-propinqua.md 完成记录"
     },
     "precedents": "docs/procedural-assets/precedents/bamboo.md",
     "budgetSpec": "docs/procedural-assets/lod-spec.md §5.2 竹类行（High ≤ 8000 / Mid 2000–4000 / Low 700–1600 / Canopy ≤ 600——丛单元口径候选带，2026-11-09 一次锁定；本基线断言面消费全部四档带〔canopy 为竹族独立通道非 proxy〕）",
@@ -18,7 +19,8 @@
   "members": [
     "moso",
     "nigra",
-    "multiplex"
+    "multiplex",
+    "propinqua"
   ],
   "budgetRow": {
     "unit": "三角形实数（多材质组之和：秆组 + 卡组）；High/Canopy 锁单上限、Mid/Low 锁区间——下限防省面观感塌方（竹族丛单元口径：大型丛〔数秆 10–14m 级〕+ 秆几何主导 + 2 面/卡叶簇构型）",
@@ -84,6 +86,20 @@
         "canopyConstant": 328,
         "metaTriangleCount": 6919,
         "metaEqualsSlot0High": true
+      },
+      "propinqua": {
+        "highBand": [
+          7305,
+          7485
+        ],
+        "midBand": [
+          3836,
+          3876
+        ],
+        "lowConstant": 1496,
+        "canopyConstant": 396,
+        "metaTriangleCount": 7485,
+        "metaEqualsSlot0High": true
       }
     },
     "rule": "基线成员：High/Mid 每槽 ⊆ 实测带且跨槽 min/max = 带沿（涌现带沿精确锁）；Low/Canopy 每槽 = 恒值；meta.triangleCount = slot-0 High（多档起声明面取细模档——lod-spec §7）。新成员：无行 → 只检预算行（四档带）+ 数值行实测回填后升档（D46 轻轨：数据先行、资格随回填）",
@@ -100,6 +116,9 @@
       },
       "multiplex": {
         "rngConstantAcrossCombos": 4433
+      },
+      "propinqua": {
+        "rngConstantAcrossCombos": 4565
       }
     },
     "newMemberRule": "第二成员起（030.2 起）rng 全组合恒等为必测不变量（harness assertRngLedgerAgainstBaseline 即其断言面——组合数不限于三十二，跨槽 × 跨档全恒等；双卡同流由 preset 维零 profile 字段结构性承担）",
@@ -127,6 +146,12 @@
       "multiplex": {
         "band": [
           13,
+          20
+        ]
+      },
+      "propinqua": {
+        "band": [
+          17,
           20
         ]
       }
@@ -212,6 +237,24 @@
           1.231959,
           1.265813
         ]
+      },
+      "propinqua": {
+        "y": [
+          0.999812,
+          1.000015
+        ],
+        "xzMid": [
+          0.885639,
+          1
+        ],
+        "xzLow": [
+          0.874474,
+          1
+        ],
+        "xzCanopy": [
+          1.180633,
+          1.281696
+        ]
       }
     },
     "familyEnvelope": {
@@ -220,7 +263,7 @@
         1.01
       ],
       "xzMid": [
-        0.904908,
+        0.885639,
         1.01
       ],
       "xzLow": [
@@ -270,6 +313,17 @@
           3.95
         ],
         "tolerance": 0.005
+      },
+      "propinqua": {
+        "heightBand": [
+          6.07,
+          9.72
+        ],
+        "widthBand": [
+          3.6,
+          4.92
+        ],
+        "tolerance": 0.005
       }
     },
     "rule": "基线成员：8 槽 High bbox h/w ⊆ 成员带 ± tolerance；新成员：绝对带成员行实测回填后生效（回填前只检有限性——体量带为成员实测带非族带）",
@@ -292,6 +346,11 @@
         "total": 328,
         "culmLines": 256,
         "shellCards": 72
+      },
+      "propinqua": {
+        "total": 396,
+        "culmLines": 352,
+        "shellCards": 44
       }
     },
     "rule": "恒检（任何成员）：total = culmLines + shellCards（守恒）+ total ≤ budgetRow.canopy.max；基线成员另锁三值逐位（跨槽恒值——结构计数派生）；新成员：守恒 + 上限恒检（恒等语义必测），数值行实测回填后升档",
@@ -314,6 +373,11 @@
         "altPreset": "alphonse",
         "geometryIdenticalAcrossPresets": true,
         "presetSplitsGeometryUndeclared": true
+      },
+      "propinqua": {
+        "altPreset": "powder",
+        "geometryIdenticalAcrossPresets": true,
+        "presetSplitsGeometryUndeclared": true
       }
     },
     "rule": "双卡 position 恒等语义任何成员恒检（家族结构性保证——观秆类 preset = 色层路由）；geometryIdenticalAcrossPresets=true 时另锁指纹/uv 同构消费面；presetSplitsGeometryUndeclared=true 时 meta 声明位必须缺省；未来成员若形态二态卡（如竹篱消费形制）走行内 false 记档 + 资产测试侧自锁差分账目",
@@ -332,6 +396,10 @@
       "multiplex": [
         "default",
         "alphonse"
+      ],
+      "propinqua": [
+        "default",
+        "powder"
       ]
     },
     "note": "D44 族门承接（非空 + default 居首）；moso 双卡 = default 常态混龄竹林相身份卡 + powder 新竹白粉观秆变体（D44 #7 建卡惯例——观秆色卡零几何差分见 dualCard）；nigra 双卡 = default 常态混龄点缀丛身份卡 + mature 成熟紫黑观秆变体（Spec §6 两态证据成立 Verified 建卡——观秆色卡谱系首位承证；零几何差分见 dualCard）；无 autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发，两成员同判）；注册面整表锁在 tests/runtime/procedural/assets/assetColorPresets.test.ts，本表为 harness 侧族级断言期望值",
@@ -396,6 +464,11 @@
       "id": "note-multiplex-row-generator-backfill",
       "fact": "multiplex 成员行生成回填（常驻生成器首产）",
       "detail": "scripts/bamboo-baseline.mjs generate --member multiplex——8 槽 × 四档 32 组合真实构建实测派生（vite ssrLoadModule 宿主零新增依赖）；关闭「green 实测 → 手动誊写 JSON」人工双源面（T030.3 待裁决位⑦）；既有行冻结不覆写，校验模式对账差异 = 缺陷信号上报；spanRatio 行 = 实测带沿 floor6/ceil6（observed 风格沿 030.2 nigra 先例）；familyEnvelope 随成员带机械包络重算"
+    },
+    {
+      "id": "note-propinqua-row-generator-backfill",
+      "fact": "propinqua 成员行生成回填（常驻生成器首产）",
+      "detail": "scripts/bamboo-baseline.mjs generate --member propinqua——8 槽 × 四档 32 组合真实构建实测派生（vite ssrLoadModule 宿主零新增依赖）；关闭「green 实测 → 手动誊写 JSON」人工双源面（T030.3 待裁决位⑦）；既有行冻结不覆写，校验模式对账差异 = 缺陷信号上报；spanRatio 行 = 实测带沿 floor6/ceil6（observed 风格沿 030.2 nigra 先例）；familyEnvelope 随成员带机械包络重算"
     }
   ]
 }

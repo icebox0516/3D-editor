@@ -145,6 +145,9 @@ import type { NigraCardPresetId } from './nigra/nigraShapeProfile';
 import { buildMultiplexCanopyGeometry } from './multiplex/multiplexGeometry';
 import { MULTIPLEX_SHAPE_PROFILES, MULTIPLEX_PRESET_COLOR_ANCHORS } from './multiplex/multiplexShapeProfile';
 import type { MultiplexCardPresetId } from './multiplex/multiplexShapeProfile';
+import { buildPropinquaCanopyGeometry } from './propinqua/propinquaGeometry';
+import { PROPINQUA_SHAPE_PROFILES, PROPINQUA_PRESET_COLOR_ANCHORS } from './propinqua/propinquaShapeProfile';
+import type { PropinquaCardPresetId } from './propinqua/propinquaShapeProfile';
 import type { BambooShapeProfile } from './bamboo/bambooShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -209,6 +212,7 @@ import { createCosmosHandle } from './cosmos/cosmosStage';
 import { createMosoHandle } from './moso/mosoStage';
 import { createNigraHandle } from './nigra/nigraStage';
 import { createMultiplexHandle } from './multiplex/multiplexStage';
+import { createPropinquaHandle } from './propinqua/propinquaStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -259,6 +263,7 @@ import { createCosmosCanopyMaterial, createCosmosScapeMaterial } from './cosmos/
 import { createMosoCulmMaterial, createMosoLeafCardMaterial, createMosoMaterials } from './moso/mosoMaterials';
 import { createNigraCulmMaterial, createNigraLeafCardMaterial, createNigraMaterials } from './nigra/nigraMaterials';
 import { createMultiplexCulmMaterial, createMultiplexLeafCardMaterial, createMultiplexMaterials } from './multiplex/multiplexMaterials';
+import { createPropinquaCulmMaterial, createPropinquaLeafCardMaterial, createPropinquaMaterials } from './propinqua/propinquaMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -4667,6 +4672,125 @@ export const SPECIES_REGISTRY = {
     },
     stage: createMultiplexHandle,
     materials: { leaf: createMultiplexLeafCardMaterial, bark: createMultiplexCulmMaterial },
+    variationForm: 'sdf-node',
+  },
+  // ── T030.4 早园竹（bamboo family 第四例——竹族第四成员·散生式第三例中位谱位
+  //    承证 + 竹径/园区背景消费语境承证位；multiplex 后表尾第四行，
+  //    independentCanopy 通道第四例——逐秆秆线管主位 nigra 同构）──
+  propinqua: {
+    assetId: 'asset_bamboo_propinqua',
+    family: 'bamboo',
+    presets: ['default', 'powder'],
+    canopy: {
+      profiles: PROPINQUA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；早园竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildPropinquaCanopyGeometry 逐秆秆线管 + 整丛叶幕壳 396 恒值〕
+        // ——moso/nigra/multiplex 同构第四例）
+        throw new Error('asset_bamboo_propinqua canopy = 独立工厂通道（independentCanopy——buildPropinquaCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——moso/
+      // nigra/multiplex 同值第四例；独立通道下为登记面数据非 proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道第四例（T030.4 Step 3c 接线——任务书位 4 裁定沿 moso/nigra
+    // 复用：**逐秆秆线管主位（nigra 同构——散生式）**：工程秆数 ≈11 散布读向逐秆
+    // 可辨〔秆距 ≈0.59m 级散布非抱团——中密散生丛〕→ canopy 表示源 =
+    // buildPropinquaCanopyGeometry 独立工厂（秆线管 5 站 4 段 × radial 4 = 32/秆 +
+    // 整丛叶幕壳交叉双竖壳卡 2×2 = 4/秆 × 11 秆 → **396 恒值** = 352 + 44 ⊆ ≤600
+    // 竹族行〔nigra 恒 396 同构命中——Step 1 位 3 初账逐位；DB11 成林 16–36 秆外推
+    // 512–1152 撞带由丛秆数工程定档 11 规避；Step 3a 探针实测 + 3c 探针复核与基线
+    // propinqua 行逐位；丛剪影合并（multiplex 构型）为出带适配预案位非主位——位 4〕
+    // + 同一 rng 消费流 4565/丛——与三构建档恒等 + 档间轮廓体量连续）+
+    // createPropinquaMaterials(profile, 'canopy', preset)（level 宽型收 'canopy' →
+    // low 最近配方——材质工厂 F5 冻结签名；**双卡色层路由**：culm 随卡分叉
+    // 〔default 常态混龄三调直读 ∥ powder ageT 重映射幼龄主导——零几何差分〕/
+    // canopy 叶面跨卡恒等 / canopyDepth 不随卡分叉 ⇒ CanopySourceCache 跨卡
+    // 共享 geometry/深度单份〔D44 #3 同构——几何函数零 preset 参 F5 的结构性
+    // 保证〕）。morphSeed→profile 路由与 asset build 内 profileForSeed 同口径
+    // （O(8) 纯查表，非槽种子回落 slot-0）；未知卡宽防御回退 default（Renderer
+    // 侧 declaredPresetOf 归一在上游）——CanopySourceCache 分流消费零每物种
+    // Runtime 算法（registry 单源数据驱动——moso/nigra/multiplex 第四例同构）
+    independentCanopy: (morphSeed, preset) => {
+      let profile: BambooShapeProfile = PROPINQUA_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < PROPINQUA_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_propinqua', slot)) {
+          profile = PROPINQUA_SHAPE_PROFILES[Math.min(slot, PROPINQUA_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: PropinquaCardPresetId = preset === 'powder' ? 'powder' : 'default';
+      const { geometry } = buildPropinquaCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createPropinquaMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 第四例行（T030.4 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 PROPINQUA_PRESET_COLOR_ANCHORS 八键〕+ 本行登记面转录；沿「3b 先
+      // 锁色、物种表行 3c 落地回填」先例第二十三例〕**。**早园竹 canopy 表示 =
+      // 独立工厂通道**（上行 independentCanopy——本表数据 = 物种登记面非 proxy 编译
+      // 源〔BROADLEAF_CANOPY_MATERIAL_SPECIES 派生跳过独立通道行〕）：风动 =
+      // **两尺度二分（位 6——沿承 moso 裁定 9 + 中密散生丛适配）**——秆级低频
+      // 大挠度悬臂（幅 0.085m 顶 × 1.95 rad/s〔0.31Hz〕语义值不外推〔幅度无源沿
+      // moso Unknown 处置——秆径 2–4cm 偏柔读向由几何 tipDroop 静态弯垂带
+      // 0.44–0.62 承载〕× aBend 烘焙模态 × 梢段响应集中门控 smoothstep(0.05, 0.85)
+      // 〔散生同型 nigra——上段权重集中，vs multiplex 满秆门控 0.72〕+ **沿秆相位
+      // 滞后 0.25 rad/m**〔= 0.14 × 12.5/7.0 归一秆高——全秆滞后恒量 1.75 rad
+      // 悬臂弹性波〕+ **中密空间波波长 ~5.0m**〔x 1.05 / z 0.69——中密散生丛
+      // 秆距 ≈0.59m / 丛径 2.2m 适配，族前例 7.5m ↔ 4.2m 波长带之间插值——丛内
+      // 秆间相位互异可读〕）∥ 叶簇高频细颤（≤5mm × 19+6 rad/s per-card hash 变奏
+      // ——PROPINQUA_WIND 常数逐数转录；**h² 缓摆公式不适用竹秆**〔悬臂模态/
+      // 门控归 propinqua 材质 GLSL——moso 结构差异记档同承第四例，sway 槽记
+      // 悬臂幅/频对〕）；**树高锚 7.0m 同源**（heightScale 0.14286 = 1/
+      // PROPINQUA_TREE_HEIGHT——PROPINQUA_SLOT0 heightDomain [6.0, 2.0] 域中值
+      // 直读；**3c 实测 slot-0 包络 7.9258 / 主秆弧高 7.9959 偏差 +13.2% / +14.2%
+      // 越出 2% 带——锚同步轮记档上报**〔moso +9.4%/+10.4% / nigra +12.9%/+14.8%
+      // / multiplex +15.5% 谱系续点第四例——弯垂弧长-垂直高差读向的族内系统性
+      // 偏差；锚语义 = 8 槽全典型带代表锚非单槽锚；裁定权在主代理，回调位 =
+      // PROPINQUA_WIND_H_SCALE 派生行 + PROPINQUA_BRANCH_MID 冠带门行，记档归
+      // Step 4 判读输入〕）。冠色 = **default 卡混龄远读冠色 ANCHORS.crown
+      // 0x557d4e**（翠绿叶幕主导 × 绿秆线 + 幼秆白粉调亮 + 老秆黄绿调混置〔Spec
+      // §7 远景「散布竖线列高密屏相 + 弱龄相混调」Inferred〕——meta swatch ↔
+      // CROWN_PRESETS default 行 ↔ 本表三处同源）；干柱色 = 秆材质构造色
+      // ANCHORS.culmYoung 0x5f8c55（createPropinquaCulmMaterial 底参同源——弱
+      // 龄相谱两端 lerp 幼端记账位）。variation = 叶卡变奏转录（PROPINQUA_LEAF_
+      // VAR/TRANSLUCENCY 逐数：**sdf-node 形态**——hue/luma 源 = SDF 最近叶归属
+      // hash〔ppqLh〕+ vPropinquaJit 非 vLeafRand 直调，K/C 位记 sin 相位常数
+      // 〔6.28318/4.71 环相 ↔ 4.19/3.7 luma 相；transVar 7.7/2.3——与 moso/
+      // nigra/multiplex 逐位同值谱位，形式差异记档非编译源〕；透射 **0.30 草质
+      // 带同值档**〔竹族叶位同值链 moso = nigra = propinqua 0.30——披针叶背光
+      // 透亮；vs multiplex 0.28 柔毛遮光档〕× 黄绿透光色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 0.14286, swayPhaseK: 111.217, swayPhaseC: 7.9, swayAmplitude: 0.085, swayFrequency: 1.95, flutterPhaseK: 95.417, flutterPhaseC: 4.1, flutterAmplitude: 0.005, flutterFrequencyBase: 19, flutterFrequencySpan: 6 },
+      crownColor: PROPINQUA_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: PROPINQUA_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.3 },
+    },
+    crownPresets: {
+      // bamboo family 第四键（T030.4 Step 3c——**双卡 default+powder 两行**〔观秆
+      // 幼相特化卡双行需求——moso crown/crownPowder 双行同型的 powder 键第二例〕；
+      // **色值经 PROPINQUA_PRESET_COLOR_ANCHORS import 消费——三处同源**（meta
+      // swatch ↔ 本表 ↔ profile 冻结表八键），禁手写字面量〕；无 autumn/winter
+      // （常绿竹四季常青 Spec §5——键控无先例不触发，四成员同判第四例）。
+      // **独立 canopy 通道记档**：两行 = 远读冠色登记面（BROADLEAF_CANOPY_CROWN_
+      // PRESETS 表行 + coverage 判读锚）；远景实渲色 = propinqua 材质独立通道
+      // （createPropinquaMaterials 'canopy' → low 最近配方——culm 色层随卡路由）
+      // ，非 broadleafCanopyMaterials 编译源。default = ANCHORS.crown **0x557d4e
+      // 混龄远读冠色**（(85,125,78) 翠绿叶幕主导 + 绿秆线 + 白粉调亮 + 黄绿调
+      // 混置）/ powder = ANCHORS.crownPowder **0x96ab8d 幼相白粉远读端**
+      // （(150,171,141) 白粉幼秆主导的粉绿远读调 + 叶绿顶盖混合——观秆变体卡
+      // 远距读向端；**卡方向记档（四卡谱位）**：moso powder 幼相特化 ∥ nigra
+      // mature 成熟相特化 ∥ multiplex alphonse 品种相 ∥ **propinqua powder 幼相
+      // 特化第二例**〔单特征弱档——强度低于 moso，位 2 ③〕）。
+      default: {
+        crownColor: PROPINQUA_PRESET_COLOR_ANCHORS.crown,
+      },
+      powder: {
+        crownColor: PROPINQUA_PRESET_COLOR_ANCHORS.crownPowder,
+      },
+    },
+    stage: createPropinquaHandle,
+    materials: { leaf: createPropinquaLeafCardMaterial, bark: createPropinquaCulmMaterial },
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

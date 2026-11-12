@@ -1,0 +1,106 @@
+=== T030.4 Step 3b GLSL 真实编译验证（Vite dev :5174 + headless Chrome CDP :9337）===
+page: http://localhost:5174/docs/acceptance/t030/030.4/_step3b/verify.html
+date: 2026-11-12T05:32:43.419Z
+
+=== window.__propinquaVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "propinqua:culm+dither",
+        "propinqua:leaf+dither",
+        "propinqua:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "high",
+      "preset": "powder",
+      "cacheKeys": [
+        "propinqua:culm:powder+dither",
+        "propinqua:leaf+dither",
+        "propinqua:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "propinqua:culm:mid+dither",
+        "propinqua:leaf:mid+dither",
+        "propinqua:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "powder",
+      "cacheKeys": [
+        "propinqua:culm:mid:powder+dither",
+        "propinqua:leaf:mid+dither",
+        "propinqua:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "propinqua:culm:low+dither",
+        "propinqua:leaf:low+dither",
+        "propinqua:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "powder",
+      "cacheKeys": [
+        "propinqua:culm:low:powder+dither",
+        "propinqua:leaf:low+dither",
+        "propinqua:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "propinqua:culm:low+dither",
+        "propinqua:leaf:low+dither",
+        "propinqua:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "powder",
+      "cacheKeys": [
+        "propinqua:culm:low:powder+dither",
+        "propinqua:leaf:low+dither",
+        "propinqua:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 1793
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true
