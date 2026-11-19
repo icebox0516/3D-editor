@@ -54,6 +54,63 @@ import ventricosaMaterialsSource from '../assets/legacy/tree/ventricosa/ventrico
 import ventricosaShapeProfileSource from '../assets/legacy/tree/ventricosa/ventricosaShapeProfile.ts?raw';
 import fortuneiMaterialsSource from '../assets/legacy/tree/fortunei/fortuneiMaterials.ts?raw';
 import fortuneiShapeProfileSource from '../assets/legacy/tree/fortunei/fortuneiShapeProfile.ts?raw';
+// 乔木批 26 资产（第二批迁移）：25 树种 Materials/ShapeProfile + 家族契约
+// broadleaf/conifer + 树桩单体（facilityMaterials 底材与 shapeFamily 谱位路由）。
+import shapeFamilySource from '../assets/legacy/shapeFamily.ts?raw';
+import facilityMaterialsSource from '../assets/legacy/materials/facilityMaterials.ts?raw';
+import broadleafShapeProfileSource from '../assets/legacy/tree/broadleaf/broadleafShapeProfile.ts?raw';
+import coniferShapeProfileSource from '../assets/legacy/tree/conifer/coniferShapeProfile.ts?raw';
+import treeStumpAssetSource from '../assets/legacy/tree/stump/asset_tree_stump.asset.ts?raw';
+import tree3aMaterialsSource from '../assets/legacy/tree/tree3a/tree3aMaterials.ts?raw';
+import tree3aShapeProfileSource from '../assets/legacy/tree/tree3a/tree3aShapeProfile.ts?raw';
+import bischofiaMaterialsSource from '../assets/legacy/tree/bischofia/bischofiaMaterials.ts?raw';
+import bischofiaShapeProfileSource from '../assets/legacy/tree/bischofia/bischofiaShapeProfile.ts?raw';
+import bungeanaMaterialsSource from '../assets/legacy/tree/bungeana/bungeanaMaterials.ts?raw';
+import bungeanaShapeProfileSource from '../assets/legacy/tree/bungeana/bungeanaShapeProfile.ts?raw';
+import cedrusMaterialsSource from '../assets/legacy/tree/cedrus/cedrusMaterials.ts?raw';
+import cedrusShapeProfileSource from '../assets/legacy/tree/cedrus/cedrusShapeProfile.ts?raw';
+import celtisMaterialsSource from '../assets/legacy/tree/celtis/celtisMaterials.ts?raw';
+import celtisShapeProfileSource from '../assets/legacy/tree/celtis/celtisShapeProfile.ts?raw';
+import cerasiferaMaterialsSource from '../assets/legacy/tree/cerasifera/cerasiferaMaterials.ts?raw';
+import cerasiferaShapeProfileSource from '../assets/legacy/tree/cerasifera/cerasiferaShapeProfile.ts?raw';
+import fraxinusMaterialsSource from '../assets/legacy/tree/fraxinus/fraxinusMaterials.ts?raw';
+import fraxinusShapeProfileSource from '../assets/legacy/tree/fraxinus/fraxinusShapeProfile.ts?raw';
+import ginkgoMaterialsSource from '../assets/legacy/tree/ginkgo/ginkgoMaterials.ts?raw';
+import ginkgoShapeProfileSource from '../assets/legacy/tree/ginkgo/ginkgoShapeProfile.ts?raw';
+import juniperusMaterialsSource from '../assets/legacy/tree/juniperus/juniperusMaterials.ts?raw';
+import juniperusShapeProfileSource from '../assets/legacy/tree/juniperus/juniperusShapeProfile.ts?raw';
+import kaizukaMaterialsSource from '../assets/legacy/tree/kaizuka/kaizukaMaterials.ts?raw';
+import kaizukaShapeProfileSource from '../assets/legacy/tree/kaizuka/kaizukaShapeProfile.ts?raw';
+import koelreuteriaMaterialsSource from '../assets/legacy/tree/koelreuteria/koelreuteriaMaterials.ts?raw';
+import koelreuteriaShapeProfileSource from '../assets/legacy/tree/koelreuteria/koelreuteriaShapeProfile.ts?raw';
+import lagerstroemiaMaterialsSource from '../assets/legacy/tree/lagerstroemia/lagerstroemiaMaterials.ts?raw';
+import lagerstroemiaShapeProfileSource from '../assets/legacy/tree/lagerstroemia/lagerstroemiaShapeProfile.ts?raw';
+import ligustrumMaterialsSource from '../assets/legacy/tree/ligustrum/ligustrumMaterials.ts?raw';
+import ligustrumShapeProfileSource from '../assets/legacy/tree/ligustrum/ligustrumShapeProfile.ts?raw';
+import metasequoiaMaterialsSource from '../assets/legacy/tree/metasequoia/metasequoiaMaterials.ts?raw';
+import metasequoiaShapeProfileSource from '../assets/legacy/tree/metasequoia/metasequoiaShapeProfile.ts?raw';
+import micromalusMaterialsSource from '../assets/legacy/tree/micromalus/micromalusMaterials.ts?raw';
+import micromalusShapeProfileSource from '../assets/legacy/tree/micromalus/micromalusShapeProfile.ts?raw';
+import mumeMaterialsSource from '../assets/legacy/tree/mume/mumeMaterials.ts?raw';
+import mumeShapeProfileSource from '../assets/legacy/tree/mume/mumeShapeProfile.ts?raw';
+import osmanthusMaterialsSource from '../assets/legacy/tree/osmanthus/osmanthusMaterials.ts?raw';
+import osmanthusShapeProfileSource from '../assets/legacy/tree/osmanthus/osmanthusShapeProfile.ts?raw';
+import persicaMaterialsSource from '../assets/legacy/tree/persica/persicaMaterials.ts?raw';
+import persicaShapeProfileSource from '../assets/legacy/tree/persica/persicaShapeProfile.ts?raw';
+import platanusMaterialsSource from '../assets/legacy/tree/platanus/platanusMaterials.ts?raw';
+import platanusShapeProfileSource from '../assets/legacy/tree/platanus/platanusShapeProfile.ts?raw';
+import salixMaterialsSource from '../assets/legacy/tree/salix/salixMaterials.ts?raw';
+import salixShapeProfileSource from '../assets/legacy/tree/salix/salixShapeProfile.ts?raw';
+import sophoraMaterialsSource from '../assets/legacy/tree/sophora/sophoraMaterials.ts?raw';
+import sophoraShapeProfileSource from '../assets/legacy/tree/sophora/sophoraShapeProfile.ts?raw';
+import spectabilisMaterialsSource from '../assets/legacy/tree/spectabilis/spectabilisMaterials.ts?raw';
+import spectabilisShapeProfileSource from '../assets/legacy/tree/spectabilis/spectabilisShapeProfile.ts?raw';
+import triadicaMaterialsSource from '../assets/legacy/tree/triadica/triadicaMaterials.ts?raw';
+import triadicaShapeProfileSource from '../assets/legacy/tree/triadica/triadicaShapeProfile.ts?raw';
+import yedoensisMaterialsSource from '../assets/legacy/tree/yedoensis/yedoensisMaterials.ts?raw';
+import yedoensisShapeProfileSource from '../assets/legacy/tree/yedoensis/yedoensisShapeProfile.ts?raw';
+import zelkovaMaterialsSource from '../assets/legacy/tree/zelkova/zelkovaMaterials.ts?raw';
+import zelkovaShapeProfileSource from '../assets/legacy/tree/zelkova/zelkovaShapeProfile.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -85,6 +142,61 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/ventricosa/ventricosaShapeProfile.ts': ventricosaShapeProfileSource,
   'src/assets/legacy/tree/fortunei/fortuneiMaterials.ts': fortuneiMaterialsSource,
   'src/assets/legacy/tree/fortunei/fortuneiShapeProfile.ts': fortuneiShapeProfileSource,
+  'src/assets/legacy/shapeFamily.ts': shapeFamilySource,
+  'src/assets/legacy/materials/facilityMaterials.ts': facilityMaterialsSource,
+  'src/assets/legacy/tree/broadleaf/broadleafShapeProfile.ts': broadleafShapeProfileSource,
+  'src/assets/legacy/tree/conifer/coniferShapeProfile.ts': coniferShapeProfileSource,
+  'src/assets/legacy/tree/stump/asset_tree_stump.asset.ts': treeStumpAssetSource,
+  'src/assets/legacy/tree/tree3a/tree3aMaterials.ts': tree3aMaterialsSource,
+  'src/assets/legacy/tree/tree3a/tree3aShapeProfile.ts': tree3aShapeProfileSource,
+  'src/assets/legacy/tree/bischofia/bischofiaMaterials.ts': bischofiaMaterialsSource,
+  'src/assets/legacy/tree/bischofia/bischofiaShapeProfile.ts': bischofiaShapeProfileSource,
+  'src/assets/legacy/tree/bungeana/bungeanaMaterials.ts': bungeanaMaterialsSource,
+  'src/assets/legacy/tree/bungeana/bungeanaShapeProfile.ts': bungeanaShapeProfileSource,
+  'src/assets/legacy/tree/cedrus/cedrusMaterials.ts': cedrusMaterialsSource,
+  'src/assets/legacy/tree/cedrus/cedrusShapeProfile.ts': cedrusShapeProfileSource,
+  'src/assets/legacy/tree/celtis/celtisMaterials.ts': celtisMaterialsSource,
+  'src/assets/legacy/tree/celtis/celtisShapeProfile.ts': celtisShapeProfileSource,
+  'src/assets/legacy/tree/cerasifera/cerasiferaMaterials.ts': cerasiferaMaterialsSource,
+  'src/assets/legacy/tree/cerasifera/cerasiferaShapeProfile.ts': cerasiferaShapeProfileSource,
+  'src/assets/legacy/tree/fraxinus/fraxinusMaterials.ts': fraxinusMaterialsSource,
+  'src/assets/legacy/tree/fraxinus/fraxinusShapeProfile.ts': fraxinusShapeProfileSource,
+  'src/assets/legacy/tree/ginkgo/ginkgoMaterials.ts': ginkgoMaterialsSource,
+  'src/assets/legacy/tree/ginkgo/ginkgoShapeProfile.ts': ginkgoShapeProfileSource,
+  'src/assets/legacy/tree/juniperus/juniperusMaterials.ts': juniperusMaterialsSource,
+  'src/assets/legacy/tree/juniperus/juniperusShapeProfile.ts': juniperusShapeProfileSource,
+  'src/assets/legacy/tree/kaizuka/kaizukaMaterials.ts': kaizukaMaterialsSource,
+  'src/assets/legacy/tree/kaizuka/kaizukaShapeProfile.ts': kaizukaShapeProfileSource,
+  'src/assets/legacy/tree/koelreuteria/koelreuteriaMaterials.ts': koelreuteriaMaterialsSource,
+  'src/assets/legacy/tree/koelreuteria/koelreuteriaShapeProfile.ts': koelreuteriaShapeProfileSource,
+  'src/assets/legacy/tree/lagerstroemia/lagerstroemiaMaterials.ts': lagerstroemiaMaterialsSource,
+  'src/assets/legacy/tree/lagerstroemia/lagerstroemiaShapeProfile.ts': lagerstroemiaShapeProfileSource,
+  'src/assets/legacy/tree/ligustrum/ligustrumMaterials.ts': ligustrumMaterialsSource,
+  'src/assets/legacy/tree/ligustrum/ligustrumShapeProfile.ts': ligustrumShapeProfileSource,
+  'src/assets/legacy/tree/metasequoia/metasequoiaMaterials.ts': metasequoiaMaterialsSource,
+  'src/assets/legacy/tree/metasequoia/metasequoiaShapeProfile.ts': metasequoiaShapeProfileSource,
+  'src/assets/legacy/tree/micromalus/micromalusMaterials.ts': micromalusMaterialsSource,
+  'src/assets/legacy/tree/micromalus/micromalusShapeProfile.ts': micromalusShapeProfileSource,
+  'src/assets/legacy/tree/mume/mumeMaterials.ts': mumeMaterialsSource,
+  'src/assets/legacy/tree/mume/mumeShapeProfile.ts': mumeShapeProfileSource,
+  'src/assets/legacy/tree/osmanthus/osmanthusMaterials.ts': osmanthusMaterialsSource,
+  'src/assets/legacy/tree/osmanthus/osmanthusShapeProfile.ts': osmanthusShapeProfileSource,
+  'src/assets/legacy/tree/persica/persicaMaterials.ts': persicaMaterialsSource,
+  'src/assets/legacy/tree/persica/persicaShapeProfile.ts': persicaShapeProfileSource,
+  'src/assets/legacy/tree/platanus/platanusMaterials.ts': platanusMaterialsSource,
+  'src/assets/legacy/tree/platanus/platanusShapeProfile.ts': platanusShapeProfileSource,
+  'src/assets/legacy/tree/salix/salixMaterials.ts': salixMaterialsSource,
+  'src/assets/legacy/tree/salix/salixShapeProfile.ts': salixShapeProfileSource,
+  'src/assets/legacy/tree/sophora/sophoraMaterials.ts': sophoraMaterialsSource,
+  'src/assets/legacy/tree/sophora/sophoraShapeProfile.ts': sophoraShapeProfileSource,
+  'src/assets/legacy/tree/spectabilis/spectabilisMaterials.ts': spectabilisMaterialsSource,
+  'src/assets/legacy/tree/spectabilis/spectabilisShapeProfile.ts': spectabilisShapeProfileSource,
+  'src/assets/legacy/tree/triadica/triadicaMaterials.ts': triadicaMaterialsSource,
+  'src/assets/legacy/tree/triadica/triadicaShapeProfile.ts': triadicaShapeProfileSource,
+  'src/assets/legacy/tree/yedoensis/yedoensisMaterials.ts': yedoensisMaterialsSource,
+  'src/assets/legacy/tree/yedoensis/yedoensisShapeProfile.ts': yedoensisShapeProfileSource,
+  'src/assets/legacy/tree/zelkova/zelkovaMaterials.ts': zelkovaMaterialsSource,
+  'src/assets/legacy/tree/zelkova/zelkovaShapeProfile.ts': zelkovaShapeProfileSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

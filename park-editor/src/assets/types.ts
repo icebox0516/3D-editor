@@ -25,3 +25,54 @@ export interface AssetGeometryRequest {
   level: ProceduralLevel;
   seed: number;
 }
+
+/**
+ * 默认卡 id 单一真相源（全资产统一 'default'）。值逐字复自旧区
+ * src/domain/assets/AssetDescriptor.ts 的同名常量（乔木批迁移引入——
+ * 12 个秋卡树材质本体的值导入改指向本模块；语义注释见旧区原文
+ * 「= 现行材质基调，D44 #1」）。
+ */
+export const DEFAULT_COLOR_PRESET_ID = 'default';
+
+/**
+ * 旧区程序化资产 meta 的适配类型面（本批树桩单体资产复制所需的已消费字段子集，
+ * 结构逐字段对照旧区 src/domain/assets/AssetDescriptor.ts 的
+ * AssetCommonMeta / ProceduralVariants / AssetColorPresetMeta /
+ * ProceduralAssetMeta）：只承载复制本体 `export const meta` 的类型引用，
+ * 不引入旧区注册表/变体掷骰运行时。放置姿态与预设字段与 catalog 条目同构。
+ */
+export interface ProceduralAssetMeta {
+  id: ProceduralAssetId;
+  name: string;
+  category: string;
+  tags: string[];
+  defaultScale: { x: number; y: number; z: number };
+  defaultRotation: { x: number; y: number; z: number };
+  variants?: { scaleJitter?: number; rotationJitter?: number; hueJitter?: number };
+  shapeFamily?: { size: number };
+  taxonomy?: { category: string; family: string };
+  presets: { id: string; label: string; swatch: string }[];
+  triangleCount?: number;
+  proceduralProfile?: { heightRange: { min: number; max: number }; widthRange: { min: number; max: number } };
+}
+
+/**
+ * 旧区 build 入参（结构对照旧区 src/runtime/procedural/types.ts 同名接口的
+ * 已消费字段）：seed = morphSeed（形态槽派生）；preset = 色卡 id；
+ * level = LOD 构建档位，缺省 'high'。
+ */
+export interface ProceduralBuildParams {
+  seed?: number;
+  preset?: string;
+  level?: ProceduralLevel;
+}
+
+/**
+ * 旧区实例源的最小形状（结构对照旧区 src/runtime/instancing/
+ * InstancedAssetPool.ts 同名接口的几何/材质两字段；N017 边界——池本体不迁，
+ * 仅保留复制 build 函数的类型引用；depthMaterial 旧区可选，本区不消费）。
+ */
+export interface InstanceSource {
+  geometry: import('three').BufferGeometry;
+  material: import('three').Material | import('three').Material[];
+}

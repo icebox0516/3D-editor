@@ -34,6 +34,38 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_bamboo_propinqua', label: '早园竹', category: 'plant', presets: ['default', 'powder'], level: 'high' },
   { id: 'asset_bamboo_ventricosa', label: '佛肚竹', category: 'plant', presets: ['default'], level: 'high' },
   { id: 'asset_bamboo_fortunei', label: '菲白竹', category: 'plant', presets: ['default', 'striped'], level: 'high' },
+  // 乔木 26 资产（按旧区资产目录序）：label/category/presets 逐条回填自旧区 meta
+  // （src/runtime/procedural/assets/asset_tree_*.asset.ts），presets 零裁剪
+  // （秋卡 = default+autumn / 花卡 = default+blossom|foliage / 单卡 = default /
+  // 树桩 = default+decayed 且 category 'nature'）；木本与单件统一 level 'high'。
+  { id: 'asset_tree_3a', label: '夏栎', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_bischofia', label: '重阳木', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_bungeana', label: '白皮松', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_tree_cedrus', label: '雪松', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_tree_celtis', label: '朴树', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_cerasifera', label: '紫叶李', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  { id: 'asset_tree_fraxinus', label: '白蜡树', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_ginkgo', label: '银杏', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_juniperus', label: '圆柏', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_tree_kaizuka', label: '龙柏', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_tree_koelreuteria', label: '栾树', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_lagerstroemia', label: '紫薇', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  { id: 'asset_tree_ligustrum', label: '女贞', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_tree_metasequoia', label: '水杉', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_micromalus', label: '西府海棠', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  { id: 'asset_tree_mume', label: '梅花', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_tree_osmanthus', label: '桂花', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  { id: 'asset_tree_persica', label: '碧桃', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_tree_platanus', label: '悬铃木', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_salix', label: '垂柳', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_sophora', label: '国槐', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_spectabilis', label: '海棠花', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  { id: 'asset_tree_triadica', label: '乌桕', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_tree_yedoensis', label: '东京樱花', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_tree_zelkova', label: '榉树', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  // 树桩（nature 类别唯一成员，列乔木批末尾保持 plant 块连续——§5.5 分组与
+  // partition 断言按类别首次出现聚组）。
+  { id: 'asset_tree_stump', label: '树桩', category: 'nature', presets: ['default', 'decayed'], level: 'high' },
 ];
 
 /** 资产库分组（产品规格 §5.5 最小分组）：一组一个类别。 */

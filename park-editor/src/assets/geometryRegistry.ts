@@ -29,6 +29,66 @@ import type { VentricosaCardPresetId } from './legacy/tree/ventricosa/ventricosa
 import { buildFortuneiGeometry } from './legacy/tree/fortunei/fortuneiGeometry';
 import { FORTUNEI_SHAPE_PROFILES } from './legacy/tree/fortunei/fortuneiShapeProfile';
 import type { FortuneiCardPresetId } from './legacy/tree/fortunei/fortuneiShapeProfile';
+import { buildTree3aGeometry } from './legacy/tree/tree3a/tree3aGeometry';
+import { TREE3A_SHAPE_PROFILES } from './legacy/tree/tree3a/tree3aShapeProfile';
+import { buildBischofiaGeometry } from './legacy/tree/bischofia/bischofiaGeometry';
+import { BISCHOFIA_SHAPE_PROFILES } from './legacy/tree/bischofia/bischofiaShapeProfile';
+import { buildBungeanaGeometry } from './legacy/tree/bungeana/bungeanaGeometry';
+import { BUNGEANA_SHAPE_PROFILES } from './legacy/tree/bungeana/bungeanaShapeProfile';
+import { buildCedrusGeometry } from './legacy/tree/cedrus/cedrusGeometry';
+import { CEDRUS_SHAPE_PROFILES } from './legacy/tree/cedrus/cedrusShapeProfile';
+import { buildCeltisGeometry } from './legacy/tree/celtis/celtisGeometry';
+import { CELTIS_SHAPE_PROFILES } from './legacy/tree/celtis/celtisShapeProfile';
+import { buildCerasiferaGeometry } from './legacy/tree/cerasifera/cerasiferaGeometry';
+import { CERASIFERA_SHAPE_PROFILES } from './legacy/tree/cerasifera/cerasiferaShapeProfile';
+import type { CerasiferaPresetId } from './legacy/tree/cerasifera/cerasiferaShapeProfile';
+import { buildFraxinusGeometry } from './legacy/tree/fraxinus/fraxinusGeometry';
+import { FRAXINUS_SHAPE_PROFILES } from './legacy/tree/fraxinus/fraxinusShapeProfile';
+import { buildGinkgoGeometry } from './legacy/tree/ginkgo/ginkgoGeometry';
+import { GINKGO_SHAPE_PROFILES } from './legacy/tree/ginkgo/ginkgoShapeProfile';
+import { buildJuniperusGeometry } from './legacy/tree/juniperus/juniperusGeometry';
+import { JUNIPERUS_SHAPE_PROFILES } from './legacy/tree/juniperus/juniperusShapeProfile';
+import { buildKaizukaGeometry } from './legacy/tree/kaizuka/kaizukaGeometry';
+import { KAIZUKA_SHAPE_PROFILES } from './legacy/tree/kaizuka/kaizukaShapeProfile';
+import { buildKoelreuteriaGeometry } from './legacy/tree/koelreuteria/koelreuteriaGeometry';
+import { KOELREUTERIA_SHAPE_PROFILES } from './legacy/tree/koelreuteria/koelreuteriaShapeProfile';
+import { buildLagerstroemiaGeometry } from './legacy/tree/lagerstroemia/lagerstroemiaGeometry';
+import { LAGERSTROEMIA_SHAPE_PROFILES } from './legacy/tree/lagerstroemia/lagerstroemiaShapeProfile';
+import type { LagerstroemiaShapeProfile, LagerstroemiaPresetId } from './legacy/tree/lagerstroemia/lagerstroemiaShapeProfile';
+import { buildLigustrumGeometry } from './legacy/tree/ligustrum/ligustrumGeometry';
+import { LIGUSTRUM_SHAPE_PROFILES } from './legacy/tree/ligustrum/ligustrumShapeProfile';
+import { buildMetasequoiaGeometry } from './legacy/tree/metasequoia/metasequoiaGeometry';
+import { METASEQUOIA_SHAPE_PROFILES } from './legacy/tree/metasequoia/metasequoiaShapeProfile';
+import { buildMicromalusGeometry } from './legacy/tree/micromalus/micromalusGeometry';
+import { MICROMALUS_SHAPE_PROFILES } from './legacy/tree/micromalus/micromalusShapeProfile';
+import type { MicromalusShapeProfile, MicromalusPresetId } from './legacy/tree/micromalus/micromalusShapeProfile';
+import { buildMumeGeometry } from './legacy/tree/mume/mumeGeometry';
+import { MUME_SHAPE_PROFILES } from './legacy/tree/mume/mumeShapeProfile';
+import type { MumeShapeProfile, MumePresetId } from './legacy/tree/mume/mumeShapeProfile';
+import { buildOsmanthusGeometry } from './legacy/tree/osmanthus/osmanthusGeometry';
+import { OSMANTHUS_SHAPE_PROFILES } from './legacy/tree/osmanthus/osmanthusShapeProfile';
+import type { OsmanthusShapeProfile, OsmanthusPresetId } from './legacy/tree/osmanthus/osmanthusShapeProfile';
+import { buildPersicaGeometry } from './legacy/tree/persica/persicaGeometry';
+import { PERSICA_SHAPE_PROFILES } from './legacy/tree/persica/persicaShapeProfile';
+import type { PersicaPresetId } from './legacy/tree/persica/persicaShapeProfile';
+import { buildPlatanusGeometry } from './legacy/tree/platanus/platanusGeometry';
+import { PLATANUS_SHAPE_PROFILES } from './legacy/tree/platanus/platanusShapeProfile';
+import { buildSalixGeometry } from './legacy/tree/salix/salixGeometry';
+import { SALIX_SHAPE_PROFILES } from './legacy/tree/salix/salixShapeProfile';
+import { buildSophoraGeometry } from './legacy/tree/sophora/sophoraGeometry';
+import { SOPHORA_SHAPE_PROFILES } from './legacy/tree/sophora/sophoraShapeProfile';
+import { buildSpectabilisGeometry } from './legacy/tree/spectabilis/spectabilisGeometry';
+import { SPECTABILIS_SHAPE_PROFILES } from './legacy/tree/spectabilis/spectabilisShapeProfile';
+import type { SpectabilisShapeProfile, SpectabilisPresetId } from './legacy/tree/spectabilis/spectabilisShapeProfile';
+import { build as buildTreeStump } from './legacy/tree/stump/asset_tree_stump.asset';
+import { buildTriadicaGeometry } from './legacy/tree/triadica/triadicaGeometry';
+import { TRIADICA_SHAPE_PROFILES } from './legacy/tree/triadica/triadicaShapeProfile';
+import { buildYedoensisGeometry } from './legacy/tree/yedoensis/yedoensisGeometry';
+import { YEDOENSIS_SHAPE_PROFILES } from './legacy/tree/yedoensis/yedoensisShapeProfile';
+import type { YedoensisPresetId } from './legacy/tree/yedoensis/yedoensisShapeProfile';
+import { buildZelkovaGeometry } from './legacy/tree/zelkova/zelkovaGeometry';
+import { ZELKOVA_SHAPE_PROFILES } from './legacy/tree/zelkova/zelkovaShapeProfile';
+import type { ConiferShapeProfile } from './legacy/tree/conifer/coniferShapeProfile';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -36,6 +96,8 @@ import type { AssetGeometryRequest, ProceduralLevel } from './types';
  * 物种窄化的几何定义：每个资产自带自己的 profile 数组与工厂闭包，注册表边界
  * 之外不存在「联合类型工厂」直调路径（Task 7 纪律：definition 用统一 wrapper
  * 调 `buildCamphorGeometry(rng, profile, level)` 等，随机消费顺序与旧区一致）。
+ * 第五参 seed 为原始 morphSeed 透传（乔木批引入——树桩单体旧 build 以 seed 而非
+ * rng 派生形态；八槽物种闭包不消费该参，行为不变）。
  */
 interface SpeciesGeometryDefinition<Profile> {
   profiles: readonly Profile[];
@@ -44,6 +106,7 @@ interface SpeciesGeometryDefinition<Profile> {
     profile: Profile,
     level: ProceduralLevel,
     preset: string,
+    seed: number,
   ): { geometry: BufferGeometry };
 }
 
@@ -55,6 +118,7 @@ interface GeometryDefinition {
     profile: object,
     level: ProceduralLevel,
     preset: string,
+    seed: number,
   ): { geometry: BufferGeometry };
 }
 
@@ -63,8 +127,8 @@ function defineGeometry<Profile extends object>(
 ): GeometryDefinition {
   return {
     profiles: definition.profiles,
-    build: (rng, profile, level, preset) =>
-      definition.build(rng, profile as Profile, level, preset),
+    build: (rng, profile, level, preset, seed) =>
+      definition.build(rng, profile as Profile, level, preset, seed),
   };
 }
 
@@ -79,25 +143,41 @@ function parseCamphorPreset(preset: string): 'default' {
 }
 
 /**
- * 竹族 preset 校验器工厂（卡位域逐物种：moso/propinqua default+powder、nigra
- * default+mature、multiplex default+alphonse、ventricosa 仅 default、fortunei
- * default+striped——与旧区 meta.presets 逐条一致）。竹族几何函数零 preset 参
- * （旧区 F5：双卡 geometry 逐位恒等），preset 在几何侧只做校验、真正消费在
- * 材质工厂（materialRegistry 同域校验后透传）。
+ * 物种 preset 校验器工厂（卡位域逐物种，与 catalog 条目的 presets 清单逐条一致）。
+ * 竹族：moso/propinqua default+powder、nigra default+mature、multiplex
+ * default+alphonse、ventricosa 仅 default、fortunei default+striped。竹族几何
+ * 函数零 preset 参（旧区 F5：双卡 geometry 逐位恒等），preset 在几何侧只做校验、
+ * 真正消费在材质工厂（materialRegistry 同域校验后透传）。乔木批同构复用：
+ * 非花卡树几何零 preset 参（秋卡/单卡——材质侧消费），花卡树（cerasifera 等
+ * 八资产）几何函数带 preset 参（花叶同放 = 几何侧花卡发射），校验后透传工厂。
  */
-function bambooPresetParser<T extends string>(species: string, allowed: readonly T[]) {
+function speciesPresetParser<T extends string>(species: string, allowed: readonly T[]) {
   return (preset: string): T => {
     if ((allowed as readonly string[]).includes(preset)) return preset as T;
     throw new Error(`Unsupported ${species} preset: ${preset}`);
   };
 }
 
-const parseMosoPreset = bambooPresetParser<MosoCardPresetId>('moso', ['default', 'powder']);
-const parseNigraPreset = bambooPresetParser<NigraCardPresetId>('nigra', ['default', 'mature']);
-const parseMultiplexPreset = bambooPresetParser<MultiplexCardPresetId>('multiplex', ['default', 'alphonse']);
-const parsePropinquaPreset = bambooPresetParser<PropinquaCardPresetId>('propinqua', ['default', 'powder']);
-const parseVentricosaPreset = bambooPresetParser<VentricosaCardPresetId>('ventricosa', ['default']);
-const parseFortuneiPreset = bambooPresetParser<FortuneiCardPresetId>('fortunei', ['default', 'striped']);
+const parseMosoPreset = speciesPresetParser<MosoCardPresetId>('moso', ['default', 'powder']);
+const parseNigraPreset = speciesPresetParser<NigraCardPresetId>('nigra', ['default', 'mature']);
+const parseMultiplexPreset = speciesPresetParser<MultiplexCardPresetId>('multiplex', ['default', 'alphonse']);
+const parsePropinquaPreset = speciesPresetParser<PropinquaCardPresetId>('propinqua', ['default', 'powder']);
+const parseVentricosaPreset = speciesPresetParser<VentricosaCardPresetId>('ventricosa', ['default']);
+const parseFortuneiPreset = speciesPresetParser<FortuneiCardPresetId>('fortunei', ['default', 'striped']);
+// 乔木批卡位域（catalog 声明面同源）：秋卡 12 物种 default+autumn、单卡 5 物种
+// 仅 default、花卡 cerasifera/lagerstroemia/micromalus/osmanthus/spectabilis
+// default+blossom、mume/persica/yedoensis default+foliage、树桩 default+decayed。
+const autumnTreePreset = speciesPresetParser('tree', ['default', 'autumn']);
+const parseCerasiferaPreset = speciesPresetParser<CerasiferaPresetId>('cerasifera', ['default', 'blossom']);
+const parseLagerstroemiaPreset = speciesPresetParser<LagerstroemiaPresetId>('lagerstroemia', ['default', 'blossom']);
+const parseMicromalusPreset = speciesPresetParser<MicromalusPresetId>('micromalus', ['default', 'blossom']);
+const parseOsmanthusPreset = speciesPresetParser<OsmanthusPresetId>('osmanthus', ['default', 'blossom']);
+const parseSpectabilisPreset = speciesPresetParser<SpectabilisPresetId>('spectabilis', ['default', 'blossom']);
+const parseMumePreset = speciesPresetParser<MumePresetId>('mume', ['default', 'foliage']);
+const parsePersicaPreset = speciesPresetParser<PersicaPresetId>('persica', ['default', 'foliage']);
+const parseYedoensisPreset = speciesPresetParser<YedoensisPresetId>('yedoensis', ['default', 'foliage']);
+const parseStumpPreset = speciesPresetParser('stump', ['default', 'decayed']);
+const parseSingleCardTreePreset = speciesPresetParser('tree', ['default']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -115,7 +195,7 @@ function buildWithDefinition(
   definition: GeometryDefinition,
 ): GeneratedArtifact {
   const profile = profileForSeed(request.assetId, definition.profiles, request.seed);
-  const built = definition.build(mulberry32(request.seed), profile, request.level, request.preset);
+  const built = definition.build(mulberry32(request.seed), profile, request.level, request.preset, request.seed);
   built.geometry.computeBoundingBox();
   return {
     id: `plant:${request.assetId}:${request.preset}:${request.level}:${request.seed}`,
@@ -196,6 +276,187 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     build: (rng, profile, level, preset) => {
       parseFortuneiPreset(preset);
       return { geometry: buildFortuneiGeometry(rng, profile, level).geometry };
+    },
+  }),
+  // ── 乔木 26 资产（薄适配第二批）：buildX(rng, profile, level) 零 preset 参的
+  // 17 物种（秋卡 12 + 单卡 5——preset 仅材质侧色层路由，几何侧校验后丢弃，
+  // 与竹族 F5 同构）；花卡 8 物种几何函数带 preset 参（花叶同放——花卡发射是
+  // 几何结构差异，preset 校验后透传工厂）；level 三构建档全透传（catalog 声明
+  // 面 high，工厂能力 = 旧区 levels 全量）。
+  asset_tree_3a: defineGeometry<BroadleafShapeProfile>({
+    profiles: TREE3A_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildTree3aGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_bischofia: defineGeometry<BroadleafShapeProfile>({
+    profiles: BISCHOFIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildBischofiaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_bungeana: defineGeometry<ConiferShapeProfile>({
+    profiles: BUNGEANA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseSingleCardTreePreset(preset);
+      return { geometry: buildBungeanaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_cedrus: defineGeometry<ConiferShapeProfile>({
+    profiles: CEDRUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseSingleCardTreePreset(preset);
+      return { geometry: buildCedrusGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_celtis: defineGeometry<BroadleafShapeProfile>({
+    profiles: CELTIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildCeltisGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_cerasifera: defineGeometry<BroadleafShapeProfile>({
+    profiles: CERASIFERA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildCerasiferaGeometry(rng, profile, level, parseCerasiferaPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_fraxinus: defineGeometry<BroadleafShapeProfile>({
+    profiles: FRAXINUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildFraxinusGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_ginkgo: defineGeometry<BroadleafShapeProfile>({
+    profiles: GINKGO_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildGinkgoGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_juniperus: defineGeometry<ConiferShapeProfile>({
+    profiles: JUNIPERUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseSingleCardTreePreset(preset);
+      return { geometry: buildJuniperusGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_kaizuka: defineGeometry<ConiferShapeProfile>({
+    profiles: KAIZUKA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseSingleCardTreePreset(preset);
+      return { geometry: buildKaizukaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_koelreuteria: defineGeometry<BroadleafShapeProfile>({
+    profiles: KOELREUTERIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildKoelreuteriaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_lagerstroemia: defineGeometry<LagerstroemiaShapeProfile>({
+    profiles: LAGERSTROEMIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildLagerstroemiaGeometry(rng, profile, level, parseLagerstroemiaPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_ligustrum: defineGeometry<BroadleafShapeProfile>({
+    profiles: LIGUSTRUM_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseSingleCardTreePreset(preset);
+      return { geometry: buildLigustrumGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_metasequoia: defineGeometry<ConiferShapeProfile>({
+    profiles: METASEQUOIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildMetasequoiaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_micromalus: defineGeometry<MicromalusShapeProfile>({
+    profiles: MICROMALUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildMicromalusGeometry(rng, profile, level, parseMicromalusPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_mume: defineGeometry<MumeShapeProfile>({
+    profiles: MUME_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildMumeGeometry(rng, profile, level, parseMumePreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_osmanthus: defineGeometry<OsmanthusShapeProfile>({
+    profiles: OSMANTHUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildOsmanthusGeometry(rng, profile, level, parseOsmanthusPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_persica: defineGeometry<BroadleafShapeProfile>({
+    profiles: PERSICA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildPersicaGeometry(rng, profile, level, parsePersicaPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_platanus: defineGeometry<BroadleafShapeProfile>({
+    profiles: PLATANUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildPlatanusGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_salix: defineGeometry<BroadleafShapeProfile>({
+    profiles: SALIX_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildSalixGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_sophora: defineGeometry<BroadleafShapeProfile>({
+    profiles: SOPHORA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildSophoraGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_spectabilis: defineGeometry<SpectabilisShapeProfile>({
+    profiles: SPECTABILIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildSpectabilisGeometry(rng, profile, level, parseSpectabilisPreset(preset)).geometry,
+    }),
+  }),
+  // 树桩（自然单件）：旧 build(params) 以原始 morphSeed 派生 6 槽谱位（内部
+  // slotIndexOfSeed + deriveStumpMorph），不吃 profile/rng 形参——profiles 仅
+  // 占位，seed 经注册表第五参透传；level 旧区单档忽略（参数照传，行为 = 旧区）。
+  asset_tree_stump: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildTreeStump({ seed, level, preset: parseStumpPreset(preset) }).geometry,
+    }),
+  }),
+  asset_tree_triadica: defineGeometry<BroadleafShapeProfile>({
+    profiles: TRIADICA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildTriadicaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_tree_yedoensis: defineGeometry<BroadleafShapeProfile>({
+    profiles: YEDOENSIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildYedoensisGeometry(rng, profile, level, parseYedoensisPreset(preset)).geometry,
+    }),
+  }),
+  asset_tree_zelkova: defineGeometry<BroadleafShapeProfile>({
+    profiles: ZELKOVA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      autumnTreePreset(preset);
+      return { geometry: buildZelkovaGeometry(rng, profile, level).geometry };
     },
   }),
 };

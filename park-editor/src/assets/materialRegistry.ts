@@ -25,8 +25,35 @@ import type { VentricosaCardPresetId } from './legacy/tree/ventricosa/ventricosa
 import { createFortuneiMaterials } from './legacy/tree/fortunei/fortuneiMaterials';
 import { FORTUNEI_SLOT0_PROFILE } from './legacy/tree/fortunei/fortuneiShapeProfile';
 import type { FortuneiCardPresetId } from './legacy/tree/fortunei/fortuneiShapeProfile';
+import { createTree3aBarkMaterial, createTree3aLeafDepthMaterial, createTree3aLeafMaterial } from './legacy/tree/tree3a/tree3aMaterials';
+import { createBischofiaBarkMaterial, createBischofiaLeafDepthMaterial, createBischofiaLeafMaterial } from './legacy/tree/bischofia/bischofiaMaterials';
+import { createBungeanaBarkMaterial, createBungeanaNeedleDepthMaterial, createBungeanaNeedleMaterial } from './legacy/tree/bungeana/bungeanaMaterials';
+import { createCedrusBarkMaterial, createCedrusNeedleDepthMaterial, createCedrusNeedleMaterial } from './legacy/tree/cedrus/cedrusMaterials';
+import { createCeltisBarkMaterial, createCeltisLeafDepthMaterial, createCeltisLeafMaterial } from './legacy/tree/celtis/celtisMaterials';
+import { createCerasiferaBarkMaterial, createCerasiferaCanopyDepthMaterial, createCerasiferaCanopyMaterial } from './legacy/tree/cerasifera/cerasiferaMaterials';
+import { createFraxinusBarkMaterial, createFraxinusLeafDepthMaterial, createFraxinusLeafMaterial } from './legacy/tree/fraxinus/fraxinusMaterials';
+import { createGinkgoBarkMaterial, createGinkgoLeafDepthMaterial, createGinkgoLeafMaterial } from './legacy/tree/ginkgo/ginkgoMaterials';
+import { createJuniperusBarkMaterial, createJuniperusNeedleDepthMaterial, createJuniperusNeedleMaterial } from './legacy/tree/juniperus/juniperusMaterials';
+import { createKaizukaBarkMaterial, createKaizukaNeedleDepthMaterial, createKaizukaNeedleMaterial } from './legacy/tree/kaizuka/kaizukaMaterials';
+import { createKoelreuteriaBarkMaterial, createKoelreuteriaLeafDepthMaterial, createKoelreuteriaLeafMaterial } from './legacy/tree/koelreuteria/koelreuteriaMaterials';
+import { createLagerstroemiaBarkMaterial, createLagerstroemiaCanopyDepthMaterial, createLagerstroemiaCanopyMaterial } from './legacy/tree/lagerstroemia/lagerstroemiaMaterials';
+import { createLigustrumBarkMaterial, createLigustrumLeafDepthMaterial, createLigustrumLeafMaterial } from './legacy/tree/ligustrum/ligustrumMaterials';
+import { createMetasequoiaBarkMaterial, createMetasequoiaNeedleDepthMaterial, createMetasequoiaNeedleMaterial } from './legacy/tree/metasequoia/metasequoiaMaterials';
+import { createMicromalusBarkMaterial, createMicromalusCanopyDepthMaterial, createMicromalusCanopyMaterial } from './legacy/tree/micromalus/micromalusMaterials';
+import { createMumeBarkMaterial, createMumeCanopyDepthMaterial, createMumeCanopyMaterial } from './legacy/tree/mume/mumeMaterials';
+import { createOsmanthusBarkMaterial, createOsmanthusCanopyDepthMaterial, createOsmanthusCanopyMaterial } from './legacy/tree/osmanthus/osmanthusMaterials';
+import { createPersicaBarkMaterial, createPersicaCanopyDepthMaterial, createPersicaCanopyMaterial } from './legacy/tree/persica/persicaMaterials';
+import { createPlatanusBarkMaterial, createPlatanusLeafDepthMaterial, createPlatanusLeafMaterial } from './legacy/tree/platanus/platanusMaterials';
+import { createSalixBarkMaterial, createSalixLeafDepthMaterial, createSalixLeafMaterial } from './legacy/tree/salix/salixMaterials';
+import { createSophoraBarkMaterial, createSophoraLeafDepthMaterial, createSophoraLeafMaterial } from './legacy/tree/sophora/sophoraMaterials';
+import { createSpectabilisBarkMaterial, createSpectabilisCanopyDepthMaterial, createSpectabilisCanopyMaterial } from './legacy/tree/spectabilis/spectabilisMaterials';
+import { build as buildTreeStump } from './legacy/tree/stump/asset_tree_stump.asset';
+import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
+import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
+import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
 import { materialClock } from './materialClock';
 import { hashString } from './legacy/core/random';
+import { morphSeedOf } from './legacy/shapeFamily';
 
 export interface ArtifactMaterialDescriptor {
   id: string;
@@ -322,6 +349,176 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
         );
         return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
       }
+      // ── 乔木 26 资产（薄适配第二批）：三件套组序 [皮, 叶|针|冠卡] 对位
+      // （camphor 先例同构）；preset 透传旧工厂形参（旧区 build 直传 params.preset，
+      // 工厂读侧未知/缺省宽容回退 default——皮/深度不随卡，与旧区「冠变干不变」
+      // D44 #1 一致）；单卡 5 物种（bungeana/cedrus/juniperus/kaizuka/ligustrum）
+      // 旧工厂零 preset 形参，照旧不传。
+      case 'asset_tree_3a': {
+        return {
+          materials: [createTree3aBarkMaterial(level), createTree3aLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createTree3aLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_bischofia': {
+        return {
+          materials: [createBischofiaBarkMaterial(level), createBischofiaLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createBischofiaLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_bungeana': {
+        return {
+          materials: [createBungeanaBarkMaterial(level), createBungeanaNeedleMaterial(level)],
+          depthMaterial: createBungeanaNeedleDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_cedrus': {
+        return {
+          materials: [createCedrusBarkMaterial(level), createCedrusNeedleMaterial(level)],
+          depthMaterial: createCedrusNeedleDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_celtis': {
+        return {
+          materials: [createCeltisBarkMaterial(level), createCeltisLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createCeltisLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_cerasifera': {
+        return {
+          materials: [createCerasiferaBarkMaterial(level), createCerasiferaCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createCerasiferaCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_fraxinus': {
+        return {
+          materials: [createFraxinusBarkMaterial(level), createFraxinusLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createFraxinusLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_ginkgo': {
+        return {
+          materials: [createGinkgoBarkMaterial(level), createGinkgoLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createGinkgoLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_juniperus': {
+        return {
+          materials: [createJuniperusBarkMaterial(level), createJuniperusNeedleMaterial(level)],
+          depthMaterial: createJuniperusNeedleDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_kaizuka': {
+        return {
+          materials: [createKaizukaBarkMaterial(level), createKaizukaNeedleMaterial(level)],
+          depthMaterial: createKaizukaNeedleDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_koelreuteria': {
+        return {
+          materials: [createKoelreuteriaBarkMaterial(level), createKoelreuteriaLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createKoelreuteriaLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_lagerstroemia': {
+        return {
+          materials: [createLagerstroemiaBarkMaterial(level), createLagerstroemiaCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createLagerstroemiaCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_ligustrum': {
+        return {
+          materials: [createLigustrumBarkMaterial(level), createLigustrumLeafMaterial(level)],
+          depthMaterial: createLigustrumLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_metasequoia': {
+        return {
+          materials: [createMetasequoiaBarkMaterial(level), createMetasequoiaNeedleMaterial(level, descriptor.preset)],
+          depthMaterial: createMetasequoiaNeedleDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_micromalus': {
+        return {
+          materials: [createMicromalusBarkMaterial(level), createMicromalusCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createMicromalusCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_mume': {
+        return {
+          materials: [createMumeBarkMaterial(level), createMumeCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createMumeCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_osmanthus': {
+        return {
+          materials: [createOsmanthusBarkMaterial(level), createOsmanthusCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createOsmanthusCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_persica': {
+        return {
+          materials: [createPersicaBarkMaterial(level), createPersicaCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createPersicaCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_platanus': {
+        return {
+          materials: [createPlatanusBarkMaterial(level), createPlatanusLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createPlatanusLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_salix': {
+        return {
+          materials: [createSalixBarkMaterial(level), createSalixLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createSalixLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_sophora': {
+        return {
+          materials: [createSophoraBarkMaterial(level), createSophoraLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createSophoraLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_spectabilis': {
+        return {
+          materials: [createSpectabilisBarkMaterial(level), createSpectabilisCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createSpectabilisCanopyDepthMaterial(level),
+        };
+      }
+      // 树桩（自然单件，组序 = [皮, 断面, (萌条)]）：材质件数随槽位 2/3 变（萌条组
+      // 仅槽 5 存在），三件材质数值均与槽位无关（皮随卡/断面恒定/萌条恒定）。材质
+      // 侧以槽 5 的 morphSeed 调旧 build 恒取三件——几何组数少的槽位按 groups 索引
+      // 消费不越界（three.js 组渲染只按 materialIndex 取用）；无深度材质（旧区
+      // InstanceSource.depthMaterial 未声明——单件小物走标准深度）。
+      case 'asset_tree_stump': {
+        const stump = buildTreeStump({
+          seed: morphSeedOf('asset_tree_stump', 5),
+          level,
+          preset: descriptor.preset,
+        });
+        stump.geometry.dispose();
+        const materials = Array.isArray(stump.material) ? stump.material : [stump.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_tree_triadica': {
+        return {
+          materials: [createTriadicaBarkMaterial(level), createTriadicaLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createTriadicaLeafDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_yedoensis': {
+        return {
+          materials: [createYedoensisBarkMaterial(level), createYedoensisCanopyMaterial(level, descriptor.preset)],
+          depthMaterial: createYedoensisCanopyDepthMaterial(level),
+        };
+      }
+      case 'asset_tree_zelkova': {
+        return {
+          materials: [createZelkovaBarkMaterial(level), createZelkovaLeafMaterial(level, descriptor.preset)],
+          depthMaterial: createZelkovaLeafDepthMaterial(level),
+        };
+      }
     }
   })();
   // 资产 id 为开放字符串（承接后续 91 个资产）：未注册的植物 id 在此显式报错，
@@ -329,7 +526,7 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
   if (!bundle) throw new Error(`Unsupported plant asset id: ${descriptor.assetId}`);
 
   const materials: THREE.Material[] = bundle.materials;
-  const depthMaterial: THREE.Material = bundle.depthMaterial;
+  const depthMaterial: THREE.Material | undefined = bundle.depthMaterial;
   materialClock.register(...materials, depthMaterial);
   return {
     materials,
@@ -337,7 +534,7 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
     dispose: () => {
       materialClock.unregister(...materials, depthMaterial);
       for (const material of materials) material.dispose();
-      depthMaterial.dispose();
+      depthMaterial?.dispose();
     },
   };
 }
