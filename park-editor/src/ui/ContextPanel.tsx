@@ -1,0 +1,332 @@
+import { useState } from 'react';
+import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
+import type { RegionCategory, Vec2 } from '../domain/project';
+
+interface NumberFieldProps {
+  label: string;
+  ariaLabel: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  /** 提交前把越界值夹取到 [min, max]（默认拒绝越界输入）。 */
+  clamp?: boolean;
+  onCommit(value: number): void;
+}
+
+function NumberField({ label, ariaLabel, min, max, step, value, clamp, onCommit }: NumberFieldProps) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <label>
+      {label}
+      <input
+        type="number"
+        aria-label={ariaLabel}
+        min={min}
+        max={max}
+        step={step}
+        value={draft ?? String(value)}
+        onChange={(event) => {
+          const raw = event.target.value;
+          setDraft(raw);
+          const parsed = Number(raw);
+          if (!Number.isFinite(parsed)) return;
+          if (clamp) onCommit(Math.min(max, Math.max(min, parsed)));
+          else if (parsed >= min && parsed <= max) onCommit(parsed);
+        }}
+        onBlur={() => setDraft(null)}
+      />
+    </label>
+  );
+}
+
+/** 折线长度（米）：相邻设计点欧氏距离之和。 */
+function polylineLength(points: ReadonlyArray<Vec2>): number {
+  let total = 0;
+  for (let i = 1; i < points.length; i += 1) {
+    total += Math.hypot(points[i]!.x - points[i - 1]!.x, points[i]!.y - points[i - 1]!.y);
+  }
+  return total;
+}
+
+export function ContextPanel() {
+  const project = useEditorStore((state) => state.project);
+  const collapsed = useEditorStore((state) => state.ui.rightCollapsed);
+  const selection = useEditorStore((state) => state.selection);
+  const generation = useEditorStore((state) => state.generation);
+  const renameProject = useEditorStore((state) => state.renameProject);
+  const togglePanel = useEditorStore((state) => state.togglePanel);
+  const setSiteDimension = useEditorStore((state) => state.setSiteDimension);
+  const setSunAngle = useEditorStore((state) => state.setSunAngle);
+  const setGridSize = useEditorStore((state) => state.setGridSize);
+  const setRegionCategory = useEditorStore((state) => state.setRegionCategory);
+  const setRegionPreset = useEditorStore((state) => state.setRegionPreset);
+  const setRegionParam = useEditorStore((state) => state.setRegionParam);
+  const setPathParam = useEditorStore((state) => state.setPathParam);
+  const updateAssetTransform = useEditorStore((state) => state.updateAssetTransform);
+  const updateReferenceImage = useEditorStore((state) => state.updateReferenceImage);
+  const resetReferenceImage = useEditorStore((state) => state.resetReferenceImage);
+  const referenceImage = project.referenceImage;
+  const selectedRegion = selection?.kind === 'region'
+    ? project.regions.find((region) => region.id === selection.id) ?? null
+    : null;
+  const selectedPath = selection?.kind === 'path'
+    ? project.paths.find((path) => path.id === selection.id) ?? null
+    : null;
+  const selectedAsset = selection?.kind === 'asset'
+    ? project.assets.find((asset) => asset.id === selection.id) ?? null
+    : null;
+  const categoryOption = selectedRegion?.category
+    ? REGION_PRESET_CATALOG.find((entry) => entry.id === selectedRegion.category)
+    : undefined;
+  const generationState = selectedRegion
+    ? generation[`region:${selectedRegion.id}`]
+    : selectedPath
+      ? generation['path-network:main']
+      : undefined;
+  let generationLabel: string | null = null;
+  if (generationState?.status === 'pending') generationLabel = '生成中…';
+  if (generationState?.status === 'ready') generationLabel = `已生成 ${Math.round(generationState.elapsedMs ?? 0)} ms`;
+  if (generationState?.status === 'failed') {
+    generationLabel = `生成失败，已保留上一次结果：${generationState.message ?? ''}`;
+  }
+
+  return (
+    <aside data-testid="context-panel" className={collapsed ? 'context-panel collapsed' : 'context-panel'}>
+      <button
+        type="button"
+        className="context-collapse"
+        aria-label={collapsed ? '展开属性' : '收起属性'}
+        onClick={() => togglePanel('rightCollapsed')}
+      >
+        {collapsed ? '展开' : '收起'}
+      </button>
+      {!collapsed && (
+        <>
+          <div className="property-content">
+            <h2>园区属性</h2>
+            <p className="property-project-name">{project.name}</p>
+            <label>
+              项目名称
+              <input
+                aria-label="项目名称"
+                value={project.name}
+                onChange={(event) => renameProject(event.target.value)}
+              />
+            </label>
+            <dl>
+              <dt>单位</dt><dd>米</dd>
+              <dt>环境</dt><dd>晴天上午</dd>
+            </dl>
+          </div>
+          <div className="base-fields" role="group" aria-label="项目底座">
+            <NumberField
+              label="场地宽度" ariaLabel="场地宽度" min={10} max={500} step={1}
+              value={project.site.width}
+              onCommit={(value) => setSiteDimension('width', value)}
+            />
+            <NumberField
+              label="场地深度" ariaLabel="场地深度" min={10} max={500} step={1}
+              value={project.site.depth}
+              onCommit={(value) => setSiteDimension('depth', value)}
+            />
+            <NumberField
+              label="太阳方位角" ariaLabel="太阳方位角" min={0} max={360} step={1}
+              value={project.environment.sunAzimuth}
+              onCommit={(value) => setSunAngle('sunAzimuth', value)}
+            />
+            <NumberField
+              label="太阳高度角" ariaLabel="太阳高度角" min={5} max={85} step={1}
+              value={project.environment.sunElevation}
+              onCommit={(value) => setSunAngle('sunElevation', value)}
+            />
+            <NumberField
+              label="网格尺寸" ariaLabel="网格尺寸" min={1} max={50} step={0.5}
+              value={project.grid.size}
+              onCommit={setGridSize}
+            />
+          </div>
+          {selectedRegion && (
+            <div className="region-fields" data-testid="region-fields" role="group" aria-label="区域属性">
+              <h2>区域属性</h2>
+              <p className="property-region-name">{selectedRegion.name}</p>
+              {generationLabel && (
+                <p
+                  className={generationState?.status === 'failed'
+                    ? 'generation-status failed'
+                    : 'generation-status'}
+                  data-testid="region-generation-status"
+                >
+                  {generationLabel}
+                </p>
+              )}
+              <label>
+                类别
+                <select
+                  aria-label="区域类别"
+                  value={selectedRegion.category ?? ''}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setRegionCategory(selectedRegion.id, (value === '' ? null : value) as RegionCategory | null);
+                  }}
+                >
+                  <option value="">未分类</option>
+                  {REGION_PRESET_CATALOG.map((entry) => (
+                    <option key={entry.id} value={entry.id}>{entry.label}</option>
+                  ))}
+                </select>
+              </label>
+              {categoryOption && (
+                <label>
+                  预设
+                  <select
+                    aria-label="区域预设"
+                    value={selectedRegion.preset ?? ''}
+                    onChange={(event) => setRegionPreset(selectedRegion.id, event.target.value || null)}
+                  >
+                    {categoryOption.presets.map((preset) => (
+                      <option key={preset.id} value={preset.id}>{preset.label}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {selectedRegion.category === 'flowerbed' && (
+                <>
+                  <NumberField
+                    label="密度" ariaLabel="区域密度" min={0.1} max={3} step={0.1}
+                    value={selectedRegion.params.density}
+                    onCommit={(value) => setRegionParam(selectedRegion.id, 'density', value)}
+                  />
+                  <NumberField
+                    label="高度" ariaLabel="区域高度" min={0.05} max={0.6} step={0.01}
+                    value={selectedRegion.params.height}
+                    onCommit={(value) => setRegionParam(selectedRegion.id, 'height', value)}
+                  />
+                </>
+              )}
+            </div>
+          )}
+          {selectedPath && (
+            <div className="path-fields" data-testid="path-fields" role="group" aria-label="道路属性">
+              <h2>道路属性</h2>
+              {generationLabel && (
+                <p
+                  className={generationState?.status === 'failed'
+                    ? 'generation-status failed'
+                    : 'generation-status'}
+                  data-testid="path-generation-status"
+                >
+                  {generationLabel}
+                </p>
+              )}
+              <dl>
+                <dt>类别</dt><dd>道路</dd>
+                <dt>预设</dt><dd>透水砖</dd>
+                <dt>长度</dt><dd>{polylineLength(selectedPath.points).toFixed(2)} m</dd>
+              </dl>
+              <NumberField
+                label="宽度" ariaLabel="道路宽度" min={0.5} max={8} step={0.1}
+                value={selectedPath.params.width}
+                onCommit={(value) => setPathParam(selectedPath.id, 'width', value)}
+              />
+            </div>
+          )}
+          {selectedAsset && (
+            <div className="asset-fields" data-testid="asset-fields" role="group" aria-label="资产属性">
+              <h2>资产属性</h2>
+              <p className="property-asset-name">{selectedAsset.name}</p>
+              <dl>
+                <dt>支撑高度</dt>
+                <dd data-testid="asset-support-y">{selectedAsset.position[1].toFixed(2)} m</dd>
+              </dl>
+              <NumberField
+                label="位置 X" ariaLabel="资产位置 X" min={-500} max={500} step={0.1}
+                value={selectedAsset.position[0]}
+                onCommit={(value) => updateAssetTransform(selectedAsset.id, {
+                  position: [value, selectedAsset.position[1], selectedAsset.position[2]],
+                }, { label: '移动资产', coalesceKey: `asset:${selectedAsset.id}:position` })}
+              />
+              <NumberField
+                label="位置 Z" ariaLabel="资产位置 Z" min={-500} max={500} step={0.1}
+                value={selectedAsset.position[2]}
+                onCommit={(value) => updateAssetTransform(selectedAsset.id, {
+                  position: [selectedAsset.position[0], selectedAsset.position[1], value],
+                }, { label: '移动资产', coalesceKey: `asset:${selectedAsset.id}:position` })}
+              />
+              <NumberField
+                label="旋转（°）" ariaLabel="资产旋转" min={-360} max={360} step={1}
+                value={Math.round((selectedAsset.rotationY * 180) / Math.PI)}
+                onCommit={(value) => updateAssetTransform(selectedAsset.id, {
+                  rotationY: (value * Math.PI) / 180,
+                }, { label: '旋转资产', coalesceKey: `asset:${selectedAsset.id}:rotationY` })}
+              />
+              <NumberField
+                label="缩放" ariaLabel="资产缩放" min={0.1} max={10} step={0.1} clamp
+                value={selectedAsset.scale}
+                onCommit={(value) => updateAssetTransform(selectedAsset.id, {
+                  scale: value,
+                }, { label: '缩放资产', coalesceKey: `asset:${selectedAsset.id}:scale` })}
+              />
+            </div>
+          )}
+          {referenceImage && (
+            <div className="reference-fields" data-testid="reference-fields" role="group" aria-label="参考底图属性">
+              <h2>参考底图</h2>
+              <p className="property-reference-name">{referenceImage.name}</p>
+              <dl>
+                <dt>宽高比</dt><dd>{referenceImage.aspectRatio.toFixed(3)}</dd>
+              </dl>
+              <NumberField
+                label="位置 X" ariaLabel="底图位置 X" min={-500} max={500} step={0.1}
+                value={referenceImage.position[0]}
+                onCommit={(value) => updateReferenceImage({
+                  position: [value, referenceImage.position[1]],
+                }, { label: '移动底图', coalesceKey: 'reference:position' })}
+              />
+              <NumberField
+                label="位置 Z" ariaLabel="底图位置 Z" min={-500} max={500} step={0.1}
+                value={referenceImage.position[1]}
+                onCommit={(value) => updateReferenceImage({
+                  position: [referenceImage.position[0], value],
+                }, { label: '移动底图', coalesceKey: 'reference:position' })}
+              />
+              <NumberField
+                label="旋转（°）" ariaLabel="底图旋转" min={-360} max={360} step={1}
+                value={Math.round((referenceImage.rotation * 180) / Math.PI)}
+                onCommit={(value) => updateReferenceImage({
+                  rotation: (value * Math.PI) / 180,
+                }, { label: '旋转底图', coalesceKey: 'reference:rotation' })}
+              />
+              <NumberField
+                label="缩放" ariaLabel="底图缩放" min={0.1} max={10} step={0.1} clamp
+                value={referenceImage.scale}
+                onCommit={(value) => updateReferenceImage({
+                  scale: value,
+                }, { label: '缩放底图', coalesceKey: 'reference:scale' })}
+              />
+              <NumberField
+                label="透明度" ariaLabel="底图透明度" min={0} max={1} step={0.05}
+                value={referenceImage.opacity}
+                onCommit={(value) => updateReferenceImage({
+                  opacity: value,
+                }, { label: '调整底图透明度', coalesceKey: 'reference:opacity' })}
+              />
+              <label>
+                <input
+                  type="checkbox"
+                  aria-label="锁定底图"
+                  checked={referenceImage.locked}
+                  onChange={(event) => updateReferenceImage({
+                    locked: event.target.checked,
+                  }, { label: event.target.checked ? '锁定底图' : '解锁底图' })}
+                />
+                锁定底图
+              </label>
+              <button type="button" onClick={() => resetReferenceImage()}>复位底图</button>
+            </div>
+          )}
+        </>
+      )}
+    </aside>
+  );
+}

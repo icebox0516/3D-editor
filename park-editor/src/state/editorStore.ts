@@ -1,0 +1,439 @@
+import { create } from 'zustand';
+import { applyCommand, coalesceCommands, type FieldPatch, type SemanticCommand } from '../domain/commands';
+import type { OwnerRef } from '../domain/generation';
+import {
+  createDefaultProject, REFERENCE_DEFAULT_OPACITY, type AssetInstance, type CameraPose, type ParkPath,
+  type ParkProject, type ReferenceImage, type Region, type RegionCategory, type Vec2, type Vec3Tuple,
+} from '../domain/project';
+import { ASSET_CATALOG, morphSeedOf } from '../assets/catalog';
+import type { ProceduralAssetId } from '../assets/types';
+import type { RecoveryRecord } from '../persistence/recoveryDb';
+
+export type ToolId =
+  | 'select' | 'pan' | 'draw-region' | 'draw-path'
+  | 'place-asset' | 'move' | 'rotate' | 'scale';
+
+/** 资产变换补丁：只提交变化字段，before 由当前设计源捕获（Task 7）。 */
+export interface AssetTransformPatch {
+  position?: Vec3Tuple;
+  rotationY?: number;
+  scale?: number;
+}
+
+/** 底图变换补丁（Task 8）：position 为 [x, z] 世界坐标，只提交变化字段。 */
+export interface ReferenceImagePatch {
+  position?: [number, number];
+  rotation?: number;
+  scale?: number;
+  opacity?: number;
+  visible?: boolean;
+  locked?: boolean;
+}
+
+/** 数值输入/手势的等比缩放范围（计划 Task 7：clamp 0.1–10）。 */
+export const ASSET_SCALE_MIN = 0.1;
+export const ASSET_SCALE_MAX = 10;
+export interface Selection { kind: 'region' | 'path' | 'asset'; id: string }
+export interface DraftOutline { points: Vec2[]; errors: string[] }
+/** 生成瞬态（非项目数据、不进撤销栈）：owner key → 最新生成状态。 */
+export interface GenerationState {
+  status: 'pending' | 'ready' | 'failed';
+  message?: string;
+  elapsedMs?: number;
+}
+interface UiState { rightCollapsed: boolean; sceneOpen: boolean; assetsOpen: boolean; pure3d: boolean }
+/** 文件操作结果（Task 9）：保存/打开的成功或失败消息，状态栏可见。 */
+export interface FileStatus { kind: 'info' | 'error'; text: string }
+/** 启动发现的恢复点（Task 10）：非空时渲染恢复对话框，用户必须选择恢复或忽略。 */
+export type RecoveryPrompt = RecoveryRecord;
+interface EditorState {
+  project: ParkProject; revision: number; selection: Selection | null; tool: ToolId;
+  placingAssetId: ProceduralAssetId | null;
+  cursor: Vec2 | null; draft: DraftOutline | null;
+  generation: Record<string, GenerationState>;
+  fileStatus: FileStatus | null; saveBusy: boolean;
+  recoveryPrompt: RecoveryPrompt | null;
+  ui: UiState; undoStack: SemanticCommand[]; redoStack: SemanticCommand[];
+  reset(project: ParkProject): void; execute(command: SemanticCommand): void;
+  renameProject(name: string): void; toggleGrid(): void; undo(): void; redo(): void;
+  setSiteDimension(dimension: 'width' | 'depth', value: number): void;
+  setSunAngle(angle: 'sunAzimuth' | 'sunElevation', value: number): void;
+  setGridSize(size: number): void;
+  toggleLayer(layerId: string): void;
+  recordCameraGesture(before: CameraPose, after: CameraPose): void;
+  setTool(tool: ToolId): void; togglePanel(key: keyof UiState): void;
+  beginPlaceAsset(assetId: ProceduralAssetId): void;
+  placeAsset(assetId: ProceduralAssetId, position: Vec3Tuple, rotationY?: number): void;
+  updateAssetTransform(assetId: string, transform: AssetTransformPatch, options?: {
+    label?: string; coalesceKey?: string;
+  }): void;
+  deleteSelection(): void;
+  setSelection(selection: Selection | null): void;
+  setCursor(position: Vec2 | null): void;
+  setDraft(draft: DraftOutline | null): void;
+  setRegionCategory(regionId: string, category: RegionCategory | null): void;
+  setRegionPreset(regionId: string, preset: string | null): void;
+  setRegionParam(regionId: string, key: 'density' | 'height', value: number): void;
+  setPathParam(pathId: string, key: 'width', value: number): void;
+  /** 导入参考底图：一条命令同时写 referenceImage 与参考图层 visible（Task 8）。 */
+  importReferenceImage(reference: ReferenceImage): void;
+  /** 底图变换经 update-reference-image 补丁命令，手势/输入可按 coalesceKey 合并。 */
+  updateReferenceImage(patch: ReferenceImagePatch, options?: {
+    label?: string; coalesceKey?: string;
+  }): void;
+  /** 复位底图：同一条命令写回初值，保留 dataUrl/name/aspectRatio/visible/locked。 */
+  resetReferenceImage(): void;
+  setGenerationState(owner: OwnerRef, state: GenerationState): void;
+  clearGenerationState(owner: OwnerRef): void;
+  setRecoveryPrompt(prompt: RecoveryPrompt | null): void;
+}
+
+const generationKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
+
+export interface RegionPresetOption { id: string; label: string }
+export interface RegionCategoryOption {
+  id: RegionCategory; label: string; defaultPreset: string; presets: RegionPresetOption[];
+}
+
+/** 类别＋预设目录：类别定义构造底线，预设是该类别下的完整配方（产品规格 §4.4）。 */
+export const REGION_PRESET_CATALOG: RegionCategoryOption[] = [
+  {
+    id: 'grass', label: '草地', defaultPreset: 'maintained-lawn',
+    presets: [{ id: 'maintained-lawn', label: '养护草坪' }, { id: 'natural-meadow', label: '自然草地' }],
+  },
+  {
+    id: 'flowerbed', label: '花坛', defaultPreset: 'natural-mixed',
+    presets: [{ id: 'natural-mixed', label: '自然混植' }, { id: 'formal-bed', label: '规则花坛' }],
+  },
+  {
+    id: 'water', label: '水面', defaultPreset: 'natural-shoreline',
+    presets: [{ id: 'natural-shoreline', label: '自然驳岸' }, { id: 'hard-shoreline', label: '硬质驳岸' }],
+  },
+  {
+    id: 'plaza', label: '广场', defaultPreset: 'concrete',
+    presets: [
+      { id: 'concrete', label: '混凝土' }, { id: 'permeable-brick', label: '透水砖' },
+      { id: 'stone', label: '石材' }, { id: 'asphalt', label: '沥青' },
+    ],
+  },
+  {
+    id: 'parking', label: '停车场', defaultPreset: 'asphalt-marked',
+    presets: [{ id: 'asphalt-marked', label: '沥青划线' }, { id: 'paving-only', label: '仅铺装' }],
+  },
+];
+
+function findRegion(project: ParkProject, regionId: string): { index: number; region: Region } | null {
+  const index = project.regions.findIndex((region) => region.id === regionId);
+  if (index < 0) return null;
+  return { index, region: project.regions[index]! };
+}
+
+function findPath(project: ParkProject, pathId: string): { index: number; path: ParkPath } | null {
+  const index = project.paths.findIndex((path) => path.id === pathId);
+  if (index < 0) return null;
+  return { index, path: project.paths[index]! };
+}
+
+function findAsset(project: ParkProject, assetId: string): { index: number; asset: AssetInstance } | null {
+  const index = project.assets.findIndex((asset) => asset.id === assetId);
+  if (index < 0) return null;
+  return { index, asset: project.assets[index]! };
+}
+
+export const useEditorStore = create<EditorState>()((set) => ({
+  project: createDefaultProject(), revision: 0, selection: null, tool: 'select',
+  placingAssetId: null,
+  cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
+  ui: { rightCollapsed: false, sceneOpen: false, assetsOpen: false, pure3d: false },
+  undoStack: [], redoStack: [],
+  reset: (project) => set((state) => ({
+    project, revision: 0, selection: null, tool: 'select', placingAssetId: null,
+    cursor: null, draft: null,
+    generation: {},
+    undoStack: [], redoStack: [],
+    ui: { ...state.ui, sceneOpen: false, assetsOpen: false },
+  })),
+  execute: (command) => set((state) => {
+    const previous = state.undoStack.at(-1);
+    const merged = previous && coalesceCommands(previous, command);
+    return {
+      project: applyCommand(state.project, command, 'redo'), revision: state.revision + 1,
+      undoStack: merged ? [...state.undoStack.slice(0, -1), merged] : [...state.undoStack, command], redoStack: [],
+    };
+  }),
+  renameProject: (name) => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '修改项目名称', scope: { kind: 'project' }, coalesceKey: 'project:name',
+    patches: [{ path: ['name'], before: useEditorStore.getState().project.name, after: name }],
+  }),
+  toggleGrid: () => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '切换网格', scope: { kind: 'project' },
+    patches: [{ path: ['grid', 'visible'], before: useEditorStore.getState().project.grid.visible,
+      after: !useEditorStore.getState().project.grid.visible }],
+  }),
+  setSiteDimension: (dimension, value) => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '调整场地尺寸', scope: { kind: 'project' },
+    coalesceKey: `project:site.${dimension}`,
+    patches: [{ path: ['site', dimension], before: useEditorStore.getState().project.site[dimension], after: value }],
+  }),
+  setSunAngle: (angle, value) => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '调整太阳角度', scope: { kind: 'project' },
+    coalesceKey: `project:environment.${angle}`,
+    patches: [{ path: ['environment', angle], before: useEditorStore.getState().project.environment[angle], after: value }],
+  }),
+  setGridSize: (size) => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '调整网格尺寸', scope: { kind: 'project' }, coalesceKey: 'project:grid.size',
+    patches: [{ path: ['grid', 'size'], before: useEditorStore.getState().project.grid.size, after: size }],
+  }),
+  toggleLayer: (layerId) => {
+    const project = useEditorStore.getState().project;
+    const index = project.layers.findIndex((layer) => layer.id === layerId);
+    if (index < 0) return;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '切换图层', scope: { kind: 'project' },
+      patches: [{ path: ['layers', index, 'visible'], before: project.layers[index]!.visible,
+        after: !project.layers[index]!.visible }],
+    });
+  },
+  recordCameraGesture: (before, after) => useEditorStore.getState().execute({
+    id: crypto.randomUUID(), label: '设置相机', scope: { kind: 'project' },
+    patches: [{ path: ['camera'], before, after }],
+  }),
+  undo: () => set((state) => {
+    const command = state.undoStack.at(-1); if (!command) return state;
+    return { project: applyCommand(state.project, command, 'undo'), revision: state.revision + 1,
+      undoStack: state.undoStack.slice(0, -1), redoStack: [...state.redoStack, command] };
+  }),
+  redo: () => set((state) => {
+    const command = state.redoStack.at(-1); if (!command) return state;
+    return { project: applyCommand(state.project, command, 'redo'), revision: state.revision + 1,
+      undoStack: [...state.undoStack, command], redoStack: state.redoStack.slice(0, -1) };
+  }),
+  setTool: (tool) => set((state) => ({
+    tool,
+    // 离开放置工具即清空放置目标（重新选择资产时再进入）。
+    placingAssetId: tool === 'place-asset' ? state.placingAssetId : null,
+  })),
+  togglePanel: (key) => set((state) => ({ ui: { ...state.ui, [key]: !state.ui[key] } })),
+  /** 从资产抽屉选择资产进入放置模式（抽屉保持展开）。 */
+  beginPlaceAsset: (assetId) => set({ placingAssetId: assetId, tool: 'place-asset' }),
+  /** 单击放置：seed 取同种既有资产数量 % 8（删除后允许复用形态槽）。 */
+  placeAsset: (assetId, position, rotationY = 0) => {
+    const { project, execute } = useEditorStore.getState();
+    const entry = ASSET_CATALOG.find((candidate) => candidate.id === assetId);
+    if (!entry) return;
+    const slot = project.assets.filter((asset) => asset.assetId === assetId).length % 8;
+    const asset: AssetInstance = {
+      id: crypto.randomUUID(), kind: 'asset', assetId,
+      name: entry.label, layerId: 'layer-assets', preset: entry.presets[0] ?? 'default',
+      seed: morphSeedOf(assetId, slot),
+      position: [position[0], position[1], position[2]], rotationY, scale: 1,
+    };
+    execute({
+      id: crypto.randomUUID(), label: `放置${entry.label}`, scope: { kind: 'asset', id: asset.id },
+      patches: [{ path: ['assets', project.assets.length], before: undefined, after: asset }],
+    });
+    useEditorStore.setState({ selection: { kind: 'asset', id: asset.id } });
+  },
+  /** 资产变换：before 取当前设计源，scale clamp 到 0.1–10；手势结束写单条命令。 */
+  updateAssetTransform: (assetId, transform, options) => {
+    const { project, execute } = useEditorStore.getState();
+    const found = findAsset(project, assetId);
+    if (!found) return;
+    const { index, asset } = found;
+    const patches: FieldPatch[] = [];
+    if (transform.position
+      && (transform.position[0] !== asset.position[0]
+        || transform.position[1] !== asset.position[1]
+        || transform.position[2] !== asset.position[2])) {
+      patches.push({
+        path: ['assets', index, 'position'] as const,
+        before: asset.position, after: transform.position,
+      });
+    }
+    if (transform.rotationY !== undefined && transform.rotationY !== asset.rotationY) {
+      patches.push({
+        path: ['assets', index, 'rotationY'] as const,
+        before: asset.rotationY, after: transform.rotationY,
+      });
+    }
+    if (transform.scale !== undefined) {
+      const clamped = Math.min(ASSET_SCALE_MAX, Math.max(ASSET_SCALE_MIN, transform.scale));
+      if (clamped !== asset.scale) {
+        patches.push({
+          path: ['assets', index, 'scale'] as const,
+          before: asset.scale, after: clamped,
+        });
+      }
+    }
+    if (patches.length === 0) return;
+    execute({
+      id: crypto.randomUUID(),
+      label: options?.label ?? '调整资产变换',
+      scope: { kind: 'asset', id: assetId },
+      coalesceKey: options?.coalesceKey,
+      patches,
+    });
+  },
+  /** 删除当前选中对象：before 对象、after undefined 的单补丁命令并清空选择。 */
+  deleteSelection: () => {
+    const { project, selection, execute } = useEditorStore.getState();
+    if (!selection) return;
+    if (selection.kind === 'region') {
+      const found = findRegion(project, selection.id);
+      if (!found) return;
+      execute({
+        id: crypto.randomUUID(), label: '删除区域', scope: { kind: 'region', id: selection.id },
+        patches: [{ path: ['regions', found.index], before: found.region, after: undefined }],
+      });
+    } else if (selection.kind === 'path') {
+      const found = findPath(project, selection.id);
+      if (!found) return;
+      execute({
+        id: crypto.randomUUID(), label: '删除道路', scope: { kind: 'path', id: selection.id },
+        patches: [{ path: ['paths', found.index], before: found.path, after: undefined }],
+      });
+    } else {
+      const found = findAsset(project, selection.id);
+      if (!found) return;
+      execute({
+        id: crypto.randomUUID(), label: '删除资产', scope: { kind: 'asset', id: selection.id },
+        patches: [{ path: ['assets', found.index], before: found.asset, after: undefined }],
+      });
+    }
+    useEditorStore.setState({ selection: null });
+  },
+  setSelection: (selection) => set({ selection }),
+  setCursor: (position) => set({ cursor: position }),
+  setDraft: (draft) => set({ draft }),
+  setRegionCategory: (regionId, category) => {
+    const { project } = useEditorStore.getState();
+    const found = findRegion(project, regionId);
+    if (!found) return;
+    const option = category ? REGION_PRESET_CATALOG.find((entry) => entry.id === category) : undefined;
+    const preset = option ? option.defaultPreset : null;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '设置区域类别', scope: { kind: 'region', id: regionId },
+      patches: [
+        { path: ['regions', found.index, 'category'], before: found.region.category, after: category },
+        { path: ['regions', found.index, 'preset'], before: found.region.preset, after: preset },
+      ],
+    });
+  },
+  setRegionPreset: (regionId, preset) => {
+    const { project } = useEditorStore.getState();
+    const found = findRegion(project, regionId);
+    if (!found || preset === found.region.preset) return;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '设置区域预设', scope: { kind: 'region', id: regionId },
+      patches: [{ path: ['regions', found.index, 'preset'], before: found.region.preset, after: preset }],
+    });
+  },
+  setRegionParam: (regionId, key, value) => {
+    const { project } = useEditorStore.getState();
+    const found = findRegion(project, regionId);
+    if (!found) return;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '调整区域参数', scope: { kind: 'region', id: regionId },
+      coalesceKey: `region:${regionId}:params.${key}`,
+      patches: [{ path: ['regions', found.index, 'params', key], before: found.region.params[key], after: value }],
+    });
+  },
+  setPathParam: (pathId, key, value) => {
+    const { project } = useEditorStore.getState();
+    const found = findPath(project, pathId);
+    if (!found || found.path.params[key] === value) return;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '调整道路宽度', scope: { kind: 'path', id: pathId },
+      coalesceKey: `path:${pathId}:params.${key}`,
+      patches: [{ path: ['paths', found.index, 'params', key], before: found.path.params[key], after: value }],
+    });
+  },
+  importReferenceImage: (reference) => {
+    const { project, execute } = useEditorStore.getState();
+    const layerIndex = project.layers.findIndex((layer) => layer.id === 'layer-reference');
+    // 同一条 import-reference-image 命令写 referenceImage 并点亮默认隐藏的参考图层，
+    // 一次撤销即可恢复导入前状态（含图层可见性）。
+    const patches: FieldPatch[] = [
+      { path: ['referenceImage'], before: project.referenceImage, after: reference },
+    ];
+    if (layerIndex >= 0 && !project.layers[layerIndex]!.visible) {
+      patches.push({
+        path: ['layers', layerIndex, 'visible'], before: false, after: true,
+      });
+    }
+    execute({
+      id: crypto.randomUUID(), label: '导入参考底图', scope: { kind: 'project' }, patches,
+    });
+  },
+  updateReferenceImage: (patch, options) => {
+    const { project, execute } = useEditorStore.getState();
+    const reference = project.referenceImage;
+    if (!reference) return;
+    const patches: FieldPatch[] = [];
+    if (patch.position
+      && (patch.position[0] !== reference.position[0] || patch.position[1] !== reference.position[1])) {
+      patches.push({
+        path: ['referenceImage', 'position'], before: reference.position, after: patch.position,
+      });
+    }
+    if (patch.rotation !== undefined && patch.rotation !== reference.rotation) {
+      patches.push({
+        path: ['referenceImage', 'rotation'], before: reference.rotation, after: patch.rotation,
+      });
+    }
+    if (patch.scale !== undefined && patch.scale !== reference.scale) {
+      patches.push({ path: ['referenceImage', 'scale'], before: reference.scale, after: patch.scale });
+    }
+    if (patch.opacity !== undefined && patch.opacity !== reference.opacity) {
+      patches.push({
+        path: ['referenceImage', 'opacity'], before: reference.opacity, after: patch.opacity,
+      });
+    }
+    if (patch.visible !== undefined && patch.visible !== reference.visible) {
+      patches.push({ path: ['referenceImage', 'visible'], before: reference.visible, after: patch.visible });
+    }
+    if (patch.locked !== undefined && patch.locked !== reference.locked) {
+      patches.push({ path: ['referenceImage', 'locked'], before: reference.locked, after: patch.locked });
+    }
+    if (patches.length === 0) return;
+    execute({
+      id: crypto.randomUUID(),
+      label: options?.label ?? '调整参考底图',
+      scope: { kind: 'project' },
+      coalesceKey: options?.coalesceKey,
+      patches,
+    });
+  },
+  resetReferenceImage: () => {
+    const { project, execute } = useEditorStore.getState();
+    const reference = project.referenceImage;
+    if (!reference) return;
+    const patches: FieldPatch[] = [];
+    if (reference.position[0] !== 0 || reference.position[1] !== 0) {
+      patches.push({ path: ['referenceImage', 'position'], before: reference.position, after: [0, 0] });
+    }
+    if (reference.rotation !== 0) {
+      patches.push({ path: ['referenceImage', 'rotation'], before: reference.rotation, after: 0 });
+    }
+    if (reference.scale !== 1) {
+      patches.push({ path: ['referenceImage', 'scale'], before: reference.scale, after: 1 });
+    }
+    if (reference.opacity !== REFERENCE_DEFAULT_OPACITY) {
+      patches.push({
+        path: ['referenceImage', 'opacity'], before: reference.opacity, after: REFERENCE_DEFAULT_OPACITY,
+      });
+    }
+    if (patches.length === 0) return;
+    execute({ id: crypto.randomUUID(), label: '复位底图', scope: { kind: 'project' }, patches });
+  },
+  setGenerationState: (owner, state) => set((current) => ({
+    generation: { ...current.generation, [generationKey(owner)]: state },
+  })),
+  clearGenerationState: (owner) => set((current) => {
+    if (!(generationKey(owner) in current.generation)) return current;
+    const generation = { ...current.generation };
+    delete generation[generationKey(owner)];
+    return { generation };
+  }),
+  setRecoveryPrompt: (prompt) => set({ recoveryPrompt: prompt }),
+}));

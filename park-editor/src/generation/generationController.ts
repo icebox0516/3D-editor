@@ -1,0 +1,348 @@
+import * as THREE from 'three';
+import type {
+  GenerateFailure,
+  GenerateRequest,
+  GenerateSuccess,
+  OwnerRef,
+} from '../domain/generation';
+import type { AssetInstance, ParkPath, ParkProject, Region } from '../domain/project';
+import type { ArtifactCache } from './artifactCache';
+import type { TaskLedger } from './taskLedger';
+import type { SceneReconciler } from '../runtime/sceneReconciler';
+import type { GenerationState } from '../state/editorStore';
+
+/** 资产设计源 → 实例矩阵的唯一投影公式（画面与导出共用）。 */
+export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
+  return new THREE.Matrix4().compose(
+    new THREE.Vector3(asset.position[0], asset.position[1], asset.position[2]),
+    new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), asset.rotationY),
+    new THREE.Vector3(asset.scale, asset.scale, asset.scale),
+  );
+}
+
+/**
+ * 设计源修订到局部生成结果的编排（计划 Task 5 Step 4；Task 6 扩展 path-network）。
+ *
+ * 每个生成 owner 维护单调 sourceRevision 与「当前画面对应的源快照」：
+ * - 区域（region）只有类别与预设齐全（当前仅 flowerbed）才发 Worker；
+ * - 道路共享单一 owner `{kind:'path-network',id:'main'}`：所有 road 类别路径
+ *   组成一个网络整体重算，任一节点/宽度变化只重算该网络，不触碰区域或资产；
+ * - 独立资产每个实例一个 owner `{kind:'asset',id}`：形态键（assetId/preset/seed）
+ *   变化才重发 Worker；位置/旋转/缩放由设计源在主线程投影为场景矩阵与缓存
+ *   实例矩阵（`syncAssetTransforms`），不调用 Worker（Task 7）；
+ * - 类别/预设清空、对象删除或道路集合为空时，作废在途任务并移除该 owner 的
+ *   缓存与 Group；
+ * - 源在任务在途期间又变化（含撤销）时，先以哨兵任务作废旧任务，再按需重发；
+ * - 结果返回时核对 owner、taskId、sourceRevision（`ledger.isLatest`），
+ *   过期结果直接忽略且不改错误状态；失败保留旧 Group 与缓存；
+ * - 失败后源又回到已显示源（典型为撤销）时，failed 状态恢复为画面对应
+ *   的 ready——错误提示不残留。
+ */
+
+export type GenerationTransport =
+  (request: GenerateRequest) => Promise<GenerateSuccess | GenerateFailure>;
+
+export interface GenerationLogEntry {
+  taskId: string;
+  owner: OwnerRef;
+  sourceRevision: number;
+  status: 'ready' | 'failed' | 'ignored';
+  elapsedMs: number;
+  feedbackMs: number;
+  message?: string;
+}
+
+export interface GenerationControllerOptions {
+  ledger: TaskLedger;
+  cache: ArtifactCache;
+  reconciler: SceneReconciler;
+  transport: GenerationTransport;
+  setState(owner: OwnerRef, state: GenerationState): void;
+  clearState(owner: OwnerRef): void;
+  onMeasured?(entry: GenerationLogEntry): void;
+}
+
+interface InflightTask {
+  taskId: string;
+  sourceRevision: number;
+  json: string;
+  sentAt: number;
+}
+
+interface Track {
+  sourceRevision: number;
+  inflight: InflightTask | null;
+  /** 当前场景 Group 对应的生成输入快照；null 表示该 owner 尚未有已应用结果。 */
+  displayedJson: string | null;
+  /** store 当前是否停留在 failed：源撤销回 displayedJson 时据此恢复 ready。 */
+  failed: boolean;
+}
+
+type RequestBuilder = (taskId: string, sourceRevision: number) => GenerateRequest;
+
+const ROAD_NETWORK_OWNER: OwnerRef = { kind: 'path-network', id: 'main' };
+const ownerKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
+
+export class GenerationController {
+  private readonly tracks = new Map<string, Track>();
+  private readonly log: GenerationLogEntry[] = [];
+  private readonly options: GenerationControllerOptions;
+  private latestProject: ParkProject | null = null;
+  private disposed = false;
+
+  constructor(options: GenerationControllerOptions) {
+    this.options = options;
+  }
+
+  /** 项目每次修订后调用：按 owner diff 出需要作废/重算的生成单元。 */
+  reconcileProject(project: ParkProject): void {
+    if (this.disposed) return;
+    this.latestProject = project;
+    const seen = new Set<string>();
+    for (const region of project.regions) {
+      seen.add(region.id);
+      this.reconcileRegion(region);
+    }
+    this.reconcilePathNetwork(project.paths);
+    for (const asset of project.assets) {
+      seen.add(asset.id);
+      this.reconcileAsset(asset);
+    }
+    // 已删除的区域/资产：作废在途任务并回收缓存/Group（path-network 常驻，不走删除清理）。
+    for (const [key, track] of this.tracks) {
+      if (!key.startsWith('region:') && !key.startsWith('asset:')) continue;
+      const prefix = key.startsWith('region:') ? 'region:' : 'asset:';
+      const objectId = key.slice(prefix.length);
+      if (seen.has(objectId)) continue;
+      const owner: OwnerRef = { kind: prefix === 'region:' ? 'region' : 'asset', id: objectId };
+      this.voidInflight(owner, track);
+      if (track.displayedJson !== null) {
+        this.options.cache.remove(owner);
+        this.options.reconciler.remove(owner);
+        track.displayedJson = null;
+      }
+      this.options.clearState(owner);
+      this.tracks.delete(key);
+    }
+    this.syncAssetTransforms();
+  }
+
+  /**
+   * 打开项目后的全量重建（Task 9）：作废全部在途任务、清空 ArtifactCache 与
+   * 已渲染内容，再按当前生成器重算——打开的旧项目必须用最新算法重新生成，
+   * 不复用画面/缓存中对应旧源的结果（即使源 JSON 恰好相同）。
+   */
+  rebuildAll(project: ParkProject): void {
+    if (this.disposed) return;
+    for (const [key, track] of this.tracks) {
+      const owner = ownerFromKey(key);
+      this.voidInflight(owner, track);
+      this.options.cache.remove(owner);
+      this.options.reconciler.remove(owner);
+      this.options.clearState(owner);
+    }
+    this.tracks.clear();
+    this.options.cache.clear();
+    this.reconcileProject(project);
+  }
+
+  /** Worker 结果唯一入口：核对 ledger 后才接受；过期结果忽略且不改错误状态。 */
+  applyGeneratedResult(message: GenerateSuccess | GenerateFailure): void {
+    if (this.disposed) return;
+    const owner = message.owner;
+    const track = this.tracks.get(ownerKey(owner));
+    const inflight = track?.inflight ?? null;
+    const sentAt = inflight?.sentAt ?? performance.now();
+    if (!this.options.ledger.isLatest(message)) {
+      this.record({
+        taskId: message.taskId, owner, sourceRevision: message.sourceRevision,
+        status: 'ignored', elapsedMs: elapsedOf(message), feedbackMs: performance.now() - sentAt,
+      });
+      return;
+    }
+    if (message.type === 'error') {
+      if (track && inflight?.taskId === message.taskId) track.inflight = null;
+      if (track) track.failed = true;
+      this.options.setState(owner, { status: 'failed', message: message.message });
+      this.record({
+        taskId: message.taskId, owner, sourceRevision: message.sourceRevision,
+        status: 'failed', elapsedMs: 0, feedbackMs: performance.now() - sentAt,
+        message: message.message,
+      });
+      return;
+    }
+    this.options.cache.accept(message);
+    this.options.reconciler.apply(owner, message.artifacts);
+    if (track) {
+      if (inflight?.taskId === message.taskId) track.inflight = null;
+      if (inflight) track.displayedJson = inflight.json;
+      track.failed = false;
+    }
+    if (owner.kind === 'asset') this.syncAssetTransforms();
+    this.options.setState(owner, { status: 'ready', elapsedMs: message.elapsedMs });
+    this.record({
+      taskId: message.taskId, owner, sourceRevision: message.sourceRevision,
+      status: 'ready', elapsedMs: message.elapsedMs, feedbackMs: performance.now() - sentAt,
+    });
+  }
+
+  /** 诊断用：已完成/被忽略任务的实测记录拷贝。 */
+  generationLog(): GenerationLogEntry[] {
+    return this.log.map((entry) => ({ ...entry }));
+  }
+
+  dispose(): void {
+    this.disposed = true;
+  }
+
+  private reconcileRegion(region: Region): void {
+    const owner: OwnerRef = { kind: 'region', id: region.id };
+    const supported = region.category === 'flowerbed' && region.preset !== null;
+    this.syncTrack(owner, supported, JSON.stringify(region), (taskId, sourceRevision) => ({
+      taskId, owner, sourceRevision, operation: 'flowerbed', region,
+    }));
+  }
+
+  /** 所有道路共享单一路网 owner：任一节点/宽度变化只重算道路网络整体。 */
+  private reconcilePathNetwork(paths: ReadonlyArray<ParkPath>): void {
+    const roadPaths = paths.filter((path) => path.category === 'road' && path.points.length >= 2);
+    this.syncTrack(
+      ROAD_NETWORK_OWNER,
+      roadPaths.length > 0,
+      JSON.stringify(roadPaths),
+      (taskId, sourceRevision) => ({
+        taskId, owner: ROAD_NETWORK_OWNER, sourceRevision, operation: 'road-network', paths: roadPaths,
+      }),
+    );
+  }
+
+  /**
+   * 独立资产 owner：形态键（assetId/preset/seed）变化才重发 Worker；
+   * 位置/旋转/缩放不进 Worker——由 {@link syncAssetTransforms} 在主线程
+   * 把设计源投影为场景矩阵与缓存实例矩阵（画面与导出同源，Task 7）。
+   */
+  private reconcileAsset(asset: AssetInstance): void {
+    const owner: OwnerRef = { kind: 'asset', id: asset.id };
+    this.syncTrack(owner, true, JSON.stringify({
+      assetId: asset.assetId, preset: asset.preset, seed: asset.seed,
+    }), (taskId, sourceRevision) => ({
+      taskId, owner, sourceRevision, operation: 'asset', asset,
+    }));
+  }
+
+  /** 把每个已渲染资产的设计源变换同时写入场景矩阵与缓存实例矩阵（不调用 Worker）。 */
+  private syncAssetTransforms(): void {
+    const project = this.latestProject;
+    if (!project) return;
+    for (const asset of project.assets) {
+      const owner: OwnerRef = { kind: 'asset', id: asset.id };
+      const track = this.tracks.get(ownerKey(owner));
+      if (!track || track.displayedJson === null) continue;
+      const instances = new Float32Array(16);
+      composeAssetMatrix(asset).toArray(instances);
+      this.options.reconciler.updateInstances(owner, instances);
+      const cached = this.options.cache.get(owner);
+      if (!cached) continue;
+      for (const artifact of cached.artifacts) {
+        if (artifact.instances) this.options.cache.updateInstances(owner, artifact.id, instances);
+      }
+    }
+  }
+
+  /** 通用同步：支持性/输入快照/请求构造由各 owner 提供，diff 与作废逻辑共享。 */
+  private syncTrack(
+    owner: OwnerRef,
+    supported: boolean,
+    json: string,
+    buildRequest: RequestBuilder,
+  ): void {
+    let track = this.tracks.get(ownerKey(owner));
+    if (!track) {
+      track = { sourceRevision: 0, inflight: null, displayedJson: null, failed: false };
+      this.tracks.set(ownerKey(owner), track);
+    }
+
+    if (!supported) {
+      const hadContent = track.inflight !== null || track.displayedJson !== null;
+      this.voidInflight(owner, track);
+      if (hadContent) {
+        this.options.cache.remove(owner);
+        this.options.reconciler.remove(owner);
+        track.displayedJson = null;
+      }
+      this.options.clearState(owner);
+      track.failed = false;
+      return;
+    }
+
+    // 同源任务在途：等待结果，不重复提交。
+    if (track.inflight && track.inflight.json === json) return;
+    // 源已变化：作废在途任务（含撤销回旧源——画面仍对应旧源时无需重算）。
+    if (track.inflight) {
+      this.voidInflight(owner, track);
+      if (track.displayedJson === json) {
+        this.restoreDisplayedState(owner, track);
+        track.failed = false;
+        return;
+      }
+    }
+    if (track.displayedJson === json) {
+      // 失败后源又回到已显示源（撤销）：failed 不得残留，恢复画面对应状态。
+      if (track.failed) {
+        this.restoreDisplayedState(owner, track);
+        track.failed = false;
+      }
+      return;
+    }
+
+    const sourceRevision = track.sourceRevision + 1;
+    const taskId = crypto.randomUUID();
+    track.sourceRevision = sourceRevision;
+    track.inflight = { taskId, sourceRevision, json, sentAt: performance.now() };
+    this.options.setState(owner, { status: 'pending' });
+    void this.options.transport(buildRequest(taskId, sourceRevision))
+      .then((message) => this.applyGeneratedResult(message))
+      .catch((cause: unknown) => {
+        this.applyGeneratedResult({
+          type: 'error', taskId, owner, sourceRevision,
+          message: cause instanceof Error ? cause.message : String(cause),
+        });
+      });
+  }
+
+  /** 用哨兵任务覆盖 ledger，使该 owner 的在途结果 isLatest=false。 */
+  private voidInflight(owner: OwnerRef, track: Track): void {
+    if (!track.inflight) return;
+    track.inflight = null;
+    this.options.ledger.begin(owner, `void:${crypto.randomUUID()}`, track.sourceRevision + 1);
+  }
+
+  /** 作废后未重发时，把状态恢复为当前画面对应的状态（ready/清除）。 */
+  private restoreDisplayedState(owner: OwnerRef, track: Track): void {
+    if (track.displayedJson === null) {
+      this.options.clearState(owner);
+      return;
+    }
+    const cached = this.options.cache.get(owner);
+    if (cached) this.options.setState(owner, { status: 'ready', elapsedMs: cached.elapsedMs });
+    else this.options.clearState(owner);
+  }
+
+  private record(entry: GenerationLogEntry): void {
+    this.log.push(entry);
+  }
+}
+
+function elapsedOf(message: GenerateSuccess | GenerateFailure): number {
+  return message.type === 'result' ? message.elapsedMs : 0;
+}
+
+/** track key（`${kind}:${id}`）反解 owner；对象 id 为 UUID，不含冒号。 */
+function ownerFromKey(key: string): OwnerRef {
+  const separator = key.indexOf(':');
+  const kind = key.slice(0, separator);
+  const id = key.slice(separator + 1);
+  if (kind === 'region') return { kind: 'region', id };
+  if (kind === 'asset') return { kind: 'asset', id };
+  return { kind: 'path-network', id };
+}

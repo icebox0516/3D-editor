@@ -1,0 +1,577 @@
+{
+  "format": "park-viewer",
+  "version": 1,
+  "endian": "little",
+  "name": "快照示例园区",
+  "site": {
+    "width": 120,
+    "depth": 90
+  },
+  "environment": {
+    "preset": "sunny-morning",
+    "sunAzimuth": 135,
+    "sunElevation": 42
+  },
+  "ground": {
+    "preset": "maintained-lawn",
+    "seed": 1001
+  },
+  "camera": {
+    "position": [
+      12,
+      9,
+      16
+    ],
+    "target": [
+      1,
+      2,
+      3
+    ]
+  },
+  "layers": [
+    {
+      "id": "layer-ground",
+      "name": "地面",
+      "visible": true
+    },
+    {
+      "id": "layer-regions",
+      "name": "区域",
+      "visible": true
+    },
+    {
+      "id": "layer-paths",
+      "name": "道路",
+      "visible": true
+    },
+    {
+      "id": "layer-assets",
+      "name": "资产",
+      "visible": true
+    }
+  ],
+  "geometries": [
+    {
+      "id": "flowerbed:r1:border",
+      "role": "border",
+      "attributes": {
+        "normal": {
+          "file": "geometries/flowerbed%3Ar1%3Aborder/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/flowerbed%3Ar1%3Aborder/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/flowerbed%3Ar1%3Aborder/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "flowerbed:r1:soil",
+      "role": "soil",
+      "attributes": {
+        "normal": {
+          "file": "geometries/flowerbed%3Ar1%3Asoil/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/flowerbed%3Ar1%3Asoil/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/flowerbed%3Ar1%3Asoil/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "index": {
+        "file": "geometries/flowerbed%3Ar1%3Asoil/index.bin",
+        "arrayType": "Uint32Array",
+        "bytesPerElement": 4,
+        "count": 3
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          0.18,
+          2
+        ]
+      }
+    },
+    {
+      "id": "flowerbed:r2:border",
+      "role": "border",
+      "attributes": {
+        "normal": {
+          "file": "geometries/flowerbed%3Ar2%3Aborder/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/flowerbed%3Ar2%3Aborder/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/flowerbed%3Ar2%3Aborder/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "flowerbed:r2:soil",
+      "role": "soil",
+      "attributes": {
+        "normal": {
+          "file": "geometries/flowerbed%3Ar2%3Asoil/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/flowerbed%3Ar2%3Asoil/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/flowerbed%3Ar2%3Asoil/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "index": {
+        "file": "geometries/flowerbed%3Ar2%3Asoil/index.bin",
+        "arrayType": "Uint32Array",
+        "bytesPerElement": 4,
+        "count": 3
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          0.18,
+          2
+        ]
+      }
+    },
+    {
+      "id": "plant:asset_herb_miscanthus:default:mid:12345",
+      "role": "plant",
+      "assetId": "asset_herb_miscanthus",
+      "preset": "default",
+      "level": "mid",
+      "attributes": {
+        "aCardIndex": {
+          "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/aCardIndex.bin",
+          "arrayType": "Uint16Array",
+          "bytesPerElement": 2,
+          "itemSize": 1,
+          "count": 4
+        },
+        "aSeed": {
+          "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/aSeed.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 1,
+          "count": 4
+        },
+        "normal": {
+          "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 4
+        },
+        "position": {
+          "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 4
+        },
+        "uv": {
+          "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 4
+        }
+      },
+      "index": {
+        "file": "geometries/plant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345/index.bin",
+        "arrayType": "Uint32Array",
+        "bytesPerElement": 4,
+        "count": 6
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        },
+        {
+          "start": 3,
+          "count": 3,
+          "materialIndex": 1
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          1,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plant:asset_tree_camphor:default:high:24680",
+      "role": "plant",
+      "assetId": "asset_tree_camphor",
+      "preset": "default",
+      "level": "high",
+      "attributes": {
+        "position": {
+          "file": "geometries/plant%3Aasset_tree_camphor%3Adefault%3Ahigh%3A24680/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 4
+        }
+      },
+      "index": {
+        "file": "geometries/plant%3Aasset_tree_camphor%3Adefault%3Ahigh%3A24680/index.bin",
+        "arrayType": "Uint32Array",
+        "bytesPerElement": 4,
+        "count": 6
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 6,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          -0.4,
+          0,
+          0
+        ],
+        "max": [
+          0.4,
+          8.2,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "road-network:curb",
+      "role": "curb",
+      "attributes": {
+        "normal": {
+          "file": "geometries/road-network%3Acurb/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/road-network%3Acurb/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/road-network%3Acurb/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      }
+    },
+    {
+      "id": "road-network:paving",
+      "role": "paving",
+      "attributes": {
+        "normal": {
+          "file": "geometries/road-network%3Apaving/normal.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "position": {
+          "file": "geometries/road-network%3Apaving/position.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 3,
+          "count": 3
+        },
+        "uv": {
+          "file": "geometries/road-network%3Apaving/uv.bin",
+          "arrayType": "Float32Array",
+          "bytesPerElement": 4,
+          "itemSize": 2,
+          "count": 3
+        }
+      },
+      "index": {
+        "file": "geometries/road-network%3Apaving/index.bin",
+        "arrayType": "Uint32Array",
+        "bytesPerElement": 4,
+        "count": 3
+      },
+      "groups": [
+        {
+          "start": 0,
+          "count": 3,
+          "materialIndex": 0
+        }
+      ],
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          2,
+          0.18,
+          2
+        ]
+      }
+    }
+  ],
+  "batches": [
+    {
+      "id": "asset:a1/plant:asset_tree_camphor:default:high:24680",
+      "geometryId": "plant:asset_tree_camphor:default:high:24680",
+      "layerId": "layer-assets",
+      "material": {
+        "id": "plant:asset_tree_camphor:default:high:24680",
+        "role": "plant",
+        "assetId": "asset_tree_camphor",
+        "preset": "default",
+        "level": "high"
+      },
+      "instances": {
+        "file": "instances/asset%3Aa1%2Fplant%3Aasset_tree_camphor%3Adefault%3Ahigh%3A24680.bin",
+        "arrayType": "Float32Array",
+        "bytesPerElement": 4,
+        "count": 1,
+        "stride": 16
+      }
+    },
+    {
+      "id": "path-network:main/road-network:curb",
+      "geometryId": "road-network:curb",
+      "layerId": "layer-paths",
+      "material": {
+        "id": "road-network:curb",
+        "role": "curb"
+      }
+    },
+    {
+      "id": "path-network:main/road-network:paving",
+      "geometryId": "road-network:paving",
+      "layerId": "layer-paths",
+      "material": {
+        "id": "road-network:paving",
+        "role": "paving"
+      }
+    },
+    {
+      "id": "region:r1/flowerbed:r1:border",
+      "geometryId": "flowerbed:r1:border",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "flowerbed:r1:border",
+        "role": "border"
+      }
+    },
+    {
+      "id": "region:r1/flowerbed:r1:soil",
+      "geometryId": "flowerbed:r1:soil",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "flowerbed:r1:soil",
+        "role": "soil"
+      }
+    },
+    {
+      "id": "region:r1/plant:asset_herb_miscanthus:default:mid:12345",
+      "geometryId": "plant:asset_herb_miscanthus:default:mid:12345",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "plant:asset_herb_miscanthus:default:mid:12345",
+        "role": "plant",
+        "assetId": "asset_herb_miscanthus",
+        "preset": "default",
+        "level": "mid"
+      },
+      "instances": {
+        "file": "instances/region%3Ar1%2Fplant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345.bin",
+        "arrayType": "Float32Array",
+        "bytesPerElement": 4,
+        "count": 2,
+        "stride": 16
+      }
+    },
+    {
+      "id": "region:r2/flowerbed:r2:border",
+      "geometryId": "flowerbed:r2:border",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "flowerbed:r2:border",
+        "role": "border"
+      }
+    },
+    {
+      "id": "region:r2/flowerbed:r2:soil",
+      "geometryId": "flowerbed:r2:soil",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "flowerbed:r2:soil",
+        "role": "soil"
+      }
+    },
+    {
+      "id": "region:r2/plant:asset_herb_miscanthus:default:mid:12345",
+      "geometryId": "plant:asset_herb_miscanthus:default:mid:12345",
+      "layerId": "layer-regions",
+      "material": {
+        "id": "plant:asset_herb_miscanthus:default:mid:12345",
+        "role": "plant",
+        "assetId": "asset_herb_miscanthus",
+        "preset": "default",
+        "level": "mid"
+      },
+      "instances": {
+        "file": "instances/region%3Ar2%2Fplant%3Aasset_herb_miscanthus%3Adefault%3Amid%3A12345.bin",
+        "arrayType": "Float32Array",
+        "bytesPerElement": 4,
+        "count": 2,
+        "stride": 16
+      }
+    }
+  ]
+}

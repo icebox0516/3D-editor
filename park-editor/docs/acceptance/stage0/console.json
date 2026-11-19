@@ -1,0 +1,26 @@
+{
+  "scope": "tests/e2e/interactions.spec.ts",
+  "browser": {
+    "name": "Chromium",
+    "version": "159.0.8154.6"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "tests": [
+    "undo and redo work globally but not while editing the project name",
+    "Meta undo and redo shortcuts follow the same command history",
+    "textarea, select and nested contenteditable input never run project undo",
+    "Escape closes only the top drawer and otherwise leaves pure3d",
+    "menu Escape, outside click and Tab preserve separate overlay and focus behavior",
+    "help lists exactly five shortcuts and Escape closes only the dialog first",
+    "real Chromium captures all Stage 0 acceptance states without viewport resize"
+  ],
+  "totals": {
+    "errors": 0,
+    "warnings": 0,
+    "pageErrors": 0
+  },
+  "entries": []
+}

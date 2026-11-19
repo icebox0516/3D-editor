@@ -1,0 +1,53 @@
+export type Vec2 = { x: number; y: number };
+export type Vec3Tuple = [number, number, number];
+export type RegionCategory = 'grass' | 'flowerbed' | 'water' | 'plaza' | 'parking';
+export type PathCategory = 'road' | 'wall' | 'hedge';
+
+export interface Region {
+  id: string; kind: 'region'; name: string; outline: Vec2[];
+  category: RegionCategory | null; preset: string | null;
+  params: { density: number; height: number }; seed: number; layerId: string;
+}
+export interface ParkPath {
+  id: string; kind: 'path'; points: Vec2[]; category: PathCategory;
+  preset: string; params: { width: number }; seed: number; layerId: string;
+}
+export interface AssetInstance {
+  id: string; kind: 'asset'; assetId: string; name: string; preset: string; seed: number; layerId: string;
+  position: Vec3Tuple; rotationY: number; scale: number;
+}
+export interface CameraPose { position: Vec3Tuple; target: Vec3Tuple }
+export interface ReferenceImage {
+  dataUrl: string; name: string; aspectRatio: number; position: [number, number];
+  rotation: number; scale: number; opacity: number; visible: boolean; locked: boolean;
+}
+/** 参考底图初始透明度（导入与“复位底图”共用，计划 Task 8）。 */
+export const REFERENCE_DEFAULT_OPACITY = 0.55;
+export interface ParkProject {
+  format: 'park-project'; version: 1; id: string; name: string; units: 'm';
+  site: { width: number; depth: number };
+  environment: { preset: 'sunny-morning'; sunAzimuth: number; sunElevation: number };
+  grid: { visible: boolean; size: number };
+  ground: { preset: 'maintained-lawn'; seed: number };
+  layers: Array<{ id: string; name: string; visible: boolean }>;
+  regions: Region[]; paths: ParkPath[]; assets: AssetInstance[];
+  camera: CameraPose; referenceImage: ReferenceImage | null;
+}
+
+export function createDefaultProject(id: string = crypto.randomUUID()): ParkProject {
+  return {
+    format: 'park-project', version: 1, id, name: '未命名园区', units: 'm',
+    site: { width: 120, depth: 90 },
+    environment: { preset: 'sunny-morning', sunAzimuth: 135, sunElevation: 42 },
+    grid: { visible: true, size: 5 }, ground: { preset: 'maintained-lawn', seed: 1001 },
+    layers: [
+      { id: 'layer-ground', name: '地面', visible: true },
+      { id: 'layer-regions', name: '区域', visible: true },
+      { id: 'layer-paths', name: '道路', visible: true },
+      { id: 'layer-assets', name: '资产', visible: true },
+      { id: 'layer-reference', name: '参考底图', visible: false },
+    ],
+    regions: [], paths: [], assets: [],
+    camera: { position: [32, 28, 32], target: [0, 0, 0] }, referenceImage: null,
+  };
+}

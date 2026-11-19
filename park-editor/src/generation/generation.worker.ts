@@ -1,0 +1,101 @@
+import type { GenerateFailure, GenerateRequest, GenerateSuccess } from '../domain/generation';
+import type { AssetInstance } from '../domain/project';
+import { ASSET_CATALOG } from '../assets/catalog';
+import { buildAssetGeometry } from '../assets/geometryRegistry';
+import { generateFlowerbed } from './flowerbed';
+import { generateRoadNetwork } from './roadNetwork';
+import { collectTransferables } from './workerClient';
+
+const workerScope = self as unknown as {
+  onmessage: ((event: MessageEvent<GenerateRequest>) => void) | null;
+  postMessage(message: GenerateSuccess, transfer?: ArrayBuffer[]): void;
+  postMessage(message: GenerateFailure): void;
+};
+
+function failureOf(request: GenerateRequest, message: string): GenerateFailure {
+  return {
+    type: 'error',
+    taskId: request.taskId,
+    owner: request.owner,
+    sourceRevision: request.sourceRevision,
+    message,
+  };
+}
+
+/**
+ * 独立资产几何（Task 7）：Worker 只按注册表规则构建形态几何并附带单位实例矩阵；
+ * 位置/旋转/缩放由主线程设计源投影（不重算、不进 Worker），避免画面与导出分叉。
+ */
+function generateAssetArtifacts(asset: AssetInstance) {
+  const entry = ASSET_CATALOG.find((candidate) => candidate.id === asset.assetId);
+  if (!entry) throw new Error(`未知资产：${asset.assetId}`);
+  if (!entry.presets.some((preset) => preset === asset.preset)) {
+    throw new Error(`资产 ${asset.assetId} 不支持预设 ${asset.preset}`);
+  }
+  const artifact = buildAssetGeometry({
+    assetId: entry.id,
+    preset: asset.preset,
+    level: entry.level,
+    seed: asset.seed,
+  });
+  return [{ ...artifact, instances: new Float32Array(IDENTITY_MATRIX) }];
+}
+
+/** 4×4 列主序单位矩阵。 */
+const IDENTITY_MATRIX = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] as const;
+
+workerScope.onmessage = (event) => {
+  const request = event.data;
+  const operation = request.operation;
+  const started = performance.now();
+  try {
+    if (request.operation === 'flowerbed') {
+      const artifacts = generateFlowerbed(request.region);
+      const success: GenerateSuccess = {
+        type: 'result',
+        taskId: request.taskId,
+        owner: request.owner,
+        sourceRevision: request.sourceRevision,
+        artifacts,
+        elapsedMs: performance.now() - started,
+      };
+      workerScope.postMessage(success, collectTransferables(artifacts));
+      return;
+    }
+    if (request.operation === 'road-network') {
+      const artifacts = generateRoadNetwork(request.paths);
+      const success: GenerateSuccess = {
+        type: 'result',
+        taskId: request.taskId,
+        owner: request.owner,
+        sourceRevision: request.sourceRevision,
+        artifacts,
+        elapsedMs: performance.now() - started,
+      };
+      workerScope.postMessage(success, collectTransferables(artifacts));
+      return;
+    }
+    if (request.operation === 'asset') {
+      const artifacts = generateAssetArtifacts(request.asset);
+      const success: GenerateSuccess = {
+        type: 'result',
+        taskId: request.taskId,
+        owner: request.owner,
+        sourceRevision: request.sourceRevision,
+        artifacts,
+        elapsedMs: performance.now() - started,
+      };
+      workerScope.postMessage(success, collectTransferables(artifacts));
+      return;
+    }
+    workerScope.postMessage(failureOf(
+      request,
+      `Generation operation "${operation}" is not implemented`,
+    ));
+  } catch (cause) {
+    workerScope.postMessage(failureOf(
+      request,
+      cause instanceof Error ? cause.message : String(cause),
+    ));
+  }
+};

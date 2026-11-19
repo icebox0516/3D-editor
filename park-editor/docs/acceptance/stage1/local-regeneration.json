@@ -1,0 +1,30 @@
+{
+  "scenario": "30 次花坛顶点拖拽编辑（(6,4)↔(9,6) 交替）",
+  "visibleFeedbackMs": {
+    "count": 30,
+    "p50": 1.300000000745058,
+    "p95": 2.700000001117587,
+    "max": 3.200000001117587
+  },
+  "regionRegeneration": {
+    "elapsedMs": {
+      "count": 31,
+      "p50": 3.699999999254942,
+      "p95": 240.30000000074506,
+      "max": 1114.300000000745
+    },
+    "endToEndFeedbackMs": {
+      "count": 31,
+      "p50": 81.40000000037253,
+      "p95": 447.40000000037253,
+      "max": 1335.5999999996275
+    },
+    "samples": 31
+  },
+  "untouchedAsset": {
+    "assetId": "c3027f1f-6aa0-4605-9804-724f4d0d70e3",
+    "seed": 1994803898,
+    "geometryUuidsStable": true,
+    "instanceMatricesStable": true
+  }
+}
