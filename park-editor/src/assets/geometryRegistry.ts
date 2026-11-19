@@ -157,6 +157,24 @@ import { build as buildGardenBridge } from './legacy/garden/asset_garden_bridge.
 import { build as buildGardenPavilion } from './legacy/garden/asset_garden_pavilion.asset';
 import { build as buildGardenRock } from './legacy/garden/asset_garden_rock.asset';
 import { build as buildGardenWall } from './legacy/garden/asset_garden_wall.asset';
+// ── 车辆 5 资产（薄适配第六批）：旧区单件入口 build(params) → InstanceSource
+// 整体复制（花境园景批同型——build 内几何+材质一体产出，Worker 侧取 .geometry）；
+// preset 校验后透传（五件均色卡资产：几何跨卡恒等，车漆随卡变）；level 旧区
+// 单档忽略（参数照传，行为 = 旧区——透传不烧死单档）；seed 第五参透传（车辆
+// 「静态停放姿态确定性直构」不消费 seed——任意 seed 同几何）。
+import { build as buildSedan } from './legacy/vehicle/asset_sedan.asset';
+import { build as buildSuv } from './legacy/vehicle/asset_suv.asset';
+import { build as buildTruck } from './legacy/vehicle/asset_truck.asset';
+import { build as buildShuttle } from './legacy/vehicle/asset_shuttle.asset';
+import { build as buildBicycle } from './legacy/vehicle/asset_bicycle.asset';
+// ── 人物 3 资产（人物车辆批人物半批）：同车辆五件的单件入口形态——旧区
+// build(params) → InstanceSource 整体复制（Worker 侧取 .geometry；几何与材质
+// 共享 people/ 生成器产出）；preset 校验后透传（三件均服装色卡资产：几何跨卡
+// 恒等，衣变体不变）；level 旧区单档忽略（「build 忽略 seed/level 单槽单档
+// 确定性直构」——参数照传，行为 = 旧区）；seed 透传不消费。
+import { build as buildPeopleStanding } from './legacy/people/asset_people_standing.asset';
+import { build as buildPeopleWalking } from './legacy/people/asset_people_walking.asset';
+import { build as buildPeopleWorker } from './legacy/people/asset_people_worker.asset';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -270,6 +288,20 @@ const parseGardenBridgePreset = speciesPresetParser('garden bridge', ['default',
 const parseGardenPavilionPreset = speciesPresetParser('garden pavilion', ['default']);
 const parseGardenRockPreset = speciesPresetParser('garden rock', ['default', 'ochre', 'moss']);
 const parseGardenWallPreset = speciesPresetParser('garden wall', ['default', 'sesame-grey']);
+// 车辆批卡位域（catalog 声明面同源，旧区 meta presets 逐条一致）：五件均色卡
+// 资产（车漆随卡变、几何跨卡恒等）——几何侧校验后透传 build 内部底材路由
+// （旧区 build 防御面未知卡回退 default，本层先校验使未知卡显式报错）。
+const parseSedanPreset = speciesPresetParser('sedan', ['default', 'black', 'gray', 'silver', 'red', 'blue']);
+const parseSuvPreset = speciesPresetParser('suv', ['default', 'black', 'gray', 'silver', 'red', 'blue']);
+const parseTruckPreset = speciesPresetParser('truck', ['default', 'blue', 'green']);
+const parseShuttlePreset = speciesPresetParser('shuttle', ['default', 'green', 'yellow']);
+const parseBicyclePreset = speciesPresetParser('bicycle', ['default', 'silver', 'gray', 'blue', 'green', 'white']);
+// 人物批卡位域（catalog 声明面同源，旧区 meta presets 逐条一致）：三件均服装
+// 色卡资产（衣变体不变——几何跨卡恒等）——standing/walking 共享便装六卡、
+// worker 制服四卡；几何侧校验后透传 build 内部底色路由。
+const parsePeopleStandingPreset = speciesPresetParser('people standing', ['default', 'black', 'white', 'gray', 'khaki', 'blue']);
+const parsePeopleWalkingPreset = speciesPresetParser('people walking', ['default', 'black', 'white', 'gray', 'khaki', 'blue']);
+const parsePeopleWorkerPreset = speciesPresetParser('people worker', ['default', 'sanitation', 'security', 'cleaner']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -720,6 +752,65 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     profiles: [{}],
     build: (_rng, _profile, level, preset, seed) => ({
       geometry: buildGardenWall({ seed, level, preset: parseGardenWallPreset(preset) }).geometry,
+    }),
+  }),
+  // ── 车辆 5 资产（薄适配第六批，按旧区立项序 T026.1→T026.3→T026.4）：旧区
+  // 单件入口 build({seed, preset, level}) → InstanceSource 整体复制（花境园景批
+  // 同型——profiles 仅占位，车辆「无 rng 消费〔静态车体确定性直构〕」不掷骰）；
+  // preset 先按卡位域校验再透传（五件均色卡资产：几何跨卡恒等，材质随卡变）；
+  // level 旧区单档忽略、参数照传三档全透（「单档缺省」树桩/园景同型）；seed
+  // 第五参透传——车辆 build 不消费 seed（「变体不进 build」停放姿态静态直构）。
+  asset_sedan: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildSedan({ seed, level, preset: parseSedanPreset(preset) }).geometry,
+    }),
+  }),
+  asset_suv: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildSuv({ seed, level, preset: parseSuvPreset(preset) }).geometry,
+    }),
+  }),
+  asset_truck: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildTruck({ seed, level, preset: parseTruckPreset(preset) }).geometry,
+    }),
+  }),
+  asset_shuttle: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildShuttle({ seed, level, preset: parseShuttlePreset(preset) }).geometry,
+    }),
+  }),
+  asset_bicycle: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildBicycle({ seed, level, preset: parseBicyclePreset(preset) }).geometry,
+    }),
+  }),
+  // ── 人物 3 资产（人物车辆批人物半批）：旧区单件入口 build({seed, preset,
+  // level}) → InstanceSource 整体复制（车辆五件同型——profiles 仅占位，人物
+  // 「单槽单档确定性直构」不掷骰不消费 seed）；preset 先按卡位域校验再透传
+  // （三件均服装色卡资产：几何跨卡恒等，材质随卡变）；level 旧区单档忽略、
+  // 参数照传三档全透（「build 忽略 seed/level」旧区源码事实）。
+  asset_people_standing: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildPeopleStanding({ seed, level, preset: parsePeopleStandingPreset(preset) }).geometry,
+    }),
+  }),
+  asset_people_walking: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildPeopleWalking({ seed, level, preset: parsePeopleWalkingPreset(preset) }).geometry,
+    }),
+  }),
+  asset_people_worker: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildPeopleWorker({ seed, level, preset: parsePeopleWorkerPreset(preset) }).geometry,
     }),
   }),
 };

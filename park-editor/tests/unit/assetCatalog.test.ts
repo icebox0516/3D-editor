@@ -82,6 +82,17 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_garden_pavilion: 'building',
   asset_garden_rock: 'nature',
   asset_garden_wall: 'building',
+  // 车辆批 5 资产（第六批迁移）：旧区 meta.category 逐条回填，均为 vehicle。
+  asset_sedan: 'vehicle',
+  asset_suv: 'vehicle',
+  asset_truck: 'vehicle',
+  asset_shuttle: 'vehicle',
+  asset_bicycle: 'vehicle',
+  // 人物批 3 资产（人物车辆批人物半批）：旧区 meta.category 逐条回填，均为
+  // character。
+  asset_people_standing: 'character',
+  asset_people_walking: 'character',
+  asset_people_worker: 'character',
 };
 
 describe('asset catalog category backfill', () => {

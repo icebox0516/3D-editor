@@ -78,6 +78,22 @@ import { build as buildGardenBridge } from './legacy/garden/asset_garden_bridge.
 import { build as buildGardenPavilion } from './legacy/garden/asset_garden_pavilion.asset';
 import { build as buildGardenRock } from './legacy/garden/asset_garden_rock.asset';
 import { build as buildGardenWall } from './legacy/garden/asset_garden_wall.asset';
+// ── 车辆 5 资产（薄适配第六批）：旧区单件材质随 build 一体产出（花境园景批
+// 同型——主线程调旧 build 取 material，geometry 即弃）；组序与几何 groups 对位
+// sedan/suv/truck 8 组、shuttle 9 组、bicycle 5 组（显式材质分区）；无深度材质
+// （旧区 InstanceSource.depthMaterial 未声明——单件小物走标准深度）。
+import { build as buildSedan } from './legacy/vehicle/asset_sedan.asset';
+import { build as buildSuv } from './legacy/vehicle/asset_suv.asset';
+import { build as buildTruck } from './legacy/vehicle/asset_truck.asset';
+import { build as buildShuttle } from './legacy/vehicle/asset_shuttle.asset';
+import { build as buildBicycle } from './legacy/vehicle/asset_bicycle.asset';
+// ── 人物 3 资产（人物车辆批人物半批）：旧区单件材质随 build 一体产出（车辆
+// 五件同型——主线程调旧 build 取 material，geometry 即弃）；组序与几何 groups
+// 对位 standing/walking casual 5 组、worker 6 组（反光条第 5 层——共享
+// people/ 生成器分层表）；无深度材质（旧区 InstanceSource.depthMaterial 未声明）。
+import { build as buildPeopleStanding } from './legacy/people/asset_people_standing.asset';
+import { build as buildPeopleWalking } from './legacy/people/asset_people_walking.asset';
+import { build as buildPeopleWorker } from './legacy/people/asset_people_worker.asset';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -711,6 +727,63 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
         const wall = buildGardenWall({ level, preset: descriptor.preset });
         wall.geometry.dispose();
         const materials = Array.isArray(wall.material) ? wall.material : [wall.material];
+        return { materials, depthMaterial: undefined };
+      }
+      // ── 车辆 5 资产（薄适配第六批，园景批同型）：preset 直传旧 build 内部
+      // 防御归一（未知卡回退 default——与旧区 build() 直传 params.preset 行为
+      // 一致；上层 catalog/请求侧已按卡位域约束）；level 旧区单档忽略、参数
+      // 照传；seed 不传（车辆静态直构不消费——旧区缺省路径逐位一致）。
+      case 'asset_sedan': {
+        const sedan = buildSedan({ level, preset: descriptor.preset });
+        sedan.geometry.dispose();
+        const materials = Array.isArray(sedan.material) ? sedan.material : [sedan.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_suv': {
+        const suv = buildSuv({ level, preset: descriptor.preset });
+        suv.geometry.dispose();
+        const materials = Array.isArray(suv.material) ? suv.material : [suv.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_truck': {
+        const truck = buildTruck({ level, preset: descriptor.preset });
+        truck.geometry.dispose();
+        const materials = Array.isArray(truck.material) ? truck.material : [truck.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_shuttle': {
+        const shuttle = buildShuttle({ level, preset: descriptor.preset });
+        shuttle.geometry.dispose();
+        const materials = Array.isArray(shuttle.material) ? shuttle.material : [shuttle.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_bicycle': {
+        const bicycle = buildBicycle({ level, preset: descriptor.preset });
+        bicycle.geometry.dispose();
+        const materials = Array.isArray(bicycle.material) ? bicycle.material : [bicycle.material];
+        return { materials, depthMaterial: undefined };
+      }
+      // ── 人物 3 资产（人物车辆批人物半批，车辆五件同型）：preset 直传旧 build
+      // 内部防御归一（未知卡回退 default——与旧区 build() 直传 params.preset 行为
+      // 一致；上层 catalog/请求侧已按卡位域约束）；level 旧区单档忽略、参数
+      // 照传；seed 不传（人物「单槽单档确定性直构」不消费——旧区缺省路径
+      // 逐位一致）。
+      case 'asset_people_standing': {
+        const standing = buildPeopleStanding({ level, preset: descriptor.preset });
+        standing.geometry.dispose();
+        const materials = Array.isArray(standing.material) ? standing.material : [standing.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_people_walking': {
+        const walking = buildPeopleWalking({ level, preset: descriptor.preset });
+        walking.geometry.dispose();
+        const materials = Array.isArray(walking.material) ? walking.material : [walking.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_people_worker': {
+        const worker = buildPeopleWorker({ level, preset: descriptor.preset });
+        worker.geometry.dispose();
+        const materials = Array.isArray(worker.material) ? worker.material : [worker.material];
         return { materials, depthMaterial: undefined };
       }
     }

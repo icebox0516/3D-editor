@@ -109,6 +109,28 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_garden_bridge', label: '景观桥', category: 'building', presets: ['default', 'marble-white'], level: 'high' },
   { id: 'asset_garden_pavilion', label: '四角亭', category: 'building', presets: ['default'], level: 'high' },
   { id: 'asset_garden_wall', label: '景墙', category: 'building', presets: ['default', 'sesame-grey'], level: 'high' },
+  // 车辆 5 资产（薄适配第六批，按旧区立项序 T026.1→T026.3→T026.4）：label/
+  // category/presets 逐条回填自旧区 meta（src/runtime/procedural/assets/
+  // asset_{sedan,suv,truck,shuttle,bicycle}.asset.ts），presets 零裁剪（轿车/
+  // SUV 六卡、货车/接驳车三卡、自行车六卡——均色卡资产，几何跨卡恒等）；
+  // category 均用旧 meta 值 'vehicle'；本批 catalog 声明面统一 level 'high'
+  // （单件静态直构＝high，园景批同则）。'vehicle' 为目录新类别组（§5.5 按类别
+  // 首次出现聚组，尾插即新组不破坏既有分组连续性）。
+  { id: 'asset_sedan', label: '轿车', category: 'vehicle', presets: ['default', 'black', 'gray', 'silver', 'red', 'blue'], level: 'high' },
+  { id: 'asset_suv', label: 'SUV', category: 'vehicle', presets: ['default', 'black', 'gray', 'silver', 'red', 'blue'], level: 'high' },
+  { id: 'asset_truck', label: '厢式货车', category: 'vehicle', presets: ['default', 'blue', 'green'], level: 'high' },
+  { id: 'asset_shuttle', label: '接驳车', category: 'vehicle', presets: ['default', 'green', 'yellow'], level: 'high' },
+  { id: 'asset_bicycle', label: '自行车', category: 'vehicle', presets: ['default', 'silver', 'gray', 'blue', 'green', 'white'], level: 'high' },
+  // 人物 3 资产（人物车辆批人物半批，按旧区立项序 T026.2）：label/category/
+  // presets 逐条回填自旧区 meta（src/runtime/procedural/assets/
+  // asset_people_*.asset.ts），presets 零裁剪（standing/walking 便装六卡共享
+  // CASUAL_UPPER_PRESETS、worker 制服四卡——均服装色卡资产，几何跨卡恒等，
+  // 衣变体不变）；category 均用旧 meta 值 'character'；本批 catalog 声明面
+  // 统一 level 'high'（单件静态直构＝high，车辆五件同则）。'character' 为
+  // 目录新类别组（§5.5 按类别首次出现聚组，尾插即新组不破坏既有分组连续性）。
+  { id: 'asset_people_standing', label: '行人·站立', category: 'character', presets: ['default', 'black', 'white', 'gray', 'khaki', 'blue'], level: 'high' },
+  { id: 'asset_people_walking', label: '行人·行走', category: 'character', presets: ['default', 'black', 'white', 'gray', 'khaki', 'blue'], level: 'high' },
+  { id: 'asset_people_worker', label: '工作人员', category: 'character', presets: ['default', 'sanitation', 'security', 'cleaner'], level: 'high' },
 ];
 
 /** 资产库分组（产品规格 §5.5 最小分组）：一组一个类别。 */

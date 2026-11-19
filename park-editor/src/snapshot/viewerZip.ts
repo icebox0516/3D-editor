@@ -186,6 +186,28 @@ import gardenPavilionAssetSource from '../assets/legacy/garden/asset_garden_pavi
 import gardenRockAssetSource from '../assets/legacy/garden/asset_garden_rock.asset.ts?raw';
 import gardenWallAssetSource from '../assets/legacy/garden/asset_garden_wall.asset.ts?raw';
 import pergolaShapeProfileSource from '../assets/legacy/architecture/pergolaShapeProfile.ts?raw';
+// 车辆批 5 资产（第六批迁移）：单件资产入口在材质闭包内（园景批同型）+
+// 车辆域共享件 vehicleLoft（几何纯函数——资产入口 import 消费）与
+// vehicleShapeProfile（四资产 type-only import 的解析面——纯接口零运行时值）。
+import sedanAssetSource from '../assets/legacy/vehicle/asset_sedan.asset.ts?raw';
+import suvAssetSource from '../assets/legacy/vehicle/asset_suv.asset.ts?raw';
+import truckAssetSource from '../assets/legacy/vehicle/asset_truck.asset.ts?raw';
+import shuttleAssetSource from '../assets/legacy/vehicle/asset_shuttle.asset.ts?raw';
+import bicycleAssetSource from '../assets/legacy/vehicle/asset_bicycle.asset.ts?raw';
+import vehicleLoftSource from '../assets/legacy/vehicle/vehicleLoft.ts?raw';
+import vehicleShapeProfileSource from '../assets/legacy/vehicle/vehicleShapeProfile.ts?raw';
+// 人物批 3 资产（人物车辆批人物半批）：单件资产入口在材质闭包内（车辆批同型）
+// + people/ 共享生成器五件（peopleConfigs/peopleBodyGeometry/peopleMaterials
+// 为入口直接 import；peopleSkeleton 为 peopleBodyGeometry import、
+// peopleShapeProfile 为三者 type-only import 的解析面——纯契约零运行时值）。
+import peopleStandingAssetSource from '../assets/legacy/people/asset_people_standing.asset.ts?raw';
+import peopleWalkingAssetSource from '../assets/legacy/people/asset_people_walking.asset.ts?raw';
+import peopleWorkerAssetSource from '../assets/legacy/people/asset_people_worker.asset.ts?raw';
+import peopleConfigsSource from '../assets/legacy/people/peopleConfigs.ts?raw';
+import peopleBodyGeometrySource from '../assets/legacy/people/peopleBodyGeometry.ts?raw';
+import peopleMaterialsSource from '../assets/legacy/people/peopleMaterials.ts?raw';
+import peopleSkeletonSource from '../assets/legacy/people/peopleSkeleton.ts?raw';
+import peopleShapeProfileSource from '../assets/legacy/people/peopleShapeProfile.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -345,6 +367,25 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/garden/asset_garden_rock.asset.ts': gardenRockAssetSource,
   'src/assets/legacy/garden/asset_garden_wall.asset.ts': gardenWallAssetSource,
   'src/assets/legacy/architecture/pergolaShapeProfile.ts': pergolaShapeProfileSource,
+  // 车辆批 5 资产（第六批迁移）：单件资产入口在材质闭包内（园景批同型）；
+  // vehicleLoft/vehicleShapeProfile 为资产入口的直接 import 依赖（值 + 类型）。
+  'src/assets/legacy/vehicle/asset_sedan.asset.ts': sedanAssetSource,
+  'src/assets/legacy/vehicle/asset_suv.asset.ts': suvAssetSource,
+  'src/assets/legacy/vehicle/asset_truck.asset.ts': truckAssetSource,
+  'src/assets/legacy/vehicle/asset_shuttle.asset.ts': shuttleAssetSource,
+  'src/assets/legacy/vehicle/asset_bicycle.asset.ts': bicycleAssetSource,
+  'src/assets/legacy/vehicle/vehicleLoft.ts': vehicleLoftSource,
+  'src/assets/legacy/vehicle/vehicleShapeProfile.ts': vehicleShapeProfileSource,
+  // 人物批 3 资产（人物车辆批人物半批）：单件资产入口在材质闭包内（车辆批
+  // 同型）；people/ 共享生成器五件为入口与材质工厂的直接/传递 import 依赖。
+  'src/assets/legacy/people/asset_people_standing.asset.ts': peopleStandingAssetSource,
+  'src/assets/legacy/people/asset_people_walking.asset.ts': peopleWalkingAssetSource,
+  'src/assets/legacy/people/asset_people_worker.asset.ts': peopleWorkerAssetSource,
+  'src/assets/legacy/people/peopleConfigs.ts': peopleConfigsSource,
+  'src/assets/legacy/people/peopleBodyGeometry.ts': peopleBodyGeometrySource,
+  'src/assets/legacy/people/peopleMaterials.ts': peopleMaterialsSource,
+  'src/assets/legacy/people/peopleSkeleton.ts': peopleSkeletonSource,
+  'src/assets/legacy/people/peopleShapeProfile.ts': peopleShapeProfileSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

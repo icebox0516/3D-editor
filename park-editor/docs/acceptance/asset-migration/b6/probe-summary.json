@@ -1,0 +1,178 @@
+{
+  "probe": "b6 people-vehicles batch render spot-check",
+  "asset": {
+    "id": "asset_suv",
+    "label": "SUV",
+    "legacyMetaTriangleCount": 2648,
+    "batchRole": "b6 人物车辆批 5 资产中 triangleCount 最大（sedan 2556 / bicycle 2228 / shuttle 1918 / truck 1702）——src/assets/legacy/vehicle/asset_*.asset.ts 逐条对账",
+    "proceduralProfile": {
+      "height": 1.73,
+      "horizontalSpan": 4.82
+    }
+  },
+  "generationLog": [
+    {
+      "taskId": "363487e6-db84-42e8-93ff-4f0d15e5b9c9",
+      "owner": {
+        "kind": "asset",
+        "id": "c2468cfe-ca3e-4ed9-8272-0fc56bdc1a99"
+      },
+      "sourceRevision": 1,
+      "status": "ready",
+      "elapsedMs": 9.399999998509884,
+      "feedbackMs": 75.5
+    }
+  ],
+  "placedAsset": {
+    "id": "c2468cfe-ca3e-4ed9-8272-0fc56bdc1a99",
+    "assetId": "asset_suv",
+    "name": "SUV",
+    "seed": 1433307787,
+    "preset": "default",
+    "position": [
+      3.4027405071412886e-7,
+      0,
+      3.4027405426684254e-7
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "ownerChildren": [
+    {
+      "uuid": "7198a5a5-62bb-4a17-a504-44273e7839dd",
+      "type": "Mesh",
+      "geometryUuid": "0e105364-5439-4347-ac97-b9ea7a11a344",
+      "instanceMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        3.402740560431994e-7,
+        0,
+        3.402740560431994e-7,
+        1
+      ],
+      "supportSurface": false
+    }
+  ],
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "cameraNear": {
+    "position": [
+      4.827325188654189,
+      5.148909540072417,
+      4.82732518865419
+    ],
+    "target": [
+      0,
+      0.9249999999999999,
+      0
+    ]
+  },
+  "cameraFull": {
+    "position": [
+      14.816273913114944,
+      15.064239673975587,
+      14.816273913114948
+    ],
+    "target": [
+      0,
+      2.1,
+      0
+    ]
+  },
+  "cameraFullEmpty": {
+    "position": [
+      14.816273913114951,
+      15.064239673975587,
+      14.816273913114955
+    ],
+    "target": [
+      0,
+      2.1,
+      0
+    ]
+  },
+  "shots": {
+    "full": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b6\\suv-full.png",
+    "near": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b6\\suv-near.png",
+    "fullRefEmpty": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b6\\suv-full-ref-empty.png",
+    "fullRefRemoved": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b6\\suv-full-ref-removed.png",
+    "nearRefRemoved": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b6\\suv-near-ref-removed.png"
+  },
+  "pixels": {
+    "width": 1440,
+    "height": 900,
+    "fullDiff": {
+      "count": 36288,
+      "bbox": {
+        "minX": 2,
+        "minY": 442,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "nearDiff": {
+      "count": 217684,
+      "bbox": {
+        "minX": 2,
+        "minY": 307,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "uniqueQuantizedColors": 2397,
+    "centerOffsetRatio": {
+      "x": -0.003125,
+      "y": 0.2411111111111111
+    },
+    "coverage": 0.028
+  },
+  "assertions": [
+    {
+      "name": "canvas-nonempty: full vs same-pose removed diff pixels > 5000",
+      "pass": true,
+      "detail": "diffPixels=36288"
+    },
+    {
+      "name": "canvas-nonempty: near vs same-pose removed diff pixels > 20000",
+      "pass": true,
+      "detail": "diffPixels=217684"
+    },
+    {
+      "name": "not-solid-color: quantized unique colors > 200",
+      "pass": true,
+      "detail": "uniqueColors=2397"
+    },
+    {
+      "name": "content-centered: diff bbox center within 30% of canvas center",
+      "pass": true,
+      "detail": "offsetRatio={\"x\":-0.003125,\"y\":0.2411111111111111} bbox={\"minX\":2,\"minY\":442,\"maxX\":1429,\"maxY\":892}"
+    },
+    {
+      "name": "content-discernible: diff covers > 2% of viewport in full frame",
+      "pass": true,
+      "detail": "coverage=2.80%"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "webglMessages": [
+    "[.WebGL-0x74fc00ef5000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x74fc00ef5000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "passed": true
+}
