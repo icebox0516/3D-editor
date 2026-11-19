@@ -148,6 +148,15 @@ import { buildIrisGeometry } from './legacy/tree/iris/irisGeometry';
 import { IRIS_SHAPE_PROFILES } from './legacy/tree/iris/irisShapeProfile';
 import { buildOphiopogonGeometry } from './legacy/tree/ophiopogon/ophiopogonGeometry';
 import { OPHIOPOGON_SHAPE_PROFILES } from './legacy/tree/ophiopogon/ophiopogonShapeProfile';
+// ── 花境园景 4 资产（薄适配第五批）：旧区单件入口 build(params) →
+// InstanceSource 整体复制（树桩批同型——build 内几何+材质一体产出，Worker 侧
+// 取 .geometry）；preset 校验后透传（卡位域 = 旧区 meta presets 逐条一致）；
+// level 旧区单档忽略（参数照传，行为 = 旧区——透传不烧死单档）；seed 第五参
+// 透传（garden_rock 6 槽形态族消费原始 morphSeed，其余三件静态直构不消费）。
+import { build as buildGardenBridge } from './legacy/garden/asset_garden_bridge.asset';
+import { build as buildGardenPavilion } from './legacy/garden/asset_garden_pavilion.asset';
+import { build as buildGardenRock } from './legacy/garden/asset_garden_rock.asset';
+import { build as buildGardenWall } from './legacy/garden/asset_garden_wall.asset';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -253,6 +262,14 @@ const parseRhododendronPreset = speciesPresetParser<RhododendronCardPresetId>('r
 const parseRosaPreset = speciesPresetParser<RosaCardPresetId>('rosa', ['default', 'foliage']);
 const parseSyringaPreset = speciesPresetParser<SyringaCardPresetId>('syringa', ['default', 'foliage']);
 const parseViburnumPreset = speciesPresetParser<ViburnumCardPresetId>('viburnum', ['default', 'blossom']);
+// 花境园景批卡位域（catalog 声明面同源，旧区 meta presets 逐条一致）：bridge
+// default+marble-white / pavilion 仅 default / rock default+ochre+moss / wall
+// default+sesame-grey——四件均色卡资产（色不进几何），几何侧校验后透传 build
+// 内部底材路由。
+const parseGardenBridgePreset = speciesPresetParser('garden bridge', ['default', 'marble-white']);
+const parseGardenPavilionPreset = speciesPresetParser('garden pavilion', ['default']);
+const parseGardenRockPreset = speciesPresetParser('garden rock', ['default', 'ochre', 'moss']);
+const parseGardenWallPreset = speciesPresetParser('garden wall', ['default', 'sesame-grey']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -662,6 +679,47 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     profiles: COSMOS_SHAPE_PROFILES,
     build: (rng, profile, level, preset) => ({
       geometry: buildCosmosGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  // ── 花境园景 4 资产（薄适配第五批，按旧区资产目录序）：旧区单件入口
+  // build({seed, preset, level}) → InstanceSource 整体复制（树桩批同型——
+  // profiles 仅占位，真实形态谱位由 build 内部派生）；preset 先按卡位域校验
+  // 再透传（四件均色卡资产：几何跨卡恒等，材质随卡变）；level 旧区单档忽略、
+  // 参数照传三档全透（树桩「单档缺省」同型）；seed 第五参透传——garden_rock
+  // 6 槽形态族以原始 morphSeed 经 slotIndexOfSeed 派生谱位，其余三件静态
+  // 直构不消费（「params.seed 不消费——静态构筑物确定性直构」）。
+  asset_garden_bridge: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildGardenBridge({ seed, level, preset: parseGardenBridgePreset(preset) }).geometry,
+    }),
+  }),
+  asset_garden_pavilion: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildGardenPavilion({ seed, level, preset: parseGardenPavilionPreset(preset) }).geometry,
+    }),
+  }),
+  asset_garden_rock: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => {
+      const built = buildGardenRock({ seed, level, preset: parseGardenRockPreset(preset) });
+      // 旧区单值材质（非数组）语义 = 整石一材：Box 基元自带 6 面分组（槽 0）与
+      // Ico 基元零分组（槽 1–5）在本区「材质数组 × groups.materialIndex」渲染
+      // 契约下分别欠渲染（materialIndex 1–5 越界跳组）与零渲染（数组材质零分组
+      // 不进渲染列表——three r187 WebGLRenderer projectObject）。适配层把惰性
+      // 分组归一为单一全区间分组（materialIndex 0），渲染语义 = 旧区单材整石
+      // （树桩/桥/亭/墙的显式材质分区分组不受影响——那些分组是资产语义面）。
+      built.geometry.clearGroups();
+      const drawCount = built.geometry.getIndex()?.count ?? built.geometry.getAttribute('position').count;
+      built.geometry.addGroup(0, drawCount, 0);
+      return { geometry: built.geometry };
+    },
+  }),
+  asset_garden_wall: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildGardenWall({ seed, level, preset: parseGardenWallPreset(preset) }).geometry,
     }),
   }),
 };

@@ -70,6 +70,14 @@ import { buildHostaMaterials } from './legacy/tree/hosta/hostaMaterials';
 import { buildHylotelephiumMaterials } from './legacy/tree/hylotelephium/hylotelephiumMaterials';
 import { buildCoreopsisMaterials } from './legacy/tree/coreopsis/coreopsisMaterials';
 import { buildCosmosMaterials } from './legacy/tree/cosmos/cosmosMaterials';
+// ── 花境园景 4 资产（薄适配第五批）：旧区单件材质随 build 一体产出（树桩批
+// 同型——主线程调旧 build 取 material，geometry 即弃）；组序与几何 groups 对位
+// bridge [桥身, 栏杆] / pavilion [瓦面, 木构, 宝顶] / wall [墙面, 横带]，rock
+// 单值材质无分组；无深度材质（旧区 InstanceSource.depthMaterial 未声明）。
+import { build as buildGardenBridge } from './legacy/garden/asset_garden_bridge.asset';
+import { build as buildGardenPavilion } from './legacy/garden/asset_garden_pavilion.asset';
+import { build as buildGardenRock } from './legacy/garden/asset_garden_rock.asset';
+import { build as buildGardenWall } from './legacy/garden/asset_garden_wall.asset';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -674,6 +682,36 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
       case 'asset_herb_cosmos': {
         const herb = buildCosmosMaterials(level, herbPreset(descriptor.preset));
         return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      // ── 花境园景 4 资产（薄适配第五批，树桩批同型）：preset 直传旧 build 内部
+      // 防御归一（未知卡回退 default——与旧区 build() 直传 params.preset 行为
+      // 一致）；level 旧区单档忽略、参数照传。garden_rock 材质 flatShading 随槽
+      // 谱位（棱槽 true / 圆中槽 false）——材质侧以 slot-0 锚位种子取代表材质
+      // （旧区缺省路径 = slot-0 锚点石同一块；单件材质按资产共享的架构位取主景
+      // 石读向，几何侧槽位差异不受影响）。
+      case 'asset_garden_bridge': {
+        const bridge = buildGardenBridge({ level, preset: descriptor.preset });
+        bridge.geometry.dispose();
+        const materials = Array.isArray(bridge.material) ? bridge.material : [bridge.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_garden_pavilion': {
+        const pavilion = buildGardenPavilion({ level, preset: descriptor.preset });
+        pavilion.geometry.dispose();
+        const materials = Array.isArray(pavilion.material) ? pavilion.material : [pavilion.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_garden_rock': {
+        const rock = buildGardenRock({ seed: morphSeedOf('asset_garden_rock', 0), level, preset: descriptor.preset });
+        rock.geometry.dispose();
+        const materials = Array.isArray(rock.material) ? rock.material : [rock.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_garden_wall': {
+        const wall = buildGardenWall({ level, preset: descriptor.preset });
+        wall.geometry.dispose();
+        const materials = Array.isArray(wall.material) ? wall.material : [wall.material];
+        return { materials, depthMaterial: undefined };
       }
     }
   })();

@@ -76,6 +76,12 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_herb_hylotelephium: 'plant',
   asset_herb_coreopsis: 'plant',
   asset_herb_cosmos: 'plant',
+  // 花境园景批 4 资产（asset_garden_*，第五批迁移）：旧区 meta.category 逐条
+  // 回填（rock nature；bridge/pavilion/wall building）。
+  asset_garden_bridge: 'building',
+  asset_garden_pavilion: 'building',
+  asset_garden_rock: 'nature',
+  asset_garden_wall: 'building',
 };
 
 describe('asset catalog category backfill', () => {

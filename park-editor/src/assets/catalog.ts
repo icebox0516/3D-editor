@@ -94,9 +94,21 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_herb_hylotelephium', label: '八宝', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   { id: 'asset_herb_coreopsis', label: '金鸡菊', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   { id: 'asset_herb_cosmos', label: '波斯菊', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
-  // 树桩（nature 类别唯一成员，列乔木批末尾保持 plant 块连续——§5.5 分组与
+  // 树桩（nature 类别成员，列乔木批末尾保持 plant 块连续——§5.5 分组与
   // partition 断言按类别首次出现聚组）。
   { id: 'asset_tree_stump', label: '树桩', category: 'nature', presets: ['default', 'decayed'], level: 'high' },
+  // 花境园景 4 资产（薄适配第五批）：label/category/presets 逐条回填自旧区 meta
+  // （src/runtime/procedural/assets/asset_garden_*.asset.ts），presets 零裁剪
+  // （bridge 双卡 default+marble-white / pavilion 单卡 default / rock 三卡
+  // default+ochre+moss / wall 双卡 default+sesame-grey——四件均色卡资产，几何
+  // 跨卡恒等）；category 用旧 meta 值（rock 'nature'，其余三件 'building'）；
+  // 单件统一 level 'high'（N028 档位注册规则：单件＝high）。rock 列树桩后保持
+  // nature 块连续（§5.5 分组按类别首次出现聚组——partition 断言要求同类别
+  // 目录序连续，故不按旧区字母序 bridge→pavilion→rock→wall 排列）。
+  { id: 'asset_garden_rock', label: '景观石', category: 'nature', presets: ['default', 'ochre', 'moss'], level: 'high' },
+  { id: 'asset_garden_bridge', label: '景观桥', category: 'building', presets: ['default', 'marble-white'], level: 'high' },
+  { id: 'asset_garden_pavilion', label: '四角亭', category: 'building', presets: ['default'], level: 'high' },
+  { id: 'asset_garden_wall', label: '景墙', category: 'building', presets: ['default', 'sesame-grey'], level: 'high' },
 ];
 
 /** 资产库分组（产品规格 §5.5 最小分组）：一组一个类别。 */

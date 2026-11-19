@@ -1,0 +1,174 @@
+{
+  "probe": "b5 garden-batch render spot-check (v2 — drawer closed before capture)",
+  "asset": {
+    "id": "asset_garden_pavilion",
+    "label": "四角亭",
+    "legacyMetaTriangleCount": 1436,
+    "batchRole": "b5 花境园景批 4 资产中 triangleCount 最大（次大 bridge 1376；批内余：rock 720 / wall 164）——旧区 meta asset_garden_*.asset.ts 逐条对账"
+  },
+  "procedureChangeFromV1": "v1 整页截图在资产抽屉（.drawer position:fixed，覆盖画布 y≥592 底部 280px）打开时丢失画布大部分场景（仅存中部带 y∈[323,591]，其余呈场景背景色 [17,21,18]）——地面/资产超出该带的部分在截图里不可见。rAF 帧内 drawImage 读回（temp/arbitrate15-b5.mjs）证明抽屉开/关两态下 WebGL 帧内容完整一致 → 伪影在截图合成路径而非应用渲染。v2 修正 = 每次截图前经 UI 关闭资产抽屉；并留 pavilion-full-drawer-open-artifact.png 记档伪影。b1–b4 探针帧同型暗带（均 minY=323）系同源伪影。",
+  "generationLog": [
+    {
+      "owner": "e36f70bd-f9c2-4cfd-9927-6998e7138c8a",
+      "status": "ready",
+      "elapsedMs": 9.300000004470348,
+      "feedbackMs": 67.20000000298023
+    }
+  ],
+  "placedAsset": {
+    "id": "e36f70bd-f9c2-4cfd-9927-6998e7138c8a",
+    "assetId": "asset_garden_pavilion",
+    "name": "四角亭",
+    "seed": 679882062,
+    "preset": "default",
+    "position": [
+      -1.4210854715202004e-14,
+      0,
+      -7.105427357601002e-15
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "selectionProbe": "origin",
+  "selectionClickOffsetPx": 0,
+  "ownerChildren": [
+    {
+      "uuid": "b22d72a7-ff30-43f8-ab24-2668f93546f0",
+      "type": "Mesh",
+      "geometryUuid": "cc5ad2cd-e2ea-4437-8b2b-31f4e5f5054c",
+      "instanceMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.4210854715202004e-14,
+        0,
+        -7.105427357601002e-15,
+        1
+      ],
+      "supportSurface": false
+    }
+  ],
+  "cameraNear": {
+    "position": [
+      5.6,
+      3.350000000000001,
+      6.6
+    ],
+    "target": [
+      0,
+      2.3,
+      0
+    ]
+  },
+  "cameraFull": {
+    "position": [
+      6.47189665357341,
+      7.962909500351174,
+      6.471896653573418
+    ],
+    "target": [
+      -1.4210854715202004e-14,
+      2.299999928474426,
+      -7.105427357601002e-15
+    ]
+  },
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "shots": {
+    "full": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-full.png",
+    "near": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-near.png",
+    "fullRefEmpty": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-full-ref-empty.png",
+    "fullRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-full-ref-removed.png",
+    "nearRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-near-ref-removed.png",
+    "drawerOpenArtifact": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b5/pavilion-full-drawer-open-artifact.png"
+  },
+  "pixels": {
+    "width": 1440,
+    "height": 900,
+    "fullDiff": {
+      "count": 266950,
+      "bbox": {
+        "minX": 2,
+        "minY": 253,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "nearDiff": {
+      "count": 297837,
+      "bbox": {
+        "minX": 2,
+        "minY": 187,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "uniqueQuantizedColors": 2471,
+    "centerOffsetRatio": {
+      "x": 0.003125,
+      "y": 0.1361111111111111
+    },
+    "finialDiffPx": 1209,
+    "feetDiffPx": 120525
+  },
+  "assertions": [
+    {
+      "name": "canvas-nonempty: full vs same-pose removed diff pixels > 5000",
+      "pass": true,
+      "detail": "diffPixels=266950"
+    },
+    {
+      "name": "canvas-nonempty: near vs same-pose removed diff pixels > 20000",
+      "pass": true,
+      "detail": "diffPixels=297837"
+    },
+    {
+      "name": "not-solid-color: quantized unique colors > 200",
+      "pass": true,
+      "detail": "uniqueColors=2471"
+    },
+    {
+      "name": "content-centered: pavilion bbox center within 30% of canvas center",
+      "pass": true,
+      "detail": "offsetRatio={\"x\":0.003125,\"y\":0.1361111111111111} bbox={\"minX\":2,\"minY\":253,\"maxX\":1429,\"maxY\":892}"
+    },
+    {
+      "name": "content-discernible: pavilion covers > 2% of viewport in full frame",
+      "pass": true,
+      "detail": "coverage=20.60%"
+    },
+    {
+      "name": "finial-region: full-frame diff in finial band (page y248-296, x550-660) > 200px",
+      "pass": true,
+      "detail": "finialDiffPx=1209（v1 抽屉伪影下 = 0）"
+    },
+    {
+      "name": "column-feet-region: near-frame diff below page y600 > 500px",
+      "pass": true,
+      "detail": "feetDiffPx=120525（v1 抽屉遮挡下 = 0）"
+    }
+  ],
+  "webglMessages": [
+    "[.WebGL-0x296c02c0f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x296c02c0f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x296c02c0f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x296c02c0f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "passed": true
+}

@@ -178,6 +178,14 @@ import coreopsisGeometrySource from '../assets/legacy/tree/coreopsis/coreopsisGe
 import cosmosMaterialsSource from '../assets/legacy/tree/cosmos/cosmosMaterials.ts?raw';
 import cosmosShapeProfileSource from '../assets/legacy/tree/cosmos/cosmosShapeProfile.ts?raw';
 import cosmosGeometrySource from '../assets/legacy/tree/cosmos/cosmosGeometry.ts?raw';
+// 花境园景批 4 资产（第五批迁移）：单件资产入口（材质随 build 一体产出——
+// 树桩批同型在材质闭包内）+ 建筑件契约 pergolaShapeProfile（四件 type-only
+// import——ZIP 源码工程重编译需要，随批打包；纯接口零运行时值）。
+import gardenBridgeAssetSource from '../assets/legacy/garden/asset_garden_bridge.asset.ts?raw';
+import gardenPavilionAssetSource from '../assets/legacy/garden/asset_garden_pavilion.asset.ts?raw';
+import gardenRockAssetSource from '../assets/legacy/garden/asset_garden_rock.asset.ts?raw';
+import gardenWallAssetSource from '../assets/legacy/garden/asset_garden_wall.asset.ts?raw';
+import pergolaShapeProfileSource from '../assets/legacy/architecture/pergolaShapeProfile.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -329,6 +337,14 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/cosmos/cosmosMaterials.ts': cosmosMaterialsSource,
   'src/assets/legacy/tree/cosmos/cosmosShapeProfile.ts': cosmosShapeProfileSource,
   'src/assets/legacy/tree/cosmos/cosmosGeometry.ts': cosmosGeometrySource,
+  // 花境园景批 4 资产（第五批迁移）：单件资产入口在材质闭包内（树桩批同型）
+  // + 建筑件契约 pergolaShapeProfile（四件 type-only import 的解析面——
+  // 纯接口零运行时值，Vite 构建期擦除，ZIP 源码工程重编译需要）。
+  'src/assets/legacy/garden/asset_garden_bridge.asset.ts': gardenBridgeAssetSource,
+  'src/assets/legacy/garden/asset_garden_pavilion.asset.ts': gardenPavilionAssetSource,
+  'src/assets/legacy/garden/asset_garden_rock.asset.ts': gardenRockAssetSource,
+  'src/assets/legacy/garden/asset_garden_wall.asset.ts': gardenWallAssetSource,
+  'src/assets/legacy/architecture/pergolaShapeProfile.ts': pergolaShapeProfileSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };
