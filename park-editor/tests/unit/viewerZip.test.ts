@@ -263,7 +263,18 @@ describe('buildViewerZip ZIP 内容', () => {
       expect(files[raw], `ZIP 缺少 raw 源 ${raw}`).toBeDefined();
     }
     // 不得打入几何、生成器、Worker、设计源、ArtifactCache、React store 或底图。
-    expect(Object.keys(files).some((name) => /Geometry\.ts$/.test(name))).toBe(false);
+    // *Geometry.ts 例外（仅限 src/assets/legacy/ 路径，其余路径零容忍）：
+    // ①成因——旧区冻结接口「几何侧单源、材质 import 消费禁双写」（如
+    //   camelliaMaterials ← CAMELLIA_FLOWER_CARD_W_MID 自 camelliaGeometry），
+    //   灌木批起材质经 raw 清单传递闭包携带几何模块源文件，常量搬移会破单源
+    //   纪律故不搬；②效果依据——Vite ESM tree-shake 使未引用的生成器函数不进
+    //   viewer 构建产物，Task 12 运行时边界（查看器不携带生成机制）未被突破，
+    //   被修订的只是 ZIP 内源文件的字面包含边界；③授权——本例外经工作流上报
+    //   通道由主代理于 2026-11-19 裁定，属 Task 12 查看器导出边界的成文修订，
+    //   随灌木批 commit 交付并记入收口治理记录，非静默放宽。
+    expect(
+      Object.keys(files).some((name) => /Geometry\.ts$/.test(name) && !name.startsWith('src/assets/legacy/')),
+    ).toBe(false);
     for (const forbidden of [
       'src/generation/generation.worker.ts',
       'src/generation/flowerbed.ts',

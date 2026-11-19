@@ -48,6 +48,18 @@ import { createSalixBarkMaterial, createSalixLeafDepthMaterial, createSalixLeafM
 import { createSophoraBarkMaterial, createSophoraLeafDepthMaterial, createSophoraLeafMaterial } from './legacy/tree/sophora/sophoraMaterials';
 import { createSpectabilisBarkMaterial, createSpectabilisCanopyDepthMaterial, createSpectabilisCanopyMaterial } from './legacy/tree/spectabilis/spectabilisMaterials';
 import { build as buildTreeStump } from './legacy/tree/stump/asset_tree_stump.asset';
+import { buildCamelliaMaterials } from './legacy/tree/camellia/camelliaMaterials';
+import { buildCercisMaterials } from './legacy/tree/cercis/cercisMaterials';
+import { buildEuonymusMaterials } from './legacy/tree/euonymus/euonymusMaterials';
+import { buildGardeniaMaterials } from './legacy/tree/gardenia/gardeniaMaterials';
+import { buildHibiscusMaterials } from './legacy/tree/hibiscus/hibiscusMaterials';
+import { buildNandinaMaterials } from './legacy/tree/nandina/nandinaMaterials';
+import { buildNeriumMaterials } from './legacy/tree/nerium/neriumMaterials';
+import { buildPittosporumMaterials } from './legacy/tree/pittosporum/pittosporumMaterials';
+import { buildRhododendronMaterials } from './legacy/tree/rhododendron/rhododendronMaterials';
+import { buildRosaMaterials } from './legacy/tree/rosa/rosaMaterials';
+import { buildSyringaMaterials } from './legacy/tree/syringa/syringaMaterials';
+import { buildViburnumMaterials } from './legacy/tree/viburnum/viburnumMaterials';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -88,6 +100,19 @@ function camphorPreset(preset: string | undefined): 'default' {
  * 故此处传各物种 SLOT0_PROFILE 与旧区 build() 逐位等价。
  */
 function bambooPreset<T extends string>(preset: string | undefined, species: string, allowed: readonly T[]): T {
+  const value = preset ?? 'default';
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new Error(`Unsupported ${species} material preset: ${preset}`);
+}
+
+/**
+ * 灌木批材质侧 preset 校验（卡位域与 geometryRegistry 灌木 parser 及 catalog
+ * 条目 presets 清单同源逐条一致）：undefined 归一 default；未知卡位显式报错。
+ * 灌木材质工厂签名 buildXMaterials(level, preset?) 的 preset 形参为宽容
+ * string（旧区源码事实——工厂读侧未知/缺省回退 default），此处先按卡位域
+ * 校验再透传，与旧区 build() 直传 params.preset 的行为一致。
+ */
+function shrubPreset<T extends string>(preset: string | undefined, species: string, allowed: readonly T[]): T {
   const value = preset ?? 'default';
   if ((allowed as readonly string[]).includes(value)) return value as T;
   throw new Error(`Unsupported ${species} material preset: ${preset}`);
@@ -518,6 +543,94 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
           materials: [createZelkovaBarkMaterial(level), createZelkovaLeafMaterial(level, descriptor.preset)],
           depthMaterial: createZelkovaLeafDepthMaterial(level),
         };
+      }
+      // ── 灌木 12 资产（薄适配第三批）：三件套 { bark; canopy; canopyDepth }
+      // （组序 [皮, 冠卡] 对位——竹族 { culm; canopy } 同构）；preset 校验后
+      // 透传工厂（花/果/修剪/变体卡 = 冠卡色域路由，皮/深度不随卡——旧区
+      // 「冠变干不变」D44 同判）；level 三档透传。
+      case 'asset_shrub_camellia': {
+        const shrub = buildCamelliaMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'camellia', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_cercis': {
+        const shrub = buildCercisMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'cercis', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_euonymus': {
+        const shrub = buildEuonymusMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'euonymus', ['default', 'clipped', 'aurea', 'albo']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_gardenia': {
+        const shrub = buildGardeniaMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'gardenia', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_hibiscus': {
+        const shrub = buildHibiscusMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'hibiscus', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_nandina': {
+        const shrub = buildNandinaMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'nandina', ['default', 'autumn']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_nerium': {
+        const shrub = buildNeriumMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'nerium', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_pittosporum': {
+        const shrub = buildPittosporumMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'pittosporum', ['default', 'blossom', 'variegata']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_rhododendron': {
+        const shrub = buildRhododendronMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'rhododendron', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_rosa': {
+        const shrub = buildRosaMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'rosa', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_syringa': {
+        const shrub = buildSyringaMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'syringa', ['default', 'foliage']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      case 'asset_shrub_viburnum': {
+        const shrub = buildViburnumMaterials(
+          level,
+          shrubPreset(descriptor.preset, 'viburnum', ['default', 'blossom']),
+        );
+        return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
       }
     }
   })();

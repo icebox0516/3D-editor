@@ -53,6 +53,20 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_tree_yedoensis: 'plant',
   asset_tree_zelkova: 'plant',
   asset_tree_stump: 'nature',
+  // 灌木批 12 资产（asset_shrub_*，第三批迁移）：旧区 meta.category 逐条回填，
+  // 均为 plant。
+  asset_shrub_camellia: 'plant',
+  asset_shrub_cercis: 'plant',
+  asset_shrub_euonymus: 'plant',
+  asset_shrub_gardenia: 'plant',
+  asset_shrub_hibiscus: 'plant',
+  asset_shrub_nandina: 'plant',
+  asset_shrub_nerium: 'plant',
+  asset_shrub_pittosporum: 'plant',
+  asset_shrub_rhododendron: 'plant',
+  asset_shrub_rosa: 'plant',
+  asset_shrub_syringa: 'plant',
+  asset_shrub_viburnum: 'plant',
 };
 
 describe('asset catalog category backfill', () => {
@@ -126,7 +140,10 @@ describe('catalog consistency under open asset ids', () => {
         materials.dispose();
       }
     }
-  });
+    // 全目录逐条目 × 全 preset 实建（灌木批后 51 条目 ~115 组合，CPU 几何发射
+    // 秒级）——默认 5s 在全量套件并行负载下不足，显式放宽（shrubAssets/
+    // treeAssets 同批重负载 it 先例同款）。
+  }, 60_000);
 
   it('rejects unregistered ids with explicit errors instead of implicit failures', () => {
     expect(() => buildAssetGeometry({

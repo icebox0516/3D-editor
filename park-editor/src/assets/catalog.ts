@@ -63,6 +63,24 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_tree_triadica', label: '乌桕', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
   { id: 'asset_tree_yedoensis', label: '东京樱花', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_tree_zelkova', label: '榉树', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  // 灌木 12 资产（薄适配第三批，按旧区资产目录序）：label/category/presets
+  // 逐条回填自旧区 meta（src/runtime/procedural/assets/asset_shrub_*.asset.ts），
+  // presets 零裁剪（观花双卡 = default+foliage|blossom / 秋冬卡 nandina =
+  // default+autumn / euonymus 四卡含 clipped+aurea+albo / pittosporum 三卡含
+  // blossom+variegata）；category 均 'plant'；本批 catalog 声明面统一 level
+  // 'high'。列树桩前保持 plant 块连续（§5.5 分组按类别首次出现聚组）。
+  { id: 'asset_shrub_camellia', label: '山茶', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_cercis', label: '紫荆', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_euonymus', label: '冬青卫矛', category: 'plant', presets: ['default', 'clipped', 'aurea', 'albo'], level: 'high' },
+  { id: 'asset_shrub_gardenia', label: '栀子', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_hibiscus', label: '木槿', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_nandina', label: '南天竹', category: 'plant', presets: ['default', 'autumn'], level: 'high' },
+  { id: 'asset_shrub_nerium', label: '夹竹桃', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_pittosporum', label: '海桐', category: 'plant', presets: ['default', 'blossom', 'variegata'], level: 'high' },
+  { id: 'asset_shrub_rhododendron', label: '杜鹃', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_rosa', label: '月季', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_syringa', label: '紫丁香', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
+  { id: 'asset_shrub_viburnum', label: '珊瑚树', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
   // 树桩（nature 类别唯一成员，列乔木批末尾保持 plant 块连续——§5.5 分组与
   // partition 断言按类别首次出现聚组）。
   { id: 'asset_tree_stump', label: '树桩', category: 'nature', presets: ['default', 'decayed'], level: 'high' },

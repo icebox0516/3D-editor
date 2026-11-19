@@ -111,6 +111,50 @@ import yedoensisMaterialsSource from '../assets/legacy/tree/yedoensis/yedoensisM
 import yedoensisShapeProfileSource from '../assets/legacy/tree/yedoensis/yedoensisShapeProfile.ts?raw';
 import zelkovaMaterialsSource from '../assets/legacy/tree/zelkova/zelkovaMaterials.ts?raw';
 import zelkovaShapeProfileSource from '../assets/legacy/tree/zelkova/zelkovaShapeProfile.ts?raw';
+// 灌木批 12 资产（第三批迁移）：Materials/ShapeProfile + 灌木家族契约
+// shrub/shrubShapeProfile + shared 四件（几何发射共享件——灌木材质 import 几何侧
+// 冻结卡宽常量，故 11 物种 Geometry 亦须打包；euonymus 材质零几何 import，其
+// Geometry 不在闭包内不打包）。
+import shrubShapeProfileSource from '../assets/legacy/tree/shrub/shrubShapeProfile.ts?raw';
+import sharedTreeGeometryMathSource from '../assets/legacy/tree/shared/treeGeometryMath.ts?raw';
+import sharedBarkEmitSource from '../assets/legacy/tree/shared/barkEmit.ts?raw';
+import sharedBarkReliefSource from '../assets/legacy/tree/shared/barkRelief.ts?raw';
+import sharedCardEmitSource from '../assets/legacy/tree/shared/cardEmit.ts?raw';
+import camelliaMaterialsSource from '../assets/legacy/tree/camellia/camelliaMaterials.ts?raw';
+import camelliaShapeProfileSource from '../assets/legacy/tree/camellia/camelliaShapeProfile.ts?raw';
+import camelliaGeometrySource from '../assets/legacy/tree/camellia/camelliaGeometry.ts?raw';
+import cercisMaterialsSource from '../assets/legacy/tree/cercis/cercisMaterials.ts?raw';
+import cercisShapeProfileSource from '../assets/legacy/tree/cercis/cercisShapeProfile.ts?raw';
+import cercisGeometrySource from '../assets/legacy/tree/cercis/cercisGeometry.ts?raw';
+import euonymusMaterialsSource from '../assets/legacy/tree/euonymus/euonymusMaterials.ts?raw';
+import euonymusShapeProfileSource from '../assets/legacy/tree/euonymus/euonymusShapeProfile.ts?raw';
+import gardeniaMaterialsSource from '../assets/legacy/tree/gardenia/gardeniaMaterials.ts?raw';
+import gardeniaShapeProfileSource from '../assets/legacy/tree/gardenia/gardeniaShapeProfile.ts?raw';
+import gardeniaGeometrySource from '../assets/legacy/tree/gardenia/gardeniaGeometry.ts?raw';
+import hibiscusMaterialsSource from '../assets/legacy/tree/hibiscus/hibiscusMaterials.ts?raw';
+import hibiscusShapeProfileSource from '../assets/legacy/tree/hibiscus/hibiscusShapeProfile.ts?raw';
+import hibiscusGeometrySource from '../assets/legacy/tree/hibiscus/hibiscusGeometry.ts?raw';
+import nandinaMaterialsSource from '../assets/legacy/tree/nandina/nandinaMaterials.ts?raw';
+import nandinaShapeProfileSource from '../assets/legacy/tree/nandina/nandinaShapeProfile.ts?raw';
+import nandinaGeometrySource from '../assets/legacy/tree/nandina/nandinaGeometry.ts?raw';
+import neriumMaterialsSource from '../assets/legacy/tree/nerium/neriumMaterials.ts?raw';
+import neriumShapeProfileSource from '../assets/legacy/tree/nerium/neriumShapeProfile.ts?raw';
+import neriumGeometrySource from '../assets/legacy/tree/nerium/neriumGeometry.ts?raw';
+import pittosporumMaterialsSource from '../assets/legacy/tree/pittosporum/pittosporumMaterials.ts?raw';
+import pittosporumShapeProfileSource from '../assets/legacy/tree/pittosporum/pittosporumShapeProfile.ts?raw';
+import pittosporumGeometrySource from '../assets/legacy/tree/pittosporum/pittosporumGeometry.ts?raw';
+import rhododendronMaterialsSource from '../assets/legacy/tree/rhododendron/rhododendronMaterials.ts?raw';
+import rhododendronShapeProfileSource from '../assets/legacy/tree/rhododendron/rhododendronShapeProfile.ts?raw';
+import rhododendronGeometrySource from '../assets/legacy/tree/rhododendron/rhododendronGeometry.ts?raw';
+import rosaMaterialsSource from '../assets/legacy/tree/rosa/rosaMaterials.ts?raw';
+import rosaShapeProfileSource from '../assets/legacy/tree/rosa/rosaShapeProfile.ts?raw';
+import rosaGeometrySource from '../assets/legacy/tree/rosa/rosaGeometry.ts?raw';
+import syringaMaterialsSource from '../assets/legacy/tree/syringa/syringaMaterials.ts?raw';
+import syringaShapeProfileSource from '../assets/legacy/tree/syringa/syringaShapeProfile.ts?raw';
+import syringaGeometrySource from '../assets/legacy/tree/syringa/syringaGeometry.ts?raw';
+import viburnumMaterialsSource from '../assets/legacy/tree/viburnum/viburnumMaterials.ts?raw';
+import viburnumShapeProfileSource from '../assets/legacy/tree/viburnum/viburnumShapeProfile.ts?raw';
+import viburnumGeometrySource from '../assets/legacy/tree/viburnum/viburnumGeometry.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -197,6 +241,47 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/yedoensis/yedoensisShapeProfile.ts': yedoensisShapeProfileSource,
   'src/assets/legacy/tree/zelkova/zelkovaMaterials.ts': zelkovaMaterialsSource,
   'src/assets/legacy/tree/zelkova/zelkovaShapeProfile.ts': zelkovaShapeProfileSource,
+  // 灌木批 12 资产（第三批迁移）：闭包同上注——euonymus Geometry 不在闭包内。
+  'src/assets/legacy/tree/shrub/shrubShapeProfile.ts': shrubShapeProfileSource,
+  'src/assets/legacy/tree/shared/treeGeometryMath.ts': sharedTreeGeometryMathSource,
+  'src/assets/legacy/tree/shared/barkEmit.ts': sharedBarkEmitSource,
+  'src/assets/legacy/tree/shared/barkRelief.ts': sharedBarkReliefSource,
+  'src/assets/legacy/tree/shared/cardEmit.ts': sharedCardEmitSource,
+  'src/assets/legacy/tree/camellia/camelliaMaterials.ts': camelliaMaterialsSource,
+  'src/assets/legacy/tree/camellia/camelliaShapeProfile.ts': camelliaShapeProfileSource,
+  'src/assets/legacy/tree/camellia/camelliaGeometry.ts': camelliaGeometrySource,
+  'src/assets/legacy/tree/cercis/cercisMaterials.ts': cercisMaterialsSource,
+  'src/assets/legacy/tree/cercis/cercisShapeProfile.ts': cercisShapeProfileSource,
+  'src/assets/legacy/tree/cercis/cercisGeometry.ts': cercisGeometrySource,
+  'src/assets/legacy/tree/euonymus/euonymusMaterials.ts': euonymusMaterialsSource,
+  'src/assets/legacy/tree/euonymus/euonymusShapeProfile.ts': euonymusShapeProfileSource,
+  'src/assets/legacy/tree/gardenia/gardeniaMaterials.ts': gardeniaMaterialsSource,
+  'src/assets/legacy/tree/gardenia/gardeniaShapeProfile.ts': gardeniaShapeProfileSource,
+  'src/assets/legacy/tree/gardenia/gardeniaGeometry.ts': gardeniaGeometrySource,
+  'src/assets/legacy/tree/hibiscus/hibiscusMaterials.ts': hibiscusMaterialsSource,
+  'src/assets/legacy/tree/hibiscus/hibiscusShapeProfile.ts': hibiscusShapeProfileSource,
+  'src/assets/legacy/tree/hibiscus/hibiscusGeometry.ts': hibiscusGeometrySource,
+  'src/assets/legacy/tree/nandina/nandinaMaterials.ts': nandinaMaterialsSource,
+  'src/assets/legacy/tree/nandina/nandinaShapeProfile.ts': nandinaShapeProfileSource,
+  'src/assets/legacy/tree/nandina/nandinaGeometry.ts': nandinaGeometrySource,
+  'src/assets/legacy/tree/nerium/neriumMaterials.ts': neriumMaterialsSource,
+  'src/assets/legacy/tree/nerium/neriumShapeProfile.ts': neriumShapeProfileSource,
+  'src/assets/legacy/tree/nerium/neriumGeometry.ts': neriumGeometrySource,
+  'src/assets/legacy/tree/pittosporum/pittosporumMaterials.ts': pittosporumMaterialsSource,
+  'src/assets/legacy/tree/pittosporum/pittosporumShapeProfile.ts': pittosporumShapeProfileSource,
+  'src/assets/legacy/tree/pittosporum/pittosporumGeometry.ts': pittosporumGeometrySource,
+  'src/assets/legacy/tree/rhododendron/rhododendronMaterials.ts': rhododendronMaterialsSource,
+  'src/assets/legacy/tree/rhododendron/rhododendronShapeProfile.ts': rhododendronShapeProfileSource,
+  'src/assets/legacy/tree/rhododendron/rhododendronGeometry.ts': rhododendronGeometrySource,
+  'src/assets/legacy/tree/rosa/rosaMaterials.ts': rosaMaterialsSource,
+  'src/assets/legacy/tree/rosa/rosaShapeProfile.ts': rosaShapeProfileSource,
+  'src/assets/legacy/tree/rosa/rosaGeometry.ts': rosaGeometrySource,
+  'src/assets/legacy/tree/syringa/syringaMaterials.ts': syringaMaterialsSource,
+  'src/assets/legacy/tree/syringa/syringaShapeProfile.ts': syringaShapeProfileSource,
+  'src/assets/legacy/tree/syringa/syringaGeometry.ts': syringaGeometrySource,
+  'src/assets/legacy/tree/viburnum/viburnumMaterials.ts': viburnumMaterialsSource,
+  'src/assets/legacy/tree/viburnum/viburnumShapeProfile.ts': viburnumShapeProfileSource,
+  'src/assets/legacy/tree/viburnum/viburnumGeometry.ts': viburnumGeometrySource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

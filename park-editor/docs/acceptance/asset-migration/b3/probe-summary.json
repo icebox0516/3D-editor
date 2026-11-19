@@ -1,0 +1,159 @@
+{
+  "probe": "b3 shrub-batch render spot-check",
+  "asset": {
+    "id": "asset_shrub_camellia",
+    "label": "山茶",
+    "legacyMetaTriangleCount": 13172,
+    "batchRole": "b3 灌木批 12 资产中 triangleCount 最大（次大 euonymus 10370）"
+  },
+  "generationLog": [
+    {
+      "owner": "cdcc14dc-17f4-4933-9082-d21ee28c443a",
+      "status": "ready",
+      "elapsedMs": 60.80000000447035,
+      "feedbackMs": 72.5
+    }
+  ],
+  "placedAsset": {
+    "id": "cdcc14dc-17f4-4933-9082-d21ee28c443a",
+    "assetId": "asset_shrub_camellia",
+    "name": "山茶",
+    "seed": 1234178157,
+    "preset": "default",
+    "position": [
+      -1.4210854715202004e-14,
+      0,
+      -7.105427357601002e-15
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "selectionClickOffsetPx": -20,
+  "ownerChildren": [
+    {
+      "uuid": "9993d6d5-d86a-4e0f-9884-e3ecb16cc870",
+      "type": "Mesh",
+      "geometryUuid": "dce96b6c-3f60-42d9-855c-c151ed3ac8d8",
+      "instanceMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.4210854715202004e-14,
+        0,
+        -7.105427357601002e-15,
+        1
+      ],
+      "supportSurface": false
+    }
+  ],
+  "cameraNear": {
+    "position": [
+      3.2,
+      1.9,
+      3.6
+    ],
+    "target": [
+      0,
+      1.2,
+      0
+    ]
+  },
+  "cameraFull": {
+    "position": [
+      3.111882497829467,
+      4.243883362628023,
+      3.1617545087757484
+    ],
+    "target": [
+      -0.28703469038011065,
+      1.2698308229446411,
+      -0.23716267943382968
+    ]
+  },
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "shots": {
+    "full": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b3/camellia-full.png",
+    "near": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b3/camellia-near.png",
+    "fullRefEmpty": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b3/camellia-full-ref-empty.png",
+    "fullRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b3/camellia-full-ref-removed.png",
+    "nearRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b3/camellia-near-ref-removed.png"
+  },
+  "pixels": {
+    "width": 1440,
+    "height": 900,
+    "fullDiff": {
+      "count": 52249,
+      "bbox": {
+        "minX": 126,
+        "minY": 323,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "nearDiff": {
+      "count": 42140,
+      "bbox": {
+        "minX": 417,
+        "minY": 323,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "uniqueQuantizedColors": 3718,
+    "centerOffsetRatio": {
+      "x": 0.03993055555555555,
+      "y": 0.175
+    }
+  },
+  "assertions": [
+    {
+      "name": "canvas-nonempty: full vs same-pose removed diff pixels > 5000",
+      "pass": true,
+      "detail": "diffPixels=52249"
+    },
+    {
+      "name": "canvas-nonempty: near vs same-pose removed diff pixels > 20000",
+      "pass": true,
+      "detail": "diffPixels=42140"
+    },
+    {
+      "name": "not-solid-color: quantized unique colors > 200",
+      "pass": true,
+      "detail": "uniqueColors=3718"
+    },
+    {
+      "name": "content-centered: shrub bbox center within 30% of canvas center",
+      "pass": true,
+      "detail": "offsetRatio={\"x\":0.03993055555555555,\"y\":0.175} bbox={\"minX\":126,\"minY\":323,\"maxX\":1429,\"maxY\":892}"
+    },
+    {
+      "name": "content-discernible: shrub covers > 2% of viewport in full frame",
+      "pass": true,
+      "detail": "coverage=4.03%"
+    }
+  ],
+  "webglMessages": [
+    "[.WebGL-0x5b940060dc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x5b940060dc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x5b940060dc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x5b940060dc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "passed": true
+}

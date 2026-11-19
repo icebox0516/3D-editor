@@ -89,6 +89,46 @@ import type { YedoensisPresetId } from './legacy/tree/yedoensis/yedoensisShapePr
 import { buildZelkovaGeometry } from './legacy/tree/zelkova/zelkovaGeometry';
 import { ZELKOVA_SHAPE_PROFILES } from './legacy/tree/zelkova/zelkovaShapeProfile';
 import type { ConiferShapeProfile } from './legacy/tree/conifer/coniferShapeProfile';
+// ── 灌木 12 资产（薄适配第三批）：几何工厂签名 buildX(rng, profile, level, preset)
+// 四参全消费（花/果/修剪卡是几何结构差异——卡内容分源），preset 校验后透传工厂；
+// level 三构建档全透传（catalog 声明面 high，工厂能力 = 旧区 levels 全量）。
+import type { ShrubShapeProfile } from './legacy/tree/shrub/shrubShapeProfile';
+import { buildCamelliaGeometry } from './legacy/tree/camellia/camelliaGeometry';
+import { CAMELLIA_SHAPE_PROFILES } from './legacy/tree/camellia/camelliaShapeProfile';
+import type { CamelliaCardPresetId } from './legacy/tree/camellia/camelliaShapeProfile';
+import { buildCercisGeometry } from './legacy/tree/cercis/cercisGeometry';
+import { CERCIS_SHAPE_PROFILES } from './legacy/tree/cercis/cercisShapeProfile';
+import type { CercisCardPresetId } from './legacy/tree/cercis/cercisShapeProfile';
+import { buildEuonymusGeometry } from './legacy/tree/euonymus/euonymusGeometry';
+import { EUONYMUS_SHAPE_PROFILES } from './legacy/tree/euonymus/euonymusShapeProfile';
+import type { EuonymusEnvelopePresetId } from './legacy/tree/euonymus/euonymusShapeProfile';
+import { buildGardeniaGeometry } from './legacy/tree/gardenia/gardeniaGeometry';
+import { GARDENIA_SHAPE_PROFILES } from './legacy/tree/gardenia/gardeniaShapeProfile';
+import type { GardeniaCardPresetId } from './legacy/tree/gardenia/gardeniaShapeProfile';
+import { buildHibiscusGeometry } from './legacy/tree/hibiscus/hibiscusGeometry';
+import { HIBISCUS_SHAPE_PROFILES } from './legacy/tree/hibiscus/hibiscusShapeProfile';
+import type { HibiscusCardPresetId } from './legacy/tree/hibiscus/hibiscusShapeProfile';
+import { buildNandinaGeometry } from './legacy/tree/nandina/nandinaGeometry';
+import { NANDINA_SHAPE_PROFILES } from './legacy/tree/nandina/nandinaShapeProfile';
+import type { NandinaCardPresetId } from './legacy/tree/nandina/nandinaShapeProfile';
+import { buildNeriumGeometry } from './legacy/tree/nerium/neriumGeometry';
+import { NERIUM_SHAPE_PROFILES } from './legacy/tree/nerium/neriumShapeProfile';
+import type { NeriumCardPresetId } from './legacy/tree/nerium/neriumShapeProfile';
+import { buildPittosporumGeometry } from './legacy/tree/pittosporum/pittosporumGeometry';
+import { PITTOPORUM_SHAPE_PROFILES } from './legacy/tree/pittosporum/pittosporumShapeProfile';
+import type { PittosporumCardPresetId } from './legacy/tree/pittosporum/pittosporumShapeProfile';
+import { buildRhododendronGeometry } from './legacy/tree/rhododendron/rhododendronGeometry';
+import { RHODODENDRON_SHAPE_PROFILES } from './legacy/tree/rhododendron/rhododendronShapeProfile';
+import type { RhododendronCardPresetId } from './legacy/tree/rhododendron/rhododendronShapeProfile';
+import { buildRosaGeometry } from './legacy/tree/rosa/rosaGeometry';
+import { ROSA_SHAPE_PROFILES } from './legacy/tree/rosa/rosaShapeProfile';
+import type { RosaCardPresetId } from './legacy/tree/rosa/rosaShapeProfile';
+import { buildSyringaGeometry } from './legacy/tree/syringa/syringaGeometry';
+import { SYRINGA_SHAPE_PROFILES } from './legacy/tree/syringa/syringaShapeProfile';
+import type { SyringaCardPresetId } from './legacy/tree/syringa/syringaShapeProfile';
+import { buildViburnumGeometry } from './legacy/tree/viburnum/viburnumGeometry';
+import { VIBURNUM_SHAPE_PROFILES } from './legacy/tree/viburnum/viburnumShapeProfile';
+import type { ViburnumCardPresetId } from './legacy/tree/viburnum/viburnumShapeProfile';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -178,6 +218,22 @@ const parsePersicaPreset = speciesPresetParser<PersicaPresetId>('persica', ['def
 const parseYedoensisPreset = speciesPresetParser<YedoensisPresetId>('yedoensis', ['default', 'foliage']);
 const parseStumpPreset = speciesPresetParser('stump', ['default', 'decayed']);
 const parseSingleCardTreePreset = speciesPresetParser('tree', ['default']);
+// 灌木批卡位域（catalog 声明面同源）：几何工厂的 preset 形参类型即物种卡位域；
+// euonymus/pittosporum 的材质级变体卡（aurea/albo/variegata）几何与 default
+// 共享——校验按 catalog 全域，几何路由按旧区入口 build 的同一映射（材质级卡
+// → 'default' 自然包络/圆丛），与旧区 asset_shrub_*.asset.ts 逐位一致。
+const parseCamelliaPreset = speciesPresetParser<CamelliaCardPresetId>('camellia', ['default', 'foliage']);
+const parseCercisPreset = speciesPresetParser<CercisCardPresetId>('cercis', ['default', 'foliage']);
+const parseEuonymusPreset = speciesPresetParser('euonymus', ['default', 'clipped', 'aurea', 'albo']);
+const parseGardeniaPreset = speciesPresetParser<GardeniaCardPresetId>('gardenia', ['default', 'foliage']);
+const parseHibiscusPreset = speciesPresetParser<HibiscusCardPresetId>('hibiscus', ['default', 'foliage']);
+const parseNandinaPreset = speciesPresetParser<NandinaCardPresetId>('nandina', ['default', 'autumn']);
+const parseNeriumPreset = speciesPresetParser<NeriumCardPresetId>('nerium', ['default', 'foliage']);
+const parsePittosporumPreset = speciesPresetParser('pittosporum', ['default', 'blossom', 'variegata']);
+const parseRhododendronPreset = speciesPresetParser<RhododendronCardPresetId>('rhododendron', ['default', 'foliage']);
+const parseRosaPreset = speciesPresetParser<RosaCardPresetId>('rosa', ['default', 'foliage']);
+const parseSyringaPreset = speciesPresetParser<SyringaCardPresetId>('syringa', ['default', 'foliage']);
+const parseViburnumPreset = speciesPresetParser<ViburnumCardPresetId>('viburnum', ['default', 'blossom']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -458,6 +514,87 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
       autumnTreePreset(preset);
       return { geometry: buildZelkovaGeometry(rng, profile, level).geometry };
     },
+  }),
+  // ── 灌木 12 资产（薄适配第三批）：几何工厂四参全消费——preset 校验后透传
+  // （花/果卡发射是几何结构差异，D19.2 presetSplitsGeometry 卡内容分源）；
+  // euonymus/pittosporum 材质级变体卡（aurea/albo/variegata）几何路由回
+  // 'default'，映射式与旧区 asset_shrub_*.asset.ts build 内逐位一致；
+  // level 三构建档全透传（catalog 声明面 high，工厂能力 = 旧区 levels 全量）。
+  asset_shrub_camellia: defineGeometry<ShrubShapeProfile>({
+    profiles: CAMELLIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildCamelliaGeometry(rng, profile, level, parseCamelliaPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_cercis: defineGeometry<ShrubShapeProfile>({
+    profiles: CERCIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildCercisGeometry(rng, profile, level, parseCercisPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_euonymus: defineGeometry<ShrubShapeProfile>({
+    profiles: EUONYMUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      // 旧区入口路由：几何只分两包络（clipped 修剪球 ∥ 其余自然圆丛）。
+      const envelope: EuonymusEnvelopePresetId = parseEuonymusPreset(preset) === 'clipped' ? 'clipped' : 'default';
+      return { geometry: buildEuonymusGeometry(rng, profile, level, envelope).geometry };
+    },
+  }),
+  asset_shrub_gardenia: defineGeometry<ShrubShapeProfile>({
+    profiles: GARDENIA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildGardeniaGeometry(rng, profile, level, parseGardeniaPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_hibiscus: defineGeometry<ShrubShapeProfile>({
+    profiles: HIBISCUS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildHibiscusGeometry(rng, profile, level, parseHibiscusPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_nandina: defineGeometry<ShrubShapeProfile>({
+    profiles: NANDINA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildNandinaGeometry(rng, profile, level, parseNandinaPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_nerium: defineGeometry<ShrubShapeProfile>({
+    profiles: NERIUM_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildNeriumGeometry(rng, profile, level, parseNeriumPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_pittosporum: defineGeometry<ShrubShapeProfile>({
+    profiles: PITTOPORUM_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      // 旧区入口路由：variegata 与 default 共享几何（材质级变体）。
+      const card: PittosporumCardPresetId = parsePittosporumPreset(preset) === 'blossom' ? 'blossom' : 'default';
+      return { geometry: buildPittosporumGeometry(rng, profile, level, card).geometry };
+    },
+  }),
+  asset_shrub_rhododendron: defineGeometry<ShrubShapeProfile>({
+    profiles: RHODODENDRON_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildRhododendronGeometry(rng, profile, level, parseRhododendronPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_rosa: defineGeometry<ShrubShapeProfile>({
+    profiles: ROSA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildRosaGeometry(rng, profile, level, parseRosaPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_syringa: defineGeometry<ShrubShapeProfile>({
+    profiles: SYRINGA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildSyringaGeometry(rng, profile, level, parseSyringaPreset(preset)).geometry,
+    }),
+  }),
+  asset_shrub_viburnum: defineGeometry<ShrubShapeProfile>({
+    profiles: VIBURNUM_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildViburnumGeometry(rng, profile, level, parseViburnumPreset(preset)).geometry,
+    }),
   }),
 };
 
