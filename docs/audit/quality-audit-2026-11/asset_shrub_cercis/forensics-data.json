@@ -1,0 +1,276 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T10:20:33.548Z",
+  "canvasTopology": {
+    "main": {
+      "w": 1292,
+      "h": 932,
+      "cssW": 1292,
+      "cssH": 932,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140
+      }
+    ]
+  },
+  "buildTiming": {
+    "timesMs": [
+      73.5,
+      49.2,
+      20.9,
+      16.8,
+      21.5,
+      48,
+      18.4,
+      48.2,
+      20.7,
+      12.6,
+      42,
+      23.4
+    ],
+    "min": 12.6,
+    "median": 23.4,
+    "mean": 32.933
+  },
+  "mountStats": {
+    "mounted": true,
+    "barkTriangles": 4644,
+    "leafTriangles": 562,
+    "flowerTriangles": 1022,
+    "leafCards": 281,
+    "flowerCards": 511,
+    "cardTriangles": 1584,
+    "cardCount": 792
+  },
+  "frames": [
+    {
+      "name": "01-baseline-m14",
+      "note": "M14 复现位（17/35/8——014.9 同参，紫红轴 2.8% 确定性对账）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 81
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "02-empty-m14",
+      "note": "M14 空场（差分基线）",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 91
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "03-near-3m",
+      "note": "近距 3m（朵级设计意图基准——1.04–1.28cm 朵径可辨带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 104
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "04-empty-near-3m",
+      "note": "近距空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 113
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "05-far-25m",
+      "note": "远读 25m（花雾远读带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 126
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "06-empty-far-25m",
+      "note": "25m 空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 134
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "07-far-35m",
+      "note": "远读 35m（crownBlossom 承重观感带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 146
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "08-empty-far-35m",
+      "note": "35m 空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 156
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "09-fat-m14",
+      "note": "fat 对照（alphaTest 0.3——同机位同 seed，fat 方向保留边缘碎片；02 差分）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 172
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "10-thin-m14",
+      "note": "thin 对照（alphaTest 0.65——反向敏感性）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 184
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "11-fat-near-3m",
+      "note": "fat 近距副作用（0.3 @3m——朵缘扩展/糊边检查；04 差分）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 12470,
+          "points": 0,
+          "lines": 802,
+          "frame": 199
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    }
+  ],
+  "alphaTestProbe": {
+    "mats": [
+      {
+        "alphaTest": 0,
+        "transparent": false,
+        "name": "MeshStandardMaterial"
+      },
+      {
+        "alphaTest": 0.5,
+        "transparent": false,
+        "name": "MeshStandardMaterial"
+      }
+    ]
+  }
+}

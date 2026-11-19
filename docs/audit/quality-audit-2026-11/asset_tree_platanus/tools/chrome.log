@@ -1,0 +1,15 @@
+[4352:32320:1116/184150.547:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\admin\.agent-browser\chrome-for-testing\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+[4352:33896:1116/184150.580:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.
+
+DevTools listening on ws://127.0.0.1:9356/devtools/browser/dc979771-75ce-4157-8671-d9af48db24e4
+[4352:31916:1116/184150.583:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.
+[4352:34764:1116/184156.550:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[4352:34764:1116/184156.550:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[4352:34764:1116/184156.553:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[4352:34764:1116/184217.534:ERROR:google_apis\gcm\engine\connection_factory_impl.cc:435] Failed to connect to MCS endpoint with error -118
+[4352:34764:1116/184223.367:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[4352:34764:1116/184314.693:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[4352:34764:1116/184454.362:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[4352:34764:1116/184811.617:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[4352:31916:1116/185005.232:ERROR:mojo\public\cpp\bindings\lib\interface_endpoint_client.cc:748] Message 2 rejected by interface blink.mojom.Widget
+[4352:34764:1116/185526.078:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT

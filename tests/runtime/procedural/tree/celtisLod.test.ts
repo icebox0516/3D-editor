@@ -8,6 +8,8 @@
  *   皮面 24178 / rng 消费 155072 快照延续（快照口径 = 槽内跨档恒等；跨槽消费数随保留
  *   簇数 ±数据分支无关地恒定——保留簇 × 每簇 16 候选，槽间保留簇数不同故总数不同，
  *   夏栎同机制）；
+ *   **meta.triangleCount = slot-0 High 实数（皮 + 叶簇卡两账合计——写死 meta 前用
+ *   build 实测核对的锁，011.3 起族内纪律 011.1 早期成员回填，B1-F2 审计加固）**；
  * - rng 三档恒等：同 seed 三档 rng 消费次数全等 155072（「发射省略不省略消费」纪律）；
  * - 档间同源账目：mid/low 的 stats.clusters / clustersCulled / channels / leafCandidates
  *   与 high 逐位全等（Low 壳卡 = High 簇位表驱动的前提）；
@@ -27,6 +29,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../../src/core/random';
 import { morphSeedOf } from '../../../../src/domain/assets';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
+import { meta } from '../../../../src/runtime/procedural/assets/asset_tree_celtis.asset';
 import { buildCeltisGeometry } from '../../../../src/runtime/procedural/tree/celtis/celtisGeometry';
 import type { CeltisGeometryResult } from '../../../../src/runtime/procedural/tree/celtis/celtisGeometry';
 import { CELTIS_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/celtis/celtisShapeProfile';
@@ -83,6 +86,14 @@ describe('High 逐位不动（缺省档回归锁）', () => {
     expect(stats.barkTriangles).toBe(BARK_TRIS_LOCK);
     expect(calls).toBe(RNG_CALLS_LOCK);
   }, 120000); // T011.1：套件并行负载增长（celtis 加入）后 30s 余量不足，超时上限提至 120s——断言语义零变化
+
+  it('meta.triangleCount = slot-0 High 实数（皮 24178 + 叶簇卡 7594×2 两账合计——写死 meta 前用 build 实测核对的锁；B1-F2 审计回填：011.1 早于「meta 静态账身份锁」纪律成型（011.3 起），后成员补锁时未回填前两例）', () => {
+    const { stats } = buildSlot(0, 'high');
+    expect(
+      meta.triangleCount,
+      'meta.triangleCount 应 = slot-0 High 实测总面（皮拓扑 + 叶簇卡 ×2——恰 2 组无果账）',
+    ).toBe(stats.barkTriangles + stats.leafTriangles);
+  }, 60000);
 });
 
 describe('rng 消费三档恒等（发射省略不省略消费）', () => {

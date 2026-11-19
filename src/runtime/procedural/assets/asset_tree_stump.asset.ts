@@ -29,9 +29,9 @@
  *     （#5 城市枯死树 ≈半米 + P3 中心深色凹陷 + 边缘向心放射裂）
  *  4  高桩撕裂断（变体读向）    0.20–0.30    0.80–1.00      0.08–0.14   撕裂斜断      2     无    无        768
  *     （遗留桩带 80–100 + §3 撕裂读向：阶梯状斜面 + 边缘不齐——torn 唯一槽）
- *  5  萌蘖桩（P4 语素槽）       0.16–0.24    0.55–0.75      0.06–0.10   水平截茬      2     无    14 根     1048
+ *  5  萌蘖桩（P4 语素槽）       0.16–0.24    0.55–0.75      0.06–0.10   水平截茬      2     无    15 根     1068
  *     （P4：D≈15–25 × H≈40–70、径:高 1:2–1:3；桩高带含萌条尖（桩体 = E−萌条
- *      升高），萌条 = 顶缘环状放射斜上 14 根细锥管——Spec #11 15–25 预算内减配）
+ *      升高），萌条 = 顶缘环状放射斜上 15 根细锥管——Spec #11 15–25 带下界值）
  * 差异轴护栏见下「形态护栏」；桩高带为语义带非互斥带（槽 3/5 高度带重叠——以
  * 心腐/萌蘖语素分化，径级与断面读向才是护栏轴）。
  *
@@ -119,8 +119,8 @@
  * ── 面数账（工程记录；单槽 ≤1500 线——027.1 同域档，主代理定档）────
  * 结构计数槽内恒定：径向 32 段 × 高度 6 段 × 顶面同心 6 环——侧壁 384 tri +
  * 底盖 32 + 断面 352（中心扇 32 + 5 带 ×64）= 桩体 768 tri/槽（槽 0–4）；
- * 槽 5 萌蘖 = 768 + 14 萌条 × 20（锥管 5 段闭合）= 1048 tri。meta.triangleCount
- * = 1048（多槽上界实数 = 槽 5）。canonical 槽实测（探针）见 meta.proceduralProfile。
+ * 槽 5 萌蘖 = 768 + 15 萌条 × 20（锥管 5 段闭合）= 1068 tri。meta.triangleCount
+ * = 1068（多槽上界实数 = 槽 5）。canonical 槽实测（探针）见 meta.proceduralProfile。
  *
  * 边界：单档缺省（不声明 levels/representations；params.level 忽略——恒 high，
  * 请求他档回落本档为防御面）；每次调用 new 全部 geometry/material（所有权随调用
@@ -175,7 +175,7 @@ export interface StumpSlotSpec {
   heartRot: boolean;
   /** 萌蘖（true = 顶缘环状萌条——Spec §7 P4 语素，1 槽） */
   shoots: boolean;
-  /** 萌条数（结构计数恒定——Spec #11 15–25 根预算内减配） */
+  /** 萌条数（结构计数恒定——Spec #11 15–25 根带下界值） */
   shootCount: number;
   /** 径向分段（结构计数——面数账） */
   radialSegs: number;
@@ -227,12 +227,12 @@ export const TREE_STUMP_SLOTS: readonly StumpSlotSpec[] = [
     heartRot: false, shoots: false, shootCount: 0,
     radialSegs: 32, heightSegs: 6, capRings: 6,
   },
-  { // 槽 5 萌蘖桩（P4：D≈15–25 × 桩体 40–70 + 萌条尖；顶缘环状 14 萌条放射斜上）
+  { // 槽 5 萌蘖桩（P4：D≈15–25 × 桩体 40–70 + 萌条尖；顶缘环状 15 萌条放射斜上）
     cut: 'flat', diameter: [0.16, 0.24], height: [0.55, 0.75], burial: [0.06, 0.1],
     ellipse: [0.02, 0.06], flare: [0.08, 0.15], flareBand: [0.28, 0.45],
     lobAmp: [0.01, 0.024], topVar: [0.008, 0.02], rimVar: [0.012, 0.026],
     tornDrop: [0, 0], tornSteps: 0, cracks: 2, crackDepth: [0.24, 0.4],
-    heartRot: false, shoots: true, shootCount: 14,
+    heartRot: false, shoots: true, shootCount: 15,
     radialSegs: 32, heightSegs: 6, capRings: 6,
   },
 ];
@@ -608,7 +608,7 @@ export const meta: ProceduralAssetMeta = {
     { id: 'decayed', label: '腐朽', swatch: '#57524b' }, // 皮剥落灰暗端基调（剥落谱/苔覆语义归 Step 2 材质评估）
   ],
   proceduralProfile: { heightRange: { min: 0.28, max: 1.1 }, widthRange: { min: 0.25, max: 0.65 } }, // 全高（maxY−minY 含埋深段——027.1 口径统一）跨 6 槽 canonical 实测带（探针 2026-10-31：槽 2 矮桩 0.284 最小 / 槽 4 高桩 1.101 最大；宽幅槽 1 大径 0.655 / 窄幅槽 2 0.245）
-  triangleCount: 1048, // 多槽上界实数 = 槽 5（768 桩体 + 14 萌条 ×20）；槽 0–4 = 768（模块头面数账）
+  triangleCount: 1068, // 多槽上界实数 = 槽 5（768 桩体 + 15 萌条 ×20）；槽 0–4 = 768（模块头面数账）
 };
 
 export function build(params?: ProceduralBuildParams): InstanceSource {

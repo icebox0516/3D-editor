@@ -35,9 +35,9 @@
  *      车，任务书裁定 6）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityPoleMetalMaterial, createFacilityWornFrameMetalMaterial } from '../materials/facilityMaterials';
 
 /** 圈管半径（Φ40，照片比读 Φ30–50 级自定记档） */
@@ -108,20 +108,15 @@ export function build(): InstanceSource {
     parts.push(bolt);
   }
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Cylinder/Torus/Box 属性集应一致）`);
-
   const stainless = createFacilityPoleMetalMaterial({ color: 0xb4b8bc, metalness: 0.9, roughness: 0.35 }); // 304 不锈钢原色（+拉丝注入）
   const plateMetal = createFacilityWornFrameMetalMaterial({ color: 0x9aa0a5, metalness: 0.85, roughness: 0.4 }); // 钢制底板（+拉丝/缘磨损注入）
-  return {
-    geometry: merged,
-    material: [
-      stainless, stainless, stainless, // 0–2 圈口 1（低）
-      stainless, stainless, stainless, // 3–5 圈口 2（高）
-      stainless, stainless, stainless, // 6–8 圈口 3（低）
-      stainless, stainless, stainless, // 9–11 圈口 4（高）
-      plateMetal, plateMetal, plateMetal, // 12–14 底板 + 栓头 ×2
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：15 部件 → 2 组段（stainless 0–11 / plateMetal 12–14）＝ 2 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    stainless, stainless, stainless, // 0–2 圈口 1（低）
+    stainless, stainless, stainless, // 3–5 圈口 2（高）
+    stainless, stainless, stainless, // 6–8 圈口 3（低）
+    stainless, stainless, stainless, // 9–11 圈口 4（高）
+    plateMetal, plateMetal, plateMetal, // 12–14 底板 + 栓头 ×2
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

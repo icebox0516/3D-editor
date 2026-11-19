@@ -1,0 +1,66 @@
+=== T030.5 Step 3b GLSL 真实编译验证（Vite dev :5175 + headless Chrome CDP :9338）===
+page: http://localhost:5175/docs/acceptance/t030/030.5/_step3b/verify.html
+date: 2026-11-12T15:37:49.288Z
+
+=== window.__ventricosaVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "ventricosa:culm+dither",
+        "ventricosa:leaf+dither",
+        "ventricosa:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "ventricosa:culm:mid+dither",
+        "ventricosa:leaf:mid+dither",
+        "ventricosa:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "ventricosa:culm:low+dither",
+        "ventricosa:leaf:low+dither",
+        "ventricosa:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "ventricosa:culm:low+dither",
+        "ventricosa:leaf:low+dither",
+        "ventricosa:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 761
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true

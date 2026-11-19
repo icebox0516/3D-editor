@@ -1,0 +1,335 @@
+<!doctype html>
+<!-- T034 质量审计 2026-11 · asset_bamboo_fortunei（菲白竹）疑点 B6-F1 取证页。
+     疑点：草本档壳适配（CANOPY_SHELL_MARGIN 0.06m / SHELL_RATIO_CAP 2.30——
+     fortuneiGeometry.ts:297-307）后 canopy 档 y 比（= canopy bbox y 跨度 / high
+     bbox y 跨度，基线同式 bamboo-baseline.mjs:529-537）仍达 1.273613（基线
+     spanRatio.fortunei.y 上沿）——远距 canopy 出图判定适配后残余越界是否可读。
+     环境 = parkbench verify-page 同源复刻（day 预设 IBL + LEGACY 太阳 + 地面 +
+     5m 产品网格 + 1m 审计网格）；canopy 表示源 = speciesRegistry.ts:4986-4993
+     independentCanopy 行同构直调（buildFortuneiCanopyGeometry +
+     createFortuneiMaterials(profile,'canopy',preset)——registry 单源分流同款，
+     就地复刻避免拖入 5k 行注册表，先例 parkbench :12-13 注记同法）。
+     风冻结：TimeBridgedMaterial 契约（fortuneiMaterials.ts:309-311）——材质级
+     uniforms.uTime 恒 0（自建页无 TimeUniformService 推进 = 静止相位）。
+     数据挂 window.__bfAudit；CDP 逐帧截图（shoot.mjs）。 -->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>B6-F1 fortunei canopy 取证</title>
+<style>html,body{margin:0;padding:0;background:#202428;}canvas{display:block;}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { build, meta } from '/src/runtime/procedural/assets/asset_bamboo_fortunei.asset';
+import { buildFortuneiGeometry, buildFortuneiCanopyGeometry } from '/src/runtime/procedural/tree/fortunei/fortuneiGeometry';
+import { createFortuneiMaterials } from '/src/runtime/procedural/tree/fortunei/fortuneiMaterials';
+import { FORTUNEI_SHAPE_PROFILES } from '/src/runtime/procedural/tree/fortunei/fortuneiShapeProfile';
+import { mulberry32 } from '/src/core/random';
+import { morphSeedOf } from '/src/domain/assets';
+import { setupSkyEnvironment, createRendererPmremFactory, defaultSkyCoreFactory } from '/src/runtime/environment/environmentSetup';
+import { environmentPresetOf } from '/src/runtime/environment/environmentPresets';
+import { sunDirectionOf, DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG, LEGACY_SUN_DISTANCE } from '/src/runtime/environment/sunDirection';
+
+const issues = [];
+const W = 1280, H = 800, FOV = 45;
+
+function freezeMaterials(mats) {
+  for (const m of mats) {
+    const u = m.uniforms?.uTime;
+    if (u) u.value = 0; // 锚点取证冻结风相位（stage freezeTime 同义）
+  }
+}
+
+// ── 8 槽 y 比复现（基线同式：spans[tier].y = bbox y 跨度；yCanopy = canopy/high）──
+const slotQuant = [];
+for (let slot = 0; slot < 8; slot++) {
+  const seed = morphSeedOf(meta.id, slot);
+  const profile = FORTUNEI_SHAPE_PROFILES[Math.min(slot, FORTUNEI_SHAPE_PROFILES.length - 1)];
+  const { geometry: gh } = buildFortuneiGeometry(mulberry32(seed), profile, 'high');
+  const { geometry: gc } = buildFortuneiCanopyGeometry(mulberry32(seed), profile);
+  gh.computeBoundingBox(); gc.computeBoundingBox();
+  const yH = gh.boundingBox.max.y - gh.boundingBox.min.y;
+  const yC = gc.boundingBox.max.y - gc.boundingBox.min.y;
+  const xzH = Math.max(gh.boundingBox.max.x - gh.boundingBox.min.x, gh.boundingBox.max.z - gh.boundingBox.min.z);
+  const xzC = Math.max(gc.boundingBox.max.x - gc.boundingBox.min.x, gc.boundingBox.max.z - gc.boundingBox.min.z);
+  slotQuant.push({
+    slot, seed,
+    high: { y: yH, xz: xzH, minY: gh.boundingBox.min.y },
+    canopy: { y: yC, xz: xzC, minY: gc.boundingBox.min.y },
+    yRatio: yC / yH, xzRatio: xzC / xzH,
+  });
+}
+const maxSlot = slotQuant.reduce((m, s) => (s.yRatio > m.yRatio ? s : m), slotQuant[0]);
+
+async function main() {
+  const canvas = document.createElement('canvas');
+  document.body.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.onShaderError = (gl, program, glVs, glFs) => {
+    issues.push(`onShaderError: vs=${gl.getShaderInfoLog(glVs) ?? ''} fs=${gl.getShaderInfoLog(glFs) ?? ''}`);
+  };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(FOV, W / H, 0.1, 8000);
+  const envGroup = new THREE.Group();
+  scene.add(envGroup);
+
+  const preset = environmentPresetOf('day');
+  const skyEnv = setupSkyEnvironment({
+    scene, envGroup, preset,
+    createSky: defaultSkyCoreFactory,
+    createPmrem: createRendererPmremFactory(renderer),
+  });
+  const sunDir = skyEnv.mode === 'sky' ? skyEnv.sky.sunDirection : sunDirectionOf(DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG);
+  const sun = new THREE.DirectionalLight(preset.sun.color, preset.sun.intensity);
+  sun.position.set(sunDir.x * LEGACY_SUN_DISTANCE, sunDir.y * LEGACY_SUN_DISTANCE, sunDir.z * LEGACY_SUN_DISTANCE);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -160; sun.shadow.camera.right = 160;
+  sun.shadow.camera.top = 160; sun.shadow.camera.bottom = -160;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 400;
+  sun.shadow.bias = -0.0004;
+  envGroup.add(sun);
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(2000, 2000),
+    new THREE.MeshStandardMaterial({ color: preset.groundColor, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  envGroup.add(ground);
+  const grid5m = new THREE.GridHelper(2000, 400, preset.gridMajor, preset.gridMinor);
+  grid5m.material.transparent = true; grid5m.material.opacity = 0.45;
+  grid5m.material.depthWrite = false;
+  grid5m.material.polygonOffset = true; grid5m.material.polygonOffsetFactor = -1; grid5m.material.polygonOffsetUnits = -1;
+  grid5m.position.y = 0.02;
+  envGroup.add(grid5m);
+  const grid1m = new THREE.GridHelper(10, 10, 0x5d89a6, 0x5d89a6); // 审计辅助 1m 网格（非产品）
+  grid1m.material.transparent = true; grid1m.material.opacity = 0.5;
+  grid1m.material.depthWrite = false;
+  grid1m.position.y = 0.021;
+  envGroup.add(grid1m);
+
+  // ── 构建 + 计时（slot-0；cold = 首建，warm = 立即重建）────────────
+  const seed0 = morphSeedOf(meta.id, 0);
+  const t0 = performance.now();
+  const highSrc = build({ seed: seed0, level: 'high', preset: 'default' });
+  const highColdMs = performance.now() - t0;
+  const t1 = performance.now();
+  const highSrc2 = build({ seed: seed0, level: 'high', preset: 'default' });
+  const highWarmMs = performance.now() - t1;
+  highSrc2.geometry.dispose(); for (const m of highSrc2.material) m.dispose();
+  const t2 = performance.now();
+  const canSrc = (() => {
+    const { geometry } = buildFortuneiCanopyGeometry(mulberry32(seed0), FORTUNEI_SHAPE_PROFILES[0]);
+    const { culm, canopy, canopyDepth } = createFortuneiMaterials(FORTUNEI_SHAPE_PROFILES[0], 'canopy', 'default');
+    return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+  })();
+  const canopyColdMs = performance.now() - t2;
+  const t3 = performance.now();
+  const canSrc2 = (() => {
+    const { geometry } = buildFortuneiCanopyGeometry(mulberry32(seed0), FORTUNEI_SHAPE_PROFILES[0]);
+    const { culm, canopy } = createFortuneiMaterials(FORTUNEI_SHAPE_PROFILES[0], 'canopy', 'default');
+    return { geometry, material: [culm, canopy] };
+  })();
+  const canopyWarmMs = performance.now() - t3;
+  canSrc2.geometry.dispose(); for (const m of canSrc2.material) m.dispose();
+
+  freezeMaterials(highSrc.material); freezeMaterials(canSrc.material);
+  highSrc.geometry.computeBoundingBox();
+  canSrc.geometry.computeBoundingBox();
+  highSrc.geometry.computeBoundingSphere();
+  canSrc.geometry.computeBoundingSphere();
+  const rHigh = highSrc.geometry.boundingSphere.radius;
+  const rCan = canSrc.geometry.boundingSphere.radius;
+  // 判定距离以 high 档 r 锚定（表示链 midToCanopy=16 切换那一刻资产 r 口径——
+  // lodEvaluation.ts:7 m=(d/r)·tan(fovY/2)；两 rep 的实际 m 值均回报）
+  const tanHalf = Math.tan((FOV * Math.PI / 180) / 2);
+  const distOf = (m) => m * rHigh / tanHalf;
+  const D16 = distOf(16), D30 = distOf(30), D60 = distOf(60);
+  // field 视距：单丛 m≈20 / m≈45 对应绝对距离（field 丛同 slot 源）
+  const D20F = distOf(20), D45F = distOf(45);
+
+  const highStripedSrc = build({ seed: seed0, level: 'high', preset: 'striped' });
+  freezeMaterials(highStripedSrc.material);
+  const canStripedSrc = (() => {
+    const { geometry } = buildFortuneiCanopyGeometry(mulberry32(seed0), FORTUNEI_SHAPE_PROFILES[0]);
+    const { culm, canopy } = createFortuneiMaterials(FORTUNEI_SHAPE_PROFILES[0], 'canopy', 'striped');
+    return { geometry, material: [culm, canopy] };
+  })();
+  freezeMaterials(canStripedSrc.material);
+
+  const mkMesh = (src) => {
+    const mesh = new THREE.Mesh(src.geometry, src.material);
+    mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    return mesh;
+  };
+  const soloHigh = mkMesh(highSrc); scene.add(soloHigh);
+  const soloHighStriped = mkMesh(highStripedSrc); scene.add(soloHighStriped);
+  const soloCanopy = mkMesh(canSrc); scene.add(soloCanopy);
+  const soloCanopyStriped = mkMesh(canStripedSrc); scene.add(soloCanopyStriped);
+
+  // pair 组：左 high 右 canopy（同 seed 同光照同机位——剪影高差并排直接对比）
+  const pairGroup = new THREE.Group(); scene.add(pairGroup);
+  const pairHigh = mkMesh(highSrc); pairHigh.position.x = -2.0; pairGroup.add(pairHigh);
+  const pairCanopy = mkMesh(canSrc); pairCanopy.position.x = +2.0; pairGroup.add(pairCanopy);
+
+  // ── field 片植（25 丛 × 1.4m 交叠成片——030.6 Step4 groundcover 工程布置口径；
+  //    slot 循环 + rng 播点抖动 = 产品散布近似；每 slot 一份源 + InstancedMesh）──
+  const FIELD_N = 25, SPACING = 1.4;
+  const rng = mulberry32(20261116);
+  const placements = [];
+  for (let i = 0; i < FIELD_N; i++) {
+    const gx = i % 5, gz = Math.floor(i / 5);
+    placements.push({
+      slot: (i * 7 + 3) % 8,
+      x: (gx - 2) * SPACING + (rng() - 0.5) * 0.5,
+      z: (gz - 2) * SPACING + (rng() - 0.5) * 0.5,
+      rot: rng() * Math.PI * 2,
+      scale: 1 + (rng() - 0.5) * 0.16,
+    });
+  }
+  const fieldGroupHigh = new THREE.Group(); scene.add(fieldGroupHigh);
+  const fieldGroupCan = new THREE.Group(); scene.add(fieldGroupCan);
+  const fieldStats = { high: { instances: 0, sources: 0 }, canopy: { instances: 0, sources: 0 } };
+  for (let slot = 0; slot < 8; slot++) {
+    const inst = placements.filter((p) => p.slot === slot);
+    if (!inst.length) continue;
+    const seed = morphSeedOf(meta.id, slot);
+    const profile = FORTUNEI_SHAPE_PROFILES[Math.min(slot, FORTUNEI_SHAPE_PROFILES.length - 1)];
+    const hSrc = build({ seed, level: 'high', preset: 'default' });
+    freezeMaterials(hSrc.material);
+    const cGeo = buildFortuneiCanopyGeometry(mulberry32(seed), profile).geometry;
+    const cMats = createFortuneiMaterials(profile, 'canopy', 'default');
+    freezeMaterials([cMats.culm, cMats.canopy]);
+    for (const [grp, geo, mats, key] of [
+      [fieldGroupHigh, hSrc.geometry, hSrc.material, 'high'],
+      [fieldGroupCan, cGeo, [cMats.culm, cMats.canopy], 'canopy'],
+    ]) {
+      const im = new THREE.InstancedMesh(geo, mats, inst.length);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+      const pos = new THREE.Vector3(), scl = new THREE.Vector3();
+      inst.forEach((p, k) => {
+        pos.set(p.x, 0, p.z); scl.setScalar(p.scale);
+        q.setFromAxisAngle(up, p.rot);
+        m4.compose(pos, q, scl);
+        im.setMatrixAt(k, m4);
+      });
+      im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false;
+      grp.add(im);
+      fieldStats[key].instances += inst.length; fieldStats[key].sources += 1;
+    }
+  }
+
+  function placeCamera(targetY, dist, azDeg, elDeg) {
+    const az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+    camera.position.set(
+      dist * Math.cos(el) * Math.sin(az),
+      targetY + dist * Math.sin(el),
+      dist * Math.cos(el) * Math.cos(az),
+    );
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }
+  function setVisibility(mode) {
+    soloHigh.visible = mode === 'solo-high';
+    soloHighStriped.visible = mode === 'solo-high-striped';
+    soloCanopy.visible = mode === 'solo-canopy';
+    soloCanopyStriped.visible = mode === 'solo-canopy-striped';
+    pairGroup.visible = mode === 'pair';
+    fieldGroupHigh.visible = mode === 'field-high';
+    fieldGroupCan.visible = mode === 'field-canopy';
+  }
+
+  const M3 = { d: 1.5, az: 35, el: 8 }; // 030.6 Step4 near-1p5 同参（身份基线可比）
+  const VIEWS = {
+    'near-high-default': { mode: 'solo-high', fov: 42, tY: 0.22, ...M3 },
+    'near-high-striped': { mode: 'solo-high-striped', fov: 42, tY: 0.22, ...M3 },
+    'near-canopy': { mode: 'solo-canopy', fov: 42, tY: 0.22, ...M3 },
+    'near-canopy-striped': { mode: 'solo-canopy-striped', fov: 42, tY: 0.22, ...M3 },
+    'pair-m16': { mode: 'pair', tY: 0.25, d: D16, az: 35, el: 8 },
+    'pair-m30': { mode: 'pair', tY: 0.25, d: D30, az: 35, el: 8 },
+    'pair-m60': { mode: 'pair', tY: 0.25, d: D60, az: 35, el: 8 },
+    'solo-high-m16': { mode: 'solo-high', tY: 0.25, d: D16, az: 35, el: 8 },
+    'solo-canopy-m16': { mode: 'solo-canopy', tY: 0.25, d: D16, az: 35, el: 8 },
+    'empty-m16': { mode: 'empty', tY: 0.25, d: D16, az: 35, el: 8 },
+    'solo-high-m30': { mode: 'solo-high', tY: 0.25, d: D30, az: 35, el: 8 },
+    'solo-canopy-m30': { mode: 'solo-canopy', tY: 0.25, d: D30, az: 35, el: 8 },
+    'empty-m30': { mode: 'empty', tY: 0.25, d: D30, az: 35, el: 8 },
+    'solo-high-m60': { mode: 'solo-high', tY: 0.25, d: D60, az: 35, el: 8 },
+    'solo-canopy-m60': { mode: 'solo-canopy', tY: 0.25, d: D60, az: 35, el: 8 },
+    'empty-m60': { mode: 'empty', tY: 0.25, d: D60, az: 35, el: 8 },
+    'field-canopy-m20': { mode: 'field-canopy', tY: 0.3, d: D20F, az: 35, el: 20 },
+    'field-high-m20': { mode: 'field-high', tY: 0.3, d: D20F, az: 35, el: 20 },
+    'field-canopy-m45': { mode: 'field-canopy', tY: 0.3, d: D45F, az: 35, el: 20 },
+    'field-high-m45': { mode: 'field-high', tY: 0.3, d: D45F, az: 35, el: 20 },
+    'field-empty-m20': { mode: 'empty', tY: 0.3, d: D20F, az: 35, el: 20 },
+  };
+
+  let lastInfo = null;
+  const setView = (name) => {
+    const v = VIEWS[name];
+    if (!v) return `unknown view: ${name}`;
+    setVisibility(v.mode);
+    camera.fov = v.fov ?? FOV;
+    placeCamera(v.tY, v.d, v.az, v.el);
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    lastInfo = {
+      view: name, mode: v.mode,
+      calls: renderer.info.render.calls,
+      triangles: renderer.info.render.triangles,
+      geometries: renderer.info.memory.geometries,
+      textures: renderer.info.memory.textures,
+      programs: renderer.info.programs?.length ?? -1,
+    };
+    return true;
+  };
+  for (const name of Object.keys(VIEWS)) setView(name); // 预热（shader 编译进预热）
+
+  window.__bfAudit = {
+    ready: true,
+    canvas: { w: canvas.width, h: canvas.height },
+    webgl2: renderer.capabilities.isWebGL2 === true,
+    env: { mode: skyEnv.mode, preset: 'day', iblIntensity: scene.environmentIntensity },
+    meta: { id: meta.id, name: meta.name, taxonomy: meta.taxonomy, representations: meta.representations, proceduralProfile: meta.proceduralProfile },
+    question: {
+      yRatioDef: 'canopy bbox y-span / high bbox y-span（bamboo-baseline.mjs:529-537 同式）',
+      baselineFortuneiY: [0.990696, 1.273613],
+      adaptation: { CANOPY_SHELL_MARGIN: 0.06, SHELL_RATIO_CAP: 2.30 },
+      lodThresholds: { highToMid: 6, midToCanopy: 16, canopyToCulled: 60, source: 'src/domain/lod/lodPolicy.ts:14-17' },
+    },
+    quant: {
+      slots: slotQuant,
+      maxSlot: { slot: maxSlot.slot, yRatio: maxSlot.yRatio },
+      yBandObserved: [Math.min(...slotQuant.map((s) => s.yRatio)), Math.max(...slotQuant.map((s) => s.yRatio))],
+    },
+    radii: { high: rHigh, canopy: rCan },
+    distances: {
+      m16: D16, m30: D30, m60: D60, fieldM20: D20F, fieldM45: D45F,
+      effectiveM: { atD16: { high: D16 * tanHalf / rHigh, canopy: D16 * tanHalf / rCan }, note: 'high r 锚定；canopy r 略大 ⇒ canopy 实际 m 略小' },
+    },
+    timingMs: {
+      highCold: Math.round(highColdMs * 100) / 100, highWarm: Math.round(highWarmMs * 100) / 100,
+      canopyCold: Math.round(canopyColdMs * 100) / 100, canopyWarm: Math.round(canopyWarmMs * 100) / 100,
+    },
+    field: { n: FIELD_N, spacing: SPACING, ...fieldStats },
+    views: Object.keys(VIEWS),
+    setView,
+    get lastInfo() { return lastInfo; },
+    get issues() { return issues; },
+    get glError() { return renderer.getContext().getError(); },
+  };
+}
+main().catch((err) => {
+  window.__bfAudit = { ready: true, failed: String(err?.stack ?? err) };
+});
+</script>
+</body>
+</html>

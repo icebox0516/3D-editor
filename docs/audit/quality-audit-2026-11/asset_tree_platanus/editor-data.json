@@ -1,0 +1,59 @@
+{
+ "canary": {
+  "canvasCount": 3,
+  "canvases": [
+   {
+    "w": 1292,
+    "h": 932,
+    "x": 0,
+    "y": 0
+   },
+   {
+    "w": 88,
+    "h": 88,
+    "x": 12,
+    "y": 832
+   },
+   {
+    "w": 198,
+    "h": 138,
+    "x": 1080,
+    "y": 780
+   }
+  ],
+  "main": {
+   "w": 1292,
+   "h": 932,
+   "x": 0,
+   "y": 0
+  },
+  "viewport": {
+   "w": 1920,
+   "h": 1080
+  }
+ },
+ "stats": {
+  "baseline": {
+   "mounted": true,
+   "barkTriangles": 27168,
+   "leafTriangles": 3368,
+   "leafCards": 1684
+  },
+  "edge35": {
+   "mounted": true,
+   "barkTriangles": 27168,
+   "leafTriangles": 3368,
+   "leafCards": 1684
+  }
+ },
+ "steps": [
+  "baseline-25m",
+  "crown-edge-11m-az35",
+  "crown-edge-11m-az110",
+  "crown-edge-11m-az245",
+  "fruit-near-6m",
+  "fruit-near-4m",
+  "autumn-crown-11m-az35"
+ ],
+ "errorCount": 0
+}

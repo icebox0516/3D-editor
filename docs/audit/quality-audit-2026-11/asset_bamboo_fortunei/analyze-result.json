@@ -1,0 +1,172 @@
+{
+ "threshold": 10,
+ "solo": {
+  "m16": {
+   "high": {
+    "bbox": [
+     394,
+     407,
+     613,
+     657
+    ],
+    "px": 340,
+    "h": 14,
+    "w": 45
+   },
+   "canopy": {
+    "bbox": [
+     395,
+     408,
+     609,
+     666
+    ],
+    "px": 489,
+    "h": 14,
+    "w": 58
+   },
+   "deltaH": 0,
+   "pixelYRatio": 1.0,
+   "topExceedPx": -1,
+   "bottomDropPx": 1,
+   "widthDeltaPx": 13
+  },
+  "m30": {
+   "high": {
+    "bbox": [
+     397,
+     403,
+     628,
+     649
+    ],
+    "px": 91,
+    "h": 7,
+    "w": 22
+   },
+   "canopy": {
+    "bbox": [
+     397,
+     404,
+     624,
+     652
+    ],
+    "px": 133,
+    "h": 8,
+    "w": 29
+   },
+   "deltaH": 1,
+   "pixelYRatio": 1.1429,
+   "topExceedPx": 0,
+   "bottomDropPx": 1,
+   "widthDeltaPx": 7
+  },
+  "m60": {
+   "high": {
+    "bbox": [
+     399,
+     401,
+     636,
+     642
+    ],
+    "px": 11,
+    "h": 3,
+    "w": 7
+   },
+   "canopy": {
+    "bbox": [
+     399,
+     401,
+     632,
+     645
+    ],
+    "px": 18,
+    "h": 3,
+    "w": 14
+   },
+   "deltaH": 0,
+   "pixelYRatio": 1.0,
+   "topExceedPx": 0,
+   "bottomDropPx": 0,
+   "widthDeltaPx": 7
+  }
+ },
+ "field": {
+  "canopy": {
+   "bbox": [
+    371,
+    441,
+    538,
+    735
+   ],
+   "px": 7350,
+   "h": 71,
+   "w": 198
+  },
+  "high": {
+   "bbox": [
+    371,
+    439,
+    544,
+    728
+   ],
+   "px": 6299,
+   "h": 69,
+   "w": 185
+  }
+ },
+ "pair": {
+  "m16": {
+   "leftHigh": {
+    "top": 392,
+    "bottom": 400,
+    "h": 9,
+    "w": 29,
+    "px": 35
+   },
+   "rightCanopy": {
+    "top": 399,
+    "bottom": 408,
+    "h": 10,
+    "w": 28,
+    "px": 217
+   },
+   "deltaH": 1,
+   "pixelYRatio": 1.1111
+  },
+  "m30": {
+   "leftHigh": {
+    "top": 396,
+    "bottom": 398,
+    "h": 3,
+    "w": 13,
+    "px": 8
+   },
+   "rightCanopy": {
+    "top": 400,
+    "bottom": 404,
+    "h": 5,
+    "w": 13,
+    "px": 51
+   },
+   "deltaH": 2,
+   "pixelYRatio": 1.6667
+  },
+  "m60": {
+   "leftHigh": {
+    "top": 398,
+    "bottom": 398,
+    "h": 1,
+    "w": 1,
+    "px": 1
+   },
+   "rightCanopy": {
+    "top": 400,
+    "bottom": 401,
+    "h": 2,
+    "w": 7,
+    "px": 14
+   },
+   "deltaH": 1,
+   "pixelYRatio": 2.0
+  }
+ }
+}

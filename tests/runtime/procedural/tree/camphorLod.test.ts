@@ -7,6 +7,8 @@
  * - High 逐位不动：缺省调用（profile + level 双缺省）= 显式 'high' 逐位相等；slot-0
  *   皮面 20782 / rng 消费 147058 快照延续（快照口径 = 槽内跨档恒等；跨槽消费数随保留
  *   簇数变化——朴树同机制）；
+ *   **meta.triangleCount = slot-0 High 实数（皮 + 叶簇卡两账合计——写死 meta 前用
+ *   build 实测核对的锁，011.3 起族内纪律 011.2 早期成员回填，B1-F2 审计加固）**；
  * - rng 三档恒等：同 seed 三档 rng 消费次数全等 147058（「发射省略不省略消费」纪律）；
  * - 档间同源账目：mid/low 的 stats.clusters / clustersCulled / channels / leafCandidates
  *   与 high 逐位全等（Low 壳卡 = High 簇位表驱动的前提）；
@@ -27,6 +29,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { mulberry32 } from '../../../../src/core/random';
 import { morphSeedOf } from '../../../../src/domain/assets';
 import type { ProceduralLevel } from '../../../../src/domain/assets';
+import { meta } from '../../../../src/runtime/procedural/assets/asset_tree_camphor.asset';
 import { buildCamphorGeometry } from '../../../../src/runtime/procedural/tree/camphor/camphorGeometry';
 import type { CamphorGeometryResult } from '../../../../src/runtime/procedural/tree/camphor/camphorGeometry';
 import { CAMPHOR_SHAPE_PROFILES } from '../../../../src/runtime/procedural/tree/camphor/camphorShapeProfile';
@@ -83,6 +86,14 @@ describe('High 逐位不动（缺省档回归锁）', () => {
     expect(stats.barkTriangles).toBe(BARK_TRIS_LOCK);
     expect(calls).toBe(RNG_CALLS_LOCK);
   }, 120000);
+
+  it('meta.triangleCount = slot-0 High 实数（皮 20782 + 叶簇卡 6460×2 两账合计——写死 meta 前用 build 实测核对的锁；B1-F2 审计回填：011.2 早于「meta 静态账身份锁」纪律成型（011.3 起），后成员补锁时未回填前两例）', () => {
+    const { stats } = buildSlot(0, 'high');
+    expect(
+      meta.triangleCount,
+      'meta.triangleCount 应 = slot-0 High 实测总面（皮拓扑 + 叶簇卡 ×2——恰 2 组无果账）',
+    ).toBe(stats.barkTriangles + stats.leafTriangles);
+  }, 60000);
 });
 
 describe('rng 消费三档恒等（发射省略不省略消费）', () => {

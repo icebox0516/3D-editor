@@ -1,0 +1,434 @@
+{
+  "page": "http://localhost:5197/docs/audit/quality-audit-2026-11/asset_bamboo_fortunei/tools/verify.html",
+  "date": "2026-11-16T06:32:34.009Z",
+  "canary": {
+    "renderers": 1,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "note": "单 WebGLRenderer 最小页（无编辑器三上下文拓扑）——canvas 即唯一视口，renderer.info 与截图同源该 canvas，无错绑面"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day",
+      "iblIntensity": 0.15
+    },
+    "meta": {
+      "id": "asset_bamboo_fortunei",
+      "name": "菲白竹",
+      "taxonomy": {
+        "category": "plant",
+        "family": "bamboo"
+      },
+      "representations": [
+        "high",
+        "mid",
+        "canopy"
+      ],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.4,
+          "max": 0.6
+        },
+        "widthRange": {
+          "min": 2.11,
+          "max": 2.3
+        }
+      }
+    },
+    "question": {
+      "yRatioDef": "canopy bbox y-span / high bbox y-span（bamboo-baseline.mjs:529-537 同式）",
+      "baselineFortuneiY": [
+        0.990696,
+        1.273613
+      ],
+      "adaptation": {
+        "CANOPY_SHELL_MARGIN": 0.06,
+        "SHELL_RATIO_CAP": 2.3
+      },
+      "lodThresholds": {
+        "highToMid": 6,
+        "midToCanopy": 16,
+        "canopyToCulled": 60,
+        "source": "src/domain/lod/lodPolicy.ts:14-17"
+      }
+    },
+    "quant": {
+      "slots": [
+        {
+          "slot": 0,
+          "seed": 2519492881,
+          "high": {
+            "y": 0.48660901188850403,
+            "xz": 2.1875455379486084,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5228716731071472,
+            "xz": 2.404719591140747,
+            "minY": 0
+          },
+          "yRatio": 1.0745211459975015,
+          "xzRatio": 1.0992775004792794
+        },
+        {
+          "slot": 1,
+          "seed": 3816916042,
+          "high": {
+            "y": 0.40235546231269836,
+            "xz": 2.1141210794448853,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5124449729919434,
+            "xz": 2.3570616245269775,
+            "minY": 0
+          },
+          "yRatio": 1.2736125664765718,
+          "xzRatio": 1.1149132599093532
+        },
+        {
+          "slot": 2,
+          "seed": 4215542432,
+          "high": {
+            "y": 0.5957638621330261,
+            "xz": 2.2097339630126953,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.6066668629646301,
+            "xz": 2.538945436477661,
+            "minY": 0
+          },
+          "yRatio": 1.0183008764455228,
+          "xzRatio": 1.1489824019431403
+        },
+        {
+          "slot": 3,
+          "seed": 550633834,
+          "high": {
+            "y": 0.49566447734832764,
+            "xz": 2.17634654045105,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.550388753414154,
+            "xz": 2.5295963287353516,
+            "minY": 0
+          },
+          "yRatio": 1.1104058865759086,
+          "xzRatio": 1.1623132078088494
+        },
+        {
+          "slot": 4,
+          "seed": 2988435341,
+          "high": {
+            "y": 0.5058320760726929,
+            "xz": 2.1962634325027466,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5340409278869629,
+            "xz": 2.453221321105957,
+            "minY": 0
+          },
+          "yRatio": 1.0557672262172162,
+          "xzRatio": 1.1169977539126055
+        },
+        {
+          "slot": 5,
+          "seed": 4001571100,
+          "high": {
+            "y": 0.47771263122558594,
+            "xz": 2.2789868116378784,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5425372123718262,
+            "xz": 2.4951424598693848,
+            "minY": 0
+          },
+          "yRatio": 1.1356978587313693,
+          "xzRatio": 1.0948472571792367
+        },
+        {
+          "slot": 6,
+          "seed": 4039686215,
+          "high": {
+            "y": 0.4528172016143799,
+            "xz": 2.2014682292938232,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5264077186584473,
+            "xz": 2.417836904525757,
+            "minY": 0
+          },
+          "yRatio": 1.1625170527570576,
+          "xzRatio": 1.0982838054861865
+        },
+        {
+          "slot": 7,
+          "seed": 2841310391,
+          "high": {
+            "y": 0.5738546848297119,
+            "xz": 2.2986899614334106,
+            "minY": 0
+          },
+          "canopy": {
+            "y": 0.5848066210746765,
+            "xz": 2.6439976692199707,
+            "minY": 0
+          },
+          "yRatio": 1.019084859868687,
+          "xzRatio": 1.1502193482287772
+        }
+      ],
+      "maxSlot": {
+        "slot": 1,
+        "yRatio": 1.2736125664765718
+      },
+      "yBandObserved": [
+        1.0183008764455228,
+        1.2736125664765718
+      ]
+    },
+    "radii": {
+      "high": 1.1170351696469845,
+      "canopy": 1.230584177890295
+    },
+    "distances": {
+      "m16": 43.14818329935169,
+      "m30": 80.90284368628443,
+      "m60": 161.80568737256885,
+      "fieldM20": 53.93522912418962,
+      "fieldM45": 121.35426552942664,
+      "effectiveM": {
+        "atD16": {
+          "high": 16,
+          "canopy": 14.523640914181383
+        },
+        "note": "high r 锚定；canopy r 略大 ⇒ canopy 实际 m 略小"
+      }
+    },
+    "timingMs": {
+      "highCold": 20,
+      "highWarm": 12,
+      "canopyCold": 1.9,
+      "canopyWarm": 1.1
+    },
+    "field": {
+      "n": 25,
+      "spacing": 1.4,
+      "high": {
+        "instances": 25,
+        "sources": 8
+      },
+      "canopy": {
+        "instances": 25,
+        "sources": 8
+      }
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "view": "near-high-default",
+      "mode": "solo-high",
+      "calls": 8,
+      "triangles": 10816,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "near-high-striped",
+      "mode": "solo-high-striped",
+      "calls": 8,
+      "triangles": 10816,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "near-canopy",
+      "mode": "solo-canopy",
+      "calls": 8,
+      "triangles": 670,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "near-canopy-striped",
+      "mode": "solo-canopy-striped",
+      "calls": 8,
+      "triangles": 670,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "pair-m16",
+      "mode": "pair",
+      "calls": 12,
+      "triangles": 11472,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "pair-m30",
+      "mode": "pair",
+      "calls": 12,
+      "triangles": 11472,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "pair-m60",
+      "mode": "pair",
+      "calls": 12,
+      "triangles": 11472,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-high-m16",
+      "mode": "solo-high",
+      "calls": 8,
+      "triangles": 10816,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-canopy-m16",
+      "mode": "solo-canopy",
+      "calls": 8,
+      "triangles": 670,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "empty-m16",
+      "mode": "empty",
+      "calls": 4,
+      "triangles": 14,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-high-m30",
+      "mode": "solo-high",
+      "calls": 8,
+      "triangles": 10816,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-canopy-m30",
+      "mode": "solo-canopy",
+      "calls": 8,
+      "triangles": 670,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "empty-m30",
+      "mode": "empty",
+      "calls": 4,
+      "triangles": 14,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-high-m60",
+      "mode": "solo-high",
+      "calls": 8,
+      "triangles": 10816,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "solo-canopy-m60",
+      "mode": "solo-canopy",
+      "calls": 8,
+      "triangles": 670,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "empty-m60",
+      "mode": "empty",
+      "calls": 4,
+      "triangles": 14,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "field-canopy-m20",
+      "mode": "field-canopy",
+      "calls": 36,
+      "triangles": 16414,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "field-high-m20",
+      "mode": "field-high",
+      "calls": 36,
+      "triangles": 271996,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "field-canopy-m45",
+      "mode": "field-canopy",
+      "calls": 36,
+      "triangles": 16414,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "field-high-m45",
+      "mode": "field-high",
+      "calls": 36,
+      "triangles": 271996,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    },
+    {
+      "view": "field-empty-m20",
+      "mode": "empty",
+      "calls": 4,
+      "triangles": 14,
+      "geometries": 35,
+      "textures": 5,
+      "programs": 23
+    }
+  ]
+}

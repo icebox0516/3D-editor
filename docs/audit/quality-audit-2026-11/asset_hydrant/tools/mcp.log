@@ -1,0 +1,7 @@
+[threejs-devtools] Detected dev port 5173 (vite)
+[threejs-devtools-mcp] Proxy: http://localhost:9306 → http://localhost:5173
+[threejs-devtools] Opened http://localhost:9306 in system browser
+[threejs-devtools] Streamable HTTP MCP server on http://localhost:9305/mcp
+[threejs-devtools] Bridge proxy on http://localhost:9306
+[threejs-devtools] Status: http://localhost:9305/status
+[threejs-devtools] HTTP session: bc61b232-53f9-4c69-bad3-beee6e563563 (1 total)

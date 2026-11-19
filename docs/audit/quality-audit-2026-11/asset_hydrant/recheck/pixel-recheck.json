@@ -1,0 +1,362 @@
+{
+  "A_abDiff": {
+    "new_r06_vs_r07": {
+      "frames": "r06-ab-injected.png vs r07-ab-plain.png",
+      "diffPixels": 1458,
+      "pctOfFrame": 0.1995,
+      "maxAmp": 53,
+      "ampP50": 18,
+      "ampP90": 38,
+      "rowBand": [
+        255,
+        514
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            296,
+            311
+          ],
+          "px": 496
+        },
+        {
+          "rows": [
+            323,
+            325
+          ],
+          "px": 38
+        },
+        {
+          "rows": [
+            332,
+            334
+          ],
+          "px": 31
+        },
+        {
+          "rows": [
+            341,
+            351
+          ],
+          "px": 50
+        },
+        {
+          "rows": [
+            356,
+            365
+          ],
+          "px": 50
+        },
+        {
+          "rows": [
+            403,
+            405
+          ],
+          "px": 30
+        },
+        {
+          "rows": [
+            410,
+            413
+          ],
+          "px": 30
+        },
+        {
+          "rows": [
+            450,
+            471
+          ],
+          "px": 429
+        },
+        {
+          "rows": [
+            478,
+            485
+          ],
+          "px": 38
+        },
+        {
+          "rows": [
+            495,
+            502
+          ],
+          "px": 35
+        },
+        {
+          "rows": [
+            504,
+            514
+          ],
+          "px": 54
+        }
+      ],
+      "colBand": [
+        425,
+        546
+      ]
+    },
+    "old_06_vs_07": {
+      "frames": "06-ab-injected.png vs 07-ab-plain.png",
+      "diffPixels": 1341,
+      "pctOfFrame": 0.1835,
+      "maxAmp": 40,
+      "ampP50": 15,
+      "ampP90": 29,
+      "rowBand": [
+        255,
+        514
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            296,
+            310
+          ],
+          "px": 443
+        },
+        {
+          "rows": [
+            324,
+            325
+          ],
+          "px": 33
+        },
+        {
+          "rows": [
+            332,
+            334
+          ],
+          "px": 29
+        },
+        {
+          "rows": [
+            342,
+            351
+          ],
+          "px": 45
+        },
+        {
+          "rows": [
+            356,
+            365
+          ],
+          "px": 47
+        },
+        {
+          "rows": [
+            403,
+            405
+          ],
+          "px": 30
+        },
+        {
+          "rows": [
+            452,
+            471
+          ],
+          "px": 396
+        },
+        {
+          "rows": [
+            478,
+            485
+          ],
+          "px": 38
+        },
+        {
+          "rows": [
+            495,
+            502
+          ],
+          "px": 35
+        },
+        {
+          "rows": [
+            504,
+            514
+          ],
+          "px": 54
+        }
+      ],
+      "colBand": [
+        425,
+        546
+      ]
+    },
+    "r06_vs_old06_cross": {
+      "frames": "r06-ab-injected.png vs 06-ab-injected.png",
+      "diffPixels": 197,
+      "pctOfFrame": 0.027,
+      "maxAmp": 14,
+      "ampP50": 11,
+      "ampP90": 13,
+      "rowBand": [
+        333,
+        470
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            357,
+            362
+          ],
+          "px": 18
+        },
+        {
+          "rows": [
+            412,
+            413
+          ],
+          "px": 7
+        },
+        {
+          "rows": [
+            460,
+            470
+          ],
+          "px": 153
+        }
+      ],
+      "colBand": [
+        427,
+        543
+      ]
+    }
+  },
+  "B_baselineRegression": {
+    "r01_vs_old01": {
+      "frames": "r01-baseline-3m.png vs 01-baseline-3m.png",
+      "diffPixels": 235,
+      "pctOfFrame": 0.0322,
+      "maxAmp": 19,
+      "ampP50": 11,
+      "ampP90": 13,
+      "rowBand": [
+        338,
+        458
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            348,
+            353
+          ],
+          "px": 19
+        },
+        {
+          "rows": [
+            447,
+            458
+          ],
+          "px": 198
+        }
+      ],
+      "colBand": [
+        432,
+        507
+      ]
+    },
+    "r03_vs_old03": {
+      "frames": "r03-body-close-b.png vs 03-body-close-b.png",
+      "diffPixels": 231,
+      "pctOfFrame": 0.0316,
+      "maxAmp": 12,
+      "ampP50": 11,
+      "ampP90": 11,
+      "rowBand": [
+        370,
+        499
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            370,
+            373
+          ],
+          "px": 12
+        },
+        {
+          "rows": [
+            487,
+            499
+          ],
+          "px": 203
+        }
+      ],
+      "colBand": [
+        448,
+        552
+      ]
+    },
+    "r02_vs_old02": {
+      "frames": "r02-body-close-a.png vs 02-body-close-a.png",
+      "diffPixels": 134,
+      "pctOfFrame": 0.0183,
+      "maxAmp": 11,
+      "ampP50": 9,
+      "ampP90": 10,
+      "rowBand": [
+        484,
+        496
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            484,
+            496
+          ],
+          "px": 128
+        }
+      ],
+      "colBand": [
+        456,
+        517
+      ]
+    },
+    "r08_vs_old08": {
+      "frames": "r08-ab-pair.png vs 08-ab-pair.png",
+      "diffPixels": 72,
+      "pctOfFrame": 0.0099,
+      "maxAmp": 13,
+      "ampP50": 11,
+      "ampP90": 12,
+      "rowBand": [
+        431,
+        437
+      ],
+      "rowBands": [
+        {
+          "rows": [
+            431,
+            437
+          ],
+          "px": 60
+        }
+      ],
+      "colBand": [
+        316,
+        395
+      ]
+    }
+  },
+  "C_ev_panel": {
+    "frames": "e02-panel-close.png",
+    "ok": true,
+    "cabinetBBox": {
+      "x0": 0,
+      "x1": 971,
+      "y0": 0,
+      "y1": 751
+    },
+    "panelBBox": {
+      "x0": 760,
+      "x1": 959,
+      "y0": 600,
+      "y1": 739,
+      "px": 27531
+    },
+    "widthRatio": 0.2058,
+    "heightRatio": 0.1862,
+    "areaRatio": 0.0383
+  }
+}

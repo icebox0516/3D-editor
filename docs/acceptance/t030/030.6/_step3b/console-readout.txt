@@ -1,0 +1,106 @@
+=== T030.6 Step 3b GLSL 真实编译验证（Vite dev :5176 + headless Chrome CDP :9339）===
+page: http://localhost:5176/docs/acceptance/t030/030.6/_step3b/verify.html
+date: 2026-11-13T10:47:43.314Z
+
+=== window.__fortuneiVerify ===
+{
+  "done": true,
+  "ok": true,
+  "issues": [],
+  "glError": 0,
+  "webgl2": true,
+  "lastInfo": {
+    "calls": 4,
+    "triangles": 44,
+    "programs": 4
+  },
+  "combos": [
+    {
+      "level": "high",
+      "preset": "default",
+      "cacheKeys": [
+        "fortunei:culm+dither",
+        "fortunei:leaf+dither",
+        "fortunei:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "high",
+      "preset": "striped",
+      "cacheKeys": [
+        "fortunei:culm:striped+dither",
+        "fortunei:leaf:striped+dither",
+        "fortunei:leaf-depth"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "default",
+      "cacheKeys": [
+        "fortunei:culm:mid+dither",
+        "fortunei:leaf:mid+dither",
+        "fortunei:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "mid",
+      "preset": "striped",
+      "cacheKeys": [
+        "fortunei:culm:mid:striped+dither",
+        "fortunei:leaf:mid:striped+dither",
+        "fortunei:leaf-depth:mid"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "default",
+      "cacheKeys": [
+        "fortunei:culm:low+dither",
+        "fortunei:leaf:low+dither",
+        "fortunei:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "low",
+      "preset": "striped",
+      "cacheKeys": [
+        "fortunei:culm:low:striped+dither",
+        "fortunei:leaf:low:striped+dither",
+        "fortunei:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "default",
+      "cacheKeys": [
+        "fortunei:culm:low+dither",
+        "fortunei:leaf:low+dither",
+        "fortunei:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    },
+    {
+      "level": "canopy",
+      "preset": "striped",
+      "cacheKeys": [
+        "fortunei:culm:low:striped+dither",
+        "fortunei:leaf:low:striped+dither",
+        "fortunei:leaf-depth:low"
+      ],
+      "lastFrame": "calls=4 tris=44"
+    }
+  ],
+  "elapsedMs": 1290
+}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 条 / console warning: 0 条 / 页内 issues: 0 / ok: true

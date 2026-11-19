@@ -1,0 +1,203 @@
+<!doctype html>
+<!-- T034 质量审计 2026-11 · asset_stepping_stone 疑点 B7-F3 取证页。
+     疑点：非整数轮廓波（每槽 3 draw sin(freq·θ+phase)，freq 非整数——
+     asset_stepping_stone.asset.ts:359）在 u≈0/1 缝位（:129 单一经线缝 = θ wrap）
+     的半径跳变在毛边读向内是否可辨——027.5 验收帧/027.7 族门帧均未特检缝位。
+     判定双轨：
+     ①构造账（页面内几何直测）：顶面外缘环顶点按 u 排序，缝位 wrap 对（u_max↔u_min）
+       的 3D 间距与半径差 vs 全环相邻对分布（mean/p95/max）——缝位跳变是否超毛边自然带；
+     ②出图：缝位正对近距特写（缝位方位自 uv 顶点质心直读）vs ±90°/180° 对照特写
+       vs 中距基线（027.5 身份机位口径）——ragged 槽 0/1/2 全覆盖。
+     环境 = parkbench verify-page 同源复刻（day IBL + LEGACY 太阳 + 地面 + 5m/1m 网格）。
+     数据挂 window.__ssAudit；CDP 逐帧截图（shoot.mjs）。 -->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>B7-F3 stepping stone 缝位取证</title>
+<style>html,body{margin:0;padding:0;background:#202428;}canvas{display:block;}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { build, meta } from '/src/runtime/procedural/assets/asset_stepping_stone.asset';
+import { morphSeedOf } from '/src/domain/assets';
+import { setupSkyEnvironment, createRendererPmremFactory, defaultSkyCoreFactory } from '/src/runtime/environment/environmentSetup';
+import { environmentPresetOf } from '/src/runtime/environment/environmentPresets';
+import { sunDirectionOf, DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG, LEGACY_SUN_DISTANCE } from '/src/runtime/environment/sunDirection';
+
+const issues = [];
+const W = 1280, H = 800;
+
+/** 缝位分析（方位 bin 外缘点法——免疫顶点分层/顶面场起伏）：
+ *  全部顶点按方位 u = atan2(x,z)/2π+0.5 落入 72 bin（5°/bin），每 bin 取最大半径
+ *  顶点 = 该方位外缘点；相邻 bin 外缘点半径差序列的 wrap 对（bin0↔bin71 = u≈0/1
+ *  缝位）vs 全环分布（毛边自然带）——缝位跳变是否超带即判定输入。 */
+function seamAnalysis(geometry, label) {
+  const pos = geometry.attributes.position;
+  const NB = 72;
+  const bins = Array.from({ length: NB }, () => null); // 每-bin 最外顶点 {i, r, x, z}
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    let u = Math.atan2(x, z) / (Math.PI * 2) + 0.5;
+    if (u < 0) u += 1; if (u >= 1) u -= 1;
+    const b = Math.min(NB - 1, Math.floor(u * NB));
+    const r = Math.hypot(x, z);
+    if (!bins[b] || r > bins[b].r) bins[b] = { r, x, z };
+  }
+  const filled = bins.map((v, b) => ({ ...v, b })).filter((v) => v);
+  const rs = filled.map((v) => v.r);
+  const diffs = [];
+  for (let k = 0; k + 1 < filled.length; k++) {
+    const a = filled[k], c = filled[k + 1];
+    diffs.push({ bins: [a.b, c.b], dr: Math.abs(a.r - c.r), dd: Math.hypot(a.x - c.x, a.z - c.z), wrap: false });
+  }
+  const first = filled[0], last = filled[filled.length - 1]; // wrap 对 = u≈0 ↔ u≈1 缝位
+  const seam = { bins: [last.b, first.b], dr: Math.abs(last.r - first.r), dd: Math.hypot(last.x - first.x, last.z - first.z), wrap: true };
+  const sortedDr = diffs.map((d) => d.dr).sort((x, y) => x - y);
+  const sortedDd = diffs.map((d) => d.dd).sort((x, y) => x - y);
+  const pct = (arr, p) => arr[Math.min(arr.length - 1, Math.floor(arr.length * p))];
+  // 缝位方位（wrap 两缘外缘点质心方向）
+  const sx = (last.x + first.x) / 2, sz = (last.z + first.z) / 2;
+  return {
+    label, binsFilled: filled.length, maxR: +Math.max(...rs).toFixed(4),
+    seam: { dr: +seam.dr.toFixed(6), chordDist: +seam.dd.toFixed(6), binPair: seam.bins },
+    band: {
+      drMean: +(sortedDr.reduce((s, v) => s + v, 0) / sortedDr.length).toFixed(6),
+      drP95: +pct(sortedDr, 0.95).toFixed(6), drMax: +sortedDr[sortedDr.length - 1].toFixed(6),
+      chordMean: +(sortedDd.reduce((s, v) => s + v, 0) / sortedDd.length).toFixed(6),
+      chordP95: +pct(sortedDd, 0.95).toFixed(6), chordMax: +sortedDd[sortedDd.length - 1].toFixed(6),
+    },
+    seamAzDeg: +(Math.atan2(sx, sz) * 180 / Math.PI).toFixed(2),
+  };
+}
+
+async function main() {
+  const canvas = document.createElement('canvas');
+  document.body.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.onShaderError = (gl, program, glVs, glFs) => {
+    issues.push(`onShaderError: vs=${gl.getShaderInfoLog(glVs) ?? ''} fs=${gl.getShaderInfoLog(glFs) ?? ''}`);
+  };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 5000);
+  const envGroup = new THREE.Group();
+  scene.add(envGroup);
+  const preset = environmentPresetOf('day');
+  const skyEnv = setupSkyEnvironment({ scene, envGroup, preset, createSky: defaultSkyCoreFactory, createPmrem: createRendererPmremFactory(renderer) });
+  const sunDir = skyEnv.mode === 'sky' ? skyEnv.sky.sunDirection : sunDirectionOf(DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG);
+  const sun = new THREE.DirectionalLight(preset.sun.color, preset.sun.intensity);
+  sun.position.set(sunDir.x * LEGACY_SUN_DISTANCE, sunDir.y * LEGACY_SUN_DISTANCE, sunDir.z * LEGACY_SUN_DISTANCE);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 400;
+  sun.shadow.bias = -0.0004;
+  envGroup.add(sun);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.MeshStandardMaterial({ color: preset.groundColor, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  envGroup.add(ground);
+  const grid1m = new THREE.GridHelper(4, 4, 0x5d89a6, 0x5d89a6);
+  grid1m.material.transparent = true; grid1m.material.opacity = 0.5;
+  grid1m.material.depthWrite = false;
+  grid1m.position.y = 0.005;
+  envGroup.add(grid1m);
+
+  // ── ragged 槽 0/1/2 构建 + 计时 + 缝位构造账 ──────────────────
+  const quant = [];
+  const meshes = [];
+  const t0 = performance.now();
+  const srcs = [];
+  for (let slot = 0; slot <= 2; slot++) {
+    const seed = morphSeedOf(meta.id, slot);
+    srcs.push(build({ seed }));
+  }
+  const build3ColdMs = performance.now() - t0;
+  const t1 = performance.now();
+  const srcs2 = [0, 1, 2].map((slot) => build({ seed: morphSeedOf(meta.id, slot) }));
+  const build3WarmMs = performance.now() - t1;
+  for (const s of srcs2) { s.geometry.dispose(); s.material.dispose(); }
+
+  for (let slot = 0; slot <= 2; slot++) {
+    const src = srcs[slot];
+    quant.push(seamAnalysis(src.geometry, `slot-${slot}`));
+    const g = src.geometry;
+    g.computeBoundingBox();
+    const minY = g.boundingBox.min.y;
+    const mesh = new THREE.Mesh(g, src.material);
+    mesh.position.y = -minY; // 底面贴地（027.5 垫层座置口径——minY = −B 埋置段）
+    mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.visible = false;
+    scene.add(mesh);
+    meshes.push(mesh);
+  }
+  const seamAz = quant.map((q) => q.seamAzDeg);
+
+  function place(targetY, dist, azDeg, elDeg) {
+    const az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+    camera.position.set(dist * Math.cos(el) * Math.sin(az), targetY + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az));
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }
+  const setSlot = (i) => { meshes.forEach((m, k) => { m.visible = k === i; }); };
+
+  // 机位表：缝位正对特写（各槽缝方位角直读）+ 90°/180° 对照 + 中距基线
+  const CLOSE = { d: 0.72, el: 6, fov: 40, tY: 0.045 };
+  const VIEWS = {};
+  for (let slot = 0; slot <= 2; slot++) {
+    VIEWS[`slot${slot}-seam`] = { slot, tY: CLOSE.tY, d: CLOSE.d, az: seamAz[slot], el: CLOSE.el, fov: CLOSE.fov };
+    VIEWS[`slot${slot}-seam+90`] = { slot, tY: CLOSE.tY, d: CLOSE.d, az: seamAz[slot] + 90, el: CLOSE.el, fov: CLOSE.fov };
+    VIEWS[`slot${slot}-seam+180`] = { slot, tY: CLOSE.tY, d: CLOSE.d, az: seamAz[slot] + 180, el: CLOSE.el, fov: CLOSE.fov };
+    VIEWS[`slot${slot}-seam-90`] = { slot, tY: CLOSE.tY, d: CLOSE.d, az: seamAz[slot] - 90, el: CLOSE.el, fov: CLOSE.fov };
+  }
+  VIEWS['slot0-baseline-2p2m'] = { slot: 0, tY: 0.06, d: 2.2, az: 35, el: 25, fov: 42 }; // 027.5 身份机位口径近似（中距基线）
+  VIEWS['slot1-baseline-2p2m'] = { slot: 1, tY: 0.04, d: 1.6, az: 35, el: 25, fov: 42 };
+  VIEWS['slot2-baseline-2p2m'] = { slot: 2, tY: 0.05, d: 2.2, az: 35, el: 25, fov: 42 };
+
+  let lastInfo = null;
+  const setView = (name) => {
+    const v = VIEWS[name];
+    if (!v) return `unknown view: ${name}`;
+    setSlot(v.slot);
+    camera.fov = v.fov ?? 40;
+    place(v.tY, v.d, v.az, v.el);
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    lastInfo = { view: name, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? -1 };
+    return true;
+  };
+  for (const name of Object.keys(VIEWS)) setView(name); // 预热
+
+  window.__ssAudit = {
+    ready: true,
+    canvas: { w: canvas.width, h: canvas.height },
+    webgl2: renderer.capabilities.isWebGL2 === true,
+    env: { mode: skyEnv.mode, preset: 'day' },
+    meta: { id: meta.id, taxonomy: meta.taxonomy, presets: meta.presets.map((p) => p.id), proceduralProfile: meta.proceduralProfile },
+    question: {
+      seamDef: 'u = atan2(x,z)/2π+0.5 单一经线缝 u≈0/1（asset:129）；轮廓波 sin(freq·θ+phase) freq 非整数（asset:359）→ wrap 对半径跳变候选',
+      evidenceGap: '027.5 验收帧/027.7 族门帧未特检缝位（T034 简报 B7-F3）',
+    },
+    quant,
+    seamAzDeg: seamAz,
+    timingMs: { build3Cold: +(build3ColdMs).toFixed(2), build3Warm: +(build3WarmMs).toFixed(2), perStone: { cold: +(build3ColdMs / 3).toFixed(2), warm: +(build3WarmMs / 3).toFixed(2) } },
+    views: Object.keys(VIEWS),
+    setView,
+    get lastInfo() { return lastInfo; },
+    get issues() { return issues; },
+    get glError() { return renderer.getContext().getError(); },
+  };
+}
+main().catch((err) => { window.__ssAudit = { ready: true, failed: String(err?.stack ?? err) }; });
+</script>
+</body>
+</html>

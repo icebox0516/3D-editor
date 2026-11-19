@@ -1,0 +1,100 @@
+{
+ "calibration": {
+  "fruit_mu": [
+   73.4,
+   96.6,
+   53.0
+  ],
+  "leaf_mu": [
+   93.3,
+   143.0,
+   90.7
+  ],
+  "sky_mu": [
+   126.7,
+   158.9,
+   210.8
+  ],
+  "fruit_samples_n": 10
+ },
+ "bare_selfcheck": {
+  "fruit": 9,
+  "leaf": 3
+ },
+ "frames": {
+  "crown-edge-11m-az35": {
+   "counts": {
+    "leaf": 8,
+    "sky": 4
+   },
+   "fruitHits": []
+  },
+  "crown-edge-11m-az110": {
+   "counts": {
+    "fruit": 4,
+    "sky": 3,
+    "leaf": 5
+   },
+   "fruitHits": [
+    [
+     426,
+     765
+    ],
+    [
+     647,
+     462
+    ],
+    [
+     755,
+     733
+    ],
+    [
+     673,
+     727
+    ]
+   ]
+  },
+  "crown-edge-11m-az245": {
+   "counts": {
+    "sky": 3,
+    "offscreen": 1,
+    "fruit": 4,
+    "leaf": 4
+   },
+   "fruitHits": [
+    [
+     673,
+     660
+    ],
+    [
+     419,
+     805
+    ],
+    [
+     696,
+     740
+    ],
+    [
+     710,
+     662
+    ]
+   ]
+  },
+  "fruit-near-6m": {
+   "counts": {
+    "leaf": 7,
+    "offscreen": 4,
+    "sky": 1
+   },
+   "fruitHits": []
+  },
+  "fruit-near-4m": {
+   "counts": {
+    "offscreen": 7,
+    "leaf": 3,
+    "sky": 2
+   },
+   "fruitHits": []
+  }
+ }
+}

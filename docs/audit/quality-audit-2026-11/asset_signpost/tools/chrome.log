@@ -1,0 +1,10 @@
+[34032:21316:1116/183345.405:ERROR:sandbox\policy\win\sandbox_win.cc:804] Sandbox cannot access executable C:\Users\admin\.agent-browser\chrome-for-testing\chrome.exe. Check filesystem permissions are valid. See https://bit.ly/31yqMJR.: 拒绝访问。 (0x5)
+
+DevTools listening on ws://127.0.0.1:9352/devtools/browser/665eff68-21c8-438f-b9f4-b757b671c2a7
+[34032:23044:1116/183345.438:ERROR:content\browser\network_service_instance_impl.cc:618] Network service crashed or was terminated, restarting service.
+[34032:2864:1116/183345.441:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:161] File E:\software\quark-cloud-drive\resources\assets\extensions\win32\main.crx for key Software\Google\Chrome\Extensions\golbdgciocipijcnkhfjbljaepchclbc does not exist or is not readable.
+[34032:22404:1116/183350.855:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[34032:22404:1116/183350.870:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[34032:22404:1116/183350.876:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[34032:22404:1116/183411.837:ERROR:google_apis\gcm\engine\connection_factory_impl.cc:435] Failed to connect to MCS endpoint with error -118
+[34032:22404:1116/183418.548:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT

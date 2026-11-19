@@ -1,0 +1,200 @@
+{
+ "coverage": {
+  "view": "1280x712 viewport",
+  "plantPx": 95636,
+  "greenPct": 4.7,
+  "plantPctOfViewport": 10.4,
+  "meanRGB": [
+   132,
+   169,
+   165
+  ]
+ },
+ "clumpBand": {
+  "bandY": [
+   246,
+   635
+  ],
+  "bandH": 389,
+  "widthProfile": [
+   [
+    246,
+    2
+   ],
+   [
+    262,
+    3
+   ],
+   [
+    278,
+    39
+   ],
+   [
+    294,
+    51
+   ],
+   [
+    310,
+    93
+   ],
+   [
+    326,
+    113
+   ],
+   [
+    342,
+    165
+   ],
+   [
+    358,
+    143
+   ],
+   [
+    374,
+    163
+   ],
+   [
+    390,
+    182
+   ],
+   [
+    406,
+    231
+   ],
+   [
+    422,
+    195
+   ],
+   [
+    438,
+    143
+   ],
+   [
+    454,
+    170
+   ],
+   [
+    470,
+    210
+   ],
+   [
+    486,
+    213
+   ],
+   [
+    502,
+    205
+   ],
+   [
+    518,
+    210
+   ],
+   [
+    534,
+    183
+   ],
+   [
+    550,
+    144
+   ],
+   [
+    566,
+    150
+   ],
+   [
+    582,
+    95
+   ],
+   [
+    598,
+    60
+   ],
+   [
+    614,
+    11
+   ],
+   [
+    630,
+    2
+   ]
+  ]
+ },
+ "crossAsset": {
+  "ventricosa": {
+   "bandY": [
+    245,
+    670
+   ],
+   "pxH": 425,
+   "clipped": false,
+   "envelope": 1.8828
+  },
+  "multiplex": {
+   "bandY": [
+    66,
+    777
+   ],
+   "pxH": 711,
+   "clipped": true,
+   "envelope": 6.3528
+  },
+  "nigra": {
+   "bandY": [
+    66,
+    777
+   ],
+   "pxH": 711,
+   "clipped": true,
+   "envelope": 6.7762
+  }
+ },
+ "bonsai": {
+  "az35": {
+   "diffPxViewport": 148217,
+   "bbox": [
+    693,
+    304,
+    1335,
+    696
+   ],
+   "fillPct": 58.7,
+   "peakRowY": 449,
+   "peakRowPx": 594,
+   "viewportPct": 16.1
+  },
+  "az90": {
+   "diffPxViewport": 127813,
+   "bbox": [
+    491,
+    337,
+    1342,
+    556
+   ],
+   "fillPct": 68.2,
+   "peakRowY": 521,
+   "peakRowPx": 824,
+   "viewportPct": 13.9
+  },
+  "az0": {
+   "diffPxViewport": 123788,
+   "bbox": [
+    695,
+    333,
+    1263,
+    642
+   ],
+   "fillPct": 70.2,
+   "peakRowY": 568,
+   "peakRowPx": 542,
+   "viewportPct": 13.5
+  }
+ },
+ "crops": [
+  "crop-baseline.png",
+  "crop-bonsai-az35.png",
+  "crop-levels.png",
+  "crop-near-2m.png",
+  "crop-xasset-multiplex.png",
+  "crop-xasset-nigra.png"
+ ]
+}

@@ -163,7 +163,7 @@ export interface DeadwoodSlotSpec {
   ratio: [number, number];
   /** 梢径/大头径带（干形锥度——整木收梢 / 段木近柱） */
   taper: [number, number];
-  /** 微陷带（米，draw 值——Spec §5 5–15cm 判读级；构造钳 ≤0.45R0——长轴接触微陷） */
+  /** 微陷带（米，draw 值——Spec §5 5–15cm 判读级；构造钳 ≤0.75R0——长轴接触微陷，实现 = Math.min(sinkRaw, 0.75*R0)） */
   sink: [number, number];
   /** 端沉偏置上界（0..1——大头端加深比例；P1 端部沉陷变体） */
   sinkBias: number;
@@ -324,7 +324,7 @@ export interface DeadwoodMorph {
   length: number;
   /** 梢径比（R1 = R0×taperR） */
   taperR: number;
-  /** 微陷 draw 值（米——构造钳 ≤0.45R0；Spec §5 5–15cm 判读级） */
+  /** 微陷 draw 值（米——构造钳 ≤0.75R0；Spec §5 5–15cm 判读级） */
   sinkRaw: number;
   /** 端沉偏置（0..sinkBias 上界——大头端加深） */
   sinkBias: number;

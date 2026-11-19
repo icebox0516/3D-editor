@@ -29,9 +29,9 @@
  *      build（T002.3 seed 掷骰烘 transform/instanceColor）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import {
   createFacilityBinShellPaintMaterial,
   createFacilityFineGrainMaterial,
@@ -94,25 +94,20 @@ export function build(): InstanceSource {
   flap.translate(0, 0.8775, 0);
   parts.push(flap);
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Cylinder/Box 属性集应一致）`);
-
   const shellPaint = createFacilityBinShellPaintMaterial({ color: 0x3f6b52, metalness: 0.6, roughness: 0.5 }); // 桶身深绿金属漆（+斑驳/划痕注入）
   const baseDark = new THREE.MeshStandardMaterial({ color: 0x2b302c, metalness: 0.7, roughness: 0.5 }); // 底座深灰金属（保持参数化）
   const lidMetal = createFacilityLatheMetalMaterial({ color: 0x39413c, metalness: 0.75, roughness: 0.42 }); // 盖深灰金属（+车削环纹注入）
   const innerDark = new THREE.MeshStandardMaterial({ color: 0x14181a, metalness: 0, roughness: 0.9 }); // 投口内近黑哑光（保持参数化）
   const flapPaint = createFacilityFineGrainMaterial({ color: 0x52805f, metalness: 0.5, roughness: 0.5 }); // 翻盖亮绿薄板（+细颗粒注入）
-  return {
-    geometry: merged,
-    material: [
-      shellPaint, // 0 桶身
-      shellPaint, shellPaint, shellPaint, shellPaint, shellPaint, // 1–5 竖棱
-      shellPaint, shellPaint, shellPaint, shellPaint, shellPaint, // 6–10 竖棱
-      baseDark, // 11 底座环
-      lidMetal, lidMetal, // 12 盖沿 / 13 凸顶
-      innerDark, // 14 投口内衬
-      flapPaint, // 15 投口翻盖板
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：16 部件 → 5 组段（= 材质种类数）＝ 5 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    shellPaint, // 0 桶身
+    shellPaint, shellPaint, shellPaint, shellPaint, shellPaint, // 1–5 竖棱
+    shellPaint, shellPaint, shellPaint, shellPaint, shellPaint, // 6–10 竖棱
+    baseDark, // 11 底座环
+    lidMetal, lidMetal, // 12 盖沿 / 13 凸顶
+    innerDark, // 14 投口内衬
+    flapPaint, // 15 投口翻盖板
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

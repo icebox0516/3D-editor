@@ -47,10 +47,10 @@
  *      preset，色卡静默失效）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { DEFAULT_COLOR_PRESET_ID, type ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
 import type { ProceduralBuildParams } from '../types';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityCastIronMaterial, createFacilityFineGrainMaterial, createFacilityPoleMetalMaterial } from '../materials/facilityMaterials';
 
 /** 伞面色卡（preset 私有域——build 只改伞面基调面；swatch 与此同源；裁定 4 定稿值） */
@@ -194,23 +194,18 @@ export function build(params?: ProceduralBuildParams): InstanceSource {
   base.translate(0, 0.035, 0);
   parts.push(base);
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（BufferGeometry/Cylinder/Sphere 属性集应一致）`);
-
   const canopy = createFacilityFineGrainMaterial({ color: canopyColor, metalness: 0, roughness: 0.8 }); // 伞面色卡面（+细颗粒布感注入）
   canopy.side = THREE.DoubleSide; // 伞面双面可见（伞下仰视）
   const ribMetal = createFacilityPoleMetalMaterial({ color: 0x6b6f74, metalness: 0.85, roughness: 0.4 }); // 骨架金属（+拉丝注入）
   const poleMetal = createFacilityPoleMetalMaterial({ color: 0x7d8288, metalness: 0.85, roughness: 0.38 }); // 柱金属（同配方异底材共享 program）
   const counterweight = createFacilityCastIronMaterial({ color: 0x34383b, metalness: 0.7, roughness: 0.55 }); // 配重盘深灰理石感（+铸铁颗粒注入）
-  return {
-    geometry: merged,
-    material: [
-      canopy, // 0 伞面
-      ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, // 1–8 伞骨
-      ribMetal, ribMetal, // 9–10 顶帽
-      poleMetal, poleMetal, // 11–12 中柱
-      counterweight, // 13 底座
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：14 部件 → 4 组段（= 材质种类数）＝ 4 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    canopy, // 0 伞面
+    ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, ribMetal, // 1–8 伞骨
+    ribMetal, ribMetal, // 9–10 顶帽
+    poleMetal, poleMetal, // 11–12 中柱
+    counterweight, // 13 底座
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

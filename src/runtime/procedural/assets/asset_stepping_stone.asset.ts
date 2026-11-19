@@ -329,7 +329,15 @@ export function deriveSteppingStoneMorph(slot: number, seed: number): SteppingSt
   const contourWaves: SteppingStoneWave[] = [];
   for (let k = 0; k < spec.contourWaves; k++) {
     contourWaves.push({
-      freq: lerp([1.8, 7.0], rng()), // 低频多边形大形（~2–4）↔ 高频毛边细糙（~5–7）混采
+      // 低频多边形大形（~2–4）↔ 高频毛边细糙（~5–7）混采。**族内纪律偏离记档
+      // （B7-F3 裁定）**：连续带采样 ⇒ 频率非整数 ⇒ 闭合轮廓 θ=0/2π 缝处半径调制
+      // 相位不连续（stump/deadwood 轮廓波取整数频率保 θ 缝连续——族内纪律）。
+      // 有意维持连续带：大形↔毛边谱连续过渡；缝位跳变经渲染复检不可辨——三 ragged
+      // 槽 seam dr 0.000914/0.00528/0.02399 m 全 < 同槽毛边自然带 drP95
+      // 0.02383/0.01098/0.03306 + 特写帧四类异常零发现
+      // （docs/audit/quality-audit-2026-11/asset_stepping_stone/）——整数采样为
+      // 可选修复未采（draw 数不变零破坏，但改频谱分布会使上述复检证据失效）。
+      freq: lerp([1.8, 7.0], rng()),
       phase: rng() * TAU,
       weight: 0.6 + rng() * 0.8,
     });

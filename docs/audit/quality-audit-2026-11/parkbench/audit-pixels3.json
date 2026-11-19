@@ -1,0 +1,56 @@
+{
+  "near-34": {
+    "silhouette_iou": 0.3777,
+    "contact": [
+      {
+        "leg": -0.72,
+        "owned_bottom_row": 492,
+        "projected_ground_row": 492,
+        "delta_px": 0
+      },
+      {
+        "leg": 0.72,
+        "owned_bottom_row": 640,
+        "projected_ground_row": 640,
+        "delta_px": 0
+      }
+    ]
+  },
+  "seat-macro": {
+    "silhouette_iou": 0.4412
+  },
+  "back-macro": {
+    "silhouette_iou": 0.4443
+  },
+  "metal-macro": {
+    "silhouette_iou": 0.6791
+  },
+  "side-elev": {
+    "silhouette_iou": 0.0512
+  },
+  "front-elev": {
+    "silhouette_iou": 0.1086
+  },
+  "mid-grid": {
+    "silhouette_iou": 0.2959,
+    "scale": {
+      "seat_px": 266.5,
+      "collocated_1m_px": 155.3,
+      "implied_seat_m": 1.716,
+      "expect": 1.7
+    },
+    "shadow": {
+      "inside_n": 6470,
+      "outside_n": 20031,
+      "inside_med_lum": 218,
+      "outside_med_lum": 219,
+      "delta": 1
+    }
+  },
+  "context-12m": {
+    "silhouette_iou": 0.1062
+  },
+  "backlit-34": {
+    "silhouette_iou": 0.2616
+  }
+}

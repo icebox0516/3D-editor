@@ -1,5 +1,7 @@
 # 程序化资产 Shadow 公共能力与视觉验收 SOP
 
+> **历史资料（2026-11-17 归档）**：本文只描述旧版实现与历史验收，不再作为新版现行规范；旧 Shadow、机位、性能与视觉门槛不构成新版义务。目录级说明见 [README.md](README.md)。
+
 > T010.4 产出（2026-09-19）。适用范围：一切程序化资产（`*.asset.ts` 插件体系，D17）的 Shadow 通道接入、视觉验收与性能验收；GLB 导入资产适用 §3/§4 取证与性能模板（Shadow 通道走 three 缺省，无 customDepthMaterial）。
 > 姊妹规范：文件组织与三级职责 → `organization.md`；元数据与分类 → `metadata-taxonomy.md`（010.2）；LOD 声明 → `lod-spec.md`（010.3）。
 > 决策锚：D17（插件契约）、D19.4（池键分桶/缓存持有）、D23.5（只补 Shadow 契约不重划边界）、D23.6（类头纪律）、D23.7（人工门例外）、D26（Research Gate）、D30（视觉验收分层）。

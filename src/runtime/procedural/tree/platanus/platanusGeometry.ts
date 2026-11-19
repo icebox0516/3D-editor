@@ -51,7 +51,9 @@
  *     2.5–2.8 [9]）×2 工程映射（叶卡同源口径）→ 球半径 0.024–0.032（径 ≈4.8–6.4cm）；
  *     **每果枝典型 2 个**（「二球」名源 [1][3][5]——85% 成对 / 15% 单球 roll）；
  *     **长梗下垂叶幕下方**（FOC "pendulous at least in fruit" [4]）——挂点 = 保留 L5
- *     簇位低频抽样（bear rate 0.22，roll 与簇位消费同流无条件）+ 球心垂挂簇心下方
+ *     簇位低频抽样（bear rate 0.22 × 冠缘承重加权——内位 ×0.46→冠缘 q≥1.2 ×1.35
+ *     线性斜坡：R-asset_tree_platanus-1 根因修复，均匀承载下果序被叶幕结构性遮蔽仅
+ *     在冠下仰视可读——预算重分布非增量，roll 与簇位消费同流无条件）+ 球心垂挂簇心下方
  *     0.10–0.18m（簇半径外 + 长梗）+ 成对水平错位 3×球径；表达 = **正二十面体球 +
  *     细梗**（20 面/球 flat 法线——球形剪影中距 15–30m 可读、近景无八面体菱形/尖角
  *     读向；球心 sin 散列确定性姿态（零 rng）逐球剪影错位去克隆；每球一根 3 面
@@ -290,10 +292,24 @@ const SCAFFOLD_ANGLE_TAPER = { minLow: 10, minHigh: -6, maxLow: 12, maxHigh: -8 
 // ── 宿存球状果序常量（Spec 判定做——§2/域扩展节 B 宿存果序组 Verified [1][3][7][8][9]；
 //    结构常数：挂点口径槽间恒等——rng 3 次/L5 簇位无条件消费）──
 
-/** 果序承载率（L5 保留簇位 bear roll 阈值——每果枝典型 2 球身份信号的满冠密度工程
- *  定档：实测 ≈保留簇 × 0.22 挂点 × ≈1.85 球/点 ≈ 190–240 球/树（「满冠悬垂」[9]
+/** 果序承载率（L5 保留簇位 bear roll 基准阈值——每果枝典型 2 球身份信号的满冠密度
+ *  工程定档：实测 ≈保留簇 × 0.22 挂点 × ≈1.85 球/点 ≈ 190–240 球/树（「满冠悬垂」[9]
  *  中距可读、远距省略——Low 档）；数字 rng roll 与簇位消费同流，无条件） */
 const FRUIT_BEAR_RATE = 0.22;
+/** 冠缘承重加权的簇位阈值乘子（R-asset_tree_platanus-1 根因修复，2026-11 审计：
+ *  均匀承载下果序全部悬垂叶幕下，冠缘平视/常规消费距（11m 球 ≈5px）被叶幕结构性
+ *  遮蔽——身份信号仅冠下仰视/近景可读）。bear 阈值随挂簇位冠内归一化径向深度 q
+ *  （冠壳→1；与叶密度场 qOf 同式、近似冠参考系——决策点在生长期 treeTopY 未定，
+ *  用 totalHeight 比例帧）线性插值：内位 q=0 ×INNER → 冠缘 q≥Q_EDGE ×EDGE（斜坡
+ *  延到 1.2：q>1 的最外梢簇不封顶截断——探针实测 8 槽 14–36% 保留簇 q≥1.2，恰为
+ *  平视剪影最可读位）。8 槽保留簇实测 E[clamp(q/1.2)] 0.52–0.69（全局 0.618）⇒
+ *  E[w] ≈ 0.46 + 0.89×0.618 ≈ 1.0——挂点总预算与均匀 0.22 同量级（重分布而非
+ *  增量），分布从「冠内被遮蔽位」移向「冠缘平视剪影可读位」；rng 消费序零变化
+ *  （加权只改 bear 判定分支，roll 照常无条件 3 次） */
+const FRUIT_EDGE_WEIGHT_INNER = 0.46;
+const FRUIT_EDGE_WEIGHT_EDGE = 1.35;
+/** 冠缘满权重径向深度（q ≥ 此值取 EDGE——斜坡端点；1.2 = 冠壳外最外梢带） */
+const FRUIT_EDGE_Q_FULL = 1.2;
 /** 成对率（「二球」名源：每果枝 1–2 个典型 2 Verified [1][3][5]——85% 成对 / 15% 单球
  *  （Wikipedia 收录单球克隆 [5] 的变体带内表达）） */
 const FRUIT_PAIR_RATE = 0.85;
@@ -558,6 +574,16 @@ export function buildPlatanusGeometry(
   const trunkH = totalHeight * (0.29 + rng() * 0.06); // 干高 29–35%（Spec 域扩展节 A 0.25–0.35 Inferred [9]——六实例首个 Inferred 支撑干高域）
   const lean = randUnit(rng).multiplyScalar(jitter(rng, 0.05)); // 主干倾轴（≤2.9°——单干主导通直 [9]，容许低位双主枝记档不建模 per 终审 C-5）
 
+  // ── 果序冠缘加权用的近似冠参考系（R-asset_tree_platanus-1）：决策点在生长期，
+  //    收冠后精确帧（crownCenterY/crownR/crownHalfH 计算段——treeTopY = ctx.maxY
+  //    涌现值）尚未定，取 totalHeight 比例帧 + crownRadius 生成参数（径向外扩 ×1.06
+  //    同式）——概率采样权重用途，±数分米帧差可接受（确定性：同 seed 同帧） ──
+  const fruitCrown = {
+    centerY: totalHeight * profile.crownCenterRatio,
+    halfH: totalHeight * profile.crownHeightRatio * 0.5,
+    r: crownRadius * 1.06,
+  };
+
   // ── 主干：14 环段锥度曲线（根部 flare 1.18×指数衰减 × 0.42 顶径锥度——basal_flare
   //    Unknown、taper Unknown 沿家族常量）──
   const trunkPts: THREE.Vector3[] = [];
@@ -636,7 +662,7 @@ export function buildPlatanusGeometry(
     const dirH = new THREE.Vector3(Math.cos(az), 0, Math.sin(az));
     const bDir = dirH.clone().multiplyScalar(Math.sin(tilt)).add(UP.clone().multiplyScalar(Math.cos(tilt))).normalize();
     const startR = trunkRadiusAt(attachT) * profile.scaffoldThickness * profile.scaffoldRankRadius[rank]!;
-    growBranch(ctx, rng, profile, lod, 0, attach, bDir, length, startR, az);
+    growBranch(ctx, rng, profile, lod, fruitCrown, 0, attach, bDir, length, startR, az);
     // 枝干通道②：骨架枝基段保护带（初方向直线近似——主干大枝进冠不被封死）
     ctx.channels.push(
       segOf(attach, attach.clone().addScaledVector(bDir, length * profile.channelLengthRatio), profile.channelRadius * profile.channelBranchScale),
@@ -656,6 +682,7 @@ export function buildPlatanusGeometry(
     rng,
     profile,
     lod,
+    fruitCrown,
     0,
     leaderAttach,
     leaderDir,
@@ -960,8 +987,8 @@ export function buildPlatanusGeometry(
  * 阔卵-圆头读向）；起径 = 父径 × profile.radiusRatio[level]、末径 = 起径 ×
  * profile.endRatio[level]；子枝挂点内埋父径内（起点回退 2.5×子径，杜绝接缝黑洞——
  * 树皮微起伏幅度 ≈ 1.4% 局部半径，≪ 内埋余量，接缝安全不变）；末两级 = **大叶疏簇
- * 挂点 + 果序挂点**（疏簇挂枝梢簇位 + 保留 L5 簇位果序成对球；通透过滤在收冠后统一
- * 执行，内层稀疏由密度场接管）。
+ * 挂点 + 果序挂点**（疏簇挂枝梢簇位 + 保留 L5 簇位果序成对球——冠缘承重加权见
+ * FRUIT_EDGE_WEIGHT_* 常量注；通透过滤在收冠后统一执行，内层稀疏由密度场接管）。
  * LOD：站点序列全分辨率计算（游走 rng 全消费——档间逐位同源），管发射按 lod 计划抽稀
  * （径向降段 + 站点隔 1 抽 1 + 未发射级跳过 emitTube）；簇决策/簇内候选生成/果序 rng
  * 与档位无关（发射省略不省略消费）。
@@ -971,6 +998,7 @@ function growBranch(
   rng: () => number,
   profile: BroadleafShapeProfile,
   lod: LodEmissionPlan,
+  fruitCrown: { centerY: number; halfH: number; r: number },
   level: number,
   start: THREE.Vector3,
   dirIn: THREE.Vector3,
@@ -1131,7 +1159,19 @@ function growBranch(
         const bearRoll = rng(); // 1 次
         const singleRoll = rng(); // 1 次
         const azRoll = rng(); // 1 次
-        if (kept && bearRoll < FRUIT_BEAR_RATE) {
+        // 冠缘承重加权（R-asset_tree_platanus-1）：阈值随簇位 q（冠内归一化径向深度，
+        // 近似帧 + 叶密度场 qOf 同式——端盖保护 0.3 同款）线性插值到 q=1.2 满权——
+        // 内位减载 / 冠缘加载，挂点预算重分布到平视剪影可读位；q 计算零 rng，
+        // 消费序逐位不变
+        const dyQ = (center.y - fruitCrown.centerY) / fruitCrown.halfH;
+        const shellFactorQ = Math.sqrt(Math.max(0, 1 - dyQ * dyQ));
+        const rShellQ = Math.max(shellFactorQ, 0.3) * fruitCrown.r;
+        const qFruit = Math.hypot(center.x, center.z) / rShellQ;
+        const edgeWeight =
+          FRUIT_EDGE_WEIGHT_INNER +
+          (FRUIT_EDGE_WEIGHT_EDGE - FRUIT_EDGE_WEIGHT_INNER) *
+            THREE.MathUtils.clamp(qFruit / FRUIT_EDGE_Q_FULL, 0, 1);
+        if (kept && bearRoll < FRUIT_BEAR_RATE * edgeWeight) {
           const hang = FRUIT_HANG_MIN + FRUIT_HANG_SPAN * fract01(bearRoll * 13.7);
           const ballR = FRUIT_BALL_R_MIN + FRUIT_BALL_R_SPAN * fract01(singleRoll * 7.31);
           const pairAz = azRoll * Math.PI * 2;
@@ -1193,6 +1233,7 @@ function growBranch(
         rng,
         profile,
         lod,
+        fruitCrown,
         level + 1,
         attach,
         childDir,

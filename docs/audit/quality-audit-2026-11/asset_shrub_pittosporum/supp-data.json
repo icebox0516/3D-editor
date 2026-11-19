@@ -1,0 +1,68 @@
+{
+ "ready": true,
+ "canary": {
+  "canvasCount": 1,
+  "rect": {
+   "w": 1280,
+   "h": 800
+  },
+  "webgl2": true
+ },
+ "timings": {
+  "blossomHigh": {
+   "meanMs": 6.79,
+   "minMs": 4.4,
+   "maxMs": 25.4
+  },
+  "defaultHigh": {
+   "meanMs": 6.57,
+   "minMs": 4.5,
+   "maxMs": 17.6
+  },
+  "blossomMid": {
+   "meanMs": 4.46,
+   "minMs": 3.1,
+   "maxMs": 10.8
+  },
+  "samples": 30
+ },
+ "boundingSphereR": 0.9934,
+ "lodTable": [
+  {
+   "distance": 4,
+   "m": 1.88,
+   "runtimeChoice": "high"
+  },
+  {
+   "distance": 8,
+   "m": 3.75,
+   "runtimeChoice": "high"
+  },
+  {
+   "distance": 12,
+   "m": 5.63,
+   "runtimeChoice": "high"
+  },
+  {
+   "distance": 16,
+   "m": 7.51,
+   "runtimeChoice": "mid"
+  },
+  {
+   "distance": 25,
+   "m": 11.73,
+   "runtimeChoice": "mid"
+  },
+  {
+   "distance": 41,
+   "m": 19.24,
+   "runtimeChoice": "canopy"
+  }
+ ],
+ "infoSingleShrubBlossomHigh8m": {
+  "calls": 3,
+  "triangles": 7074,
+  "geometries": 2,
+  "textures": 1
+ }
+}

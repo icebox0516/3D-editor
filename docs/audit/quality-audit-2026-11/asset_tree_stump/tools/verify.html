@@ -1,0 +1,183 @@
+<!doctype html>
+<!-- T034 质量审计 2026-11 · asset_tree_stump 整改复检出图页（B7-F2）。
+     整改：shootCount 14→15（asset_tree_stump.asset.ts:235）——15 ∈ Spec #11 Verified
+     带 [15,25]（tree-stump-reference.md:51 顶缘环状 15–25 根）；槽 5 面 1048→1068 ≤1500。
+     本页复刻 stepping_stone verify 页环境（day IBL + LEGACY 太阳 + 地面 + 1m 审计网格），
+     出 slot-5 萌蘖桩多机位帧 + 槽 0 基线对照；页面内直测几何账（总 tri / 分组 tri /
+     萌条数 = 组2 tri ÷ 20 / bbox / 双建逐位一致性）。数据挂 window.__stumpAudit。 -->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>B7-F2 tree stump 整改复检出图</title>
+<style>html,body{margin:0;padding:0;background:#202428;}canvas{display:block;}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { build, meta, TREE_STUMP_SLOTS } from '/src/runtime/procedural/assets/asset_tree_stump.asset';
+import { morphSeedOf } from '/src/domain/assets';
+import { setupSkyEnvironment, createRendererPmremFactory, defaultSkyCoreFactory } from '/src/runtime/environment/environmentSetup';
+import { environmentPresetOf } from '/src/runtime/environment/environmentPresets';
+import { sunDirectionOf, DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG, LEGACY_SUN_DISTANCE } from '/src/runtime/environment/sunDirection';
+
+const issues = [];
+const W = 1280, H = 800;
+
+/** 几何账直测：总 tri（position.count/3 非索引）、分组 tri（mergeGeometries groups）、
+ *  萌条数 = 组 2 tri ÷ 20（锥管 5 段闭合 = 20 tri/根——模块头面数账）、bbox 尺寸。 */
+function geometryAudit(src, slot, seed) {
+  const g = src.geometry;
+  const totalTri = g.index ? g.index.count / 3 : g.attributes.position.count / 3;
+  const groupTri = (g.groups ?? []).map((gr) => Math.round((gr.count ?? 0) / 3));
+  const mats = Array.isArray(src.material) ? src.material.length : 1;
+  g.computeBoundingBox();
+  const bb = g.boundingBox;
+  return {
+    slot, seed,
+    totalTri, groupTri, materialCount: mats,
+    shootCountDerived: groupTri.length >= 3 ? groupTri[2] / 20 : 0,
+    minY: +bb.min.y.toFixed(4), maxY: +bb.max.y.toFixed(4),
+    height: +(bb.max.y - bb.min.y).toFixed(4),
+    widthX: +(bb.max.x - bb.min.x).toFixed(4), widthZ: +(bb.max.z - bb.min.z).toFixed(4),
+  };
+}
+
+/** 双建逐位一致性（同 morphSeed 两建 position/normal/uv 字节级相等） */
+function deterministic(a, b) {
+  const ka = Object.keys(a.attributes), kb = Object.keys(b.attributes);
+  if (ka.length !== kb.length) return { equal: false, where: 'attribute keys' };
+  for (const k of ka) {
+    const x = a.attributes[k].array, y = b.attributes[k].array;
+    if (x.length !== y.length) return { equal: false, where: `${k}.length ${x.length}≠${y.length}` };
+    for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return { equal: false, where: `${k}[${i}]` };
+  }
+  return { equal: true, where: '' };
+}
+
+async function main() {
+  const canvas = document.createElement('canvas');
+  document.body.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.onShaderError = (gl, program, glVs, glFs) => {
+    issues.push(`onShaderError: vs=${gl.getShaderInfoLog(glVs) ?? ''} fs=${gl.getShaderInfoLog(glFs) ?? ''}`);
+  };
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 5000);
+  const envGroup = new THREE.Group();
+  scene.add(envGroup);
+  const preset = environmentPresetOf('day');
+  const skyEnv = setupSkyEnvironment({ scene, envGroup, preset, createSky: defaultSkyCoreFactory, createPmrem: createRendererPmremFactory(renderer) });
+  const sunDir = skyEnv.mode === 'sky' ? skyEnv.sky.sunDirection : sunDirectionOf(DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG);
+  const sun = new THREE.DirectionalLight(preset.sun.color, preset.sun.intensity);
+  sun.position.set(sunDir.x * LEGACY_SUN_DISTANCE, sunDir.y * LEGACY_SUN_DISTANCE, sunDir.z * LEGACY_SUN_DISTANCE);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 400;
+  sun.shadow.bias = -0.0004;
+  envGroup.add(sun);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.MeshStandardMaterial({ color: preset.groundColor, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  envGroup.add(ground);
+  const grid1m = new THREE.GridHelper(4, 4, 0x5d89a6, 0x5d89a6);
+  grid1m.material.transparent = true; grid1m.material.opacity = 0.5;
+  grid1m.material.depthWrite = false;
+  grid1m.position.y = 0.005;
+  envGroup.add(grid1m);
+
+  // ── 全 6 槽构建 + 几何账 + 双建一致性 ─────────────────────────
+  const quant = [];
+  const meshes = [];
+  const placedH = [];
+  const t0 = performance.now();
+  const srcs = [];
+  for (let slot = 0; slot < 6; slot++) srcs.push(build({ seed: morphSeedOf(meta.id, slot) }));
+  const build6ColdMs = performance.now() - t0;
+  const t1 = performance.now();
+  const again = [];
+  for (let slot = 0; slot < 6; slot++) again.push(build({ seed: morphSeedOf(meta.id, slot) }));
+  const build6WarmMs = performance.now() - t1;
+  const det = [];
+  for (let slot = 0; slot < 6; slot++) {
+    det.push({ slot, ...deterministic(srcs[slot].geometry, again[slot].geometry) });
+    again[slot].geometry.dispose();
+    (Array.isArray(again[slot].material) ? again[slot].material : [again[slot].material]).forEach((m) => m.dispose());
+  }
+  for (let slot = 0; slot < 6; slot++) {
+    const src = srcs[slot];
+    const q = geometryAudit(src, slot, morphSeedOf(meta.id, slot));
+    quant.push(q);
+    const mesh = new THREE.Mesh(src.geometry, src.material);
+    mesh.position.y = -q.minY; // 底面贴地（minY = −B 埋置段）
+    mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.visible = false;
+    scene.add(mesh);
+    meshes.push(mesh);
+    placedH.push(q.height);
+  }
+
+  function place(targetY, dist, azDeg, elDeg) {
+    const az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+    camera.position.set(dist * Math.cos(el) * Math.sin(az), targetY + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az));
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }
+  const setSlot = (i) => { meshes.forEach((m, k) => { m.visible = k === i; }); };
+
+  // 机位表：slot-5 萌条环近距四方位 + 俯视（环状可数）+ 中距基线 + 槽 0 对照基线
+  const VIEWS = {};
+  const tYf = (slot, frac) => placedH[slot] * frac;
+  for (const az of [0, 90, 180, 270]) VIEWS[`slot5-ring-az${az}`] = { slot: 5, tYf: 0.66, d: 0.85, az, el: 12, fov: 40 };
+  VIEWS['slot5-ring-el30'] = { slot: 5, tYf: 0.72, d: 1.0, az: 40, el: 30, fov: 40 };
+  VIEWS['slot5-top-el55'] = { slot: 5, tYf: 0.60, d: 1.15, az: 40, el: 55, fov: 40 };
+  VIEWS['slot5-baseline-2p2m'] = { slot: 5, tYf: 0.45, d: 2.2, az: 35, el: 25, fov: 42 };
+  VIEWS['slot0-baseline-2p0m'] = { slot: 0, tYf: 0.45, d: 2.0, az: 35, el: 25, fov: 42 };
+
+  let lastInfo = null;
+  const setView = (name) => {
+    const v = VIEWS[name];
+    if (!v) return `unknown view: ${name}`;
+    setSlot(v.slot);
+    camera.fov = v.fov ?? 40;
+    place(tYf(v.slot, v.tYf), v.d, v.az, v.el);
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    lastInfo = { view: name, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? -1 };
+    return true;
+  };
+  for (const name of Object.keys(VIEWS)) setView(name); // 预热
+
+  window.__stumpAudit = {
+    ready: true,
+    canvas: { w: canvas.width, h: canvas.height },
+    webgl2: renderer.capabilities.isWebGL2 === true,
+    env: { mode: skyEnv.mode, preset: 'day' },
+    meta: { id: meta.id, taxonomy: meta.taxonomy, presets: meta.presets.map((p) => p.id), proceduralProfile: meta.proceduralProfile, triangleCount: meta.triangleCount },
+    question: {
+      remediation: 'B7-F2: shootCount 14→15（asset:235）= Spec #11 带 [15,25] 下界值；槽 5 tri 1048→1068 ≤ 1500',
+      specAnchor: 'docs/research/tree-stump-reference.md:51 —— #11 顶缘环状 15–25 根 × 径 0.5–1.5cm、放射斜上（Verified 照片双问）',
+    },
+    quant, deterministic: det,
+    slotSpecShootCount: TREE_STUMP_SLOTS.map((s, i) => ({ slot: i, shootCount: s.shootCount })),
+    timingMs: { build6Cold: +(build6ColdMs).toFixed(2), build6Warm: +(build6WarmMs).toFixed(2) },
+    views: Object.keys(VIEWS),
+    setView,
+    get lastInfo() { return lastInfo; },
+    get issues() { return issues; },
+    get glError() { return renderer.getContext().getError(); },
+  };
+}
+main().catch((err) => { window.__stumpAudit = { ready: true, failed: String(err?.stack ?? err) }; });
+</script>
+</body>
+</html>

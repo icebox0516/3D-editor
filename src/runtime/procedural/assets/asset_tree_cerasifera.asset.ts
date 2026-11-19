@@ -144,7 +144,12 @@ import {
   createCerasiferaBarkMaterial,
   createCerasiferaCanopyDepthMaterial,
   createCerasiferaCanopyMaterial,
+  CERASIFERA_FLOWER_CARD_COLOR,
+  CERASIFERA_LEAF_CARD_COLOR,
 } from '../tree/cerasifera/cerasiferaMaterials';
+
+/** 色值 → CSS swatch 串（浏览器色点 UI 数据色——metadata-taxonomy 口径；mume 先例） */
+const toSwatchHex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 
 export const meta: ProceduralAssetMeta = {
   id: 'asset_tree_cerasifera',
@@ -167,14 +172,16 @@ export const meta: ProceduralAssetMeta = {
   // 卡）：default = 长季·紫叶满冠（claret 紫红主锚 #6f2637——Spec §5.1 Bean's 叶色
   // 序列中段 claret + 照片双问紫红-青铜带〔上面深紫红〕）/ blossom = 花季·花叶同放
   // （粉白花 #f3dfe6——Spec §5.2 开瓣白-淡粉晕偏粉端〔atropurpurea 系〕）。
-  // **swatch 三处同源（已对账 2026-10-02——3b 并行交付落盘后对齐）**：本表 ↔
+  // **swatch 三处同源（已对账 2026-10-02——3b 并行交付落盘后对齐；**import 锚定回填
+  // 2026-11-17——质量审计 B2-F3**：swatch 经 toSwatchHex 消费常量禁手写字面量，
+  // mume 先例对齐，漂移结构性免疫）**：本表 ↔
   // cerasiferaMaterials CERASIFERA_LEAF_CARD_COLOR 0x6f2637 / CERASIFERA_FLOWER_
   // CARD_COLOR 0xf3dfe6 ↔ BROADLEAF_CANOPY_CROWN_PRESETS 紫红冠色行（3c 接线）；
   // 冠变干不变：两卡干/骨架/皮相同渲（第 18 皮语言同系变体），远景 canopy 冠色随卡
   // （紫红叶相冠 / 粉白花相冠）
   presets: [
-    { id: 'default', label: '长季·紫叶满冠', swatch: '#6f2637' },
-    { id: 'blossom', label: '花季·花叶同放', swatch: '#f3dfe6' },
+    { id: 'default', label: '长季·紫叶满冠', swatch: toSwatchHex(CERASIFERA_LEAF_CARD_COLOR) },
+    { id: 'blossom', label: '花季·花叶同放', swatch: toSwatchHex(CERASIFERA_FLOWER_CARD_COLOR) },
   ],
   // 双卡分源几何激活位（T013.1 3c 机制直接复用，本资产第二消费者，仅此一处）：两卡
   // geometry 不同（default 紫叶满冠 vs blossom 花叶混布）——ProceduralSourceCache 读

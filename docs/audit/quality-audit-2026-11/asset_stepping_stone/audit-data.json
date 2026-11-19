@@ -1,0 +1,255 @@
+{
+  "page": "http://localhost:5175/docs/audit/quality-audit-2026-11/asset_stepping_stone/tools/verify.html",
+  "date": "2026-11-16T10:40:05.461Z",
+  "canary": {
+    "renderers": 1,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口（先例同款）"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day"
+    },
+    "meta": {
+      "id": "asset_stepping_stone",
+      "taxonomy": {
+        "category": "nature",
+        "family": "natural-prop"
+      },
+      "presets": [
+        "default",
+        "ochre",
+        "moss"
+      ],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.061,
+          "max": 0.127
+        },
+        "widthRange": {
+          "min": 0.429,
+          "max": 1.342
+        }
+      }
+    },
+    "question": {
+      "seamDef": "u = atan2(x,z)/2π+0.5 单一经线缝 u≈0/1（asset:129）；轮廓波 sin(freq·θ+phase) freq 非整数（asset:359）→ wrap 对半径跳变候选",
+      "evidenceGap": "027.5 验收帧/027.7 族门帧未特检缝位（T034 简报 B7-F3）"
+    },
+    "quant": [
+      {
+        "label": "slot-0",
+        "binsFilled": 72,
+        "maxR": 0.5636,
+        "seam": {
+          "dr": 0.000914,
+          "chordDist": 0.029625,
+          "binPair": [
+            71,
+            0
+          ]
+        },
+        "band": {
+          "drMean": 0.009494,
+          "drP95": 0.02383,
+          "drMax": 0.028528,
+          "chordMean": 0.039488,
+          "chordP95": 0.058275,
+          "chordMax": 0.072793
+        },
+        "seamAzDeg": -178.39
+      },
+      {
+        "label": "slot-1",
+        "binsFilled": 72,
+        "maxR": 0.2876,
+        "seam": {
+          "dr": 0.00528,
+          "chordDist": 0.013257,
+          "binPair": [
+            71,
+            0
+          ]
+        },
+        "band": {
+          "drMean": 0.004404,
+          "drP95": 0.010981,
+          "drMax": 0.011061,
+          "chordMean": 0.020753,
+          "chordP95": 0.029684,
+          "chordMax": 0.031186
+        },
+        "seamAzDeg": -178.87
+      },
+      {
+        "label": "slot-2",
+        "binsFilled": 72,
+        "maxR": null,
+        "seam": {
+          "dr": 0.023988,
+          "chordDist": 0.024069,
+          "binPair": [
+            71,
+            0
+          ]
+        },
+        "band": {
+          "drMean": null,
+          "drP95": 0.033062,
+          "drMax": 0.03532,
+          "chordMean": null,
+          "chordP95": 0.054716,
+          "chordMax": 0.061943
+        },
+        "seamAzDeg": -179.96
+      }
+    ],
+    "seamAzDeg": [
+      -178.39,
+      -178.87,
+      -179.96
+    ],
+    "timingMs": {
+      "build3Cold": 2.8,
+      "build3Warm": 1.1,
+      "perStone": {
+        "cold": 0.93,
+        "warm": 0.37
+      }
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "view": "slot0-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    }
+  ]
+}

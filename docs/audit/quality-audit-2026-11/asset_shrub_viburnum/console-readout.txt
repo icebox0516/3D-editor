@@ -1,0 +1,27 @@
+=== T034 · asset_shrub_viburnum B4-F2 取证（vite :5175 + headless Chrome CDP :9344，app 实拍路径 __viburnum）===
+date: 2026-11-16T10:31:14.629Z
+canvas: {"w":1292,"h":932,"cssW":1292,"cssH":932,"rect":{"x":308,"y":66}} all=["ed-viewport__canvas:1292x932","ed-viewport__axes:88x88","ed-viewport__minimap:200x140"]
+build(): {"timesMs":[13,10.8,8.2,12.2,7.5,7.2,8.2,7,5.4,6.7,4.6,7.3],"min":4.6,"median":7.5,"mean":8.175}
+mountStats: {"mounted":true,"barkTriangles":2296,"leafTriangles":1572,"flowerTriangles":1494,"leafCards":786,"flowerCards":747,"cardTriangles":3066,"cardCount":1533}
+alphaTestProbe: {"mats":[{"alphaTest":0,"transparent":false},{"alphaTest":0.5,"transparent":false}]}
+
+01-blossom-m25: calls=7 tris=10738 geometries=15 textures=5 programs=9 — M25 复现位（25/35/8——014.3 同参，白 41.4% 白系双轴对账）
+02-empty-m25: calls=3 tris=14 geometries=14 textures=5 programs=5 — M25 空场
+03-near-5m: calls=7 tris=10738 geometries=15 textures=5 programs=9 — 近距 5m（朵级基准——014.3 near-5m 同档）
+04-empty-near-5m: calls=3 tris=14 geometries=14 textures=5 programs=5 — 近距空场
+05-far-40m: calls=7 tris=10738 geometries=15 textures=5 programs=9 — 远读 40m（M25 之上观距带）
+06-empty-far-40m: calls=3 tris=14 geometries=14 textures=5 programs=5 — 40m 空场
+07-fat-m25: calls=7 tris=10738 geometries=15 textures=5 programs=9 — fat 对照（αT 0.3——02 差分）
+08-thin-m25: calls=7 tris=10738 geometries=15 textures=5 programs=9 — thin 对照（αT 0.65 反向敏感性）
+09-fat-near-5m: calls=7 tris=10738 geometries=15 textures=5 programs=9 — fat 近距副作用（0.3 @5m——朵视在膨胀 vs 7mm 双志书锚）
+10-default-m25: calls=7 tris=10790 geometries=15 textures=5 programs=9 — default 卡基线（常绿深绿宽幅密丛身份——外观成立面）
+
+=== console 全量（5）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[console.info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[console.warning] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 
+[log.error] Failed to load resource: the server responded with a status of 404 (Not Found)
+=== 判定 === error/exception: 1 / warn: 1

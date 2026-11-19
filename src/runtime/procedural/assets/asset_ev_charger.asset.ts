@@ -8,7 +8,9 @@
  *      （W×D×H，轴向映射 X×Z×Y）；原点 = 底面中心（y=0 是贴地面）。
  * Spec 数值锚（docs/research/device-p1-reference.md @1.0 §2.2，【承重】）：
  *      一体柜单枪 **340×151×1400mm** [16] 直用（任务书 Value 承重锚）；操作面板
- *      占正面 ≈50–70%（上部）[P2][P3 双问] → 面板 280×780 占正面 ≈51%；屏 LCD
+ *      占正面 ≈50–70%（上部）[P2][P3 双问] → 面板 280×780 实测占正面 47.9%
+ *      （0.2184/0.4556 ㎡；低于弱锚带下沿 ≈2pp——占比锚为 Weak 照片比读不承
+ *      重，尺寸整取定档不入带，裁量记档）；屏 LCD
  *      2.8–4.3 寸 [16][18][21] → 屏面 95×65（对角 ≈115mm ≈ 4.3 寸档）；枪线
  *      4–5m【承重】[18][22][23] → **不按 1:1 建模**（挂置态余缆弧线语义——4–5m
  *      整根线缆远超件体尺度，弧线段代表余缆走向，裁量记档）；底部踢脚/法兰
@@ -48,9 +50,9 @@
  *      静态挂置）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import {
   createFacilityCastIronMaterial,
   createFacilityFineGrainMaterial,
@@ -112,7 +114,8 @@ export function build(): InstanceSource {
   }
 
   // ── 正面上部黑色操作面板（6–8：深色高光）────────
-  // 面板 280×780（占正面 ≈51%，Spec ≈50–70% 带内），y 0.57–1.35
+  // 面板 280×780（实测占正面 47.9% = 0.2184/0.4556 ㎡；Spec 弱锚带 ≈50–70%
+  // 为 Weak 照片比读不承重，整取尺寸低于下沿 ≈2pp 裁量记档），y 0.57–1.35
   const panel = new THREE.BoxGeometry(0.28, 0.78, 0.012);
   panel.translate(0, 0.96, CAB.d / 2 + 0.006);
   parts.push(panel);
@@ -164,10 +167,6 @@ export function build(): InstanceSource {
   const cable = new THREE.TubeGeometry(cablePath, 28, 0.011, 6, false);
   parts.push(cable);
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（基元属性集应一致）`);
-
   const castIron = createFacilityCastIronMaterial({ color: 0x3a3d40, metalness: 0.6, roughness: 0.6 }); // 踢脚+枪座铸铁深灰（+粗砂颗粒注入）
   const white = createFacilityMattePaintMaterial({ color: 0xe9eae6, metalness: 0.1, roughness: 0.5 }); // 柜体钣金白烤漆（+漆颗粒/轻褪色注入）
   const darkPanel = new THREE.MeshStandardMaterial({ color: 0x14161a, metalness: 0.3, roughness: 0.25 }); // 操作面板黑面高光（不注入——Spec §2.3）
@@ -181,17 +180,17 @@ export function build(): InstanceSource {
   }); // 指示灯带淡绿点缀（不注入——静态 emissive，streetlamp 发光板先例同则）
   const gunWhite = createFacilityFineGrainMaterial({ color: 0xe8e6e0, metalness: 0, roughness: 0.5 }); // 枪头白壳塑粉（+橘皮细颗粒注入）
   const cableBlack = new THREE.MeshStandardMaterial({ color: 0x121316, metalness: 0.1, roughness: 0.6 }); // 枪嘴环+黑缆（不注入——Spec §2.3）
-  return {
-    geometry: merged,
-    material: [
-      castIron, // 0 踢脚
-      white, white, white, white, white, // 1–5 柜体拼合
-      darkPanel, darkPanel, darkPanel, // 6–8 面板 + 屏 + 刷卡区
-      estopRed, // 9 急停钮
-      stripGlow, // 10 指示灯带
-      castIron, // 11 枪座
-      gunWhite, gunWhite, // 12–13 枪头 + 握把
-      cableBlack, cableBlack, // 14–15 枪嘴环 + 黑缆
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：16 部件 → 8 组段＝ 8 draw call——踢脚(0)与
+  // 枪座(11)同 castIron 不相邻保持分段（合并需重排顶点，1 DC 不抵渲染顺序变更风险）
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    castIron, // 0 踢脚
+    white, white, white, white, white, // 1–5 柜体拼合
+    darkPanel, darkPanel, darkPanel, // 6–8 面板 + 屏 + 刷卡区
+    estopRed, // 9 急停钮
+    stripGlow, // 10 指示灯带
+    castIron, // 11 枪座
+    gunWhite, gunWhite, // 12–13 枪头 + 握把
+    cableBlack, cableBlack, // 14–15 枪嘴环 + 黑缆
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

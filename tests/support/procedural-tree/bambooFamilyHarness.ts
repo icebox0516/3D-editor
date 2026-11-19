@@ -152,7 +152,7 @@ export interface BambooBaseline {
     members: Record<string, { total: number; culmLines: number; shellCards: number }>;
   };
   dualCard: {
-    members: Record<string, { altPreset: string; geometryIdenticalAcrossPresets: boolean; presetSplitsGeometryUndeclared: boolean }>;
+    members: Record<string, { altPreset: string | null; geometryIdenticalAcrossPresets: boolean; presetSplitsGeometryUndeclared: boolean }>;
   };
   presets: {
     members: Record<string, string[]>;
@@ -245,7 +245,10 @@ export function validateBambooBaselineSchema(input: unknown): asserts input is B
     asFiniteNumber(canopy.culmLines, `canopyChannel.members.${id}.culmLines`);
     asFiniteNumber(canopy.shellCards, `canopyChannel.members.${id}.shellCards`);
     const dual = asRecord(dualMembers[id], `dualCard.members.${id}`);
-    if (typeof dual.altPreset !== 'string' || dual.altPreset === '') schemaFail(`dualCard.members.${id}.altPreset 应为非空字符串`);
+    // altPreset：非空字符串 ∥ null（单卡成员——T030.5 ventricosa 首例 schema 适配，位 3/位 9 记档）
+    if (!(dual.altPreset === null || (typeof dual.altPreset === 'string' && dual.altPreset !== ''))) {
+      schemaFail(`dualCard.members.${id}.altPreset 应为非空字符串或 null（单卡成员）`);
+    }
     asBool(dual.geometryIdenticalAcrossPresets, `dualCard.members.${id}.geometryIdenticalAcrossPresets`);
     asBool(dual.presetSplitsGeometryUndeclared, `dualCard.members.${id}.presetSplitsGeometryUndeclared`);
     asStringArray(presetMembers[id], `presets.members.${id}`);
@@ -817,8 +820,17 @@ export function assertDualCardAgainstBaseline(
   dual: BambooDualCardInput,
   baseline: BambooBaseline = loadBambooBaseline(),
 ): void {
-  must(dual.positionsIdentical, `[双卡] ${member} 双卡 position 数组应逐位恒等（竹族观秆色卡结构性保证——preset 维零 profile 字段 ⇒ 双卡几何恒等；同几何差异即伪色层路由）`);
   const locked = isKnownMember(member, baseline) ? baseline.dualCard.members[member] : undefined;
+  // 单卡成员（altPreset = null——T030.5 ventricosa 首例）：双卡恒等面不适用
+  // （无第二卡——恒等由「preset 维零 profile 字段 + 几何函数零 preset 参」
+  // 结构性承担）；只检 presetSplitsGeometry 声明位
+  if (locked && locked.altPreset === null) {
+    if (locked.presetSplitsGeometryUndeclared) {
+      must(dual.metaPresetSplitsGeometry === undefined, `[双卡] ${member} presetSplitsGeometry 应不声明（单卡成员——缺省 = 色不进几何；实测 ${String(dual.metaPresetSplitsGeometry)}）`);
+    }
+    return;
+  }
+  must(dual.positionsIdentical, `[双卡] ${member} 双卡 position 数组应逐位恒等（竹族观秆色卡结构性保证——preset 维零 profile 字段 ⇒ 双卡几何恒等；同几何差异即伪色层路由）`);
   if (locked) {
     if (locked.geometryIdenticalAcrossPresets) {
       must(dual.fingerprintsIdentical !== false, `[双卡] ${member} 双卡四属性 FNV 指纹应同构（geometryIdenticalAcrossPresets=true——几何/uv/烘焙 attribute 全恒等的紧凑对账面）`);

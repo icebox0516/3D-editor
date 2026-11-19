@@ -1,0 +1,252 @@
+{
+  "page": "http://localhost:5187/docs/audit/quality-audit-2026-11/asset_trashbin/vlm-recheck2/tools/audit.html",
+  "date": "2026-11-16T10:36:38.212Z",
+  "canary": {
+    "canvasCount": 1,
+    "rect": {
+      "w": 1280,
+      "h": 800,
+      "x": 0,
+      "y": 0
+    },
+    "dpr": 1,
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "canvasBuffer": {
+      "w": 1280,
+      "h": 800
+    },
+    "ok": true,
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day",
+      "iblIntensity": 0.15
+    },
+    "meta": {
+      "id": "asset_trashbin",
+      "name": "垃圾桶",
+      "taxonomy": {
+        "category": "facility",
+        "family": "public-facility"
+      },
+      "presets": [],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.9,
+          "max": 0.9
+        },
+        "widthRange": {
+          "min": 0.68,
+          "max": 0.68
+        }
+      }
+    },
+    "timings": {
+      "meanMs": 0.43,
+      "minMs": 0.2,
+      "maxMs": 2.5,
+      "samples": 30
+    },
+    "build": {
+      "rebuildIdentical": true,
+      "groups": 16,
+      "triangles": 464,
+      "positions": 784,
+      "boundingBox": {
+        "min": [
+          -0.34,
+          0,
+          -0.34
+        ],
+        "max": [
+          0.34,
+          0.8993,
+          0.34
+        ]
+      },
+      "materials": [
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#3f6b52",
+          "metalness": 0.6,
+          "roughness": 0.5,
+          "cacheKey": "facility:paint-bin-shell"
+        },
+        {
+          "color": "#2b302c",
+          "metalness": 0.7,
+          "roughness": 0.5,
+          "cacheKey": "onBeforeCompile() {}"
+        },
+        {
+          "color": "#39413c",
+          "metalness": 0.75,
+          "roughness": 0.42,
+          "cacheKey": "facility:metal-lathe-lid"
+        },
+        {
+          "color": "#39413c",
+          "metalness": 0.75,
+          "roughness": 0.42,
+          "cacheKey": "facility:metal-lathe-lid"
+        },
+        {
+          "color": "#14181a",
+          "metalness": 0,
+          "roughness": 0.9,
+          "cacheKey": "onBeforeCompile() {}"
+        },
+        {
+          "color": "#52805f",
+          "metalness": 0.5,
+          "roughness": 0.5,
+          "cacheKey": "facility:grain-fine"
+        }
+      ],
+      "distinctCacheKeys": [
+        "facility:paint-bin-shell",
+        "onBeforeCompile() {}",
+        "facility:metal-lathe-lid",
+        "facility:grain-fine"
+      ]
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "file": "01-near-34.png",
+      "view": "near-34",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "02-shell-macro.png",
+      "view": "shell-macro",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "03-shell-macro-b.png",
+      "view": "shell-macro-b",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "04-inlet-macro.png",
+      "view": "inlet-macro",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "05-lid-macro.png",
+      "view": "lid-macro",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "06-side-elev.png",
+      "view": "side-elev",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "file": "07-context-6m.png",
+      "view": "context-6m",
+      "calls": 36,
+      "triangles": 942,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    }
+  ]
+}

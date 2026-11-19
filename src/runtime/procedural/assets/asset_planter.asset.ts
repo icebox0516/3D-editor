@@ -27,9 +27,9 @@
  *      互隐藏于实体内部，不产生可见缝隙也不产生 z-fighting）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityMattePaintMaterial } from '../materials/facilityMaterials';
 
 export const meta: ProceduralAssetMeta = {
@@ -103,20 +103,15 @@ export function build(): InstanceSource {
   soil.translate(0, 0.355, 0);
   parts.push(soil);
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Box 属性集应一致）`);
-
   const shell = createFacilityMattePaintMaterial({ color: 0x453229, metalness: 0.1, roughness: 0.6 }); // 外板深咖啡棕（+哑光漆/日晒褪色注入）
   const liner = new THREE.MeshStandardMaterial({ color: 0xf0eee8, metalness: 0, roughness: 0.6 }); // PVC 白内衬（不注入）
   const soilMat = new THREE.MeshStandardMaterial({ color: 0x3c2b20, metalness: 0, roughness: 0.95 }); // 裸土深褐高粗糙（不注入）
-  return {
-    geometry: merged,
-    material: [
-      shell, shell, shell, shell, shell, // 0–4 外板
-      liner, liner, liner, liner, // 5–8 翻边
-      liner, liner, liner, liner, // 9–12 内壁
-      soilMat, // 13 土面
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：14 部件 → 3 组段（= 材质种类数）＝ 3 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    shell, shell, shell, shell, shell, // 0–4 外板
+    liner, liner, liner, liner, // 5–8 翻边
+    liner, liner, liner, liner, // 9–12 内壁
+    soilMat, // 13 土面
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

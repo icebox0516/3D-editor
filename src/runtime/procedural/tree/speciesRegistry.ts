@@ -148,6 +148,12 @@ import type { MultiplexCardPresetId } from './multiplex/multiplexShapeProfile';
 import { buildPropinquaCanopyGeometry } from './propinqua/propinquaGeometry';
 import { PROPINQUA_SHAPE_PROFILES, PROPINQUA_PRESET_COLOR_ANCHORS } from './propinqua/propinquaShapeProfile';
 import type { PropinquaCardPresetId } from './propinqua/propinquaShapeProfile';
+import { buildVentricosaCanopyGeometry } from './ventricosa/ventricosaGeometry';
+import { VENTRICOSA_SHAPE_PROFILES, VENTRICOSA_PRESET_COLOR_ANCHORS } from './ventricosa/ventricosaShapeProfile';
+import type { VentricosaCardPresetId } from './ventricosa/ventricosaShapeProfile';
+import { buildFortuneiCanopyGeometry } from './fortunei/fortuneiGeometry';
+import { FORTUNEI_SHAPE_PROFILES, FORTUNEI_PRESET_COLOR_ANCHORS } from './fortunei/fortuneiShapeProfile';
+import type { FortuneiCardPresetId } from './fortunei/fortuneiShapeProfile';
 import type { BambooShapeProfile } from './bamboo/bambooShapeProfile';
 import { MUME_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_mume.asset';
 import { SPECTABILIS_PRESET_COLOR_ANCHORS } from '../assets/asset_tree_spectabilis.asset';
@@ -213,6 +219,8 @@ import { createMosoHandle } from './moso/mosoStage';
 import { createNigraHandle } from './nigra/nigraStage';
 import { createMultiplexHandle } from './multiplex/multiplexStage';
 import { createPropinquaHandle } from './propinqua/propinquaStage';
+import { createVentricosaHandle } from './ventricosa/ventricosaStage';
+import { createFortuneiHandle } from './fortunei/fortuneiStage';
 import { createTree3aLeafMaterial, createTree3aBarkMaterial } from './tree3a/tree3aMaterials';
 import { createCamphorLeafMaterial, createCamphorBarkMaterial } from './camphor/camphorMaterials';
 import { createCeltisLeafMaterial, createCeltisBarkMaterial } from './celtis/celtisMaterials';
@@ -264,6 +272,8 @@ import { createMosoCulmMaterial, createMosoLeafCardMaterial, createMosoMaterials
 import { createNigraCulmMaterial, createNigraLeafCardMaterial, createNigraMaterials } from './nigra/nigraMaterials';
 import { createMultiplexCulmMaterial, createMultiplexLeafCardMaterial, createMultiplexMaterials } from './multiplex/multiplexMaterials';
 import { createPropinquaCulmMaterial, createPropinquaLeafCardMaterial, createPropinquaMaterials } from './propinqua/propinquaMaterials';
+import { createVentricosaCulmMaterial, createVentricosaLeafCardMaterial, createVentricosaMaterials } from './ventricosa/ventricosaMaterials';
+import { createFortuneiCulmMaterial, createFortuneiLeafCardMaterial, createFortuneiMaterials } from './fortunei/fortuneiMaterials';
 
 // ── 行类型（canopyMaterial 三接口自 broadleafCanopyMaterials 迁入——消费面经 re-export 兼容）──
 
@@ -4791,6 +4801,266 @@ export const SPECIES_REGISTRY = {
     },
     stage: createPropinquaHandle,
     materials: { leaf: createPropinquaLeafCardMaterial, bark: createPropinquaCulmMaterial },
+    variationForm: 'sdf-node',
+  },
+  // ── T030.5 佛肚竹（bamboo family 第五例——竹族第五成员·丛生式第二例 + 畸形
+  //    节间秆几何差分主位 + 点缀特写/盆景消费语境承证位；propinqua 后表尾第五行，
+  //    independentCanopy 通道第五例——丛剪影合并 multiplex 同构第二例）──
+  ventricosa: {
+    assetId: 'asset_bamboo_ventricosa',
+    family: 'bamboo',
+    // 单卡成员（族内首例，Step 1 位 3：第二卡不建——两态差几何级被 F5 结构性
+    // 排除 + 龄相/品种级色层证据均不成立〔幼秆无粉 = 缺失位非特化相 / 老秆色
+    // 分歧撤承重 / cv. Nana 并入 / 金丝商品名域外〕——multiplex「不建单卡亦
+    // 不阻塞」先例承位；卡谱系维持 powder/mature/alphonse 三谱位）
+    presets: ['default'],
+    canopy: {
+      profiles: VENTRICOSA_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；佛肚竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildVentricosaCanopyGeometry 丛剪影合并 296 恒值〕——moso/nigra/
+        // multiplex/propinqua 同构第五例）
+        throw new Error('asset_bamboo_ventricosa canopy = 独立工厂通道（independentCanopy——buildVentricosaCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——moso/
+      // nigra/multiplex/propinqua 同值第五例；独立通道下为登记面数据非 proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道第五例（T030.5 Step 3c 接线——任务书位 6 裁定沿四前例
+    // 复用 + 丛剪影合并主位 multiplex 同构第二例〔丛生式抱团密丛远档身份 = 外缘
+    // 代表管丛剪影非逐秆——vs nigra/propinqua 逐秆散布位〕）**：canopy 表示源 =
+    // buildVentricosaCanopyGeometry 独立工厂（**丛剪影合并**：外缘 7 代表管
+    // 〔min(8, culmCount 7) 全量 + 伞形外倾扇开剪影外沿；radial 4 × 4 段 = 32
+    // tri/管〕× 7 = 224 + 伞形整丛叶幕壳〔2 带 × 9 方位 × 交叉双竖壳卡 = 36 卡
+    // × 2 tri〕= 72 → **296 恒值** ⊆ ≤600 竹族行〔multiplex 328 的 7 秆变体
+    // ——Step 3a 探针实测 + 基线 ventricosa 行 canopyChannel 逐位；同一 rng
+    // 消费流 4459/丛——与三构建档恒等 + 档间轮廓体量连续〕）+
+    // createVentricosaMaterials(profile, 'canopy', preset)（level 宽型收 'canopy'
+    // → low 最近配方——材质工厂 F5 冻结签名；**单卡 default 唯一**——无跨卡
+    // 色层分叉位，geometry/深度跨卡结构性单份〔D44 #3 同构〕）。
+    // morphSeed→profile 路由与 asset build 内 profileForSeed 同口径（O(8)
+    // 纯查表，非槽种子回落 slot-0）；未知卡宽防御回退 default（Renderer 侧
+    // declaredPresetOf 归一在上游）——CanopySourceCache 分流消费零每物种
+    // Runtime 算法（registry 单源数据驱动——四前例第五例同构）
+    independentCanopy: (morphSeed, _preset) => {
+      let profile: BambooShapeProfile = VENTRICOSA_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < VENTRICOSA_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_ventricosa', slot)) {
+          profile = VENTRICOSA_SHAPE_PROFILES[Math.min(slot, VENTRICOSA_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: VentricosaCardPresetId = 'default'; // 单卡唯一（位 3——未知卡宽防御恒 default）
+      const { geometry } = buildVentricosaCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createVentricosaMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 第五例行（T030.5 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 VENTRICOSA_PRESET_COLOR_ANCHORS 七键——族内最少键数：无粉成员
+      // 无白粉键 + 单卡无双冠行〕+ 本行登记面转录；沿「3b 先锁色、物种表行 3c
+      // 落地回填」先例第二十四例〕**。**佛肚竹 canopy 表示 = 独立工厂通道**（上行
+      // independentCanopy——本表数据 = 物种登记面非 proxy 编译源〔BROADLEAF_
+      // CANOPY_MATERIAL_SPECIES 派生跳过独立通道行〕）：风动 = **两尺度二分
+      // （位 8——沿承 moso 裁定 9 + 抱团密丛满秆门控适配 multiplex 同型）**——
+      // 秆级低频大挠度悬臂（幅 0.085m 顶 × 1.95 rad/s〔0.31Hz〕语义值不外推
+      // 〔幅度无源沿 moso Unknown 处置——1.6m 级相对摆幅 5.3% 谱系最端，回调位
+      // 归主代理裁定窗〕× aBend 烘焙模态 × 满秆门控 smoothstep(0.0, 0.72)
+      // 〔丛生式满秆枝叶风载沿全秆分布 → 下段保留响应——multiplex 同型 vs
+      // 散生式 (0.05,0.85)〕× **两态刚度衰减 vntStiff = 1 − 0.75×畸形段窗**
+      // 〔位 8 两态响应域差异：畸形矮秆直立矮缩挠度可忽略 ↔ 上段正常秆悬臂满
+      // 响应——3b GLSL 直乘实现，本表登记面记档〕+ **沿秆相位滞后 1.09375
+      // rad/m**〔= 0.14 × 12.5/1.6 归一秆高——全秆滞后恒量 1.75 rad 悬臂弹性
+      // 波〕+ **抱团空间波波长 ~3.5m**〔x 1.82 / z 1.21——clumpRadius 0.35
+      // 丛径 0.7m 适配，multiplex 3.3m 先例对丛径 0.9m 的比例外推——丛内秆间
+      // 相位互异可读〕）∥ 叶簇高频细颤（≤5mm × 19+6 rad/s per-card hash 变奏
+      // ——VENTRICOSA_WIND 常数逐数转录；**h² 缓摆公式不适用竹秆**〔悬臂模态/
+      // 门控归 ventricosa 材质 GLSL——moso 结构差异记档同承第五例，sway 槽记
+      // 悬臂幅/频对〕）；**树高锚 1.6m 同源**（heightScale 0.625 = 1/
+      // VENTRICOSA_TREE_HEIGHT——VENTRICOSA_SLOT0 heightDomain [1.2, 0.8] 域
+      // 中值直读；**3c 实测 slot-0 包络 1.8828 / 主秆弧高同 1.8828 偏差 +17.7%
+      // 越出 2% 带——锚同步轮记档上报**〔moso +9.4%/+10.4% / nigra +12.9%/
+      // +14.8% / multiplex +15.5% / propinqua +13.2%/+14.2% 谱系续点第五例
+      // 且偏差最大端——弯垂弧长-垂直高差读向的族内系统性偏差在矮化定域〔体量
+      // 压缩 × 冠幅比放大〕下进一步放大；锚语义 = 8 槽全典型带代表锚非单槽锚；
+      // 裁定权在主代理，回调位 = VENTRICOSA_WIND_H_SCALE 派生行 +
+      // VENTRICOSA_BRANCH_MID 冠带门行，记档归 Step 4 判读输入〕）。冠色 =
+      // **default 卡混龄远读冠色 ANCHORS.crown 0x4a7a4c**（翠绿叶幕主导 +
+      // 深绿秆线 + 畸形段橄榄调〔meta swatch ↔ CROWN_PRESETS default 行 ↔
+      // 本表三处同源——**族内首例单冠色行**，位 3〕）；干柱色 = 秆材质构造色
+      // ANCHORS.culmYoung 0x3f6b4f（createVentricosaCulmMaterial 底参同源
+      // ——弱-中龄相谱 lerp 幼端记账位〔幼秆深绿无粉族内唯一无粉位——无白粉
+      // 键〕）。variation = 叶卡变奏转录（VENTRICOSA_LEAF_VAR/TRANSLUCENCY
+      // 逐数：**sdf-node 形态**——hue/luma 源 = SDF 最近叶归属 hash〔vntLh〕
+      // + vVentricosaJit 非 vLeafRand 直调，K/C 位记 sin 相位常数〔6.28318/
+      // 4.71 环相 ↔ 4.19/3.7 luma 相；transVar 7.7/2.3——与四前成员逐位同值
+      // 谱位，形式差异记档非编译源〕；透射 **0.30 草质带同值档**〔竹族叶位
+      // 同值链 moso = nigra = propinqua = ventricosa 0.30——线状披针叶背光
+      // 透亮读向；vs multiplex 0.28 柔毛遮光档〕× 黄绿透光色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 0.625, swayPhaseK: 113.317, swayPhaseC: 6.7, swayAmplitude: 0.085, swayFrequency: 1.95, flutterPhaseK: 113.317, flutterPhaseC: 6.7, flutterAmplitude: 0.005, flutterFrequencyBase: 19, flutterFrequencySpan: 6 },
+      crownColor: VENTRICOSA_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: VENTRICOSA_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.3 },
+    },
+    crownPresets: {
+      // bamboo family 第五键（T030.5 Step 3c——**单卡单行，族内首例**〔位 3：
+      // 第二卡不建——两态差几何级结构性排除 + 色层证据均不成立；四前成员双冠
+      // 行的默认缺省态〕；**色值经 VENTRICOSA_PRESET_COLOR_ANCHORS import 消费
+      // ——三处同源**（meta swatch ↔ 本表 ↔ profile 冻结表七键），禁手写字面量〕
+      // ；无 autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发，五成员
+      // 同判第五例）。**独立 canopy 通道记档**：单行 = 远读冠色登记面
+      // （BROADLEAF_CANOPY_CROWN_PRESETS 表行 + coverage 判读锚）；远景实渲色
+      // = ventricosa 材质独立通道（createVentricosaMaterials 'canopy' → low
+      // 最近配方——单卡无色层路由），非 broadleafCanopyMaterials 编译源。
+      // default = ANCHORS.crown **0x4a7a4c 混龄远读冠色**（(74,122,76) 翠绿
+      // 叶幕主导 + 深绿秆线 + 畸形段橄榄调混置——盆景/点缀特写近景主消费档
+      // 的远读端记档）。
+      default: {
+        crownColor: VENTRICOSA_PRESET_COLOR_ANCHORS.crown,
+      },
+    },
+    stage: createVentricosaHandle,
+    materials: { leaf: createVentricosaLeafCardMaterial, bark: createVentricosaCulmMaterial },
+    variationForm: 'sdf-node',
+  },
+  // ── T030.6 菲白竹（bamboo family 第六例——竹族第六成员·**地被竹域界首证**〔草本
+  //    尺度档体量域族内唯一常态 dm 级 + T015 草本域互引导航记档〕+ **观叶条纹差分
+  //    主位族内首例叶面材质差分身份位** + **复轴混生式位族内首例三式集齐** + 地被
+  //    片植/林下覆盖/镶边消费语境承证位；ventricosa 后表尾第六行，independentCanopy
+  //    通道第六例——丛剪影合并 multiplex 同构第三例）──
+  fortunei: {
+    assetId: 'asset_bamboo_fortunei',
+    family: 'bamboo',
+    // 双卡成员（Step 1 位 2/位 3 裁定：观叶条纹差分主位的卡承载——default 常态混龄
+    // 白纹地被相 ∥ striped 条纹强化相〔新叶/上段条纹增强重映射——部分叶近半白 §4
+    // 承证；**龄相特化第四型记档候选**：powder 幼相〔moso/propinqua〕∥ mature 成熟
+    // 相〔nigra〕∥ alphonse 品种相〔multiplex〕∥ 条纹强化相〔本种〕——龄相档差非
+    // 品种差，对位 powder 型同型第三例；ventricosa 单卡后回归双卡行〕；两卡 = 色层
+    // 路由零几何差分〔F5 几何函数零 preset 参 + dualCard 几何恒等断言〕；菲黄竹
+    // 黄端+季相转绿种级域外 §6 不入卡谱——条纹黄端为谱内变体键 leafStripeYellow
+    // 经 per-leaf hash 统计混入非独立卡）
+    presets: ['default', 'striped'],
+    canopy: {
+      profiles: FORTUNEI_SHAPE_PROFILES as unknown as BroadleafShapeProfile[],
+      build: () => {
+        // 独立 canopy 通道守卫（结构性不可达：CANOPY_SPECIES 派生跳过 independentCanopy
+        // 行——本行无簇场收割面；菲白竹 canopy 表示 = independentCanopy 工厂直出
+        // 〔buildFortuneiCanopyGeometry 丛剪影合并 328 恒值〕——moso/nigra/multiplex/
+        // propinqua/ventricosa 同构第六例）
+        throw new Error('asset_bamboo_fortunei canopy = 独立工厂通道（independentCanopy——buildFortuneiCanopyGeometry），非 BroadleafCanopyProxy 簇场收割面');
+      },
+      // Low 梢团卡 = High 存活卡顶层 8 位同位姿再发射（隔簇抽取子集语义——moso/
+      // nigra/multiplex/propinqua/ventricosa 同值第六例；独立通道下为登记面数据非
+      // proxy 测试锁消费位）
+      lowCardCoverage: 'subset',
+    },
+    // **独立 canopy 通道第六例（T030.6 Step 3c 接线——任务书位 6 裁定沿五前例复用 +
+    // 丛剪影合并主位 multiplex/ventricosa 同构第三例〔地被矮丛远档身份 = 整丛圆丘
+    // 剪影非逐秆线——叶幕完全遮蔽秆 §3 照片双问 + 片植地毯化远读 §9；vs nigra/
+    // propinqua 逐秆散布位〕）**：canopy 表示源 = buildFortuneiCanopyGeometry 独立
+    // 工厂（**丛剪影合并**：外缘 8 代表管〔min(8, culmCount 11)〕× radial 4 × 4 段
+    // = 32 tri/管 × 8 = 256 + 圆丘整丛叶幕壳〔2 带 × 9 方位 × 交叉双竖壳卡 = 36 卡
+    // × 2 tri〕= 72 → **328 恒值** ⊆ ≤600 竹族行〔**multiplex 328 同值同构——11 秆
+    // 丛口径**；圆丘壳带改写：宽高比上限 2.30 + 壳余量 0.06m 草本档绝对尺度锚——
+    // 矮丛宽/高比 ~3 的圆丘剪影适配；Step 3a 探针实测 + 基线 fortunei 行
+    // canopyChannel 逐位；同一 rng 消费流 1529/丛——与三构建档恒等 + 档间轮廓体量
+    // 连续〕）+ createFortuneiMaterials(profile, 'canopy', preset)（level 宽型收
+    // 'canopy' → low 最近配方——材质工厂 F5 冻结签名；**双卡色层路由**：canopy 叶面
+    // 条纹载波随卡分叉〔default 白纹统计混调偏绿端 ∥ striped 条纹增强重映射偏白端〕/
+    // culm 弱谱秆色跨卡近同〔退化条痕弱变〕/ canopyDepth 不随卡分叉 ⇒ CanopySourceCache
+    // 跨卡共享 geometry/深度单份〔D44 #3 同构——几何函数零 preset 参 F5 的结构性
+    // 保证〕）。morphSeed→profile 路由与 asset build 内 profileForSeed 同口径（O(8)
+    // 纯查表，非槽种子回落 slot-0）；未知卡宽防御回退 default（Renderer 侧
+    // declaredPresetOf 归一在上游）——CanopySourceCache 分流消费零每物种 Runtime
+    // 算法（registry 单源数据驱动——五前例第六例同构）
+    independentCanopy: (morphSeed, preset) => {
+      let profile: BambooShapeProfile = FORTUNEI_SHAPE_PROFILES[0]!;
+      for (let slot = 0; slot < FORTUNEI_SHAPE_PROFILES.length; slot++) {
+        if (morphSeed === morphSeedOf('asset_bamboo_fortunei', slot)) {
+          profile = FORTUNEI_SHAPE_PROFILES[Math.min(slot, FORTUNEI_SHAPE_PROFILES.length - 1)]!;
+          break;
+        }
+      }
+      const cardPreset: FortuneiCardPresetId = preset === 'striped' ? 'striped' : 'default';
+      const { geometry } = buildFortuneiCanopyGeometry(mulberry32(morphSeed), profile);
+      const { culm, canopy, canopyDepth } = createFortuneiMaterials(profile, 'canopy', cardPreset);
+      return { geometry, material: [culm, canopy], customDepthMaterial: canopyDepth };
+    },
+    canopyMaterial: {
+      // **bamboo family 第六例行（T030.6 Step 3c 物种表回填——3b 先锁色〔profile
+      // 锚表单源 FORTUNEI_PRESET_COLOR_ANCHORS 八键双卡成员——秆龄相两端两键〔弱谱〕
+      // + 叶色三键〔绿底/叶背密毛灰绿/条纹白端主调〕+ **条纹黄端变体一键族内首例
+      // 观叶条纹键对**〕+ 本行登记面转录；沿「3b 先锁色、物种表行 3c 落地回填」先例
+      // 第二十五例〕**。**菲白竹 canopy 表示 = 独立工厂通道**（上行 independentCanopy
+      // ——本表数据 = 物种登记面非 proxy 编译源〔BROADLEAF_CANOPY_MATERIAL_SPECIES
+      // 派生跳过独立通道行〕）：风动 = **两尺度二分 + 矮化域再平衡（位 8——沿承
+      // moso 裁定 9 + 密集圆丘满秆门控 multiplex/ventricosa 同型）**——秆级低频
+      // 大挠度悬臂（幅 **0.03825m** 顶 × 1.95 rad/s〔0.31Hz〕语义值不外推〔= 沿族
+      // 0.085m × **矮化弱化系数 0.45**——1–2mm 细秆 dm 级悬臂大挠度尺度弱化，位 8
+      // 再平衡工程系数，回调位归主代理裁定窗；0.4m 级体量下相对摆幅 9.6% **谱系
+      // 放大端记档归族门复核**〕× aBend 烘焙模态 × 满秆门控 smoothstep(0.0, 0.72)
+      // 〔密集圆丘满秆枝叶风载沿全秆分布 → 下段保留响应——multiplex/ventricosa
+      // 同型 vs 散生式 (0.05,0.85)〕+ **沿秆相位滞后 4.375 rad/m**〔= 0.14 ×
+      // 12.5/0.4 归一秆高——全秆滞后恒量 1.75 rad 悬臂弹性波〕+ **圆丘空间波波长
+      // ~3.5m**〔x 1.82 / z 1.21——clumpRadius 0.35 丛径 0.7m 适配，ventricosa
+      // 同丛径同值——丛内秆间相位互异可读〕）∥ 叶簇高频细颤（**≤7mm 增强档**
+      // 〔族先例 5mm ×1.4——4–7 叶/小枝族内最多位细颤主位读向，位 8 再平衡〕×
+      // 21+6 rad/s per-card hash 变奏——FORTUNEI_WIND 常数逐数转录；**h² 缓摆公式
+      // 不适用竹秆**〔悬臂模态/门控归 fortunei 材质 GLSL——moso 结构差异记档同承
+      // 第六例，sway 槽记悬臂幅/频对〕）；**树高锚 0.40m 同源**（heightScale 2.5
+      // = 1/FORTUNEI_TREE_HEIGHT——FORTUNEI_SLOT0 heightDomain [0.30, 0.20] 域
+      // 中值直读——**族内最小锚第六数据点**；**3c 实测 slot-0 包络 0.4866 / 主秆
+      // 弧高 0.4680 偏差 +21.7% / +17.0% 越出 2% 带——锚同步轮记档上报**〔moso
+      // +9.4/+10.4 / nigra +12.9/+14.8 / multiplex +15.5 / propinqua +13.2/+14.2
+      // / ventricosa +17.7/+17.7 谱系续点第六例且包络端**新最大端**——弯垂弧长-
+      // 垂直高差 + 卡外伸越秆读向的族内系统性偏差在草本尺度档定域〔体量再压缩 ×
+      // 展幅比最大 4.9〕下再放大；锚语义 = 8 槽全典型带代表锚非单槽锚；裁定权在
+      // 主代理，回调位 = FORTUNEI_WIND_H_SCALE 派生行 + FORTUNEI_BRANCH_MID 冠带
+      // 门行，记档归 Step 4 判读输入〕）。冠色 = **default 卡混龄远读冠色
+      // ANCHORS.crown 0x5f8a55**（绿底叶幕 + 白条纹统计混调偏绿端〔整丛观感白
+      // ≈30–40% §4 Inferred〕——meta swatch ↔ CROWN_PRESETS default 行 ↔ 本表
+      // 三处同源）；干柱色 = 秆材质构造色 ANCHORS.culmYoung 0x6f8f5a
+      // （createFortuneiCulmMaterial 底参同源——弱谱龄相谱两端 lerp 幼端记账位
+      // 〔秆被叶幕完全遮蔽 §3——非观秆位〕）。variation = 叶卡变奏转录
+      // （FORTUNEI_LEAF_VAR/TRANSLUCENCY 逐数：**sdf-node 形态**——hue/luma 源 =
+      // SDF 最近叶归属 hash〔ftnLh〕+ vFortuneiJit 非 vLeafRand 直调，K/C 位记
+      // sin 相位常数〔6.28318/4.71 环相 ↔ 4.19/3.7 luma 相；transVar 7.7/2.3
+      // ——与五前成员逐位同值谱位，形式差异记档非编译源〕；透射 **0.30 草质带
+      // 同值档**〔竹族叶位同值链 moso = nigra = propinqua = ventricosa =
+      // fortunei 0.30——披针叶背光透亮读向；**条纹为反射色层不进透射域**〕×
+      // 黄绿透光色 (0.46, 0.84, 0.32)。
+      wind: { heightScale: 2.5, swayPhaseK: 117.113, swayPhaseC: 7.3, swayAmplitude: 0.03825, swayFrequency: 1.95, flutterPhaseK: 99.317, flutterPhaseC: 5.9, flutterAmplitude: 0.007, flutterFrequencyBase: 21, flutterFrequencySpan: 6 },
+      crownColor: FORTUNEI_PRESET_COLOR_ANCHORS.crown,
+      trunkColor: FORTUNEI_PRESET_COLOR_ANCHORS.culmYoung,
+      variation: { hueCold: [0.96, 1.02, 1], hueWarm: [1.06, 1, 0.92], hueK: 6.28318, hueC: 4.71, lumaBase: 0.96, lumaSpan: 0.08, lumaK: 4.19, lumaC: 3.7, transBase: 0.6, transSpan: 0.4, transK: 7.7, transC: 2.3, transColor: [0.46, 0.84, 0.32], transPeak: 0.3 },
+    },
+    crownPresets: {
+      // bamboo family 第六键（T030.6 Step 3c——**双卡 default+striped 两行**〔观叶
+      // 条纹差分主位的双行需求——**族内首例观叶条纹冠色行**；ventricosa 单卡单行
+      // 后回归双行〕；**色值经 FORTUNEI_PRESET_COLOR_ANCHORS import 消费——三处
+      // 同源**（meta swatch ↔ 本表 ↔ profile 冻结表八键），禁手写字面量〕；无
+      // autumn/winter（常绿竹四季常青 Spec §5——键控无先例不触发，六成员同判
+      // 第六例）。**独立 canopy 通道记档**：两行 = 远读冠色登记面
+      // （BROADLEAF_CANOPY_CROWN_PRESETS 表行 + coverage 判读锚）；远景实渲色 =
+      // fortunei 材质独立通道（createFortuneiMaterials 'canopy' → low 最近配方，
+      // canopy 叶面条纹载波随卡路由——叶变秆弱变），非 broadleafCanopyMaterials
+      // 编译源。default = ANCHORS.crown **0x5f8a55 混龄远读冠色**（(95,138,85)
+      // 绿底叶幕主导 + 白条纹统计混调偏绿端——地被片植地毯化远读的偏绿端记档）/
+      // striped = ANCHORS.crownStriped **0x8fae7f 条纹强化远读端**（(143,174,127)
+      // 条纹增强重映射后白比例上抬的花叶混调偏白端——部分叶近半白 §4 的远距读向
+      // 端；**卡方向记档（龄相特化第四型候选）**：powder 幼相〔moso/propinqua〕∥
+      // mature 成熟相〔nigra〕∥ alphonse 品种相〔multiplex〕∥ **fortunei 条纹
+      // 强化相**〔本种——对位 powder 型同型第三例〕）。
+      default: {
+        crownColor: FORTUNEI_PRESET_COLOR_ANCHORS.crown,
+      },
+      striped: {
+        crownColor: FORTUNEI_PRESET_COLOR_ANCHORS.crownStriped,
+      },
+    },
+    stage: createFortuneiHandle,
+    materials: { leaf: createFortuneiLeafCardMaterial, bark: createFortuneiCulmMaterial },
     variationForm: 'sdf-node',
   },
 } as const satisfies Record<string, SpeciesRow>;

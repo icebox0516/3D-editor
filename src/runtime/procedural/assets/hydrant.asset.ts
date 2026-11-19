@@ -25,9 +25,9 @@
  *      变体（jitter）不进 build（T002.3 seed 掷骰烘 transform/instanceColor）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityCastIronMaterial, createFacilityEdgeWornPaintMaterial } from '../materials/facilityMaterials';
 
 export const meta: ProceduralAssetMeta = {
@@ -81,14 +81,11 @@ export function build(): InstanceSource {
     parts.push(outlet);
   }
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Cylinder/Sphere 属性集应一致）`);
-
   const darkBase = createFacilityCastIronMaterial({ color: 0x2f3336, metalness: 0.7, roughness: 0.5 }); // 底座深色铸铁（+铸铁颗粒注入）
   const redPaint = createFacilityEdgeWornPaintMaterial({ color: 0xb02222, metalness: 0.7, roughness: 0.4 }); // 消防红金属漆（+边缘磨损注入）
-  return {
-    geometry: merged,
-    material: [darkBase, redPaint, redPaint, redPaint, redPaint, redPaint, redPaint, redPaint], // 0 底座 / 1–7 红漆件
-  };
+  // 材质实例去重 + 相邻同材质组段合并：8 部件 → 2 组段（darkBase 0 / redPaint 1–7）＝ 2 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    darkBase, redPaint, redPaint, redPaint, redPaint, redPaint, redPaint, redPaint, // 0 底座 / 1–7 红漆件
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

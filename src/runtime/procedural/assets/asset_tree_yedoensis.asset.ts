@@ -101,8 +101,9 @@
  *      皮恒 20782——结构性上限 36982（皮 + 8100 候选 × 2，100% 存活最坏情形）≤ 家族
  *      行 40000 的结构性保证见 profile 模块头算术摘要）；Mid 总面 6222–8358（卡掩码
  *      10 选 6 + 皮 3882）；Low 总面 1610–2130（壳卡 = 保留簇 × 2 × 2 + 皮 330——
- *      归账随卡：default 花壳 / foliage 叶壳）；rng 消费 slot-0 三档 × 双卡恒等 76624
- *      （快照锁）、跨槽随保留簇数浮动（通透 roll 计数机制，家族同款）；minY 三档
+ *      归账随卡：default 花壳 / foliage 叶壳）；rng 消费 slot-0 三档 × 双卡恒等 76844
+ *      （快照锁——2026-10-01 校准轮 76624→76854→76844 两段，见 profile 模块头回调记档）、
+ *      跨槽随保留簇数浮动（通透 roll 计数机制，家族同款）；minY 三档
  *      全 0。
  * 涌现带校准记档（Step 3c/4 探针回调输入——profile 探针回调初值的已知偏差，先例
  *      正常回路）：涌现 w/h 0.74–1.34（Spec 冠幅比带 0.8–1.2）——slot-0/1 低于下带
@@ -135,7 +136,12 @@ import {
   createYedoensisBarkMaterial,
   createYedoensisCanopyDepthMaterial,
   createYedoensisCanopyMaterial,
+  YEDOENSIS_FLOWER_CARD_COLOR,
+  YEDOENSIS_LEAF_CARD_COLOR,
 } from '../tree/yedoensis/yedoensisMaterials';
+
+/** 色值 → CSS swatch 串（浏览器色点 UI 数据色——metadata-taxonomy 口径；mume 先例） */
+const toSwatchHex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 
 export const meta: ProceduralAssetMeta = {
   id: 'asset_tree_yedoensis',
@@ -160,13 +166,14 @@ export const meta: ProceduralAssetMeta = {
   // foliage = 花后绿叶相（亮绿 #6fa24a——NC "Bright green" + 嫩枝绿 FRPS，色相细分
   // Unknown 绿色域起步）；swatch **三处同源**（yedoensisMaterials
   // YEDOENSIS_FLOWER_CARD_COLOR 0xf0e8ec / YEDOENSIS_LEAF_CARD_COLOR 0x6fa24a ↔
-  // BROADLEAF_CANOPY_CROWN_PRESETS 冠色行〔3b 已加行〕↔ 本表——T024 纪律，合并
-  // 对账一致）；冠变干不变推广：两卡干/骨架/皮相同渲（第 18 皮语言），远景 canopy
+  // BROADLEAF_CANOPY_CROWN_PRESETS 冠色行〔3b 已加行〕↔ 本表〔**import 锚定回填
+  // 2026-11-17——质量审计 B2-F3**：swatch 经 toSwatchHex 消费常量禁手写字面量，
+  // mume 先例对齐，漂移结构性免疫〕——T024 纪律）；冠变干不变推广：两卡干/骨架/皮相同渲（第 18 皮语言），远景 canopy
   // 冠色随卡（花相白粉晕冠 / 叶相亮绿冠）；物种表行〔风动/变奏/干柱色转录〕随 3c
   // 回填（metasequoia「3a 先锁色、物种表行落地回填」先例）
   presets: [
-    { id: 'default', label: '花期·满树繁花', swatch: '#f0e8ec' },
-    { id: 'foliage', label: '花后·绿叶', swatch: '#6fa24a' },
+    { id: 'default', label: '花期·满树繁花', swatch: toSwatchHex(YEDOENSIS_FLOWER_CARD_COLOR) },
+    { id: 'foliage', label: '花后·绿叶', swatch: toSwatchHex(YEDOENSIS_LEAF_CARD_COLOR) },
   ],
   // T013.1 双卡分源几何激活位（3c 缓存共享层缺口修复——主代理裁定 A 授权行，仅此一处）：
   // 两卡 geometry 不同（default 花壳 vs foliage 叶冠）——ProceduralSourceCache 读本字段

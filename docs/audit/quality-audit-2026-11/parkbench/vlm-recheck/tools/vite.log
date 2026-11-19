@@ -1,0 +1,11 @@
+
+  [32m[1mVITE[22m v8.2.2[39m  [2mready in [0m[1m191[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5184[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m16:20:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/layout-options.html[22m
+[2m16:32:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/visual-style.html[22m
+[2m16:36:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/density-options.html[22m
+[2m16:42:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/waiting-menu.html[22m
+[2m17:05:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/integrated-editor.html[22m
+[2m17:09:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/waiting-generation-flow.html[22m

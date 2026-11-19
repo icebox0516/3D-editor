@@ -136,11 +136,13 @@
  *      缩水的预期量级〔cerasifera s0 6.01 vs 6.0 目标同款偏差 <1% 不成立，本资产
  *      偏差 ≈10%——树高锚 3–8 m 域内宽松，**材质树高锚 3b 消费 1/5.5 起步记档，
  *      3c 探针再校**〕）。
- * swatch 三处同源（3b 落盘后对账完成——校准护栏一轮 2026-10-02 对齐收口）：
+ * swatch 三处同源（3b 落盘后对账完成——校准护栏一轮 2026-10-02 对齐收口；**import
+ *      锚定回填 2026-11-17——质量审计 B2-F3 清账**：swatch 经 toSwatchHex 消费常量
+ *      禁手写字面量〔mume 先例对齐，漂移结构性免疫〕，3a 工程起步值 '#6fa24a' 同轮
+ *      换值的对账待办随锚定落位闭环）：
  *      本表 ↔ persicaMaterials 常量（PERSICA_FLOWER_CARD_COLOR 0xf0ccd8 冻结于
  *      profile 色锚组——default 卡直接同源；foliage 叶色 = PERSICA_LEAF_CARD_COLOR
- *      **0x5f9247 标准绿——本表 '#5f9247' 已对齐**〔3a 工程起步值 '#6fa24a' 同轮
- *      换值，模块头自记待办清账〕）↔ BROADLEAF_CANOPY_CROWN_PRESETS
+ *      **0x5f9247 标准绿**）↔ BROADLEAF_CANOPY_CROWN_PRESETS
  *      淡红花相冠色行（3c 接线，随 3c 域）。
  */
 import { mulberry32 } from '../../../core/random';
@@ -149,7 +151,7 @@ import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
 import type { ProceduralBuildParams } from '../types';
 import { buildPersicaGeometry } from '../tree/persica/persicaGeometry';
-import { PERSICA_SHAPE_PROFILES } from '../tree/persica/persicaShapeProfile';
+import { PERSICA_FLOWER_CARD_COLOR, PERSICA_SHAPE_PROFILES } from '../tree/persica/persicaShapeProfile';
 import type { PersicaPresetId } from '../tree/persica/persicaShapeProfile';
 // 3b 并行交付中（persicaMaterials——park-shader-agent）：冻结契约签名先行接线（派遣
 // 简报冻结契约：createPersicaCanopyMaterial(level, preset) / createPersicaBarkMaterial
@@ -159,7 +161,11 @@ import {
   createPersicaBarkMaterial,
   createPersicaCanopyDepthMaterial,
   createPersicaCanopyMaterial,
+  PERSICA_LEAF_CARD_COLOR,
 } from '../tree/persica/persicaMaterials';
+
+/** 色值 → CSS swatch 串（浏览器色点 UI 数据色——metadata-taxonomy 口径；mume 先例） */
+const toSwatchHex = (c: number): string => `#${c.toString(16).padStart(6, '0')}`;
 
 export const meta: ProceduralAssetMeta = {
   id: 'asset_tree_persica',
@@ -189,8 +195,8 @@ export const meta: ProceduralAssetMeta = {
   // 冠 / 叶相绿冠）；物种表行〔风动/变奏/干柱色转录〕随 3c 回填（metasequoia
   // 「3a 先锁色、物种表行落地回填」先例）
   presets: [
-    { id: 'default', label: '花期·淡红重瓣满壳', swatch: '#f0ccd8' },
-    { id: 'foliage', label: '花后·绿叶', swatch: '#5f9247' },
+    { id: 'default', label: '花期·淡红重瓣满壳', swatch: toSwatchHex(PERSICA_FLOWER_CARD_COLOR) },
+    { id: 'foliage', label: '花后·绿叶', swatch: toSwatchHex(PERSICA_LEAF_CARD_COLOR) },
   ],
   // 双卡分源几何激活位（T013.1 3c 缓存共享层机制直接复用，本资产第三消费者，仅此
   // 一处——T013.1 缓存共享层机制）：两卡 geometry 不同（default 重瓣花壳 vs foliage

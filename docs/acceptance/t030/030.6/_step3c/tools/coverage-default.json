@@ -1,0 +1,79 @@
+{
+ "frame": "1920x1080",
+ "mode": "default",
+ "diffMask": {
+  "materialPixels": 17974,
+  "skyExcluded": 27806,
+  "bbox": {
+   "minX": 729,
+   "minY": 364,
+   "maxX": 1143,
+   "maxY": 1073
+  },
+  "selfBoxPct": 6.1
+ },
+ "skyRef": [
+  90,
+  147,
+  211
+ ],
+ "green": {
+  "pct": 84.5,
+  "mean": [
+   113,
+   152,
+   129,
+   137.9
+  ]
+ },
+ "stripeWin": {
+  "px": 1430,
+  "pct": 8,
+  "mean": [
+   162,
+   190,
+   187,
+   181.1,
+   27.4
+  ]
+ },
+ "branchPct": 7.5,
+ "bandProfile": [
+  {
+   "rows": "360-419",
+   "diff": 6141,
+   "greenPct": 89,
+   "greenPx": 5437,
+   "stripePct": 10,
+   "stripePx": 617,
+   "otherPct": 1
+  },
+  {
+   "rows": "420-479",
+   "diff": 8985,
+   "greenPct": 89,
+   "greenPx": 7953,
+   "stripePct": 9,
+   "stripePx": 777,
+   "otherPct": 3
+  },
+  {
+   "rows": "480-539",
+   "diff": 1846,
+   "greenPct": 94,
+   "greenPx": 1743,
+   "stripePct": 0,
+   "stripePx": 2,
+   "otherPct": 5
+  },
+  {
+   "rows": "1020-1079",
+   "diff": 1002,
+   "greenPct": 6,
+   "greenPx": 60,
+   "stripePct": 3,
+   "stripePx": 34,
+   "otherPct": 91
+  }
+ ]
+}

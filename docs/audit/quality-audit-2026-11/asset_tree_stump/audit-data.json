@@ -1,0 +1,279 @@
+{
+  "page": "http://localhost:5185/docs/audit/quality-audit-2026-11/asset_tree_stump/tools/verify.html",
+  "date": "2026-11-16T18:31:08.837Z",
+  "canary": {
+    "renderers": 1,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口（先例同款）"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day"
+    },
+    "meta": {
+      "id": "asset_tree_stump",
+      "taxonomy": {
+        "category": "nature",
+        "family": "natural-prop"
+      },
+      "presets": [
+        "default",
+        "decayed"
+      ],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.28,
+          "max": 1.1
+        },
+        "widthRange": {
+          "min": 0.25,
+          "max": 0.65
+        }
+      },
+      "triangleCount": 1068
+    },
+    "question": {
+      "remediation": "B7-F2: shootCount 14→15（asset:235）= Spec #11 带 [15,25] 下界值；槽 5 tri 1048→1068 ≤ 1500",
+      "specAnchor": "docs/research/tree-stump-reference.md:51 —— #11 顶缘环状 15–25 根 × 径 0.5–1.5cm、放射斜上（Verified 照片双问）"
+    },
+    "quant": [
+      {
+        "slot": 0,
+        "seed": 271253890,
+        "totalTri": 768,
+        "groupTri": [
+          416,
+          352
+        ],
+        "materialCount": 2,
+        "shootCountDerived": 0,
+        "minY": -0.0891,
+        "maxY": 0.4498,
+        "height": 0.5389,
+        "widthX": 0.3824,
+        "widthZ": 0.4028
+      },
+      {
+        "slot": 1,
+        "seed": 3640250910,
+        "totalTri": 768,
+        "groupTri": [
+          416,
+          352
+        ],
+        "materialCount": 2,
+        "shootCountDerived": 0,
+        "minY": -0.0815,
+        "maxY": 0.3823,
+        "height": 0.4637,
+        "widthX": 0.6489,
+        "widthZ": 0.6546
+      },
+      {
+        "slot": 2,
+        "seed": 148741919,
+        "totalTri": 768,
+        "groupTri": [
+          416,
+          352
+        ],
+        "materialCount": 2,
+        "shootCountDerived": 0,
+        "minY": -0.051,
+        "maxY": 0.2333,
+        "height": 0.2843,
+        "widthX": 0.2406,
+        "widthZ": 0.2451
+      },
+      {
+        "slot": 3,
+        "seed": 3334995264,
+        "totalTri": 768,
+        "groupTri": [
+          416,
+          352
+        ],
+        "materialCount": 2,
+        "shootCountDerived": 0,
+        "minY": -0.081,
+        "maxY": 0.5577,
+        "height": 0.6386,
+        "widthX": 0.3607,
+        "widthZ": 0.319
+      },
+      {
+        "slot": 4,
+        "seed": 2711898824,
+        "totalTri": 768,
+        "groupTri": [
+          416,
+          352
+        ],
+        "materialCount": 2,
+        "shootCountDerived": 0,
+        "minY": -0.1196,
+        "maxY": 0.9812,
+        "height": 1.1008,
+        "widthX": 0.238,
+        "widthZ": 0.255
+      },
+      {
+        "slot": 5,
+        "seed": 472452656,
+        "totalTri": 1068,
+        "groupTri": [
+          416,
+          352,
+          300
+        ],
+        "materialCount": 3,
+        "shootCountDerived": 15,
+        "minY": -0.097,
+        "maxY": 0.6564,
+        "height": 0.7534,
+        "widthX": 0.4331,
+        "widthZ": 0.4106
+      }
+    ],
+    "deterministic": [
+      {
+        "slot": 0,
+        "equal": true,
+        "where": ""
+      },
+      {
+        "slot": 1,
+        "equal": true,
+        "where": ""
+      },
+      {
+        "slot": 2,
+        "equal": true,
+        "where": ""
+      },
+      {
+        "slot": 3,
+        "equal": true,
+        "where": ""
+      },
+      {
+        "slot": 4,
+        "equal": true,
+        "where": ""
+      },
+      {
+        "slot": 5,
+        "equal": true,
+        "where": ""
+      }
+    ],
+    "slotSpecShootCount": [
+      {
+        "slot": 0,
+        "shootCount": 0
+      },
+      {
+        "slot": 1,
+        "shootCount": 0
+      },
+      {
+        "slot": 2,
+        "shootCount": 0
+      },
+      {
+        "slot": 3,
+        "shootCount": 0
+      },
+      {
+        "slot": 4,
+        "shootCount": 0
+      },
+      {
+        "slot": 5,
+        "shootCount": 15
+      }
+    ],
+    "timingMs": {
+      "build6Cold": 8.7,
+      "build6Warm": 3.4
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "view": "slot5-ring-az0",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-ring-az90",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-ring-az180",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-ring-az270",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-ring-el30",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-top-el55",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot5-baseline-2p2m",
+      "calls": 9,
+      "triangles": 2150,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "view": "slot0-baseline-2p0m",
+      "calls": 7,
+      "triangles": 1550,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    }
+  ]
+}

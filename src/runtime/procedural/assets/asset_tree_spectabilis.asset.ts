@@ -55,7 +55,7 @@
  * 代理合并时**；冻结签名〔合并对账 2026-10-03 主代理裁定修正：**(level, preset)**——
  * 族内 17 先例一致序（yedoensis/cerasifera/persica/mume 同 (level, preset)），中断前
  * 本注释误记 (preset, level)〕：createSpectabilisCanopyMaterial(level,
- * level) / createSpectabilisBarkMaterial(level) / createSpectabilisCanopyDepth
+ * preset) / createSpectabilisBarkMaterial(level) / createSpectabilisCanopyDepth
  * Material(level)）：
  *      0 树皮（主干+五级枝+底盖——纯拓扑 22402 恒等口径）—— createSpectabilis
  *        BarkMaterial(level)：**第 19 语言同系变体（灰褐平滑——去绿偏）**（基色
@@ -66,7 +66,7 @@
  *        极差带见几何模块头）；uv = 环向 θ/2π × 弧长 ×0.5（≤≈1.64——组 0 私有域）
  *      1 冠卡（花簇卡 + 叶卡——花簇卡入卡组：v 域自 v=0 起与皮管弧长域不可同材质
  *        共存，四花木先例同款组归属）—— createSpectabilisCanopyMaterial(level,
- *        level)：**按 uv v 域分流**——花簇域 v∈[0.0, 5.95] 花簇 SDF（**顶生伞房
+ *        preset)：**按 uv v 域分流**——花簇域 v∈[0.0, 5.95] 花簇 SDF（**顶生伞房
  *        聚簇 4–6 朵 + 长梗 2–3cm 等长基点辐射球冠面斜展疏松〔朵位布点语义——
  *        「下垂」不成立记档〕+ 花径 4–5cm 族内大花端 + 朵级卵形带爪瓣〔vs 先例
  *        倒卵圆瓣〕+ 蕾深粉→开白双色时相〔蕾端 36 深粉 → 开白 8——族内独有强对比〕
@@ -242,8 +242,8 @@ export function build(params?: ProceduralBuildParams): InstanceSource {
   const level = params?.level ?? 'high';
   // params.preset = 双卡卡位 id（T013.5 双卡分源——花叶同放型 cerasifera 型第二例）：
   // **进几何路由**（default = 绿叶满冠卡人口 / blossom = 花叶同放混布卡人口——geometry
-  // 随卡分源，D19.2 结构级变体语义）+ 冠卡材质首参（冻结签名 (preset, level)——
-  // koe T024.2 先例语法；default 花域分支不编译）；未知卡 id 回退 default（值域校验归
+  // 随卡分源，D19.2 结构级变体语义）+ 冠卡材质第二参（冻结签名 (level, preset)——
+  // 族内 17 先例一致序，见模块头冻结签名注；default 花域分支不编译）；未知卡 id 回退 default（值域校验归
   // Renderer resolvePoolKey 单一 choke point——工厂不做第二套校验，校验双写会漂移）
   const preset: SpectabilisPresetId = params?.preset === 'blossom' ? 'blossom' : 'default';
   const rng = mulberry32(seed);

@@ -1,0 +1,291 @@
+{
+ "coverage": {
+  "view": "1292x712 viewport",
+  "plantPx": 48633,
+  "greenPct": 1.6,
+  "plantPctOfViewport": 5.3,
+  "meanRGB": [
+   154,
+   180,
+   185
+  ]
+ },
+ "clumpBand": {
+  "bandY": [
+   363,
+   524
+  ],
+  "bandH": 161,
+  "widthProfile": [
+   [
+    363,
+    1
+   ],
+   [
+    369,
+    9
+   ],
+   [
+    375,
+    33
+   ],
+   [
+    381,
+    59
+   ],
+   [
+    387,
+    133
+   ],
+   [
+    393,
+    154
+   ],
+   [
+    399,
+    161
+   ],
+   [
+    405,
+    165
+   ],
+   [
+    411,
+    159
+   ],
+   [
+    417,
+    163
+   ],
+   [
+    423,
+    155
+   ],
+   [
+    429,
+    146
+   ],
+   [
+    435,
+    147
+   ],
+   [
+    441,
+    169
+   ],
+   [
+    447,
+    154
+   ],
+   [
+    453,
+    122
+   ],
+   [
+    459,
+    134
+   ],
+   [
+    465,
+    126
+   ],
+   [
+    471,
+    195
+   ],
+   [
+    477,
+    102
+   ],
+   [
+    483,
+    72
+   ],
+   [
+    489,
+    71
+   ],
+   [
+    495,
+    59
+   ],
+   [
+    501,
+    51
+   ],
+   [
+    507,
+    24
+   ],
+   [
+    513,
+    8
+   ],
+   [
+    519,
+    27
+   ]
+  ]
+ },
+ "crossAsset": {
+  "fortunei-6m": {
+   "bandY": [
+    400,
+    459
+   ],
+   "pxH": 59,
+   "clipped": false,
+   "envelope": 0.4866,
+   "thr": 8,
+   "method": "green+culm mask"
+  },
+  "ventricosa-6m": {
+   "bandY": [
+    315,
+    545
+   ],
+   "pxH": 230,
+   "clipped": false,
+   "envelope": 1.8828,
+   "thr": 12,
+   "method": "green+culm mask"
+  },
+  "multiplex-6m": {
+   "bandY": [
+    84,
+    777
+   ],
+   "pxH": 693,
+   "clipped": true,
+   "envelope": 6.3528,
+   "thr": 30,
+   "method": "green+culm mask"
+  },
+  "fortunei-12m": {
+   "bandY": [
+    408,
+    444
+   ],
+   "pxH": 36,
+   "clipped": false,
+   "envelope": 0.4866,
+   "thr": 4,
+   "method": "diff mask (incl. shadow band)"
+  },
+  "ventricosa-12m": {
+   "bandY": [
+    315,
+    706
+   ],
+   "pxH": 391,
+   "clipped": false,
+   "envelope": 1.8828,
+   "thr": 10,
+   "method": "diff mask (incl. shadow band)"
+  },
+  "multiplex-12m": {
+   "bandY": [
+    300,
+    703
+   ],
+   "pxH": 403,
+   "clipped": false,
+   "envelope": 6.3528,
+   "thr": 40,
+   "method": "diff mask (incl. shadow band)"
+  },
+  "nigra-12m": {
+   "bandY": [
+    300,
+    705
+   ],
+   "pxH": 405,
+   "clipped": false,
+   "envelope": 6.7762,
+   "thr": 40,
+   "method": "diff mask (incl. shadow band)"
+  }
+ },
+ "groundcover": {
+  "az35": {
+   "diffPxViewport": 60985,
+   "bbox": [
+    724,
+    355,
+    1270,
+    572
+   ],
+   "fillPct": 51.1,
+   "peakRowY": 456,
+   "peakRowPx": 429,
+   "viewportPct": 6.6
+  },
+  "az90": {
+   "diffPxViewport": 40367,
+   "bbox": [
+    610,
+    383,
+    1270,
+    480
+   ],
+   "fillPct": 62.3,
+   "peakRowY": 454,
+   "peakRowPx": 646,
+   "viewportPct": 4.4
+  },
+  "az0": {
+   "diffPxViewport": 40629,
+   "bbox": [
+    732,
+    380,
+    1182,
+    525
+   ],
+   "fillPct": 61.7,
+   "peakRowY": 491,
+   "peakRowPx": 432,
+   "viewportPct": 4.4
+  }
+ },
+ "edging": {
+  "az0": {
+   "diffPxViewport": 50313,
+   "bbox": [
+    718,
+    376,
+    1207,
+    540
+   ],
+   "fillPct": 62.2,
+   "peakRowY": 480,
+   "peakRowPx": 474,
+   "viewportPct": 5.5
+  },
+  "az35": {
+   "diffPxViewport": 72087,
+   "bbox": [
+    706,
+    353,
+    1263,
+    574
+   ],
+   "fillPct": 58.2,
+   "peakRowY": 466,
+   "peakRowPx": 455,
+   "viewportPct": 7.8
+  }
+ },
+ "crops": [
+  "crop-baseline.png",
+  "crop-cards-7m.png",
+  "crop-edging-az0.png",
+  "crop-groundcover-az0.png",
+  "crop-groundcover-az35.png",
+  "crop-levels-az90.png",
+  "crop-near-1p5-default.png",
+  "crop-near-1p5-striped.png",
+  "crop-scale-6m-az90.png",
+  "crop-xasset-fortunei-6m.png",
+  "crop-xasset-ventricosa-6m.png"
+ ]
+}

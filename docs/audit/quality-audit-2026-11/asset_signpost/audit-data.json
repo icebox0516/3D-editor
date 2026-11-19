@@ -1,0 +1,183 @@
+{
+  "page": "http://localhost:5186/docs/audit/quality-audit-2026-11/asset_signpost/tools/audit.html",
+  "date": "2026-11-16T10:34:01.770Z",
+  "canary": {
+    "canvasCount": 1,
+    "rect": {
+      "w": 1280,
+      "h": 800,
+      "x": 0,
+      "y": 0
+    },
+    "dpr": 1,
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "canvasBuffer": {
+      "w": 1280,
+      "h": 800
+    },
+    "ok": true,
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day",
+      "iblIntensity": 0.15
+    },
+    "meta": {
+      "id": "asset_signpost",
+      "name": "标识牌",
+      "taxonomy": {
+        "category": "facility",
+        "family": "road-facility"
+      },
+      "presets": [],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 2.04,
+          "max": 2.04
+        },
+        "widthRange": {
+          "min": 0.6,
+          "max": 0.6
+        }
+      }
+    },
+    "build": {
+      "coldMs": 1.1,
+      "warmMs": 0.4,
+      "rebuildIdentical": true,
+      "groups": 4,
+      "triangles": 84,
+      "positions": 148,
+      "boundingBox": {
+        "min": [
+          -0.3,
+          0,
+          -0.13
+        ],
+        "max": [
+          0.3,
+          2.04,
+          0.13
+        ]
+      },
+      "materials": [
+        {
+          "color": "#3a3f43",
+          "metalness": 0.75,
+          "roughness": 0.5,
+          "cacheKey": "facility:metal-brush-pole"
+        },
+        {
+          "color": "#9aa2a8",
+          "metalness": 0.85,
+          "roughness": 0.35,
+          "cacheKey": "facility:metal-brush-pole"
+        },
+        {
+          "color": "#e8eaea",
+          "metalness": 0,
+          "roughness": 0.6,
+          "cacheKey": "facility:paint-matte-fade"
+        },
+        {
+          "color": "#2a5caa",
+          "metalness": 0,
+          "roughness": 0.55,
+          "cacheKey": "facility:paint-matte-fade"
+        }
+      ],
+      "distinctCacheKeys": [
+        "facility:metal-brush-pole",
+        "facility:paint-matte-fade"
+      ]
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "file": "01-near-34.png",
+      "view": "near-34",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "02-face-macro.png",
+      "view": "face-macro",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "03-face-macro-down.png",
+      "view": "face-macro-down",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "04-measure-ortho.png",
+      "view": "measure-ortho",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "05-front-elev.png",
+      "view": "front-elev",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "06-side-elev.png",
+      "view": "side-elev",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "07-context-8m.png",
+      "view": "context-8m",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "08-backlit-34.png",
+      "view": "backlit-34",
+      "calls": 13,
+      "triangles": 184,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 8
+    }
+  ]
+}

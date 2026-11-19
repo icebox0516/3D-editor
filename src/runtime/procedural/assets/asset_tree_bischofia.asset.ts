@@ -133,7 +133,7 @@ export const meta: ProceduralAssetMeta = {
   // （levels 三档声明与构建代码零触碰；low 回插经 021.8 标定裁定为不回插（证据锚 docs/acceptance/t021/021.8/calibration/README.md ④））；canopy 源由
   // CanopySourceCache 经 broadleafCanopyProxy 工厂提供（021.6，恒 487 面）
   representations: ['high', 'mid', 'canopy'],
-  taxonomy: { category: 'plant', family: 'broadleaf' }, // 阔叶家族契约第九实例（tree/broadleaf/，T010.1；大戟科（Euphorbiaceae）被子植物按家族形态域归 broadleaf——落叶阔叶第五例、复叶第二型（三出放射对称），记档见资产模块头）
+  taxonomy: { category: 'plant', family: 'broadleaf' }, // 阔叶家族契约第九实例（tree/broadleaf/，T010.1；大戟科（Euphorbiaceae）被子植物按家族形态域归 broadleaf——落叶阔叶第六例（celtis 1/zelkova 2/platanus 3/koelreuteria 4/triadica 5 承证链顺延——注释整理 2026-11-16）、复叶第二型（三出放射对称），记档见资产模块头）
   // 色卡（T024.3 批二真卡，D44）：default = 现行中绿基调（swatch = 叶材质构造色
   // #517c35）；autumn = 秋·红-红橙（Spec @1.1 增量节：文献四源红相裁决 Verified——
   // 浙农林期刊「11 月中旬-12 月上旬｜红」[8] + 百度百科园艺「秋叶转红，艳丽夺目」[9] +

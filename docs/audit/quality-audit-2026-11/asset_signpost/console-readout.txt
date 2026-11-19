@@ -1,0 +1,11 @@
+=== asset_signpost 近景取证（vite :5186 + headless Chrome CDP :9352）===
+date: 2026-11-16T10:34:01.772Z
+canary ok=true / build: {"coldMs":1.1,"warmMs":0.4,"rebuildIdentical":true,"groups":4,"triangles":84,"positions":148,"boundingBox":{"min":[-0.3,0,-0.13],"max":[0.3,2.04,0.13]},"materials":[{"color":"#3a3f43","metalness":0.75,"roughness":0.5,"cacheKey":"facility:metal-brush-pole"},{"color":"#9aa2a8","metalness":0.85,"roughness":0.35,"cacheKey":"facility:metal-brush-pole"},{"color":"#e8eaea","metalness":0,"roughness":0.6,"cacheKey":"facility:paint-matte-fade"},{"color":"#2a5caa","metalness":0,"roughness":0.55,"cacheKey":"facility:paint-matte-fade"}],"distinctCacheKeys":["facility:metal-brush-pole","facility:paint-matte-fade"]}
+=== console 全量（6 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[log.warning] rendering [.WebGL-0x69cc001d4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x69cc001d4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x69cc001d4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x69cc001d4200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+=== 判定 === error/exception: 0 / shader issues: 0 / glError: 0 / 重建确定性: true

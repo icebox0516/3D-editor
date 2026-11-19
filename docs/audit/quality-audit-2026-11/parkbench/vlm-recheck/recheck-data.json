@@ -1,0 +1,270 @@
+{
+  "page": "http://localhost:5184/docs/audit/quality-audit-2026-11/parkbench/verify.html",
+  "date": "2026-11-16T06:37:30.975Z",
+  "canary": {
+    "canvasCount": 1,
+    "rect": {
+      "w": 1280,
+      "h": 800,
+      "x": 0,
+      "y": 0
+    },
+    "dpr": 1,
+    "viewport": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "canvasBuffer": {
+      "w": 1280,
+      "h": 800
+    },
+    "ok": true,
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口，结构化账与截图同源"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day",
+      "iblIntensity": 0.15
+    },
+    "meta": {
+      "id": "asset_parkbench",
+      "name": "公园长椅",
+      "taxonomy": {
+        "category": "facility",
+        "family": "public-facility"
+      },
+      "presets": [],
+      "proceduralProfile": {
+        "heightRange": {
+          "min": 0.81,
+          "max": 0.81
+        },
+        "widthRange": {
+          "min": 1.7,
+          "max": 1.7
+        }
+      }
+    },
+    "build": {
+      "coldMs": 2.2,
+      "warmMs": 0.7,
+      "rebuildIdentical": true,
+      "groups": 17,
+      "triangles": 204,
+      "positions": 408,
+      "boundingBox": {
+        "min": [
+          -0.85,
+          0,
+          -0.3636
+        ],
+        "max": [
+          0.85,
+          0.8147,
+          0.22
+        ]
+      },
+      "materials": [
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#8a5a33",
+          "metalness": 0,
+          "roughness": 0.8,
+          "cacheKey": "facility:wood-slats"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        },
+        {
+          "color": "#35393d",
+          "metalness": 0.8,
+          "roughness": 0.45,
+          "cacheKey": "facility:metal-brush-worn"
+        }
+      ],
+      "distinctCacheKeys": [
+        "facility:wood-slats",
+        "facility:metal-brush-worn"
+      ]
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "file": "01-near-34.png",
+      "view": "near-34",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "02-seat-macro.png",
+      "view": "seat-macro",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "03-back-macro.png",
+      "view": "back-macro",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "04-metal-macro.png",
+      "view": "metal-macro",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "05-side-elev.png",
+      "view": "side-elev",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "06-front-elev.png",
+      "view": "front-elev",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "07-mid-grid.png",
+      "view": "mid-grid",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "08-context-12m.png",
+      "view": "context-12m",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    },
+    {
+      "file": "09-backlit-34.png",
+      "view": "backlit-34",
+      "calls": 38,
+      "triangles": 422,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 8
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T10:09:32.233Z",
+  "frames": [
+    {
+      "name": "01-baseline-3m",
+      "note": "单实例 2.6m 基线（身份/比例/落地位——消火栓五件剪影：锥台座+栓身+双凸筋+顶球帽+双栓口）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 80
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "01-baseline-3m.png"
+    },
+    {
+      "name": "02-body-close-a",
+      "note": "栓身红漆近景 A（az105——v 缘破碎磨损露暗金属 + 漆面细颗粒 + 凸筋环带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 89
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "02-body-close-a.png"
+    },
+    {
+      "name": "03-body-close-b",
+      "note": "栓身红漆近景 B（az215 逆向光——磨损带金属度抬升的双向读向承证）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 97
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "03-body-close-b.png"
+    },
+    {
+      "name": "04-outlet-silhouette",
+      "note": "双栓口剪影（az0 沿 Z 轴正视——两侧横伸栓口左右对称展开，宽度 0.38m vs 栓身 0.176m 剪影比）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 105
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "04-outlet-silhouette.png"
+    },
+    {
+      "name": "05-base-close",
+      "note": "铸铁底座近景（cast-iron：粗砂高频颗粒调糙 + 低频浇铸色斑）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 113
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "05-base-close.png"
+    },
+    {
+      "name": "06-ab-injected",
+      "note": "A/B——注入版独拍（原点位，差分基准帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 130
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "06-ab-injected.png"
+    },
+    {
+      "name": "07-ab-plain",
+      "note": "A/B——剥离注入版独拍（同点位同机位同几何——差分帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 137
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "07-ab-plain.png"
+    },
+    {
+      "name": "08-ab-pair",
+      "note": "A/B 并排（左注入 ∥ 右剥离——肉眼对照）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 2590,
+          "points": 0,
+          "lines": 802,
+          "frame": 145
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "08-ab-pair.png"
+    },
+    {
+      "name": "09-variants-row",
+      "note": "8 实例变体行（per-seed 掷骰：缩放/旋Y/色相微差——双栓口朝向随旋Y 各异）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 10318,
+          "points": 0,
+          "lines": 802,
+          "frame": 159
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      },
+      "file": "09-variants-row.png"
+    },
+    {
+      "name": "10-scatter-field",
+      "note": "散布场（产品散布管线 hydrant 单资产中距批量消费语境）",
+      "rendererInfo": {
+        "render": {
+          "calls": 67,
+          "triangles": 172606,
+          "points": 0,
+          "lines": 802,
+          "frame": 179
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      },
+      "file": "10-scatter-field.png"
+    }
+  ],
+  "buildTiming": {
+    "timesMs": [
+      0.4,
+      0.2,
+      0.3,
+      0.2,
+      0.2,
+      0.2,
+      0.1,
+      0.1,
+      0.2,
+      0.2,
+      2.5,
+      0.3
+    ],
+    "min": 0.1,
+    "median": 0.2,
+    "mean": 0.408
+  },
+  "canvasTopology": {
+    "main": {
+      "w": 972,
+      "h": 752,
+      "cssW": 972,
+      "cssH": 752,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 972,
+        "h": 752,
+        "cssW": 972,
+        "cssH": 752
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88,
+        "cssW": 88,
+        "cssH": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140,
+        "cssW": 200,
+        "cssH": 140
+      }
+    ]
+  },
+  "envInfo": {
+    "render": {
+      "calls": 3,
+      "triangles": 14,
+      "points": 0,
+      "lines": 802,
+      "frame": 69
+    },
+    "memory": {
+      "geometries": 14,
+      "textures": 5
+    },
+    "programs": 5
+  },
+  "scatterStats": {
+    "drawCalls": 67,
+    "triangles": 172606,
+    "totalChunks": 4,
+    "visibleChunks": 4,
+    "instances": 134,
+    "lod": {
+      "instances": {
+        "high": 134,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "buckets": {
+        "high": 4,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  },
+  "headlessFps": {
+    "fps": 9.906548228378949,
+    "mean": 100.94333333333343,
+    "p50": 100.80000000000291,
+    "p95": 101.79999999999563,
+    "max": 101.79999999999563,
+    "frames": 30
+  }
+}

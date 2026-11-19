@@ -1,5 +1,7 @@
 # 程序化资产 LOD 声明与调度规范
 
+> **历史资料（2026-11-17 归档）**：本文只描述旧版实现，不再作为新版现行规范或“唯一真相源”；旧 LOD、预算与验收口径不构成新版义务。目录级说明见 [README.md](README.md)。
+
 > T010.3 产出（2026-09-19）；2026-09-23 T021 立项（D41）起**本文档收窄为 LOD「声明面」唯一真相源**（资产如何声明可用表示、内容契约与家族预算）；**运行面**（选档 / 过渡 / 阴影策略 / 密度 / 批次 / 状态 / 键 / 路由 / 验收口径）唯一真相源 = [`representation-runtime.md`](representation-runtime.md)。`docs/lod-reference.md` 为归档输入材料（D27——不再更新，冲突时以本文档与 DECISIONS.md 为准）。
 > 适用范围：一切程序化资产（`*.asset.ts` 插件体系，D17）的 LOD 档位声明与内容交付，以及 T006 Runtime 调度侧的实施依据。GLB 导入资产不适用本规范声明面（其 Proxy 语义收录见 §3，未经验证）。
 > 姊妹规范：文件组织与三级职责边界（010.1）→ `organization.md`；元数据与分类契约（010.2）→ `metadata-taxonomy.md`；Shadow 公共能力与视觉验收 SOP（010.4）→ `shadow-visual-sop.md`。

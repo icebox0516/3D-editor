@@ -341,7 +341,7 @@ describe('④ 结构缺失 / schema 破坏（totals 缺键 / 缺档位 / 期望�
     expect(() => assertTriSweepAgainstBaseline('iris', broken)).toThrow(/5\/default low 应为有限数值/);
   });
 
-  it('期望数据损坏：基线 schema 变异逐项必红（triSweep 缺成员 / budgetRow 缺上限 / bandPolicy 缺行 / tube 缺 default 卡行 / tube 档位损坏 / wh 缺带 / spanRatio 缺带 / 结构均匀性缺行 / dualCard 缺字段 / presets 缺行 / rng 缺行 / totals 缺键 / members 非字符串）', () => {
+  it('期望数据损坏：基线 schema 变异逐项必红（triSweep 缺成员 / budgetRow 缺上限 / bandPolicy 缺行 / tube 缺 default 卡行 / tube 档位损坏 / wh 缺带 / spanRatio 缺带 / 结构均匀性缺行 / dualCard 缺字段 / presets 缺行 / rng 缺行 / totals 缺键 / members 非字符串 / familyEnvelope 口径漂移）', () => {
     const corrupt = (mutate: (b: HerbBaseline) => void): HerbBaseline => {
       const clone = structuredClone(baseline) as HerbBaseline;
       mutate(clone);
@@ -364,6 +364,10 @@ describe('④ 结构缺失 / schema 破坏（totals 缺键 / 缺档位 / 期望�
     expect(() => validateHerbBaselineSchema(corrupt((b) => del(b.rngLedger.members, 'iris')))).toThrow(/rngLedger\.members\.iris/);
     expect(() => validateHerbBaselineSchema(corrupt((b) => del(b.triSweep.members.iris!.totals, '0/default')))).toThrow(/totals 应为 16 键/);
     expect(() => validateHerbBaselineSchema(corrupt((b) => ((b.members = [1, 2] as unknown as string[]), b)))).toThrow(/members 应为非空字符串数组/);
+    // B5-F1：包络口径漂移（实测极值取整 ≠ 成员带行机械包络——hosta lowH 0.94 vs 0.95 缺陷型）
+    expect(() => validateHerbBaselineSchema(corrupt((b) => (b.spanRatio.familyEnvelope.lowH[0] += 0.01)))).toThrow(
+      /familyEnvelope\.lowH 应为成员带 min–max 机械包络/,
+    );
   });
 
   it('期望数据损坏注入断言 → 红（基线 totals 篡改 / rng 记档篡改后与正确代码实测对账必红——双向对账）', () => {

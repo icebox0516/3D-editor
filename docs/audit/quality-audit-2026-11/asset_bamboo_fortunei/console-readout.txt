@@ -1,0 +1,37 @@
+=== asset_bamboo_fortunei B6-F1 取证（Vite dev :5197 + headless Chrome for Testing CDP :9368）===
+page: http://localhost:5197/docs/audit/quality-audit-2026-11/asset_bamboo_fortunei/tools/verify.html
+date: 2026-11-16T06:32:34.009Z
+env: {"mode":"sky","preset":"day","iblIntensity":0.15} / webgl2: true / canvas: {"w":1280,"h":800}
+radii: {"high":1.1170351696469845,"canopy":1.230584177890295} / distances: {"m16":43.14818329935169,"m30":80.90284368628443,"m60":161.80568737256885,"fieldM20":53.93522912418962,"fieldM45":121.35426552942664}
+quant.maxSlot: {"slot":1,"yRatio":1.2736125664765718} / yBandObserved: [1.0183008764455228,1.2736125664765718]
+timingMs: {"highCold":20,"highWarm":12,"canopyCold":1.9,"canopyWarm":1.1}
+field: {"n":25,"spacing":1.4,"high":{"instances":25,"sources":8},"canopy":{"instances":25,"sources":8}}
+
+=== frames（21）===
+{"view":"near-high-default","mode":"solo-high","calls":8,"triangles":10816,"geometries":35,"textures":5,"programs":23}
+{"view":"near-high-striped","mode":"solo-high-striped","calls":8,"triangles":10816,"geometries":35,"textures":5,"programs":23}
+{"view":"near-canopy","mode":"solo-canopy","calls":8,"triangles":670,"geometries":35,"textures":5,"programs":23}
+{"view":"near-canopy-striped","mode":"solo-canopy-striped","calls":8,"triangles":670,"geometries":35,"textures":5,"programs":23}
+{"view":"pair-m16","mode":"pair","calls":12,"triangles":11472,"geometries":35,"textures":5,"programs":23}
+{"view":"pair-m30","mode":"pair","calls":12,"triangles":11472,"geometries":35,"textures":5,"programs":23}
+{"view":"pair-m60","mode":"pair","calls":12,"triangles":11472,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-high-m16","mode":"solo-high","calls":8,"triangles":10816,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-canopy-m16","mode":"solo-canopy","calls":8,"triangles":670,"geometries":35,"textures":5,"programs":23}
+{"view":"empty-m16","mode":"empty","calls":4,"triangles":14,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-high-m30","mode":"solo-high","calls":8,"triangles":10816,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-canopy-m30","mode":"solo-canopy","calls":8,"triangles":670,"geometries":35,"textures":5,"programs":23}
+{"view":"empty-m30","mode":"empty","calls":4,"triangles":14,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-high-m60","mode":"solo-high","calls":8,"triangles":10816,"geometries":35,"textures":5,"programs":23}
+{"view":"solo-canopy-m60","mode":"solo-canopy","calls":8,"triangles":670,"geometries":35,"textures":5,"programs":23}
+{"view":"empty-m60","mode":"empty","calls":4,"triangles":14,"geometries":35,"textures":5,"programs":23}
+{"view":"field-canopy-m20","mode":"field-canopy","calls":36,"triangles":16414,"geometries":35,"textures":5,"programs":23}
+{"view":"field-high-m20","mode":"field-high","calls":36,"triangles":271996,"geometries":35,"textures":5,"programs":23}
+{"view":"field-canopy-m45","mode":"field-canopy","calls":36,"triangles":16414,"geometries":35,"textures":5,"programs":23}
+{"view":"field-high-m45","mode":"field-high","calls":36,"triangles":271996,"geometries":35,"textures":5,"programs":23}
+{"view":"field-empty-m20","mode":"empty","calls":4,"triangles":14,"geometries":35,"textures":5,"programs":23}
+
+=== console 全量（2 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+
+=== 判定 === console error/exception: 0 / warning: 0 / shader issues: 0 / glError: 0

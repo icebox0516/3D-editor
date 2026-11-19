@@ -1,0 +1,2946 @@
+{
+  "frames": {
+    "near-34": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\01-near-34.png",
+      "union_bbox": [
+        396,
+        222,
+        990,
+        640
+      ],
+      "actual_bench_bbox": [
+        397,
+        222,
+        989,
+        496
+      ],
+      "proj_iou": 0.784,
+      "parts": {
+        "matched": 8,
+        "judged": 17,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 9384,
+            "cls_counts": {
+              "wood": 8823,
+              "metal": 27,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              84,
+              67
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 10187,
+            "cls_counts": {
+              "wood": 9585,
+              "metal": 30,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              85,
+              68
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 10772,
+            "cls_counts": {
+              "wood": 10142,
+              "metal": 40,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              86,
+              68
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 11509,
+            "cls_counts": {
+              "wood": 11477,
+              "metal": 12,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              87,
+              67
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 15369,
+            "cls_counts": {
+              "wood": 13811,
+              "metal": 75,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              88,
+              66
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 15871,
+            "cls_counts": {
+              "wood": 15280,
+              "metal": 34,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              86,
+              66
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 15749,
+            "cls_counts": {
+              "wood": 15749,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              85,
+              65
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 2394,
+            "cls_counts": {
+              "wood": 294,
+              "metal": 10,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              87,
+              68
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 4629,
+            "cls_counts": {
+              "wood": 607,
+              "metal": 12,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              88,
+              66
+            ],
+            "median_lum": 54
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 3905,
+            "cls_counts": {
+              "wood": 2621,
+              "metal": 61,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              87,
+              67
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 7243,
+            "cls_counts": {
+              "wood": 3859,
+              "metal": 97,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              86,
+              66
+            ],
+            "median_lum": 86
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 7912,
+            "cls_counts": {
+              "wood": 7386,
+              "metal": 23,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              85,
+              67
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 8987,
+            "cls_counts": {
+              "wood": 6059,
+              "metal": 184,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              88,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 958,
+            "cls_counts": {
+              "wood": 21,
+              "metal": 4,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              87,
+              68
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 834,
+            "cls_counts": {
+              "wood": 3,
+              "metal": 8,
+              "other": 0
+            },
+            "dominant": "metal",
+            "match": true,
+            "median_rgb_nonbg": [
+              78,
+              70,
+              69
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 1799,
+            "cls_counts": {
+              "wood": 19,
+              "metal": 6,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              107,
+              83,
+              68
+            ],
+            "median_lum": 68
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 1694,
+            "cls_counts": {
+              "wood": 30,
+              "metal": 9,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              84,
+              67
+            ],
+            "median_lum": 54
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.0822,
+        "metal": 0.0006,
+        "sky": 0.8956,
+        "ground": 0.0004,
+        "grid": 0.0207,
+        "other": 0.0005
+      }
+    },
+    "seat-macro": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\02-seat-macro.png",
+      "union_bbox": [
+        0,
+        0,
+        1279,
+        693
+      ],
+      "actual_bench_bbox": [
+        0,
+        0,
+        1279,
+        615
+      ],
+      "proj_iou": 0.9674,
+      "parts": {
+        "matched": 7,
+        "judged": 15,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 102644,
+            "cls_counts": {
+              "wood": 102362,
+              "metal": 30,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              108,
+              80,
+              61
+            ],
+            "median_lum": 86
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 107168,
+            "cls_counts": {
+              "wood": 107168,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              82,
+              62
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 112975,
+            "cls_counts": {
+              "wood": 111593,
+              "metal": 47,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              83,
+              63
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 117448,
+            "cls_counts": {
+              "wood": 116717,
+              "metal": 30,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              84,
+              63
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 110745,
+            "cls_counts": {
+              "wood": 108552,
+              "metal": 49,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              116,
+              89,
+              68
+            ],
+            "median_lum": 94
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 117080,
+            "cls_counts": {
+              "wood": 116436,
+              "metal": 22,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              67
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 24412,
+            "cls_counts": {
+              "wood": 24412,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              68
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 5854,
+            "cls_counts": {
+              "wood": 669,
+              "metal": 22,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              91,
+              74
+            ],
+            "median_lum": 71
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 11562,
+            "cls_counts": {
+              "wood": 5553,
+              "metal": 48,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              117,
+              87,
+              67
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 17907,
+            "cls_counts": {
+              "wood": 16111,
+              "metal": 56,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              86,
+              64
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 21439,
+            "cls_counts": {
+              "wood": 18394,
+              "metal": 105,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              108,
+              84,
+              66
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 65877,
+            "cls_counts": {
+              "wood": 65877,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              110,
+              82,
+              62
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 69805,
+            "cls_counts": {
+              "wood": 69598,
+              "metal": 22,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              83,
+              63
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 3342,
+            "cls_counts": {
+              "wood": 364,
+              "metal": 21,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              87,
+              69
+            ],
+            "median_lum": 65
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 2281,
+            "cls_counts": {
+              "wood": 117,
+              "metal": 34,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              82,
+              64
+            ],
+            "median_lum": 67
+          }
+        ]
+      },
+      "ring": {
+        "band_px": 1543,
+        "profile_amp": 4.188938382201292,
+        "autocorr_first_peak_px": 8,
+        "peaks_in_profile": 13
+      },
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.6695,
+        "metal": 0.0013,
+        "sky": 0.3073,
+        "ground": 0.0001,
+        "grid": 0.0207,
+        "other": 0.0011
+      }
+    },
+    "back-macro": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\03-back-macro.png",
+      "union_bbox": [
+        0,
+        165,
+        1279,
+        799
+      ],
+      "actual_bench_bbox": [
+        0,
+        165,
+        1279,
+        724
+      ],
+      "proj_iou": 0.9186,
+      "parts": {
+        "matched": 8,
+        "judged": 14,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 97395,
+            "cls_counts": {
+              "wood": 94376,
+              "metal": 55,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              85,
+              68,
+              51
+            ],
+            "median_lum": 70
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 82149,
+            "cls_counts": {
+              "wood": 82149,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              85,
+              68,
+              51
+            ],
+            "median_lum": 71
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 69253,
+            "cls_counts": {
+              "wood": 69253,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              87,
+              69,
+              52
+            ],
+            "median_lum": 72
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 59998,
+            "cls_counts": {
+              "wood": 59998,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              84,
+              67,
+              50
+            ],
+            "median_lum": 70
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 137676,
+            "cls_counts": {
+              "wood": 134976,
+              "metal": 79,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              86,
+              69,
+              52
+            ],
+            "median_lum": 71
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 147385,
+            "cls_counts": {
+              "wood": 147115,
+              "metal": 32,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              83,
+              66,
+              50
+            ],
+            "median_lum": 69
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 161134,
+            "cls_counts": {
+              "wood": 161134,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              81,
+              65,
+              49
+            ],
+            "median_lum": 68
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 11294,
+            "cls_counts": {
+              "wood": 7732,
+              "metal": 32,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              85,
+              68,
+              52
+            ],
+            "median_lum": 69
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 212,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              88,
+              101,
+              108
+            ],
+            "median_lum": 97
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 22593,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 48,
+              "other": 0
+            },
+            "dominant": "metal",
+            "match": true,
+            "median_rgb_nonbg": [
+              64,
+              69,
+              71
+            ],
+            "median_lum": 64
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 74368,
+            "cls_counts": {
+              "wood": 60558,
+              "metal": 866,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              83,
+              66,
+              51
+            ],
+            "median_lum": 67
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 50837,
+            "cls_counts": {
+              "wood": 50837,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              88,
+              70,
+              52
+            ],
+            "median_lum": 73
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 9396,
+            "cls_counts": {
+              "wood": 9252,
+              "metal": 23,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              82,
+              66,
+              51
+            ],
+            "median_lum": 69
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 5042,
+            "cls_counts": {
+              "wood": 5042,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              82,
+              66,
+              50
+            ],
+            "median_lum": 68
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.4879,
+        "metal": 0.001,
+        "sky": 0.4689,
+        "ground": 0.0004,
+        "grid": 0.0416,
+        "other": 0.0003
+      }
+    },
+    "metal-macro": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\04-metal-macro.png",
+      "union_bbox": [
+        0,
+        0,
+        1174,
+        799
+      ],
+      "actual_bench_bbox": [
+        0,
+        0,
+        1173,
+        799
+      ],
+      "proj_iou": 0.8132,
+      "parts": {
+        "matched": 5,
+        "judged": 11,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 118573,
+            "cls_counts": {
+              "wood": 102209,
+              "metal": 118,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              83,
+              65
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 135792,
+            "cls_counts": {
+              "wood": 115943,
+              "metal": 126,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              84,
+              65
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 157775,
+            "cls_counts": {
+              "wood": 135081,
+              "metal": 209,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              84,
+              65
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 185063,
+            "cls_counts": {
+              "wood": 181612,
+              "metal": 74,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              116,
+              87,
+              66
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 115035,
+            "cls_counts": {
+              "wood": 90787,
+              "metal": 209,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 45042,
+            "cls_counts": {
+              "wood": 31225,
+              "metal": 80,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              87,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 74865,
+            "cls_counts": {
+              "wood": 51380,
+              "metal": 193,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              86,
+              65
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 88190,
+            "cls_counts": {
+              "wood": 73849,
+              "metal": 103,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              84,
+              65
+            ],
+            "median_lum": 88
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 103036,
+            "cls_counts": {
+              "wood": 103036,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              87,
+              66
+            ],
+            "median_lum": 93
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 21703,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              54,
+              66,
+              74
+            ],
+            "median_lum": 63
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 66681,
+            "cls_counts": {
+              "wood": 2091,
+              "metal": 66,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              83,
+              63
+            ],
+            "median_lum": 55
+          }
+        ]
+      },
+      "ring": null,
+      "wear": {
+        "edge_px": 4115,
+        "core_px": 37491,
+        "edge_med_lum": 90,
+        "core_med_lum": 90,
+        "hull_med_lum": 90
+      },
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.5236,
+        "metal": 0.0011,
+        "sky": 0.3571,
+        "ground": 0.0003,
+        "grid": 0.1176,
+        "other": 0.0004
+      }
+    },
+    "side-elev": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\05-side-elev.png",
+      "union_bbox": [
+        525,
+        219,
+        828,
+        640
+      ],
+      "actual_bench_bbox": [
+        525,
+        220,
+        814,
+        447
+      ],
+      "proj_iou": 0.4275,
+      "parts": {
+        "matched": 7,
+        "judged": 17,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 2331,
+            "cls_counts": {
+              "wood": 2275,
+              "metal": 56,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              91,
+              76
+            ],
+            "median_lum": 96
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 1995,
+            "cls_counts": {
+              "wood": 1990,
+              "metal": 5,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              118,
+              92,
+              76
+            ],
+            "median_lum": 97
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 1911,
+            "cls_counts": {
+              "wood": 1910,
+              "metal": 1,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              119,
+              92,
+              76
+            ],
+            "median_lum": 98
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 2211,
+            "cls_counts": {
+              "wood": 1458,
+              "metal": 248,
+              "other": 2
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              119,
+              92,
+              75
+            ],
+            "median_lum": 96
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 3234,
+            "cls_counts": {
+              "wood": 3234,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              120,
+              97,
+              84
+            ],
+            "median_lum": 101
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 3514,
+            "cls_counts": {
+              "wood": 2357,
+              "metal": 156,
+              "other": 12
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              117,
+              94,
+              82
+            ],
+            "median_lum": 96
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 3847,
+            "cls_counts": {
+              "wood": 3724,
+              "metal": 123,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              94,
+              83
+            ],
+            "median_lum": 98
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 1560,
+            "cls_counts": {
+              "wood": 191,
+              "metal": 132,
+              "other": 2
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              90,
+              75
+            ],
+            "median_lum": 62
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 5057,
+            "cls_counts": {
+              "wood": 477,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              122,
+              94,
+              71
+            ],
+            "median_lum": 63
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 2924,
+            "cls_counts": {
+              "wood": 1415,
+              "metal": 105,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              117,
+              96,
+              84
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 10054,
+            "cls_counts": {
+              "wood": 1645,
+              "metal": 102,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              118,
+              91,
+              70
+            ],
+            "median_lum": 60
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 1594,
+            "cls_counts": {
+              "wood": 958,
+              "metal": 65,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              117,
+              94,
+              75
+            ],
+            "median_lum": 96
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 1463,
+            "cls_counts": {
+              "wood": 551,
+              "metal": 217,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              118,
+              92,
+              74
+            ],
+            "median_lum": 87
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 960,
+            "cls_counts": {
+              "wood": 33,
+              "metal": 9,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              118,
+              99,
+              87
+            ],
+            "median_lum": 61
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 550,
+            "cls_counts": {
+              "wood": 6,
+              "metal": 4,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              52,
+              65,
+              76
+            ],
+            "median_lum": 62
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 3212,
+            "cls_counts": {
+              "wood": 132,
+              "metal": 10,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              116,
+              93,
+              81
+            ],
+            "median_lum": 61
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 1690,
+            "cls_counts": {
+              "wood": 31,
+              "metal": 13,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              90,
+              79
+            ],
+            "median_lum": 62
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.0187,
+        "metal": 0.0009,
+        "sky": 0.9568,
+        "ground": 0.0001,
+        "grid": 0.0233,
+        "other": 0.0002
+      }
+    },
+    "front-elev": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\06-front-elev.png",
+      "union_bbox": [
+        291,
+        258,
+        988,
+        572
+      ],
+      "actual_bench_bbox": [
+        292,
+        259,
+        987,
+        416
+      ],
+      "proj_iou": 0.7176,
+      "parts": {
+        "matched": 7,
+        "judged": 17,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 7350,
+            "cls_counts": {
+              "wood": 7139,
+              "metal": 96,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              89,
+              70
+            ],
+            "median_lum": 94
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 8902,
+            "cls_counts": {
+              "wood": 8777,
+              "metal": 48,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              89,
+              68
+            ],
+            "median_lum": 94
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 9274,
+            "cls_counts": {
+              "wood": 9233,
+              "metal": 40,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              88,
+              67
+            ],
+            "median_lum": 93
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 10368,
+            "cls_counts": {
+              "wood": 10368,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              88,
+              67
+            ],
+            "median_lum": 93
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 20742,
+            "cls_counts": {
+              "wood": 19346,
+              "metal": 23,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              116,
+              89,
+              68
+            ],
+            "median_lum": 93
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 20672,
+            "cls_counts": {
+              "wood": 19066,
+              "metal": 40,
+              "other": 1
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              88,
+              68
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 21118,
+            "cls_counts": {
+              "wood": 21118,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              86,
+              68
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 3735,
+            "cls_counts": {
+              "wood": 270,
+              "metal": 23,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              111,
+              86,
+              66
+            ],
+            "median_lum": 56
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 3735,
+            "cls_counts": {
+              "wood": 270,
+              "metal": 23,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              116,
+              90,
+              69
+            ],
+            "median_lum": 62
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 4926,
+            "cls_counts": {
+              "wood": 2040,
+              "metal": 91,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              67
+            ],
+            "median_lum": 79
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 4926,
+            "cls_counts": {
+              "wood": 2036,
+              "metal": 96,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              87,
+              70
+            ],
+            "median_lum": 75
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 8930,
+            "cls_counts": {
+              "wood": 4466,
+              "metal": 558,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              87,
+              68
+            ],
+            "median_lum": 87
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 11162,
+            "cls_counts": {
+              "wood": 1232,
+              "metal": 622,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              110,
+              86,
+              69
+            ],
+            "median_lum": 59
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 547,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              68,
+              84,
+              96
+            ],
+            "median_lum": 80
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 1228,
+            "cls_counts": {
+              "wood": 30,
+              "metal": 16,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              108,
+              83,
+              73
+            ],
+            "median_lum": 54
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 547,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              62,
+              76,
+              88
+            ],
+            "median_lum": 73
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 1228,
+            "cls_counts": {
+              "wood": 30,
+              "metal": 17,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              115,
+              89,
+              78
+            ],
+            "median_lum": 60
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.0767,
+        "metal": 0.001,
+        "sky": 0.8942,
+        "ground": 0.0013,
+        "grid": 0.0253,
+        "other": 0.0015
+      }
+    },
+    "mid-grid": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\07-mid-grid.png",
+      "union_bbox": [
+        495,
+        271,
+        829,
+        515
+      ],
+      "actual_bench_bbox": [
+        495,
+        271,
+        828,
+        438
+      ],
+      "proj_iou": 0.7819,
+      "parts": {
+        "matched": 8,
+        "judged": 17,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 2671,
+            "cls_counts": {
+              "wood": 2523,
+              "metal": 8,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              83,
+              66
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 2762,
+            "cls_counts": {
+              "wood": 2606,
+              "metal": 8,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              85,
+              67
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 2793,
+            "cls_counts": {
+              "wood": 2597,
+              "metal": 28,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              85,
+              67
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 2992,
+            "cls_counts": {
+              "wood": 2991,
+              "metal": 1,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              87,
+              67
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 4620,
+            "cls_counts": {
+              "wood": 4149,
+              "metal": 44,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              88,
+              66
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 4631,
+            "cls_counts": {
+              "wood": 4492,
+              "metal": 22,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              86,
+              66
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 4669,
+            "cls_counts": {
+              "wood": 4669,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              85,
+              65
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 714,
+            "cls_counts": {
+              "wood": 79,
+              "metal": 4,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              111,
+              86,
+              66
+            ],
+            "median_lum": 56
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 1180,
+            "cls_counts": {
+              "wood": 152,
+              "metal": 6,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              87,
+              66
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 1264,
+            "cls_counts": {
+              "wood": 882,
+              "metal": 36,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              114,
+              86,
+              67
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 1917,
+            "cls_counts": {
+              "wood": 987,
+              "metal": 46,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              86,
+              66
+            ],
+            "median_lum": 86
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 2088,
+            "cls_counts": {
+              "wood": 1953,
+              "metal": 8,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              85,
+              67
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 2278,
+            "cls_counts": {
+              "wood": 1642,
+              "metal": 97,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 269,
+            "cls_counts": {
+              "wood": 4,
+              "metal": 2,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              49,
+              60,
+              68
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 254,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              49,
+              60,
+              68
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 481,
+            "cls_counts": {
+              "wood": 3,
+              "metal": 2,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              54,
+              65,
+              73
+            ],
+            "median_lum": 62
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 391,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 3,
+              "other": 0
+            },
+            "dominant": "metal",
+            "match": true,
+            "median_rgb_nonbg": [
+              46,
+              57,
+              64
+            ],
+            "median_lum": 54
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": {
+        "leg_bottom_px": 515,
+        "bench_mask_max_row": 438,
+        "gap_px": -77
+      },
+      "scale": {
+        "px_per_m_ground_x": 176.91,
+        "px_per_m_ground_z": 170.42,
+        "union_bbox_w_px": 334,
+        "bench_len_m": 1.7
+      },
+      "cls_share": {
+        "wood": 0.0272,
+        "metal": 0.0003,
+        "sky": 0.9656,
+        "ground": 0.0002,
+        "grid": 0.0064,
+        "other": 0.0003
+      }
+    },
+    "context-12m": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\08-context-12m.png",
+      "union_bbox": [
+        578,
+        343,
+        711,
+        441
+      ],
+      "actual_bench_bbox": [
+        579,
+        343,
+        711,
+        411
+      ],
+      "proj_iou": 0.7609,
+      "parts": {
+        "matched": 7,
+        "judged": 13,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 102,
+            "cls_counts": {
+              "wood": 95,
+              "metal": 2,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              84,
+              66
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 152,
+            "cls_counts": {
+              "wood": 144,
+              "metal": 2,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              112,
+              85,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 153,
+            "cls_counts": {
+              "wood": 139,
+              "metal": 2,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              86,
+              67
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 220,
+            "cls_counts": {
+              "wood": 220,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              114,
+              87,
+              67
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 403,
+            "cls_counts": {
+              "wood": 366,
+              "metal": 10,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              115,
+              88,
+              67
+            ],
+            "median_lum": 93
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 455,
+            "cls_counts": {
+              "wood": 447,
+              "metal": 4,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              113,
+              86,
+              66
+            ],
+            "median_lum": 91
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 455,
+            "cls_counts": {
+              "wood": 455,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              111,
+              85,
+              65
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 68,
+            "cls_counts": {
+              "wood": 6,
+              "metal": 1,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              48,
+              59,
+              66
+            ],
+            "median_lum": 56
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 93,
+            "cls_counts": {
+              "wood": 7,
+              "metal": 1,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              46,
+              57,
+              64
+            ],
+            "median_lum": 54
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 150,
+            "cls_counts": {
+              "wood": 105,
+              "metal": 5,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              85,
+              66
+            ],
+            "median_lum": 89
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 153,
+            "cls_counts": {
+              "wood": 79,
+              "metal": 6,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              86,
+              67
+            ],
+            "median_lum": 82
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 81,
+            "cls_counts": {
+              "wood": 76,
+              "metal": 1,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              112,
+              85,
+              66
+            ],
+            "median_lum": 90
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 93,
+            "cls_counts": {
+              "wood": 93,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              113,
+              87,
+              66
+            ],
+            "median_lum": 92
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 16,
+            "verdict": "too-small"
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 0,
+            "verdict": "too-small"
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 26,
+            "verdict": "too-small"
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.0043,
+        "metal": 0.0001,
+        "sky": 0.9944,
+        "ground": 0.0001,
+        "grid": 0.001,
+        "other": 0.0001
+      }
+    },
+    "backlit-34": {
+      "path": "D:\\3D-editor\\docs\\audit\\quality-audit-2026-11\\parkbench\\09-backlit-34.png",
+      "union_bbox": [
+        360,
+        237,
+        958,
+        644
+      ],
+      "actual_bench_bbox": [
+        361,
+        237,
+        958,
+        496
+      ],
+      "proj_iou": 0.7297,
+      "parts": {
+        "matched": 7,
+        "judged": 17,
+        "report": [
+          {
+            "part": "seat-slat@z=-0.1725",
+            "mat": "wood",
+            "px": 11509,
+            "cls_counts": {
+              "wood": 8662,
+              "metal": 1707,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              88,
+              71,
+              56
+            ],
+            "median_lum": 72
+          },
+          {
+            "part": "seat-slat@z=-0.0575",
+            "mat": "wood",
+            "px": 10772,
+            "cls_counts": {
+              "wood": 8840,
+              "metal": 1116,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              90,
+              72,
+              56
+            ],
+            "median_lum": 74
+          },
+          {
+            "part": "seat-slat@z=0.0575",
+            "mat": "wood",
+            "px": 10187,
+            "cls_counts": {
+              "wood": 9089,
+              "metal": 342,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              86,
+              69,
+              54
+            ],
+            "median_lum": 72
+          },
+          {
+            "part": "seat-slat@z=0.1725",
+            "mat": "wood",
+            "px": 9384,
+            "cls_counts": {
+              "wood": 8145,
+              "metal": 288,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              90,
+              72,
+              56
+            ],
+            "median_lum": 74
+          },
+          {
+            "part": "back-slat@y=0.53",
+            "mat": "wood",
+            "px": 19104,
+            "cls_counts": {
+              "wood": 16610,
+              "metal": 273,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              86,
+              70,
+              54
+            ],
+            "median_lum": 72
+          },
+          {
+            "part": "back-slat@y=0.645",
+            "mat": "wood",
+            "px": 19871,
+            "cls_counts": {
+              "wood": 16962,
+              "metal": 597,
+              "other": 1
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              84,
+              68,
+              53
+            ],
+            "median_lum": 70
+          },
+          {
+            "part": "back-slat@y=0.76",
+            "mat": "wood",
+            "px": 20568,
+            "cls_counts": {
+              "wood": 17655,
+              "metal": 1087,
+              "other": 9
+            },
+            "dominant": "wood",
+            "match": true,
+            "median_rgb_nonbg": [
+              82,
+              67,
+              53
+            ],
+            "median_lum": 69
+          },
+          {
+            "part": "front-leg@x=-0.72",
+            "mat": "metal",
+            "px": 3730,
+            "cls_counts": {
+              "wood": 871,
+              "metal": 294,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              100,
+              82,
+              77
+            ],
+            "median_lum": 66
+          },
+          {
+            "part": "front-leg@x=0.72",
+            "mat": "metal",
+            "px": 2015,
+            "cls_counts": {
+              "wood": 883,
+              "metal": 91,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              86,
+              70,
+              55
+            ],
+            "median_lum": 57
+          },
+          {
+            "part": "rear-leg@x=-0.72",
+            "mat": "metal",
+            "px": 9599,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              43,
+              53,
+              60
+            ],
+            "median_lum": 50
+          },
+          {
+            "part": "rear-leg@x=0.72",
+            "mat": "metal",
+            "px": 4700,
+            "cls_counts": {
+              "wood": 0,
+              "metal": 0,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              40,
+              51,
+              57
+            ],
+            "median_lum": 48
+          },
+          {
+            "part": "beam@z=-0.15",
+            "mat": "metal",
+            "px": 8987,
+            "cls_counts": {
+              "wood": 5179,
+              "metal": 518,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              79,
+              64,
+              51
+            ],
+            "median_lum": 64
+          },
+          {
+            "part": "beam@z=0.15",
+            "mat": "metal",
+            "px": 7912,
+            "cls_counts": {
+              "wood": 7024,
+              "metal": 227,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              86,
+              69,
+              54
+            ],
+            "median_lum": 71
+          },
+          {
+            "part": "armrest@x=-0.72",
+            "mat": "metal",
+            "px": 2009,
+            "cls_counts": {
+              "wood": 963,
+              "metal": 104,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              80,
+              65,
+              51
+            ],
+            "median_lum": 67
+          },
+          {
+            "part": "post@x=-0.72",
+            "mat": "metal",
+            "px": 1492,
+            "cls_counts": {
+              "wood": 17,
+              "metal": 11,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              108,
+              91,
+              84
+            ],
+            "median_lum": 48
+          },
+          {
+            "part": "armrest@x=0.72",
+            "mat": "metal",
+            "px": 1069,
+            "cls_counts": {
+              "wood": 993,
+              "metal": 52,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              85,
+              70,
+              55
+            ],
+            "median_lum": 72
+          },
+          {
+            "part": "post@x=0.72",
+            "mat": "metal",
+            "px": 742,
+            "cls_counts": {
+              "wood": 720,
+              "metal": 22,
+              "other": 0
+            },
+            "dominant": "wood",
+            "match": false,
+            "median_rgb_nonbg": [
+              86,
+              70,
+              55
+            ],
+            "median_lum": 72
+          }
+        ]
+      },
+      "ring": null,
+      "wear": null,
+      "contact": null,
+      "scale": null,
+      "cls_share": {
+        "wood": 0.0655,
+        "metal": 0.0055,
+        "sky": 0.7935,
+        "ground": 0.1098,
+        "grid": 0.0244,
+        "other": 0.0013
+      }
+    }
+  },
+  "comparable_0025": {
+    "this-01-near-34": {
+      "color_buckets": 116,
+      "sat_share": 0.9277,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "this-02-seat-macro": {
+      "color_buckets": 101,
+      "sat_share": 0.975,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "this-04-metal-macro": {
+      "color_buckets": 97,
+      "sat_share": 0.879,
+      "size": [
+        800,
+        1280
+      ]
+    },
+    "t002-07-closeup-bench": {
+      "color_buckets": 646,
+      "sat_share": 0.2007,
+      "size": [
+        960,
+        1600
+      ]
+    },
+    "t002-12-variant-row-closeup": {
+      "color_buckets": 610,
+      "sat_share": 0.0996,
+      "size": [
+        569,
+        1264
+      ]
+    }
+  }
+}

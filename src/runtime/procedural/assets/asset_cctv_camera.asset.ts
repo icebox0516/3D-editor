@@ -42,9 +42,9 @@
  *      hueJitter，streetlamp 先例同则）；云台转动属球机域不进本批形态（裁定 3）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityFineGrainMaterial, createFacilityPoleMetalMaterial } from '../materials/facilityMaterials';
 
 export const meta: ProceduralAssetMeta = {
@@ -143,25 +143,22 @@ export function build(): InstanceSource {
   tail.translate(-0.19, 0, 0);
   parts.push(placeCam(tail));
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（基元属性集应一致）`);
-
   const poleMetal = createFacilityPoleMetalMaterial({ color: 0xb9bdc0, metalness: 0.35, roughness: 0.5 }); // 喷塑浅灰白杆件（+拉丝注入）
   const shell = createFacilityFineGrainMaterial({ color: 0xe8e6e0, metalness: 0, roughness: 0.55 }); // 枪机白壳哑光塑粉（+橘皮细颗粒注入）
   const darkGlass = new THREE.MeshStandardMaterial({ color: 0x17191c, metalness: 0.25, roughness: 0.3 }); // 视窗圈/镜面/红外窗/尾线深色相（不注入——Spec §1.3）
   const ballSteel = new THREE.MeshStandardMaterial({ color: 0xcdd2d4, metalness: 1.0, roughness: 0.2 }); // 顶部装饰球不锈钢亮面（不注入——Spec §1.3）
-  return {
-    geometry: merged,
-    material: [
-      poleMetal, poleMetal, poleMetal, poleMetal, poleMetal, // 0–4 法兰 + 栓头 ×4
-      poleMetal, poleMetal, // 5–6 立杆 + 抱箍
-      ballSteel, // 7 装饰球
-      poleMetal, poleMetal, poleMetal, // 8–10 横臂 + 垂柱 + 铰接节
-      shell, shell, // 11–12 枪机壳体 + 遮阳罩
-      darkGlass, darkGlass, // 13–14 视窗圈 + 镜面
-      darkGlass, darkGlass, darkGlass, darkGlass, darkGlass, darkGlass, // 15–20 红外窗 ×6
-      darkGlass, // 21 尾线接头
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：22 部件 → 5 组段（poleMetal 0–6 / ballSteel 7 /
+  // poleMetal 8–10 / shell 11–12 / darkGlass 13–21）＝ 5 draw call——装饰球分割的杆件
+  // 两段不相邻，保持分段（合并需重排顶点，1 DC 不抵渲染顺序变更风险）
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    poleMetal, poleMetal, poleMetal, poleMetal, poleMetal, // 0–4 法兰 + 栓头 ×4
+    poleMetal, poleMetal, // 5–6 立杆 + 抱箍
+    ballSteel, // 7 装饰球
+    poleMetal, poleMetal, poleMetal, // 8–10 横臂 + 垂柱 + 铰接节
+    shell, shell, // 11–12 枪机壳体 + 遮阳罩
+    darkGlass, darkGlass, // 13–14 视窗圈 + 镜面
+    darkGlass, darkGlass, darkGlass, darkGlass, darkGlass, darkGlass, // 15–20 红外窗 ×6
+    darkGlass, // 21 尾线接头
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

@@ -1,0 +1,295 @@
+{
+  "page": "http://localhost:5185/docs/audit/quality-audit-2026-11/asset_stepping_stone/tools/verify.html",
+  "date": "2026-11-16T20:46:29.707Z",
+  "purpose": "B7-F3 整改 = 纯注释记档（asset_stepping_stone.asset.ts:332-339，freq 表达式零改动）——同 harness 重拍与在档 2026-11-16 帧字节级比对",
+  "canary": {
+    "renderers": 1,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口（先例同款）"
+  },
+  "quant": [
+    {
+      "label": "slot-0",
+      "binsFilled": 72,
+      "maxR": 0.5636,
+      "seam": {
+        "dr": 0.000914,
+        "chordDist": 0.029625,
+        "binPair": [
+          71,
+          0
+        ]
+      },
+      "band": {
+        "drMean": 0.009494,
+        "drP95": 0.02383,
+        "drMax": 0.028528,
+        "chordMean": 0.039488,
+        "chordP95": 0.058275,
+        "chordMax": 0.072793
+      },
+      "seamAzDeg": -178.39
+    },
+    {
+      "label": "slot-1",
+      "binsFilled": 72,
+      "maxR": 0.2876,
+      "seam": {
+        "dr": 0.00528,
+        "chordDist": 0.013257,
+        "binPair": [
+          71,
+          0
+        ]
+      },
+      "band": {
+        "drMean": 0.004404,
+        "drP95": 0.010981,
+        "drMax": 0.011061,
+        "chordMean": 0.020753,
+        "chordP95": 0.029684,
+        "chordMax": 0.031186
+      },
+      "seamAzDeg": -178.87
+    },
+    {
+      "label": "slot-2",
+      "binsFilled": 72,
+      "maxR": null,
+      "seam": {
+        "dr": 0.023988,
+        "chordDist": 0.024069,
+        "binPair": [
+          71,
+          0
+        ]
+      },
+      "band": {
+        "drMean": null,
+        "drP95": 0.033062,
+        "drMax": 0.03532,
+        "chordMean": null,
+        "chordP95": 0.054716,
+        "chordMax": 0.061943
+      },
+      "seamAzDeg": -179.96
+    }
+  ],
+  "frameInfos": [
+    {
+      "view": "slot0-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam+90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam+180",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-seam-90",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot0-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot1-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    },
+    {
+      "view": "slot2-baseline-2p2m",
+      "calls": 5,
+      "triangles": 878,
+      "geometries": 17,
+      "textures": 5,
+      "programs": 7
+    }
+  ],
+  "compare": [
+    {
+      "file": "01-slot0-seam.png",
+      "recheckMd5": "c64f862bfda51c2eca85f2124cbb931c",
+      "archivedMd5": "c64f862bfda51c2eca85f2124cbb931c",
+      "byteIdentical": true
+    },
+    {
+      "file": "02-slot0-seam+90.png",
+      "recheckMd5": "a59a204600cc08f114943a67e751dbab",
+      "archivedMd5": "a59a204600cc08f114943a67e751dbab",
+      "byteIdentical": true
+    },
+    {
+      "file": "03-slot0-seam+180.png",
+      "recheckMd5": "b29c24155a213041d2ba328fb86613e8",
+      "archivedMd5": "b29c24155a213041d2ba328fb86613e8",
+      "byteIdentical": true
+    },
+    {
+      "file": "04-slot0-seam-90.png",
+      "recheckMd5": "8975aaba359e47132a170a1ecae6d711",
+      "archivedMd5": "8975aaba359e47132a170a1ecae6d711",
+      "byteIdentical": true
+    },
+    {
+      "file": "05-slot1-seam.png",
+      "recheckMd5": "cc684a3eb172f29c36ee26c456f8878d",
+      "archivedMd5": "cc684a3eb172f29c36ee26c456f8878d",
+      "byteIdentical": true
+    },
+    {
+      "file": "06-slot1-seam+90.png",
+      "recheckMd5": "d48681c214e8b32eecbaec1ad7ba54ba",
+      "archivedMd5": "d48681c214e8b32eecbaec1ad7ba54ba",
+      "byteIdentical": true
+    },
+    {
+      "file": "07-slot1-seam+180.png",
+      "recheckMd5": "37e600829d39d3e8ea49e4010131ae00",
+      "archivedMd5": "37e600829d39d3e8ea49e4010131ae00",
+      "byteIdentical": true
+    },
+    {
+      "file": "08-slot1-seam-90.png",
+      "recheckMd5": "abbd8c766f328e36d209da457fd6f4ab",
+      "archivedMd5": "abbd8c766f328e36d209da457fd6f4ab",
+      "byteIdentical": true
+    },
+    {
+      "file": "09-slot2-seam.png",
+      "recheckMd5": "6c707f7392068ff9e335ce80222aff11",
+      "archivedMd5": "6c707f7392068ff9e335ce80222aff11",
+      "byteIdentical": true
+    },
+    {
+      "file": "10-slot2-seam+90.png",
+      "recheckMd5": "781f4db1e6ce8b27dd835c2e082ee9f3",
+      "archivedMd5": "781f4db1e6ce8b27dd835c2e082ee9f3",
+      "byteIdentical": true
+    },
+    {
+      "file": "11-slot2-seam+180.png",
+      "recheckMd5": "3132dfeefca506f51c527a7e9385fbc4",
+      "archivedMd5": "3132dfeefca506f51c527a7e9385fbc4",
+      "byteIdentical": true
+    },
+    {
+      "file": "12-slot2-seam-90.png",
+      "recheckMd5": "22916ce5c2f50df40872cf1c540227d2",
+      "archivedMd5": "22916ce5c2f50df40872cf1c540227d2",
+      "byteIdentical": true
+    },
+    {
+      "file": "13-slot0-baseline-2p2m.png",
+      "recheckMd5": "a1315f8059dd39a39d9bbe114da5f004",
+      "archivedMd5": "a1315f8059dd39a39d9bbe114da5f004",
+      "byteIdentical": true
+    },
+    {
+      "file": "14-slot1-baseline-2p2m.png",
+      "recheckMd5": "360729d00227b5682d33e61ed6393868",
+      "archivedMd5": "360729d00227b5682d33e61ed6393868",
+      "byteIdentical": true
+    },
+    {
+      "file": "15-slot2-baseline-2p2m.png",
+      "recheckMd5": "91cb93945a786e4888ad7118ec70c822",
+      "archivedMd5": "91cb93945a786e4888ad7118ec70c822",
+      "byteIdentical": true
+    }
+  ]
+}

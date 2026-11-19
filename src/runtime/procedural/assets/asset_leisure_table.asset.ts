@@ -32,9 +32,10 @@
  *      任务书裁定 7）。
  */
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityMattePaintMaterial, createFacilityPoleMetalMaterial } from '../materials/facilityMaterials';
 
 /** 凳面环带扇段几何（照片判读 Weak：肾形近似——外 R0.56 / 内 R0.40 / 全弧 65°） */
@@ -139,22 +140,17 @@ export function build(): InstanceSource {
   column.translate(0, 0.34, 0);
   parts.push(column);
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Extrude/Cylinder/Torus 属性集应一致）`);
-
   const paint = createFacilityMattePaintMaterial({ color: 0xb85c1e, metalness: 0.05, roughness: 0.55 }); // 烤漆橙（+哑光漆注入）
   const frame = createFacilityPoleMetalMaterial({ color: 0x24262a, metalness: 0.75, roughness: 0.45 }); // 黑烤漆钢管（+拉丝注入）
-  return {
-    geometry: merged,
-    material: [
-      paint, // 0 桌面
-      paint, paint, paint, paint, // 1–4 凳面
-      frame, frame, frame, // 5–7 腿 1
-      frame, frame, frame, // 8–10 腿 2
-      frame, frame, frame, // 11–13 腿 3
-      frame, frame, frame, // 14–16 腿 4
-      frame, // 17 中心柱
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：18 部件 → 2 组段（paint 0–4 / frame 5–17）＝ 2 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    paint, // 0 桌面
+    paint, paint, paint, paint, // 1–4 凳面
+    frame, frame, frame, // 5–7 腿 1
+    frame, frame, frame, // 8–10 腿 2
+    frame, frame, frame, // 11–13 腿 3
+    frame, frame, frame, // 14–16 腿 4
+    frame, // 17 中心柱
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

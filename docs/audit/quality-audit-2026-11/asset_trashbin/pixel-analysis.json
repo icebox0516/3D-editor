@@ -1,0 +1,267 @@
+{
+  "ab_diff": {
+    "changedPct": 0.48,
+    "meanAbsDeltaOnChanged": 11.56,
+    "changedBBox": [
+      404,
+      281,
+      566,
+      491
+    ],
+    "perChannelMeanAbs": {
+      "r": 0.065,
+      "g": 0.11,
+      "b": 0.094
+    },
+    "frame": "972x752 viewport clip",
+    "greenRegionChangedPct": 13.82,
+    "greenRegionPixels": 23604
+  },
+  "mottle": {
+    "ab_injected_06": {
+      "blocks": 35,
+      "blockMeanStd": 7.77,
+      "blockMeanP5": 86.7,
+      "blockMeanP95": 109.1
+    },
+    "ab_plain_07": {
+      "blocks": 35,
+      "blockMeanStd": 7.51,
+      "blockMeanP5": 86.2,
+      "blockMeanP95": 107.4
+    },
+    "shell_close_02": {
+      "blocks": 93,
+      "blockMeanStd": 10.2,
+      "blockMeanP5": 74.5,
+      "blockMeanP95": 105.5
+    },
+    "shell_close_03": {
+      "blocks": 91,
+      "blockMeanStd": 4.5,
+      "blockMeanP5": 67.1,
+      "blockMeanP95": 81.3
+    }
+  },
+  "scratches": {
+    "shell_close_02": {
+      "columnsSampled": 219,
+      "streakCount": 4,
+      "streaks": [
+        {
+          "xRange": [
+            383,
+            389
+          ],
+          "width": 7,
+          "amp": 5.8,
+          "verticalContinuity": 0.12
+        },
+        {
+          "xRange": [
+            425,
+            434
+          ],
+          "width": 10,
+          "amp": 8.0,
+          "verticalContinuity": 0.36
+        },
+        {
+          "xRange": [
+            525,
+            529
+          ],
+          "width": 5,
+          "amp": 15.8,
+          "verticalContinuity": 0.12
+        },
+        {
+          "xRange": [
+            577,
+            588
+          ],
+          "width": 12,
+          "amp": 20.3,
+          "verticalContinuity": 0.17
+        }
+      ]
+    },
+    "shell_close_03": {
+      "columnsSampled": 218,
+      "streakCount": 4,
+      "streaks": [
+        {
+          "xRange": [
+            386,
+            399
+          ],
+          "width": 14,
+          "amp": 17.0,
+          "verticalContinuity": 0.11
+        },
+        {
+          "xRange": [
+            521,
+            526
+          ],
+          "width": 6,
+          "amp": 25.0,
+          "verticalContinuity": 0.23
+        },
+        {
+          "xRange": [
+            572,
+            578
+          ],
+          "width": 7,
+          "amp": 4.9,
+          "verticalContinuity": 0.13
+        },
+        {
+          "xRange": [
+            590,
+            591
+          ],
+          "width": 2,
+          "amp": 14.5,
+          "verticalContinuity": 0.15
+        }
+      ]
+    },
+    "ab_injected_06": {
+      "columnsSampled": 148,
+      "streakCount": 5,
+      "streaks": [
+        {
+          "xRange": [
+            412,
+            419
+          ],
+          "width": 8,
+          "amp": 16.2,
+          "verticalContinuity": 0.16
+        },
+        {
+          "xRange": [
+            430,
+            434
+          ],
+          "width": 5,
+          "amp": 16.1,
+          "verticalContinuity": 0.18
+        },
+        {
+          "xRange": [
+            473,
+            474
+          ],
+          "width": 2,
+          "amp": 10.3,
+          "verticalContinuity": 0.06
+        },
+        {
+          "xRange": [
+            515,
+            516
+          ],
+          "width": 2,
+          "amp": 4.4,
+          "verticalContinuity": 0.19
+        },
+        {
+          "xRange": [
+            558,
+            559
+          ],
+          "width": 2,
+          "amp": 8.1,
+          "verticalContinuity": 0.19
+        }
+      ]
+    },
+    "ab_plain_07": {
+      "columnsSampled": 148,
+      "streakCount": 4,
+      "streaks": [
+        {
+          "xRange": [
+            412,
+            419
+          ],
+          "width": 8,
+          "amp": 10.5,
+          "verticalContinuity": 0.01
+        },
+        {
+          "xRange": [
+            430,
+            434
+          ],
+          "width": 5,
+          "amp": 17.9,
+          "verticalContinuity": 0.09
+        },
+        {
+          "xRange": [
+            473,
+            474
+          ],
+          "width": 2,
+          "amp": 8.3,
+          "verticalContinuity": 0.08
+        },
+        {
+          "xRange": [
+            558,
+            559
+          ],
+          "width": 2,
+          "amp": 6.1,
+          "verticalContinuity": 0.14
+        }
+      ]
+    }
+  },
+  "rim_bands": {
+    "shell_close_02": {
+      "top12": 102.4,
+      "mid": 92.7,
+      "bottom12": 89.8,
+      "topVsMidDelta": 9.7,
+      "bottomVsMidDelta": -2.9
+    },
+    "shell_close_03": {
+      "top12": 148.8,
+      "mid": 70.6,
+      "bottom12": 73.8,
+      "topVsMidDelta": 78.2,
+      "bottomVsMidDelta": 3.2
+    }
+  },
+  "flap_edge": {
+    "flapBBox": [
+      436,
+      358,
+      536,
+      403
+    ],
+    "flapSizePx": [
+      100,
+      45
+    ],
+    "nearEdgeDarkSeamPct": 100.0,
+    "farEdgeDarkSeamPct": 98.4
+  },
+  "lathe_rings": {
+    "lidBBox": [
+      12,
+      12,
+      959,
+      465
+    ],
+    "profileRows": 448,
+    "brightRingLineCount": 5,
+    "meanSpacingPx": 12.5,
+    "spacingStdPx": 13.6
+  }
+}

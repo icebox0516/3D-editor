@@ -1,0 +1,12 @@
+=== asset_parkbench VLM 亲判复检轮（vite :5184 + headless Chrome CDP :9348）===
+date: 2026-11-16T06:37:30.977Z
+canary: {"canvasCount":1,"rect":{"w":1280,"h":800,"x":0,"y":0},"dpr":1,"viewport":{"w":1280,"h":800},"webgl2":true,"canvasBuffer":{"w":1280,"h":800}} ok=true
+frames: 9
+=== console 全量（6 条）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[log.warning] rendering [.WebGL-0x4b04001cae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x4b04001cae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x4b04001cae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[log.warning] rendering [.WebGL-0x4b04001cae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+=== 判定 === error/exception: 4 / warning: 0 / shader issues: 0 / glError: 0 / 重建确定性: true

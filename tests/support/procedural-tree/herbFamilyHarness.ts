@@ -189,6 +189,9 @@ export function validateHerbBaselineSchema(input: unknown): asserts input is Her
   const presetMembers = asRecord(asRecord(root.presets, 'presets').members, 'presets.members');
   asPair(asRecord(root.whBand, 'whBand').familyBand, 'whBand.familyBand');
   asRecord(asRecord(root.spanRatio, 'spanRatio').familyEnvelope, 'spanRatio.familyEnvelope');
+  /** spanRatio 成员带值收集（familyEnvelope 机械包络一致性——B5-F1 口径统一执法点） */
+  const spanLows: Record<'mid' | 'lowH' | 'lowW', number[]> = { mid: [], lowH: [], lowW: [] };
+  const spanHighs: Record<'mid' | 'lowH' | 'lowW', number[]> = { mid: [], lowH: [], lowW: [] };
   for (const id of members) {
     if (!(id in policyMembers)) schemaFail(`budgetRow.bandPolicy.members.${id} 缺失`);
     if (!(id in rngMembers)) schemaFail(`rngLedger.members.${id} 缺失`);
@@ -224,13 +227,31 @@ export function validateHerbBaselineSchema(input: unknown): asserts input is Her
     }
     asPair(asRecord(whMembers[id], `whBand.members.${id}`).band, `whBand.members.${id}.band`);
     const span = asRecord(spanMembers[id], `spanRatio.members.${id}`);
-    for (const t of ['mid', 'lowH', 'lowW'] as const) asPair(span[t], `spanRatio.members.${id}.${t}`);
+    for (const t of ['mid', 'lowH', 'lowW'] as const) {
+      const pair = asPair(span[t], `spanRatio.members.${id}.${t}`);
+      spanLows[t].push(pair[0]);
+      spanHighs[t].push(pair[1]);
+    }
     asBool(asRecord(uniformMembers[id], `structuralUniformity.members.${id}`).uniformAcrossSlots, `structuralUniformity.members.${id}.uniformAcrossSlots`);
     const dual = asRecord(dualMembers[id], `dualCard.members.${id}`);
     if (typeof dual.altPreset !== 'string' || dual.altPreset === '') schemaFail(`dualCard.members.${id}.altPreset 应为非空字符串`);
     asBool(dual.totalEqualAtSlot0High, `dualCard.members.${id}.totalEqualAtSlot0High`);
     asBool(dual.scapeClosesAtAlt, `dualCard.members.${id}.scapeClosesAtAlt`);
     asStringArray(presetMembers[id], `presets.members.${id}`);
+  }
+  // familyEnvelope = 成员带 min–max 机械包络（spanRatio.rule 机械包络条款——B5-F1 口径统一：
+  // 包络不得另用「实测极值取整」口径与成员行外沿留余量锁混出差档；herb 无常驻生成器，
+  // 载入即对账——对齐 bamboo-baseline.mjs verify 模式包络对账口径）
+  const envelope = asRecord(asRecord(root.spanRatio, 'spanRatio').familyEnvelope, 'spanRatio.familyEnvelope');
+  for (const t of ['mid', 'lowH', 'lowW'] as const) {
+    const pair = asPair(envelope[t], `spanRatio.familyEnvelope.${t}`);
+    const lo = Math.min(...spanLows[t]);
+    const hi = Math.max(...spanHighs[t]);
+    if (pair[0] !== lo || pair[1] !== hi) {
+      schemaFail(
+        `spanRatio.familyEnvelope.${t} 应为成员带 min–max 机械包络 [${lo}, ${hi}]（实测 [${pair[0]}, ${pair[1]}]——包络口径漂移：修复 = 按成员带行机械重算回填包络，成员行勿手改，见 spanRatio.rule 机械包络条款 + B5-F1 整改注）`,
+      );
+    }
   }
 }
 

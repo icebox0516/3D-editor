@@ -1,0 +1,24 @@
+=== T034 · asset_tree_salix B1-F1 取证（vite :5175 + headless Chrome CDP :9350，app 实拍路径 __salix）===
+date: 2026-11-16T10:48:28.000Z
+canvas: {"w":1292,"h":932,"cssW":1292,"cssH":932,"rect":{"x":308,"y":66}} all=["ed-viewport__canvas:1292x932","ed-viewport__axes:88x88","ed-viewport__minimap:200x140"]
+build(): {"timesMs":[86.2,41.1,42.5,40.6,32.6,29.3,34.8,33.1,32.6,37.3,45.9,27.5],"min":27.5,"median":37.3,"mean":40.292}
+mountStats: {"mounted":true,"barkTriangles":26180,"leafTriangles":11152,"leafCards":5576}
+alphaTestProbe: null
+
+01-baseline-25m: calls=7 tris=74678 geometries=15 textures=5 programs=9 — 基线（25/35/8 stage 缺省 M 档——011.12 baseline 同参口径）
+02-empty-25m: calls=3 tris=14 geometries=14 textures=5 programs=5 — 空场（差分基线）
+03-curtain-18m: calls=7 tris=74678 geometries=15 textures=5 programs=9 — 垂帘带中距（18m——011.12 curtain-band-18m 同档：增密后垂帘观感主位 + 旧帧在盘可对比）
+04-curtain-near-7m: calls=7 tris=74678 geometries=15 textures=5 programs=9 — 垂帘近距（7m——011.12 crown-7m 同档）
+05-leaf-closeup-3p5m: calls=7 tris=74678 geometries=15 textures=5 programs=9 — 叶细部（3.5m——011.12 leaf-closeup 同档）
+06-lod-levels-38m: calls=15 tris=96930 geometries=17 textures=5 programs=17 — 三档一字排（38/35/16 缺省——high ∥ mid ∥ low：Low 档连续性判读位〔Low 1650–2014 壳卡 = 保留簇×1 单竖卡垂帘分化〕）
+07-lod-low-solo-25m: calls=15 tris=96930 geometries=17 textures=5 programs=17 — Low 档单株（25m——垂帘壳卡观感）
+
+=== console 全量（5）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[console.info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[console.warning] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 
+[log.error] Failed to load resource: the server responded with a status of 404 (Not Found)
+=== 判定 === error/exception: 1 / warn: 1

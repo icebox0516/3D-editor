@@ -19,7 +19,7 @@
  * - 双卡·皮变断面不变（D44 同则移植 + Spec §4 判定行断面恒色）：跨卡 geometry
  *   逐位同构；组 0 皮底材色/糙度随卡、组 1 断面恒色两卡同值；未知卡防御归默认；
  *   swatch 与皮底色同源；
- * - 面数账：槽 0–4 = 768 tri、槽 5 = 1048 tri（结构计数锁）、单槽 ≤1500 线 +
+ * - 面数账：槽 0–4 = 768 tri、槽 5 = 1068 tri（结构计数锁）、单槽 ≤1500 线 +
  *   meta.triangleCount = 多槽上界实数；
  * - uv 域满 [0,1]²（断面 v=ρ 极坐标 + 侧壁 v 全高归一——Step 2 环带/苔覆配方
  *   的域前提）；
@@ -103,7 +103,7 @@ describe('meta 契约（nature 大类 + natural-prop family 第二消费者零�
     expect(meta.presets.map((p) => p.id)).toEqual([DEFAULT_COLOR_PRESET_ID, 'decayed']);
     expect(meta.proceduralProfile!.heightRange).toEqual({ min: 0.28, max: 1.1 }); // 全高（maxY−minY 含埋深段）canonical 实测
     expect(meta.proceduralProfile!.widthRange).toEqual({ min: 0.25, max: 0.65 });
-    expect(meta.triangleCount).toBe(1048); // 槽 5 上界实数（模块头面数账）
+    expect(meta.triangleCount).toBe(1068); // 槽 5 上界实数（模块头面数账）
   });
 });
 
@@ -308,13 +308,13 @@ describe('断面语义几何面（Spec §3 四件套——同心环归材质，�
     expect(topMax - topMin, '撕裂断面高低错落').toBeGreaterThanOrEqual(0.5 * m.tornDrop);
   });
 
-  it('萌蘖槽（5）：三组分层（皮/断面/萌条）+ 萌条组 280 tri 且升出皮侧顶缘；余槽两组', () => {
+  it('萌蘖槽（5）：三组分层（皮/断面/萌条）+ 萌条组 300 tri 且升出皮侧顶缘；余槽两组', () => {
     for (let slot = 0; slot < TREE_STUMP_SLOTS.length; slot++) {
       const spec = TREE_STUMP_SLOTS[slot]!;
       const source = buildTracked({ seed: canonicalSeed(slot) });
       if (spec.shoots) {
         expect(source.geometry.groups).toHaveLength(3);
-        expect(groupTrianglesOf(source, 2)).toBe(280); // 14 萌条 × 20（锥管 5 段闭合）
+        expect(groupTrianglesOf(source, 2)).toBe(300); // 15 萌条 × 20（锥管 5 段闭合——Spec #11 15–25 带下界值）
         const pos = source.geometry.getAttribute('position') as THREE.BufferAttribute;
         let shootTop = -Infinity;
         for (const vi of groupVertexIds(source, 2)) shootTop = Math.max(shootTop, pos.getY(vi));
@@ -412,12 +412,12 @@ describe('Step 2 材质注入面（皮随卡选配方 / 断面两卡共享键 / 
 });
 
 describe('面数账与 uv 域（Step 2 配方前提）', () => {
-  it('结构计数锁：槽 0–4 = 768 tri（皮 416 + 断面 352）/ 槽 5 = 1048；单槽 ≤1500 线 + ≤ meta.triangleCount', () => {
+  it('结构计数锁：槽 0–4 = 768 tri（皮 416 + 断面 352）/ 槽 5 = 1068；单槽 ≤1500 线 + ≤ meta.triangleCount', () => {
     let max = 0;
     for (let slot = 0; slot < TREE_STUMP_SLOTS.length; slot++) {
       const source = buildTracked({ seed: canonicalSeed(slot) });
       const tris = trianglesOf(source);
-      expect(tris, `槽 ${slot} 面数账`).toBe(TREE_STUMP_SLOTS[slot]!.shoots ? 1048 : 768);
+      expect(tris, `槽 ${slot} 面数账`).toBe(TREE_STUMP_SLOTS[slot]!.shoots ? 1068 : 768);
       expect(groupTrianglesOf(source, 0)).toBe(416);
       expect(groupTrianglesOf(source, 1)).toBe(352);
       expect(tris).toBeLessThanOrEqual(1500);

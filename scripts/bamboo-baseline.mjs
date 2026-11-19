@@ -121,6 +121,25 @@ const MEMBER_DEFS = {
     spanRatioStyle: 'observed', // 沿 030.2 nigra 实测带沿先例（待裁决位 3/8——伞形轮廓带异于散生两例）
     specAnchor: null, // multiplex-reference 消费摘要无枝盘数值直句（满秆枝叶低首盘文字锚——工程推导带 13–20 不冒充现实锚，nigra 无锚先例同判）
   },
+  // ── T030.5 Step 3a 接入（2026-11-12——ventricosa 生成回填首产〔生成器第三例
+  //    消费〕，Step 1 待裁决位 9：specAnchor = null——自然枝盘数 Unknown
+  //    〔满秆低首盘文字锚工程推导 31 恒定不冒充现实锚〕，nigra 先例同判；
+  //    **族内首例单卡成员**〔位 3——presets = ['default'] 单行：dualCard 行
+  //    altPreset = null schema 适配，基线 dualCard.members 行单卡记档〕）──
+  // 导出名已核对：buildVentricosaGeometry / buildVentricosaCanopyGeometry /
+  // VENTRICOSA_SHAPE_PROFILES（ventricosaGeometry.ts / ventricosaShapeProfile.ts 实际导出）
+  ventricosa: {
+    assetId: 'asset_bamboo_ventricosa',
+    geometryModule: '/src/runtime/procedural/tree/ventricosa/ventricosaGeometry.ts',
+    buildTierFn: 'buildVentricosaGeometry',
+    buildCanopyFn: 'buildVentricosaCanopyGeometry',
+    profileModule: '/src/runtime/procedural/tree/ventricosa/ventricosaShapeProfile.ts',
+    profilesKey: 'VENTRICOSA_SHAPE_PROFILES',
+    entryModule: '/src/runtime/procedural/assets/asset_bamboo_ventricosa.asset.ts',
+    taskRecord: 'tasks/030.5-ventricosa.md 完成记录',
+    spanRatioStyle: 'observed', // 沿 nigra/multiplex/propinqua 实测带沿先例（生成新成员唯一可产风格 :77-78）
+    specAnchor: null, // ventricosa-reference §2 自然枝盘数 Unknown——涌现 31 恒定为工程推导值不冒充现实锚（nigra :107 先例同判，位 9）
+  },
   // ── T030.4 Step 3a 接入（2026-11-12——propinqua 生成回填首产〔生成器第二例消费〕，
   //    待裁决位 7：specAnchor = null——全秆自然枝盘数 Spec §2 Unknown〔钩梢留枝
   //    10–12 档为管理保留下限口径 Single-source 不承重〕，nigra 先例同判）──
@@ -137,6 +156,26 @@ const MEMBER_DEFS = {
     taskRecord: 'tasks/030.4-propinqua.md 完成记录',
     spanRatioStyle: 'observed', // 沿 nigra/multiplex 实测带沿先例（生成新成员唯一可产风格 :77-78）
     specAnchor: null, // propinqua-reference §2 全秆节数 Unknown——涌现带 17–20 为工程推导值不冒充现实锚（nigra :107 先例同判，位 7）
+  },
+  // ── T030.6 Step 3a 接入（2026-11-13——fortunei 生成回填首产〔生成器第四例
+  //    消费〕，Step 1 待裁决位 9：specAnchor = null——自然枝盘数 Unknown
+  //    〔满秆叶幕低首盘 §3 照片双问文字锚工程推导 19–20 不冒充现实锚〕，
+  //    nigra/multiplex/ventricosa/propinqua 先例同判；**双卡回归行**
+  //    〔ventricosa 单卡后回归——presets = ['default', 'striped'] 观叶条纹
+  //    色层路由卡，dualCard 行 altPreset 非 null〕〕──
+  // 导出名已核对：buildFortuneiGeometry / buildFortuneiCanopyGeometry /
+  // FORTUNEI_SHAPE_PROFILES（fortuneiGeometry.ts / fortuneiShapeProfile.ts 实际导出）
+  fortunei: {
+    assetId: 'asset_bamboo_fortunei',
+    geometryModule: '/src/runtime/procedural/tree/fortunei/fortuneiGeometry.ts',
+    buildTierFn: 'buildFortuneiGeometry',
+    buildCanopyFn: 'buildFortuneiCanopyGeometry',
+    profileModule: '/src/runtime/procedural/tree/fortunei/fortuneiShapeProfile.ts',
+    profilesKey: 'FORTUNEI_SHAPE_PROFILES',
+    entryModule: '/src/runtime/procedural/assets/asset_bamboo_fortunei.asset.ts',
+    taskRecord: 'tasks/030.6-fortunei.md 完成记录',
+    spanRatioStyle: 'observed', // 沿 nigra/multiplex/propinqua/ventricosa 实测带沿先例（生成新成员唯一可产风格）
+    specAnchor: null, // fortunei-reference §2 节间数值 Unknown + 自然枝盘数 Unknown——涌现带 19–20 为工程推导值不冒充现实锚（nigra 先例同判，位 9）
   },
 };
 export { MEMBER_DEFS };
@@ -289,16 +328,30 @@ export function derivePresetsRow(measured) {
   return ids;
 }
 
-/** dualCard 行派生（观秆色卡结构性保证——双卡几何恒等违约即拒绝产出） */
+/** dualCard 行派生（观秆色卡结构性保证——双卡几何恒等违约即拒绝产出；
+ *  **单卡成员适配（T030.5 ventricosa 首例——Step 1 位 3/位 9 schema 记档）**：
+ *  presets 单行〔仅 default〕⇒ altPreset = null + 恒等面由「preset 维零
+ *  profile 字段 + 几何函数零 preset 参」结构性承担，不做双卡构建对比） */
 export function deriveDualRow(measured) {
-  if (!measured.dualCard.positionsIdentical) {
-    throw new Error('[bamboo-baseline] 入口双卡 position 应逐位恒等（观秆色卡 = 色层路由——几何差分即伪色层路由，拒绝产出）');
-  }
   if (measured.entry.presetSplitsGeometry !== undefined) {
     throw new Error('[bamboo-baseline] 入口 meta.presetSplitsGeometry 应不声明（缺省 = 色不进几何——D44 #3；观秆色卡声明即违约）');
   }
   const alt = measured.entry.presets[1];
-  if (!alt) throw new Error('[bamboo-baseline] 入口 presets 第二卡缺失（观秆双卡族契约——default + alt）');
+  if (!alt) {
+    // 单卡成员（族内首例 ventricosa）：无第二卡——双卡恒等面不适用，
+    // positionsIdentical 由 measureMember 单卡路径恒置 true（几何零 preset 参）
+    if (!measured.dualCard.positionsIdentical) {
+      throw new Error('[bamboo-baseline] 单卡成员 positionsIdentical 应恒 true（几何零 preset 参——内部不变量破坏）');
+    }
+    return {
+      altPreset: null,
+      geometryIdenticalAcrossPresets: true,
+      presetSplitsGeometryUndeclared: true,
+    };
+  }
+  if (!measured.dualCard.positionsIdentical) {
+    throw new Error('[bamboo-baseline] 入口双卡 position 应逐位恒等（观秆色卡 = 色层路由——几何差分即伪色层路由，拒绝产出）');
+  }
   return {
     altPreset: alt.id,
     geometryIdenticalAcrossPresets: true,
@@ -518,21 +571,29 @@ async function measureMember(server, memberId) {
       presetSplitsGeometry: entryMod.meta.presetSplitsGeometry,
     };
     const altPreset = entry.presets[1]?.id;
-    if (!altPreset) throw new Error(`[bamboo-baseline] 成员 ${memberId} 入口 presets 第二卡缺失（观秆双卡族契约——default + alt）`);
-    const srcA = entryMod.build({ preset: 'default' });
-    const srcB = entryMod.build({ preset: altPreset });
-    const posA = srcA.geometry.getAttribute('position').array;
-    const posB = srcB.geometry.getAttribute('position').array;
-    let positionsIdentical = posA.length === posB.length;
-    if (positionsIdentical) {
-      for (let i = 0; i < posA.length; i++) {
-        if (posA[i] !== posB[i]) {
-          positionsIdentical = false;
-          break;
+    // 单卡成员（T030.5 ventricosa 首例——presets 单行）：不做双卡构建对比，
+    // positionsIdentical 恒 true（几何函数零 preset 参的结构性承担）
+    let positionsIdentical = true;
+    const sources = [];
+    if (altPreset) {
+      const srcA = entryMod.build({ preset: 'default' });
+      const srcB = entryMod.build({ preset: altPreset });
+      sources.push(srcA, srcB);
+      const posA = srcA.geometry.getAttribute('position').array;
+      const posB = srcB.geometry.getAttribute('position').array;
+      positionsIdentical = posA.length === posB.length;
+      if (positionsIdentical) {
+        for (let i = 0; i < posA.length; i++) {
+          if (posA[i] !== posB[i]) {
+            positionsIdentical = false;
+            break;
+          }
         }
       }
+    } else {
+      sources.push(entryMod.build({ preset: 'default' }));
     }
-    for (const src of [srcA, srcB]) {
+    for (const src of sources) {
       src.geometry.dispose();
       for (const m of src.material) m.dispose();
       src.customDepthMaterial.dispose();

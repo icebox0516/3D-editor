@@ -1,0 +1,92 @@
+=== asset_stepping_stone B7-F3 缝位取证（vite :5175 共享 + headless Chrome CDP :9346）===
+date: 2026-11-16T10:40:05.461Z / canvas: {"w":1280,"h":800} / webgl2: true
+quant: [
+ {
+  "label": "slot-0",
+  "binsFilled": 72,
+  "maxR": 0.5636,
+  "seam": {
+   "dr": 0.000914,
+   "chordDist": 0.029625,
+   "binPair": [
+    71,
+    0
+   ]
+  },
+  "band": {
+   "drMean": 0.009494,
+   "drP95": 0.02383,
+   "drMax": 0.028528,
+   "chordMean": 0.039488,
+   "chordP95": 0.058275,
+   "chordMax": 0.072793
+  },
+  "seamAzDeg": -178.39
+ },
+ {
+  "label": "slot-1",
+  "binsFilled": 72,
+  "maxR": 0.2876,
+  "seam": {
+   "dr": 0.00528,
+   "chordDist": 0.013257,
+   "binPair": [
+    71,
+    0
+   ]
+  },
+  "band": {
+   "drMean": 0.004404,
+   "drP95": 0.010981,
+   "drMax": 0.011061,
+   "chordMean": 0.020753,
+   "chordP95": 0.029684,
+   "chordMax": 0.031186
+  },
+  "seamAzDeg": -178.87
+ },
+ {
+  "label": "slot-2",
+  "binsFilled": 72,
+  "maxR": null,
+  "seam": {
+   "dr": 0.023988,
+   "chordDist": 0.024069,
+   "binPair": [
+    71,
+    0
+   ]
+  },
+  "band": {
+   "drMean": null,
+   "drP95": 0.033062,
+   "drMax": 0.03532,
+   "chordMean": null,
+   "chordP95": 0.054716,
+   "chordMax": 0.061943
+  },
+  "seamAzDeg": -179.96
+ }
+]
+timingMs: {"build3Cold":2.8,"build3Warm":1.1,"perStone":{"cold":0.93,"warm":0.37}}
+
+{"view":"slot0-seam","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot0-seam+90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot0-seam+180","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot0-seam-90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot1-seam","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot1-seam+90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot1-seam+180","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot1-seam-90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot2-seam","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot2-seam+90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot2-seam+180","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot2-seam-90","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot0-baseline-2p2m","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot1-baseline-2p2m","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+{"view":"slot2-baseline-2p2m","calls":5,"triangles":878,"geometries":17,"textures":5,"programs":7}
+
+=== console（2）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+=== 判定 === errors: 0 / shader issues: 0 / glError: 0

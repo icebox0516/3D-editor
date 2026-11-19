@@ -1,0 +1,2662 @@
+{
+  "frames": {
+    "near-34": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 3256,
+          "median_rgb": [
+            110,
+            83,
+            67
+          ],
+          "median_lum": 89,
+          "cls_share": {
+            "wood": 0.959,
+            "metal": 0.004,
+            "grid": 0.027,
+            "other": 0.003
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 3670,
+          "median_rgb": [
+            112,
+            84,
+            68
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.963,
+            "metal": 0.005,
+            "grid": 0.026,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 4345,
+          "median_rgb": [
+            114,
+            85,
+            68
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.92,
+            "metal": 0.005,
+            "grid": 0.072,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 7019,
+          "median_rgb": [
+            115,
+            87,
+            67
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.988,
+            "metal": 0.002,
+            "grid": 0.006,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 7931,
+          "median_rgb": [
+            114,
+            87,
+            67
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.91,
+            "metal": 0.003,
+            "grid": 0.082,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 8694,
+          "median_rgb": [
+            112,
+            86,
+            66
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.937,
+            "metal": 0.004,
+            "grid": 0.044,
+            "other": 0.01
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 9007,
+          "median_rgb": [
+            112,
+            86,
+            65
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.997,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1391,
+          "median_rgb": [
+            49,
+            60,
+            68
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.004,
+            "metal": 0.0,
+            "grid": 0.941,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 3072,
+          "median_rgb": [
+            47,
+            58,
+            64
+          ],
+          "median_lum": 55,
+          "cls_share": {
+            "wood": 0.12,
+            "metal": 0.002,
+            "grid": 0.855,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1445,
+          "median_rgb": [
+            48,
+            59,
+            65
+          ],
+          "median_lum": 56,
+          "cls_share": {
+            "wood": 0.347,
+            "metal": 0.019,
+            "grid": 0.626,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 4631,
+          "median_rgb": [
+            106,
+            82,
+            66
+          ],
+          "median_lum": 87,
+          "cls_share": {
+            "wood": 0.53,
+            "metal": 0.012,
+            "grid": 0.447,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 973,
+          "median_rgb": [
+            112,
+            85,
+            67
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.976,
+            "metal": 0.0,
+            "grid": 0.024,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 3993,
+          "median_rgb": [
+            67,
+            70,
+            65
+          ],
+          "median_lum": 68,
+          "cls_share": {
+            "wood": 0.485,
+            "metal": 0.044,
+            "grid": 0.469,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 604,
+          "median_rgb": [
+            49,
+            60,
+            68
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.01,
+            "metal": 0.007,
+            "grid": 0.921,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 493,
+          "median_rgb": [
+            49,
+            60,
+            68
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.0,
+            "grid": 0.949,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 1262,
+          "median_rgb": [
+            59,
+            71,
+            80
+          ],
+          "median_lum": 68,
+          "cls_share": {
+            "wood": 0.013,
+            "metal": 0.065,
+            "grid": 0.921,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 1152,
+          "median_rgb": [
+            46,
+            57,
+            65
+          ],
+          "median_lum": 54,
+          "cls_share": {
+            "wood": 0.048,
+            "metal": 0.029,
+            "grid": 0.917,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "seat-macro": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 48601,
+          "median_rgb": [
+            108,
+            80,
+            61
+          ],
+          "median_lum": 86,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 49185,
+          "median_rgb": [
+            111,
+            82,
+            62
+          ],
+          "median_lum": 88,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 49986,
+          "median_rgb": [
+            113,
+            83,
+            63
+          ],
+          "median_lum": 89,
+          "cls_share": {
+            "wood": 0.976,
+            "metal": 0.001,
+            "grid": 0.023,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 50038,
+          "median_rgb": [
+            114,
+            84,
+            64
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.989,
+            "metal": 0.001,
+            "grid": 0.011,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 48767,
+          "median_rgb": [
+            115,
+            89,
+            68
+          ],
+          "median_lum": 94,
+          "cls_share": {
+            "wood": 0.985,
+            "metal": 0.0,
+            "grid": 0.015,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 48351,
+          "median_rgb": [
+            113,
+            88,
+            68
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.989,
+            "metal": 0.0,
+            "grid": 0.01,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 9183,
+          "median_rgb": [
+            114,
+            88,
+            68
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2879,
+          "median_rgb": [
+            66,
+            78,
+            82
+          ],
+          "median_lum": 75,
+          "cls_share": {
+            "wood": 0.033,
+            "metal": 0.003,
+            "grid": 0.939,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 4098,
+          "median_rgb": [
+            74,
+            86,
+            91
+          ],
+          "median_lum": 83,
+          "cls_share": {
+            "wood": 0.114,
+            "metal": 0.005,
+            "grid": 0.857,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2885,
+          "median_rgb": [
+            106,
+            77,
+            66
+          ],
+          "median_lum": 83,
+          "cls_share": {
+            "wood": 0.576,
+            "metal": 0.013,
+            "grid": 0.411,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 3078,
+          "median_rgb": [
+            99,
+            74,
+            70
+          ],
+          "median_lum": 79,
+          "cls_share": {
+            "wood": 0.557,
+            "metal": 0.014,
+            "grid": 0.422,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 21638,
+          "median_rgb": [
+            110,
+            81,
+            61
+          ],
+          "median_lum": 87,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 6529,
+          "median_rgb": [
+            115,
+            84,
+            63
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 1960,
+          "median_rgb": [
+            57,
+            68,
+            73
+          ],
+          "median_lum": 65,
+          "cls_share": {
+            "wood": 0.009,
+            "metal": 0.038,
+            "grid": 0.947,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 398,
+          "median_rgb": [
+            60,
+            71,
+            75
+          ],
+          "median_lum": 68,
+          "cls_share": {
+            "wood": 0.083,
+            "metal": 0.023,
+            "grid": 0.889,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": {
+        "v_bins": 36,
+        "profile": [
+          88,
+          92,
+          96,
+          89,
+          86,
+          86,
+          84,
+          83,
+          89,
+          91,
+          86,
+          85,
+          90,
+          92,
+          87,
+          87,
+          91,
+          92,
+          87,
+          86,
+          90,
+          92,
+          87,
+          87,
+          92,
+          90,
+          86,
+          92,
+          94,
+          86,
+          85,
+          91,
+          null,
+          null,
+          null,
+          null
+        ],
+        "amp_lum": 3.104778323407325,
+        "autocorr_peak_bin": 4,
+        "expect_bin_period": 4.0,
+        "n_cycles_detected": 7
+      },
+      "slat_tint": {
+        "median_rgbs": [
+          [
+            107,
+            78,
+            60
+          ],
+          [
+            110,
+            80,
+            61
+          ],
+          [
+            112,
+            82,
+            62
+          ],
+          [
+            114,
+            83,
+            63
+          ]
+        ],
+        "r_spread": 7.0,
+        "max_euclid": 9.1104335791443
+      },
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "back-macro": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 39978,
+          "median_rgb": [
+            83,
+            67,
+            51
+          ],
+          "median_lum": 69,
+          "cls_share": {
+            "wood": 0.934,
+            "metal": 0.001,
+            "grid": 0.065,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 11308,
+          "median_rgb": [
+            85,
+            68,
+            51
+          ],
+          "median_lum": 71,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 16898,
+          "median_rgb": [
+            86,
+            68,
+            51
+          ],
+          "median_lum": 71,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 9993,
+          "median_rgb": [
+            83,
+            66,
+            50
+          ],
+          "median_lum": 69,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 54016,
+          "median_rgb": [
+            86,
+            69,
+            52
+          ],
+          "median_lum": 71,
+          "cls_share": {
+            "wood": 0.955,
+            "metal": 0.001,
+            "grid": 0.043,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 54627,
+          "median_rgb": [
+            84,
+            67,
+            51
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 0.996,
+            "metal": 0.0,
+            "grid": 0.003,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 56221,
+          "median_rgb": [
+            82,
+            65,
+            50
+          ],
+          "median_lum": 68,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2352,
+          "median_rgb": [
+            63,
+            68,
+            59
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 0.131,
+            "metal": 0.0,
+            "grid": 0.852,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 246,
+          "median_rgb": [
+            88,
+            101,
+            108
+          ],
+          "median_lum": 97,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.0,
+            "grid": 0.963,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 10084,
+          "median_rgb": [
+            54,
+            66,
+            73
+          ],
+          "median_lum": 63,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.0,
+            "grid": 0.983,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 23960,
+          "median_rgb": [
+            84,
+            67,
+            55
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 0.822,
+            "metal": 0.022,
+            "grid": 0.156,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 11891,
+          "median_rgb": [
+            84,
+            67,
+            50
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2483,
+          "median_rgb": [
+            83,
+            66,
+            51
+          ],
+          "median_lum": 69,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1357,
+          "median_rgb": [
+            83,
+            66,
+            50
+          ],
+          "median_lum": 69,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "metal-macro": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 43214,
+          "median_rgb": [
+            109,
+            82,
+            65
+          ],
+          "median_lum": 87,
+          "cls_share": {
+            "wood": 0.914,
+            "metal": 0.001,
+            "grid": 0.083,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 58070,
+          "median_rgb": [
+            111,
+            82,
+            65
+          ],
+          "median_lum": 88,
+          "cls_share": {
+            "wood": 0.914,
+            "metal": 0.001,
+            "grid": 0.084,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 84465,
+          "median_rgb": [
+            112,
+            84,
+            64
+          ],
+          "median_lum": 89,
+          "cls_share": {
+            "wood": 0.919,
+            "metal": 0.001,
+            "grid": 0.08,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 128099,
+          "median_rgb": [
+            115,
+            87,
+            66
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.985,
+            "metal": 0.0,
+            "grid": 0.014,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 68361,
+          "median_rgb": [
+            112,
+            86,
+            66
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.849,
+            "metal": 0.0,
+            "grid": 0.15,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 22996,
+          "median_rgb": [
+            112,
+            84,
+            67
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.716,
+            "metal": 0.002,
+            "grid": 0.278,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 43089,
+          "median_rgb": [
+            110,
+            84,
+            66
+          ],
+          "median_lum": 88,
+          "cls_share": {
+            "wood": 0.71,
+            "metal": 0.002,
+            "grid": 0.285,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 13498,
+          "median_rgb": [
+            110,
+            83,
+            65
+          ],
+          "median_lum": 88,
+          "cls_share": {
+            "wood": 0.917,
+            "metal": 0.001,
+            "grid": 0.082,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 10858,
+          "median_rgb": [
+            116,
+            88,
+            67
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 1.0,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 0,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 9236,
+          "median_rgb": [
+            53,
+            64,
+            71
+          ],
+          "median_lum": 61,
+          "cls_share": {
+            "wood": 0.003,
+            "metal": 0.014,
+            "grid": 0.983,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 34249,
+          "median_rgb": [
+            47,
+            58,
+            64
+          ],
+          "median_lum": 55,
+          "cls_share": {
+            "wood": 0.032,
+            "metal": 0.007,
+            "grid": 0.96,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": {
+        "leg_px_face": 5649,
+        "med_rgb_leg_face": [
+          52,
+          63,
+          68
+        ],
+        "brush_v_grad": 6.565672804532578,
+        "brush_u_grad": 20.14875902974504,
+        "wear": {
+          "edge_px": 8450,
+          "core_px": 2412,
+          "edge_med_lum": 91,
+          "core_med_lum": 67,
+          "edge_p95_lum": 102
+        }
+      },
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "side-elev": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 1574,
+          "median_rgb": [
+            115,
+            91,
+            77
+          ],
+          "median_lum": 96,
+          "cls_share": {
+            "wood": 0.944,
+            "metal": 0.032,
+            "grid": 0.0,
+            "other": 0.019
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 1348,
+          "median_rgb": [
+            119,
+            92,
+            76
+          ],
+          "median_lum": 98,
+          "cls_share": {
+            "wood": 0.957,
+            "metal": 0.01,
+            "grid": 0.0,
+            "other": 0.029
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 1248,
+          "median_rgb": [
+            120,
+            92,
+            77
+          ],
+          "median_lum": 98,
+          "cls_share": {
+            "wood": 0.977,
+            "metal": 0.0,
+            "grid": 0.001,
+            "other": 0.02
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 1218,
+          "median_rgb": [
+            118,
+            92,
+            76
+          ],
+          "median_lum": 97,
+          "cls_share": {
+            "wood": 0.782,
+            "metal": 0.144,
+            "grid": 0.067,
+            "other": 0.005
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 2123,
+          "median_rgb": [
+            120,
+            97,
+            83
+          ],
+          "median_lum": 101,
+          "cls_share": {
+            "wood": 0.978,
+            "metal": 0.003,
+            "grid": 0.0,
+            "other": 0.005
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 2111,
+          "median_rgb": [
+            113,
+            92,
+            77
+          ],
+          "median_lum": 96,
+          "cls_share": {
+            "wood": 0.705,
+            "metal": 0.064,
+            "grid": 0.226,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 2522,
+          "median_rgb": [
+            116,
+            94,
+            82
+          ],
+          "median_lum": 98,
+          "cls_share": {
+            "wood": 0.96,
+            "metal": 0.025,
+            "grid": 0.0,
+            "other": 0.006
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 810,
+          "median_rgb": [
+            53,
+            65,
+            74
+          ],
+          "median_lum": 62,
+          "cls_share": {
+            "wood": 0.107,
+            "metal": 0.027,
+            "grid": 0.791,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 2713,
+          "median_rgb": [
+            54,
+            66,
+            75
+          ],
+          "median_lum": 63,
+          "cls_share": {
+            "wood": 0.05,
+            "metal": 0.0,
+            "grid": 0.901,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1764,
+          "median_rgb": [
+            55,
+            67,
+            76
+          ],
+          "median_lum": 64,
+          "cls_share": {
+            "wood": 0.371,
+            "metal": 0.036,
+            "grid": 0.569,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 6057,
+          "median_rgb": [
+            51,
+            63,
+            73
+          ],
+          "median_lum": 60,
+          "cls_share": {
+            "wood": 0.079,
+            "metal": 0.012,
+            "grid": 0.89,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 775,
+          "median_rgb": [
+            100,
+            92,
+            75
+          ],
+          "median_lum": 96,
+          "cls_share": {
+            "wood": 0.43,
+            "metal": 0.026,
+            "grid": 0.484,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 702,
+          "median_rgb": [
+            87,
+            90,
+            76
+          ],
+          "median_lum": 94,
+          "cls_share": {
+            "wood": 0.291,
+            "metal": 0.068,
+            "grid": 0.583,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 586,
+          "median_rgb": [
+            50,
+            64,
+            76
+          ],
+          "median_lum": 61,
+          "cls_share": {
+            "wood": 0.01,
+            "metal": 0.005,
+            "grid": 0.805,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 354,
+          "median_rgb": [
+            52,
+            65,
+            76
+          ],
+          "median_lum": 62,
+          "cls_share": {
+            "wood": 0.037,
+            "metal": 0.011,
+            "grid": 0.932,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 1846,
+          "median_rgb": [
+            50,
+            64,
+            75
+          ],
+          "median_lum": 61,
+          "cls_share": {
+            "wood": 0.004,
+            "metal": 0.001,
+            "grid": 0.995,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 1076,
+          "median_rgb": [
+            52,
+            65,
+            76
+          ],
+          "median_lum": 62,
+          "cls_share": {
+            "wood": 0.03,
+            "metal": 0.042,
+            "grid": 0.914,
+            "other": 0.001
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "front-elev": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 1255,
+          "median_rgb": [
+            114,
+            89,
+            76
+          ],
+          "median_lum": 94,
+          "cls_share": {
+            "wood": 0.976,
+            "metal": 0.001,
+            "grid": 0.021,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 1342,
+          "median_rgb": [
+            115,
+            89,
+            78
+          ],
+          "median_lum": 94,
+          "cls_share": {
+            "wood": 0.908,
+            "metal": 0.052,
+            "grid": 0.037,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 1510,
+          "median_rgb": [
+            114,
+            88,
+            67
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.992,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 5953,
+          "median_rgb": [
+            113,
+            88,
+            67
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.994,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 10196,
+          "median_rgb": [
+            114,
+            88,
+            68
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.954,
+            "metal": 0.0,
+            "grid": 0.042,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 10442,
+          "median_rgb": [
+            113,
+            87,
+            69
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.926,
+            "metal": 0.001,
+            "grid": 0.065,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 11481,
+          "median_rgb": [
+            112,
+            87,
+            68
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.996,
+            "metal": 0.0,
+            "grid": 0.0,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2208,
+          "median_rgb": [
+            47,
+            59,
+            68
+          ],
+          "median_lum": 56,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.0,
+            "grid": 0.946,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 2177,
+          "median_rgb": [
+            52,
+            65,
+            74
+          ],
+          "median_lum": 62,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.0,
+            "grid": 0.956,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1877,
+          "median_rgb": [
+            33,
+            47,
+            63
+          ],
+          "median_lum": 44,
+          "cls_share": {
+            "wood": 0.112,
+            "metal": 0.028,
+            "grid": 0.802,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 1866,
+          "median_rgb": [
+            43,
+            57,
+            71
+          ],
+          "median_lum": 54,
+          "cls_share": {
+            "wood": 0.113,
+            "metal": 0.028,
+            "grid": 0.798,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 2224,
+          "median_rgb": [
+            109,
+            84,
+            70
+          ],
+          "median_lum": 89,
+          "cls_share": {
+            "wood": 0.549,
+            "metal": 0.196,
+            "grid": 0.255,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 6200,
+          "median_rgb": [
+            50,
+            62,
+            72
+          ],
+          "median_lum": 59,
+          "cls_share": {
+            "wood": 0.018,
+            "metal": 0.03,
+            "grid": 0.949,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 408,
+          "median_rgb": [
+            69,
+            85,
+            96
+          ],
+          "median_lum": 81,
+          "cls_share": {
+            "wood": 0.027,
+            "metal": 0.029,
+            "grid": 0.926,
+            "other": 0.007
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 905,
+          "median_rgb": [
+            45,
+            58,
+            68
+          ],
+          "median_lum": 55,
+          "cls_share": {
+            "wood": 0.039,
+            "metal": 0.036,
+            "grid": 0.908,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 407,
+          "median_rgb": [
+            63,
+            78,
+            89
+          ],
+          "median_lum": 74,
+          "cls_share": {
+            "wood": 0.017,
+            "metal": 0.037,
+            "grid": 0.924,
+            "other": 0.007
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 880,
+          "median_rgb": [
+            50,
+            64,
+            75
+          ],
+          "median_lum": 61,
+          "cls_share": {
+            "wood": 0.007,
+            "metal": 0.04,
+            "grid": 0.936,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "mid-grid": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 1275,
+          "median_rgb": [
+            110,
+            82,
+            66
+          ],
+          "median_lum": 88,
+          "cls_share": {
+            "wood": 0.955,
+            "metal": 0.005,
+            "grid": 0.025,
+            "other": 0.004
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 1460,
+          "median_rgb": [
+            112,
+            84,
+            67
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.967,
+            "metal": 0.008,
+            "grid": 0.025,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 1478,
+          "median_rgb": [
+            114,
+            85,
+            67
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.917,
+            "metal": 0.009,
+            "grid": 0.067,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 2155,
+          "median_rgb": [
+            115,
+            87,
+            67
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.984,
+            "metal": 0.002,
+            "grid": 0.006,
+            "other": 0.004
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 2678,
+          "median_rgb": [
+            114,
+            87,
+            67
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.893,
+            "metal": 0.009,
+            "grid": 0.074,
+            "other": 0.018
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 2857,
+          "median_rgb": [
+            113,
+            86,
+            66
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.937,
+            "metal": 0.009,
+            "grid": 0.038,
+            "other": 0.01
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 2932,
+          "median_rgb": [
+            112,
+            86,
+            66
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.967,
+            "metal": 0.002,
+            "grid": 0.0,
+            "other": 0.024
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 519,
+          "median_rgb": [
+            48,
+            59,
+            67
+          ],
+          "median_lum": 56,
+          "cls_share": {
+            "wood": 0.012,
+            "metal": 0.0,
+            "grid": 0.898,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 956,
+          "median_rgb": [
+            52,
+            63,
+            66
+          ],
+          "median_lum": 60,
+          "cls_share": {
+            "wood": 0.131,
+            "metal": 0.003,
+            "grid": 0.84,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 534,
+          "median_rgb": [
+            49,
+            60,
+            65
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.361,
+            "metal": 0.036,
+            "grid": 0.59,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 1531,
+          "median_rgb": [
+            105,
+            81,
+            67
+          ],
+          "median_lum": 86,
+          "cls_share": {
+            "wood": 0.512,
+            "metal": 0.02,
+            "grid": 0.452,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 418,
+          "median_rgb": [
+            112,
+            85,
+            66
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.983,
+            "metal": 0.005,
+            "grid": 0.012,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 1271,
+          "median_rgb": [
+            94,
+            79,
+            66
+          ],
+          "median_lum": 82,
+          "cls_share": {
+            "wood": 0.523,
+            "metal": 0.073,
+            "grid": 0.403,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 229,
+          "median_rgb": [
+            49,
+            60,
+            68
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.009,
+            "metal": 0.004,
+            "grid": 0.9,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 182,
+          "median_rgb": [
+            49,
+            60,
+            68
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.005,
+            "grid": 0.901,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 427,
+          "median_rgb": [
+            55,
+            65,
+            73
+          ],
+          "median_lum": 63,
+          "cls_share": {
+            "wood": 0.033,
+            "metal": 0.098,
+            "grid": 0.859,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 355,
+          "median_rgb": [
+            52,
+            63,
+            67
+          ],
+          "median_lum": 60,
+          "cls_share": {
+            "wood": 0.054,
+            "metal": 0.059,
+            "grid": 0.865,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": {
+        "contact_sky_px_below_leg": [
+          7,
+          7,
+          7,
+          7,
+          7
+        ],
+        "scale": {
+          "feet_px": 224.5,
+          "px_per_m": 177.0,
+          "implied_m": 1.269,
+          "expect_m": 1.7
+        },
+        "shadow": {
+          "inside_n": 0,
+          "outside_n": 0,
+          "inside_med_lum": null,
+          "outside_med_lum": null
+        }
+      },
+      "backlit_vs_sun": null
+    },
+    "context-12m": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 185,
+          "median_rgb": [
+            111,
+            83,
+            66
+          ],
+          "median_lum": 89,
+          "cls_share": {
+            "wood": 0.935,
+            "metal": 0.032,
+            "grid": 0.011,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 228,
+          "median_rgb": [
+            113,
+            84,
+            67
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.939,
+            "metal": 0.031,
+            "grid": 0.022,
+            "other": 0.004
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 241,
+          "median_rgb": [
+            114,
+            85,
+            67
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.9,
+            "metal": 0.021,
+            "grid": 0.066,
+            "other": 0.004
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 386,
+          "median_rgb": [
+            114,
+            86,
+            67
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.959,
+            "metal": 0.013,
+            "grid": 0.01,
+            "other": 0.003
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 430,
+          "median_rgb": [
+            115,
+            88,
+            67
+          ],
+          "median_lum": 93,
+          "cls_share": {
+            "wood": 0.884,
+            "metal": 0.026,
+            "grid": 0.053,
+            "other": 0.03
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 473,
+          "median_rgb": [
+            113,
+            87,
+            66
+          ],
+          "median_lum": 92,
+          "cls_share": {
+            "wood": 0.913,
+            "metal": 0.019,
+            "grid": 0.036,
+            "other": 0.019
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 483,
+          "median_rgb": [
+            113,
+            86,
+            66
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.946,
+            "metal": 0.004,
+            "grid": 0.0,
+            "other": 0.037
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 114,
+          "median_rgb": [
+            49,
+            60,
+            67
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.026,
+            "metal": 0.0,
+            "grid": 0.86,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 146,
+          "median_rgb": [
+            51,
+            62,
+            66
+          ],
+          "median_lum": 59,
+          "cls_share": {
+            "wood": 0.123,
+            "metal": 0.007,
+            "grid": 0.74,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 114,
+          "median_rgb": [
+            52,
+            60,
+            66
+          ],
+          "median_lum": 57,
+          "cls_share": {
+            "wood": 0.307,
+            "metal": 0.061,
+            "grid": 0.588,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 269,
+          "median_rgb": [
+            87,
+            82,
+            67
+          ],
+          "median_lum": 86,
+          "cls_share": {
+            "wood": 0.454,
+            "metal": 0.033,
+            "grid": 0.476,
+            "other": 0.004
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 70,
+          "median_rgb": [
+            112,
+            85,
+            66
+          ],
+          "median_lum": 90,
+          "cls_share": {
+            "wood": 0.957,
+            "metal": 0.029,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 205,
+          "median_rgb": [
+            66,
+            67,
+            65
+          ],
+          "median_lum": 66,
+          "cls_share": {
+            "wood": 0.424,
+            "metal": 0.185,
+            "grid": 0.39,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 41,
+          "median_rgb": [
+            53,
+            64,
+            76
+          ],
+          "median_lum": 61,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.024,
+            "grid": 0.756,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 32,
+          "verdict": "offscreen/tiny"
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 73,
+          "median_rgb": [
+            52,
+            63,
+            70
+          ],
+          "median_lum": 60,
+          "cls_share": {
+            "wood": 0.055,
+            "metal": 0.178,
+            "grid": 0.753,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 50,
+          "median_rgb": [
+            51,
+            62,
+            68
+          ],
+          "median_lum": 59,
+          "cls_share": {
+            "wood": 0.08,
+            "metal": 0.08,
+            "grid": 0.8,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": null
+    },
+    "backlit-34": {
+      "parts": [
+        {
+          "part": "seat-slat@z=-0.1725",
+          "mat": "wood",
+          "vis_px": 6828,
+          "median_rgb": [
+            86,
+            69,
+            57
+          ],
+          "median_lum": 72,
+          "cls_share": {
+            "wood": 0.724,
+            "metal": 0.173,
+            "grid": 0.101,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "seat-slat@z=-0.0575",
+          "mat": "wood",
+          "vis_px": 2199,
+          "median_rgb": [
+            89,
+            72,
+            57
+          ],
+          "median_lum": 75,
+          "cls_share": {
+            "wood": 0.866,
+            "metal": 0.126,
+            "grid": 0.008,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "seat-slat@z=0.0575",
+          "mat": "wood",
+          "vis_px": 1957,
+          "median_rgb": [
+            90,
+            73,
+            57
+          ],
+          "median_lum": 75,
+          "cls_share": {
+            "wood": 0.933,
+            "metal": 0.06,
+            "grid": 0.0,
+            "other": 0.006
+          }
+        },
+        {
+          "part": "seat-slat@z=0.1725",
+          "mat": "wood",
+          "vis_px": 2406,
+          "median_rgb": [
+            107,
+            87,
+            77
+          ],
+          "median_lum": 91,
+          "cls_share": {
+            "wood": 0.879,
+            "metal": 0.059,
+            "grid": 0.054,
+            "other": 0.008
+          }
+        },
+        {
+          "part": "back-slat@y=0.53",
+          "mat": "wood",
+          "vis_px": 10605,
+          "median_rgb": [
+            85,
+            69,
+            55
+          ],
+          "median_lum": 71,
+          "cls_share": {
+            "wood": 0.847,
+            "metal": 0.022,
+            "grid": 0.129,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "back-slat@y=0.645",
+          "mat": "wood",
+          "vis_px": 10298,
+          "median_rgb": [
+            82,
+            67,
+            54
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 0.819,
+            "metal": 0.041,
+            "grid": 0.137,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "back-slat@y=0.76",
+          "mat": "wood",
+          "vis_px": 11551,
+          "median_rgb": [
+            82,
+            67,
+            53
+          ],
+          "median_lum": 69,
+          "cls_share": {
+            "wood": 0.816,
+            "metal": 0.077,
+            "grid": 0.092,
+            "other": 0.002
+          }
+        },
+        {
+          "part": "front-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 2357,
+          "median_rgb": [
+            57,
+            64,
+            58
+          ],
+          "median_lum": 65,
+          "cls_share": {
+            "wood": 0.192,
+            "metal": 0.046,
+            "grid": 0.742,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "front-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 882,
+          "median_rgb": [
+            47,
+            58,
+            63
+          ],
+          "median_lum": 55,
+          "cls_share": {
+            "wood": 0.166,
+            "metal": 0.017,
+            "grid": 0.773,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=-0.72",
+          "mat": "metal",
+          "vis_px": 6114,
+          "median_rgb": [
+            46,
+            56,
+            61
+          ],
+          "median_lum": 53,
+          "cls_share": {
+            "wood": 0.014,
+            "metal": 0.023,
+            "grid": 0.932,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "rear-leg@x=0.72",
+          "mat": "metal",
+          "vis_px": 1788,
+          "median_rgb": [
+            43,
+            54,
+            60
+          ],
+          "median_lum": 51,
+          "cls_share": {
+            "wood": 0.0,
+            "metal": 0.001,
+            "grid": 0.959,
+            "other": 0.001
+          }
+        },
+        {
+          "part": "beam@z=-0.15",
+          "mat": "metal",
+          "vis_px": 3899,
+          "median_rgb": [
+            56,
+            62,
+            59
+          ],
+          "median_lum": 63,
+          "cls_share": {
+            "wood": 0.401,
+            "metal": 0.111,
+            "grid": 0.485,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "beam@z=0.15",
+          "mat": "metal",
+          "vis_px": 304,
+          "median_rgb": [
+            85,
+            69,
+            54
+          ],
+          "median_lum": 72,
+          "cls_share": {
+            "wood": 0.961,
+            "metal": 0.039,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1285,
+          "median_rgb": [
+            78,
+            67,
+            69
+          ],
+          "median_lum": 68,
+          "cls_share": {
+            "wood": 0.466,
+            "metal": 0.034,
+            "grid": 0.476,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=-0.72",
+          "mat": "metal",
+          "vis_px": 1039,
+          "median_rgb": [
+            43,
+            54,
+            60
+          ],
+          "median_lum": 51,
+          "cls_share": {
+            "wood": 0.029,
+            "metal": 0.018,
+            "grid": 0.927,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "armrest@x=0.72",
+          "mat": "metal",
+          "vis_px": 466,
+          "median_rgb": [
+            84,
+            69,
+            55
+          ],
+          "median_lum": 71,
+          "cls_share": {
+            "wood": 0.966,
+            "metal": 0.034,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        },
+        {
+          "part": "post@x=0.72",
+          "mat": "metal",
+          "vis_px": 371,
+          "median_rgb": [
+            83,
+            68,
+            54
+          ],
+          "median_lum": 70,
+          "cls_share": {
+            "wood": 0.976,
+            "metal": 0.024,
+            "grid": 0.0,
+            "other": 0.0
+          }
+        }
+      ],
+      "ring": null,
+      "slat_tint": null,
+      "metal_q": null,
+      "ground_q": null,
+      "backlit_vs_sun": {
+        "seat_med_lum_sun": 75,
+        "seat_med_lum_backlit": 91
+      }
+    }
+  }
+}

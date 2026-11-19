@@ -1,0 +1,128 @@
+{
+ "canary": {
+  "canvasCount": 3,
+  "canvases": [
+   {
+    "w": 1292,
+    "h": 932,
+    "x": 0,
+    "y": 0
+   },
+   {
+    "w": 88,
+    "h": 88,
+    "x": 12,
+    "y": 832
+   },
+   {
+    "w": 198,
+    "h": 138,
+    "x": 1080,
+    "y": 780
+   }
+  ],
+  "main": {
+   "w": 1292,
+   "h": 932,
+   "x": 0,
+   "y": 0
+  },
+  "viewport": {
+   "w": 1920,
+   "h": 1080
+  },
+  "rect": {
+   "x": 308,
+   "y": 66,
+   "w": 1292,
+   "h": 932
+  }
+ },
+ "canaryOk": true,
+ "stats": {
+  "baseline": {
+   "mounted": true,
+   "barkTriangles": 27090,
+   "leafTriangles": 3368,
+   "leafCards": 1684
+  },
+  "edge35": {
+   "mounted": true,
+   "barkTriangles": 27090,
+   "leafTriangles": 3368,
+   "leafCards": 1684
+  },
+  "slots": {
+   "mounted": true,
+   "barkTriangles": 215082,
+   "leafTriangles": 26100,
+   "leafCards": 13050,
+   "slots": [
+    {
+     "slot": 0,
+     "barkTriangles": 27090,
+     "leafTriangles": 3368,
+     "leafCards": 1684
+    },
+    {
+     "slot": 1,
+     "barkTriangles": 27298,
+     "leafTriangles": 3062,
+     "leafCards": 1531
+    },
+    {
+     "slot": 2,
+     "barkTriangles": 26674,
+     "leafTriangles": 3504,
+     "leafCards": 1752
+    },
+    {
+     "slot": 3,
+     "barkTriangles": 26518,
+     "leafTriangles": 3304,
+     "leafCards": 1652
+    },
+    {
+     "slot": 4,
+     "barkTriangles": 26934,
+     "leafTriangles": 3404,
+     "leafCards": 1702
+    },
+    {
+     "slot": 5,
+     "barkTriangles": 26596,
+     "leafTriangles": 3388,
+     "leafCards": 1694
+    },
+    {
+     "slot": 6,
+     "barkTriangles": 26726,
+     "leafTriangles": 2590,
+     "leafCards": 1295
+    },
+    {
+     "slot": 7,
+     "barkTriangles": 27246,
+     "leafTriangles": 3480,
+     "leafCards": 1740
+    }
+   ]
+  }
+ },
+ "steps": [
+  "baseline-25m",
+  "crown-edge-11m-az35",
+  "crown-edge-11m-az110",
+  "crown-edge-11m-az245",
+  "fruit-near-6m",
+  "fruit-near-4m",
+  "autumn-crown-11m-az35",
+  "bare-page: under-canopy-leaf / under-canopy-bare / bare-11m-az35"
+ ],
+ "bareCanary": {
+  "canvasCount": 1,
+  "w": 1292,
+  "h": 932
+ },
+ "errorCount": 0
+}

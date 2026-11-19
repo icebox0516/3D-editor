@@ -1,0 +1,187 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T10:48:28.000Z",
+  "canvasTopology": {
+    "main": {
+      "w": 1292,
+      "h": 932,
+      "cssW": 1292,
+      "cssH": 932,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140
+      }
+    ]
+  },
+  "buildTiming": {
+    "timesMs": [
+      86.2,
+      41.1,
+      42.5,
+      40.6,
+      32.6,
+      29.3,
+      34.8,
+      33.1,
+      32.6,
+      37.3,
+      45.9,
+      27.5
+    ],
+    "min": 27.5,
+    "median": 37.3,
+    "mean": 40.292
+  },
+  "mountStats": {
+    "mounted": true,
+    "barkTriangles": 26180,
+    "leafTriangles": 11152,
+    "leafCards": 5576
+  },
+  "frames": [
+    {
+      "name": "01-baseline-25m",
+      "note": "基线（25/35/8 stage 缺省 M 档——011.12 baseline 同参口径）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 81
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "02-empty-25m",
+      "note": "空场（差分基线）",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 91
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "03-curtain-18m",
+      "note": "垂帘带中距（18m——011.12 curtain-band-18m 同档：增密后垂帘观感主位 + 旧帧在盘可对比）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 106
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "04-curtain-near-7m",
+      "note": "垂帘近距（7m——011.12 crown-7m 同档）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 120
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "05-leaf-closeup-3p5m",
+      "note": "叶细部（3.5m——011.12 leaf-closeup 同档）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 134
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "06-lod-levels-38m",
+      "note": "三档一字排（38/35/16 缺省——high ∥ mid ∥ low：Low 档连续性判读位〔Low 1650–2014 壳卡 = 保留簇×1 单竖卡垂帘分化〕）",
+      "rendererInfo": {
+        "render": {
+          "calls": 15,
+          "triangles": 96930,
+          "points": 0,
+          "lines": 802,
+          "frame": 149
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 17
+      }
+    },
+    {
+      "name": "07-lod-low-solo-25m",
+      "note": "Low 档单株（25m——垂帘壳卡观感）",
+      "rendererInfo": {
+        "render": {
+          "calls": 15,
+          "triangles": 96930,
+          "points": 0,
+          "lines": 802,
+          "frame": 162
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 17
+      }
+    }
+  ],
+  "alphaTestProbe": null
+}

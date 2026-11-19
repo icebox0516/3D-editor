@@ -1,0 +1,42 @@
+{
+ "ventricosa-4m": {
+  "bandY": [
+   270,
+   664
+  ],
+  "pxH": 394,
+  "clipped": false,
+  "envelope": 1.8828,
+  "thr": 30
+ },
+ "ventricosa-12m": {
+  "bandY": [
+   363,
+   492
+  ],
+  "pxH": 129,
+  "clipped": false,
+  "envelope": 1.8828,
+  "thr": 10
+ },
+ "multiplex-12m": {
+  "bandY": [
+   265,
+   706
+  ],
+  "pxH": 441,
+  "clipped": false,
+  "envelope": 6.3528,
+  "thr": 40
+ },
+ "nigra-12m": {
+  "bandY": [
+   222,
+   717
+  ],
+  "pxH": 495,
+  "clipped": false,
+  "envelope": 6.7762,
+  "thr": 40
+ }
+}

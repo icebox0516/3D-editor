@@ -41,9 +41,9 @@
  *      立柱 +Z 面（行车侧），膨胀螺栓等安装件省略。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityCastIronMaterial, createFacilityWornFrameMetalMaterial } from '../materials/facilityMaterials';
 
 export const meta: ProceduralAssetMeta = {
@@ -119,10 +119,6 @@ export function build(): InstanceSource {
     parts.push(base);
   }
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（基元属性集应一致）`);
-
   const white = createFacilityWornFrameMetalMaterial({ color: 0xececea, metalness: 0.1, roughness: 0.55 }); // 白漆钢管（+拉丝/磨损注入）
   const reflective = new THREE.MeshStandardMaterial({
     color: 0xe0481d,
@@ -132,9 +128,12 @@ export function build(): InstanceSource {
     roughness: 0.35,
   }); // 橙红反光警示块（不注入）
   const castIron = createFacilityCastIronMaterial({ color: 0x26292c, metalness: 0.7, roughness: 0.55 }); // 铸铁黑底座（+粗砂颗粒注入）
-  const materials: THREE.Material[] = [];
-  for (let i = 0; i < 6 + ROD_COUNT * 3; i++) materials.push(white); // 0–77 钢管件
-  materials.push(reflective, reflective); // 78–79 反光块
-  materials.push(castIron, castIron); // 80–81 底座
-  return { geometry: merged, material: materials };
+  const partMaterials: THREE.Material[] = [];
+  for (let i = 0; i < 6 + ROD_COUNT * 3; i++) partMaterials.push(white); // 0–77 钢管件
+  partMaterials.push(reflective, reflective); // 78–79 反光块
+  partMaterials.push(castIron, castIron); // 80–81 底座
+  // 材质实例去重 + 相邻同材质组段合并：82 部件 → 3 组段（white 0–77 / reflective
+  // 78–79 / castIron 80–81）＝ 3 draw call（竖杆 ×24 循环段的 78 个连续白漆组并 1）
+  const merged = mergePartsByMaterial(meta.id, parts, partMaterials);
+  return { geometry: merged.geometry, material: merged.material };
 }

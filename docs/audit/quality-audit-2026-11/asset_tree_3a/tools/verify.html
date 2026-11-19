@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- T034 质量审计 2026-11 · asset_tree_3a 现行形态确认页（B 批渲染复检候选——低成本闭合）。
+     取证原因：全资产级视觉证据散布多时代（t008/008.2 三帧 2026-09、t009.6 档位帧、
+     t021.8 标定、t024.3 contact-sheet 2026-09-28 最近）且无自有 README 判读表；
+     T032 阶段三 speciesRegistry 单源化重构（接线面）后无当帧复验。
+     闭合口径（简报）：一张现行形态确认帧——default + autumn 双卡。
+     出帧：双卡并排主帧（default x=-4.5 ∥ autumn x=+4.5）+ 双卡单株中距 + 近距皮叶
+     + 三档 levels 参照帧；数据：renderer.info 逐帧 + build 计时（双卡×三档）。
+     环境 = parkbench verify-page 同源复刻（day IBL + LEGACY 太阳 + 地面 + 5m/1m 网格）。 -->
+<html>
+<head>
+<meta charset="utf-8" />
+<title>asset_tree_3a 现行形态确认</title>
+<style>html,body{margin:0;padding:0;background:#202428;}canvas{display:block;}</style>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { build, meta } from '/src/runtime/procedural/assets/asset_tree_3a.asset';
+import { morphSeedOf } from '/src/domain/assets';
+import { setupSkyEnvironment, createRendererPmremFactory, defaultSkyCoreFactory } from '/src/runtime/environment/environmentSetup';
+import { environmentPresetOf } from '/src/runtime/environment/environmentPresets';
+import { sunDirectionOf, DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG, LEGACY_SUN_DISTANCE } from '/src/runtime/environment/sunDirection';
+
+const issues = [];
+const W = 1280, H = 800;
+
+async function main() {
+  const canvas = document.createElement('canvas');
+  document.body.appendChild(canvas);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setPixelRatio(1);
+  renderer.setSize(W, H);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.debug.onShaderError = (gl, program, glVs, glFs) => {
+    issues.push(`onShaderError: vs=${gl.getShaderInfoLog(glVs) ?? ''} fs=${gl.getShaderInfoLog(glFs) ?? ''}`);
+  };
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, W / H, 0.1, 8000);
+  const envGroup = new THREE.Group();
+  scene.add(envGroup);
+  const preset = environmentPresetOf('day');
+  const skyEnv = setupSkyEnvironment({ scene, envGroup, preset, createSky: defaultSkyCoreFactory, createPmrem: createRendererPmremFactory(renderer) });
+  const sunDir = skyEnv.mode === 'sky' ? skyEnv.sky.sunDirection : sunDirectionOf(DAY_SUN_ELEVATION_DEG, DAY_SUN_AZIMUTH_DEG);
+  const sun = new THREE.DirectionalLight(preset.sun.color, preset.sun.intensity);
+  sun.position.set(sunDir.x * LEGACY_SUN_DISTANCE, sunDir.y * LEGACY_SUN_DISTANCE, sunDir.z * LEGACY_SUN_DISTANCE);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -60; sun.shadow.camera.right = 60;
+  sun.shadow.camera.top = 60; sun.shadow.camera.bottom = -60;
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 500;
+  sun.shadow.bias = -0.0004;
+  envGroup.add(sun);
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(2000, 2000),
+    new THREE.MeshStandardMaterial({ color: preset.groundColor, roughness: 0.95, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
+  );
+  ground.rotation.x = -Math.PI / 2;
+  ground.receiveShadow = true;
+  envGroup.add(ground);
+  const grid5m = new THREE.GridHelper(200, 40, preset.gridMajor, preset.gridMinor);
+  grid5m.material.transparent = true; grid5m.material.opacity = 0.45;
+  grid5m.material.depthWrite = false;
+  grid5m.material.polygonOffset = true; grid5m.material.polygonOffsetFactor = -1; grid5m.material.polygonOffsetUnits = -1;
+  grid5m.position.y = 0.02;
+  envGroup.add(grid5m);
+
+  // ── 构建 + 计时（slot-0；default/autumn × high；三档 default 冷建计时）──
+  const seed = morphSeedOf(meta.id, 0);
+  const t0 = performance.now();
+  const srcD = build({ seed, preset: 'default' });
+  const coldD = performance.now() - t0;
+  const t1 = performance.now();
+  const srcD2 = build({ seed, preset: 'default' });
+  const warmD = performance.now() - t1;
+  srcD2.geometry.dispose(); srcD2.material.forEach((m) => m.dispose()); srcD2.customDepthMaterial?.dispose?.();
+  const t2 = performance.now();
+  const srcA = build({ seed, preset: 'autumn' });
+  const coldA = performance.now() - t2;
+  const levelTimings = {};
+  for (const lv of ['mid', 'low']) {
+    const ta = performance.now();
+    const s = build({ seed, level: lv });
+    levelTimings[lv] = { coldMs: +(performance.now() - ta).toFixed(2) };
+    s.geometry.dispose(); s.material.forEach((m) => m.dispose()); s.customDepthMaterial?.dispose?.();
+  }
+  for (const [name, s] of [['default', srcD], ['autumn', srcA]]) {
+    s.geometry.computeBoundingBox();
+    const bb = s.geometry.boundingBox;
+    if (bb.min.y < -0.001) { /* 锚点原点语义复核——预期 minY≈0 */ }
+  }
+  const bb = srcD.geometry.boundingBox;
+  const treeH = bb.max.y;
+
+  const mk = (src) => {
+    const m = new THREE.Mesh(src.geometry, src.material);
+    m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false;
+    return m;
+  };
+  const mDef = mk(srcD); mDef.position.x = -4.5; scene.add(mDef);
+  const mAut = mk(srcA); mAut.position.x = +4.5; scene.add(mAut);
+  const solo = { default: mDef, autumn: mAut };
+
+  function place(tx, tY, dist, azDeg, elDeg, fov) {
+    const az = azDeg * Math.PI / 180, el = elDeg * Math.PI / 180;
+    camera.fov = fov ?? 45;
+    camera.position.set(tx + dist * Math.cos(el) * Math.sin(az), tY + dist * Math.sin(el), dist * Math.cos(el) * Math.cos(az));
+    camera.lookAt(tx, tY, 0);
+    camera.updateProjectionMatrix();
+  }
+  const VIEWS = {
+    'dual-cards-26m': { both: true, tx: 0, tY: treeH * 0.55, d: 26, az: 35, el: 8 }, // 主闭合帧（双卡并排全入画）
+    'default-14m': { only: 'default', tx: -4.5, tY: treeH * 0.55, d: 14, az: 35, el: 10 },
+    'autumn-14m': { only: 'autumn', tx: 4.5, tY: treeH * 0.55, d: 14, az: 35, el: 10 },
+    'default-6m-bark': { only: 'default', tx: -4.5, tY: treeH * 0.35, d: 6, az: 100, el: 4 },
+    'autumn-backlit-14m': { only: 'autumn', tx: 4.5, tY: treeH * 0.55, d: 14, az: 215, el: 10 }, // 逆光叶透光位（autumn 卡读向）
+  };
+  let lastInfo = null;
+  const setView = (name) => {
+    const v = VIEWS[name];
+    if (!v) return `unknown view: ${name}`;
+    mDef.visible = v.both || v.only === 'default';
+    mAut.visible = v.both || v.only === 'autumn';
+    place(v.tx, v.tY, v.d, v.az, v.el);
+    renderer.info.reset();
+    renderer.render(scene, camera);
+    lastInfo = { view: name, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? -1 };
+    return true;
+  };
+  for (const n of Object.keys(VIEWS)) setView(n);
+
+  window.__t3aAudit = {
+    ready: true,
+    canvas: { w: canvas.width, h: canvas.height },
+    webgl2: renderer.capabilities.isWebGL2 === true,
+    env: { mode: skyEnv.mode, preset: 'day' },
+    meta: { id: meta.id, name: meta.name, taxonomy: meta.taxonomy, presets: meta.presets.map((p) => ({ id: p.id, label: p.label })), triangleCount: meta.triangleCount, representations: meta.representations },
+    bbox: { treeH: +treeH.toFixed(4), minY: +bb.min.y.toFixed(4), maxAbsXZ: +Math.max(Math.abs(bb.max.x), Math.abs(bb.max.z)).toFixed(4) },
+    timingMs: { defaultCold: +coldD.toFixed(2), defaultWarm: +warmD.toFixed(2), autumnCold: +coldA.toFixed(2), levels: levelTimings },
+    views: Object.keys(VIEWS),
+    setView,
+    get lastInfo() { return lastInfo; },
+    get issues() { return issues; },
+    get glError() { return renderer.getContext().getError(); },
+  };
+}
+main().catch((err) => { window.__t3aAudit = { ready: true, failed: String(err?.stack ?? err) }; });
+</script>
+</body>
+</html>

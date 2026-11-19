@@ -316,7 +316,14 @@ facColorMul = vec3(0.985 + 0.03 * (facPeel - 0.5) + 0.02 * (facSpeck - 0.5));
 facRoughDelta = (facPeel - 0.5) * 0.1 + (facSpeck - 0.5) * 0.06;`,
 };
 
-/** 边缘磨损漆（消防栓红漆）：v 缘（凸筋端面/栓口端面）破碎磨损露暗金属底 + 漆面细颗粒 */
+/** 边缘磨损漆（消防栓红漆）：v 缘（凸筋端面/栓口端面）破碎磨损露暗金属底 + 漆面细颗粒。
+ *  幅度域校准（T034 质量审计观感位 R-asset_hydrant-2，2026-11-17）：初版温和档
+ *  经 A/B 同机位像素取证——差分 1,020px = 0.14% 全幅、幅度 ≤60/255、VLM「肉眼可辨
+ *  但对比度偏弱/差异较微妙」⇒ 磨损暗化/金属度升/糙度降三幅度统一 +30%（0.45→
+ *  0.58 / 0.28→0.36 / 0.10→0.13——timber-planed 028.1 幅度域校准同则）；分布位
+ *  零变化（v 缘带 smoothstep(0.02,0.16) + 破碎门控 smoothstep(0.42,0.72) 原值
+ *  保持）——03 逆光帧「无大面积剥落（范围控制合格）」验收读向不变，仅逐斑深度
+ *  增强；结构/成本零变化。 */
 const PATTERN_EDGE_WORN_PAINT: FacilityPattern = {
   key: 'paint-edge-worn',
   body: /* glsl */ `
@@ -324,9 +331,9 @@ const PATTERN_EDGE_WORN_PAINT: FacilityPattern = {
 float facPaintEdge = 1.0 - smoothstep(0.02, 0.16, min(vUv.y, 1.0 - vUv.y));
 float facPaintWear = facPaintEdge * smoothstep(0.42, 0.72, facFbm2(vUv * vec2(5.0, 11.0)));
 float facPaintGrain = facHash21(vUv * 580.0);
-facColorMul = vec3((0.93 + 0.07 * facPaintGrain) * (1.0 - facPaintWear * 0.45));
-facRoughDelta = (facPaintGrain - 0.5) * 0.07 - facPaintWear * 0.1;
-facMetalDelta = facPaintWear * 0.28;`,
+facColorMul = vec3((0.93 + 0.07 * facPaintGrain) * (1.0 - facPaintWear * 0.58));
+facRoughDelta = (facPaintGrain - 0.5) * 0.07 - facPaintWear * 0.13;
+facMetalDelta = facPaintWear * 0.36;`,
 };
 
 /** 铸铁（消防栓底座）：粗砂高频颗粒（调糙为主）+ 低频浇铸色斑 */

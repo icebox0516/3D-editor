@@ -1,0 +1,295 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T01:35:14.950Z",
+  "frames": [
+    {
+      "name": "01-baseline-3m",
+      "note": "单实例 3.2m 基线（身份/比例/落地位）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 203
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 10
+      },
+      "file": "01-baseline-3m.png"
+    },
+    {
+      "name": "02-shell-close-a",
+      "note": "桶身近景 A（az105——漆斑驳 fbm + 竖划痕 + v 缘接触暗带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 233
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 10
+      },
+      "file": "02-shell-close-a.png"
+    },
+    {
+      "name": "03-shell-close-b",
+      "note": "桶身近景 B（az215 逆向光——划痕露亮金属的糙度/明度读向）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 266
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 10
+      },
+      "file": "03-shell-close-b.png"
+    },
+    {
+      "name": "04-inlet-close",
+      "note": "投口近景（+Z 前俯——近黑内衬 + 前缘微抬翻盖板 + grain-fine）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 298
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 10
+      },
+      "file": "04-inlet-close.png"
+    },
+    {
+      "name": "05-lid-close",
+      "note": "盖近景（metal-lathe-lid 侧面环纹/端面同心环）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 330
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 10
+      },
+      "file": "05-lid-close.png"
+    },
+    {
+      "name": "06-ab-injected",
+      "note": "A/B——注入版独拍（原点位，差分基准帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 370
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 15
+      },
+      "file": "06-ab-injected.png"
+    },
+    {
+      "name": "07-ab-plain",
+      "note": "A/B——剥离注入版独拍（同点位同机位同几何——差分帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 942,
+          "points": 0,
+          "lines": 802,
+          "frame": 399
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 15
+      },
+      "file": "07-ab-plain.png"
+    },
+    {
+      "name": "08-ab-pair",
+      "note": "A/B 并排（左注入 ∥ 右剥离——肉眼对照）",
+      "rendererInfo": {
+        "render": {
+          "calls": 67,
+          "triangles": 1870,
+          "points": 0,
+          "lines": 802,
+          "frame": 430
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 15
+      },
+      "file": "08-ab-pair.png"
+    },
+    {
+      "name": "09-variants-row",
+      "note": "8 实例变体行（per-seed 掷骰：缩放/旋Y/色相微差）",
+      "rendererInfo": {
+        "render": {
+          "calls": 35,
+          "triangles": 7438,
+          "points": 0,
+          "lines": 802,
+          "frame": 495
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 11
+      },
+      "file": "09-variants-row.png"
+    },
+    {
+      "name": "10-scatter-field",
+      "note": "散布场（产品散布管线 540 实例中距批量消费语境）",
+      "rendererInfo": {
+        "render": {
+          "calls": 323,
+          "triangles": 366574,
+          "points": 0,
+          "lines": 802,
+          "frame": 600
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 11
+      },
+      "file": "10-scatter-field.png"
+    }
+  ],
+  "buildTiming": {
+    "timesMs": [
+      3.3,
+      1.3,
+      1.7,
+      1.3,
+      1.1,
+      1,
+      1.1,
+      1.7,
+      1,
+      0.8,
+      0.8,
+      0.9
+    ],
+    "min": 0.8,
+    "median": 1.1,
+    "mean": 1.333
+  },
+  "canvasTopology": {
+    "main": {
+      "w": 972,
+      "h": 752,
+      "cssW": 972,
+      "cssH": 752,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 972,
+        "h": 752,
+        "cssW": 972,
+        "cssH": 752
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88,
+        "cssW": 88,
+        "cssH": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140,
+        "cssW": 200,
+        "cssH": 140
+      }
+    ]
+  },
+  "envInfo": {
+    "render": {
+      "calls": 3,
+      "triangles": 14,
+      "points": 0,
+      "lines": 802,
+      "frame": 153
+    },
+    "memory": {
+      "geometries": 14,
+      "textures": 5
+    },
+    "programs": 5
+  },
+  "scatterStats": {
+    "drawCalls": 323,
+    "triangles": 366574,
+    "totalChunks": 16,
+    "visibleChunks": 12,
+    "instances": 534,
+    "lod": {
+      "instances": {
+        "high": 493,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 41
+      },
+      "buckets": {
+        "high": 14,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 2
+      }
+    }
+  },
+  "headlessFps": {
+    "fps": 59.99999999999999,
+    "mean": 16.666666666666668,
+    "p50": 16.69999999999891,
+    "p95": 16.80000000000109,
+    "max": 17,
+    "frames": 180
+  }
+}

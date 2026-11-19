@@ -183,26 +183,29 @@ interface MaterialCase {
   label: string;
   metaId: string;
   build: ProceduralBuild;
-  /** 各 materialIndex 是否应挂程序化注入（阶段二升级范围） */
+  /** 材质数组各项是否应挂程序化注入（阶段二升级范围）。路灯/标识牌未做组段压缩
+   *  （数组 = 逐部件槽位）；长椅/垃圾桶/消防栓经 mergePartsByMaterial 去重（数组 =
+   *  去重材质表，按部件顺序首次出现序——C-2 draw call 压缩新契约） */
   injected: boolean[];
 }
 
-/** 5 资产注入范围（与资产头部分层表一一对应）：路灯 0–4 升级、5 发光板不动；垃圾桶 11/14 不动；其余全升级 */
+/** 5 资产注入范围（与资产头部分层表一一对应）：路灯 0–4 升级、5 发光板不动；垃圾桶
+ *  底座环/投口内衬不动；其余全升级 */
 const cases: MaterialCase[] = [
   { label: '路灯', metaId: streetlampMeta.id, build: buildStreetlamp, injected: [true, true, true, true, true, false] },
   {
     label: '公园长椅',
     metaId: parkbenchMeta.id,
     build: buildParkbench,
-    injected: Array.from({ length: 17 }, () => true), // 木 0–6 + 金属 7–16 全升级
+    injected: [true, true], // 木 + 金属全升级（17 部件 → 去重 2 材质）
   },
   {
     label: '垃圾桶',
     metaId: trashbinMeta.id,
     build: buildTrashbin,
-    injected: [...Array.from({ length: 11 }, () => true), false, true, true, false, true], // 11 底座环 / 14 内衬不动
+    injected: [true, false, true, false, true], // 去重序 [桶身漆, 底座环, 盖金属, 内衬, 翻盖板]——底座环/内衬不动（16 部件 → 5 材质）
   },
-  { label: '消防栓', metaId: hydrantMeta.id, build: buildHydrant, injected: Array.from({ length: 8 }, () => true) },
+  { label: '消防栓', metaId: hydrantMeta.id, build: buildHydrant, injected: [true, true] }, // 底座 + 红漆全升级（8 部件 → 2 材质）
   { label: '标识牌', metaId: signpostMeta.id, build: buildSignpost, injected: [true, true, true, true] },
 ];
 
@@ -424,8 +427,8 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     expect(keys.size).toBe(9);
     expect(lamp[0]!.customProgramCacheKey()).toBe(sign[1]!.customProgramCacheKey()); // 杆件拉丝：路灯 ↔ 标识牌立柱
     expect(sign[2]!.customProgramCacheKey()).toBe(sign[3]!.customProgramCacheKey()); // 哑光漆：牌面 ↔ 指路带
-    expect(bin[15]!.customProgramCacheKey()).toBe(lamp[4]!.customProgramCacheKey()); // 细颗粒：翻盖板 ↔ 灯壳
-    expect(bench[0]!.customProgramCacheKey()).not.toBe(bench[7]!.customProgramCacheKey()); // 木纹 ≠ 金属
+    expect(bin[4]!.customProgramCacheKey()).toBe(lamp[4]!.customProgramCacheKey()); // 细颗粒：翻盖板 ↔ 灯壳（去重序 [桶身漆, 底座环, 盖金属, 内衬, 翻盖板]）
+    expect(bench[0]!.customProgramCacheKey()).not.toBe(bench[1]!.customProgramCacheKey()); // 木纹 ≠ 金属（去重 2 材质）
   });
 
   it('rubber-mold（T025.1）：同配方跨底色共享键（挡车器黑体/减速带黄段/黑段），与既有九配方键互异', () => {
@@ -743,7 +746,7 @@ describe('设施材质阶段（T002.4 阶段二）：合批与变体通路', () 
     const bin = materialsOf(buildTracked(buildTrashbin));
     const lamp = materialsOf(buildTracked(buildStreetlamp));
     expect(panel.customProgramCacheKey()).toBe(sign[2]!.customProgramCacheKey()); // paint-matte-fade ↔ 标识牌牌面
-    expect(dark.customProgramCacheKey()).toBe(bin[15]!.customProgramCacheKey()); // grain-fine ↔ 翻盖板
+    expect(dark.customProgramCacheKey()).toBe(bin[4]!.customProgramCacheKey()); // grain-fine ↔ 翻盖板（去重序末位）
     expect(hardware.customProgramCacheKey()).toBe(lamp[0]!.customProgramCacheKey()); // metal-brush-pole ↔ 路灯杆
     // 4 警示黄 / 5 牌面白 = plain 安全色块（无注入、无 USE_UV、零纹理、色值承重）
     for (const [material, hex] of [[yellow, 'f2c00e'], [plate, 'f4f3ee']] as const) {
@@ -1700,17 +1703,16 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
 
   it('长椅板条 uv 错域：相邻坐板/坐板与靠背的 uv 域互异（板间差异来源）', () => {
     const { geometry } = buildTracked(buildParkbench);
+    // C-2 组段压缩后 groups = 2（wood 0–6 / metal 7–16）——部件边界不再可从组读出，
+    // 但顶点数据零重排（仍按部件构造序拼接），各板条 BoxGeometry（1 段）恒 24 顶点，
+    // 部件 i 首顶点 = attribute 索引 i×24（与压缩前「各组首索引顶点」同一构造序口径）
     const groups = geometry.groups;
-    expect(groups.length).toBe(17);
-    // 各板条 BoxGeometry 顶点构造序一致——取各组首索引顶点（同基础 uv），黄金比步进错域后必互异
-    const uvAtGroupStart = (groupIndex: number): [number, number] => {
-      const vertex = geometry.getIndex()!.getX(groups[groupIndex]!.start);
-      const uv = geometry.getAttribute('uv') as THREE.BufferAttribute;
-      return [uv.getX(vertex), uv.getY(vertex)];
-    };
-    const seatFirst = uvAtGroupStart(0);
-    const seatSecond = uvAtGroupStart(1);
-    const backFirst = uvAtGroupStart(4); // 靠背首条（组 4–6 为木质）
+    expect(groups.length).toBe(2);
+    const uv = geometry.getAttribute('uv') as THREE.BufferAttribute;
+    const uvAtPartStart = (partIndex: number): [number, number] => [uv.getX(partIndex * 24), uv.getY(partIndex * 24)];
+    const seatFirst = uvAtPartStart(0);
+    const seatSecond = uvAtPartStart(1);
+    const backFirst = uvAtPartStart(4); // 靠背首条（部件 4–6 为木质）
     expect(seatFirst).not.toEqual(seatSecond);
     expect(seatFirst).not.toEqual(backFirst);
     expect(seatSecond).not.toEqual(backFirst);
@@ -1718,7 +1720,7 @@ describe('设施材质阶段（T002.4 阶段二）：shader 源完整性（对 t
 
   it('垃圾桶盖旋压件：顶点注入物体法线 varying；非旋压配方顶点保持原样', () => {
     const bin = materialsOf(buildTracked(buildTrashbin));
-    const lid = assemble(bin[12]!);
+    const lid = assemble(bin[2]!); // 去重序 [桶身漆, 底座环, 盖金属, 内衬, 翻盖板]——盖金属在位 2
     expect(lid.vertexShader).toContain('varying vec3 vFacNormal;');
     expect(lid.vertexShader).toContain('vFacNormal = objectNormal;');
     expect(lid.fragmentShader).toContain('vFacNormal');

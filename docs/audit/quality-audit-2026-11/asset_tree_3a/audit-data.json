@@ -1,0 +1,110 @@
+{
+  "page": "http://localhost:5175/docs/audit/quality-audit-2026-11/asset_tree_3a/tools/verify.html",
+  "date": "2026-11-16T10:44:44.301Z",
+  "canary": {
+    "renderers": 1,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "note": "单 WebGLRenderer 最小页——canvas 即唯一视口（先例同款）"
+  },
+  "audit": {
+    "ready": true,
+    "canvas": {
+      "w": 1280,
+      "h": 800
+    },
+    "webgl2": true,
+    "env": {
+      "mode": "sky",
+      "preset": "day"
+    },
+    "meta": {
+      "id": "asset_tree_3a",
+      "name": "夏栎",
+      "taxonomy": {
+        "category": "plant",
+        "family": "broadleaf"
+      },
+      "presets": [
+        {
+          "id": "default",
+          "label": "默认"
+        },
+        {
+          "id": "autumn",
+          "label": "秋·黄褐"
+        }
+      ],
+      "triangleCount": 35058,
+      "representations": [
+        "high",
+        "mid",
+        "canopy"
+      ]
+    },
+    "bbox": {
+      "treeH": 8.483,
+      "minY": 0,
+      "maxAbsXZ": 3.029
+    },
+    "timingMs": {
+      "defaultCold": 139,
+      "defaultWarm": 111,
+      "autumnCold": 81.7,
+      "levels": {
+        "mid": {
+          "coldMs": 54.3
+        },
+        "low": {
+          "coldMs": 19.7
+        }
+      }
+    },
+    "issues": [],
+    "glError": 0
+  },
+  "frameInfos": [
+    {
+      "view": "dual-cards-26m",
+      "calls": 11,
+      "triangles": 140246,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "view": "default-14m",
+      "calls": 7,
+      "triangles": 70130,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "view": "autumn-14m",
+      "calls": 7,
+      "triangles": 70130,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "view": "default-6m-bark",
+      "calls": 7,
+      "triangles": 70130,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    },
+    {
+      "view": "autumn-backlit-14m",
+      "calls": 7,
+      "triangles": 70130,
+      "geometries": 16,
+      "textures": 5,
+      "programs": 9
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+ "crown-edge-11m-az35.png": [
+  {
+   "brown": 0,
+   "green": 3,
+   "sky/bright": 8,
+   "other": 1,
+   "offscreen": 0
+  },
+  []
+ ],
+ "crown-edge-11m-az110.png": [
+  {
+   "brown": 0,
+   "green": 2,
+   "sky/bright": 8,
+   "other": 2,
+   "offscreen": 0
+  },
+  []
+ ],
+ "crown-edge-11m-az245.png": [
+  {
+   "brown": 0,
+   "green": 3,
+   "sky/bright": 9,
+   "other": 0,
+   "offscreen": 0
+  },
+  []
+ ],
+ "fruit-near-6m.png": [
+  {
+   "brown": 0,
+   "green": 4,
+   "sky/bright": 2,
+   "other": 1,
+   "offscreen": 5
+  },
+  []
+ ],
+ "fruit-near-4m.png": [
+  {
+   "brown": 0,
+   "green": 2,
+   "sky/bright": 2,
+   "other": 1,
+   "offscreen": 7
+  },
+  []
+ ]
+}

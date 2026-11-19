@@ -5,11 +5,12 @@
  * 无独立入口分件，声明面归共享整表 + 本文件锁路由〕；零 mock——真实几何生成，
  * 直调 buildJuniperusGeometry 消费扩展 stats，与资产入口契约互补——本文件锁
  * 「结构怎么长 + 档间不变量怎么成立 + 入口怎么传」）。数值锚 = 圆柏自己的
- * 2026-09-29 Step 3a 探针实测（juniperusGeometry / asset_tree_juniperus 模块头）。
+ * 2026-09-29 Step 3a 探针实测 → 2026-09-30 T031 Step 3 实测重锁（juniperusGeometry /
+ * asset_tree_juniperus 模块头 + conifer-engineering-baseline.json note-juniperus-band-relock）。
  *
  * 覆盖（圆柏新语义断言组——散生退化消费 / 绳卡 / 双叶型 / 柱卵轮廓 / 双熟度零 rng）：
  * - 确定性：同 rng seed + 同 shapeProfile 两次构建 → 全属性逐位相等、stats 全等；
- *   rng 消费恒等 56851（消费顺序即契约——包裹闭包逐调用计数口径；**浆果账目零
+ *   rng 消费恒等 61045（消费顺序即契约——包裹闭包逐调用计数口径；**浆果账目零
  *   rng**〔posHash 布点〕+ 交叉双卡第二卡零 rng 派生——消费全在骨架/散生旋/簇/
  *   刺卡/通透 roll）；
  * - 组序恰 2（D15：皮 0〔干+枝+底盖+浆果卡〕/ 叶卡 1）；皮拓扑恒等 16918
@@ -42,16 +43,16 @@
  * - 通透规则实际生效（通道硬抑制命中——密冠露干）+ 账目守恒；
  * - 贴地契约 minY 精确 0；参数面真实驱动（canopyDensity 压低 → 卡数显著降）；
  * - LOD 三档（家族方法复制）：High 逐位不动（双缺省 = 显式 high）；rng 三档恒等
- *   56851（发射省略不省略消费）；档间同源账目（簇位表/通道/候选/浆果池逐位同源
- *   ——Mid 浆果全量〔身份信号〕、Low 清零〔远距亚像素〕）；Mid ⊂ High（%4 站点
+ *   61045（发射省略不省略消费）；档间同源账目（簇位表/通道/候选/浆果池逐位同源
+ *   ——Mid 浆果全量〔身份信号〕、Low 清零〔远距亚像素〕）；Mid ⊂ High（%5 站点
  *   掩码保交叉双卡——XZ 位置块逐位子集 + Y 差单一贴地平移常量；卡数比 ∈
  *   [0.22, 0.30]）；Mid/Low 确定性；8 槽 × 3 档预算横扫（High ≤ 40000 实测
- *   26438–38892 / Mid 6000–10000 实测 6514–9526 / Low 1500–3000 实测 1884–2802
- *   ——conifer 已锁行）；Low 壳卡 = ⌈保留簇/5⌉ × 单切向竖卡 × 绳卡帧 v∈[0,0.99]
+ *   26366–39336 / Mid 6000–10000 实测 6264–9204 / Low 1500–3000 实测 1860–2810
+ *   ——conifer 已锁行，T031 Step 3 实测重锁值）；Low 壳卡 = ⌈保留簇/5⌉ × 单切向竖卡 × 绳卡帧 v∈[0,0.99]
  *   × aBend 沿用；档间 bbox 一致（Mid XZ ≤ 0.5 / Low XZ ≤ 1.0 / 总高 ≤ 1.0）；
  *   法线健康；
  * - 入口 meta（asset_tree_juniperus）：taxonomy conifer（第三实例）/ shapeFamily
- *   8 / triangleCount = slot-0 High 实数 32062 / levels 三档 + representations
+ *   8 / triangleCount = slot-0 High 实数 34174 / levels 三档 + representations
  *   canopy 链出生声明 / presets default 单卡 swatch #4a5d47 三处同源（CROWN_PRESETS
  *   行同值）/ build 路由（无参缺省 = slot-0；成套 material 2 + customDepthMaterial
  *   通道；每次调用新资源；preset 忽略路径几何逐位不变——常绿单卡）。
@@ -556,8 +557,8 @@ describe('LOD：档间同源账目（簇位表 / 通道 / 候选 / 浆果池不�
   }, 60000);
 });
 
-describe('LOD：Mid ⊂ High（%4 站点掩码——整簇保留交叉双卡，只在烘焙阶段生效）', () => {
-  it('Mid 存活卡 XZ 位置块逐位 ∈ High 卡集（Y 差 = 单一贴地平移常量）、卡数比 ∈ [0.22, 0.30]（实测 0.25–0.28——存活簇位抽 3/4 × 每簇双卡俱全〔%4 掩码〕；slot-0/2/7）', () => {
+describe('LOD：Mid ⊂ High（%5 站点掩码——整簇保留交叉双卡，只在烘焙阶段生效）', () => {
+  it('Mid 存活卡 XZ 位置块逐位 ∈ High 卡集（Y 差 = 单一贴地平移常量）、卡数比 ∈ [0.22, 0.30]（存活簇位枝端优先序 %5 掩码整簇保对卡——2026-09-29 密度校准 %4→%5，emitOrdinal 枝内重启小枝簇数下实测带见断言值；slot-0/2/7）', () => {
     for (const slot of [0, 2, 7]) {
       const high = buildSlot(slot);
       const mid = buildSlot(slot, 'mid');
@@ -598,7 +599,7 @@ describe('LOD：Mid/Low 确定性（同 seed 同档逐位复现）', () => {
 });
 
 describe('LOD：8 槽 × 3 档横扫（预算锁定 / 恰 2 组 / Low 壳卡账目 / 档间 bbox 一致 / 法线健康）', () => {
-  it('总面落 conifer 已锁预算带（High ≤ 40K——实测 26438–38892 / Mid 6–10K——6514–9526 / Low 1.5–3K——1884–2802）；恰 2 组；组账守恒；同槽档间跨度差（Mid XZ ≤0.5 / Low XZ ≤1.0 / 总高 ≤1.0）、minY 全 0；Low 壳卡 = ⌈簇/5⌉ + 绳卡帧 + aBend 沿用 + 浆果省略；法线有限', () => {
+  it('总面落 conifer 已锁预算带（High ≤ 40K——实测 26366–39336 / Mid 6–10K——6264–9204 / Low 1.5–3K——1860–2810，T031 重锁值）；恰 2 组；组账守恒；同槽档间跨度差（Mid XZ ≤0.5 / Low XZ ≤1.0 / 总高 ≤1.0）、minY 全 0；Low 壳卡 = ⌈簇/5⌉ + 绳卡帧 + aBend 沿用 + 浆果省略；法线有限', () => {
     for (let slot = 0; slot < 8; slot++) {
       const spans = {} as Record<ProceduralLevel, { xz: number; y: number; minY: number }>;
       const leafCardsByLevel = {} as Record<ProceduralLevel, number>;
@@ -619,7 +620,7 @@ describe('LOD：8 槽 × 3 档横扫（预算锁定 / 恰 2 组 / Low 壳卡账�
         // 预算锁定（锁定账目与依据见 asset_tree_juniperus.asset 模块头）
         if (level === 'high') {
           expect(total, `slot-${slot} High 总面应 ≤ 40000（已锁 conifer 行上限）`).toBeLessThanOrEqual(40000);
-          expect(total, `slot-${slot} High 总面应 ≥ 26000（实测带下沿 26438 −1.7%）`).toBeGreaterThanOrEqual(26000);
+          expect(total, `slot-${slot} High 总面应 ≥ 26000（实测带下沿 26366 −1.4%）`).toBeGreaterThanOrEqual(26000);
         } else if (level === 'mid') {
           expect(total, `slot-${slot} Mid 总面应落 6000–10000`).toBeGreaterThanOrEqual(6000);
           expect(total).toBeLessThanOrEqual(10000);

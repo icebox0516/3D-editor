@@ -29,9 +29,9 @@
  *      变体（jitter）不进 build（T002.3 seed 掷骰烘 transform/instanceColor）。
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { ProceduralAssetMeta } from '../../../domain/assets';
 import type { InstanceSource } from '../../instancing/InstancedAssetPool';
+import { mergePartsByMaterial } from './mergePartsByMaterial';
 import { createFacilityWornFrameMetalMaterial, createFacilityWoodMaterial } from '../materials/facilityMaterials';
 
 export const meta: ProceduralAssetMeta = {
@@ -110,22 +110,17 @@ export function build(): InstanceSource {
     parts.push(post);
   }
 
-  const merged = mergeGeometries(parts, true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）
-  for (const part of parts) part.dispose(); // 合并拷贝数据，部件中间体即弃
-  if (!merged) throw new Error(`程序化资产 ${meta.id} 部件合并不兼容（Box 属性集应一致）`);
-
   const wood = createFacilityWoodMaterial({ color: 0x8a5a33, metalness: 0, roughness: 0.8 }); // 木质暖褐（+木纹注入）
   const metal = createFacilityWornFrameMetalMaterial({ color: 0x35393d, metalness: 0.8, roughness: 0.45 }); // 金属深灰（+拉丝/磨损注入）
-  return {
-    geometry: merged,
-    material: [
-      wood, wood, wood, wood, // 0–3 坐板
-      wood, wood, wood, // 4–6 靠背
-      metal, metal, // 7–8 前腿
-      metal, metal, // 9–10 后腿
-      metal, metal, // 11–12 座下纵梁
-      metal, metal, // 13–14 扶手
-      metal, metal, // 15–16 扶手立柱
-    ],
-  };
+  // 材质实例去重 + 相邻同材质组段合并：17 部件 → 2 组段（wood 0–6 / metal 7–16）＝ 2 draw call
+  const merged = mergePartsByMaterial(meta.id, parts, [
+    wood, wood, wood, wood, // 0–3 坐板
+    wood, wood, wood, // 4–6 靠背
+    metal, metal, // 7–8 前腿
+    metal, metal, // 9–10 后腿
+    metal, metal, // 11–12 座下纵梁
+    metal, metal, // 13–14 扶手
+    metal, metal, // 15–16 扶手立柱
+  ]);
+  return { geometry: merged.geometry, material: merged.material };
 }

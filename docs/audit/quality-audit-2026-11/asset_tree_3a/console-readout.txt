@@ -1,0 +1,21 @@
+=== asset_tree_3a 现行形态确认（双卡闭合）（vite :5175 共享 + headless Chrome CDP :9348）===
+date: 2026-11-16T10:44:44.301Z / canvas: {"w":1280,"h":800} / webgl2: true
+quant: undefined
+timingMs: {"defaultCold":139,"defaultWarm":111,"autumnCold":81.7,"levels":{"mid":{"coldMs":54.3},"low":{"coldMs":19.7}}}
+
+{"view":"dual-cards-26m","calls":11,"triangles":140246,"geometries":16,"textures":5,"programs":9}
+{"view":"default-14m","calls":7,"triangles":70130,"geometries":16,"textures":5,"programs":9}
+{"view":"autumn-14m","calls":7,"triangles":70130,"geometries":16,"textures":5,"programs":9}
+{"view":"default-6m-bark","calls":7,"triangles":70130,"geometries":16,"textures":5,"programs":9}
+{"view":"autumn-backlit-14m","calls":7,"triangles":70130,"geometries":16,"textures":5,"programs":9}
+
+=== console（6）===
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[console.debug] [vite] connecting...
+[console.debug] [vite] connected.
+[console.warning] THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision
+(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision
+(210,82-106): warning X4122: sum of 1 
+[log.error] Failed to load resource: the server responded with a status of 404 (Not Found)
+=== 判定 === errors: 1 / shader issues: 0 / glError: 0

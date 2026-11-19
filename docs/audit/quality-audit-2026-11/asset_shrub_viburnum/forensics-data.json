@@ -1,0 +1,256 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T10:31:14.629Z",
+  "canvasTopology": {
+    "main": {
+      "w": 1292,
+      "h": 932,
+      "cssW": 1292,
+      "cssH": 932,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140
+      }
+    ]
+  },
+  "buildTiming": {
+    "timesMs": [
+      13,
+      10.8,
+      8.2,
+      12.2,
+      7.5,
+      7.2,
+      8.2,
+      7,
+      5.4,
+      6.7,
+      4.6,
+      7.3
+    ],
+    "min": 4.6,
+    "median": 7.5,
+    "mean": 8.175
+  },
+  "mountStats": {
+    "mounted": true,
+    "barkTriangles": 2296,
+    "leafTriangles": 1572,
+    "flowerTriangles": 1494,
+    "leafCards": 786,
+    "flowerCards": 747,
+    "cardTriangles": 3066,
+    "cardCount": 1533
+  },
+  "frames": [
+    {
+      "name": "01-blossom-m25",
+      "note": "M25 复现位（25/35/8——014.3 同参，白 41.4% 白系双轴对账）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 80
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "02-empty-m25",
+      "note": "M25 空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 88
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "03-near-5m",
+      "note": "近距 5m（朵级基准——014.3 near-5m 同档）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 101
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "04-empty-near-5m",
+      "note": "近距空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 110
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "05-far-40m",
+      "note": "远读 40m（M25 之上观距带）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 124
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "06-empty-far-40m",
+      "note": "40m 空场",
+      "rendererInfo": {
+        "render": {
+          "calls": 3,
+          "triangles": 14,
+          "points": 0,
+          "lines": 802,
+          "frame": 133
+        },
+        "memory": {
+          "geometries": 14,
+          "textures": 5
+        },
+        "programs": 5
+      }
+    },
+    {
+      "name": "07-fat-m25",
+      "note": "fat 对照（αT 0.3——02 差分）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 150
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "08-thin-m25",
+      "note": "thin 对照（αT 0.65 反向敏感性）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 162
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "09-fat-near-5m",
+      "note": "fat 近距副作用（0.3 @5m——朵视在膨胀 vs 7mm 双志书锚）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10738,
+          "points": 0,
+          "lines": 802,
+          "frame": 178
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "10-default-m25",
+      "note": "default 卡基线（常绿深绿宽幅密丛身份——外观成立面）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 10790,
+          "points": 0,
+          "lines": 802,
+          "frame": 191
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    }
+  ],
+  "alphaTestProbe": {
+    "mats": [
+      {
+        "alphaTest": 0,
+        "transparent": false
+      },
+      {
+        "alphaTest": 0.5,
+        "transparent": false
+      }
+    ]
+  }
+}

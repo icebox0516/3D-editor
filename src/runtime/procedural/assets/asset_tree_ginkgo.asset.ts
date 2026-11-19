@@ -105,7 +105,7 @@ export const meta: ProceduralAssetMeta = {
   // （levels 三档声明与构建代码零触碰；low 回插经 021.8 标定裁定为不回插（证据锚 docs/acceptance/t021/021.8/calibration/README.md ④））；canopy 源由
   // CanopySourceCache 经 broadleafCanopyProxy 工厂提供（021.6，恒 487 面）
   representations: ['high', 'mid', 'canopy'],
-  taxonomy: { category: 'plant', family: 'broadleaf' }, // 阔叶家族契约第五实例（tree/broadleaf/，T010.1；银杏为裸子植物（gymnosperm [4]）但按家族形态域归 broadleaf 家族——叶序/冠形方法适配先例（落叶阔叶第三例），裸子语义无家族字段，记档同榉树落叶先例）
+  taxonomy: { category: 'plant', family: 'broadleaf' }, // 阔叶家族契约第五实例（tree/broadleaf/，T010.1；银杏为裸子植物（gymnosperm [4]）但按家族形态域归 broadleaf 家族——叶序/冠形方法适配先例（落叶阔叶序列外——裸子植物不入被子落叶例计数，被子落叶序列第三例 = 悬铃木/第四例 = 栾树承证），裸子语义无家族字段，记档同榉树落叶先例）
   // 色卡（T024.1 试点真卡，D44）：default = 现行淡绿-黄绿基调（swatch = 叶材质构造色
   // #8ab45d——与 canopy crownColor 同源）；autumn = 秋·金黄（Spec §6 五源交叉「≈90%+ 纯金黄、
   // <10% 残绿、无橙红混入」+ fall 样木第二视觉复证 [1][2][4][5][6][7]）；色值配方在

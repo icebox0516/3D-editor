@@ -243,7 +243,7 @@ export const meta: ProceduralAssetMeta = {
   // resolvePoolKey / ProceduralSourceCache 均以 shapeFamily 为 seed/preset 声明面
   //（无此声明 → 池键无卡段同桶 + build 无参收不到 preset，色卡静默失效——轿车/锥/伞先例）。
   shapeFamily: { size: 1 },
-  proceduralProfile: { heightRange: { min: 0.95, max: 0.95 }, widthRange: { min: 1.79, max: 1.79 } }, // 细模包围盒实测（T026.4 探针：h 0.950〔鞍面远角〕/ 水平展幅 = 长 1.785〔后挡泥板尾微出〕——max(X,Z) 口径）
+  proceduralProfile: { heightRange: { min: 0.95, max: 0.95 }, widthRange: { min: 1.79, max: 1.79 } }, // 细模包围盒实测（T026.4 探针 S-2 环面开管胎后：h 0.947〔鞍面远侧角〕/ 水平展幅 = 长 1.789〔后挡泥板尾 −0.902 / 前胎缘 +0.8875 = 名义半径顶点——与模块头包围盒账逐位一致，S-2 前 1.785/0.950 为实心胎柱中间值〕——max(X,Z) 口径）
   triangleCount: 2228, // 实测（≤2500 线；六卡同几何）
 };
 
@@ -401,7 +401,9 @@ export function build(params?: ProceduralBuildParams): InstanceSource {
     mergeGeometries(plasticParts, false), // 3 深色塑件组
     mergeGeometries(basketParts, false), // 4 车筐组
   ];
-  for (const part of upright) part.dispose();
+  // 中间体即弃：dispose 时点内联展开（sedan/suv/shuttle/truck 同型家族纪律）——不用
+  // upright 旧快照（拍于脚撑两件 push 前，会漏掉倾后坐标系内构建的撑臂/撑脚垫中间体）
+  for (const part of [...paintParts, ...metalParts, ...tireParts, ...plasticParts, ...basketParts]) part.dispose();
   const badGroup = groups.find((g) => g === null);
   if (badGroup !== undefined) throw new Error(`程序化资产 ${meta.id} 组内合并不兼容（Cylinder/Torus/Box/loft 属性集应一致）`);
   const merged = mergeGeometries(groups as THREE.BufferGeometry[], true); // groups 顺序 = 输入顺序（材质对齐 materialIndex）

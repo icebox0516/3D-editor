@@ -1,0 +1,79 @@
+{
+  "near-34": {
+    "windowed_silhouette_iou": 0.4824,
+    "centroid_delta_px": [
+      -22.3,
+      10.3
+    ]
+  },
+  "seat-macro": {
+    "windowed_silhouette_iou": 0.4659,
+    "centroid_delta_px": [
+      -42.6,
+      5.3
+    ]
+  },
+  "back-macro": {
+    "windowed_silhouette_iou": 0.53,
+    "centroid_delta_px": [
+      0.3,
+      -22.8
+    ]
+  },
+  "metal-macro": {
+    "windowed_silhouette_iou": 0.7738,
+    "centroid_delta_px": [
+      -39.6,
+      0.0
+    ]
+  },
+  "side-elev": {
+    "windowed_silhouette_iou": 0.3914,
+    "centroid_delta_px": [
+      1.8,
+      3.5
+    ]
+  },
+  "front-elev": {
+    "windowed_silhouette_iou": 0.4463,
+    "centroid_delta_px": [
+      -6.1,
+      -9.0
+    ]
+  },
+  "mid-grid": {
+    "windowed_silhouette_iou": 0.4399,
+    "centroid_delta_px": [
+      -10.7,
+      8.8
+    ],
+    "shadow_direct": {
+      "antisun": {
+        "n": 35,
+        "med": 95,
+        "p10": 86
+      },
+      "sunside": {
+        "n": 48,
+        "med": 218,
+        "p10": 218
+      },
+      "delta_med": 123,
+      "darker_px_antisun": 25
+    }
+  },
+  "context-12m": {
+    "windowed_silhouette_iou": 0.3609,
+    "centroid_delta_px": [
+      -2.2,
+      5.6
+    ]
+  },
+  "backlit-34": {
+    "windowed_silhouette_iou": 0.5805,
+    "centroid_delta_px": [
+      -12.2,
+      8.5
+    ]
+  }
+}

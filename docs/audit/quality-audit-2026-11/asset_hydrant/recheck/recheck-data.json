@@ -1,0 +1,335 @@
+{
+  "page": "http://localhost:5175/",
+  "date": "2026-11-16T21:20:44.615Z",
+  "recheckTarget": "R-asset_hydrant-2（paint-edge-worn 三幅度 +30%：0.45→0.58 / 0.28→0.36 / 0.10→0.13）+ B9-F3（ev_charger 面板占比头注对账 47.9%，几何零改动）+ C-2 mergePartsByMaterial 组段压缩（working tree 在位，视觉零变化声明验证）",
+  "hydrantFrames": [
+    {
+      "name": "r01-baseline-3m",
+      "note": "单实例 2.6m 基线（整改后回归帧——五件剪影/比例/落地应与原审计 01 逐位同构）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 83
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "r01-baseline-3m.png"
+    },
+    {
+      "name": "r02-body-close-a",
+      "note": "栓身红漆近景 A（az105——磨损幅度 +30% 后观感：暗金属斑驳应更可辨）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 91
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "r02-body-close-a.png"
+    },
+    {
+      "name": "r03-body-close-b",
+      "note": "栓身红漆近景 B（az215 逆向光——幅度上调后「无大面积剥落」范围控制保持承证帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 99
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 8
+      },
+      "file": "r03-body-close-b.png"
+    },
+    {
+      "name": "r06-ab-injected",
+      "note": "A/B——注入版独拍（原点位，差分基准帧；幅度 +30% 后暗化/金属度/糙度联合应增大 vs 原审计 06）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 116
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "r06-ab-injected.png"
+    },
+    {
+      "name": "r07-ab-plain",
+      "note": "A/B——剥离注入版独拍（同点位同机位同几何——差分帧）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 1302,
+          "points": 0,
+          "lines": 802,
+          "frame": 123
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "r07-ab-plain.png"
+    },
+    {
+      "name": "r08-ab-pair",
+      "note": "A/B 并排（左注入 ∥ 右剥离——肉眼对照：幅度上调后差异可辨性）",
+      "rendererInfo": {
+        "render": {
+          "calls": 11,
+          "triangles": 2590,
+          "points": 0,
+          "lines": 802,
+          "frame": 131
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 12
+      },
+      "file": "r08-ab-pair.png"
+    },
+    {
+      "name": "r10-scatter-field",
+      "note": "散布场（产品散布管线中距批量消费——C-2 组段压缩后 134 实例 4 chunk draw call 账）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 172606,
+          "points": 0,
+          "lines": 802,
+          "frame": 151
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      },
+      "file": "r10-scatter-field.png"
+    }
+  ],
+  "evFrames": [
+    {
+      "name": "e01-baseline-3m",
+      "note": "单实例 3m 基线（B9-F3 只改头注/行内注释不动几何——外观应与整改前逐位同构：柜体/面板/枪/缆五件组）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1246,
+          "points": 0,
+          "lines": 802,
+          "frame": 167
+        },
+        "memory": {
+          "geometries": 16,
+          "textures": 5
+        },
+        "programs": 14
+      },
+      "file": "e01-baseline-3m.png"
+    },
+    {
+      "name": "e02-panel-close",
+      "note": "操作面板正面近景（面板 280×780 实测占正面 47.9% 对账帧——B9-F3 记档值视觉复核）",
+      "rendererInfo": {
+        "render": {
+          "calls": 19,
+          "triangles": 1246,
+          "points": 0,
+          "lines": 802,
+          "frame": 175
+        },
+        "memory": {
+          "geometries": 16,
+          "textures": 5
+        },
+        "programs": 14
+      },
+      "file": "e02-panel-close.png"
+    },
+    {
+      "name": "e03-scatter-field",
+      "note": "散布场（中距批量消费——组段压缩后批量 draw call 账）",
+      "rendererInfo": {
+        "render": {
+          "calls": 67,
+          "triangles": 165102,
+          "points": 0,
+          "lines": 802,
+          "frame": 196
+        },
+        "memory": {
+          "geometries": 16,
+          "textures": 5
+        },
+        "programs": 14
+      },
+      "file": "e03-scatter-field.png"
+    }
+  ],
+  "buildTimingHydrant": {
+    "timesMs": [
+      0.5,
+      0.2,
+      0.2,
+      0.2,
+      0.3,
+      0.2,
+      0.2,
+      0.3,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "min": 0.2,
+    "median": 0.2,
+    "mean": 0.242,
+    "materialSlots": 2
+  },
+  "buildTimingEv": {
+    "timesMs": [
+      2.4,
+      0.5,
+      0.5,
+      0.4,
+      0.5,
+      0.3,
+      0.3,
+      0.4,
+      0.3,
+      0.4,
+      0.3,
+      0.3
+    ],
+    "min": 0.3,
+    "median": 0.4,
+    "mean": 0.55,
+    "materialSlots": 7,
+    "geometryGroups": 8
+  },
+  "canvasTopology": {
+    "main": {
+      "w": 972,
+      "h": 752,
+      "cssW": 972,
+      "cssH": 752,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 972,
+        "h": 752,
+        "cssW": 972,
+        "cssH": 752
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88,
+        "cssW": 88,
+        "cssH": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140,
+        "cssW": 200,
+        "cssH": 140
+      }
+    ]
+  },
+  "envInfo": {
+    "render": {
+      "calls": 3,
+      "triangles": 14,
+      "points": 0,
+      "lines": 802,
+      "frame": 70
+    },
+    "memory": {
+      "geometries": 14,
+      "textures": 5
+    },
+    "programs": 5
+  },
+  "scatterStatsHydrant": {
+    "drawCalls": 19,
+    "triangles": 172606,
+    "totalChunks": 4,
+    "visibleChunks": 4,
+    "instances": 134,
+    "lod": {
+      "instances": {
+        "high": 134,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "buckets": {
+        "high": 4,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  },
+  "scatterStatsEv": {
+    "drawCalls": 67,
+    "triangles": 165102,
+    "totalChunks": 4,
+    "visibleChunks": 4,
+    "instances": 134,
+    "lod": {
+      "instances": {
+        "high": 134,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      },
+      "buckets": {
+        "high": 4,
+        "mid": 0,
+        "low": 0,
+        "canopy": 0,
+        "culled": 0
+      }
+    }
+  }
+}

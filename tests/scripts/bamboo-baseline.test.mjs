@@ -180,6 +180,13 @@ describe('scripts/bamboo-baseline.mjs：数值派生纯函数', () => {
     expect(() => deriveDualRow(synthMeasured({ dualCard: { positionsIdentical: false } }))).toThrow(/逐位恒等/);
     expect(() => deriveDualRow(synthMeasured({ entry: { triangleCount: 7000, presets: [{ id: 'default' }, { id: 'alt' }], presetSplitsGeometry: true } }))).toThrow(/presetSplitsGeometry/);
   });
+
+  it('deriveDualRow 单卡成员适配（T030.5 ventricosa 首例——presets 单行 ⇒ altPreset = null + 恒等面由「几何零 preset 参」结构性承担）', () => {
+    const singleCard = synthMeasured({ entry: { triangleCount: 7000, presets: [{ id: 'default' }], presetSplitsGeometry: undefined } });
+    expect(deriveDualRow(singleCard)).toEqual({ altPreset: null, geometryIdenticalAcrossPresets: true, presetSplitsGeometryUndeclared: true });
+    // 单卡仍不得声明 presetSplitsGeometry（缺省 = 色不进几何——D44 #3 同判）
+    expect(() => deriveDualRow(synthMeasured({ entry: { triangleCount: 7000, presets: [{ id: 'default' }], presetSplitsGeometry: true } }))).toThrow(/presetSplitsGeometry/);
+  });
 });
 
 describe('scripts/bamboo-baseline.mjs：familyEnvelope 机械包络（在盘真实数据）', () => {

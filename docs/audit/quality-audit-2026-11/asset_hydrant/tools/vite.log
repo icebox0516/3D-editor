@@ -1,0 +1,207 @@
+
+  [32m[1mVITE[22m v8.2.2[39m  [2mready in [0m[1m193[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5175[22m/[39m
+[2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m
+[2m14:25:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_bamboo_fortunei/tools/verify.html[22m
+[2m14:25:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_bamboo_fortunei/tools/verify.html[22m
+[2m14:26:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_bamboo_ventricosa/tools/audit.html[22m
+[2m14:32:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_bamboo_fortunei/tools/verify.html[22m
+[2m16:20:13[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/layout-options.html[22m
+[2m16:32:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/visual-style.html[22m
+[2m16:36:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/density-options.html[22m
+[2m16:42:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/waiting-menu.html[22m
+[2m17:05:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/integrated-editor.html[22m
+[2m17:09:10[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.superpowers/brainstorm/19810-1794817054/content/waiting-generation-flow.html[22m
+[2m18:21:19[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_shrub_pittosporum/tools/supp.html[22m
+[2m18:24:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_signpost/tools/audit.html[22m
+[2m18:36:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_trashbin/vlm-recheck2/tools/audit.html[22m
+[2m18:38:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_stepping_stone/tools/verify.html[22m
+[2m18:39:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_stepping_stone/tools/verify.html[22m
+[2m18:44:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_tree_3a/tools/verify.html[22m
+[2m18:49:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_tree_platanus/tools/bare-page.html[22m
+[2m19:21:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:21:52[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:17[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:33[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:22:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:23:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:23:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:23:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:23:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:26[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:36[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:47[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:47:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:48:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:48:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:49:25[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:52:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:52:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:52:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m19:53:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:05:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:05:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:05:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:05:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:06:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:06:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:06:35[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:08:08[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:08:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:11:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:11:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:13:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:31:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_tree_platanus/recheck/tools/bare-page-recheck.html[22m
+[2m00:49:53[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:12[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:22[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m00:50:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:00:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:00:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:04:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:04:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:11:56[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_bamboo_ventricosa/recheck/recheck.html[22m
+[2m02:25:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:25:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m02:26:14[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/runtime/procedural/assets/asset_stepping_stone.asset.ts[22m
+[2m02:30:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2mdocs/audit/quality-audit-2026-11/asset_tree_stump/tools/verify.html[22m
+[2m05:10:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2msrc/runtime/procedural/materials/facilityMaterials.ts[22m
+[2m05:11:59[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m05:41:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m05:41:21[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m05:53:55[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/App.tsx[22m
+[2m17:06:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/T024/024.3/tools/montage-src.html[22m
+[2m17:06:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t011/011.10/tools/compile-check.html[22m
+[2m17:06:42[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t011/011.13/tools/montage-src.html[22m
+[2m17:06:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t011/011.9/tools/compile-check.html[22m
+[2m17:06:43[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t012/012.5/tools/montage-src.html[22m
+[2m17:06:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t013/013.9/tools/montage-src-default.html[22m
+[2m17:06:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t013/013.9/tools/montage-src-second.html[22m
+[2m17:06:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t014/014.13/tools/montage-src-default.html[22m
+[2m17:06:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t014/014.13/tools/montage-src-second.html[22m
+[2m17:06:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t015/015.10/tools/montage-src-default.html[22m
+[2m17:06:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t015/015.10/tools/montage-src-foliage.html[22m
+[2m17:06:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t018/018.1/tools/montage-src.html[22m
+[2m17:06:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.3/tools/fade-smoke.html[22m
+[2m17:06:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.5/tools/shadow-smoke.html[22m
+[2m17:06:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.6/tools/canopy-baseline.html[22m
+[2m17:06:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.7/tools/chain-smoke.html[22m
+[2m17:06:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.8/tools/calib-ab.html[22m
+[2m17:06:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.8/tools/calib-chain.html[22m
+[2m17:06:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t021/021.8/tools/fade-chain.html[22m
+[2m17:07:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t030/030.1/_step3b-tools/verify.html[22m
+[2m17:07:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t030/030.2/_step3b/verify.html[22m
+[2m17:07:02[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t030/030.3/_step3b/verify.html[22m
+[2m17:07:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/acceptance/t030/030.4/_step3b/verify.html[22m
+[2m17:07:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/index.html[22m
+[2m17:07:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/docs/procedural-assets/probes/conifer/tools/montage-src.html[22m
+[2m17:07:05[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m17:17:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/index.html[22m
+[2m17:17:28[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m17:32:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m18:43:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m18:57:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m19:20:03[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m20:29:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m20:45:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m21:22:41[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m21:31:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:02:48[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:04:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:06:18[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:07:06[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:22:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:22:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m22:58:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m23:02:51[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m09:35:44[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m09:35:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m09:51:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m09:51:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:02:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:02:49[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:03:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:03:46[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:35:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:35:58[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:40:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:40:45[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m10:48:04[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m11:19:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m11:19:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m11:28:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m16:55:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m16:55:31[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m18:13:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m18:13:39[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m19:31:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m19:31:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m19:31:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m19:31:30[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m04:10:54[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/viewer-template/index.html[22m
+[2m04:10:59[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:17:01[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:17:01[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer/index.html[22m
+[2m04:17:50[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer/index.html[22m
+[2m04:17:50[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:18:00[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer2/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:18:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer2/index.html[22m
+[2m04:18:27[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:18:27[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/index.html[22m
+[2m04:18:32[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/dist/index.html[22m
+[2m04:19:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer2/index.html[22m
+[2m04:19:00[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer2/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:19:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/index.html[22m
+[2m04:19:00[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/dist/index.html[22m
+[2m04:19:02[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/.smoke-out/viewer3/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m04:34:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m04:34:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m04:46:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m04:46:24[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/park-editor/dist/index.html[22m
+[2m08:35:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/index.html[22m
+[2m08:35:23[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:35:23[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:35:23[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/viewer-template/index.html[22m
+[2m08:35:34[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/dist/index.html[22m
+[2m08:47:08[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:47:09[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:47:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/index.html[22m
+[2m08:47:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/viewer-template/index.html[22m
+[2m08:47:09[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-wo63by/dist/index.html[22m
+[2m08:57:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.diag-isolated/index.html[22m
+[2m08:57:40[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.diag-isolated/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:57:40[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.diag-isolated/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m08:57:40[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.diag-isolated/viewer-template/index.html[22m
+[2m09:01:15[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.diag-isolated/index.html[22m
+[2m09:01:16[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.diag-isolated/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:01:16[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.diag-isolated/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:01:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.diag-isolated/viewer-template/index.html[22m
+[2m09:01:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/index.html[22m
+[2m09:01:16[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:01:16[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:01:16[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/viewer-template/index.html[22m
+[2m09:01:29[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/dist/index.html[22m
+[2m09:15:38[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:15:38[22m [36m[1m[vite][22m[39m changed tsconfig file detected: D:/3D-editor/.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/viewer-template/tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+[2m09:15:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/viewer-template/index.html[22m
+[2m09:15:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/index.html[22m
+[2m09:15:38[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mpage reload [39m[2m.worktrees/park-editor-rebuild/.verify-isolation-editor-L8Kiex/dist/index.html[22m

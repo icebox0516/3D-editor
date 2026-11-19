@@ -1,0 +1,95 @@
+{
+  "date": "2026-11-16T16:37:32.554Z",
+  "canvasTopology": {
+    "main": {
+      "w": 1292,
+      "h": 932,
+      "cssW": 1292,
+      "cssH": 932,
+      "rect": {
+        "x": 308,
+        "y": 66
+      }
+    },
+    "all": [
+      {
+        "cls": "ed-viewport__canvas",
+        "w": 1292,
+        "h": 932
+      },
+      {
+        "cls": "ed-viewport__axes",
+        "w": 88,
+        "h": 88
+      },
+      {
+        "cls": "ed-viewport__minimap",
+        "w": 200,
+        "h": 140
+      }
+    ]
+  },
+  "mountStats": {
+    "mounted": true,
+    "barkTriangles": 26180,
+    "leafTriangles": 11152,
+    "leafCards": 5576
+  },
+  "frames": [
+    {
+      "name": "r-baseline-25m",
+      "note": "基线复拍（25/35/8——对照审计 01-baseline-25m）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 92
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "r-curtain-18m",
+      "note": "垂帘带中距复拍（18m——对照审计 03-curtain-18m）",
+      "rendererInfo": {
+        "render": {
+          "calls": 7,
+          "triangles": 74678,
+          "points": 0,
+          "lines": 802,
+          "frame": 104
+        },
+        "memory": {
+          "geometries": 15,
+          "textures": 5
+        },
+        "programs": 9
+      }
+    },
+    {
+      "name": "r-lod-levels-38m",
+      "note": "三档连续性复拍（38/35/16——对照审计 06-lod-levels-38m）",
+      "rendererInfo": {
+        "render": {
+          "calls": 15,
+          "triangles": 96930,
+          "points": 0,
+          "lines": 802,
+          "frame": 120
+        },
+        "memory": {
+          "geometries": 17,
+          "textures": 5
+        },
+        "programs": 17
+      }
+    }
+  ],
+  "consoleErrorCount": 0
+}

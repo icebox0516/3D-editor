@@ -1,0 +1,118 @@
+{
+  "steps": [
+    "baseline-default",
+    "backlit-az245",
+    "side-az110",
+    "near-d2",
+    "cards",
+    "levels",
+    "slots",
+    "slot0-near",
+    "turntable-live",
+    "empty"
+  ],
+  "stats": {
+    "mount": {
+      "mounted": true,
+      "culmTriangles": 4655,
+      "cardTriangles": 1988
+    },
+    "cards": {
+      "mounted": true,
+      "culmTriangles": 4655,
+      "cardTriangles": 1988,
+      "cards": [
+        {
+          "preset": "default",
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        }
+      ]
+    },
+    "levels": {
+      "mounted": true,
+      "culmTriangles": 7483,
+      "cardTriangles": 3108,
+      "levels": [
+        {
+          "level": "high",
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "level": "mid",
+          "culmTriangles": 1988,
+          "cardTriangles": 1008
+        },
+        {
+          "level": "low",
+          "culmTriangles": 840,
+          "cardTriangles": 112
+        }
+      ]
+    },
+    "slots": {
+      "mounted": true,
+      "culmTriangles": 37240,
+      "cardTriangles": 15904,
+      "slots": [
+        {
+          "slot": 0,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 1,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 2,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 3,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 4,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 5,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 6,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        },
+        {
+          "slot": 7,
+          "culmTriangles": 4655,
+          "cardTriangles": 1988
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "greenPct": 4.5,
+    "plantPx": 41727,
+    "meanRGB": [
+      65,
+      100,
+      55
+    ]
+  },
+  "canopyChannel": {
+    "triangles": 296,
+    "hashA": 1024471142,
+    "hashB": 1024471142,
+    "geometryIdentical": true
+  },
+  "frames": 137
+}
