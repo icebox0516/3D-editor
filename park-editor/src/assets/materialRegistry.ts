@@ -248,6 +248,9 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
       }
     }
   })();
+  // 资产 id 为开放字符串（承接后续 91 个资产）：未注册的植物 id 在此显式报错，
+  // 不落入对 undefined 的隐式 TypeError。
+  if (!bundle) throw new Error(`Unsupported plant asset id: ${descriptor.assetId}`);
 
   const materials: THREE.Material[] = bundle.materials;
   const depthMaterial: THREE.Material = bundle.depthMaterial;

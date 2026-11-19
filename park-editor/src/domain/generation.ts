@@ -12,7 +12,8 @@ export interface GeneratedArtifact {
   id: string;
   role: 'soil' | 'border' | 'paving' | 'curb' | 'plant';
   geometry: GeometryData;
-  assetId?: 'asset_tree_camphor' | 'asset_herb_miscanthus' | 'asset_herb_zephyranthes';
+  /** 与 AssetInstance.assetId 同型：开放字符串（资产 id 域真相源在 src/assets）。 */
+  assetId?: string;
   preset?: string;
   level?: 'high' | 'mid' | 'low';
   instances?: Float32Array;

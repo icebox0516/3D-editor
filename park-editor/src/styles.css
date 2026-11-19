@@ -142,7 +142,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .context-collapse { width: 100%; margin-bottom: 14px; color: #c6cec3; font-size: 12px; }
 .collapsed .context-collapse { min-height: 58px; padding: 6px 0; writing-mode: vertical-rl; }
 .property-content { display: grid; gap: 16px; }
-.property-content h2, .scene-drawer h2 {
+.property-content h2, .scene-drawer h2, .asset-drawer h2 {
   margin: 0;
   color: #eef2eb;
   font-size: 13px;
@@ -224,17 +224,26 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .app.pure3d .viewport-diagnostics { display: none; }
 .layer-visibility { width: 6px; height: 6px; border: 1px solid var(--moss); border-radius: 50%; }
 .layer-visibility[data-visible="true"] { background: var(--active); border-color: var(--active); }
+/* 资产库：底部停靠面板（规格 §5.1——展开高度固定约 280px，不可拖拽调尺寸；
+ * 覆盖层形态与左右停靠栏让位：左让工具栏 48px，右让属性栏 288px/折叠 44px）。 */
 .asset-drawer {
-  inset: 44px auto 28px 48px;
-  width: 200px;
-  padding: 16px 14px;
-  overflow: auto;
+  inset: auto 288px 28px 48px;
+  height: 280px;
+  padding: 12px 14px;
+  overflow-y: auto;
 }
-.asset-list { margin: 12px 0 0; padding: 0; list-style: none; }
-.asset-list li + li { margin-top: 8px; }
+.app.right-collapsed .asset-drawer { right: 44px; }
+.asset-groups { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.asset-group h3 {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.asset-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
 .asset-entry {
-  width: 100%;
-  padding: 7px 10px;
+  padding: 7px 12px;
   color: #dce3d8;
   background: #20261f;
   border: 1px solid var(--line);

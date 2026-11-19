@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import {
+  ASSET_CATALOG,
+  groupAssetCatalog,
+  morphSeedOf,
+  type AssetCatalogEntry,
+} from '../../src/assets/catalog';
+import { buildAssetGeometry, hasGeometryDefinition } from '../../src/assets/geometryRegistry';
+import { createArtifactMaterials } from '../../src/assets/materialRegistry';
+
+/**
+ * 资产目录共享基建测试：category 回填（旧区 meta）、§5.5 最小分组，以及
+ * 开放资产 id 形态下的 catalog 一致性（几何/材质注册表覆盖 + 未知 id 显式报错）。
+ * 后续 91 个资产迁移时，本文件的一致性断言随目录自动扩面，不随 id 逐个改类型。
+ */
+
+/** 旧区 meta（src/runtime/procedural/assets/asset_*.asset.ts）的 category 回填对照表。 */
+const LEGACY_CATEGORY: Record<string, string> = {
+  asset_tree_camphor: 'plant',
+  asset_herb_miscanthus: 'plant',
+  asset_herb_zephyranthes: 'plant',
+};
+
+describe('asset catalog category backfill', () => {
+  it('every migrated entry carries its legacy meta category', () => {
+    expect(ASSET_CATALOG.map((entry) => entry.id).sort()).toEqual(Object.keys(LEGACY_CATEGORY).sort());
+    for (const entry of ASSET_CATALOG) {
+      expect(entry.category, entry.id).toBe(LEGACY_CATEGORY[entry.id]);
+    }
+  });
+
+  it('entries declare non-empty id/label/presets and a valid level', () => {
+    const levels = ['high', 'mid', 'low'];
+    const ids = new Set<string>();
+    for (const entry of ASSET_CATALOG) {
+      expect(entry.id.length).toBeGreaterThan(0);
+      expect(ids.has(entry.id), `duplicate catalog id ${entry.id}`).toBe(false);
+      ids.add(entry.id);
+      expect(entry.label.length).toBeGreaterThan(0);
+      expect(entry.category.length).toBeGreaterThan(0);
+      expect(entry.presets.length).toBeGreaterThan(0);
+      expect(new Set(entry.presets).size).toBe(entry.presets.length);
+      expect(levels).toContain(entry.level);
+    }
+  });
+});
+
+describe('asset catalog grouping (spec §5.5 minimal grouping)', () => {
+  it('groups by category in first-appearance order and keeps catalog order inside groups', () => {
+    const synthetic: AssetCatalogEntry[] = [
+      { id: 'a', label: 'A', category: 'plant', presets: ['default'], level: 'mid' },
+      { id: 'b', label: 'B', category: 'vehicle', presets: ['default'], level: 'mid' },
+      { id: 'c', label: 'C', category: 'plant', presets: ['default'], level: 'mid' },
+      { id: 'd', label: 'D', category: 'facility', presets: ['default'], level: 'mid' },
+    ];
+    const groups = groupAssetCatalog(synthetic);
+    expect(groups.map((group) => group.category)).toEqual(['plant', 'vehicle', 'facility']);
+    expect(groups.map((group) => group.entries.map((entry) => entry.id))).toEqual([
+      ['a', 'c'], ['b'], ['d'],
+    ]);
+  });
+
+  it('real catalog groups partition every entry exactly once', () => {
+    const groups = groupAssetCatalog();
+    const flattened = groups.flatMap((group) => group.entries.map((entry) => entry.id));
+    expect(flattened).toEqual(ASSET_CATALOG.map((entry) => entry.id));
+    for (const group of groups) {
+      expect(group.entries.every((entry) => entry.category === group.category)).toBe(true);
+    }
+  });
+});
+
+describe('catalog consistency under open asset ids', () => {
+  it('every catalog id is covered by the geometry definition registry', () => {
+    for (const entry of ASSET_CATALOG) {
+      expect(hasGeometryDefinition(entry.id), entry.id).toBe(true);
+    }
+    expect(hasGeometryDefinition('asset_not_registered')).toBe(false);
+  });
+
+  it('every catalog entry builds geometry and materials for all declared presets', () => {
+    for (const entry of ASSET_CATALOG) {
+      for (const preset of entry.presets) {
+        const artifact = buildAssetGeometry({
+          assetId: entry.id, preset, level: entry.level, seed: morphSeedOf(entry.id, 0),
+        });
+        expect(artifact.role).toBe('plant');
+        const materials = createArtifactMaterials({
+          id: artifact.id, role: 'plant', assetId: entry.id, preset, level: entry.level,
+        });
+        expect(materials.materials.length).toBeGreaterThan(0);
+        materials.dispose();
+      }
+    }
+  });
+
+  it('rejects unregistered ids with explicit errors instead of implicit failures', () => {
+    expect(() => buildAssetGeometry({
+      assetId: 'asset_not_registered', preset: 'default', level: 'mid', seed: 1,
+    })).toThrowError(/Unsupported asset id: asset_not_registered/);
+    expect(() => createArtifactMaterials({
+      id: 'plant:asset_not_registered:default:mid:1',
+      role: 'plant', assetId: 'asset_not_registered', preset: 'default', level: 'mid',
+    })).toThrowError(/Unsupported plant asset id: asset_not_registered/);
+  });
+});

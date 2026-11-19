@@ -11,7 +11,7 @@ import { ZEPHYRANTHES_SHAPE_PROFILES } from './legacy/tree/zephyranthes/zephyran
 import type { BroadleafShapeProfile } from './legacy/tree/broadleaf/broadleafShapeProfile';
 import type { HerbShapeProfile } from './legacy/tree/herb/herbShapeProfile';
 import { bufferGeometryToData } from './geometryData';
-import type { AssetGeometryRequest, HerbPresetId, ProceduralLevel } from './types';
+import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
 /**
  * 物种窄化的几何定义：每个资产自带自己的 profile 数组与工厂闭包，注册表边界
@@ -49,7 +49,7 @@ function defineGeometry<Profile extends object>(
   };
 }
 
-function parseHerbPreset(preset: string): HerbPresetId {
+function parseHerbPreset(preset: string): 'default' | 'foliage' {
   if (preset === 'default' || preset === 'foliage') return preset;
   throw new Error(`Unsupported herb preset: ${preset}`);
 }
@@ -87,6 +87,11 @@ function buildWithDefinition(
   };
 }
 
+/**
+ * 几何定义注册表。资产 id 为开放字符串（承接后续 91 个资产），封闭联合时代的
+ * 编译期穷尽检查由两侧守卫接替：本表与 ASSET_CATALOG 的覆盖一致性归
+ * tests/unit/assetCatalog.test.ts；运行期未知 id 由 buildAssetGeometry 显式报错。
+ */
 const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefinition> = {
   asset_tree_camphor: defineGeometry<BroadleafShapeProfile>({
     profiles: CAMPHOR_SHAPE_PROFILES,
@@ -110,6 +115,13 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
   }),
 };
 
+/** catalog 一致性校验入口（开放 id 形态）：几何定义注册表是否覆盖该资产 id。 */
+export function hasGeometryDefinition(assetId: string): boolean {
+  return Object.hasOwn(geometryDefinitions, assetId);
+}
+
 export function buildAssetGeometry(request: AssetGeometryRequest): GeneratedArtifact {
-  return buildWithDefinition(request, geometryDefinitions[request.assetId]);
+  const definition = geometryDefinitions[request.assetId];
+  if (!definition) throw new Error(`Unsupported asset id: ${request.assetId}`);
+  return buildWithDefinition(request, definition);
 }
