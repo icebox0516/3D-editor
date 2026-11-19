@@ -67,6 +67,15 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_shrub_rosa: 'plant',
   asset_shrub_syringa: 'plant',
   asset_shrub_viburnum: 'plant',
+  // 草本地被批 7 资产（asset_herb_*，第四批迁移）：旧区 meta.category 逐条回填，
+  // 均为 plant。
+  asset_herb_iris: 'plant',
+  asset_herb_hemerocallis: 'plant',
+  asset_herb_ophiopogon: 'plant',
+  asset_herb_hosta: 'plant',
+  asset_herb_hylotelephium: 'plant',
+  asset_herb_coreopsis: 'plant',
+  asset_herb_cosmos: 'plant',
 };
 
 describe('asset catalog category backfill', () => {

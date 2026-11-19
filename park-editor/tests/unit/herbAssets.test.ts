@@ -10,10 +10,47 @@ import { mulberry32 } from '../../src/assets/legacy/core/random';
 import { MISCANTHUS_SHAPE_PROFILES } from '../../src/assets/legacy/tree/miscanthus/miscanthusShapeProfile';
 import { buildMiscanthusGeometry } from '../../src/assets/legacy/tree/miscanthus/miscanthusGeometry';
 
-const herbIds = ['asset_herb_miscanthus', 'asset_herb_zephyranthes'] as const;
+// 草本地被参数化面：阶段 1 两资产 + 草本地被批 7 资产（第四批迁移，按旧区族内
+// 立项序）。九物种卡位域均为 default+foliage 双卡（旧区 meta presets 逐条一致）。
+const herbIds = [
+  'asset_herb_miscanthus',
+  'asset_herb_zephyranthes',
+  'asset_herb_iris',
+  'asset_herb_hemerocallis',
+  'asset_herb_ophiopogon',
+  'asset_herb_hosta',
+  'asset_herb_hylotelephium',
+  'asset_herb_coreopsis',
+  'asset_herb_cosmos',
+] as const;
+// 旧区 meta（src/runtime/procedural/assets/asset_herb_*.asset.ts）的 name 回填
+// 对照表——catalog 条目 label 与旧区逐条一致（零改写）。
+const herbLabels = {
+  asset_herb_miscanthus: '芒草',
+  asset_herb_zephyranthes: '葱莲',
+  asset_herb_iris: '鸢尾',
+  asset_herb_hemerocallis: '萱草',
+  asset_herb_ophiopogon: '麦冬',
+  asset_herb_hosta: '玉簪',
+  asset_herb_hylotelephium: '八宝',
+  asset_herb_coreopsis: '金鸡菊',
+  asset_herb_cosmos: '波斯菊',
+} as const;
+// 尺寸带 = 旧区 meta proceduralProfile（heightRange/widthRange，High 档双卡
+// 合读 8 槽实测带、外沿取整）逐条回填；mid 档 default 卡实测落于带内（见下方
+// 确定性用例）。唯一例外 ophiopogon：旧区 meta 下界 0.20/0.11 = High 档实测
+// 0.2027/0.1187 的外沿取整，mid 档 fan 掩码微缩外沿 ~1mm（本仓实测 0.1990/
+// 0.1087）——下界按 mid 档实测回收 0.19/0.10，上界沿 meta（0.32/0.34）。
 const sizeRanges = {
   asset_herb_miscanthus: { height: [0.44, 1.94] as const, width: [0.85, 1.58] as const },
   asset_herb_zephyranthes: { height: [0.16, 0.37] as const, width: [0.12, 0.29] as const },
+  asset_herb_iris: { height: [0.32, 0.47] as const, width: [0.26, 0.53] as const },
+  asset_herb_hemerocallis: { height: [0.44, 1.37] as const, width: [0.46, 0.87] as const },
+  asset_herb_ophiopogon: { height: [0.19, 0.32] as const, width: [0.1, 0.34] as const },
+  asset_herb_hosta: { height: [0.3, 0.78] as const, width: [0.4, 0.88] as const },
+  asset_herb_hylotelephium: { height: [0.31, 0.69] as const, width: [0.19, 0.49] as const },
+  asset_herb_coreopsis: { height: [0.16, 0.64] as const, width: [0.21, 0.6] as const },
+  asset_herb_cosmos: { height: [0.66, 1.0] as const, width: [0.36, 0.72] as const },
 };
 
 function horizontalWidth(artifact: GeneratedArtifact): number {
@@ -22,9 +59,9 @@ function horizontalWidth(artifact: GeneratedArtifact): number {
 }
 
 describe('herb geometry migration', () => {
-  it('catalog exposes the three Stage 1 assets with herb dual presets', () => {
+  it('catalog exposes every migrated herb asset with legacy meta labels and dual presets', () => {
     // 目录随后续迁移批次扩面（竹族六资产见 bambooAssets.test.ts），此处只钉
-    // 阶段 1 三资产在场与草本双卡域，不锁目录全长。
+    // 九个草本资产在场与草本双卡域，不锁目录全长。
     expect(ASSET_CATALOG.map((entry) => entry.id)).toEqual(expect.arrayContaining([
       'asset_tree_camphor', 'asset_herb_miscanthus', 'asset_herb_zephyranthes',
     ]));
@@ -32,6 +69,9 @@ describe('herb geometry migration', () => {
       const entry = ASSET_CATALOG.find((item) => item.id === id)!;
       expect(entry.presets).toEqual(['default', 'foliage']);
       expect(entry.level).toBe('mid');
+      // label/category 逐条回填自旧区 meta（name/category 字段零改写）。
+      expect(entry.label).toBe(herbLabels[id]);
+      expect(entry.category).toBe('plant');
     }
   });
 

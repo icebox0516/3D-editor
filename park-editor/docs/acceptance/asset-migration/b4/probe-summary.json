@@ -1,0 +1,215 @@
+{
+  "probe": "b4 herb-batch render spot-check",
+  "asset": {
+    "id": "asset_herb_hemerocallis",
+    "label": "萱草",
+    "legacyMetaTriangleCount": 1470,
+    "batchRole": "b4 草本地被批 7 资产中 triangleCount 最大（次大 hylotelephium 616；批内余：iris 502 / hosta 462 / coreopsis 440 / ophiopogon 400 / cosmos 336）"
+  },
+  "generationLog": [
+    {
+      "owner": "a2ec8096-109f-46ac-a400-d9377993e216",
+      "status": "ready",
+      "elapsedMs": 10.100000001490116,
+      "feedbackMs": 62.5
+    }
+  ],
+  "placedAsset": {
+    "id": "a2ec8096-109f-46ac-a400-d9377993e216",
+    "assetId": "asset_herb_hemerocallis",
+    "name": "萱草",
+    "seed": 2797913479,
+    "preset": "default",
+    "position": [
+      -1.4210854715202004e-14,
+      0,
+      -7.105427357601002e-15
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "selectionClickOffsetPx": -20,
+  "ownerChildren": [
+    {
+      "uuid": "f6ebeba6-bbc0-4c4a-bb78-5ea09faa62b7",
+      "type": "Mesh",
+      "geometryUuid": "80f2b772-4e58-4536-bdef-7700af3aa471",
+      "instanceMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.4210854715202004e-14,
+        0,
+        -7.105427357601002e-15,
+        1
+      ],
+      "supportSurface": false
+    }
+  ],
+  "cameraNear": {
+    "position": [
+      1.4999999999999991,
+      0.85,
+      1.5999999999999988
+    ],
+    "target": [
+      0,
+      0.55,
+      0
+    ]
+  },
+  "cameraFull": {
+    "position": [
+      1.578785728059642,
+      1.9514502267660114,
+      1.5313950286730527
+    ],
+    "target": [
+      0.007469147443757151,
+      0.5765482187271118,
+      -0.03992155194283242
+    ]
+  },
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "shots": {
+    "full": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b4/hemerocallis-full.png",
+    "near": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b4/hemerocallis-near.png",
+    "fullRefEmpty": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b4/hemerocallis-full-ref-empty.png",
+    "fullRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b4/hemerocallis-full-ref-removed.png",
+    "nearRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b4/hemerocallis-near-ref-removed.png"
+  },
+  "pixels": {
+    "width": 1440,
+    "height": 900,
+    "fullDiff": {
+      "count": 25982,
+      "bbox": {
+        "minX": 358,
+        "minY": 323,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "nearDiff": {
+      "count": 24094,
+      "bbox": {
+        "minX": 509,
+        "minY": 323,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "uniqueQuantizedColors": 3484,
+    "centerOffsetRatio": {
+      "x": 0.12048611111111111,
+      "y": 0.175
+    }
+  },
+  "assertions": [
+    {
+      "name": "canvas-nonempty: full vs same-pose removed diff pixels > 5000",
+      "pass": true,
+      "detail": "diffPixels=25982"
+    },
+    {
+      "name": "canvas-nonempty: near vs same-pose removed diff pixels > 20000",
+      "pass": true,
+      "detail": "diffPixels=24094"
+    },
+    {
+      "name": "not-solid-color: quantized unique colors > 200",
+      "pass": true,
+      "detail": "uniqueColors=3484"
+    },
+    {
+      "name": "content-centered: herb bbox center within 30% of canvas center",
+      "pass": true,
+      "detail": "offsetRatio={\"x\":0.12048611111111111,\"y\":0.175} bbox={\"minX\":358,\"minY\":323,\"maxX\":1429,\"maxY\":892}"
+    },
+    {
+      "name": "content-discernible: herb covers > 2% of viewport in full frame",
+      "pass": true,
+      "detail": "coverage=2.00%"
+    }
+  ],
+  "webglMessages": [
+    "[.WebGL-0x95c003f4a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x95c003f4a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x95c003f4a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x95c003f4a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "passed": true,
+  "canvasOnlyPixels": {
+    "note": "事后复算（探针断言口径为整页截图差分，含右侧属性面板/底部状态栏随选中态变化的 UI 差分——bbox 触 x1429/y892 越画布右/下缘即此来源）。本节把同样的差分/量化限制在 canvasRect 内（x 48-1152, y 44-872），为画布内容净口径。",
+    "fullDiff": {
+      "count": 10001,
+      "bbox": {
+        "minX": 358,
+        "minY": 323,
+        "maxX": 750,
+        "maxY": 591
+      }
+    },
+    "nearDiff": {
+      "count": 8113,
+      "bbox": {
+        "minX": 509,
+        "minY": 323,
+        "maxX": 741,
+        "maxY": 591
+      }
+    },
+    "uniqueQuantizedColors": 1573,
+    "centerOffsetRatioVsCanvasRect": {
+      "x": 0.0417,
+      "y": 0.0012
+    },
+    "plantBboxFootprintPctOfCanvas": 11.5,
+    "fullFrameCoveragePctOfCanvas": 1.09,
+    "inMaskColorClasses": {
+      "full": {
+        "warmFlowerPx": 435,
+        "warmBbox": {
+          "minX": 481,
+          "minY": 323,
+          "maxX": 685,
+          "maxY": 380
+        },
+        "sampleRgb": [
+          163,
+          78,
+          30
+        ],
+        "greenPx": 5157
+      },
+      "near": {
+        "warmFlowerPx": 0,
+        "note": "近景机位逆光侧下角度花面呈暗红褐（判读帧佐证）",
+        "greenPx": 4598
+      }
+    }
+  },
+  "notes": [
+    "整页口径断言全过（coverage 2.0014% 贴阈 = UI 差分抬升）；画布净口径 coverage 1.09%（草本细叶细葶天然低填充），判读依据 = bbox 足迹 11.5% 画布 + 全幅帧橙色花面 435px（RGB≈163,78,30）+ MCP 判读成相（带状基生叶丛 + 高出花葶 + 橙花，萱草读向成立）。",
+    "画布上部深色带为场景地平线以上正常背景（b3 先例逐位同型：上带 dark≈76.5%，下带 ≈0-4%）。",
+    "近景帧 0 暖色像素 = 该机位花面背光暗红褐读向，非缺面/破面（判读帧无黑洞无破几何）。",
+    "MCP analyze_image 对本探针自产 crop PNG 两例 400 解析失败（通道故障记档，与 030.4 O-10 同型）；判读经首例 crop（_near-crop.png 全页口径）成功通道承证 + 像素分类仲裁闭合。"
+  ]
+}

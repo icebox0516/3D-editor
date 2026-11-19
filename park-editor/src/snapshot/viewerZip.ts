@@ -155,6 +155,29 @@ import syringaGeometrySource from '../assets/legacy/tree/syringa/syringaGeometry
 import viburnumMaterialsSource from '../assets/legacy/tree/viburnum/viburnumMaterials.ts?raw';
 import viburnumShapeProfileSource from '../assets/legacy/tree/viburnum/viburnumShapeProfile.ts?raw';
 import viburnumGeometrySource from '../assets/legacy/tree/viburnum/viburnumGeometry.ts?raw';
+// 草本地被批 7 资产（第四批迁移）：Materials/ShapeProfile + Geometry——七物种
+// 材质均 import 几何侧冻结 v 域/卡宽常量，Geometry 全部在闭包内（同灌木批）。
+import irisMaterialsSource from '../assets/legacy/tree/iris/irisMaterials.ts?raw';
+import irisShapeProfileSource from '../assets/legacy/tree/iris/irisShapeProfile.ts?raw';
+import irisGeometrySource from '../assets/legacy/tree/iris/irisGeometry.ts?raw';
+import hemerocallisMaterialsSource from '../assets/legacy/tree/hemerocallis/hemerocallisMaterials.ts?raw';
+import hemerocallisShapeProfileSource from '../assets/legacy/tree/hemerocallis/hemerocallisShapeProfile.ts?raw';
+import hemerocallisGeometrySource from '../assets/legacy/tree/hemerocallis/hemerocallisGeometry.ts?raw';
+import ophiopogonMaterialsSource from '../assets/legacy/tree/ophiopogon/ophiopogonMaterials.ts?raw';
+import ophiopogonShapeProfileSource from '../assets/legacy/tree/ophiopogon/ophiopogonShapeProfile.ts?raw';
+import ophiopogonGeometrySource from '../assets/legacy/tree/ophiopogon/ophiopogonGeometry.ts?raw';
+import hostaMaterialsSource from '../assets/legacy/tree/hosta/hostaMaterials.ts?raw';
+import hostaShapeProfileSource from '../assets/legacy/tree/hosta/hostaShapeProfile.ts?raw';
+import hostaGeometrySource from '../assets/legacy/tree/hosta/hostaGeometry.ts?raw';
+import hylotelephiumMaterialsSource from '../assets/legacy/tree/hylotelephium/hylotelephiumMaterials.ts?raw';
+import hylotelephiumShapeProfileSource from '../assets/legacy/tree/hylotelephium/hylotelephiumShapeProfile.ts?raw';
+import hylotelephiumGeometrySource from '../assets/legacy/tree/hylotelephium/hylotelephiumGeometry.ts?raw';
+import coreopsisMaterialsSource from '../assets/legacy/tree/coreopsis/coreopsisMaterials.ts?raw';
+import coreopsisShapeProfileSource from '../assets/legacy/tree/coreopsis/coreopsisShapeProfile.ts?raw';
+import coreopsisGeometrySource from '../assets/legacy/tree/coreopsis/coreopsisGeometry.ts?raw';
+import cosmosMaterialsSource from '../assets/legacy/tree/cosmos/cosmosMaterials.ts?raw';
+import cosmosShapeProfileSource from '../assets/legacy/tree/cosmos/cosmosShapeProfile.ts?raw';
+import cosmosGeometrySource from '../assets/legacy/tree/cosmos/cosmosGeometry.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -282,6 +305,30 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/viburnum/viburnumMaterials.ts': viburnumMaterialsSource,
   'src/assets/legacy/tree/viburnum/viburnumShapeProfile.ts': viburnumShapeProfileSource,
   'src/assets/legacy/tree/viburnum/viburnumGeometry.ts': viburnumGeometrySource,
+  // 草本地被批 7 资产（第四批迁移）：Materials/ShapeProfile——七物种材质均
+  // import 几何侧冻结 v 域/卡宽常量（旧区「几何单源、材质消费禁双写」纪律），
+  // 故 Geometry 全部在闭包内须打包（灌木批同款例外通道）。
+  'src/assets/legacy/tree/iris/irisMaterials.ts': irisMaterialsSource,
+  'src/assets/legacy/tree/iris/irisShapeProfile.ts': irisShapeProfileSource,
+  'src/assets/legacy/tree/iris/irisGeometry.ts': irisGeometrySource,
+  'src/assets/legacy/tree/hemerocallis/hemerocallisMaterials.ts': hemerocallisMaterialsSource,
+  'src/assets/legacy/tree/hemerocallis/hemerocallisShapeProfile.ts': hemerocallisShapeProfileSource,
+  'src/assets/legacy/tree/hemerocallis/hemerocallisGeometry.ts': hemerocallisGeometrySource,
+  'src/assets/legacy/tree/ophiopogon/ophiopogonMaterials.ts': ophiopogonMaterialsSource,
+  'src/assets/legacy/tree/ophiopogon/ophiopogonShapeProfile.ts': ophiopogonShapeProfileSource,
+  'src/assets/legacy/tree/ophiopogon/ophiopogonGeometry.ts': ophiopogonGeometrySource,
+  'src/assets/legacy/tree/hosta/hostaMaterials.ts': hostaMaterialsSource,
+  'src/assets/legacy/tree/hosta/hostaShapeProfile.ts': hostaShapeProfileSource,
+  'src/assets/legacy/tree/hosta/hostaGeometry.ts': hostaGeometrySource,
+  'src/assets/legacy/tree/hylotelephium/hylotelephiumMaterials.ts': hylotelephiumMaterialsSource,
+  'src/assets/legacy/tree/hylotelephium/hylotelephiumShapeProfile.ts': hylotelephiumShapeProfileSource,
+  'src/assets/legacy/tree/hylotelephium/hylotelephiumGeometry.ts': hylotelephiumGeometrySource,
+  'src/assets/legacy/tree/coreopsis/coreopsisMaterials.ts': coreopsisMaterialsSource,
+  'src/assets/legacy/tree/coreopsis/coreopsisShapeProfile.ts': coreopsisShapeProfileSource,
+  'src/assets/legacy/tree/coreopsis/coreopsisGeometry.ts': coreopsisGeometrySource,
+  'src/assets/legacy/tree/cosmos/cosmosMaterials.ts': cosmosMaterialsSource,
+  'src/assets/legacy/tree/cosmos/cosmosShapeProfile.ts': cosmosShapeProfileSource,
+  'src/assets/legacy/tree/cosmos/cosmosGeometry.ts': cosmosGeometrySource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

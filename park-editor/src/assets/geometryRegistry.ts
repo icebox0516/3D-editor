@@ -129,6 +129,25 @@ import type { SyringaCardPresetId } from './legacy/tree/syringa/syringaShapeProf
 import { buildViburnumGeometry } from './legacy/tree/viburnum/viburnumGeometry';
 import { VIBURNUM_SHAPE_PROFILES } from './legacy/tree/viburnum/viburnumShapeProfile';
 import type { ViburnumCardPresetId } from './legacy/tree/viburnum/viburnumShapeProfile';
+// ── 草本地被 7 资产（薄适配第四批）：几何工厂四参全消费——preset 校验后透传
+// （双卡葶系统开关是几何结构差异，旧区 presetSplitsGeometry: true 卡内容分源）；
+// level 三构建档全透传（catalog 声明面 mid，工厂能力 = 旧区 levels 全量）。
+// 物种卡位域全部 'default' | 'foliage'（旧区 meta presets 逐条一致）——与阶段 1
+// parseHerbPreset 同域复用，返回联合与各物种 CardPresetId 逐位同构。
+import { buildCoreopsisGeometry } from './legacy/tree/coreopsis/coreopsisGeometry';
+import { COREOPSIS_SHAPE_PROFILES } from './legacy/tree/coreopsis/coreopsisShapeProfile';
+import { buildCosmosGeometry } from './legacy/tree/cosmos/cosmosGeometry';
+import { COSMOS_SHAPE_PROFILES } from './legacy/tree/cosmos/cosmosShapeProfile';
+import { buildHemerocallisGeometry } from './legacy/tree/hemerocallis/hemerocallisGeometry';
+import { HEMEROCALLIS_SHAPE_PROFILES } from './legacy/tree/hemerocallis/hemerocallisShapeProfile';
+import { buildHostaGeometry } from './legacy/tree/hosta/hostaGeometry';
+import { HOSTA_SHAPE_PROFILES } from './legacy/tree/hosta/hostaShapeProfile';
+import { buildHylotelephiumGeometry } from './legacy/tree/hylotelephium/hylotelephiumGeometry';
+import { HYLOTELEPHIUM_SHAPE_PROFILES } from './legacy/tree/hylotelephium/hylotelephiumShapeProfile';
+import { buildIrisGeometry } from './legacy/tree/iris/irisGeometry';
+import { IRIS_SHAPE_PROFILES } from './legacy/tree/iris/irisShapeProfile';
+import { buildOphiopogonGeometry } from './legacy/tree/ophiopogon/ophiopogonGeometry';
+import { OPHIOPOGON_SHAPE_PROFILES } from './legacy/tree/ophiopogon/ophiopogonShapeProfile';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -594,6 +613,55 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     profiles: VIBURNUM_SHAPE_PROFILES,
     build: (rng, profile, level, preset) => ({
       geometry: buildViburnumGeometry(rng, profile, level, parseViburnumPreset(preset)).geometry,
+    }),
+  }),
+  // ── 草本地被 7 资产（薄适配第四批，按旧区族内立项序 iris→…→cosmos——
+  // 花境 catalog 侧同类先例 miscanthus〔第七成员〕/zephyranthes〔第五成员〕
+  // 已列阶段 1）：几何工厂四参全消费
+  // ——preset 经 parseHerbPreset 校验后透传（default/foliage 双卡 = 葶系统全链
+  // 开/关的结构差异，旧区 presetSplitsGeometry: true）；level 三构建档全透传
+  // （catalog 声明面 mid，工厂能力 = 旧区 levels 全量——miscanthus/zephyranthes
+  // 阶段 1 先例同构）。
+  asset_herb_iris: defineGeometry<HerbShapeProfile>({
+    profiles: IRIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildIrisGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_hemerocallis: defineGeometry<HerbShapeProfile>({
+    profiles: HEMEROCALLIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildHemerocallisGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_ophiopogon: defineGeometry<HerbShapeProfile>({
+    profiles: OPHIOPOGON_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildOphiopogonGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_hosta: defineGeometry<HerbShapeProfile>({
+    profiles: HOSTA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildHostaGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_hylotelephium: defineGeometry<HerbShapeProfile>({
+    profiles: HYLOTELEPHIUM_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildHylotelephiumGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_coreopsis: defineGeometry<HerbShapeProfile>({
+    profiles: COREOPSIS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildCoreopsisGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
+    }),
+  }),
+  asset_herb_cosmos: defineGeometry<HerbShapeProfile>({
+    profiles: COSMOS_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => ({
+      geometry: buildCosmosGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
     }),
   }),
 };

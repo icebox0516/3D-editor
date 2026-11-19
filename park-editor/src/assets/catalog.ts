@@ -81,6 +81,19 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_shrub_rosa', label: '月季', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_shrub_syringa', label: '紫丁香', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_shrub_viburnum', label: '珊瑚树', category: 'plant', presets: ['default', 'blossom'], level: 'high' },
+  // 草本地被 7 资产（薄适配第四批，按旧区族内立项序 iris→…→cosmos）：label/
+  // category/presets 逐条回填自旧区 meta（src/runtime/procedural/assets/
+  // asset_herb_*.asset.ts），presets 零裁剪（七物种均 default+foliage 双卡，
+  // 旧区 presetSplitsGeometry: true——miscanthus/zephyranthes 阶段 1 同款）；
+  // 本批 catalog 声明面统一 level 'mid'（与阶段 1 两草本先例一致）。列树桩前
+  // 保持 plant 块连续（§5.5 分组按类别首次出现聚组）。
+  { id: 'asset_herb_iris', label: '鸢尾', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_hemerocallis', label: '萱草', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_ophiopogon', label: '麦冬', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_hosta', label: '玉簪', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_hylotelephium', label: '八宝', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_coreopsis', label: '金鸡菊', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  { id: 'asset_herb_cosmos', label: '波斯菊', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   // 树桩（nature 类别唯一成员，列乔木批末尾保持 plant 块连续——§5.5 分组与
   // partition 断言按类别首次出现聚组）。
   { id: 'asset_tree_stump', label: '树桩', category: 'nature', presets: ['default', 'decayed'], level: 'high' },

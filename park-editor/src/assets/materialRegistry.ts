@@ -60,6 +60,16 @@ import { buildRhododendronMaterials } from './legacy/tree/rhododendron/rhododend
 import { buildRosaMaterials } from './legacy/tree/rosa/rosaMaterials';
 import { buildSyringaMaterials } from './legacy/tree/syringa/syringaMaterials';
 import { buildViburnumMaterials } from './legacy/tree/viburnum/viburnumMaterials';
+// ── 草本地被 7 资产（薄适配第四批）：三件套 { scape; canopy; canopyDepth }
+// （miscanthus/zephyranthes 同构）；preset 经 herbPreset 校验归一后透传，
+// level 三档透传——旧区 buildXMaterials(level, preset) 冻结签名零偏离。
+import { buildIrisMaterials } from './legacy/tree/iris/irisMaterials';
+import { buildHemerocallisMaterials } from './legacy/tree/hemerocallis/hemerocallisMaterials';
+import { buildOphiopogonMaterials } from './legacy/tree/ophiopogon/ophiopogonMaterials';
+import { buildHostaMaterials } from './legacy/tree/hosta/hostaMaterials';
+import { buildHylotelephiumMaterials } from './legacy/tree/hylotelephium/hylotelephiumMaterials';
+import { buildCoreopsisMaterials } from './legacy/tree/coreopsis/coreopsisMaterials';
+import { buildCosmosMaterials } from './legacy/tree/cosmos/cosmosMaterials';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -631,6 +641,39 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
           shrubPreset(descriptor.preset, 'viburnum', ['default', 'blossom']),
         );
         return { materials: [shrub.bark, shrub.canopy] as THREE.Material[], depthMaterial: shrub.canopyDepth };
+      }
+      // ── 草本地被 7 资产（薄适配第四批，族内立项序）：三件套 { scape; canopy;
+      // canopyDepth }（miscanthus/zephyranthes 阶段 1 先例同构）；preset 经
+      // herbPreset 校验归一（双卡域 'default' | 'foliage' 与旧区 meta 逐条一致）
+      // 后透传冠卡色域路由；scape/canopyDepth 不随卡（旧区「冠变管不变」）；
+      // level 三档透传。
+      case 'asset_herb_iris': {
+        const herb = buildIrisMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_hemerocallis': {
+        const herb = buildHemerocallisMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_ophiopogon': {
+        const herb = buildOphiopogonMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_hosta': {
+        const herb = buildHostaMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_hylotelephium': {
+        const herb = buildHylotelephiumMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_coreopsis': {
+        const herb = buildCoreopsisMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
+      }
+      case 'asset_herb_cosmos': {
+        const herb = buildCosmosMaterials(level, herbPreset(descriptor.preset));
+        return { materials: [herb.scape, herb.canopy] as THREE.Material[], depthMaterial: herb.canopyDepth };
       }
     }
   })();
