@@ -1,0 +1,65 @@
+{
+  "generationLog": [
+    {
+      "owner": "asset:4dce5884-6060-48b4-8842-abbbabd76702",
+      "status": "ready",
+      "elapsedMs": 18.900000002235174,
+      "feedbackMs": 65.90000000223517
+    }
+  ],
+  "placedAsset": {
+    "id": "4dce5884-6060-48b4-8842-abbbabd76702",
+    "assetId": "asset_bamboo_propinqua",
+    "name": "早园竹",
+    "seed": 42387149,
+    "preset": "default",
+    "position": [
+      -1.4210854715202004e-14,
+      0,
+      -7.105427357601002e-15
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "ownerChildren": [
+    {
+      "type": "Mesh",
+      "supportSurface": false
+    }
+  ],
+  "selectionClickOffsetPx": -40,
+  "cameraNear": {
+    "position": [
+      7.6257836016861855,
+      10.576523353034498,
+      7.573378184720709
+    ],
+    "target": [
+      0.06734919548033248,
+      3.9628932476043706,
+      0.014943778514854957
+    ]
+  },
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "shots": {
+    "full": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b1\\propinqua-full.png",
+    "near": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b1\\propinqua-near.png",
+    "fullRef": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b1\\propinqua-full-ref-empty.png",
+    "nearRef": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\park-editor\\docs\\acceptance\\asset-migration\\b1\\propinqua-near-ref-removed.png"
+  },
+  "webglMessages": [
+    "warning: [.WebGL-0x75840060d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x75840060d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x75840060d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x75840060d600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "passed": true
+}

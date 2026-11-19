@@ -23,9 +23,11 @@ function horizontalWidth(artifact: GeneratedArtifact): number {
 
 describe('herb geometry migration', () => {
   it('catalog exposes the three Stage 1 assets with herb dual presets', () => {
-    expect(ASSET_CATALOG.map((entry) => entry.id)).toEqual([
+    // 目录随后续迁移批次扩面（竹族六资产见 bambooAssets.test.ts），此处只钉
+    // 阶段 1 三资产在场与草本双卡域，不锁目录全长。
+    expect(ASSET_CATALOG.map((entry) => entry.id)).toEqual(expect.arrayContaining([
       'asset_tree_camphor', 'asset_herb_miscanthus', 'asset_herb_zephyranthes',
-    ]);
+    ]));
     for (const id of herbIds) {
       const entry = ASSET_CATALOG.find((item) => item.id === id)!;
       expect(entry.presets).toEqual(['default', 'foliage']);

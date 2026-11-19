@@ -41,6 +41,19 @@ import zephyranthesMaterialsSource from '../assets/legacy/tree/zephyranthes/zeph
 import zephyranthesShapeProfileSource from '../assets/legacy/tree/zephyranthes/zephyranthesShapeProfile.ts?raw';
 import zephyranthesMaterialDomainsSource from '../assets/legacy/tree/zephyranthes/materialDomains.ts?raw';
 import camphorMaterialsSource from '../assets/legacy/tree/camphor/camphorMaterials.ts?raw';
+import bambooShapeProfileSource from '../assets/legacy/tree/bamboo/bambooShapeProfile.ts?raw';
+import mosoMaterialsSource from '../assets/legacy/tree/moso/mosoMaterials.ts?raw';
+import mosoShapeProfileSource from '../assets/legacy/tree/moso/mosoShapeProfile.ts?raw';
+import nigraMaterialsSource from '../assets/legacy/tree/nigra/nigraMaterials.ts?raw';
+import nigraShapeProfileSource from '../assets/legacy/tree/nigra/nigraShapeProfile.ts?raw';
+import multiplexMaterialsSource from '../assets/legacy/tree/multiplex/multiplexMaterials.ts?raw';
+import multiplexShapeProfileSource from '../assets/legacy/tree/multiplex/multiplexShapeProfile.ts?raw';
+import propinquaMaterialsSource from '../assets/legacy/tree/propinqua/propinquaMaterials.ts?raw';
+import propinquaShapeProfileSource from '../assets/legacy/tree/propinqua/propinquaShapeProfile.ts?raw';
+import ventricosaMaterialsSource from '../assets/legacy/tree/ventricosa/ventricosaMaterials.ts?raw';
+import ventricosaShapeProfileSource from '../assets/legacy/tree/ventricosa/ventricosaShapeProfile.ts?raw';
+import fortuneiMaterialsSource from '../assets/legacy/tree/fortunei/fortuneiMaterials.ts?raw';
+import fortuneiShapeProfileSource from '../assets/legacy/tree/fortunei/fortuneiShapeProfile.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -59,6 +72,19 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/zephyranthes/zephyranthesShapeProfile.ts': zephyranthesShapeProfileSource,
   'src/assets/legacy/tree/zephyranthes/materialDomains.ts': zephyranthesMaterialDomainsSource,
   'src/assets/legacy/tree/camphor/camphorMaterials.ts': camphorMaterialsSource,
+  'src/assets/legacy/tree/bamboo/bambooShapeProfile.ts': bambooShapeProfileSource,
+  'src/assets/legacy/tree/moso/mosoMaterials.ts': mosoMaterialsSource,
+  'src/assets/legacy/tree/moso/mosoShapeProfile.ts': mosoShapeProfileSource,
+  'src/assets/legacy/tree/nigra/nigraMaterials.ts': nigraMaterialsSource,
+  'src/assets/legacy/tree/nigra/nigraShapeProfile.ts': nigraShapeProfileSource,
+  'src/assets/legacy/tree/multiplex/multiplexMaterials.ts': multiplexMaterialsSource,
+  'src/assets/legacy/tree/multiplex/multiplexShapeProfile.ts': multiplexShapeProfileSource,
+  'src/assets/legacy/tree/propinqua/propinquaMaterials.ts': propinquaMaterialsSource,
+  'src/assets/legacy/tree/propinqua/propinquaShapeProfile.ts': propinquaShapeProfileSource,
+  'src/assets/legacy/tree/ventricosa/ventricosaMaterials.ts': ventricosaMaterialsSource,
+  'src/assets/legacy/tree/ventricosa/ventricosaShapeProfile.ts': ventricosaShapeProfileSource,
+  'src/assets/legacy/tree/fortunei/fortuneiMaterials.ts': fortuneiMaterialsSource,
+  'src/assets/legacy/tree/fortunei/fortuneiShapeProfile.ts': fortuneiShapeProfileSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

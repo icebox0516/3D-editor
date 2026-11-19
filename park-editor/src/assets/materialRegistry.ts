@@ -7,6 +7,24 @@ import {
   createCamphorLeafDepthMaterial,
   createCamphorLeafMaterial,
 } from './legacy/tree/camphor/camphorMaterials';
+import { createMosoMaterials } from './legacy/tree/moso/mosoMaterials';
+import { MOSO_SLOT0_PROFILE } from './legacy/tree/moso/mosoShapeProfile';
+import type { MosoCardPresetId } from './legacy/tree/moso/mosoShapeProfile';
+import { createNigraMaterials } from './legacy/tree/nigra/nigraMaterials';
+import { NIGRA_SLOT0_PROFILE } from './legacy/tree/nigra/nigraShapeProfile';
+import type { NigraCardPresetId } from './legacy/tree/nigra/nigraShapeProfile';
+import { createMultiplexMaterials } from './legacy/tree/multiplex/multiplexMaterials';
+import { MULTIPLEX_SLOT0_PROFILE } from './legacy/tree/multiplex/multiplexShapeProfile';
+import type { MultiplexCardPresetId } from './legacy/tree/multiplex/multiplexShapeProfile';
+import { createPropinquaMaterials } from './legacy/tree/propinqua/propinquaMaterials';
+import { PROPINQUA_SLOT0_PROFILE } from './legacy/tree/propinqua/propinquaShapeProfile';
+import type { PropinquaCardPresetId } from './legacy/tree/propinqua/propinquaShapeProfile';
+import { createVentricosaMaterials } from './legacy/tree/ventricosa/ventricosaMaterials';
+import { VENTRICOSA_SLOT0_PROFILE } from './legacy/tree/ventricosa/ventricosaShapeProfile';
+import type { VentricosaCardPresetId } from './legacy/tree/ventricosa/ventricosaShapeProfile';
+import { createFortuneiMaterials } from './legacy/tree/fortunei/fortuneiMaterials';
+import { FORTUNEI_SLOT0_PROFILE } from './legacy/tree/fortunei/fortuneiShapeProfile';
+import type { FortuneiCardPresetId } from './legacy/tree/fortunei/fortuneiShapeProfile';
 import { materialClock } from './materialClock';
 import { hashString } from './legacy/core/random';
 
@@ -33,6 +51,19 @@ function herbPreset(preset: string | undefined): 'default' | 'foliage' {
 function camphorPreset(preset: string | undefined): 'default' {
   if (preset === undefined || preset === 'default') return 'default';
   throw new Error(`Unsupported camphor material preset: ${preset}`);
+}
+
+/**
+ * 竹族材质侧 preset 校验（卡位域与 geometryRegistry.bambooPresetParser 同源
+ * 逐条一致）：undefined 归一 default；未知卡位显式报错。竹族材质工厂签名
+ * createXMaterials(profile, level, preset) 的 profile 形参在六个物种三件套
+ * 工厂内均为 `_profile` 未消费（全部取模块级 SLOT0 常量——旧区源码事实），
+ * 故此处传各物种 SLOT0_PROFILE 与旧区 build() 逐位等价。
+ */
+function bambooPreset<T extends string>(preset: string | undefined, species: string, allowed: readonly T[]): T {
+  const value = preset ?? 'default';
+  if ((allowed as readonly string[]).includes(value)) return value as T;
+  throw new Error(`Unsupported ${species} material preset: ${preset}`);
 }
 
 interface SolidNoiseOptions {
@@ -245,6 +276,51 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
           ] as THREE.Material[],
           depthMaterial: createCamphorLeafDepthMaterial(level),
         };
+      }
+      // ── 竹族六资产（T030.1–T030.6）薄适配：三件套 { culm; canopy;
+      // canopyDepth }（组序 [秆, 卡] 对位——miscanthus { scape; canopy } 同构），
+      // preset 色层路由透传工厂（双卡 geometry 恒等，材质侧分叉）。
+      case 'asset_bamboo_moso': {
+        const bamboo = createMosoMaterials(
+          MOSO_SLOT0_PROFILE, level,
+          bambooPreset<MosoCardPresetId>(descriptor.preset, 'moso', ['default', 'powder']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
+      }
+      case 'asset_bamboo_nigra': {
+        const bamboo = createNigraMaterials(
+          NIGRA_SLOT0_PROFILE, level,
+          bambooPreset<NigraCardPresetId>(descriptor.preset, 'nigra', ['default', 'mature']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
+      }
+      case 'asset_bamboo_multiplex': {
+        const bamboo = createMultiplexMaterials(
+          MULTIPLEX_SLOT0_PROFILE, level,
+          bambooPreset<MultiplexCardPresetId>(descriptor.preset, 'multiplex', ['default', 'alphonse']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
+      }
+      case 'asset_bamboo_propinqua': {
+        const bamboo = createPropinquaMaterials(
+          PROPINQUA_SLOT0_PROFILE, level,
+          bambooPreset<PropinquaCardPresetId>(descriptor.preset, 'propinqua', ['default', 'powder']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
+      }
+      case 'asset_bamboo_ventricosa': {
+        const bamboo = createVentricosaMaterials(
+          VENTRICOSA_SLOT0_PROFILE, level,
+          bambooPreset<VentricosaCardPresetId>(descriptor.preset, 'ventricosa', ['default']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
+      }
+      case 'asset_bamboo_fortunei': {
+        const bamboo = createFortuneiMaterials(
+          FORTUNEI_SLOT0_PROFILE, level,
+          bambooPreset<FortuneiCardPresetId>(descriptor.preset, 'fortunei', ['default', 'striped']),
+        );
+        return { materials: [bamboo.culm, bamboo.canopy] as THREE.Material[], depthMaterial: bamboo.canopyDepth };
       }
     }
   })();

@@ -22,10 +22,18 @@ export interface AssetCatalogEntry {
 
 export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   // category 回填自旧区 meta（src/runtime/procedural/assets/asset_*.asset.ts，
-  // 三者均为 category: 'plant'）。
+  // 香樟/芒草/葱莲/竹族六资产均为 category: 'plant'）。
   { id: 'asset_tree_camphor', label: '香樟', category: 'plant', presets: ['default'], level: 'high' },
   { id: 'asset_herb_miscanthus', label: '芒草', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   { id: 'asset_herb_zephyranthes', label: '葱莲', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  // 竹族六资产（T030.1–T030.6，按族内立项顺序）：label/presets 逐条回填自旧区
+  // meta（asset_bamboo_*.asset.ts），零裁剪；本批 catalog 声明面统一 level 'high'。
+  { id: 'asset_bamboo_moso', label: '毛竹', category: 'plant', presets: ['default', 'powder'], level: 'high' },
+  { id: 'asset_bamboo_nigra', label: '紫竹', category: 'plant', presets: ['default', 'mature'], level: 'high' },
+  { id: 'asset_bamboo_multiplex', label: '孝顺竹', category: 'plant', presets: ['default', 'alphonse'], level: 'high' },
+  { id: 'asset_bamboo_propinqua', label: '早园竹', category: 'plant', presets: ['default', 'powder'], level: 'high' },
+  { id: 'asset_bamboo_ventricosa', label: '佛肚竹', category: 'plant', presets: ['default'], level: 'high' },
+  { id: 'asset_bamboo_fortunei', label: '菲白竹', category: 'plant', presets: ['default', 'striped'], level: 'high' },
 ];
 
 /** 资产库分组（产品规格 §5.5 最小分组）：一组一个类别。 */

@@ -10,6 +10,25 @@ import { buildZephyranthesGeometry } from './legacy/tree/zephyranthes/zephyranth
 import { ZEPHYRANTHES_SHAPE_PROFILES } from './legacy/tree/zephyranthes/zephyranthesShapeProfile';
 import type { BroadleafShapeProfile } from './legacy/tree/broadleaf/broadleafShapeProfile';
 import type { HerbShapeProfile } from './legacy/tree/herb/herbShapeProfile';
+import type { BambooShapeProfile } from './legacy/tree/bamboo/bambooShapeProfile';
+import { buildMosoGeometry } from './legacy/tree/moso/mosoGeometry';
+import { MOSO_SHAPE_PROFILES } from './legacy/tree/moso/mosoShapeProfile';
+import type { MosoCardPresetId } from './legacy/tree/moso/mosoShapeProfile';
+import { buildNigraGeometry } from './legacy/tree/nigra/nigraGeometry';
+import { NIGRA_SHAPE_PROFILES } from './legacy/tree/nigra/nigraShapeProfile';
+import type { NigraCardPresetId } from './legacy/tree/nigra/nigraShapeProfile';
+import { buildMultiplexGeometry } from './legacy/tree/multiplex/multiplexGeometry';
+import { MULTIPLEX_SHAPE_PROFILES } from './legacy/tree/multiplex/multiplexShapeProfile';
+import type { MultiplexCardPresetId } from './legacy/tree/multiplex/multiplexShapeProfile';
+import { buildPropinquaGeometry } from './legacy/tree/propinqua/propinquaGeometry';
+import { PROPINQUA_SHAPE_PROFILES } from './legacy/tree/propinqua/propinquaShapeProfile';
+import type { PropinquaCardPresetId } from './legacy/tree/propinqua/propinquaShapeProfile';
+import { buildVentricosaGeometry } from './legacy/tree/ventricosa/ventricosaGeometry';
+import { VENTRICOSA_SHAPE_PROFILES } from './legacy/tree/ventricosa/ventricosaShapeProfile';
+import type { VentricosaCardPresetId } from './legacy/tree/ventricosa/ventricosaShapeProfile';
+import { buildFortuneiGeometry } from './legacy/tree/fortunei/fortuneiGeometry';
+import { FORTUNEI_SHAPE_PROFILES } from './legacy/tree/fortunei/fortuneiShapeProfile';
+import type { FortuneiCardPresetId } from './legacy/tree/fortunei/fortuneiShapeProfile';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -58,6 +77,27 @@ function parseCamphorPreset(preset: string): 'default' {
   if (preset === 'default') return 'default';
   throw new Error(`Unsupported camphor preset: ${preset}`);
 }
+
+/**
+ * 竹族 preset 校验器工厂（卡位域逐物种：moso/propinqua default+powder、nigra
+ * default+mature、multiplex default+alphonse、ventricosa 仅 default、fortunei
+ * default+striped——与旧区 meta.presets 逐条一致）。竹族几何函数零 preset 参
+ * （旧区 F5：双卡 geometry 逐位恒等），preset 在几何侧只做校验、真正消费在
+ * 材质工厂（materialRegistry 同域校验后透传）。
+ */
+function bambooPresetParser<T extends string>(species: string, allowed: readonly T[]) {
+  return (preset: string): T => {
+    if ((allowed as readonly string[]).includes(preset)) return preset as T;
+    throw new Error(`Unsupported ${species} preset: ${preset}`);
+  };
+}
+
+const parseMosoPreset = bambooPresetParser<MosoCardPresetId>('moso', ['default', 'powder']);
+const parseNigraPreset = bambooPresetParser<NigraCardPresetId>('nigra', ['default', 'mature']);
+const parseMultiplexPreset = bambooPresetParser<MultiplexCardPresetId>('multiplex', ['default', 'alphonse']);
+const parsePropinquaPreset = bambooPresetParser<PropinquaCardPresetId>('propinqua', ['default', 'powder']);
+const parseVentricosaPreset = bambooPresetParser<VentricosaCardPresetId>('ventricosa', ['default']);
+const parseFortuneiPreset = bambooPresetParser<FortuneiCardPresetId>('fortunei', ['default', 'striped']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -112,6 +152,51 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     build: (rng, profile, level, preset) => ({
       geometry: buildZephyranthesGeometry(rng, profile, level, parseHerbPreset(preset)).geometry,
     }),
+  }),
+  // ── 竹族六资产（T030.1–T030.6）：buildX(rng, profile, level) 零 preset 参
+  // （旧区 F5 双卡几何恒等），preset 先按物种卡位域校验再进入几何工厂；
+  // level 三构建档全透传（catalog 声明面 high，工厂能力 = 旧区 levels 全量）。
+  asset_bamboo_moso: defineGeometry<BambooShapeProfile>({
+    profiles: MOSO_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseMosoPreset(preset);
+      return { geometry: buildMosoGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_bamboo_nigra: defineGeometry<BambooShapeProfile>({
+    profiles: NIGRA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseNigraPreset(preset);
+      return { geometry: buildNigraGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_bamboo_multiplex: defineGeometry<BambooShapeProfile>({
+    profiles: MULTIPLEX_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseMultiplexPreset(preset);
+      return { geometry: buildMultiplexGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_bamboo_propinqua: defineGeometry<BambooShapeProfile>({
+    profiles: PROPINQUA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parsePropinquaPreset(preset);
+      return { geometry: buildPropinquaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_bamboo_ventricosa: defineGeometry<BambooShapeProfile>({
+    profiles: VENTRICOSA_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseVentricosaPreset(preset);
+      return { geometry: buildVentricosaGeometry(rng, profile, level).geometry };
+    },
+  }),
+  asset_bamboo_fortunei: defineGeometry<BambooShapeProfile>({
+    profiles: FORTUNEI_SHAPE_PROFILES,
+    build: (rng, profile, level, preset) => {
+      parseFortuneiPreset(preset);
+      return { geometry: buildFortuneiGeometry(rng, profile, level).geometry };
+    },
   }),
 };
 

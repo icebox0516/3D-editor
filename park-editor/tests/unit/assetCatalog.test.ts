@@ -19,6 +19,12 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_tree_camphor: 'plant',
   asset_herb_miscanthus: 'plant',
   asset_herb_zephyranthes: 'plant',
+  asset_bamboo_moso: 'plant',
+  asset_bamboo_nigra: 'plant',
+  asset_bamboo_multiplex: 'plant',
+  asset_bamboo_propinqua: 'plant',
+  asset_bamboo_ventricosa: 'plant',
+  asset_bamboo_fortunei: 'plant',
 };
 
 describe('asset catalog category backfill', () => {
