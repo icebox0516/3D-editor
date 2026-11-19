@@ -1,72 +1,72 @@
 {
-  "startedAt": "2026-11-19T04:42:46.496Z",
+  "startedAt": "2026-11-19T16:06:43.926Z",
   "steps": [
     {
       "step": 1,
       "command": "cmd /c npm ci",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\01-editor-npm-ci.log"
     },
     {
       "step": 2,
       "command": "cmd /c npm run typecheck",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\02-editor-typecheck.log"
     },
     {
       "step": 3,
       "command": "cmd /c npm run test:unit",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\03-editor-test-unit.log"
     },
     {
       "step": 4,
       "command": "cmd /c npm run build",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\04-editor-build.log"
     },
     {
       "step": 5,
       "command": "cmd /c npm run check:isolation",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\05-editor-check-isolation.log"
     },
     {
       "step": 6,
       "command": "cmd /c npm run test:e2e",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-cPdrj8",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-editor-riqFyA",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\06-editor-test-e2e.log"
     },
     {
       "step": 8,
       "command": "cmd /c npm ci",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-NiFJ9T",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-OX0NtL",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\08-viewer-npm-ci.log"
     },
     {
       "step": 9,
       "command": "cmd /c npm run typecheck",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-NiFJ9T",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-OX0NtL",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\09-viewer-typecheck.log"
     },
     {
       "step": 10,
       "command": "cmd /c npm run build",
-      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-NiFJ9T",
+      "cwd": "D:\\3D-editor\\.worktrees\\park-editor-rebuild\\.verify-isolation-viewer-OX0NtL",
       "exitCode": 0,
       "log": "docs\\acceptance\\stage1\\isolation\\10-viewer-build.log"
     }
   ],
   "editorFrame": "docs\\acceptance\\stage1\\isolation\\editor-frame.png",
   "viewerFrame": "docs\\acceptance\\stage1\\isolation\\viewer-frame.png",
-  "finishedAt": "2026-11-19T04:52:36.666Z",
+  "finishedAt": "2026-11-19T16:18:05.788Z",
   "passed": true
 }
