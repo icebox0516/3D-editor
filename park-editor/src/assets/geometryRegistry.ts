@@ -175,6 +175,33 @@ import { build as buildBicycle } from './legacy/vehicle/asset_bicycle.asset';
 import { build as buildPeopleStanding } from './legacy/people/asset_people_standing.asset';
 import { build as buildPeopleWalking } from './legacy/people/asset_people_walking.asset';
 import { build as buildPeopleWorker } from './legacy/people/asset_people_worker.asset';
+// ── 设施市政 18 资产（薄适配第七批，按旧区资产目录序）：旧区单件入口整体复制
+// （车辆/人物批同型——build 内几何+材质一体产出，Worker 侧取 .geometry）。本批
+// 两类入口形态：15 件 build() 零形参（静态直构——level/preset/seed 无消费面，
+// 闭包不烧死、照旧不传，行为 = 旧区）；streetlamp/parasol/trafficcone 三件
+// build(params?) 消费 level/preset（路灯两档径向分段 / 伞面·锥体色卡）——
+// {seed, level, preset} 全量透传（注册表签名透传不烧死单档）。卡位域 =
+// 旧区 meta presets 逐条一致：16 件显式无卡（D44 #2 合法态——本层只认隐式
+// default 路径，与放置侧 entry.presets[0] ?? 'default' 兜底同值）、parasol
+// 三卡、trafficcone 两卡。
+import { build as buildBikeRack } from './legacy/facility/asset_bike_rack.asset';
+import { build as buildBollard } from './legacy/facility/asset_bollard.asset';
+import { build as buildCctvCamera } from './legacy/facility/asset_cctv_camera.asset';
+import { build as buildEvCharger } from './legacy/facility/asset_ev_charger.asset';
+import { build as buildLeisureTable } from './legacy/facility/asset_leisure_table.asset';
+import { build as buildManhole } from './legacy/facility/asset_manhole.asset';
+import { build as buildParasol } from './legacy/facility/asset_parasol.asset';
+import { build as buildPedestrianBarrier } from './legacy/facility/asset_pedestrian_barrier.asset';
+import { build as buildPlanter } from './legacy/facility/asset_planter.asset';
+import { build as buildRoadBarrier } from './legacy/facility/asset_road_barrier.asset';
+import { build as buildSpeedbump } from './legacy/facility/asset_speedbump.asset';
+import { build as buildTrafficcone } from './legacy/facility/asset_trafficcone.asset';
+import { build as buildWheelstop } from './legacy/facility/asset_wheelstop.asset';
+import { build as buildHydrant } from './legacy/facility/hydrant.asset';
+import { build as buildParkbench } from './legacy/facility/parkbench.asset';
+import { build as buildSignpost } from './legacy/facility/signpost.asset';
+import { build as buildStreetlamp } from './legacy/facility/streetlamp.asset';
+import { build as buildTrashbin } from './legacy/facility/trashbin.asset';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -302,6 +329,15 @@ const parseBicyclePreset = speciesPresetParser('bicycle', ['default', 'silver', 
 const parsePeopleStandingPreset = speciesPresetParser('people standing', ['default', 'black', 'white', 'gray', 'khaki', 'blue']);
 const parsePeopleWalkingPreset = speciesPresetParser('people walking', ['default', 'black', 'white', 'gray', 'khaki', 'blue']);
 const parsePeopleWorkerPreset = speciesPresetParser('people worker', ['default', 'sanitation', 'security', 'cleaner']);
+// 设施市政批卡位域（catalog 声明面同源，旧区 meta presets 逐条一致）：16 件显式
+// 无卡（D44 #2 合法态——presets: []，旧区 resolveDeclaredPreset 归一 undefined
+// 走缺省路径；本层只认隐式 default，与放置侧 entry.presets[0] ?? 'default' 兜底
+// 同值，乔木批单卡树 parseSingleCardTreePreset 共享先例同构）、parasol 三卡
+// （伞面色卡：伞变骨不变）、trafficcone 两卡（锥体色卡：锥变环不变）——两件色卡
+// 资产几何跨卡恒等，preset 只走 build 内部底材路由。
+const parseFacilityNoCardPreset = speciesPresetParser('facility', ['default']);
+const parseParasolPreset = speciesPresetParser('parasol', ['default', 'dark-green', 'wine-red']);
+const parseTrafficconePreset = speciesPresetParser('trafficcone', ['default', 'yellow']);
 
 function profileForSeed<Profile>(
   assetId: AssetGeometryRequest['assetId'],
@@ -812,6 +848,151 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
     build: (_rng, _profile, level, preset, seed) => ({
       geometry: buildPeopleWorker({ seed, level, preset: parsePeopleWorkerPreset(preset) }).geometry,
     }),
+  }),
+  // ── 设施市政 18 资产（薄适配第七批，按旧区资产目录序）：15 件旧区 build()
+  // 零形参（静态直构——preset 先按无卡域校验再丢弃，level/seed 无消费面照旧
+  // 不传，行为 = 旧区）；streetlamp/parasol/trafficcone 三件 build(params?)
+  // 消费 level/preset——{seed, level, preset} 全量透传（路灯两档径向分段是
+  // level 真消费面；伞/锥色卡是 preset 真消费面——几何跨卡恒等）。manhole/
+  // pedestrian_barrier 两件旧区单值材质 + 零分组——适配层归一单一全区间分组
+  // （garden_rock 先例同型，渲染语义 = 旧区单材整件）。
+  asset_bike_rack: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildBikeRack().geometry };
+    },
+  }),
+  asset_bollard: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildBollard().geometry };
+    },
+  }),
+  asset_cctv_camera: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildCctvCamera().geometry };
+    },
+  }),
+  asset_ev_charger: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildEvCharger().geometry };
+    },
+  }),
+  asset_leisure_table: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildLeisureTable().geometry };
+    },
+  }),
+  asset_manhole: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      // 旧区单值材质（非数组）语义 = 整件一材：mergeGeometries(parts, false)
+      // 零分组在本区「材质数组 × groups.materialIndex」渲染契约下零渲染（数组
+      // 材质零分组不进渲染列表——three r187 WebGLRenderer projectObject）。
+      // 适配层把惰性分组归一为单一全区间分组（materialIndex 0），渲染语义 =
+      // 旧区单材整件（garden_rock 先例同型）。
+      const built = buildManhole();
+      built.geometry.clearGroups();
+      const drawCount = built.geometry.getIndex()?.count ?? built.geometry.getAttribute('position').count;
+      built.geometry.addGroup(0, drawCount, 0);
+      return { geometry: built.geometry };
+    },
+  }),
+  asset_parasol: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildParasol({ seed, level, preset: parseParasolPreset(preset) }).geometry,
+    }),
+  }),
+  asset_pedestrian_barrier: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      // 旧区单值材质 + mergeGeometries(parts, false) 零分组——同 manhole 归一
+      // 单一全区间分组（garden_rock 先例同型）。
+      const built = buildPedestrianBarrier();
+      built.geometry.clearGroups();
+      const drawCount = built.geometry.getIndex()?.count ?? built.geometry.getAttribute('position').count;
+      built.geometry.addGroup(0, drawCount, 0);
+      return { geometry: built.geometry };
+    },
+  }),
+  asset_planter: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildPlanter().geometry };
+    },
+  }),
+  asset_road_barrier: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildRoadBarrier().geometry };
+    },
+  }),
+  asset_speedbump: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildSpeedbump().geometry };
+    },
+  }),
+  asset_trafficcone: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildTrafficcone({ seed, level, preset: parseTrafficconePreset(preset) }).geometry,
+    }),
+  }),
+  asset_wheelstop: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildWheelstop().geometry };
+    },
+  }),
+  asset_hydrant: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildHydrant().geometry };
+    },
+  }),
+  asset_parkbench: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildParkbench().geometry };
+    },
+  }),
+  asset_signpost: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildSignpost().geometry };
+    },
+  }),
+  asset_streetlamp: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset, seed) => ({
+      geometry: buildStreetlamp({ seed, level, preset: parseFacilityNoCardPreset(preset) }).geometry,
+    }),
+  }),
+  asset_trashbin: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, _level, preset) => {
+      parseFacilityNoCardPreset(preset);
+      return { geometry: buildTrashbin().geometry };
+    },
   }),
 };
 

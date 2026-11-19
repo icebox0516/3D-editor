@@ -208,6 +208,29 @@ import peopleBodyGeometrySource from '../assets/legacy/people/peopleBodyGeometry
 import peopleMaterialsSource from '../assets/legacy/people/peopleMaterials.ts?raw';
 import peopleSkeletonSource from '../assets/legacy/people/peopleSkeleton.ts?raw';
 import peopleShapeProfileSource from '../assets/legacy/people/peopleShapeProfile.ts?raw';
+// 设施市政批 18 资产（第七批迁移）：单件资产入口在材质闭包内（车辆/人物批
+// 同型）+ 设施域共享件 mergePartsByMaterial（14 资产入口 import 的部件合并
+// 工具）；facilityMaterials/facilityGlsl 阶段 1 已随草本批入清单（本批复用，
+// 底材与 GLSL 配方单源不重复打包）。
+import bikeRackAssetSource from '../assets/legacy/facility/asset_bike_rack.asset.ts?raw';
+import bollardAssetSource from '../assets/legacy/facility/asset_bollard.asset.ts?raw';
+import cctvCameraAssetSource from '../assets/legacy/facility/asset_cctv_camera.asset.ts?raw';
+import evChargerAssetSource from '../assets/legacy/facility/asset_ev_charger.asset.ts?raw';
+import leisureTableAssetSource from '../assets/legacy/facility/asset_leisure_table.asset.ts?raw';
+import manholeAssetSource from '../assets/legacy/facility/asset_manhole.asset.ts?raw';
+import parasolAssetSource from '../assets/legacy/facility/asset_parasol.asset.ts?raw';
+import pedestrianBarrierAssetSource from '../assets/legacy/facility/asset_pedestrian_barrier.asset.ts?raw';
+import planterAssetSource from '../assets/legacy/facility/asset_planter.asset.ts?raw';
+import roadBarrierAssetSource from '../assets/legacy/facility/asset_road_barrier.asset.ts?raw';
+import speedbumpAssetSource from '../assets/legacy/facility/asset_speedbump.asset.ts?raw';
+import trafficconeAssetSource from '../assets/legacy/facility/asset_trafficcone.asset.ts?raw';
+import wheelstopAssetSource from '../assets/legacy/facility/asset_wheelstop.asset.ts?raw';
+import hydrantAssetSource from '../assets/legacy/facility/hydrant.asset.ts?raw';
+import parkbenchAssetSource from '../assets/legacy/facility/parkbench.asset.ts?raw';
+import signpostAssetSource from '../assets/legacy/facility/signpost.asset.ts?raw';
+import streetlampAssetSource from '../assets/legacy/facility/streetlamp.asset.ts?raw';
+import trashbinAssetSource from '../assets/legacy/facility/trashbin.asset.ts?raw';
+import facilityMergePartsSource from '../assets/legacy/facility/mergePartsByMaterial.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
 
@@ -386,6 +409,27 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/people/peopleMaterials.ts': peopleMaterialsSource,
   'src/assets/legacy/people/peopleSkeleton.ts': peopleSkeletonSource,
   'src/assets/legacy/people/peopleShapeProfile.ts': peopleShapeProfileSource,
+  // 设施市政批 18 资产（第七批迁移，车辆/人物批同型）：单件资产入口 + 共享件
+  // mergePartsByMaterial（facilityMaterials/facilityGlsl 阶段 1 已在清单）。
+  'src/assets/legacy/facility/asset_bike_rack.asset.ts': bikeRackAssetSource,
+  'src/assets/legacy/facility/asset_bollard.asset.ts': bollardAssetSource,
+  'src/assets/legacy/facility/asset_cctv_camera.asset.ts': cctvCameraAssetSource,
+  'src/assets/legacy/facility/asset_ev_charger.asset.ts': evChargerAssetSource,
+  'src/assets/legacy/facility/asset_leisure_table.asset.ts': leisureTableAssetSource,
+  'src/assets/legacy/facility/asset_manhole.asset.ts': manholeAssetSource,
+  'src/assets/legacy/facility/asset_parasol.asset.ts': parasolAssetSource,
+  'src/assets/legacy/facility/asset_pedestrian_barrier.asset.ts': pedestrianBarrierAssetSource,
+  'src/assets/legacy/facility/asset_planter.asset.ts': planterAssetSource,
+  'src/assets/legacy/facility/asset_road_barrier.asset.ts': roadBarrierAssetSource,
+  'src/assets/legacy/facility/asset_speedbump.asset.ts': speedbumpAssetSource,
+  'src/assets/legacy/facility/asset_trafficcone.asset.ts': trafficconeAssetSource,
+  'src/assets/legacy/facility/asset_wheelstop.asset.ts': wheelstopAssetSource,
+  'src/assets/legacy/facility/hydrant.asset.ts': hydrantAssetSource,
+  'src/assets/legacy/facility/parkbench.asset.ts': parkbenchAssetSource,
+  'src/assets/legacy/facility/signpost.asset.ts': signpostAssetSource,
+  'src/assets/legacy/facility/streetlamp.asset.ts': streetlampAssetSource,
+  'src/assets/legacy/facility/trashbin.asset.ts': trashbinAssetSource,
+  'src/assets/legacy/facility/mergePartsByMaterial.ts': facilityMergePartsSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
 };

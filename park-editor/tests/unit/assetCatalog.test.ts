@@ -93,7 +93,52 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_people_standing: 'character',
   asset_people_walking: 'character',
   asset_people_worker: 'character',
+  // 设施市政批 18 资产（第七批迁移）：旧区 meta.category 逐条回填，均为
+  // facility（meta 与 taxonomy.category 双同值——旧区 18 件全同）。
+  asset_bike_rack: 'facility',
+  asset_bollard: 'facility',
+  asset_cctv_camera: 'facility',
+  asset_ev_charger: 'facility',
+  asset_leisure_table: 'facility',
+  asset_manhole: 'facility',
+  asset_parasol: 'facility',
+  asset_pedestrian_barrier: 'facility',
+  asset_planter: 'facility',
+  asset_road_barrier: 'facility',
+  asset_speedbump: 'facility',
+  asset_trafficcone: 'facility',
+  asset_wheelstop: 'facility',
+  asset_hydrant: 'facility',
+  asset_parkbench: 'facility',
+  asset_signpost: 'facility',
+  asset_streetlamp: 'facility',
+  asset_trashbin: 'facility',
 };
+
+/**
+ * 旧区 meta「显式无卡」资产回填表（设施市政批引入）：这些条目旧区 meta 声明
+ * presets: []——D44 #2 合法态（「设施资产无材质基调变体面」，旧区源码注释逐件
+ * 记档），catalog 逐条一致零增补故 presets 为空。空 presets 断言例外只认本表
+ * 成员；未来批次若出现意外空卡（非旧区记档态）仍会在此显式报错。
+ */
+const LEGACY_NO_CARD_ASSETS: ReadonlySet<string> = new Set([
+  'asset_bike_rack',
+  'asset_bollard',
+  'asset_cctv_camera',
+  'asset_ev_charger',
+  'asset_leisure_table',
+  'asset_manhole',
+  'asset_pedestrian_barrier',
+  'asset_planter',
+  'asset_road_barrier',
+  'asset_speedbump',
+  'asset_wheelstop',
+  'asset_hydrant',
+  'asset_parkbench',
+  'asset_signpost',
+  'asset_streetlamp',
+  'asset_trashbin',
+]);
 
 describe('asset catalog category backfill', () => {
   it('every migrated entry carries its legacy meta category', () => {
@@ -112,7 +157,11 @@ describe('asset catalog category backfill', () => {
       ids.add(entry.id);
       expect(entry.label.length).toBeGreaterThan(0);
       expect(entry.category.length).toBeGreaterThan(0);
-      expect(entry.presets.length).toBeGreaterThan(0);
+      // presets 非空守卫：唯一合法例外 = 旧区 meta 显式无卡（D44 #2——设施批
+      // 16 件 LEGACY_NO_CARD_ASSETS 回填表；表外空卡仍报错防意外裁剪）。
+      if (!LEGACY_NO_CARD_ASSETS.has(entry.id)) {
+        expect(entry.presets.length, entry.id).toBeGreaterThan(0);
+      }
       expect(new Set(entry.presets).size).toBe(entry.presets.length);
       expect(levels).toContain(entry.level);
     }

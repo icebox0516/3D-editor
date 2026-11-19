@@ -50,10 +50,18 @@ export interface ProceduralAssetMeta {
   defaultRotation: { x: number; y: number; z: number };
   variants?: { scaleJitter?: number; rotationJitter?: number; hueJitter?: number };
   shapeFamily?: { size: number };
-  taxonomy?: { category: string; family: string };
+  taxonomy?: { category: string; family?: string };
   presets: { id: string; label: string; swatch: string }[];
   triangleCount?: number;
   proceduralProfile?: { heightRange: { min: number; max: number }; widthRange: { min: number; max: number } };
+  /**
+   * LOD 构建档声明（设施批迁移引入——streetlamp 旧 meta 携带 [{id:'high'},
+   * {id:'low'}] 两档字段，本批起进入复制面；结构对照旧区 AssetCommonMeta 同名
+   * 可选字段，只承载 meta 类型引用，不引入旧区档位调度运行时）。
+   */
+  levels?: { id: string }[];
+  /** Runtime 表示能力声明（旧 meta 可选字段的类型引用，同 levels 批次引入）。 */
+  representations?: string[];
 }
 
 /**

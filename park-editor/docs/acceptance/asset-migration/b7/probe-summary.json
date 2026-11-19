@@ -1,0 +1,188 @@
+{
+  "probe": "b7 facility-municipal batch render spot-check (procedure per b5 v2 — drawer closed before capture)",
+  "batchFinding": {
+    "severity": "batch-blocking for 16/18 assets",
+    "firstChoice": {
+      "id": "asset_leisure_table",
+      "label": "休闲桌",
+      "legacyTriangleCount": 1912
+    },
+    "firstChoicePlacement": {
+      "armed": true,
+      "placedInStore": 1,
+      "placedPreset": "default",
+      "generationFailures": [
+        {
+          "owner": "bb82b999-07bf-4ce3-9802-e30f621f96a5",
+          "message": "资产 asset_leisure_table 不支持预设 default"
+        }
+      ],
+      "expectedRejection": true
+    },
+    "defect": "src/generation/generation.worker.ts generateAssetArtifacts 校验 entry.presets.some((p) => p === asset.preset)：catalog 16 件无卡设施资产声明 presets: []（catalog.ts:143-160 注释明示「放置侧 entry.presets[0] ?? 'default' 兜底走隐式默认路径」，editorStore.ts:227 兜底值为 'default'，geometryRegistry.ts:338 parseFacilityNoCardPreset 亦只认 ['default']）——空 presets 列表对任何 preset 必拒，放置即生成失败。影响 = 除 parasol/trafficcone（显式卡）外 16 件设施资产经资产库全不可放置；tests/unit/facilityAssets.test.ts 与 assetCatalog.test.ts 只测直构/声明面路径（空 presets 迭代零次），未覆盖 worker 放置路径，故单测全绿未拦截。",
+    "workaroundInProbe": "抽查件改用批内可放置的最大复杂件 asset_parasol（824 tri，批内唯一三卡 + build 参数消费〔seed/level/preset 透传〕件）。"
+  },
+  "asset": {
+    "id": "asset_parasol",
+    "label": "遮阳伞",
+    "legacyMetaTriangleCount": 824,
+    "batchRole": "b7 设施市政批 18 资产面数序（模块头面数账目逐条对账 src/assets/legacy/facility/*.asset.ts）：leisure_table 1912 > road_barrier 1656 > manhole 1224 > bike_rack 1084 > parasol 824 > cctv_camera 768 > hydrant ~644 > ev_charger 616 > bollard 474 > trashbin ~464 > streetlamp 328 > pedestrian_barrier 216 > parkbench 204 > planter 168 > trafficcone 140 > speedbump 86 > signpost 84 > wheelstop 24。首选 leisure_table 因 worker 校验缺陷不可放置（见 batchFinding），实际抽查 = 可放置面数最大的 parasol（结构最复杂可放置件：三卡色卡链 + build 参数消费 + 14 层材质分层）。",
+    "proceduralProfile": {
+      "height": 2.43,
+      "horizontalSpan": 2.43
+    }
+  },
+  "generationLog": [
+    {
+      "taskId": "dfe72d14-152e-4233-ad93-ad689cb5b7ec",
+      "owner": "8743aa09-9978-4758-b14d-c8baf5d6c951",
+      "status": "ready",
+      "elapsedMs": 5.5,
+      "feedbackMs": 71.59999999403954
+    }
+  ],
+  "placedAsset": {
+    "id": "8743aa09-9978-4758-b14d-c8baf5d6c951",
+    "assetId": "asset_parasol",
+    "name": "遮阳伞",
+    "seed": 591900613,
+    "preset": "default",
+    "position": [
+      -1.4210854715202004e-14,
+      0,
+      -7.105427357601002e-15
+    ],
+    "rotationY": 0,
+    "scale": 1
+  },
+  "selectionProbe": "origin",
+  "selectionClickOffsetPx": 0,
+  "ownerChildren": [
+    {
+      "uuid": "d0a26fa3-5ee1-4fe6-bdcf-72ab78b52c95",
+      "type": "Mesh",
+      "geometryUuid": "a84f5a61-099c-48c6-88f9-22082511ef2c",
+      "instanceMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1.4210854715202004e-14,
+        0,
+        -7.105427357601002e-15,
+        1
+      ],
+      "supportSurface": false
+    }
+  ],
+  "cameraNear": {
+    "position": [
+      3.6999999999999997,
+      2.6000000000000005,
+      3.7000000000000006
+    ],
+    "target": [
+      0,
+      1.21,
+      0
+    ]
+  },
+  "cameraFull": {
+    "position": [
+      3.309023203972636,
+      4.109395290050124,
+      3.3090232039726435
+    ],
+    "target": [
+      -1.4210854715202004e-14,
+      1.2139999865740538,
+      -7.105427357601002e-15
+    ]
+  },
+  "canvasRect": {
+    "left": 48,
+    "top": 44,
+    "width": 1104,
+    "height": 828,
+    "canvasCount": 1
+  },
+  "shots": {
+    "full": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b7/parasol-full.png",
+    "near": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b7/parasol-near.png",
+    "fullRefEmpty": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b7/parasol-full-ref-empty.png",
+    "fullRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b7/parasol-full-ref-removed.png",
+    "nearRefRemoved": "D:/3D-editor/.worktrees/park-editor-rebuild/park-editor/docs/acceptance/asset-migration/b7/parasol-near-ref-removed.png"
+  },
+  "pixels": {
+    "width": 1440,
+    "height": 900,
+    "fullDiff": {
+      "count": 191020,
+      "bbox": {
+        "minX": 48,
+        "minY": 239,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "nearDiff": {
+      "count": 126444,
+      "bbox": {
+        "minX": 48,
+        "minY": 227,
+        "maxX": 1429,
+        "maxY": 892
+      }
+    },
+    "uniqueQuantizedColors": 2407,
+    "centerOffsetRatio": {
+      "x": 0.012847222222222222,
+      "y": 0.12833333333333333
+    },
+    "coverage": 0.14739197530864198
+  },
+  "assertions": [
+    {
+      "name": "canvas-nonempty: full vs same-pose removed diff pixels > 5000",
+      "pass": true,
+      "detail": "diffPixels=191020"
+    },
+    {
+      "name": "canvas-nonempty: near vs same-pose removed diff pixels > 20000",
+      "pass": true,
+      "detail": "diffPixels=126444"
+    },
+    {
+      "name": "not-solid-color: quantized unique colors > 200",
+      "pass": true,
+      "detail": "uniqueColors=2407"
+    },
+    {
+      "name": "content-centered: parasol bbox center within 30% of canvas center",
+      "pass": true,
+      "detail": "offsetRatio={\"x\":0.012847222222222222,\"y\":0.12833333333333333} bbox={\"minX\":48,\"minY\":239,\"maxX\":1429,\"maxY\":892}"
+    },
+    {
+      "name": "content-discernible: parasol covers > 2% of viewport in full frame",
+      "pass": true,
+      "detail": "coverage=14.74%"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "webglMessages": [
+    "[.WebGL-0x4ad40060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4ad40060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4ad40060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "[.WebGL-0x4ad40060ac00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ],
+  "passed": true
+}

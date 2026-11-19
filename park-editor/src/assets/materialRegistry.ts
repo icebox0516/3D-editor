@@ -94,6 +94,31 @@ import { build as buildBicycle } from './legacy/vehicle/asset_bicycle.asset';
 import { build as buildPeopleStanding } from './legacy/people/asset_people_standing.asset';
 import { build as buildPeopleWalking } from './legacy/people/asset_people_walking.asset';
 import { build as buildPeopleWorker } from './legacy/people/asset_people_worker.asset';
+// ── 设施市政 18 资产（薄适配第七批）：旧区单件材质随 build 一体产出（车辆/
+// 人物批同型——主线程调旧 build 取 material，geometry 即弃）；组序与几何 groups
+// 对位（mergePartsByMaterial 压缩组段资产 + mergeGeometries(parts, true) 逐部件
+// 分组资产；manhole/pedestrian_barrier 单值材质 = 几何侧归一后的单一全区间
+// 组）；无深度材质（旧区 InstanceSource.depthMaterial 未声明——单件小物走
+// 标准深度）。15 件旧 build() 零形参（level/preset 无消费面照旧不传）；三件
+// build(params?) 透传 level/preset（路灯两档同配方 / 伞·锥色卡随卡变）。
+import { build as buildBikeRack } from './legacy/facility/asset_bike_rack.asset';
+import { build as buildBollard } from './legacy/facility/asset_bollard.asset';
+import { build as buildCctvCamera } from './legacy/facility/asset_cctv_camera.asset';
+import { build as buildEvCharger } from './legacy/facility/asset_ev_charger.asset';
+import { build as buildLeisureTable } from './legacy/facility/asset_leisure_table.asset';
+import { build as buildManhole } from './legacy/facility/asset_manhole.asset';
+import { build as buildParasol } from './legacy/facility/asset_parasol.asset';
+import { build as buildPedestrianBarrier } from './legacy/facility/asset_pedestrian_barrier.asset';
+import { build as buildPlanter } from './legacy/facility/asset_planter.asset';
+import { build as buildRoadBarrier } from './legacy/facility/asset_road_barrier.asset';
+import { build as buildSpeedbump } from './legacy/facility/asset_speedbump.asset';
+import { build as buildTrafficcone } from './legacy/facility/asset_trafficcone.asset';
+import { build as buildWheelstop } from './legacy/facility/asset_wheelstop.asset';
+import { build as buildHydrant } from './legacy/facility/hydrant.asset';
+import { build as buildParkbench } from './legacy/facility/parkbench.asset';
+import { build as buildSignpost } from './legacy/facility/signpost.asset';
+import { build as buildStreetlamp } from './legacy/facility/streetlamp.asset';
+import { build as buildTrashbin } from './legacy/facility/trashbin.asset';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -784,6 +809,119 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
         const worker = buildPeopleWorker({ level, preset: descriptor.preset });
         worker.geometry.dispose();
         const materials = Array.isArray(worker.material) ? worker.material : [worker.material];
+        return { materials, depthMaterial: undefined };
+      }
+      // ── 设施市政 18 资产（薄适配第七批，车辆/人物批同型）：15 件旧 build()
+      // 零形参静态直构（level/preset 无消费面——照旧不传，材质与旧区缺省路径
+      // 逐位一致）；parasol/trafficcone/streetlamp 三件 preset 直传旧 build 内部
+      // 防御归一（伞/锥未知卡回退默认卡、路灯不读 preset——与旧区 build() 直传
+      // params.preset 行为一致；上层 catalog/几何侧已按卡位域约束）。
+      case 'asset_bike_rack': {
+        const bikeRack = buildBikeRack();
+        bikeRack.geometry.dispose();
+        const materials = Array.isArray(bikeRack.material) ? bikeRack.material : [bikeRack.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_bollard': {
+        const bollard = buildBollard();
+        bollard.geometry.dispose();
+        const materials = Array.isArray(bollard.material) ? bollard.material : [bollard.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_cctv_camera': {
+        const cctv = buildCctvCamera();
+        cctv.geometry.dispose();
+        const materials = Array.isArray(cctv.material) ? cctv.material : [cctv.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_ev_charger': {
+        const charger = buildEvCharger();
+        charger.geometry.dispose();
+        const materials = Array.isArray(charger.material) ? charger.material : [charger.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_leisure_table': {
+        const table = buildLeisureTable();
+        table.geometry.dispose();
+        const materials = Array.isArray(table.material) ? table.material : [table.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_manhole': {
+        const manhole = buildManhole();
+        manhole.geometry.dispose();
+        const materials = Array.isArray(manhole.material) ? manhole.material : [manhole.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_parasol': {
+        const parasol = buildParasol({ level, preset: descriptor.preset });
+        parasol.geometry.dispose();
+        const materials = Array.isArray(parasol.material) ? parasol.material : [parasol.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_pedestrian_barrier': {
+        const barrier = buildPedestrianBarrier();
+        barrier.geometry.dispose();
+        const materials = Array.isArray(barrier.material) ? barrier.material : [barrier.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_planter': {
+        const planter = buildPlanter();
+        planter.geometry.dispose();
+        const materials = Array.isArray(planter.material) ? planter.material : [planter.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_road_barrier': {
+        const roadBarrier = buildRoadBarrier();
+        roadBarrier.geometry.dispose();
+        const materials = Array.isArray(roadBarrier.material) ? roadBarrier.material : [roadBarrier.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_speedbump': {
+        const speedbump = buildSpeedbump();
+        speedbump.geometry.dispose();
+        const materials = Array.isArray(speedbump.material) ? speedbump.material : [speedbump.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_trafficcone': {
+        const cone = buildTrafficcone({ level, preset: descriptor.preset });
+        cone.geometry.dispose();
+        const materials = Array.isArray(cone.material) ? cone.material : [cone.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_wheelstop': {
+        const wheelstop = buildWheelstop();
+        wheelstop.geometry.dispose();
+        const materials = Array.isArray(wheelstop.material) ? wheelstop.material : [wheelstop.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_hydrant': {
+        const hydrant = buildHydrant();
+        hydrant.geometry.dispose();
+        const materials = Array.isArray(hydrant.material) ? hydrant.material : [hydrant.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_parkbench': {
+        const bench = buildParkbench();
+        bench.geometry.dispose();
+        const materials = Array.isArray(bench.material) ? bench.material : [bench.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_signpost': {
+        const signpost = buildSignpost();
+        signpost.geometry.dispose();
+        const materials = Array.isArray(signpost.material) ? signpost.material : [signpost.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_streetlamp': {
+        const lamp = buildStreetlamp({ level, preset: descriptor.preset });
+        lamp.geometry.dispose();
+        const materials = Array.isArray(lamp.material) ? lamp.material : [lamp.material];
+        return { materials, depthMaterial: undefined };
+      }
+      case 'asset_trashbin': {
+        const trashbin = buildTrashbin();
+        trashbin.geometry.dispose();
+        const materials = Array.isArray(trashbin.material) ? trashbin.material : [trashbin.material];
         return { materials, depthMaterial: undefined };
       }
     }

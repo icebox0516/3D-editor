@@ -131,6 +131,33 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_people_standing', label: '行人·站立', category: 'character', presets: ['default', 'black', 'white', 'gray', 'khaki', 'blue'], level: 'high' },
   { id: 'asset_people_walking', label: '行人·行走', category: 'character', presets: ['default', 'black', 'white', 'gray', 'khaki', 'blue'], level: 'high' },
   { id: 'asset_people_worker', label: '工作人员', category: 'character', presets: ['default', 'sanitation', 'security', 'cleaner'], level: 'high' },
+  // 设施市政 18 资产（薄适配第七批，按旧区资产目录序）：label/category 逐条
+  // 回填自旧区 meta（src/runtime/procedural/assets/{asset_*.,hydrant.,
+  // parkbench.,signpost.,streetlamp.,trashbin.}asset.ts），category 均 'facility'
+  // （目录新类别组——尾插即新组，不破坏既有分组连续性）；presets 与旧区 meta
+  // 逐条一致零裁剪零增补：16 件显式无卡（presets: []——旧区 D44 #2 合法态
+  // 「设施资产无材质基调变体面」，放置侧 entry.presets[0] ?? 'default' 兜底
+  // 走隐式默认路径）、parasol 三卡（default+dark-green+wine-red）、trafficcone
+  // 两卡（default+yellow）；本批 catalog 声明面统一 level 'high'（单件静态
+  // 直构＝high，车辆/人物批同则；路灯旧区 levels 两档能力面在几何工厂侧）。
+  { id: 'asset_bike_rack', label: '自行车架', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_bollard', label: '防撞柱', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_cctv_camera', label: '监控摄像头', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_ev_charger', label: '交流充电桩', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_leisure_table', label: '休闲桌', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_manhole', label: '井盖', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_parasol', label: '遮阳伞', category: 'facility', presets: ['default', 'dark-green', 'wine-red'], level: 'high' },
+  { id: 'asset_pedestrian_barrier', label: '人行护栏段', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_planter', label: '花箱', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_road_barrier', label: '道路隔离栏', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_speedbump', label: '减速带', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_trafficcone', label: '交通锥', category: 'facility', presets: ['default', 'yellow'], level: 'high' },
+  { id: 'asset_wheelstop', label: '停车挡车器', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_hydrant', label: '消防栓', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_parkbench', label: '公园长椅', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_signpost', label: '标识牌', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_streetlamp', label: '路灯', category: 'facility', presets: [], level: 'high' },
+  { id: 'asset_trashbin', label: '垃圾桶', category: 'facility', presets: [], level: 'high' },
 ];
 
 /** 资产库分组（产品规格 §5.5 最小分组）：一组一个类别。 */
