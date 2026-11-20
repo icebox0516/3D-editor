@@ -25,6 +25,15 @@
 9. 任务骨架与顺序＝本计划 Task 1–14。
 10. 新资产选型由本计划直接指定旧区迁移候选（见 Task 5/8），用户审计划时确认。
 
+**2026-11-20 评审修订（grill-me 终审七项裁定，本版依据；只改本计划，不动规格/DECISIONS/阶段 0-1 计划）:**
+1. Task 3——LOD 命名全链统一 `level` 族（废除 `lodLevel`）；多档 LOD＝同一设计对象的不同表现（单 Artifact/单缓存条目/单实例源，`lods` 按档几何表）；Files 补 `domain/generation.ts`、`artifactCache.ts`、`viewer-template/src/snapshotLoader.ts`；验收升级为「生成→缓存→保存→加载→切换」全链。
+2. Task 4/7/8——材质 Role 单源 `MATERIAL_ROLES`/`MaterialRole`（`domain/generation.ts`，manifest v2 role 类型化，禁止生成器自定义角色字面量）；类别目录数据保持全量，可生成显示＝已注册 builder 派生（渐进点亮），未注册类别不可见不可触发。
+3. Task 9——道路按连通分量划分、只重算受影响网络（分量 owner 由成员道路 ID 确定性推导；连通分量粒度＝N011「受影响路段和相连路口」首版落地粒度，记档不改 N011 原文），替换单一 `path-network:main` 全网整体重算。
+4. Task 12——严守 spec §4.7：仅整体脱离资产层、不做逐株脱离；实例身份只存在于脱离命令边界（稳定序枚举＋稳定独立 ID＋撤销栈映射；撤销时源已变化以源当前状态恢复派生；重做复用原 ID）。
+5. Task 13——接触阴影验收降为视觉观察指标（固定 seed/机位/环境对比截图＋人工判读，N026 口径）；亮度比仍测量记档仅作参考、不设数值门槛（规格无该数值要求，降级非规格偏离）。
+6. Task 1——参考底图场景树语义钉死：单一节点、可选中、选中展示既有底图属性面、显隐走图层开关、描摹期默认锁定；底图删除出口首版不提供（用户裁定延后记档）。
+7. Task 14——黄金路径双文件：新增 `stage2-golden-path.spec.ts` 覆盖阶段 2 全链；`stage1-golden-path.spec.ts` 原样保留作既有功能回归。
+
 ## Global Constraints
 
 - 只在 `park-editor/` 内实现；不得 import、引用或运行旧区代码、配置、脚本和资源。旧资产只按本计划列出的文件复制到新区薄适配（来源与许可记录到 `docs/acceptance/stage2/asset-migration.md`），旧区保持原样。
@@ -46,6 +55,8 @@
 ```text
 park-editor/
   src/
+    domain/
+      generation.ts                  # * T3 GeneratedArtifact lods 多档载荷；T4 MATERIAL_ROLES 单源
     generation/
       regionCatalog.ts               # T1…T12 类别生成注册表（区域五类）
       grassRegion.ts                 # T4 草地
@@ -57,9 +68,10 @@ park-editor/
       parkingLayout.ts               # T11 停车布局纯函数
       edgeReuse.ts                   # T10 轮廓边线→路径快照纯函数
       benchmarkRecipe.ts             # T3 双档固定 seed 基准配方
-      generation.worker.ts           # * 请求类型扩展（类别/LOD 档）
-      generationController.ts        # * 注册表派发+分块资产编排
-      roadNetwork.ts                 # * T9 T 字/端点连接与 junction kind
+      generation.worker.ts           # * 请求类型扩展（类别/levels LOD 档）
+      generationController.ts        # * 注册表派发+分块资产编排；T9 连通分量 owner 派发
+      artifactCache.ts               # * T3 按 owner 存取多档载荷
+      roadNetwork.ts                 # * T9 连通分量划分＋T 字/端点连接与 junction kind
       flowerbed.ts                   # * T5 formal-bed 预设分支
     instancing/
       chunkGrid.ts                   # T3 空间分块与块包围体
@@ -68,7 +80,7 @@ park-editor/
       transformGizmo.ts              # T2 Q/W/E/R 变换接线
       cameraController.ts            # * T2 中键环绕/Shift 平移手势
       drawingController.ts           # * T2 locked 消费、T7 路径类别、T10 边线复用交互
-      sceneReconciler.ts             # * T3 消费分块实例池
+      sceneReconciler.ts             # * T3 消费分块实例池；T9 多网络 owner 消费
     state/editorStore.ts             # * 三区布局/折叠/资产库/工具/路径类别状态
     ui/
       SceneTree.tsx                  # T1 对象级场景树+图层入口
@@ -91,6 +103,7 @@ park-editor/
     persistence/recoveryDb.ts        # * T13 多项目残留
     persistence/recoveryService.ts   # * T13 单例化
   viewer-template/src/viewer.ts      # * T3 分块加载+LOD 策略
+  viewer-template/src/snapshotLoader.ts # * T3 v2 分块/LOD 快照加载
   tests/unit/（各任务同目录镜像）
   tests/e2e/（layout*、navigation-transform、asset-library、perf-benchmark、grass-water、plaza-formal-bed、road-presets、wall、hedge、junction-extensions、edge-reuse、parking、detach、hygiene、stage2-golden-path）
   docs/acceptance/stage2/
@@ -114,11 +127,11 @@ park-editor/
 
 **Steps:**
 
-- [ ] **Step 1: 写场景树推导失败测试**：`buildSceneTree` 依次产出：项目底座（固定节点，不可删）、五个图层分组、各分组下区域/路径/独立资产/参考底图节点；节点带 `kind/id/name/layerId/visible`；空项目只含底座与图层。选中节点触发既有选择命令；显隐走图层开关（不做对象级显隐）。
+- [ ] **Step 1: 写场景树推导失败测试**：`buildSceneTree` 依次产出：项目底座（固定节点，不可删）、五个图层分组、各分组下区域/路径/独立资产/参考底图节点；节点带 `kind/id/name/layerId/visible`；空项目只含底座与图层。选中节点触发既有选择命令；显隐走图层开关（不做对象级显隐）。参考底图语义（2026-11-20 裁定）：底图为场景树单一节点（图层分组下），沿用既有项目对象与选择机制、不新增场景对象体系；可选中，选中后右侧＝既有底图属性面（变换/透明度/显隐/复位，不扩参数）；显隐走图层开关；描摹期默认锁定（spec §7.1）；底图删除出口首版不提供（用户裁定延后记档）。
 - [ ] **Step 2: 确认红灯** `npm run test:unit -- tests/unit/sceneTree.test.ts`。
 - [ ] **Step 3: 实现纯推导与三区 Grid**：CSS Grid 改为 顶栏/左工具栏/（视口+右栏）/底部资产库/状态栏；右栏内部 flex 纵向 40/60 两块，各自折叠按钮，折叠时另一块 `flex:1` 占满；上下文属性不随选择自动开合（保持用户折叠态）。pure3d 仍隐藏全部 UI。旧 `Drawers.tsx` 移除，图层入口在场景树顶部，收进右栏。
 - [ ] **Step 4: 单一上下文属性**：`ContextPanel` 改为单内容切换——选中对象（沿既有区域/路径/资产/底图属性面，本任务不扩参数）、正在绘制/放置（当前工具与预设）、空闲＝园区全局属性（项目名称、单位、场地概况、环境、网格、参考底图入口）。删除并列标签/重复入口。
-- [ ] **Step 5: e2e 与轻门**：更新 `layout.spec.ts`——三区默认全开；折叠场景树→属性占满；折叠属性→场景树占满；底部折叠成窄条再展开；场景树点选区域→视口选中同步；图层显隐生效；pure3d 全隐。跑 `npm run test:e2e -- tests/e2e/layout.spec.ts && npm run test:unit -- tests/unit/sceneTree.test.ts && npm run typecheck`。
+- [ ] **Step 5: e2e 与轻门**：更新 `layout.spec.ts`——三区默认全开；折叠场景树→属性占满；折叠属性→场景树占满；底部折叠成窄条再展开；场景树点选区域→视口选中同步；场景树点选参考底图→右侧显示既有底图属性面；图层显隐生效；pure3d 全隐。跑 `npm run test:e2e -- tests/e2e/layout.spec.ts && npm run test:unit -- tests/unit/sceneTree.test.ts && npm run typecheck`。
 
 ### Task 2: 场景导航、Q/W/E/R 变换 gizmo、资产库卡片与状态栏（重门①＋过目①）
 
@@ -149,16 +162,17 @@ park-editor/
 
 **Files:**
 - Create: `park-editor/src/instancing/chunkGrid.ts`、`park-editor/src/instancing/instancedPool.ts`、`park-editor/src/generation/benchmarkRecipe.ts`、`park-editor/tests/e2e/perf-benchmark.spec.ts`、`park-editor/docs/acceptance/stage2/perf-smoke.md`
-- Modify: `src/assets/geometryRegistry.ts`（补 LOD 档）、`src/generation/generation.worker.ts`、`generationController.ts`、`src/runtime/sceneReconciler.ts`、`src/snapshot/manifest.ts`、`snapshotBuilder.ts`、`viewer-template/src/viewer.ts`、`playwright.config.ts`（e2e 降载开关）
+- Modify: `src/domain/generation.ts`（`GeneratedArtifact` 多档 `lods` 扩展）、`src/generation/artifactCache.ts`（按 owner 存取多档载荷）、`src/assets/geometryRegistry.ts`（补 LOD 档）、`src/generation/generation.worker.ts`、`generationController.ts`、`src/runtime/sceneReconciler.ts`、`src/snapshot/manifest.ts`、`snapshotBuilder.ts`、`viewer-template/src/viewer.ts`、`viewer-template/src/snapshotLoader.ts`（v2 加载）、`playwright.config.ts`（e2e 降载开关）
 - Test: `park-editor/tests/unit/chunkGrid.test.ts`、`tests/unit/instancedPool.test.ts`
 
 **Interfaces:**
-- Consumes: `GeneratedArtifact`（扩展 `lodLevel` 与分块实例表）、`ArtifactCache`。
-- Produces: `buildChunkGrid(instances, cellSize): Chunk[]`；`InstancedPool.sync(chunks)`（块级 frustum＋距离裁剪、块内按 `(assetId,preset,lod)` 组 `InstancedMesh`、LOD 距离切换带滞后）；`BENCHMARK_RECIPES: { '20k-igpu'; '100k-dgpu' }`（固定 seed 三资产混合配方）；快照 manifest v2（分块/LOD）。
+- Consumes: `GeneratedArtifact`（扩展多档载荷 `lods` 与分块实例表）、`ArtifactCache`（一 owner 一条缓存，载荷含全部已请求档位）。
+- Produces: `buildChunkGrid(instances, cellSize): Chunk[]`；`InstancedPool.sync(chunks)`（块级 frustum＋距离裁剪、块内按 `(assetId,preset,level)` 组 `InstancedMesh`、LOD 距离切换带滞后）；`BENCHMARK_RECIPES: { '20k-igpu'; '100k-dgpu' }`（固定 seed 三资产混合配方）；快照 manifest v2（分块/按档几何）。
+- 命名与语义（2026-11-20 裁定）：LOD 字段全链统一 `level` 命名族——标量 `level: ProceduralLevel`（沿阶段 1 契约）、Worker 请求 `levels?: ProceduralLevel[]`（缺省＝全三档，单次执行返回所请求各档）、多档载荷 `lods`（按 `ProceduralLevel` 寻址的几何表，仅资产实例类 artifact；表面/构造类维持单 `geometry`）；禁止 `lodLevel` 命名。多档 LOD＝同一设计对象的不同表现（单 Artifact、单缓存条目、单实例源），不是多个独立资产；材质按 `(assetId,preset,level)` 共享（N025）。
 
 **Steps:**
 
-- [ ] **Step 1: 写分块与 LOD 失败测试**：同 cell 实例聚为一 chunk（含包围球）；跨 cell 正确切分；LOD 距离带切换（进入阈值 `d1`、退出阈值 `1.2×d1` 滞后）；块内同 `(assetId,preset,lod)` 恰一组；LOD 切换不改变实例业务 ID；裁剪只影响渲染不影响数据。
+- [ ] **Step 1: 写分块与 LOD 失败测试**：同 cell 实例聚为一 chunk（含包围球）；跨 cell 正确切分；LOD 距离带切换（进入阈值 `d1`、退出阈值 `1.2×d1` 滞后）；块内同 `(assetId,preset,level)` 恰一组；LOD 切换不改变实例业务 ID；裁剪只影响渲染不影响数据；多档全链断言——同一设计对象三档经生成→`ArtifactCache` 缓存→快照保存→`snapshotLoader` 加载→距离切档全链成立（验收不以「Worker 返回多档结果」为满足）。
 - [ ] **Step 2: 确认红灯** `npm run test:unit -- tests/unit/chunkGrid.test.ts tests/unit/instancedPool.test.ts`。
 - [ ] **Step 3: LOD 几何补档**：geometryRegistry 为三资产补齐 high/mid/low 三档构建（香樟补 mid/low、芒草葱莲补 low；同一构建器按 level 参数，旧资产本有 LOD 能力）；Worker 请求增加 levels 字段，一次返回该 owner 需要的全部档位。
 - [ ] **Step 4: 实例池与接线**：花坛散布产物改走分块（`flowerbed.ts` 输出实例表→`generationController` 组块→`sceneReconciler` 经 `InstancedPool` 建 InstancedMesh；独立资产仍逐个 Mesh）；块大小与 LOD 阈值先取初始值（cell 8m、切换 35m/80m），冒烟后按数据定档并记档依据。
@@ -175,16 +189,18 @@ park-editor/
 
 **Files:**
 - Create: `park-editor/src/generation/regionCatalog.ts`、`grassRegion.ts`、`waterRegion.ts`
-- Modify: `generation.worker.ts`、`generationController.ts`、`materialRegistry.ts`、`ContextPanel.tsx`（类别参数面）
+- Modify: `src/domain/generation.ts`（建 `MATERIAL_ROLES` 单源）、`generation.worker.ts`、`generationController.ts`、`materialRegistry.ts`（改消费 `MaterialRole`）、`ContextPanel.tsx`（类别参数面）
 - Test: `park-editor/tests/unit/regionCatalog.test.ts`、`tests/unit/grassWater.test.ts`、`tests/e2e/grass-water.spec.ts`
 
 **Interfaces:**
-- Consumes: `Region`、`REGION_PRESET_CATALOG`（既有目录全为真）。
+- Consumes: `Region`、`REGION_PRESET_CATALOG`（目录数据保持全量五类不动）。
 - Produces: `registerRegionBuilder(category, builder)`；`buildGrassRegion(region, preset)`、`buildWaterRegion(region, preset)`（Worker 端纯函数，返回几何＋材质描述＋可选实例表）；草地/水面进入「选类别即生成、换预设原位重算」。
+- Role 单源（2026-11-20 裁定）：`MATERIAL_ROLES` 常量＋`MaterialRole` 派生 union 单源于 `domain/generation.ts`；`GeneratedArtifact.role`、materialRegistry 描述符、manifest v2（role 自裸 `string` 类型化）与全部生成器只消费该单源，禁止生成器自定义材质角色字面量；本任务扩 `grass`/`water`/`waterShore`（T7 扩 `wall`、T8 扩 `hedge`）——新增 Role 时生成/缓存/序列化/加载/渲染链路由编译期强制一致。
+- 类别注册≠生成能力（2026-11-20 裁定）：UI 可生成类别列表＝已注册 builder 派生，渐进点亮（本任务亮草地/水面，T5 亮广场，T11 亮停车场）；未注册类别不可见、不可触发无效生成；注册表内部保留中性轮廓守卫（未注册类别不提交 Worker）。
 
 **Steps:**
 
-- [ ] **Step 1: 写注册表与生成失败测试**：五类均有注册；未注册类别保持中性轮廓不提交 Worker；草地在两预设下产出草皮层几何与材质描述（与场地齐平、噪声参数差异）；水面产出盆体（下沉深度参数）＋水面材质＋驳岸差异（自然＝渐变驳岸带／硬质＝硬质收边）；seed 恒定输出恒定。
+- [ ] **Step 1: 写注册表与生成失败测试**：已注册类别（花坛/草地/水面）进入可生成列表；未注册类别（广场/停车场）不显示、不可触发且注册表守卫不提交 Worker；`MaterialRole` 单源断言（materialRegistry/manifest 与 domain 同源、生成器无本地角色字面量）；草地在两预设下产出草皮层几何与材质描述（与场地齐平、噪声参数差异）；水面产出盆体（下沉深度参数）＋水面材质＋驳岸差异（自然＝渐变驳岸带／硬质＝硬质收边）；seed 恒定输出恒定。
 - [ ] **Step 2: 确认红灯** `npm run test:unit -- tests/unit/regionCatalog.test.ts tests/unit/grassWater.test.ts`。
 - [ ] **Step 3: 实现**：`generationController` 撤除花坛专用分支改注册表派发；草地＝齐平草皮层（y 偏移防 z-fight）＋程序化草纹/粗糙度噪声＋轻微起伏（幅度 2–5cm，纯视觉不作高程输入）；水面＝浅水盆体（壁面＋底）＋半透明水面材质＋轻微水波噪声；自然驳岸带 0.4m 渐变，硬质驳岸直壁收边。材质描述走 materialRegistry 新 role（`grass`/`water`/`waterShore`）。
 - [ ] **Step 4: e2e 与轻门**：绘制→选草地/水面→立即生成；换预设原位重算；参数（下沉深度/起伏）可调；撤销/重做覆盖类别与预设变更；水面近景截图留档。`npm run test:e2e -- tests/e2e/grass-water.spec.ts && npm run typecheck`。
@@ -233,7 +249,7 @@ park-editor/
 
 **Files:**
 - Create: `park-editor/src/generation/wallPath.ts`
-- Modify: `generation.worker.ts`/`generationController.ts`（wall 类别）、`drawingController.ts`、`ContextPanel.tsx`（墙参数：高度/厚度/柱距）
+- Modify: `src/domain/generation.ts`（`MATERIAL_ROLES` 扩 `wall`）、`generation.worker.ts`/`generationController.ts`（wall 类别）、`drawingController.ts`、`ContextPanel.tsx`（墙参数：高度/厚度/柱距）
 - Test: `park-editor/tests/unit/wallPath.test.ts`、`tests/e2e/wall.spec.ts`
 
 **Interfaces:**
@@ -250,7 +266,7 @@ park-editor/
 
 **Files:**
 - Create: `park-editor/src/generation/hedgePath.ts`、`src/assets/legacy/tree/shrub/shrubShapeProfile.ts`、`src/assets/legacy/tree/euonymus/*`（4 文件）
-- Modify: `generation.worker.ts`/`generationController.ts`、`geometryRegistry.ts`、`materialRegistry.ts`、`catalog.ts`、`viewerZip.ts`
+- Modify: `src/domain/generation.ts`（`MATERIAL_ROLES` 扩 `hedge`）、`generation.worker.ts`/`generationController.ts`、`geometryRegistry.ts`、`materialRegistry.ts`、`catalog.ts`、`viewerZip.ts`
 - Test: `park-editor/tests/unit/hedgePath.test.ts`、`tests/unit/assetMigration3.test.ts`、`tests/e2e/hedge.spec.ts`
 
 **Interfaces:**
@@ -268,20 +284,21 @@ park-editor/
 
 ## 批次 E–H：路口扩展、边线复用、停车场、脱离
 
-### Task 9: T 字与端点连接、节点编辑重算与撤销
+### Task 9: T 字与端点连接、连通网络局部重算与撤销
 
 **Files:**
-- Modify: `park-editor/src/generation/roadNetwork.ts`（junction 检测扩展）、`ContextPanel.tsx`
+- Modify: `park-editor/src/generation/roadNetwork.ts`（连通分量划分＋junction 检测扩展）、`generationController.ts`（分量 owner 派发）、`sceneReconciler.ts`（多网络 owner 消费）、`ContextPanel.tsx`
 - Test: `park-editor/tests/unit/roadNetworkJunctions.test.ts`、`tests/e2e/junction-extensions.spec.ts`
 
 **Interfaces:**
 - Consumes: 既有线段求交与并集路面。
-- Produces: junction kind 扩展为 `'cross' | 'tee' | 'corner' | 'end'`（十字/T 字〔端点落于段内〕/拐角〔端点接端点成折角〕/端点对接）；各 kind 路缘与人行道整体重算不叠面（阶段 1 遗留①闭合）；检测容差参数化（吸附距离）。
+- Produces: junction kind 扩展为 `'cross' | 'tee' | 'corner' | 'end'`（十字/T 字〔端点落于段内〕/拐角〔端点接端点成折角〕/端点对接）；各 kind 路缘与人行道重算不叠面（阶段 1 遗留①闭合）；检测容差参数化（吸附距离）。
+- 连通网络局部重算（2026-11-20 裁定，替换单一 `path-network:main` 全网整体重算）：道路按连通关系划分为独立连通网络；`OwnerRef` 沿用 `kind:'path-network'`、id 按分量多例化——分量 ID 由成员道路 ID 排序确定性推导（保存/重开/重生成恒等，N018），道路合并/分离＝产生新分量 ID（定义行为）；道路修改、删除、连接关系变化只重算受影响网络，不连通网络互不影响；不引入通用依赖图。记档：连通分量粒度＝N011「只重算受影响路段和相连路口」的首版落地粒度（网络内并集路面使段级隔离无独立几何意义），不改 N011 原文。
 
 **Steps:**
 
-- [ ] **Step 1: 失败测试**：T 字（端点在段内容差内）、拐角、端点对接各自归类正确；近距不误判多 kind；三类路口路面/路缘整体重算且差分截图无叠面；拖动任一相关路径节点→路网整体重算→撤销/重做恢复（spec §10 路口验收）。
-- [ ] **Step 2: 确认红灯 → 实现检测与重算归属**（路网 owner 已整体重算，补 kind 语义与路缘差异）。
+- [ ] **Step 1: 失败测试**：T 字（端点在段内容差内）、拐角、端点对接各自归类正确；近距不误判多 kind；三类路口路面/路缘重算且差分截图无叠面；拖动任一相关路径节点→仅其所属连通网络重算→撤销/重做恢复（spec §10 路口验收）。隔离断言三条：①修改某连通网络内道路，只重算该网络（其它网络 artifact 零重生成）；②修改一个独立网络不影响其它独立网络；③删除/新增道路导致连通关系变化时，正确合并/分离受影响网络并更新分量 ID。
+- [ ] **Step 2: 确认红灯 → 实现检测与重算归属**（连通分量划分＋分量 owner 派发替换全网单 owner；补 kind 语义与路缘差异）。
 - [ ] **Step 3: 轻门**：受影响 e2e（三 kind 近景截图、节点拖动录迹）＋unit＋typecheck。
 
 ### Task 10: 轮廓边线转路径快照
@@ -327,11 +344,11 @@ park-editor/
 
 **Interfaces:**
 - Consumes: `ArtifactCache` 中该 owner 的实例表。
-- Produces: `detach-asset-layer` 语义命令——把区域/路径的派生资产实例全部转为独立资产（世界变换、图层与独立资产一致、名称带来源）；执行后该 owner 后续预设/参数修改只重算表面构造不再生成这些资产；区域/路径表面仍归设计源管理；撤销一条命令恢复派生态。
+- Produces: `detach-asset-layer` 语义命令——把区域/路径的派生资产实例全部转为独立资产（世界变换、图层与独立资产一致、名称带来源）；执行后该 owner 后续预设/参数修改只重算表面构造不再生成这些资产；区域/路径表面仍归设计源管理；撤销一条命令恢复派生态。身份与撤销语义（2026-11-20 裁定，严守 spec §4.7——仅整体脱离、不做逐株脱离，不为派生实例建持久身份体系）：实例身份只存在于脱离命令边界——按该 owner 当前实例表稳定序枚举，脱离时为每个独立资产分配稳定独立 ID，撤销栈持有「独立资产↔原派生实例」映射；撤销＝删除独立资产、恢复派生态（若源在脱离后已重生成，以源当前状态恢复派生，不回滚源）；重做复用原独立 ID 不重新分配；脱离资产随保存/重开与查看器导出保留。
 
 **Steps:**
 
-- [ ] **Step 1: 失败测试**：脱离后独立资产逐株可选可变换；原区域改密度/预设→表面重算而脱离资产不动（diff 断言）；撤销恢复派生关系（改预设又整体重算）；脱离资产随项目保存/重开、进入快照；导出健康检查不受脱离影响。
+- [ ] **Step 1: 失败测试**：脱离后独立资产逐株可选可变换；原区域改密度/预设→表面重算而脱离资产不动（diff 断言）；撤销恢复派生关系（改预设又整体重算）；脱离资产随项目保存/重开、进入快照；导出健康检查不受脱离影响；重做复用原独立资产 ID（断言不重新分配）；源在脱离后已重生成时撤销脱离→按源当前状态恢复派生（不回滚源）。
 - [ ] **Step 2: 确认红灯 → 实现**（命令补丁＋controller 分支＋UI 按钮「脱离资产层」带确认提示）。
 - [ ] **Step 3: 轻门**：受影响 e2e（脱离前后差分截图、撤销链路）＋unit＋typecheck。
 
@@ -351,14 +368,14 @@ park-editor/
 - [ ] **recovery 多项目**：IndexedDB 恢复点按项目 ID 隔离，删除/新建项目不残留他项目恢复点；`recoveryService` 模块级单例（重复导入同实例，单测断言）。
 - [ ] **snapshotBuilder 三项**：构建前路径自检（缺失 owner 显式报错而非空快照）；`layerIdOf` 消除单图层假设（多图层对象按各自 layerId 落显隐状态）；`REFERENCE_LAYER_ID` 收敛单源（单测断言两模块同源引用）。
 - [ ] **类型卫生**：MOUSE 双重断言收敛为一次类型安全断言；viewerZip 冗余三元删除（diff 等价性由既有 16 测试守卫）。
-- [ ] **接触阴影定档**：N025 框架内增强近景接触（阴影偏差/近距 bias 或补光项），复测亮度比目标 ≥0.90（阶段 1 记录 0.87），截图对比留档；不达标如实记档不强行调过。
+- [ ] **接触阴影定档**：N025 框架内增强近景接触（阴影偏差/近距 bias 或补光项）；验收＝视觉观察指标——固定 seed/机位/环境前后对比截图＋人工判读（N026 口径）；亮度比仍测量并记档仅作参考（阶段 1 记录 0.87 留作参考基线；测量条件＝机位/灯光/曝光/渲染参数/ROI/计算公式，随验收材料固定记录），不设数值门槛（2026-11-20 用户裁定降级；规格本无该数值要求，降级非规格偏离）。
 - [ ] **重门⑥**：全量门＋独立评审，处置后提交。
 
 ### Task 14: 双档性能正式验收与全链收口（重门⑦）
 
 **Files:**
-- Create: `park-editor/docs/acceptance/stage2/README.md`
-- Modify: `tests/e2e/stage1-golden-path.spec.ts`（升级为阶段 2 黄金路径）、`tests/e2e/perf-benchmark.spec.ts`（验收模式）
+- Create: `park-editor/docs/acceptance/stage2/README.md`、`park-editor/tests/e2e/stage2-golden-path.spec.ts`（阶段 2 黄金路径）
+- Modify: `tests/e2e/perf-benchmark.spec.ts`（验收模式）；`tests/e2e/stage1-golden-path.spec.ts` 原样保留作既有功能回归（不修改、不覆盖）
 
 **Interfaces:**
 - Consumes: 全部前序任务公开接口。
@@ -368,7 +385,7 @@ park-editor/
 
 - [ ] **Step 1: 冻结测试条件**：与用户确认并冻结清单——核显机型（待用户提供）/独显 RTX 2080 Ti、驱动版本、OS、Chrome 稳定版、1920×1080、画质档定义（默认画质：阴影开＋LOD 自动＋pixelRatio 1.0，写入报告）、p95 操作集（选择/绘制顶点/调参数/整体变换）与样本数、场景 seed 与资产构成。冻结后不得测后择优。
 - [ ] **Step 2: 正式双档测量**：预热 10s 后连续 60s×每档，平均 fps≥30 达标；同时测量可见反馈 p95＜100ms、单区域/路径重算 p95＜2s（扩到新类别）、加载/保存/导出耗时单列；核显档若机型仍未到位，如实标「未验证—待硬件」并单独收口，不得以独显代测冒充。
-- [ ] **Step 3: 黄金路径升级回归**：空白底座→草地/水面/广场/停车场各一→花坛两预设→道路四预设与 T 字/拐角→围墙/绿篱→边线转路径→放树与资产库新资产→整体变换→脱离→底图描摹→保存/恢复→导出查看器（分块+LOD 同机位对照、视图复位、图层显隐）→撤销/重做穿插全程。阶段 1 既有 spec 全量通过。
+- [ ] **Step 3: 黄金路径回归（双文件，2026-11-20 裁定取代「升级改写」方案）**：新增 `stage2-golden-path.spec.ts` 覆盖阶段 2 全链——空白底座→草地/水面/广场/停车场各一→花坛两预设→道路四预设与 T 字/拐角→围墙/绿篱→边线转路径→放树与资产库新资产→整体变换→脱离→底图描摹→保存/恢复→导出查看器（分块+LOD 同机位对照、视图复位、图层显隐）→撤销/重做穿插全程；`stage1-golden-path.spec.ts` 原样保留作既有功能回归，两者均须全量通过。
 - [ ] **Step 4: 全量重门⑦＋隔离实测**：lint/typecheck/check:isolation/全量 unit/全量 e2e/build＋`verify:isolation`（临时排除旧区独立实测，含查看器空目录安装构建）＋独立评审终轮。
 - [ ] **Step 5: 证据集与收尾**：`docs/acceptance/stage2/README.md` 链接全部测试输出、性能报告（含冒烟迭代史）、近中远与各预设差分截图、迁移记录、遗留清单（预计仅剩：e2e 直读 store 延后项＋新记观察位）。向用户报告实际结果；阶段 3 计划待用户确认后另行编写，不自动开始。
 
@@ -386,7 +403,7 @@ park-editor/
 | D 线状 | 6 道路四预设 | 轻 | — |
 | | 7 围墙 | 轻 | — |
 | | 8 绿篱＋迁移 | **重④** | — |
-| E 路口 | 9 T/端点/撤销 | 轻 | — |
+| E 路口 | 9 T/端点/连通网络局部重算 | 轻 | — |
 | F 边线 | 10 边线转路径 | 轻 | — |
 | G 停车 | 11 停车布局 | **重⑤** | — |
 | H 脱离 | 12 整体脱离 | 轻 | — |
