@@ -113,25 +113,14 @@ test('textarea, select and nested contenteditable input never run project undo',
   expect(await readProjectHistory(page)).toEqual(before);
 });
 
-test('Escape closes only the top drawer and otherwise leaves pure3d', async ({ page }) => {
+test('Escape keeps docked panels open and exits pure3d only when active', async ({ page }) => {
   await page.goto('/');
-  const assets = page.getByRole('button', { name: '资产库', exact: true });
-  const scene = page.getByRole('button', { name: '场景／图层', exact: true });
-  await assets.focus();
-  await page.keyboard.press('Enter');
+  // 停靠面板（Task 1）不进 Esc 关闭链：空闲 Esc 不折叠任何停靠区。
+  await expect(page.getByTestId('scene-tree')).toBeVisible();
   await expect(page.getByTestId('asset-drawer')).toBeVisible();
-  await page.keyboard.press('Space');
-  await expect(page.getByTestId('asset-drawer')).toHaveCount(0);
-  await page.keyboard.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('scene-tree')).toBeVisible();
   await expect(page.getByTestId('asset-drawer')).toBeVisible();
-  await scene.focus();
-  await page.keyboard.press('Space');
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('asset-drawer')).toHaveCount(0);
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('scene-drawer')).toHaveCount(0);
 
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await page.getByRole('button', { name: '纯三维', exact: true }).click();
@@ -143,18 +132,16 @@ test('Escape closes only the top drawer and otherwise leaves pure3d', async ({ p
 
 test('menu Escape, outside click and Tab preserve separate overlay and focus behavior', async ({ page }) => {
   await page.goto('/');
-  const scene = page.getByRole('button', { name: '场景／图层', exact: true });
   const view = page.getByRole('button', { name: '视图', exact: true });
   const grid = page.getByRole('button', { name: '网格', exact: true });
-  await scene.click();
+  await expect(page.getByTestId('scene-tree')).toBeVisible();
   await view.click();
   await grid.focus();
   await page.keyboard.press('Escape');
   await expect(view).toHaveAttribute('aria-expanded', 'false');
   await expect(view).toBeFocused();
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('scene-drawer')).toHaveCount(0);
+  // Esc 只关菜单：停靠场景树不受影响。
+  await expect(page.getByTestId('scene-tree')).toBeVisible();
 
   await view.focus();
   await page.keyboard.press('Enter');
@@ -180,8 +167,6 @@ test('menu Escape, outside click and Tab preserve separate overlay and focus beh
 
 test('help lists exactly five shortcuts and Escape closes only the dialog first', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
-  await page.getByRole('button', { name: '场景／图层', exact: true }).click();
   const help = page.getByRole('button', { name: '帮助', exact: true });
   await help.click();
   await page.getByRole('button', { name: '快捷键', exact: true }).click();
@@ -197,40 +182,35 @@ test('help lists exactly five shortcuts and Escape closes only the dialog first'
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(help).toBeFocused();
+  // 对话框关闭后停靠面板仍在场（抽屉 Esc 链已随 Drawers 移除，Task 1）。
+  await expect(page.getByTestId('scene-tree')).toBeVisible();
   await expect(page.getByTestId('asset-drawer')).toBeVisible();
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('asset-drawer')).toHaveCount(0);
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('scene-drawer')).toHaveCount(0);
 });
 
-test('real Chromium captures all Stage 0 acceptance states without viewport resize', async ({ page }) => {
+test('real Chromium captures the docked acceptance states with real layout changes', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#viewport canvas')).toBeVisible();
-  await page.screenshot({ path: 'docs/acceptance/stage0/idle-1440.png', animations: 'disabled' });
+  await page.screenshot({ path: 'docs/acceptance/stage2/task-1-idle-1440.png', animations: 'disabled' });
 
-  await page.getByRole('button', { name: '收起属性', exact: true }).click();
-  await expect(page.locator('.app')).toHaveClass(/right-collapsed/);
-  await page.screenshot({ path: 'docs/acceptance/stage0/right-collapsed.png', animations: 'disabled' });
-  await page.getByRole('button', { name: '展开属性', exact: true }).click();
+  await page.getByRole('button', { name: '收起上下文属性', exact: true }).click();
+  await expect(page.locator('.right-dock')).toHaveClass(/context-collapsed/);
+  await page.screenshot({ path: 'docs/acceptance/stage2/task-1-context-collapsed.png', animations: 'disabled' });
+  await page.getByRole('button', { name: '展开上下文属性', exact: true }).click();
 
+  // 资产库停靠折叠/展开真实改变视口可用高度（停靠取代覆盖层，Task 1）。
   const viewport = page.getByTestId('viewport');
   const before = await viewport.boundingBox();
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
-  await page.getByRole('button', { name: '场景／图层', exact: true }).click();
-  await expect(page.getByTestId('scene-drawer')).toBeVisible();
-  await expect(page.getByTestId('asset-drawer')).toBeVisible();
+  await page.getByRole('button', { name: '收起资产库', exact: true }).click();
+  const collapsedHeight = (await viewport.boundingBox())!.height;
+  expect(collapsedHeight).toBeGreaterThan(before!.height);
+  await page.screenshot({ path: 'docs/acceptance/stage2/task-1-asset-library-collapsed.png', animations: 'disabled' });
+  await page.getByRole('button', { name: '展开资产库', exact: true }).click();
   expect(await viewport.boundingBox()).toEqual(before);
-  await page.screenshot({ path: 'docs/acceptance/stage0/drawers-overlay.png', animations: 'disabled' });
-  await page.keyboard.press('Escape');
-  await page.keyboard.press('Escape');
 
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await page.getByRole('button', { name: '纯三维', exact: true }).click();
   await expect(page.locator('.app')).toHaveClass(/pure3d/);
-  await page.screenshot({ path: 'docs/acceptance/stage0/pure3d.png', animations: 'disabled' });
+  await page.screenshot({ path: 'docs/acceptance/stage2/task-1-pure3d.png', animations: 'disabled' });
   await page.keyboard.press('Escape');
 
   const help = page.getByRole('button', { name: '帮助', exact: true });
@@ -241,5 +221,5 @@ test('real Chromium captures all Stage 0 acceptance states without viewport resi
   await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('button', { name: '关闭', exact: true })).toBeFocused();
-  await page.screenshot({ path: 'docs/acceptance/stage0/help-keyboard.png', animations: 'disabled' });
+  await page.screenshot({ path: 'docs/acceptance/stage2/task-1-help-keyboard.png', animations: 'disabled' });
 });

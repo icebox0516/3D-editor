@@ -144,6 +144,10 @@ test('debounced recovery point survives reload and restores as a new revision', 
   // 完整命令链：画一个花坛区域 + 改名（内容与名称都要能被恢复）。
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
   await page.getByRole('combobox', { name: '区域类别' }).selectOption('flowerbed');
+  // 单一上下文（Task 1）：改名走空闲全局属性面——先点空白地面清空选择。
+  await page.getByRole('button', { name: '选择', exact: true }).click();
+  const emptyGround = await groundToScreen(page, 30, 30);
+  await page.mouse.click(emptyGround.clientX, emptyGround.clientY);
   await page.getByRole('textbox', { name: '项目名称' }).fill('恢复园区');
   const before = await readProjectState(page);
   const recoveredId = before.project.id;

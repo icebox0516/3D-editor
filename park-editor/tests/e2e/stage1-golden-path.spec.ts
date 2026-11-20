@@ -149,6 +149,8 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   expect(state.selection).toBeNull();
   await expect(page.getByTestId('status-selection')).toHaveText('已选 0');
   await expect(page.getByTestId('status-cursor')).toContainText('X 0.00 Y 0.00');
+  // ①′ 空闲全局属性面命名项目（单一上下文〔Task 1〕：⑪ 保存前不再有并行属性面）。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('黄金路径园区');
 
   // ② 导入底图。
   const chooser = page.waitForEvent('filechooser');
@@ -214,8 +216,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   }
   await expectAllReady(page);
 
-  // ⑦ 放香樟并移动/旋转/缩放。
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
+  // ⑦ 放香樟并移动/旋转/缩放（底部资产库默认展开停靠，Task 1）。
   await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();
   const spot = await groundToScreen(page, -12, -8);
   await page.mouse.click(spot.clientX, spot.clientY);
@@ -261,10 +262,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   expect(state.project.assets[0]!.rotationY).toBeCloseTo(Math.PI / 2, 3);
   expect(state.project.assets[0]!.position[0]).toBeCloseTo(-14, 1);
 
-  // ⑨ 图层开关：关闭/恢复道路层（先关闭资产库抽屉，避免其遮挡场景抽屉按钮）。
-  await page.keyboard.press('Escape');
-  await expect(page.getByTestId('asset-drawer')).toHaveCount(0);
-  await page.getByRole('button', { name: '场景／图层', exact: true }).click();
+  // ⑨ 图层开关：关闭/恢复道路层（图层开关收进右栏场景树顶部，Task 1）。
   const pathsToggle = page.getByTestId('layer-toggle-layer-paths');
   await expect(pathsToggle).toHaveAttribute('aria-pressed', 'true');
   await pathsToggle.click();
@@ -309,8 +307,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   expect(JSON.stringify(poseFocused)).not.toBe(JSON.stringify(poseDragged));
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(null));
 
-  // ⑪ 保存 .park.json。
-  await page.getByRole('textbox', { name: '项目名称' }).fill('黄金路径园区');
+  // ⑪ 保存 .park.json（项目名已在 ①′ 空闲态命名——单一上下文〔Task 1〕无并行属性面）。
   const before = await readProjectState(page);
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: '文件', exact: true }).click();

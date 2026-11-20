@@ -34,14 +34,16 @@ button:hover { background: var(--panel-raised); border-color: var(--moss); }
 button[aria-pressed="true"] { color: #17200f; background: var(--active); border-color: var(--active); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
+/* 三区停靠布局（N027 / 计划 Task 1）：顶栏 / 左工具栏 /（视口＋右栏）/ 底部资产库 / 状态栏。 */
 .app {
   display: grid;
-  grid-template: 44px minmax(0, 1fr) 28px / 48px minmax(0, 1fr) 288px;
+  grid-template-rows: 44px minmax(0, 1fr) auto 28px;
+  grid-template-columns: 48px minmax(0, 1fr) 288px;
   height: 100dvh;
   background: #171b19;
 }
-.app.right-collapsed { grid-template-columns: 48px minmax(0, 1fr) 44px; }
 .topbar {
+  grid-row: 1;
   grid-column: 1 / -1;
   display: flex;
   gap: 14px;
@@ -90,7 +92,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .menu-error { margin: 0; color: #ffb4a6; font-size: 12px; }
 
 .left-toolbar {
-  grid-row: 2;
+  grid-row: 2 / 4;
+  grid-column: 1;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -111,6 +114,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .viewport-shell {
   position: relative;
   grid-row: 2;
+  grid-column: 2;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -130,19 +134,88 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   border: 1px solid #a65b5b;
 }
 
-.context-panel {
+/* 右栏：上场景树 40% / 下上下文 60%，各自可折叠；折叠后另一区 flex:1 占满（Task 1）。 */
+.right-dock {
   grid-row: 2;
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   min-width: 0;
-  overflow: auto;
-  padding: 10px;
   background: var(--panel);
   border-left: 1px solid var(--line);
 }
-.context-panel.collapsed { width: 44px; padding: 6px 4px; }
-.context-collapse { width: 100%; margin-bottom: 14px; color: #c6cec3; font-size: 12px; }
-.collapsed .context-collapse { min-height: 58px; padding: 6px 0; writing-mode: vertical-rl; }
+.pane-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 8px 4px 10px;
+  background: #1b211d;
+  border-bottom: 1px solid var(--line);
+}
+.pane-header h2 {
+  margin: 0;
+  color: #eef2eb;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+.pane-header button { min-height: 24px; padding: 2px 8px; font-size: 12px; }
+
+.scene-tree-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 40%;
+  min-height: 0;
+  border-bottom: 1px solid var(--line);
+}
+.right-dock.context-collapsed .scene-tree-pane { flex: 1 1 0; }
+.right-dock.scene-tree-collapsed .scene-tree-pane { flex: 0 0 auto; }
+.scene-tree-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 8px 10px; }
+.tree-root { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.tree-structure-row { display: flex; gap: 8px; align-items: center; min-height: 30px; color: #c8d1c6; font-size: 13px; }
+.tree-layer-row { display: flex; gap: 8px; align-items: center; min-height: 34px; border-bottom: 1px solid #354037; }
+.tree-node-name { color: #dce3d8; font-size: 13px; }
+.tree-children {
+  display: grid;
+  gap: 2px;
+  margin: 3px 0 6px;
+  padding: 0 0 0 10px;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+.tree-node {
+  width: 100%;
+  min-height: 28px;
+  padding: 3px 8px;
+  color: #dce3d8;
+  font-size: 12px;
+  text-align: left;
+}
+.tree-node[data-selected="true"] {
+  color: #17200f;
+  background: var(--active);
+  border-color: var(--active);
+}
+
+.context-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  background: var(--panel);
+}
+.right-dock.context-collapsed .context-panel { flex: 0 0 auto; }
+.context-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 10px; }
+.interaction-hint { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.reference-entry { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; justify-items: start; }
+.reference-entry h3 { margin: 0; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
 .property-content { display: grid; gap: 16px; }
-.property-content h2, .scene-drawer h2, .asset-drawer h2 {
+.property-content h2 {
   margin: 0;
   color: #eef2eb;
   font-size: 13px;
@@ -185,27 +258,15 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .property-content dd { margin: 0; text-align: right; }
 .numeric, .status-bar { font-variant-numeric: tabular-nums; }
 
-.drawer {
-  position: fixed;
-  z-index: 20;
-  background: var(--panel-raised);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 36px #0008;
-}
-.scene-drawer { inset: 44px auto 28px 0; width: 280px; padding: 16px 14px; overflow: auto; }
-.layer-list { margin: 14px 0 0; padding: 0; list-style: none; }
-.layer-list li {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 4px;
-  color: #dce3d8;
-  border-bottom: 1px solid #354037;
+.context-body h2 {
+  margin: 0 0 10px;
+  color: #eef2eb;
   font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .06em;
 }
 .layer-name { flex: 1; }
-.layer-toggle { min-width: 48px; padding: 3px 8px; font-size: 12px; }
+.layer-toggle { min-width: 48px; min-height: 26px; padding: 3px 8px; font-size: 12px; }
 .viewport-diagnostics {
   position: absolute;
   right: 10px;
@@ -224,15 +285,21 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .app.pure3d .viewport-diagnostics { display: none; }
 .layer-visibility { width: 6px; height: 6px; border: 1px solid var(--moss); border-radius: 50%; }
 .layer-visibility[data-visible="true"] { background: var(--active); border-color: var(--active); }
-/* 资产库：底部停靠面板（规格 §5.1——展开高度固定约 280px，不可拖拽调尺寸；
- * 覆盖层形态与左右停靠栏让位：左让工具栏 48px，右让属性栏 288px/折叠 44px）。 */
-.asset-drawer {
-  inset: auto 288px 28px 48px;
+/* 底部资产库停靠容器（计划 Task 1：展开约 280px、可折叠成窄条；卡片内容归 Task 2）。 */
+.asset-library-dock {
+  grid-row: 3;
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
   height: 280px;
-  padding: 12px 14px;
-  overflow-y: auto;
+  min-height: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
 }
-.app.right-collapsed .asset-drawer { right: 44px; }
+.asset-library-dock.collapsed { height: 32px; }
+.asset-library-dock .pane-header { border-bottom: none; }
+.asset-library-dock:not(.collapsed) .pane-header { border-bottom: 1px solid var(--line); }
+.asset-drawer-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 14px; }
 .asset-groups { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .asset-group h3 {
   margin: 0;
@@ -260,6 +327,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 .property-asset-name { margin: 2px 0 8px; color: #eef3ec; font-size: 14px; }
 
 .status-bar {
+  grid-row: 4;
   grid-column: 1 / -1;
   display: flex;
   gap: 20px;
@@ -298,7 +366,8 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
 }
 
 .app.pure3d { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.pure3d .topbar, .pure3d .left-toolbar, .pure3d .context-panel, .pure3d .status-bar, .pure3d .drawer { display: none; }
+.pure3d .topbar, .pure3d .left-toolbar, .pure3d .right-dock, .pure3d .asset-library-dock,
+.pure3d .status-bar { display: none; }
 .app.pure3d .viewport-shell { grid-row: 1; grid-column: 1; }
 
 .help-backdrop {

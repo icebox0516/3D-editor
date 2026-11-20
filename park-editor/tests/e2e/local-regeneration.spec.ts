@@ -148,7 +148,6 @@ async function buildMeasuredScene(page: Page): Promise<void> {
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
   await page.getByRole('combobox', { name: '区域类别' }).selectOption('flowerbed');
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
   await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();
   const spot = await groundToScreen(page, -12, -8);
   await page.mouse.click(spot.clientX, spot.clientY);

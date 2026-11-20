@@ -33,7 +33,14 @@ export interface ReferenceImagePatch {
 /** 数值输入/手势的等比缩放范围（计划 Task 7：clamp 0.1–10）。 */
 export const ASSET_SCALE_MIN = 0.1;
 export const ASSET_SCALE_MAX = 10;
-export interface Selection { kind: 'region' | 'path' | 'asset'; id: string }
+/**
+ * 语义选择（计划 Task 1 底图选择正式化）：在既有三 kind 上扩展 `reference-image`，
+ * 沿用既有 ReferenceImage 项目数据、不新增业务对象；id 固定为场景树底图节点 id。
+ */
+export interface Selection {
+  kind: 'region' | 'path' | 'asset' | 'reference-image';
+  id: string;
+}
 export interface DraftOutline { points: Vec2[]; errors: string[] }
 /** 生成瞬态（非项目数据、不进撤销栈）：owner key → 最新生成状态。 */
 export interface GenerationState {
@@ -41,7 +48,17 @@ export interface GenerationState {
   message?: string;
   elapsedMs?: number;
 }
-interface UiState { rightCollapsed: boolean; sceneOpen: boolean; assetsOpen: boolean; pure3d: boolean }
+/**
+ * 三区停靠布局状态（计划 Task 1）：右栏上场景树/下上下文各自可折叠，
+ * 底部资产库可折叠成窄条；折叠态是用户工作区偏好，不随选择/项目切换重置。
+ */
+export type LayoutPanelId = 'sceneTreeCollapsed' | 'contextCollapsed' | 'assetLibraryCollapsed';
+export interface LayoutState {
+  sceneTreeCollapsed: boolean;
+  contextCollapsed: boolean;
+  assetLibraryCollapsed: boolean;
+}
+interface UiState { layout: LayoutState; pure3d: boolean }
 /** 文件操作结果（Task 9）：保存/打开的成功或失败消息，状态栏可见。 */
 export interface FileStatus { kind: 'info' | 'error'; text: string }
 /** 启动发现的恢复点（Task 10）：非空时渲染恢复对话框，用户必须选择恢复或忽略。 */
@@ -61,7 +78,7 @@ interface EditorState {
   setGridSize(size: number): void;
   toggleLayer(layerId: string): void;
   recordCameraGesture(before: CameraPose, after: CameraPose): void;
-  setTool(tool: ToolId): void; togglePanel(key: keyof UiState): void;
+  setTool(tool: ToolId): void; togglePanel(key: 'pure3d'): void; toggleLayoutPanel(id: LayoutPanelId): void;
   beginPlaceAsset(assetId: ProceduralAssetId): void;
   placeAsset(assetId: ProceduralAssetId, position: Vec3Tuple, rotationY?: number): void;
   updateAssetTransform(assetId: string, transform: AssetTransformPatch, options?: {
@@ -144,14 +161,15 @@ export const useEditorStore = create<EditorState>()((set) => ({
   project: createDefaultProject(), revision: 0, selection: null, tool: 'select',
   placingAssetId: null,
   cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
-  ui: { rightCollapsed: false, sceneOpen: false, assetsOpen: false, pure3d: false },
+  ui: { layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false }, pure3d: false },
   undoStack: [], redoStack: [],
   reset: (project) => set((state) => ({
     project, revision: 0, selection: null, tool: 'select', placingAssetId: null,
     cursor: null, draft: null,
     generation: {},
     undoStack: [], redoStack: [],
-    ui: { ...state.ui, sceneOpen: false, assetsOpen: false },
+    // 停靠折叠态是工作区偏好（计划 Task 1）：打开/新建项目保持用户折叠态。
+    ui: state.ui,
   })),
   execute: (command) => set((state) => {
     const previous = state.undoStack.at(-1);
@@ -214,6 +232,9 @@ export const useEditorStore = create<EditorState>()((set) => ({
     placingAssetId: tool === 'place-asset' ? state.placingAssetId : null,
   })),
   togglePanel: (key) => set((state) => ({ ui: { ...state.ui, [key]: !state.ui[key] } })),
+  toggleLayoutPanel: (id) => set((state) => ({
+    ui: { ...state.ui, layout: { ...state.ui.layout, [id]: !state.ui.layout[id] } },
+  })),
   /** 从资产抽屉选择资产进入放置模式（抽屉保持展开）。 */
   beginPlaceAsset: (assetId) => set({ placingAssetId: assetId, tool: 'place-asset' }),
   /** 单击放置：seed 取同种既有资产数量 % 8（删除后允许复用形态槽）。 */
@@ -274,10 +295,12 @@ export const useEditorStore = create<EditorState>()((set) => ({
       patches,
     });
   },
-  /** 删除当前选中对象：before 对象、after undefined 的单补丁命令并清空选择。 */
+  /** 删除当前选中对象：before 对象、after undefined 的单补丁命令并清空选择。
+   * 参考底图不提供删除出口（2026-11-20 用户裁定延后记档），Delete 对其无操作。 */
   deleteSelection: () => {
     const { project, selection, execute } = useEditorStore.getState();
     if (!selection) return;
+    if (selection.kind === 'reference-image') return;
     if (selection.kind === 'region') {
       const found = findRegion(project, selection.id);
       if (!found) return;

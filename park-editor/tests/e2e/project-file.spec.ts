@@ -139,6 +139,8 @@ async function buildFullScene(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page.getByTestId('base-ready')).toHaveText('ready');
   await parkDevReady(page);
+  // 单一上下文（Task 1）：改名走空闲全局属性面——建场景前先命名。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('验收园区');
 
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
@@ -147,7 +149,7 @@ async function buildFullScene(page: Page): Promise<void> {
   await drawPathByEnter(page, [[-10, 0], [0, 0], [10, 0]]);
   await drawPathByEnter(page, [[0, -10], [0, 10]]);
 
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
+  // 底部资产库默认展开停靠（Task 1）：直接选择香樟。
   await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();
   const spot = await groundToScreen(page, -12, -8);
   await page.mouse.click(spot.clientX, spot.clientY);
@@ -177,7 +179,6 @@ test('save a full scene, reload, reopen the file and continue editing it', async
   // 放置香樟后选中资产，按 F 聚焦——相机变化不经手势命令，
   // 只能靠显式保存前的 captureInitialCamera 固化进设计源。
   await page.keyboard.press('f');
-  await page.getByRole('textbox', { name: '项目名称' }).fill('验收园区');
   const before = await readProjectState(page);
 
   const downloadPromise = page.waitForEvent('download');

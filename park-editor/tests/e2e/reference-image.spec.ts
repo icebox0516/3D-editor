@@ -120,6 +120,9 @@ test('transform inputs update the plane and panel readings; reset restores defau
   await expect(page.getByTestId('base-ready')).toHaveText('ready');
   await importReference(page, fixturePath);
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
+  // 单一上下文（Task 1）：场景树点选底图节点后右侧展示既有底图属性面。
+  await page.getByTestId('tree-node-reference-image').click();
+  await expect(page.getByTestId('reference-fields')).toBeVisible();
 
   // 移动 X / Z、旋转、等比缩放、透明度均更新平面与右侧读数。
   await page.getByRole('spinbutton', { name: '底图位置 X' }).fill('5');
@@ -176,6 +179,8 @@ test('drawing over the reference locks it, tracing still works and the lock can 
   await expect(page.getByTestId('base-ready')).toHaveText('ready');
   await importReference(page, fixturePath);
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
+  // 底图属性面需先经场景树选中（单一上下文）。
+  await page.getByTestId('tree-node-reference-image').click();
   await expect(page.getByRole('checkbox', { name: '锁定底图' })).toBeVisible();
 
   // 激活“绘制区域”自动锁定底图。
@@ -205,7 +210,9 @@ test('drawing over the reference locks it, tracing still works and the lock can 
   const afterClick = await readReferenceState(page);
   expect(afterClick.selection).toBeNull();
 
-  // 用户可手动解锁，再次激活绘制区域又会锁定。
+  // 用户可手动解锁，再次激活绘制区域又会锁定（先经场景树回到底图属性面）。
+  await page.getByTestId('tree-node-reference-image').click();
+  await expect(page.getByRole('checkbox', { name: '锁定底图' })).toBeVisible();
   await page.getByRole('checkbox', { name: '锁定底图' }).uncheck();
   await expect.poll(async () => (await readReferenceState(page)).reference?.locked).toBe(false);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
@@ -226,7 +233,7 @@ test('toggling the reference layer hides the plane without touching the Data URL
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
   const dataUrlBefore = (await readReferenceState(page)).reference?.dataUrl;
 
-  await page.getByRole('button', { name: '场景／图层', exact: true }).click();
+  // 图层开关收进场景树顶部（Task 1）：无需再开抽屉。
   await page.getByTestId('layer-toggle-layer-reference').click();
   const hidden = await readReferenceState(page);
   expect(hidden.referenceLayerVisible).toBe(false);

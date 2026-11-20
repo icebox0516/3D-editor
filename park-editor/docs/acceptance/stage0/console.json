@@ -12,10 +12,10 @@
     "undo and redo work globally but not while editing the project name",
     "Meta undo and redo shortcuts follow the same command history",
     "textarea, select and nested contenteditable input never run project undo",
-    "Escape closes only the top drawer and otherwise leaves pure3d",
+    "Escape keeps docked panels open and exits pure3d only when active",
     "menu Escape, outside click and Tab preserve separate overlay and focus behavior",
     "help lists exactly five shortcuts and Escape closes only the dialog first",
-    "real Chromium captures all Stage 0 acceptance states without viewport resize"
+    "real Chromium captures the docked acceptance states with real layout changes"
   ],
   "totals": {
     "errors": 0,

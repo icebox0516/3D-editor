@@ -7,12 +7,10 @@ const tools: Array<{ id: ToolId; label: string }> = [
   { id: 'draw-path', label: '绘制道路' },
 ];
 
+/** 左工具栏（计划 Task 1）：只承载工具；场景树收进右栏、资产库停靠底部。 */
 export function LeftToolbar() {
   const tool = useEditorStore((state) => state.tool);
-  const sceneOpen = useEditorStore((state) => state.ui.sceneOpen);
-  const assetsOpen = useEditorStore((state) => state.ui.assetsOpen);
   const setTool = useEditorStore((state) => state.setTool);
-  const togglePanel = useEditorStore((state) => state.togglePanel);
 
   return (
     <nav className="left-toolbar" aria-label="工具栏">
@@ -26,9 +24,6 @@ export function LeftToolbar() {
           {item.label}
         </button>
       ))}
-      <span className="toolbar-spacer" />
-      <button type="button" aria-pressed={sceneOpen} onClick={() => togglePanel('sceneOpen')}>场景／图层</button>
-      <button type="button" aria-pressed={assetsOpen} onClick={() => togglePanel('assetsOpen')}>资产库</button>
     </nav>
   );
 }

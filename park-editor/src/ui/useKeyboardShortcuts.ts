@@ -73,12 +73,6 @@ export function useKeyboardShortcuts() {
       if (state.draft) {
         event.preventDefault();
         state.setDraft(null);
-      } else if (state.ui.assetsOpen) {
-        event.preventDefault();
-        state.togglePanel('assetsOpen');
-      } else if (state.ui.sceneOpen) {
-        event.preventDefault();
-        state.togglePanel('sceneOpen');
       } else if (state.ui.pure3d) {
         event.preventDefault();
         state.togglePanel('pure3d');

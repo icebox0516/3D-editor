@@ -163,9 +163,8 @@ async function drawRoadByEnter(page: Page, points: ReadonlyArray<[number, number
   await page.keyboard.press('Enter');
 }
 
-/** 打开资产抽屉并选中香樟：抽屉保持展开、工具进入 place-asset。 */
+/** 选中香樟进入放置：底部资产库默认展开停靠（Task 1）、工具进入 place-asset。 */
 async function armCamphorPlacement(page: Page) {
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
   const drawer = page.getByTestId('asset-drawer');
   await expect(drawer).toBeVisible();
   await drawer.getByRole('button', { name: '香樟', exact: true }).click();

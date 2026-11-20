@@ -81,9 +81,8 @@ test('layer visibility is a semantic command projected into the runtime', async 
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/');
   await expect(page.getByTestId('base-ready')).toHaveText('ready');
-  await page.getByRole('button', { name: '场景／图层', exact: true }).click();
-
-  const layerNames = page.locator('.layer-list .layer-name');
+  // 图层开关收进右栏场景树顶部（Task 1）：默认在场，无需再开抽屉。
+  const layerNames = page.locator('.tree-layer-row .layer-name');
   await expect(layerNames).toHaveCount(5);
   await expect(layerNames).toHaveText(['地面', '区域', '道路', '资产', '参考底图']);
   await expect(page.getByRole('button', { name: '切换参考底图图层' })).toHaveAttribute('aria-pressed', 'false');
@@ -125,7 +124,8 @@ test('one orbit gesture commits one reversible camera command and focusBounds fr
 
   const afterGesture = await readProject(page);
   const after = await page.evaluate(() => window.__PARK_EDITOR_DEV__!.getCameraPose());
-  expect(afterGesture.camera).toEqual(after);
+  // 停靠布局（Task 1）改变视口高度 → 轨道手势浮点末位随画布尺寸漂移，改容差比较。
+  expectPoseClose(afterGesture.camera, after);
   expect(afterGesture.undo).toBe(initial.undo + 1);
 
   await page.locator('h1').click();

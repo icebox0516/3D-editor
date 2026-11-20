@@ -16,9 +16,10 @@ const CATEGORY_LABELS: Record<AssetCategoryId, string> = {
 };
 
 /**
- * 资产库（底部停靠面板，产品规格 §5.1/§5.5）：按 category 最小分组——
- * 分组标题 + 组内卡片平铺。首版边界（§5.5）：不做类别筛选/搜索/收藏/右键菜单。
- * 选择资产进入放置模式，面板保持展开（Task 7 既有行为）。
+ * 资产库内容（产品规格 §5.1/§5.5）：自阶段 1 沿用的最小分组卡片雏形——
+ * 分组标题 + 组内条目平铺；外壳（停靠容器与折叠行为）由 App 的
+ * asset-library-dock 承载（计划 Task 1）。选择资产进入放置模式，面板保持展开。
+ * 首版边界（§5.5）：不做类别筛选/搜索/收藏/右键菜单。
  */
 export function AssetDrawer() {
   const tool = useEditorStore((state) => state.tool);
@@ -26,8 +27,7 @@ export function AssetDrawer() {
   const beginPlaceAsset = useEditorStore((state) => state.beginPlaceAsset);
 
   return (
-    <aside data-testid="asset-drawer" className="drawer asset-drawer" aria-label="资产库">
-      <h2>资产库</h2>
+    <div className="asset-drawer-body">
       <div className="asset-groups">
         {groupAssetCatalog().map((group) => (
           <section
@@ -56,6 +56,6 @@ export function AssetDrawer() {
         ))}
       </div>
       <p className="asset-hint">选中后在支撑面单击放置；R 旋转预览；W/E/R 移动/旋转/缩放；F 聚焦；Q 选择；Delete 删除</p>
-    </aside>
+    </div>
   );
 }

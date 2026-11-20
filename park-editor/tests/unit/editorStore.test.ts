@@ -6,7 +6,10 @@ beforeEach(() => {
   useEditorStore.getState().reset(createDefaultProject('store-test'));
   useEditorStore.setState({
     selection: null,
-    ui: { rightCollapsed: false, sceneOpen: false, assetsOpen: false, pure3d: false },
+    ui: {
+      layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false },
+      pure3d: false,
+    },
   });
 });
 it('executes, undoes and redoes a semantic rename', () => {
@@ -22,8 +25,8 @@ it('clears redo after a new branch and keeps panels manually controlled', () => 
   const store = useEditorStore.getState();
   store.renameProject('A'); store.undo(); store.renameProject('B');
   expect(useEditorStore.getState().redoStack).toHaveLength(0);
-  useEditorStore.getState().togglePanel('rightCollapsed');
-  expect(useEditorStore.getState().ui.rightCollapsed).toBe(true);
+  useEditorStore.getState().toggleLayoutPanel('contextCollapsed');
+  expect(useEditorStore.getState().ui.layout.contextCollapsed).toBe(true);
 });
 
 it('tracks revision through history and ignores empty undo/redo no-ops', () => {
@@ -46,9 +49,9 @@ it('resets project history and transient state while preserving manual view pref
   store.renameProject('A');
   store.undo();
   store.setTool('pan');
-  store.togglePanel('rightCollapsed');
-  store.togglePanel('sceneOpen');
-  store.togglePanel('assetsOpen');
+  store.toggleLayoutPanel('contextCollapsed');
+  store.toggleLayoutPanel('sceneTreeCollapsed');
+  store.toggleLayoutPanel('assetLibraryCollapsed');
   store.togglePanel('pure3d');
   useEditorStore.setState({ selection: { kind: 'region', id: 'r1' } });
   const replacement = createDefaultProject('replacement');
@@ -63,7 +66,10 @@ it('resets project history and transient state while preserving manual view pref
   expect(state.undoStack).toEqual([]);
   expect(state.redoStack).toEqual([]);
   expect(state.ui).toEqual({
-    rightCollapsed: true, sceneOpen: false, assetsOpen: false, pure3d: true,
+    layout: {
+      sceneTreeCollapsed: true, contextCollapsed: true, assetLibraryCollapsed: true,
+    },
+    pure3d: true,
   });
 });
 

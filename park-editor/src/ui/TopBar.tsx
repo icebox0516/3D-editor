@@ -31,11 +31,12 @@ interface MenuDefinition {
 
 export function TopBar({ onHelp }: TopBarProps) {
   const gridVisible = useEditorStore((state) => state.project.grid.visible);
-  const rightCollapsed = useEditorStore((state) => state.ui.rightCollapsed);
+  const contextCollapsed = useEditorStore((state) => state.ui.layout.contextCollapsed);
   const pure3d = useEditorStore((state) => state.ui.pure3d);
   const reset = useEditorStore((state) => state.reset);
   const toggleGrid = useEditorStore((state) => state.toggleGrid);
   const togglePanel = useEditorStore((state) => state.togglePanel);
+  const toggleLayoutPanel = useEditorStore((state) => state.toggleLayoutPanel);
   const undo = useEditorStore((state) => state.undo);
   const redo = useEditorStore((state) => state.redo);
   const importReference = useEditorStore((state) => state.importReferenceImage);
@@ -152,7 +153,7 @@ export function TopBar({ onHelp }: TopBarProps) {
     {
       id: 'view', label: '视图', commands: [
         { label: '网格', action: toggleGrid, pressed: gridVisible },
-        { label: '属性面板', action: () => togglePanel('rightCollapsed'), pressed: !rightCollapsed },
+        { label: '属性面板', action: () => toggleLayoutPanel('contextCollapsed'), pressed: !contextCollapsed },
         { label: '纯三维', action: () => togglePanel('pure3d'), pressed: pure3d },
       ],
     },

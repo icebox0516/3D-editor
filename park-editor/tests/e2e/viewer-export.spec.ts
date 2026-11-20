@@ -115,6 +115,8 @@ async function buildExportScene(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page.getByTestId('base-ready')).toHaveText('ready');
   await parkDevReady(page);
+  // 单一上下文（Task 1）：改名走空闲全局属性面——建场景前先命名。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('导出验收园区');
 
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
@@ -123,7 +125,6 @@ async function buildExportScene(page: Page): Promise<void> {
   await drawPathByEnter(page, [[-10, 0], [0, 0], [10, 0]]);
   await drawPathByEnter(page, [[0, -10], [0, 10]]);
 
-  await page.getByRole('button', { name: '资产库', exact: true }).click();
   await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();
   const spot = await groundToScreen(page, -12, -8);
   await page.mouse.click(spot.clientX, spot.clientY);
@@ -135,7 +136,6 @@ async function buildExportScene(page: Page): Promise<void> {
   await expect.poll(async () => (await readProjectState(page)).project.referenceImage?.name)
     .toBe('reference.png');
 
-  await page.getByRole('textbox', { name: '项目名称' }).fill('导出验收园区');
   await waitForSettled(page);
 }
 
