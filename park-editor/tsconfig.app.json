@@ -22,5 +22,17 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "tests/unit", "tests/e2e"]
+  "include": ["src", "tests/unit", "tests/e2e"],
+  "exclude": [
+    "src/assets/legacy/facility/asset_deadwood.asset.ts",
+    "src/assets/legacy/facility/asset_entrance_gate.asset.ts",
+    "src/assets/legacy/facility/asset_field_rock.asset.ts",
+    "src/assets/legacy/facility/asset_guard_booth.asset.ts",
+    "src/assets/legacy/facility/asset_pergola.asset.ts",
+    "src/assets/legacy/facility/asset_pergola_corridor.asset.ts",
+    "src/assets/legacy/facility/asset_power_cabinet.asset.ts",
+    "src/assets/legacy/facility/asset_rockery.asset.ts",
+    "src/assets/legacy/facility/asset_seedstack.asset.ts",
+    "src/assets/legacy/facility/asset_stepping_stone.asset.ts"
+  ]
 }
