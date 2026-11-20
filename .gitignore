@@ -9,3 +9,6 @@ screenshots/
 .vitest/
 .zcodeignore
 docs/procedural-assets/probes/conifer/out/
+
+# 迁移批工作区 scratch（仲裁脚本/日志/临时截图）不入库，取证统一落 docs/acceptance/
+temp/
