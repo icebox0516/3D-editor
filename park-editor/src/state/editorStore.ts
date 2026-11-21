@@ -3,14 +3,15 @@ import { applyCommand, coalesceCommands, type FieldPatch, type SemanticCommand }
 import type { OwnerRef } from '../domain/generation';
 import {
   createDefaultProject, REFERENCE_DEFAULT_OPACITY, type AssetInstance, type CameraPose, type ParkPath,
-  type ParkProject, type ReferenceImage, type Region, type RegionCategory, type Vec2, type Vec3Tuple,
+  type ParkProject, type PathCategory, type ReferenceImage, type Region, type RegionCategory, type Vec2, type Vec3Tuple,
 } from '../domain/project';
 import { ASSET_CATALOG, morphSeedOf } from '../assets/catalog';
 import type { ProceduralAssetId } from '../assets/types';
 import type { RecoveryRecord } from '../persistence/recoveryDb';
 import {
-  DEFAULT_ROAD_PRESET, isRoadPreset, roadPresetOf, type RoadPresetId,
+  DEFAULT_ROAD_PRESET, isRoadPreset, roadPresetOf,
 } from '../generation/roadPresets';
+import { DEFAULT_WALL_PRESET, isWallPreset, wallPresetOf } from '../generation/wallPath';
 import {
   buildTransformCommand, type TransformDelta, type TransformTarget,
 } from '../runtime/transformGizmo';
@@ -79,10 +80,12 @@ interface EditorState {
   /** 放置携带的预设（计划 Task 2 Step 5）：来自资产卡所选预设，落点写入实例。 */
   placingAssetPreset: string | null;
   /**
-   * 绘制携带的道路预设（计划 Task 6）：draw-path 完成时写入新路径（类别＋
-   * 预设＋默认宽度）。工作区偏好语义，不进撤销栈、reset 不重置。
+   * 绘制携带的路径类别＋预设（计划 Task 6/T7）：draw-path 完成时按当前类别＋
+   * 预设落新路径（道路＝默认宽度；围墙＝默认厚度/高度/柱距）。工作区偏好
+   * 语义，不进撤销栈、reset 不重置；类别切换带出该类别默认预设。
    */
-  drawingPathPreset: RoadPresetId;
+  drawingPathCategory: PathCategory;
+  drawingPathPreset: string;
   cursor: Vec2 | null; draft: DraftOutline | null;
   generation: Record<string, GenerationState>;
   fileStatus: FileStatus | null; saveBusy: boolean;
@@ -115,13 +118,20 @@ interface EditorState {
     key: 'density' | 'height' | 'undulation' | 'depth' | 'rowSpacing' | 'columnSpacing',
     value: number,
   ): void;
-  setPathParam(pathId: string, key: 'width', value: number): void;
+  setPathParam(
+    pathId: string,
+    key: 'width' | 'height' | 'postSpacing',
+    value: number,
+  ): void;
   /**
-   * 设置道路预设（计划 Task 6）：预设＝完整配方——单命令同改 preset 与默认
-   * 宽度（撤销/重做一次覆盖两者）；未知或相同预设不产生命令。
+   * 设置路径预设（计划 Task 6 道路／Task 7 围墙）：预设＝完整配方——单命令
+   * 同改 preset 与配方默认参数（道路＝宽度；围墙＝厚度/高度/柱距，撤销/重做
+   * 一次全覆盖）；未知或相同预设不产生命令。
    */
   setPathPreset(pathId: string, preset: string): void;
-  /** 绘制携带预设切换（未知 id 忽略；不进撤销栈）。 */
+  /** 绘制携带类别切换（带出该类别默认预设；非路径类别忽略；不进撤销栈）。 */
+  setDrawingPathCategory(category: string): void;
+  /** 绘制携带预设切换（道路/围墙目录内 id 生效；未知 id 忽略；不进撤销栈）。 */
   setDrawingPathPreset(preset: string): void;
   /** 导入参考底图：一条命令同时写 referenceImage 与参考图层 visible（Task 8）。 */
   importReferenceImage(reference: ReferenceImage): void;
@@ -191,6 +201,7 @@ function findAsset(project: ParkProject, assetId: string): { index: number; asse
 export const useEditorStore = create<EditorState>()((set) => ({
   project: createDefaultProject(), revision: 0, selection: null, tool: 'select',
   placingAssetId: null, placingAssetPreset: null,
+  drawingPathCategory: 'road',
   drawingPathPreset: DEFAULT_ROAD_PRESET,
   cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
   ui: { layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false }, pure3d: false },
@@ -412,8 +423,11 @@ export const useEditorStore = create<EditorState>()((set) => ({
     const { project } = useEditorStore.getState();
     const found = findPath(project, pathId);
     if (!found || found.path.params[key] === value) return;
+    const label = found.path.category === 'wall'
+      ? key === 'width' ? '调整围墙厚度' : key === 'height' ? '调整围墙高度' : '调整围墙柱距'
+      : '调整道路宽度';
     useEditorStore.getState().execute({
-      id: crypto.randomUUID(), label: '调整道路宽度', scope: { kind: 'path', id: pathId },
+      id: crypto.randomUUID(), label, scope: { kind: 'path', id: pathId },
       coalesceKey: `path:${pathId}:params.${key}`,
       patches: [{ path: ['paths', found.index, 'params', key], before: found.path.params[key], after: value }],
     });
@@ -421,7 +435,26 @@ export const useEditorStore = create<EditorState>()((set) => ({
   setPathPreset: (pathId, preset) => {
     const { project } = useEditorStore.getState();
     const found = findPath(project, pathId);
-    if (!found || !isRoadPreset(preset) || found.path.preset === preset) return;
+    if (!found || found.path.preset === preset) return;
+    if (found.path.category === 'wall' && isWallPreset(preset)) {
+      // 围墙预设＝完整配方（Task 7）：单命令同改预设＋厚度/高度/柱距默认。
+      const recipe = wallPresetOf(preset);
+      useEditorStore.getState().execute({
+        id: crypto.randomUUID(), label: '设置围墙预设', scope: { kind: 'path', id: pathId },
+        patches: [
+          { path: ['paths', found.index, 'preset'], before: found.path.preset, after: preset },
+          { path: ['paths', found.index, 'params', 'width'],
+            before: found.path.params.width, after: recipe.defaultThickness },
+          { path: ['paths', found.index, 'params', 'height'],
+            before: found.path.params.height, after: recipe.defaultHeight },
+          { path: ['paths', found.index, 'params', 'postSpacing'],
+            before: found.path.params.postSpacing,
+            after: recipe.defaultPostSpacing ?? found.path.params.postSpacing },
+        ],
+      });
+      return;
+    }
+    if (found.path.category !== 'road' || !isRoadPreset(preset)) return;
     const recipe = roadPresetOf(preset);
     useEditorStore.getState().execute({
       id: crypto.randomUUID(), label: '设置道路预设', scope: { kind: 'path', id: pathId },
@@ -432,8 +465,15 @@ export const useEditorStore = create<EditorState>()((set) => ({
       ],
     });
   },
+  setDrawingPathCategory: (category) => {
+    if (category !== 'road' && category !== 'wall') return;
+    set({
+      drawingPathCategory: category,
+      drawingPathPreset: category === 'road' ? DEFAULT_ROAD_PRESET : DEFAULT_WALL_PRESET,
+    });
+  },
   setDrawingPathPreset: (preset) => {
-    if (isRoadPreset(preset)) set({ drawingPathPreset: preset });
+    if (isRoadPreset(preset) || isWallPreset(preset)) set({ drawingPathPreset: preset });
   },
   importReferenceImage: (reference) => {
     const { project, execute } = useEditorStore.getState();

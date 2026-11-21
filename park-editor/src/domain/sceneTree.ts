@@ -44,13 +44,20 @@ export function buildSceneTree(project: ParkProject): SceneTreeNode[] {
     visible: layerVisible(region.layerId),
   }));
 
-  const pathNodes = project.paths.map((path, index) => ({
-    kind: 'path' as const,
-    id: path.id,
-    name: `道路 ${index + 1}`,
-    layerId: path.layerId,
-    visible: layerVisible(path.layerId),
-  }));
+  // 路径节点按类别命名并按类别内序号计数（Task 7 起路径不再只有道路）。
+  const pathCounters = new Map<string, number>();
+  const pathNodes = project.paths.map((path) => {
+    const label = path.category === 'wall' ? '围墙' : '道路';
+    const counter = (pathCounters.get(label) ?? 0) + 1;
+    pathCounters.set(label, counter);
+    return {
+      kind: 'path' as const,
+      id: path.id,
+      name: `${label} ${counter}`,
+      layerId: path.layerId,
+      visible: layerVisible(path.layerId),
+    };
+  });
 
   const assetNodes = project.assets.map((asset) => ({
     kind: 'asset' as const,

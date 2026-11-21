@@ -756,6 +756,27 @@ function createWaterShoreMaterials(descriptor: ArtifactMaterialDescriptor): Arti
   return { materials: [earth.material], dispose: earth.dispose };
 }
 
+/**
+ * 围墙材质（Task 7，role 单源扩 wall）：实体围墙＝砌体/抹灰墙面（暖灰、砖石
+ * 粗糙度与凹凸噪声，seed 由描述符 id 派生恒定）；铁艺围栏＝深色金属漆面
+ * （低噪声、低粗糙度＋金属度）。两 preset 视觉互异，供差分判读。
+ */
+function createWallMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  if (descriptor.preset === 'iron-fence') {
+    const iron = createSolidNoiseMaterial(hashString(descriptor.id), {
+      baseColor: [56, 60, 64], colorNoise: 6, roughness: 0.52, roughnessNoise: 0.03,
+      bumpScale: 0.004, repeat: 0.5,
+    });
+    iron.material.metalness = 0.55;
+    return { materials: [iron.material], dispose: iron.dispose };
+  }
+  const masonry = createSolidNoiseMaterial(hashString(descriptor.id), {
+    baseColor: [156, 146, 130], colorNoise: 16, roughness: 0.92, roughnessNoise: 0.06,
+    bumpScale: 0.022, repeat: 1.3,
+  });
+  return { materials: [masonry.material], dispose: masonry.dispose };
+}
+
 export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
@@ -774,6 +795,7 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
   if (descriptor.role === 'grass') return createGrassMaterials(descriptor);
   if (descriptor.role === 'water') return createWaterMaterials(descriptor);
   if (descriptor.role === 'waterShore') return createWaterShoreMaterials(descriptor);
+  if (descriptor.role === 'wall') return createWallMaterials(descriptor);
   if (descriptor.role !== MATERIAL_ROLES.plant || !descriptor.assetId) {
     throw new Error(`Artifact material role is not implemented: ${descriptor.role}`);
   }

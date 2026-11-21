@@ -19,8 +19,29 @@
   ],
   "totals": {
     "errors": 0,
-    "warnings": 0,
+    "warnings": 4,
     "pageErrors": 0
   },
-  "entries": []
+  "entries": [
+    {
+      "test": "undo and redo work globally but not while editing the project name",
+      "type": "warning",
+      "text": "[.WebGL-0x5bd40062ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "test": "undo and redo work globally but not while editing the project name",
+      "type": "warning",
+      "text": "[.WebGL-0x5bd40062ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "test": "undo and redo work globally but not while editing the project name",
+      "type": "warning",
+      "text": "[.WebGL-0x5bd40191ce00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "test": "undo and redo work globally but not while editing the project name",
+      "type": "warning",
+      "text": "[.WebGL-0x5bd40062ae00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ]
 }

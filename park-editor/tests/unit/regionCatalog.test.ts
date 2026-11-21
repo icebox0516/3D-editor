@@ -113,9 +113,9 @@ describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
 });
 
 describe('MATERIAL_ROLES 单源（2026-11-20 裁定）', () => {
-  it('单源含本任务扩展的 grass/water/waterShore，全链路消费点类型与单源一致', () => {
+  it('单源含 grass/water/waterShore（Task 4）与 wall（Task 7 扩展），全链路消费点类型与单源一致', () => {
     expect(Object.values(MATERIAL_ROLES)).toEqual([
-      'soil', 'border', 'paving', 'curb', 'plant', 'grass', 'water', 'waterShore',
+      'soil', 'border', 'paving', 'curb', 'plant', 'grass', 'water', 'waterShore', 'wall',
     ]);
     // GeneratedArtifact.role ←→ MaterialRole（domain 单源）。
     expectTypeOf<import('../../src/domain/generation').GeneratedArtifact['role']>().toEqualTypeOf<MaterialRole>();
@@ -149,6 +149,7 @@ describe('MATERIAL_ROLES 单源（2026-11-20 裁定）', () => {
       '../../src/generation/roadNetwork.ts',
       '../../src/generation/grassRegion.ts',
       '../../src/generation/waterRegion.ts',
+      '../../src/generation/wallPath.ts',
       '../../src/assets/geometryRegistry.ts',
       '../../src/assets/thumbnails.ts',
       '../../src/snapshot/snapshotBuilder.ts',

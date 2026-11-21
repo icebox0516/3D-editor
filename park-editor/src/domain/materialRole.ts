@@ -11,7 +11,8 @@
  * 校验器拒绝）。
  *
  * 现有角色：soil/border/paving/curb/plant（阶段 1）；Task 4 扩展
- * grass/water/waterShore；后续任务按计划在此追加（T7 wall、T8 hedge）。
+ * grass/water/waterShore；Task 7 扩展 wall（实体围墙/铁艺围栏共用角色，
+ * preset 随行驱动材质视觉）；后续任务按计划在此追加（T8 hedge）。
  */
 export const MATERIAL_ROLES = {
   soil: 'soil',
@@ -22,6 +23,7 @@ export const MATERIAL_ROLES = {
   grass: 'grass',
   water: 'water',
   waterShore: 'waterShore',
+  wall: 'wall',
 } as const;
 
 export type MaterialRole = keyof typeof MATERIAL_ROLES;

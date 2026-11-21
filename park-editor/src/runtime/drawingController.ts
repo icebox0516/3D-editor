@@ -5,6 +5,7 @@ import { validatePolygon } from '../domain/polygon';
 import type { DraftOutline, Selection, ToolId } from '../state/editorStore';
 import type { ProceduralAssetId } from '../assets/types';
 import { roadPresetOf } from '../generation/roadPresets';
+import { wallPresetOf } from '../generation/wallPath';
 import { pickSupportSurface, resolveSelection } from './selection';
 import { disposeObject3D } from './threeResources';
 import type { OutlinePreviewHost } from './transformGizmo';
@@ -26,6 +27,8 @@ export interface DrawingStoreApi {
     placingAssetId: ProceduralAssetId | null;
     /** 绘制携带的道路预设（计划 Task 6）：draw-path 完成时写入新路径。 */
     drawingPathPreset: string;
+    /** 绘制携带的路径类别（计划 Task 7）：wall 分流围墙落径，其余按道路完成。 */
+    drawingPathCategory: 'road' | 'wall' | 'hedge';
     selection: Selection | null;
     draft: DraftOutline | null;
     execute(command: SemanticCommand): void;
@@ -576,24 +579,47 @@ export class DrawingController implements OutlinePreviewHost {
     else this.finishRegionDraft();
   }
 
-  /** 道路草稿：两个以上点生成 road＋当前绘制预设（含默认宽度）的 ParkPath（Task 6）。 */
+  /**
+   * 路径草稿：两个以上点按绘制携带类别生成 ParkPath（Task 6 道路／Task 7 围墙）
+   * ——道路＝预设＋默认宽度；围墙＝预设＋默认厚度/高度/柱距（铁艺柱距随配方）。
+   */
   private finishPathDraft(): void {
-    const { draft, setDraft, execute, project, setSelection, drawingPathPreset } = this.store.getState();
+    const {
+      draft, setDraft, execute, project, setSelection, drawingPathPreset, drawingPathCategory,
+    } = this.store.getState();
     if (!draft) return;
     const points = dropTrailingDuplicate(draft.points);
     if (points.length < 2) {
       setDraft({ points, errors: [] });
       return;
     }
-    const recipe = roadPresetOf(drawingPathPreset);
     const id = crypto.randomUUID();
-    const path: ParkPath = {
-      id, kind: 'path', points,
-      category: 'road', preset: recipe.id,
-      params: { width: recipe.defaultWidth }, seed: hashString(id), layerId: 'layer-paths',
-    };
+    let path: ParkPath;
+    let label: string;
+    if (drawingPathCategory === 'wall') {
+      const recipe = wallPresetOf(drawingPathPreset);
+      path = {
+        id, kind: 'path', points,
+        category: 'wall', preset: recipe.id,
+        params: {
+          width: recipe.defaultThickness,
+          height: recipe.defaultHeight,
+          ...(recipe.defaultPostSpacing !== null && { postSpacing: recipe.defaultPostSpacing }),
+        },
+        seed: hashString(id), layerId: 'layer-paths',
+      };
+      label = '绘制围墙';
+    } else {
+      const recipe = roadPresetOf(drawingPathPreset);
+      path = {
+        id, kind: 'path', points,
+        category: 'road', preset: recipe.id,
+        params: { width: recipe.defaultWidth }, seed: hashString(id), layerId: 'layer-paths',
+      };
+      label = '绘制道路';
+    }
     execute({
-      id: crypto.randomUUID(), label: '绘制道路', scope: { kind: 'path', id: path.id },
+      id: crypto.randomUUID(), label, scope: { kind: 'path', id: path.id },
       patches: [{ path: ['paths', project.paths.length], before: undefined, after: path }],
     });
     setDraft(null);

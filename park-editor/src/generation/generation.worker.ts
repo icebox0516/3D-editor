@@ -5,6 +5,7 @@ import { buildAssetLods } from '../assets/geometryRegistry';
 import type { ProceduralLevel } from '../assets/types';
 import { buildRegionArtifacts } from './regionCatalog';
 import { generateRoadNetwork } from './roadNetwork';
+import { buildWallArtifacts } from './wallPath';
 import { collectTransferables } from './workerClient';
 
 const workerScope = self as unknown as {
@@ -68,6 +69,21 @@ workerScope.onmessage = (event) => {
     }
     if (request.operation === 'road-network') {
       const artifacts = generateRoadNetwork(request.paths);
+      const success: GenerateSuccess = {
+        type: 'result',
+        taskId: request.taskId,
+        owner: request.owner,
+        sourceRevision: request.sourceRevision,
+        artifacts,
+        elapsedMs: performance.now() - started,
+      };
+      workerScope.postMessage(success, collectTransferables(artifacts));
+      return;
+    }
+    if (request.operation === 'wall-path') {
+      // Task 7 围墙：wall 类别路径逐条独立生成（不参与路网——路网请求只带
+      // road 类别路径）；两预设按配方构造连续几何。
+      const artifacts = buildWallArtifacts(request.path);
       const success: GenerateSuccess = {
         type: 'result',
         taskId: request.taskId,

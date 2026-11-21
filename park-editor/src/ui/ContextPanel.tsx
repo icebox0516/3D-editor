@@ -3,6 +3,7 @@ import { ASSET_CATALOG } from '../assets/catalog';
 import { REFERENCE_IMAGE_NODE_ID } from '../domain/sceneTree';
 import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
 import { ROAD_PRESET_CATALOG, roadPresetOf } from '../generation/roadPresets';
+import { WALL_PRESET_CATALOG, isWallPreset, wallPresetOf } from '../generation/wallPath';
 import { generatableRegionCategories } from '../generation/regionCatalog';
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
@@ -64,16 +65,22 @@ function InteractionContext() {
   const tool = useEditorStore((state) => state.tool);
   const placingAssetId = useEditorStore((state) => state.placingAssetId);
   const draft = useEditorStore((state) => state.draft);
+  const drawingPathCategory = useEditorStore((state) => state.drawingPathCategory);
   const drawingPathPreset = useEditorStore((state) => state.drawingPathPreset);
+  const setDrawingPathCategory = useEditorStore((state) => state.setDrawingPathCategory);
   const setDrawingPathPreset = useEditorStore((state) => state.setDrawingPathPreset);
   const placingEntry = tool === 'place-asset' && placingAssetId
     ? ASSET_CATALOG.find((entry) => entry.id === placingAssetId)
     : undefined;
   const toolLabel = tool === 'draw-region' ? '绘制区域'
-    : tool === 'draw-path' ? '绘制道路'
+    : tool === 'draw-path' ? (drawingPathCategory === 'wall' ? '绘制围墙' : '绘制道路')
       : '放置资产';
-  // 绘制中可选类别＋预设（计划 Task 6）：draw-path 携带当前预设＋默认宽度完成。
-  const drawingRecipe = roadPresetOf(drawingPathPreset);
+  // 绘制中可选类别＋预设（计划 Task 6 道路／Task 7 围墙）：draw-path 携带当前
+  // 类别＋预设完成（类别切换带出该类别默认预设）。
+  const drawingWall = drawingPathCategory === 'wall';
+  // 预设 id 先按所属目录解析（类别切换会带出默认预设，两目录 id 域不相交）。
+  const drawingWallRecipe = isWallPreset(drawingPathPreset) ? wallPresetOf(drawingPathPreset) : null;
+  const drawingRoadRecipe = drawingWallRecipe ? null : roadPresetOf(drawingPathPreset);
   return (
     <div data-testid="interaction-fields" role="group" aria-label="绘制与放置">
       <h2>{toolLabel}</h2>
@@ -86,20 +93,45 @@ function InteractionContext() {
       {tool === 'draw-path' && (
         <>
           <label>
+            类别
+            <select
+              aria-label="绘制路径类别"
+              value={drawingPathCategory}
+              onChange={(event) => setDrawingPathCategory(event.target.value)}
+            >
+              <option value="road">道路</option>
+              <option value="wall">围墙</option>
+            </select>
+          </label>
+          <label>
             预设
             <select
-              aria-label="绘制道路预设"
-              value={drawingRecipe.id}
+              aria-label={drawingWall ? '绘制围墙预设' : '绘制道路预设'}
+              value={(drawingWallRecipe ?? drawingRoadRecipe)!.id}
               onChange={(event) => setDrawingPathPreset(event.target.value)}
             >
-              {ROAD_PRESET_CATALOG.map((preset) => (
+              {(drawingWall ? WALL_PRESET_CATALOG : ROAD_PRESET_CATALOG).map((preset) => (
                 <option key={preset.id} value={preset.id}>{preset.label}</option>
               ))}
             </select>
           </label>
           <dl>
-            <dt>类别</dt><dd>道路</dd>
-            <dt>默认宽度</dt><dd>{drawingRecipe.defaultWidth.toFixed(1)} m</dd>
+            {drawingWallRecipe && (
+              <>
+                <dt>默认高度</dt><dd>{drawingWallRecipe.defaultHeight.toFixed(2)} m</dd>
+                <dt>默认厚度</dt><dd>{drawingWallRecipe.defaultThickness.toFixed(2)} m</dd>
+                {drawingWallRecipe.defaultPostSpacing !== null && (
+                  <>
+                    <dt>默认柱距</dt><dd>{drawingWallRecipe.defaultPostSpacing.toFixed(1)} m</dd>
+                  </>
+                )}
+              </>
+            )}
+            {drawingRoadRecipe && (
+              <>
+                <dt>默认宽度</dt><dd>{drawingRoadRecipe.defaultWidth.toFixed(1)} m</dd>
+              </>
+            )}
           </dl>
         </>
       )}
@@ -253,10 +285,13 @@ export function ContextPanel() {
   const generatableCategoryOptions = REGION_PRESET_CATALOG.filter(
     (entry) => generatableCategories.has(entry.id),
   );
+  // 生成状态键随 owner（Task 7）：道路＝路网 main；围墙＝逐条独立 owner。
   const generationState = selectedRegion
     ? generation[`region:${selectedRegion.id}`]
     : selectedPath
-      ? generation['path-network:main']
+      ? generation[selectedPath.category === 'wall'
+        ? `path-network:wall:${selectedPath.id}`
+        : 'path-network:main']
       : undefined;
   let generationLabel: string | null = null;
   if (generationState?.status === 'pending') generationLabel = '生成中…';
@@ -380,7 +415,59 @@ export function ContextPanel() {
                   )}
                 </div>
               )}
-              {selectedPath && (
+              {selectedPath && selectedPath.category === 'wall' && (
+                <div className="path-fields" data-testid="path-fields" role="group" aria-label="围墙属性">
+                  <h2>围墙属性</h2>
+                  {generationLabel && (
+                    <p
+                      className={generationState?.status === 'failed'
+                        ? 'generation-status failed'
+                        : 'generation-status'}
+                      data-testid="path-generation-status"
+                    >
+                      {generationLabel}
+                    </p>
+                  )}
+                  <dl>
+                    <dt>类别</dt><dd>围墙</dd>
+                    <dt>长度</dt><dd>{polylineLength(selectedPath.points).toFixed(2)} m</dd>
+                  </dl>
+                  {/* 围墙预设下拉（计划 Task 7）：切换＝单命令同改预设与配方默认
+                      （厚度/高度/柱距，撤销/重做一次覆盖）。 */}
+                  <label>
+                    预设
+                    <select
+                      aria-label="围墙预设"
+                      value={selectedPath.preset}
+                      onChange={(event) => setPathPreset(selectedPath.id, event.target.value)}
+                    >
+                      {WALL_PRESET_CATALOG.map((preset) => (
+                        <option key={preset.id} value={preset.id}>{preset.label}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <NumberField
+                    label="高度（m）" ariaLabel="围墙高度" min={0.5} max={4} step={0.1} clamp
+                    value={selectedPath.params.height ?? wallPresetOf(selectedPath.preset).defaultHeight}
+                    onCommit={(value) => setPathParam(selectedPath.id, 'height', value)}
+                  />
+                  <NumberField
+                    label="厚度（m）" ariaLabel="围墙厚度" min={0.08} max={1} step={0.02} clamp
+                    value={selectedPath.params.width}
+                    onCommit={(value) => setPathParam(selectedPath.id, 'width', value)}
+                  />
+                  {selectedPath.preset === 'iron-fence' && (
+                    <NumberField
+                      label="柱距（m）" ariaLabel="围墙柱距" min={1} max={6} step={0.1} clamp
+                      value={selectedPath.params.postSpacing
+                        ?? wallPresetOf(selectedPath.preset).defaultPostSpacing
+                        ?? 2.5}
+                      onCommit={(value) => setPathParam(selectedPath.id, 'postSpacing', value)}
+                    />
+                  )}
+                </div>
+              )}
+              {selectedPath && selectedPath.category === 'road' && (
                 <div className="path-fields" data-testid="path-fields" role="group" aria-label="道路属性">
                   <h2>道路属性</h2>
                   {generationLabel && (

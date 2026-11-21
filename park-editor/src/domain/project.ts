@@ -24,7 +24,15 @@ export interface Region {
 }
 export interface ParkPath {
   id: string; kind: 'path'; points: Vec2[]; category: PathCategory;
-  preset: string; params: { width: number }; seed: number; layerId: string;
+  /**
+   * 路径参数：width＝道路宽度 / 围墙厚度（m，语义随类别——围墙沿法向的构造
+   * 厚度）；height＝围墙高度（m，Task 7，缺省取预设配方）；postSpacing＝铁艺
+   * 围栏柱距（m，Task 7，缺省取预设配方）。可选字段向后兼容（旧项目照常打开，
+   * 生成器按预设缺省）。
+   */
+  preset: string;
+  params: { width: number; height?: number; postSpacing?: number };
+  seed: number; layerId: string;
 }
 export interface AssetInstance {
   id: string; kind: 'asset'; assetId: string; name: string; preset: string; seed: number; layerId: string;

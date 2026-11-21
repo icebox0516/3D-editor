@@ -60,6 +60,12 @@ export type GenerateRequest = RequestBase & (
    */
   | { operation: 'region'; region: Region }
   | { operation: 'road-network'; paths: ParkPath[] }
+  /**
+   * 围墙生成（Task 7）：wall 类别路径逐条独立 owner（`path-network:wall:<id>`），
+   * 不参与路网——道路网络请求只携带 road 类别路径；Worker 端按预设构建
+   * 实体围墙（基础＋连续墙身＋压顶）或铁艺围栏（按柱距立柱＋重复栏板模块）。
+   */
+  | { operation: 'wall-path'; path: ParkPath }
   | {
     operation: 'asset';
     asset: AssetInstance;

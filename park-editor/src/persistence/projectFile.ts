@@ -46,7 +46,11 @@ const pathSchema = z.strictObject({
   points: z.array(vec2),
   category: z.enum(['road', 'wall', 'hedge']),
   preset: z.string(),
-  params: z.strictObject({ width: finiteNumber }),
+  params: z.strictObject({
+    width: finiteNumber,
+    height: finiteNumber.optional(),
+    postSpacing: finiteNumber.optional(),
+  }),
   seed: finiteNumber,
   layerId: z.string(),
 });

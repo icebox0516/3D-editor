@@ -31,6 +31,9 @@ export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
  *   起为花坛/草地/水面，渐进点亮）才发 Worker；
  * - 道路共享单一 owner `{kind:'path-network',id:'main'}`：所有 road 类别路径
  *   组成一个网络整体重算，任一节点/宽度变化只重算该网络，不触碰区域或资产；
+ * - 围墙（Task 7）逐条独立 owner `{kind:'path-network',id:'wall:<pathId>'}`：
+ *   wall 类别路径不参与路网，任一墙的节点/参数变化只重算该墙；墙删除时
+ *   作废在途任务并回收该 owner 的缓存与 Group；
  * - 独立资产每个实例一个 owner `{kind:'asset',id}`：形态键（assetId/preset/seed）
  *   变化才重发 Worker；位置/旋转/缩放由设计源在主线程投影为场景矩阵与缓存
  *   实例矩阵（`syncAssetTransforms`），不调用 Worker（Task 7）；
@@ -85,6 +88,10 @@ interface Track {
 type RequestBuilder = (taskId: string, sourceRevision: number) => GenerateRequest;
 
 const ROAD_NETWORK_OWNER: OwnerRef = { kind: 'path-network', id: 'main' };
+/** 围墙 owner 前缀（Task 7）：wall 类别路径逐条独立 owner，id = `wall:<pathId>`。 */
+const WALL_OWNER_ID_PREFIX = 'wall:';
+const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
+const wallTrackKeyPrefix = `path-network:${WALL_OWNER_ID_PREFIX}`;
 const ownerKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
 
 export class GenerationController {
@@ -108,6 +115,7 @@ export class GenerationController {
       this.reconcileRegion(region);
     }
     this.reconcilePathNetwork(project.paths);
+    this.reconcileWallPaths(project.paths);
     for (const asset of project.assets) {
       seen.add(asset.id);
       this.reconcileAsset(asset);
@@ -224,6 +232,37 @@ export class GenerationController {
         taskId, owner: ROAD_NETWORK_OWNER, sourceRevision, operation: 'road-network', paths: roadPaths,
       }),
     );
+  }
+
+  /**
+   * 围墙逐条独立 owner（Task 7）：wall 类别路径不参与路网——每条墙的
+   * 点位/参数变化只重算该墙；墙删除时作废在途并回收缓存与 Group
+   * （道路主网络常驻，不走删除清理）。
+   */
+  private reconcileWallPaths(paths: ReadonlyArray<ParkPath>): void {
+    const wallIds = new Set<string>();
+    for (const path of paths) {
+      if (path.category !== 'wall' || path.points.length < 2) continue;
+      wallIds.add(path.id);
+      const owner = wallOwnerOf(path.id);
+      this.syncTrack(owner, true, JSON.stringify(path), (taskId, sourceRevision) => ({
+        taskId, owner, sourceRevision, operation: 'wall-path', path,
+      }));
+    }
+    for (const [key, track] of this.tracks) {
+      if (!key.startsWith(wallTrackKeyPrefix)) continue;
+      const pathId = key.slice(wallTrackKeyPrefix.length);
+      if (wallIds.has(pathId)) continue;
+      const owner = wallOwnerOf(pathId);
+      this.voidInflight(owner, track);
+      if (track.displayedJson !== null) {
+        this.options.cache.remove(owner);
+        this.options.reconciler.remove(owner);
+        track.displayedJson = null;
+      }
+      this.options.clearState(owner);
+      this.tracks.delete(key);
+    }
   }
 
   /**
