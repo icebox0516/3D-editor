@@ -10,6 +10,8 @@ import type { ArtifactCache } from './artifactCache';
 import type { TaskLedger } from './taskLedger';
 import type { SceneReconciler } from '../runtime/sceneReconciler';
 import type { GenerationState } from '../state/editorStore';
+import { DEFAULT_CHUNK_CELL_SIZE, buildChunkGrid, type Chunk, type ChunkSourceInput } from '../instancing/chunkGrid';
+import type { GeneratedArtifact } from '../domain/generation';
 
 /** 资产设计源 → 实例矩阵的唯一投影公式（画面与导出共用）。 */
 export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
@@ -172,7 +174,11 @@ export class GenerationController {
       return;
     }
     this.options.cache.accept(message);
-    this.options.reconciler.apply(owner, message.artifacts);
+    // Task 3 Step 4 分块接线：散布产物（scatter 实例表）由控制器组块，渲染经
+    // InstancedPool；独立资产/表面构造类 artifact 仍逐个 Mesh。块大小初始
+    // cell 8m（冒烟后按数据定档并记档依据）。
+    const chunks = buildChunksOf(message.artifacts);
+    this.options.reconciler.apply(owner, message.artifacts, chunks);
     if (track) {
       if (inflight?.taskId === message.taskId) track.inflight = null;
       if (inflight) track.displayedJson = inflight.json;
@@ -340,6 +346,19 @@ export class GenerationController {
 
 function elapsedOf(message: GenerateSuccess | GenerateFailure): number {
   return message.type === 'result' ? message.elapsedMs : 0;
+}
+
+/** 散布实例表组块（Task 3 Step 4）：scatter 标记的 plant artifact 进空间分块；空表＝不组块。 */
+function buildChunksOf(artifacts: readonly GeneratedArtifact[]): Chunk[] {
+  const scatter = artifacts.filter(
+    (artifact): artifact is GeneratedArtifact & ChunkSourceInput =>
+      artifact.scatter === true
+      && artifact.assetId !== undefined
+      && artifact.preset !== undefined
+      && artifact.lods !== undefined
+      && artifact.instances !== undefined,
+  );
+  return scatter.length > 0 ? buildChunkGrid(scatter, DEFAULT_CHUNK_CELL_SIZE) : [];
 }
 
 /** track key（`${kind}:${id}`）反解 owner；对象 id 为 UUID，不含冒号。 */

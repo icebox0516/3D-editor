@@ -5,9 +5,10 @@ import type { Region, Vec2 } from '../domain/project';
 import { pointInPolygon, polygonArea } from '../domain/polygon';
 import { mulberry32, hashCell } from '../assets/legacy/core/random';
 import { morphSeedOf } from '../assets/legacy/shapeFamily';
-import { buildAssetGeometry } from '../assets/geometryRegistry';
+import { buildAssetLods } from '../assets/geometryRegistry';
+import { ASSET_CATALOG, availableLevelsOf } from '../assets/catalog';
 import { bufferGeometryToData } from '../assets/geometryData';
-import type { HerbAssetId } from '../assets/types';
+import type { HerbAssetId, ProceduralLevel } from '../assets/types';
 
 /**
  * 实体自然混植花坛生成（Worker 侧纯函数）。
@@ -48,7 +49,18 @@ const SCALE_RANGE = 0.25;
 const BORDER_WIDTH = 0.08;
 const BORDER_HEIGHT = 0.12;
 const PLANT_PRESET = 'default';
-const PLANT_LEVEL = 'mid' as const;
+
+/**
+ * 散布植物请求档位＝物种 catalog 声明全档（重门评审处置②：Task 3 Step 4 分块
+ * 接线后花坛是编辑器内 LOD 距离切档的消费面，只请求单档会使 InstancedPool 的
+ * 切档对花坛恒为缺档回退、不可见）。声明面单源 catalog（availableLevelsOf），
+ * 缺省单档物种仍为单档——缺档不冒充。
+ */
+function plantLevelsOf(assetId: HerbAssetId): readonly ProceduralLevel[] {
+  const entry = ASSET_CATALOG.find((candidate) => candidate.id === assetId);
+  if (!entry) throw new Error(`花坛物种不在资产目录：${assetId}`);
+  return availableLevelsOf(entry);
+}
 
 function signedArea(points: ReadonlyArray<Vec2>): number {
   let sum = 0;
@@ -219,7 +231,7 @@ function scatterPlantInstances(region: Region): PlantInstanceRecord[] {
         new THREE.Vector3(scale, scale, scale),
       );
       records.push({
-        key: `plant:${species.assetId}:${PLANT_PRESET}:${PLANT_LEVEL}:${seed}`,
+        key: `plant:${species.assetId}:${PLANT_PRESET}:${seed}`,
         assetId: species.assetId,
         seed,
         matrix,
@@ -241,13 +253,16 @@ function groupPlantArtifacts(records: ReadonlyArray<PlantInstanceRecord>): Gener
   }
   const artifacts: GeneratedArtifact[] = [];
   for (const group of groups.values()) {
-    const base = buildAssetGeometry({
+    // Task 3 LOD 契约：实例类植物 artifact 几何只经 lods 承载（多档＝单
+    // Artifact/单实例源），请求档位＝物种声明全档（见 plantLevelsOf 注释）。
+    // Task 3 Step 4 分块接线：散布产物标记 scatter——主线程
+    // generationController 组块、InstancedPool 渲染（块级裁剪/LOD 距离切档）。
+    const base = buildAssetLods({
       assetId: group.assetId,
       preset: PLANT_PRESET,
-      level: PLANT_LEVEL,
       seed: group.seed,
-    });
-    artifacts.push({ ...base, instances: Float32Array.from(group.matrices) });
+    }, plantLevelsOf(group.assetId));
+    artifacts.push({ ...base, instances: Float32Array.from(group.matrices), scatter: true });
   }
   return artifacts;
 }

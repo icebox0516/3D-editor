@@ -35,6 +35,14 @@ type ParkDev = { generationLog(): GenerationLogEntry[] };
 
 type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge; __parkDev?: ParkDev };
 
+/**
+ * 页内采样等待（Task 3 Step 5，阶段 1 遗留④替换轮询）：在途帧等其落帧、
+ * 空闲立即返回——截图/画面断言据此替代固定时长 waitForTimeout。
+ */
+async function waitForRenderedFrame(page: Page): Promise<void> {
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+}
+
 const storeModulePath = '/src/state/editorStore.ts';
 const fixturePath = fileURLToPath(new URL('../fixtures/reference.png', import.meta.url));
 const acceptanceDir = fileURLToPath(new URL('../../docs/acceptance/stage1', import.meta.url));
@@ -124,7 +132,7 @@ async function captureEvidenceShot(
   await page.evaluate((box) => {
     (window as TestWindow).__PARK_EDITOR_DEV__!.focusBounds(box[0], box[1]);
   }, bounds);
-  await page.waitForTimeout(250);
+  await waitForRenderedFrame(page);
   await page.locator('#viewport canvas').screenshot({ path: path.join(acceptanceDir, name) });
 }
 

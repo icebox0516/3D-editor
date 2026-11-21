@@ -1,21 +1,48 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import * as THREE from 'three';
 import type {
   GeneratedArtifact,
   GenerateSuccess,
   GeometryData,
   OwnerRef,
 } from '../../src/domain/generation';
+import { highestAvailableLevel } from '../../src/domain/generation';
 import { createDefaultProject, type ParkProject, type Region } from '../../src/domain/project';
+import { buildAssetLods } from '../../src/assets/geometryRegistry';
+import { geometryDataToBuffer } from '../../src/assets/geometryData';
 import { ArtifactCache } from '../../src/generation/artifactCache';
 import { TaskLedger } from '../../src/generation/taskLedger';
-import { parseManifest, readGeometry, readInstances } from '../../src/snapshot/manifest';
+import {
+  buildChunkGrid,
+  DEFAULT_CHUNK_CELL_SIZE,
+  type ChunkSourceInput,
+} from '../../src/instancing/chunkGrid';
+import {
+  DEFAULT_CULL_DISTANCE,
+  DEFAULT_HYSTERESIS_FACTOR,
+  DEFAULT_LEVEL_ENTER_DISTANCES,
+  InstancedPool,
+  resolveRenderLevel,
+} from '../../src/instancing/instancedPool';
+import {
+  chunkInstanceFile,
+  leveledGeometryId,
+  parseManifest,
+  readChunkInstances,
+  readGeometry,
+  readInstances,
+} from '../../src/snapshot/manifest';
 import { buildSnapshot } from '../../src/snapshot/snapshotBuilder';
+import { ViewerChunkRuntime, resolveViewerLevel } from '../../src/snapshot/viewerChunks';
 
 /** 两个花坛 owner 共享的同一形态 plant artifact（同 assetId/preset/level/seed ⇒ 同 ID）。 */
 const PLANT_ARTIFACT_ID = 'plant:asset_herb_miscanthus:default:mid:12345';
 const CAMPHOR_ARTIFACT_ID = 'plant:asset_tree_camphor:default:high:24680';
+/** 多档命名契约：lods 档位几何 id＝`${artifact.id}.${level}`（缺档不冒充；`.` 不产生路径转义）。 */
+const PLANT_GEOMETRY_ID = leveledGeometryId(PLANT_ARTIFACT_ID, 'mid');
+const CAMPHOR_GEOMETRY_ID = leveledGeometryId(CAMPHOR_ARTIFACT_ID, 'high');
 
 function plantGeometry(): GeometryData {
   return {
@@ -81,6 +108,15 @@ function matrices(...translations: number[]): Float32Array {
   return out;
 }
 
+/** 全链夹具用：任意 [x,y,z] 平移的 4×4 列主序矩阵连排。 */
+function matricesAt(...positions: Array<[number, number, number]>): Float32Array {
+  const out = new Float32Array(positions.length * 16);
+  for (const [index, [x, y, z]] of positions.entries()) {
+    out.set(Float32Array.from([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]), index * 16);
+  }
+  return out;
+}
+
 const IDENTITY_MATRIX = Float32Array.from([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 
 function flowerbedArtifacts(regionId: string, instances: Float32Array): GeneratedArtifact[] {
@@ -92,9 +128,10 @@ function flowerbedArtifacts(regionId: string, instances: Float32Array): Generate
       role: 'plant',
       assetId: 'asset_herb_miscanthus',
       preset: 'default',
-      level: 'mid',
-      geometry: plantGeometry(),
+      lods: { mid: plantGeometry() },
       instances,
+      // 生产链镜像：花坛散布产物标记 scatter（flowerbed.ts），快照 v2 走分块携带。
+      scatter: true,
     },
   ];
 }
@@ -112,8 +149,7 @@ function camphorArtifact(): GeneratedArtifact {
     role: 'plant',
     assetId: 'asset_tree_camphor',
     preset: 'default',
-    level: 'high',
-    geometry: treeGeometry(),
+    lods: { high: treeGeometry() },
     instances: new Float32Array(IDENTITY_MATRIX),
   };
 }
@@ -218,10 +254,17 @@ const geometriesOf = (value: Record<string, unknown>) => value.geometries as Arr
 const attributesOf = (geometry: Record<string, unknown>) =>
   geometry.attributes as Record<string, Record<string, unknown>>;
 const batchesOf = (value: Record<string, unknown>) => value.batches as Array<Record<string, unknown>>;
+const chunksOf = (value: Record<string, unknown>) => value.chunks as Array<Record<string, unknown>>;
 const findGeometry = (value: Record<string, unknown>, id: string) =>
   geometriesOf(value).find((geometry) => geometry.id === id)!;
 const findBatch = (value: Record<string, unknown>, id: string) =>
   batchesOf(value).find((batch) => batch.id === id)!;
+const findChunk = (value: Record<string, unknown>, id: string) =>
+  chunksOf(value).find((chunk) => chunk.id === id)!;
+const chunkSourcesOf = (value: Record<string, unknown>, id: string) =>
+  findChunk(value, id).sources as Array<Record<string, unknown>>;
+const chunkLevelsOf = (value: Record<string, unknown>, id: string) =>
+  chunkSourcesOf(value, id)[0]!.levels as Array<Record<string, unknown>>;
 
 describe('buildSnapshot 确定性与二进制布局', () => {
   it('同一输入两次构建与全新输入构建均逐位一致', () => {
@@ -278,25 +321,46 @@ describe('buildSnapshot 确定性与二进制布局', () => {
           .toBe(batch.instances.count * batch.instances.stride * batch.instances.bytesPerElement);
       }
     }
+    for (const chunk of manifest.chunks) {
+      for (const source of chunk.sources) {
+        expect(snapshot.files[source.instances.file]!.byteLength)
+          .toBe(source.instances.count * source.instances.stride * source.instances.bytesPerElement);
+      }
+    }
   });
 
-  it('两个花坛共享同一 plant artifact：只有一份几何、两个实例 batch 且矩阵互不覆盖', () => {
+  it('两个花坛共享同一 plant artifact：每档几何一份、两 owner 分块实例矩阵互不覆盖', () => {
     const snapshot = buildFixtureSnapshot();
     const manifest = parseManifest(JSON.parse(snapshot.manifest));
-    expect(manifest.geometries.filter((geometry) => geometry.id === PLANT_ARTIFACT_ID)).toHaveLength(1);
-    const sharing = manifest.batches.filter((batch) => batch.geometryId === PLANT_ARTIFACT_ID);
-    expect(sharing.map((batch) => batch.id)).toEqual([
-      `region:r1/${PLANT_ARTIFACT_ID}`,
-      `region:r2/${PLANT_ARTIFACT_ID}`,
+    // 几何按档去重：实含 mid 档恰一份，high/low 缺档不冒充。
+    expect(manifest.geometries.filter((geometry) => geometry.id === PLANT_GEOMETRY_ID)).toHaveLength(1);
+    expect(manifest.geometries.find((geometry) => geometry.id === leveledGeometryId(PLANT_ARTIFACT_ID, 'high'))).toBeUndefined();
+    expect(manifest.geometries.find((geometry) => geometry.id === leveledGeometryId(PLANT_ARTIFACT_ID, 'low'))).toBeUndefined();
+    // 散布产物只走分块，不进平铺 batch。
+    expect(manifest.batches.some((batch) => batch.geometryId === PLANT_GEOMETRY_ID)).toBe(false);
+    // r1 实例 x=1,2（cell 0:0 一个块两实例）；r2 实例 x=10,20（cell 1:0 与 2:0 两块）。
+    expect(manifest.chunks.map((chunk) => chunk.id)).toEqual([
+      'region:r1/0:0',
+      'region:r2/1:0',
+      'region:r2/2:0',
     ]);
-    const r1 = readInstances(manifest, `region:r1/${PLANT_ARTIFACT_ID}`, snapshot.files);
-    const r2 = readInstances(manifest, `region:r2/${PLANT_ARTIFACT_ID}`, snapshot.files);
+    for (const chunk of manifest.chunks) {
+      expect(chunk.layerId).toBe('layer-regions');
+      expect(chunk.sources).toHaveLength(1);
+      expect(chunk.sources[0]!.sourceId).toBe(PLANT_ARTIFACT_ID);
+      expect(chunk.sources[0]!.levels).toEqual([{ level: 'mid', geometryId: PLANT_GEOMETRY_ID }]);
+    }
+    // 实例矩阵按块切片、两 owner 互不覆盖（读回与源矩阵一致）。
+    const r1 = readChunkInstances(manifest, 'region:r1/0:0', PLANT_ARTIFACT_ID, snapshot.files);
     expect(r1).toEqual(matrices(1, 2));
-    expect(r2).toEqual(matrices(10, 20));
-    expect(r1).not.toEqual(r2);
+    const r2a = readChunkInstances(manifest, 'region:r2/1:0', PLANT_ARTIFACT_ID, snapshot.files);
+    expect(r2a).toEqual(matrices(10));
+    const r2b = readChunkInstances(manifest, 'region:r2/2:0', PLANT_ARTIFACT_ID, snapshot.files);
+    expect(r2b).toEqual(matrices(20));
+    expect(manifest.chunks.reduce((sum, chunk) => sum + chunk.sources[0]!.instances.count, 0)).toBe(4);
   });
 
-  it('按几何 ID、属性名、batch ID 稳定排序', () => {
+  it('按几何 ID、属性名、batch ID 与 chunk ID 稳定排序', () => {
     const manifest = parseManifest(JSON.parse(buildFixtureSnapshot().manifest));
     const geometryIds = manifest.geometries.map((geometry) => geometry.id);
     expect(geometryIds).toEqual([...geometryIds].sort());
@@ -306,6 +370,8 @@ describe('buildSnapshot 确定性与二进制布局', () => {
     }
     const batchIds = manifest.batches.map((batch) => batch.id);
     expect(batchIds).toEqual([...batchIds].sort());
+    const chunkIds = manifest.chunks.map((chunk) => chunk.id);
+    expect(chunkIds).toEqual([...chunkIds].sort());
   });
 
   it('无实例的土壤/边缘/路面/路缘 batch 不写实例矩阵（查看器按单位矩阵渲染）', () => {
@@ -322,19 +388,11 @@ describe('buildSnapshot 确定性与二进制布局', () => {
       .toBeUndefined();
   });
 
-  it('batch 携带 owner 图层与材质描述符，阶段 1 只写实际使用的 LOD 档', () => {
+  it('batch 携带 owner 图层与材质描述符；非散布 lods artifact 只记渲染档几何', () => {
     const manifest = parseManifest(JSON.parse(buildFixtureSnapshot().manifest));
-    const plant = manifest.batches.find((batch) => batch.id === `region:r1/${PLANT_ARTIFACT_ID}`)!;
-    expect(plant.layerId).toBe('layer-regions');
-    expect(plant.material).toEqual({
-      id: PLANT_ARTIFACT_ID,
-      role: 'plant',
-      assetId: 'asset_herb_miscanthus',
-      preset: 'default',
-      level: 'mid',
-    });
     const tree = manifest.batches.find((batch) => batch.id === `asset:a1/${CAMPHOR_ARTIFACT_ID}`)!;
     expect(tree.layerId).toBe('layer-assets');
+    expect(tree.geometryId).toBe(CAMPHOR_GEOMETRY_ID);
     expect(tree.material).toEqual({
       id: CAMPHOR_ARTIFACT_ID,
       role: 'plant',
@@ -347,15 +405,21 @@ describe('buildSnapshot 确定性与二进制布局', () => {
     const paving = manifest.batches.find((batch) => batch.id === 'path-network:main/road-network:paving')!;
     expect(paving.layerId).toBe('layer-paths');
     expect(paving.material).toEqual({ id: 'road-network:paving', role: 'paving' });
+    // 非散布 lods artifact（香樟独立资产只含 high 档）不冒充其余档位。
+    expect(manifest.geometries.find((geometry) => geometry.id === leveledGeometryId(CAMPHOR_ARTIFACT_ID, 'mid'))).toBeUndefined();
+    // 散布 plant artifact 的资产/预设沿 chunk source 携带（材质由查看器按档构建）。
+    const plantChunk = manifest.chunks.find((chunk) => chunk.id === 'region:r1/0:0')!;
+    expect(plantChunk.sources[0]!.assetId).toBe('asset_herb_miscanthus');
+    expect(plantChunk.sources[0]!.preset).toBe('default');
     for (const geometry of manifest.geometries) {
-      if (geometry.level) expect(['high', 'mid']).toContain(geometry.level);
+      if (geometry.level) expect(['high', 'mid', 'low']).toContain(geometry.level);
     }
   });
 
   it('arrayType 与 bytesPerElement 来自真实数组且路径按规则编码', () => {
     const snapshot = buildFixtureSnapshot();
     const manifest = parseManifest(JSON.parse(snapshot.manifest));
-    const shared = manifest.geometries.find((geometry) => geometry.id === PLANT_ARTIFACT_ID)!;
+    const shared = manifest.geometries.find((geometry) => geometry.id === PLANT_GEOMETRY_ID)!;
     expect(shared.attributes.position).toMatchObject({
       arrayType: 'Float32Array',
       bytesPerElement: 4,
@@ -369,12 +433,15 @@ describe('buildSnapshot 确定性与二进制布局', () => {
       count: 4,
     });
     expect(shared.index).toMatchObject({ arrayType: 'Uint32Array', bytesPerElement: 4, count: 6 });
-    const encoded = encodeURIComponent(PLANT_ARTIFACT_ID);
-    expect(shared.attributes.aCardIndex.file).toBe(`geometries/${encoded}/aCardIndex.bin`);
-    expect(shared.index!.file).toBe(`geometries/${encoded}/index.bin`);
-    const batch = manifest.batches.find((candidate) => candidate.id === `region:r1/${PLANT_ARTIFACT_ID}`)!;
+    const encodedGeometry = encodeURIComponent(PLANT_GEOMETRY_ID);
+    expect(shared.attributes.aCardIndex.file).toBe(`geometries/${encodedGeometry}/aCardIndex.bin`);
+    expect(shared.index!.file).toBe(`geometries/${encodedGeometry}/index.bin`);
+    const batch = manifest.batches.find((candidate) => candidate.id === `asset:a1/${CAMPHOR_ARTIFACT_ID}`)!;
     expect(batch.instances!.file).toBe(`instances/${encodeURIComponent(batch.id)}.bin`);
-    expect(batch.instances).toMatchObject({ arrayType: 'Float32Array', bytesPerElement: 4, count: 2, stride: 16 });
+    expect(batch.instances).toMatchObject({ arrayType: 'Float32Array', bytesPerElement: 4, count: 1, stride: 16 });
+    const chunk = manifest.chunks.find((candidate) => candidate.id === 'region:r1/0:0')!;
+    expect(chunk.sources[0]!.instances.file).toBe(chunkInstanceFile('region:r1/0:0', PLANT_ARTIFACT_ID));
+    expect(chunk.sources[0]!.instances).toMatchObject({ arrayType: 'Float32Array', bytesPerElement: 4, count: 2, stride: 16 });
   });
 
   it('缓存包含项目已不存在的 owner 时明确报错', () => {
@@ -394,20 +461,109 @@ describe('buildSnapshot 确定性与二进制布局', () => {
     expect(() => buildSnapshot(project, cache)).toThrow('ghost-region');
   });
 
-  it('readGeometry 纯数据往返：所有几何逐位还原', () => {
+  it('散布实例源无任何实含档位时快照导出明确报错（缺档不冒充）', () => {
+    const project = projectFixture();
+    const ledger = new TaskLedger();
+    const cache = new ArtifactCache(ledger);
+    const owner: OwnerRef = { kind: 'region', id: 'r1' };
+    ledger.begin(owner, 't-empty-lods', 1);
+    cache.accept({
+      type: 'result',
+      taskId: 't-empty-lods',
+      owner,
+      sourceRevision: 1,
+      artifacts: [
+        {
+          id: 'plant:asset_herb_miscanthus:default:777',
+          role: 'plant',
+          assetId: 'asset_herb_miscanthus',
+          preset: 'default',
+          lods: {},
+          instances: matrices(1),
+          scatter: true,
+        },
+      ],
+      elapsedMs: 1,
+    });
+    expect(() => buildSnapshot(project, cache)).toThrow('无任何实含档位');
+  });
+
+  it('readGeometry 纯数据往返：所有实含档几何逐位还原，缺档档位明确报错', () => {
     const { cache, artifactsById } = cacheFixture();
     const snapshot = buildSnapshot(projectFixture(), cache);
     const manifest = parseManifest(JSON.parse(snapshot.manifest));
     for (const [id, artifact] of artifactsById) {
-      const data = readGeometry(manifest, id, snapshot.files);
-      expect(data).toEqual({
-        attributes: artifact.geometry.attributes,
-        index: artifact.geometry.index,
-        groups: artifact.geometry.groups,
-        bounds: artifact.geometry.bounds,
-      });
+      if (artifact.lods) {
+        const scatter = artifact.scatter === true;
+        for (const level of Object.keys(artifact.lods) as Array<keyof typeof artifact.lods>) {
+          const geometry = artifact.lods[level]!;
+          // 散布 artifact 全部实含档进快照；非散布 artifact 只进渲染档（最高实含档）。
+          if (!scatter && level !== highestAvailableLevel(artifact.lods)) {
+            expect(() => readGeometry(manifest, leveledGeometryId(id, level), snapshot.files))
+              .toThrow('不存在的几何');
+            continue;
+          }
+          expect(readGeometry(manifest, leveledGeometryId(id, level), snapshot.files)).toEqual({
+            attributes: geometry.attributes,
+            index: geometry.index,
+            groups: geometry.groups,
+            bounds: geometry.bounds,
+          });
+        }
+      } else {
+        expect(readGeometry(manifest, id, snapshot.files)).toEqual({
+          attributes: artifact.geometry!.attributes,
+          index: artifact.geometry!.index,
+          groups: artifact.geometry!.groups,
+          bounds: artifact.geometry!.bounds,
+        });
+      }
     }
     expect(() => readGeometry(manifest, 'ghost-geometry', snapshot.files)).toThrow('不存在的几何');
+  });
+});
+
+describe('manifest v2：版本门与 LOD 策略块', () => {
+  it('manifest 版本为 2，lodStrategy 与编辑器分块/切档常量逐位一致（同一策略）', () => {
+    const value: Record<string, unknown> = JSON.parse(buildFixtureSnapshot().manifest);
+    expect(value.version).toBe(2);
+    const manifest = parseManifest(value);
+    expect(manifest.version).toBe(2);
+    expect(manifest.lodStrategy).toEqual({
+      chunkCellSize: DEFAULT_CHUNK_CELL_SIZE,
+      levelEnterDistances: { ...DEFAULT_LEVEL_ENTER_DISTANCES },
+      hysteresisFactor: DEFAULT_HYSTERESIS_FACTOR,
+      cullDistance: DEFAULT_CULL_DISTANCE,
+    });
+  });
+
+  it('v1 与未知版本都明确报错（不支持即报错，不静默降级）', () => {
+    expect(() => parseManifest(tampered((value) => {
+      value.version = 1;
+    }))).toThrow('不支持的快照格式版本');
+    expect(() => parseManifest(tampered((value) => {
+      value.version = 3;
+    }))).toThrow('不支持的快照格式版本');
+    const templateLikeV1 = buildFixtureSnapshot().manifest.replace('"version": 2', '"version": 1');
+    expect(() => parseManifest(JSON.parse(templateLikeV1))).toThrow('不支持的快照格式版本：1');
+  });
+
+  it('lodStrategy 篡改（非法 cell/空档位表/滞后系数/裁剪距离/未知档名）明确报错', () => {
+    expect(() => parseManifest(tampered((value) => {
+      (value.lodStrategy as Record<string, unknown>).chunkCellSize = 0;
+    }))).toThrow('chunkCellSize');
+    expect(() => parseManifest(tampered((value) => {
+      (value.lodStrategy as Record<string, unknown>).levelEnterDistances = {};
+    }))).toThrow('levelEnterDistances');
+    expect(() => parseManifest(tampered((value) => {
+      (value.lodStrategy as Record<string, unknown>).hysteresisFactor = 0.5;
+    }))).toThrow('hysteresisFactor');
+    expect(() => parseManifest(tampered((value) => {
+      (value.lodStrategy as Record<string, unknown>).cullDistance = -1;
+    }))).toThrow('cullDistance');
+    expect(() => parseManifest(tampered((value) => {
+      ((value.lodStrategy as Record<string, unknown>).levelEnterDistances as Record<string, unknown>).ultra = 30;
+    }))).toThrow('档位');
   });
 });
 
@@ -417,7 +573,7 @@ describe('parseManifest 完整性校验', () => {
       value.format = 'other-format';
     }))).toThrow('快照格式');
     expect(() => parseManifest(tampered((value) => {
-      value.version = 2;
+      value.version = 99;
     }))).toThrow('不支持的快照格式版本');
     expect(() => parseManifest(tampered((value) => {
       value.endian = 'big';
@@ -426,26 +582,55 @@ describe('parseManifest 完整性校验', () => {
 
   it('批引用不存在的几何或未声明图层时明确报错', () => {
     expect(() => parseManifest(tampered((value) => {
-      findBatch(value, `region:r1/${PLANT_ARTIFACT_ID}`).geometryId = 'ghost-geometry';
+      findBatch(value, `asset:a1/${CAMPHOR_ARTIFACT_ID}`).geometryId = 'ghost-geometry';
     }))).toThrow('不存在的几何');
     expect(() => parseManifest(tampered((value) => {
-      findBatch(value, `region:r1/${PLANT_ARTIFACT_ID}`).layerId = 'layer-ghost';
+      findBatch(value, `asset:a1/${CAMPHOR_ARTIFACT_ID}`).layerId = 'layer-ghost';
     }))).toThrow('图层');
   });
 
-  it('实例矩阵 stride 篡改明确报错', () => {
+  it('chunk 引用不存在几何、未声明图层、非法档位、几何档位不一致或重复 ID 时明确报错', () => {
     expect(() => parseManifest(tampered((value) => {
-      const batch = findBatch(value, `region:r1/${PLANT_ARTIFACT_ID}`);
+      chunkLevelsOf(value, 'region:r1/0:0')[0]!.geometryId = 'ghost-geometry';
+    }))).toThrow('不存在的几何');
+    expect(() => parseManifest(tampered((value) => {
+      findChunk(value, 'region:r1/0:0').layerId = 'layer-ghost';
+    }))).toThrow('图层');
+    expect(() => parseManifest(tampered((value) => {
+      chunkLevelsOf(value, 'region:r1/0:0')[0]!.level = 'ultra';
+    }))).toThrow('档位');
+    expect(() => parseManifest(tampered((value) => {
+      // mid 档 source 指到 high 档几何：几何 level 与声明档位不一致。
+      chunkLevelsOf(value, 'region:r1/0:0')[0]!.geometryId = CAMPHOR_GEOMETRY_ID;
+    }))).toThrow('档位不一致');
+    expect(() => parseManifest(tampered((value) => {
+      findChunk(value, 'region:r2/1:0').id = 'region:r1/0:0';
+    }))).toThrow('重复');
+    expect(() => parseManifest(tampered((value) => {
+      chunkSourcesOf(value, 'region:r1/0:0')[0]!.levels = [];
+    }))).toThrow('档位');
+  });
+
+  it('chunk 实例矩阵 stride 篡改明确报错', () => {
+    expect(() => parseManifest(tampered((value) => {
+      const source = chunkSourcesOf(value, 'region:r1/0:0')[0]!;
+      (source.instances as Record<string, unknown>).stride = 12;
+    }))).toThrow('stride');
+  });
+
+  it('批实例矩阵 stride 篡改明确报错', () => {
+    expect(() => parseManifest(tampered((value) => {
+      const batch = findBatch(value, `asset:a1/${CAMPHOR_ARTIFACT_ID}`);
       (batch.instances as Record<string, unknown>).stride = 12;
     }))).toThrow('stride');
   });
 
   it('arrayType 超出白名单或 bytesPerElement 与类型不一致时明确报错', () => {
     expect(() => parseManifest(tampered((value) => {
-      attributesOf(findGeometry(value, PLANT_ARTIFACT_ID)).position!.arrayType = 'Int8Array';
+      attributesOf(findGeometry(value, PLANT_GEOMETRY_ID)).position!.arrayType = 'Int8Array';
     }))).toThrow('arrayType');
     expect(() => parseManifest(tampered((value) => {
-      attributesOf(findGeometry(value, PLANT_ARTIFACT_ID)).position!.bytesPerElement = 2;
+      attributesOf(findGeometry(value, PLANT_GEOMETRY_ID)).position!.bytesPerElement = 2;
     }))).toThrow('bytesPerElement');
   });
 
@@ -458,36 +643,272 @@ describe('parseManifest 完整性校验', () => {
       'geometries/../position.bin',
     ]) {
       expect(() => parseManifest(tampered((value) => {
-        attributesOf(findGeometry(value, PLANT_ARTIFACT_ID)).position!.file = evil;
+        attributesOf(findGeometry(value, PLANT_GEOMETRY_ID)).position!.file = evil;
       })), evil).toThrow('非法的快照文件路径');
     }
     expect(() => parseManifest(tampered((value) => {
-      const batch = findBatch(value, `region:r1/${PLANT_ARTIFACT_ID}`);
+      const batch = findBatch(value, `asset:a1/${CAMPHOR_ARTIFACT_ID}`);
       (batch.instances as Record<string, unknown>).file = 'instances/../../secret.bin';
+    }))).toThrow('非法的快照文件路径');
+    expect(() => parseManifest(tampered((value) => {
+      const source = chunkSourcesOf(value, 'region:r1/0:0')[0]!;
+      (source.instances as Record<string, unknown>).file = 'chunks/../../secret.bin';
     }))).toThrow('非法的快照文件路径');
   });
 
   it('二进制长度不符或缺失文件时读取器明确报错', () => {
     const snapshot = buildFixtureSnapshot();
     const manifest = parseManifest(JSON.parse(snapshot.manifest));
-    const geometry = manifest.geometries.find((entry) => entry.id === PLANT_ARTIFACT_ID)!;
+    const geometry = manifest.geometries.find((entry) => entry.id === PLANT_GEOMETRY_ID)!;
     const positionFile = geometry.attributes.position!.file;
     const truncated = { ...snapshot.files, [positionFile]: snapshot.files[positionFile]!.slice(0, 7) };
-    expect(() => readGeometry(manifest, PLANT_ARTIFACT_ID, truncated)).toThrow('长度');
+    expect(() => readGeometry(manifest, PLANT_GEOMETRY_ID, truncated)).toThrow('长度');
     const missing = { ...snapshot.files };
     delete missing[positionFile];
-    expect(() => readGeometry(manifest, PLANT_ARTIFACT_ID, missing)).toThrow('缺少二进制文件');
+    expect(() => readGeometry(manifest, PLANT_GEOMETRY_ID, missing)).toThrow('缺少二进制文件');
 
-    const batch = manifest.batches.find((entry) => entry.id === `region:r1/${PLANT_ARTIFACT_ID}`)!;
+    const batch = manifest.batches.find((entry) => entry.id === `asset:a1/${CAMPHOR_ARTIFACT_ID}`)!;
     const instanceFile = batch.instances!.file;
     const badInstances = { ...snapshot.files, [instanceFile]: snapshot.files[instanceFile]!.slice(0, 16) };
-    expect(() => readInstances(manifest, `region:r1/${PLANT_ARTIFACT_ID}`, badInstances)).toThrow('长度');
+    expect(() => readInstances(manifest, `asset:a1/${CAMPHOR_ARTIFACT_ID}`, badInstances)).toThrow('长度');
     expect(() => readInstances(manifest, 'region:r1/flowerbed:r1:soil', snapshot.files)).toThrow('实例矩阵');
+
+    const chunk = manifest.chunks.find((entry) => entry.id === 'region:r1/0:0')!;
+    const chunkFile = chunk.sources[0]!.instances.file;
+    const badChunk = { ...snapshot.files, [chunkFile]: snapshot.files[chunkFile]!.slice(0, 16) };
+    expect(() => readChunkInstances(manifest, 'region:r1/0:0', PLANT_ARTIFACT_ID, badChunk)).toThrow('长度');
+    expect(() => readChunkInstances(manifest, 'region:r1/0:0', 'ghost-source', snapshot.files)).toThrow('不存在的块实例源');
+  });
+});
+
+describe('多档全链：生成→ArtifactCache→快照→加载→距离切档', () => {
+  /** 全链专用固定量：真实香樟生成器、固定 seed、跨 3 个 cell 的散布实例。 */
+  const CHAIN_SEED = 4242;
+  const CHAIN_SOURCE_ID = `plant:asset_tree_camphor:default:${CHAIN_SEED}`;
+  const CHAIN_OWNER: OwnerRef = { kind: 'region', id: 'r-chain' };
+  /** 只有 mid 档的第二实例源（同块）：验证缺档就近向较高质量档回退不报错。 */
+  const FALLBACK_SOURCE_ID = 'plant:asset_tree_camphor:default:7777';
+
+  function chainProject(): ParkProject {
+    const project = projectFixture();
+    project.regions.push({
+      id: 'r-chain',
+      kind: 'region',
+      name: '全链花坛',
+      outline: [
+        { x: 0, y: 0 },
+        { x: 24, y: 0 },
+        { x: 24, y: 4 },
+        { x: 0, y: 4 },
+      ],
+      category: 'flowerbed',
+      preset: 'natural-mixed',
+      params: { density: 1, height: 0.18 },
+      seed: 9,
+      layerId: 'layer-regions',
+    });
+    return project;
+  }
+
+  /** 生成（真实 buildAssetLods）→ ArtifactCache（部分档两次接受合并成全档单 artifact）。 */
+  function chainCache(): { cache: ArtifactCache; merged: GeneratedArtifact } {
+    const ledger = new TaskLedger();
+    const cache = new ArtifactCache(ledger);
+    const request = { assetId: 'asset_tree_camphor', preset: 'default', seed: CHAIN_SEED };
+    const instances = matricesAt([1, 0, 0], [12, 0, 0], [23, 0, 0]);
+    const accept = (taskId: string, artifacts: GeneratedArtifact[]) => {
+      ledger.begin(CHAIN_OWNER, taskId, 1);
+      cache.accept({
+        type: 'result', taskId, owner: CHAIN_OWNER, sourceRevision: 1, artifacts, elapsedMs: 3,
+      });
+    };
+    // 先 high 单档，再补 mid/low（同修订号部分档合并——缓存补齐语义在全链中的实况）。
+    accept('t-chain-1', [{ ...buildAssetLods(request, ['high']), instances, scatter: true }]);
+    accept('t-chain-2', [{ ...buildAssetLods(request, ['mid', 'low']), instances, scatter: true }]);
+    // 同块第二实例源：只有 mid 档。
+    accept('t-chain-3', [{
+      ...buildAssetLods({ assetId: 'asset_tree_camphor', preset: 'default', seed: 7777 }, ['mid']),
+      instances: matricesAt([2, 0, 0]),
+      scatter: true,
+    }]);
+    const merged = cache.get(CHAIN_OWNER)!.artifacts.find((artifact) => artifact.id === CHAIN_SOURCE_ID)!;
+    return { cache, merged };
+  }
+
+  /** 快照加载侧（snapshotLoader 数据面）：manifest 声明 × 二进制文件 → 查看器分块运行时输入。 */
+  function loadViewerChunks(manifest: ReturnType<typeof parseManifest>, files: Record<string, Uint8Array>) {
+    // 几何按 manifest 条目只构建一次、跨块共享（与模板加载器同一去重语义）。
+    const geometryCache = new Map<string, THREE.BufferGeometry>();
+    const geometryOf = (geometryId: string) => {
+      let geometry = geometryCache.get(geometryId);
+      if (!geometry) {
+        geometry = geometryDataToBuffer(readGeometry(manifest, geometryId, files));
+        geometryCache.set(geometryId, geometry);
+      }
+      return geometry;
+    };
+    return manifest.chunks.map((chunk) => ({
+      id: chunk.id,
+      center: chunk.center,
+      radius: chunk.radius,
+      sources: chunk.sources.map((source) => ({
+        sourceId: source.sourceId,
+        assetId: source.assetId,
+        preset: source.preset,
+        geometries: Object.fromEntries(source.levels.map(({ level, geometryId }) => [
+          level,
+          geometryOf(geometryId),
+        ])) as Partial<Record<'high' | 'mid' | 'low', THREE.BufferGeometry>>,
+        matrices: readChunkInstances(manifest, chunk.id, source.sourceId, files),
+      })),
+    }));
+  }
+
+  it('同一设计对象三档经缓存合并→快照→加载全链逐位还原，并按距离带滞后切档', () => {
+    const { cache, merged } = chainCache();
+    expect(Object.keys(merged.lods!).sort()).toEqual(['high', 'low', 'mid']);
+
+    const snapshot = buildSnapshot(chainProject(), cache);
+    const manifest = parseManifest(JSON.parse(snapshot.manifest));
+
+    // 快照只记实含档：缓存合并补齐后三档齐（缺档不冒充的正面面）。
+    const chainChunks = manifest.chunks.filter((chunk) =>
+      chunk.sources.some((source) => source.sourceId === CHAIN_SOURCE_ID));
+    expect(chainChunks.map((chunk) => chunk.id)).toEqual(['region:r-chain/0:0', 'region:r-chain/1:0', 'region:r-chain/2:0']);
+    for (const chunk of chainChunks) {
+      const source = chunk.sources.find((entry) => entry.sourceId === CHAIN_SOURCE_ID)!;
+      expect(source.levels.map(({ level }) => level)).toEqual(['high', 'mid', 'low']);
+    }
+
+    // 加载侧逐档还原：三档几何与生成器输出逐位一致（验收不以「Worker 返回多档」为满足）。
+    for (const level of ['high', 'mid', 'low'] as const) {
+      expect(readGeometry(manifest, leveledGeometryId(CHAIN_SOURCE_ID, level), snapshot.files))
+        .toEqual(merged.lods![level]);
+    }
+
+    // 查看器分块运行时（快照 lodStrategy 驱动＝同一策略）。
+    const runtime = new ViewerChunkRuntime(manifest.lodStrategy);
+    const parent = new THREE.Group();
+    const viewerChunks = loadViewerChunks(manifest, snapshot.files);
+    for (const chunk of viewerChunks) runtime.add(chunk, parent);
+    const chunk00 = viewerChunks.find((chunk) => chunk.id === 'region:r-chain/0:0')!;
+    const chainMeshBefore = (() => {
+      const mesh = parent.getObjectByName(CHAIN_SOURCE_ID)! as THREE.InstancedMesh;
+      expect(mesh).toBeDefined();
+      return mesh;
+    })();
+    const matricesBefore = Float32Array.from(chainMeshBefore.instanceMatrix.array as Float32Array);
+
+    // 相机沿 +Z 置于块包围球表面距离 d 处（距离规则与编辑器 InstancedPool 一致）。
+    const center = new THREE.Vector3(...chunk00.center);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
+    const stepAt = (surfaceDistance: number) => {
+      camera.position.copy(center).add(new THREE.Vector3(0, 0, chunk00.radius + surfaceDistance));
+      camera.lookAt(center);
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      runtime.update(camera);
+    };
+    const levelOf = () => (parent.getObjectByName(CHAIN_SOURCE_ID) as THREE.InstancedMesh).userData.level as string;
+
+    // 距离带滞后：30→high；40 在降档带内保持 high；50 越带降 mid；36 带内保持 mid；
+    // 30 立即升 high；90 越带降 low；50 立即升回 mid。
+    const expected: Array<[number, string]> = [
+      [30, 'high'], [40, 'high'], [50, 'mid'], [36, 'mid'], [30, 'high'], [90, 'low'], [50, 'mid'],
+    ];
+    for (const [distance, expectedLevel] of expected) {
+      stepAt(distance);
+      expect(levelOf(), `表面距离 ${distance}m`).toBe(expectedLevel);
+    }
+
+    // 切档只换 geometry/material：mesh 对象与实例矩阵逐位不变（业务 ID 稳定）。
+    const chainMeshAfter = parent.getObjectByName(CHAIN_SOURCE_ID)! as THREE.InstancedMesh;
+    expect(chainMeshAfter).toBe(chainMeshBefore);
+    expect(Float32Array.from(chainMeshAfter.instanceMatrix.array as Float32Array)).toEqual(matricesBefore);
+
+    // 缺档回退：同块只有 mid 档的第二实例源在任何目标档下都渲染 mid（不报错）。
+    const fallbackMesh = parent.getObjectByName(FALLBACK_SOURCE_ID)! as THREE.InstancedMesh;
+    expect(fallbackMesh.userData.level).toBe('mid');
+    stepAt(90);
+    expect((parent.getObjectByName(FALLBACK_SOURCE_ID)! as THREE.InstancedMesh).userData.level).toBe('mid');
+
+    // 裁剪只影响渲染不影响数据：超 cullDistance 整块隐藏，块数据与矩阵不变。
+    stepAt(DEFAULT_CULL_DISTANCE + 10);
+    const chunkGroup = parent.children.find((group) => group.name === `chunk:${chunk00.id}`)!;
+    expect(chunkGroup.visible).toBe(false);
+    expect(Float32Array.from((parent.getObjectByName(CHAIN_SOURCE_ID)! as THREE.InstancedMesh).instanceMatrix.array as Float32Array))
+      .toEqual(matricesBefore);
+    stepAt(30);
+    expect(chunkGroup.visible).toBe(true);
+    runtime.dispose();
+  });
+
+  it('查看器切档策略与编辑器 InstancedPool 逐步等价（同一策略的行为锁）', () => {
+    const { cache } = chainCache();
+    const snapshot = buildSnapshot(chainProject(), cache);
+    const manifest = parseManifest(JSON.parse(snapshot.manifest));
+
+    // 编辑器侧：同 scatter 输入经同一 buildChunkGrid 组块进 InstancedPool。
+    const scatterInputs = cache.get(CHAIN_OWNER)!.artifacts
+      .filter((artifact): artifact is GeneratedArtifact & ChunkSourceInput => artifact.scatter === true)
+      .map((artifact) => ({
+        id: artifact.id,
+        assetId: artifact.assetId!,
+        preset: artifact.preset!,
+        lods: artifact.lods!,
+        instances: artifact.instances!,
+      }));
+    const editorParent = new THREE.Group();
+    const pool = new InstancedPool();
+    pool.sync(CHAIN_OWNER, buildChunkGrid(scatterInputs, manifest.lodStrategy.chunkCellSize), editorParent);
+
+    // 查看器侧：快照加载重建的块进 ViewerChunkRuntime（lodStrategy 驱动）。
+    const viewerParent = new THREE.Group();
+    const runtime = new ViewerChunkRuntime(manifest.lodStrategy);
+    const viewerChunks = loadViewerChunks(manifest, snapshot.files);
+    for (const chunk of viewerChunks) runtime.add(chunk, viewerParent);
+
+    const editorMesh = () => pool.meshesOf(CHAIN_OWNER)
+      .find((mesh) => mesh.userData.sourceId === CHAIN_SOURCE_ID)!;
+    const viewerMesh = () => viewerParent.getObjectByName(CHAIN_SOURCE_ID)! as THREE.InstancedMesh;
+
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
+    const viewerChunk00 = viewerChunks.find((chunk) => chunk.id === 'region:r-chain/0:0')!;
+    const center = new THREE.Vector3(...viewerChunk00.center);
+    // 编辑器 chunk 与查看器 chunk 同源（同一 buildChunkGrid 输出），距离逐位一致。
+    const stepAt = (surfaceDistance: number) => {
+      camera.position.copy(center).add(new THREE.Vector3(0, 0, viewerChunk00.radius + surfaceDistance));
+      camera.lookAt(center);
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      pool.update(camera);
+      runtime.update(camera);
+    };
+    for (const distance of [30, 40, 50, 36, 30, 90, 50, 130, 200]) {
+      stepAt(distance);
+      expect(viewerMesh().userData.level, `表面距离 ${distance}m`).toBe(editorMesh().userData.level);
+    }
+    pool.dispose();
+    runtime.dispose();
+  });
+
+  it('resolveViewerLevel 缺档就近向较高质量档回退与编辑器规则全组合等价', () => {
+    for (const available of [
+      ['high'], ['mid'], ['low'], ['high', 'mid'], ['high', 'low'], ['mid', 'low'], ['high', 'mid', 'low'],
+    ] as const) {
+      for (const target of ['high', 'mid', 'low'] as const) {
+        expect(resolveViewerLevel([...available], target))
+          .toBe(resolveRenderLevel([...available], target));
+      }
+    }
+    expect(resolveViewerLevel(['mid'], 'high')).toBe('mid');
+    expect(resolveViewerLevel(['high', 'low'], 'mid')).toBe('high');
+    expect(resolveViewerLevel(['low'], 'high')).toBe('low');
   });
 });
 
 describe('快照验收证据', () => {
-  it('记录 manifest 示例到验收目录', () => {
+  it('记录 manifest 示例到验收目录（stage1 既有示例 + stage2 v2 分块示例）', () => {
     const exampleUrl = new URL('../../docs/acceptance/stage1/snapshot-manifest.json', import.meta.url);
     const examplePath = fileURLToPath(exampleUrl);
     mkdirSync(fileURLToPath(new URL('.', exampleUrl)), { recursive: true });
@@ -497,5 +918,14 @@ describe('快照验收证据', () => {
     expect(parseManifest(recorded)).toBeDefined();
     expect(recorded.referenceImage).toBeUndefined();
     expect(recorded.assetLibraryVersion).toBeUndefined();
+
+    const v2Url = new URL('../../docs/acceptance/stage2/snapshot-manifest-v2.json', import.meta.url);
+    const v2Path = fileURLToPath(v2Url);
+    mkdirSync(fileURLToPath(new URL('.', v2Url)), { recursive: true });
+    writeFileSync(v2Path, manifest);
+    const v2Recorded: Record<string, unknown> = JSON.parse(readFileSync(v2Path, 'utf8'));
+    expect(v2Recorded.version).toBe(2);
+    expect(Array.isArray(v2Recorded.chunks)).toBe(true);
+    expect(parseManifest(v2Recorded)).toBeDefined();
   });
 });

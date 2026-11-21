@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { GeneratedArtifact, GenerateSuccess, OwnerRef } from '../../src/domain/generation';
+import type { GeneratedArtifact, GenerateSuccess, OwnerRef, SingleGeometryArtifact } from '../../src/domain/generation';
 import { createDefaultProject, type AssetInstance } from '../../src/domain/project';
-import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
-import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
+import { ASSET_CATALOG, availableLevelsOf, morphSeedOf } from '../../src/assets/catalog';
+import { buildAssetGeometry, buildAssetLods } from '../../src/assets/geometryRegistry';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
 import { materialClock } from '../../src/assets/materialClock';
 import { TaskLedger } from '../../src/generation/taskLedger';
@@ -20,7 +20,7 @@ const camphorRequest = {
   seed: 24680,
 };
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
@@ -65,6 +65,40 @@ describe('camphor geometry migration', () => {
       buildAssetGeometry({ ...camphorRequest, seed: morphSeedOf('asset_tree_camphor', 0) })
         .geometry.attributes.position.array,
     );
+  });
+});
+
+describe('camphor 多档 lods（Task 3 LOD 契约，2026-11-20 裁定）', () => {
+  it('catalog 声明香樟可用档位为全三档（补 mid/low），声明 level 落在可用档内', () => {
+    const entry = ASSET_CATALOG.find((item) => item.id === 'asset_tree_camphor')!;
+    expect(availableLevelsOf(entry)).toEqual(['high', 'mid', 'low']);
+    expect(availableLevelsOf(entry)).toContain(entry.level);
+  });
+
+  it('buildAssetLods 同一构建器按 level 参数产出互异三档，几何只经 lods 承载', () => {
+    const artifact = buildAssetLods({
+      assetId: 'asset_tree_camphor',
+      preset: 'default',
+      seed: camphorRequest.seed,
+    }, ['high', 'mid', 'low']);
+    expect(artifact.id).toBe(`plant:asset_tree_camphor:default:${camphorRequest.seed}`);
+    expect(artifact.role).toBe('plant');
+    expect(artifact.geometry).toBeUndefined();
+    expect('level' in artifact).toBe(false);
+    expect(Object.keys(artifact.lods ?? {})).toEqual(['high', 'mid', 'low']);
+    const { high, mid, low } = artifact.lods!;
+    expect(high!.attributes.position.array).not.toEqual(mid!.attributes.position.array);
+    expect(mid!.attributes.position.array).not.toEqual(low!.attributes.position.array);
+    expect(high!.attributes.position.array).not.toEqual(low!.attributes.position.array);
+    // LOD 语义：档位越低顶点越少（香樟三档皮面 20782/3882/330）。
+    expect(high!.attributes.position.array.length).toBeGreaterThan(mid!.attributes.position.array.length);
+    expect(mid!.attributes.position.array.length).toBeGreaterThan(low!.attributes.position.array.length);
+    // 各档确定性：同请求两次同值，单档请求与全档请求同档同值。
+    const repeat = buildAssetLods({
+      assetId: 'asset_tree_camphor', preset: 'default', seed: camphorRequest.seed,
+    }, ['mid']);
+    expect(Object.keys(repeat.lods ?? {})).toEqual(['mid']);
+    expect(repeat.lods!.mid!.attributes.position.array).toEqual(mid!.attributes.position.array);
   });
 });
 
@@ -126,7 +160,6 @@ describe('artifact cache updateInstances', () => {
       role: 'plant',
       assetId: 'asset_tree_camphor',
       preset: 'default',
-      level: 'high',
       geometry: {
         attributes: { position: { array: new Float32Array([0, 0, 0]), itemSize: 3 } },
         groups: [],

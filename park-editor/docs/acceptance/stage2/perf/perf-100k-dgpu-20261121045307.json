@@ -1,0 +1,126 @@
+{
+  "recipe": {
+    "id": "100k-dgpu",
+    "totalInstances": 100000
+  },
+  "ready": {
+    "recipeId": "100k-dgpu",
+    "buildMs": 378.80000001192093,
+    "instances": 100000,
+    "chunks": 396,
+    "instancedMeshes": 3168,
+    "sources": 8,
+    "deterministic": true,
+    "overrides": {}
+  },
+  "hostBefore": {
+    "phase": "before",
+    "timestamp": "2026-11-21T04:51:55.585Z",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti, 591.86, 0 %, 1066 MiB, 31",
+    "cpuLoadPercent": "25"
+  },
+  "hostAfter": {
+    "phase": "after",
+    "timestamp": "2026-11-21T04:53:07.034Z",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti, 591.86, 100 %, 939 MiB, 41",
+    "cpuLoadPercent": "10"
+  },
+  "denseMidRunPool": {
+    "owners": 1,
+    "chunks": 396,
+    "instancedMeshes": 3168,
+    "instances": 100000,
+    "visibleChunks": 153,
+    "frustumCulledChunks": 243,
+    "distanceCulledChunks": 0,
+    "levelHistogram": {
+      "high": 56,
+      "mid": 83,
+      "low": 257
+    },
+    "sharedGeometries": 24,
+    "sharedMaterialBundles": 9
+  },
+  "result": {
+    "recipeId": "100k-dgpu",
+    "protocol": {
+      "warmupMs": 10000,
+      "sampleMs": 60000
+    },
+    "timing": {
+      "buildMs": 378.80000001192093,
+      "runMs": 70036.30000001789
+    },
+    "fps": {
+      "avg": 36.83686151939141,
+      "min": 18.083182640143715,
+      "max": 58.47953216374766,
+      "frames": 2212
+    },
+    "frameMs": {
+      "mean": 27.146720940750782,
+      "p1": 17.399999999997817,
+      "p5": 17.799999999999272,
+      "p50": 18.599999999998545,
+      "p95": 36.900000000001455,
+      "p99": 54.29999999999927,
+      "max": 55.30000000000291
+    },
+    "render": {
+      "calls": {
+        "mean": 3482.231464737794,
+        "max": 8578,
+        "last": 7394
+      },
+      "triangles": {
+        "mean": 114169072.49367088,
+        "max": 179094274,
+        "last": 160961662
+      },
+      "geometries": 26,
+      "textures": 5
+    },
+    "pool": {
+      "owners": 1,
+      "chunks": 396,
+      "instancedMeshes": 3168,
+      "instances": 100000,
+      "visibleChunks": 231,
+      "frustumCulledChunks": 165,
+      "distanceCulledChunks": 0,
+      "levelHistogram": {
+        "high": 57,
+        "mid": 105,
+        "low": 234
+      },
+      "sharedGeometries": 24,
+      "sharedMaterialBundles": 9
+    },
+    "validity": {
+      "vsyncHz": 54.054054054054056,
+      "calibrationMs": 1003.446,
+      "visibilityMin": "visible",
+      "focusedAll": true,
+      "innerWidth": 1920,
+      "innerHeight": 1080,
+      "devicePixelRatio": 1,
+      "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    }
+  },
+  "vantageFar": {
+    "owners": 1,
+    "chunks": 396,
+    "instancedMeshes": 3168,
+    "instances": 100000,
+    "visibleChunks": 356,
+    "frustumCulledChunks": 40,
+    "distanceCulledChunks": 0,
+    "levelHistogram": {
+      "high": 0,
+      "mid": 11,
+      "low": 385
+    },
+    "sharedGeometries": 24,
+    "sharedMaterialBundles": 9
+  }
+}

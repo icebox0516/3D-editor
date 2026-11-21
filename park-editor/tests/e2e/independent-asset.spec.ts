@@ -47,6 +47,14 @@ type DevBridge = {
 
 type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge; __parkDev?: ParkDev };
 
+/**
+ * 页内采样等待（Task 3 Step 5，阶段 1 遗留④替换轮询）：在途帧等其落帧、
+ * 空闲立即返回——截图/画面断言据此替代固定时长 waitForTimeout。
+ */
+async function waitForRenderedFrame(page: Page): Promise<void> {
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+}
+
 type StoreSnapshot = {
   assets: Array<{
     id: string;
@@ -139,7 +147,7 @@ async function dragGizmoHandle(
   await page.mouse.down();
   await page.mouse.move(target.clientX, target.clientY, { steps });
   await page.mouse.up();
-  await page.waitForTimeout(120);
+  await waitForRenderedFrame(page);
 }
 
 async function generationLog(page: Page): Promise<GenerationLogEntry[]> {
@@ -405,7 +413,7 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   const poseBefore = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
   await page.keyboard.press('f');
-  await page.waitForTimeout(300);
+  await waitForRenderedFrame(page);
   const poseAfter = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
   // F 聚焦包围盒中心：旋转/缩放后的不对称树冠允许中心偏离锚点数米，
   // 阈值仍远小于「未聚焦」（target 停在 (0,0,0)，距树 >6m）。
@@ -428,7 +436,7 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
     const { position, target } = useEditorStore.getState().project.camera;
     useEditorStore.getState().recordCameraGesture({ position, target }, { position: [32, 28, 32], target: [0, 0, 0] });
   }, storeModulePath);
-  await page.waitForTimeout(400);
+  await waitForRenderedFrame(page);
 
   // Delete 删除选中资产，撤销/重做完整恢复（tree1 经真实点击选中后一直保持选中；
   // 输入控件持有焦点时不消费快捷键，先 blur 再按 Delete）。
@@ -525,14 +533,14 @@ test('camphor materials render wind and contact shadow without shader errors', a
   const treeScreen = await groundToScreen(page, placedTree.position[0], -placedTree.position[2]);
   await page.mouse.click(treeScreen.clientX, treeScreen.clientY);
   await page.keyboard.press('f');
-  await page.waitForTimeout(500);
+  await waitForRenderedFrame(page);
 
-  // 冻结 uTime=0 截图；uTime=1 验证风动变化。
+  // 冻结 uTime=0 截图；uTime=1 验证风动变化（页内采样等待落帧，替换固定时长轮询）。
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(0));
-  await page.waitForTimeout(400);
+  await waitForRenderedFrame(page);
   const frozen = await page.screenshot({ path: 'docs/acceptance/stage1/tree-near.png', animations: 'disabled' });
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(1));
-  await page.waitForTimeout(400);
+  await waitForRenderedFrame(page);
   const windy = await page.screenshot({ animations: 'disabled' });
   expect(windy.equals(frozen), 'uTime=1 must change the rendered wind displacement').toBe(false);
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(0));
@@ -546,7 +554,7 @@ test('camphor materials render wind and contact shadow without shader errors', a
       { position: [13, 4.2, 15], target: [-0.5, 2.4, 1.5] },
     );
   }, storeModulePath);
-  await page.waitForTimeout(600);
+  await waitForRenderedFrame(page);
   await page.screenshot({ path: 'docs/acceptance/stage1/tree-shadow.png', animations: 'disabled' });
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(null));
 

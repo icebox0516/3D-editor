@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
+import type { SingleGeometryArtifact } from '../../src/domain/generation';
 import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
 import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
@@ -99,12 +99,12 @@ const PEOPLE_VEHICLE_ASSETS: readonly VehicleAssetExpectation[] = [...PEOPLE_ASS
 /** 旧 meta 带值按两位小数归整（如 SUV 实测高 1.7294 → meta 1.73）：带断言容差（gardenAssets 同款）。 */
 const BAND_EPSILON = 1e-2;
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
 
-function triangleCountOf(artifact: GeneratedArtifact): number {
+function triangleCountOf(artifact: SingleGeometryArtifact): number {
   // 索引形态取 index 长度/3（防索引形态回归——gardenAssets 同款口径）。
   const geometry = artifact.geometry;
   const index = geometry.index;

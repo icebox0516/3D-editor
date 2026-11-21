@@ -38,6 +38,24 @@ class FakeWorker {
   emit(message: GenerateSuccess): void { this.onmessage?.({ data: message } as MessageEvent); }
 }
 
+/**
+ * generation.worker 模块在首次 import 时捕获 self 并挂 onmessage——模块缓存后
+ * 后续 stub 不再生效，故全部 Worker 直调测试共享同一 scope 对象、惰性加载一次。
+ */
+const workerScope: {
+  onmessage: ((event: MessageEvent<GenerateRequest>) => void) | null;
+  postMessage: ReturnType<typeof vi.fn>;
+} = { onmessage: null, postMessage: vi.fn() };
+
+async function loadWorkerOnce(): Promise<typeof workerScope> {
+  if (workerScope.onmessage === null) {
+    vi.stubGlobal('self', workerScope);
+    await import('../../src/generation/generation.worker');
+  }
+  workerScope.postMessage.mockClear();
+  return workerScope;
+}
+
 describe('WorkerClient', () => {
   beforeEach(() => {
     FakeWorker.instances = [];
@@ -70,12 +88,12 @@ describe('WorkerClient', () => {
     expect(worker.terminated).toBe(true);
   });
 
-  it('收集并去重全部几何和实例 transferable buffer', () => {
+  it('收集并去重全部几何和实例 transferable buffer（单几何与 lods 各档）', () => {
     const shared = new ArrayBuffer(16);
     const index = new Uint32Array([0, 1, 2]);
     const instances = new Float32Array([1, 2, 3, 4]);
-    const artifact: GeneratedArtifact = {
-      id: 'plant-1', role: 'plant', instances,
+    const single: GeneratedArtifact = {
+      id: 'soil-1', role: 'soil',
       geometry: {
         attributes: {
           position: { array: new Float32Array(shared), itemSize: 3 },
@@ -85,30 +103,53 @@ describe('WorkerClient', () => {
         groups: [], bounds: { min: [0, 0, 0], max: [1, 1, 1] },
       },
     };
-    expect(collectTransferables([artifact])).toEqual([shared, index.buffer, instances.buffer]);
+    const highBuffer = new Float32Array([1, 2, 3]).buffer;
+    const lowIndex = new Uint32Array([0, 1]);
+    const leveled: GeneratedArtifact = {
+      id: 'plant-1', role: 'plant', instances,
+      lods: {
+        high: {
+          attributes: { position: { array: new Float32Array(highBuffer), itemSize: 3 } },
+          index: lowIndex,
+          groups: [], bounds: { min: [0, 0, 0], max: [1, 1, 1] },
+        },
+        low: {
+          attributes: { position: { array: new Float32Array(highBuffer), itemSize: 3 } },
+          groups: [], bounds: { min: [0, 0, 0], max: [1, 1, 1] },
+        },
+      },
+    };
+    expect(collectTransferables([single, leveled])).toEqual(
+      [shared, index.buffer, highBuffer, lowIndex.buffer, instances.buffer],
+    );
   });
 
-  it('Worker 为 asset 操作构建几何（单位实例矩阵）并对未知资产返回明确失败', async () => {
-    const scope: {
-      onmessage: ((event: MessageEvent<GenerateRequest>) => void) | null;
-      postMessage: ReturnType<typeof vi.fn>;
-    } = { onmessage: null, postMessage: vi.fn() };
-    vi.stubGlobal('self', scope);
-    await import('../../src/generation/generation.worker');
+  it('Worker 为 asset 操作按缺省 levels 返回多档 lods 单 artifact，并对未知资产返回明确失败', async () => {
+    const scope = await loadWorkerOnce();
     scope.onmessage?.({ data: request } as MessageEvent<GenerateRequest>);
     const success = scope.postMessage.mock.calls[0]![0] as GenerateSuccess;
     expect(success.type).toBe('result');
     expect(success.taskId).toBe(request.taskId);
     expect(success.owner).toEqual(request.owner);
-    // Task 7：asset 操作已接入——单个植物 artifact + 16 元素单位实例矩阵。
+    // 多档 LOD＝单 Artifact：档位几何表 lods 寻址，无单一 geometry / level 标量。
     expect(success.artifacts).toHaveLength(1);
     const artifact = success.artifacts[0]!;
-    expect(artifact.id).toBe(`plant:asset_tree_camphor:default:high:${request.asset.seed}`);
+    expect(artifact.id).toBe(`plant:asset_tree_camphor:default:${request.asset.seed}`);
+    expect(artifact.geometry).toBeUndefined();
+    expect('level' in artifact).toBe(false);
+    expect(Object.keys(artifact.lods ?? {}).sort()).toEqual(['high', 'low', 'mid']);
     expect(Array.from(artifact.instances!)).toEqual([
       1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1,
     ]);
+    // 同一构建器按 level 参数：三档几何互异，密度随档位下降（香樟 20782/3882/330 皮）。
+    const lods = artifact.lods!;
+    expect(lods.high!.attributes.position.array).not.toEqual(lods.mid!.attributes.position.array);
+    expect(lods.mid!.attributes.position.array).not.toEqual(lods.low!.attributes.position.array);
+    expect(lods.high!.attributes.position.array.length)
+      .toBeGreaterThan(lods.mid!.attributes.position.array.length);
+    expect(lods.mid!.attributes.position.array.length)
+      .toBeGreaterThan(lods.low!.attributes.position.array.length);
 
-    scope.postMessage.mockClear();
     const unknownAsset: GenerateRequest = {
       ...request,
       asset: { ...request.asset, assetId: 'asset_unknown' },
@@ -119,5 +160,26 @@ describe('WorkerClient', () => {
       sourceRevision: unknownAsset.sourceRevision,
       message: '未知资产：asset_unknown',
     });
+  });
+
+  it('Worker asset 操作显式部分档请求只返回所请求档', async () => {
+    const scope = await loadWorkerOnce();
+    scope.onmessage?.({ data: { ...request, levels: ['low'] } as GenerateRequest } as MessageEvent<GenerateRequest>);
+    const success = scope.postMessage.mock.calls[0]![0] as GenerateSuccess;
+    expect(success.type).toBe('result');
+    expect(Object.keys(success.artifacts[0]?.lods ?? {})).toEqual(['low']);
+    expect(success.artifacts[0]?.id).toBe(`plant:asset_tree_camphor:default:${request.asset.seed}`);
+  });
+
+  it('Worker asset 操作对单档声明资产缺省请求按声明档回退去重，不报错', async () => {
+    const scope = await loadWorkerOnce();
+    const bamboo: GenerateRequest = {
+      ...request,
+      asset: { ...request.asset, assetId: 'asset_bamboo_moso', name: '毛竹' },
+    };
+    scope.onmessage?.({ data: bamboo } as MessageEvent<GenerateRequest>);
+    const success = scope.postMessage.mock.calls[0]![0] as GenerateSuccess;
+    expect(success.type).toBe('result');
+    expect(Object.keys(success.artifacts[0]?.lods ?? {})).toEqual(['high']);
   });
 });

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import {
   ASSET_CATALOG,
+  availableLevelsOf,
   groupAssetCatalog,
   morphSeedOf,
+  resolveAssetLevels,
   type AssetCatalogEntry,
 } from '../../src/assets/catalog';
 import { buildAssetGeometry, hasGeometryDefinition } from '../../src/assets/geometryRegistry';
@@ -228,5 +230,39 @@ describe('catalog consistency under open asset ids', () => {
       id: 'plant:asset_not_registered:default:mid:1',
       role: 'plant', assetId: 'asset_not_registered', preset: 'default', level: 'mid',
     })).toThrowError(/Unsupported plant asset id: asset_not_registered/);
+  });
+});
+
+describe('LOD 可用档位声明面（Task 3 LOD 契约，2026-11-20 裁定）', () => {
+  it('全部条目：可用档缺省＝单档 [level]，声明 level ∈ 可用档，档位序高→低不重复', () => {
+    const order = ['high', 'mid', 'low'];
+    for (const entry of ASSET_CATALOG) {
+      const levels = availableLevelsOf(entry);
+      expect(levels.length, entry.id).toBeGreaterThan(0);
+      expect(new Set(levels).size, entry.id).toBe(levels.length);
+      expect(levels, entry.id).toContain(entry.level);
+      const ranks = levels.map((level) => order.indexOf(level));
+      expect([...ranks].sort((a, b) => a - b), entry.id).toEqual(ranks);
+    }
+  });
+
+  it('基准三资产（香樟/芒草/葱莲）声明全三档；其余资产缺省单档（不要求迁移资产补齐三档）', () => {
+    const benchmarkIds = ['asset_tree_camphor', 'asset_herb_miscanthus', 'asset_herb_zephyranthes'];
+    for (const entry of ASSET_CATALOG) {
+      const levels = availableLevelsOf(entry);
+      if (benchmarkIds.includes(entry.id)) expect(levels).toEqual(['high', 'mid', 'low']);
+      else expect(levels).toEqual([entry.level]);
+    }
+  });
+
+  it('resolveAssetLevels：请求缺省＝全三档，按声明档回退去重；缺档就近向较高质量档回退不报错', () => {
+    const camphor = ASSET_CATALOG.find((item) => item.id === 'asset_tree_camphor')!;
+    expect(resolveAssetLevels(camphor)).toEqual(['high', 'mid', 'low']);
+    expect(resolveAssetLevels(camphor, ['low'])).toEqual(['low']);
+    expect(resolveAssetLevels(camphor, ['mid', 'low'])).toEqual(['mid', 'low']);
+
+    const bamboo = ASSET_CATALOG.find((item) => item.id === 'asset_bamboo_moso')!;
+    expect(resolveAssetLevels(bamboo)).toEqual(['high']);
+    expect(resolveAssetLevels(bamboo, ['low', 'mid'])).toEqual(['high']);
   });
 });

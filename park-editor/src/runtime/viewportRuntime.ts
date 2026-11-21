@@ -8,7 +8,27 @@ import { disposeObject3D } from './threeResources';
 
 export type CameraGestureListener = (before: CameraPose, after: CameraPose) => void;
 
+/**
+ * 渲染模式（Task 3 Step 5 e2e 降载开关，阶段 1 遗留④）：
+ * - `continuous`：生产缺省——rAF 连续渲染（风动/交互全程动画）；
+ * - `on-demand`：测试模式——挂起连续渲染，仅交互/变更时渲染一帧（pointer/
+ *   wheel/键盘事件、store 变更、runtime 变更方法与 `invalidate()` 触发），
+ *   截图等待经 `waitForFrame()` 页内采样（替换固定时长轮询）。
+ */
+export type RenderMode = 'continuous' | 'on-demand';
+
+export interface ViewportRuntimeOptions {
+  renderMode?: RenderMode;
+}
+
 export interface ViewportRuntime {
+  /** 请求渲染一帧（on-demand 模式；continuous 模式为空操作）。 */
+  invalidate(): void;
+  /**
+   * 页内采样等待（阶段 1 遗留④）：在途帧等其落帧，空闲且已有画面立即返回
+   * 当前帧号——截图/断言据此替代固定时长轮询。
+   */
+  waitForFrame(): Promise<number>;
   setGridVisible(visible: boolean): void;
   setGridSize(size: number): void;
   setTool(tool: ToolId): void;
@@ -30,6 +50,11 @@ export interface ViewportRuntime {
   getRendererInfo(): { geometries: number; textures: number };
   getRegionLayer(): THREE.Group;
   getLayerGroup(id: string): THREE.Group | null;
+  /**
+   * 每帧钩子（渲染前调用，Task 3 分块接线）：InstancedPool 块级裁剪与 LOD
+   * 切档等。返回取消订阅函数。
+   */
+  onFrame(listener: (camera: THREE.PerspectiveCamera) => void): () => void;
   dispose(): void;
 }
 
@@ -39,7 +64,10 @@ const defaultBaseSettings: ProjectBaseSettings = {
   ground: { preset: 'maintained-lawn', seed: 1001 },
 };
 
-export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
+export function createViewportRuntime(
+  container: HTMLElement,
+  options: ViewportRuntimeOptions = {},
+): ViewportRuntime {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#171d19');
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2_000_000);
@@ -165,28 +193,92 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
   let frame = 0;
   let disposed = false;
   const startedAt = performance.now();
-  const render = () => {
-    if (disposed) return;
+  const frameListeners = new Set<(camera: THREE.PerspectiveCamera) => void>();
+  const renderMode: RenderMode = options.renderMode ?? 'continuous';
+  let frameSerial = 0;
+  let frameScheduled = false;
+  const frameWaiters: Array<(serial: number) => void> = [];
+
+  const renderFrame = () => {
     controls.update();
     materialClock.update((performance.now() - startedAt) / 1000);
+    // 每帧钩子先于渲染（Task 3 分块实例池的块级裁剪与 LOD 切档）。
+    for (const listener of frameListeners) listener(camera);
     renderer.render(scene, camera);
+    frameSerial += 1;
+    if (frameWaiters.length > 0) {
+      const waiters = frameWaiters.splice(0, frameWaiters.length);
+      for (const waiter of waiters) waiter(frameSerial);
+    }
+  };
+
+  const render = () => {
+    if (disposed) return;
+    renderFrame();
     frame = requestAnimationFrame(render);
   };
-  render();
+
+  /** on-demand：请求一帧（合并短时间内的多次失效；continuous 模式为空操作）。 */
+  const invalidate = () => {
+    if (disposed || renderMode === 'continuous' || frameScheduled) return;
+    frameScheduled = true;
+    requestAnimationFrame(() => {
+      frameScheduled = false;
+      if (disposed) return;
+      renderFrame();
+    });
+  };
+
+  const waitForFrame = () => new Promise<number>((resolve) => {
+    if (renderMode === 'continuous') {
+      resolve(frameSerial);
+      return;
+    }
+    // 空闲（无在途帧）且已有画面：画面即最新，立即以当前帧号返回。
+    if (!frameScheduled && frameSerial > 0) {
+      resolve(frameSerial);
+      return;
+    }
+    frameWaiters.push(resolve);
+  });
+
+  let removeTestModeListeners: (() => void) | null = null;
+  if (renderMode === 'continuous') {
+    render();
+  } else {
+    // 测试模式挂起连续渲染：渲染首帧建立画面，此后仅交互/变更时渲染一帧。
+    // 交互信号＝canvas 指针/滚轮事件＋窗口键盘事件（绘图/导航/gizmo 拖拽）；
+    // 变更信号＝store 订阅与 runtime 变更方法内调用 invalidate()。
+    for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel'] as const) {
+      renderer.domElement.addEventListener(type, invalidate);
+    }
+    window.addEventListener('keydown', invalidate);
+    removeTestModeListeners = () => {
+      for (const type of ['pointerdown', 'pointermove', 'pointerup', 'wheel'] as const) {
+        renderer.domElement.removeEventListener(type, invalidate);
+      }
+      window.removeEventListener('keydown', invalidate);
+    };
+    invalidate();
+  }
 
   function getCameraPose(): CameraPose {
     return { position: camera.position.toArray(), target: controls.target.toArray() };
   }
 
   return {
+    invalidate,
+    waitForFrame,
     setGridVisible: (visible) => {
       gridVisible = visible;
       grid.visible = visible;
+      invalidate();
     },
     setGridSize: (size) => {
       if (!Number.isFinite(size) || size <= 0) return;
       gridSize = size;
       rebuildGrid();
+      invalidate();
     },
     setTool: (tool) => {
       currentTool = tool;
@@ -197,6 +289,7 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
       camera.position.fromArray(pose.position);
       controls.target.fromArray(pose.target);
       controls.update();
+      invalidate();
     },
     setCameraGestureListener: (listener) => {
       gestureListener = listener;
@@ -209,9 +302,11 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
       controls.target.copy(center);
       camera.position.copy(center).addScaledVector(direction, distance);
       controls.update();
+      invalidate();
     },
     setLayerVisible: (id, visible) => {
       for (const object of layerObjects.get(id) ?? []) object.visible = visible;
+      invalidate();
     },
     isLayerVisible: (id) => layerObjects.get(id)?.[0]?.visible ?? false,
     updateProjectBase: (settings) => {
@@ -221,6 +316,7 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
         gridExtent = nextExtent;
         rebuildGrid();
       }
+      invalidate();
     },
     getCamera: () => camera,
     getCanvas: () => renderer.domElement,
@@ -241,10 +337,17 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
       const group = layerObjects.get(id)?.find((entry) => entry instanceof THREE.Group);
       return group ?? null;
     },
+    onFrame: (listener) => {
+      frameListeners.add(listener);
+      return () => frameListeners.delete(listener);
+    },
     dispose: () => {
       if (disposed) return;
       disposed = true;
       cancelAnimationFrame(frame);
+      frameListeners.clear();
+      for (const waiter of frameWaiters.splice(0)) waiter(frameSerial);
+      removeTestModeListeners?.();
       observer.disconnect();
       // 导航手势监听器随视口销毁移除（重门评审条1：StrictMode/重挂载下不泄漏）。
       window.removeEventListener('keydown', onKeyDown);

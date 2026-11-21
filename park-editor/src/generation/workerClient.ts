@@ -1,11 +1,23 @@
-import type { GeneratedArtifact, GenerateFailure, GenerateRequest, GenerateSuccess } from '../domain/generation';
+import type {
+  GeneratedArtifact,
+  GenerateFailure,
+  GenerateRequest,
+  GenerateSuccess,
+  GeometryData,
+} from '../domain/generation';
 import { TaskLedger } from './taskLedger';
 
 export function collectTransferables(artifacts: GeneratedArtifact[]): ArrayBuffer[] {
   const buffers = new Set<ArrayBuffer>();
   for (const artifact of artifacts) {
-    for (const { array } of Object.values(artifact.geometry.attributes)) buffers.add(array.buffer as ArrayBuffer);
-    if (artifact.geometry.index) buffers.add(artifact.geometry.index.buffer as ArrayBuffer);
+    // 几何两形态互斥（Task 3 LOD 契约）：单 geometry 或 lods 档位表（逐档全收）。
+    const geometries: readonly GeometryData[] = artifact.geometry !== undefined
+      ? [artifact.geometry]
+      : Object.values(artifact.lods ?? {}).filter((geometry): geometry is GeometryData => geometry !== undefined);
+    for (const geometry of geometries) {
+      for (const { array } of Object.values(geometry.attributes)) buffers.add(array.buffer as ArrayBuffer);
+      if (geometry.index) buffers.add(geometry.index.buffer as ArrayBuffer);
+    }
     if (artifact.instances) buffers.add(artifact.instances.buffer as ArrayBuffer);
   }
   return [...buffers];

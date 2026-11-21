@@ -1,9 +1,21 @@
 import type { GeometryData, TypedArrayData } from '../domain/generation';
+import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 
 /**
- * 查看器快照格式（计划 Task 11）：manifest 描述查看器渲染所需的全部纯数据，
- * 几何与实例矩阵以二进制 .bin 文件存储；不含底图、编辑器状态或资产库版本。
+ * 查看器快照格式（计划 Task 11；Task 3 Step 7 升 v2）：manifest 描述查看器渲染
+ * 所需的全部纯数据，几何与实例矩阵以二进制 .bin 文件存储；不含底图、编辑器
+ * 状态或资产库版本。
+ *
+ * v2（Task 3 分块与按档几何）：散布产物（scatter artifact）实例表按空间分块
+ * 携带（`chunks`，与编辑器生成链同一 `buildChunkGrid` 策略）；多档实例类
+ * artifact 的几何按实含档位各记一条（id＝`${artifact.id}.${level}`），只记录
+ * 实际包含的档位、缺失不冒充（无「待补齐」承诺语义）；`lodStrategy` 携带与
+ * 编辑器一致的组块/切档/裁剪策略，查看器按同一策略组块、切档与裁剪。
+ * 版本门（N022 口径）：只支持本版本，v1 与未知版本明确报错、不静默降级。
  */
+
+/** 本格式校验器支持的 manifest 版本。 */
+export const SNAPSHOT_VERSION = 2;
 
 export type ArrayType = 'Float32Array' | 'Uint16Array' | 'Uint32Array';
 
@@ -38,19 +50,30 @@ export interface GeometryEntry {
   role: string;
   assetId?: string;
   preset?: string;
-  level?: string;
+  /** 档位几何（lods artifact 逐档条目）携带所属档；单几何条目无档位。 */
+  level?: ProceduralLevel;
   attributes: Record<string, BinaryAttribute>;
   index?: BinaryIndex;
   groups: GeometryData['groups'];
   bounds: GeometryData['bounds'];
 }
 
+/**
+ * 多档实例类 artifact 的某档几何条目 id：`${artifactId}.${level}`（缺档不冒充）。
+ * 分隔符取 `.`——encodeSnapshotId 保留字符集（[A-Za-z0-9-_.]）内、不产生转义，
+ * 文件路径无 `%7C` 类转义（vite 静态服务实测拒绝 `%7C`，`%3A`/`%2F` 正常）；
+ * 生成器 id 文法（冒号分段、seed 数字段）不含 `.`，理论撞名由 manifest 唯一
+ * id 校验兜底（重复几何 ID 明确报错）。
+ */
+export const leveledGeometryId = (artifactId: string, level: ProceduralLevel): string =>
+  `${artifactId}.${level}`;
+
 export interface BatchMaterial {
   id: string;
   role: string;
   assetId?: string;
   preset?: string;
-  level?: string;
+  level?: ProceduralLevel;
 }
 
 export interface BatchEntry {
@@ -61,9 +84,38 @@ export interface BatchEntry {
   instances?: BinaryInstances;
 }
 
+/** 分块内一个实例源：实含档位→几何寻址表＋本块实例矩阵切片。 */
+export interface ChunkSourceEntry {
+  sourceId: string;
+  assetId: string;
+  preset: string;
+  /** 只记录实际包含的档位（顺序＝档位质量序高→低）。 */
+  levels: Array<{ level: ProceduralLevel; geometryId: string }>;
+  instances: BinaryInstances;
+}
+
+/** 空间分块（与编辑器 buildChunkGrid 同一策略的产物，随快照携带）。 */
+export interface ChunkEntry {
+  /** `${owner.kind}:${owner.id}/${cellX}:${cellZ}`（全 manifest 唯一）。 */
+  id: string;
+  layerId: string;
+  /** 世界空间包围球中心与半径（覆盖实例位置外扩源几何半径）。 */
+  center: [number, number, number];
+  radius: number;
+  sources: ChunkSourceEntry[];
+}
+
+/** 查看器组块/切档/裁剪策略（builder 从编辑器常量写入；查看器按此驱动）。 */
+export interface LodStrategy {
+  chunkCellSize: number;
+  levelEnterDistances: Partial<Record<ProceduralLevel, number>>;
+  hysteresisFactor: number;
+  cullDistance: number;
+}
+
 export interface ViewerManifest {
   format: 'park-viewer';
-  version: 1;
+  version: 2;
   endian: 'little';
   name: string;
   site: { width: number; depth: number };
@@ -71,8 +123,10 @@ export interface ViewerManifest {
   ground: { preset: 'maintained-lawn'; seed: number };
   camera: { position: [number, number, number]; target: [number, number, number] };
   layers: Array<{ id: string; name: string; visible: boolean }>;
+  lodStrategy: LodStrategy;
   geometries: GeometryEntry[];
   batches: BatchEntry[];
+  chunks: ChunkEntry[];
 }
 
 /** manifest 允许的数组类型白名单（loader 用它构造真实 TypedArray）。 */
@@ -98,14 +152,17 @@ export function encodeSnapshotId(id: string): string {
 const PATH_SEGMENT = /[A-Za-z0-9\-_.%]+/;
 const GEOMETRY_FILE_PATTERN = new RegExp(`^geometries/${PATH_SEGMENT.source}/${PATH_SEGMENT.source}\\.bin$`);
 const INSTANCE_FILE_PATTERN = new RegExp(`^instances/${PATH_SEGMENT.source}\\.bin$`);
+const CHUNK_INSTANCE_FILE_PATTERN = new RegExp(`^chunks/${PATH_SEGMENT.source}/${PATH_SEGMENT.source}\\.bin$`);
 
 export const geometryAttributeFile = (geometryId: string, attribute: string) =>
   `geometries/${encodeSnapshotId(geometryId)}/${encodeSnapshotId(attribute)}.bin`;
 export const geometryIndexFile = (geometryId: string) =>
   `geometries/${encodeSnapshotId(geometryId)}/index.bin`;
 export const instanceFile = (batchId: string) => `instances/${encodeSnapshotId(batchId)}.bin`;
+export const chunkInstanceFile = (chunkId: string, sourceId: string) =>
+  `chunks/${encodeSnapshotId(chunkId)}/${encodeSnapshotId(sourceId)}.bin`;
 
-/** 文件路径只允许两种稳定布局，并拒绝 `..`、反斜杠、绝对路径与协议。 */
+/** 文件路径只允许三种稳定布局，并拒绝 `..`、反斜杠、绝对路径与协议。 */
 export function assertSafeSnapshotPath(file: string): void {
   if (file.includes('\\')) {
     throw new Error(`非法的快照文件路径（含反斜杠）：${file}`);
@@ -119,8 +176,12 @@ export function assertSafeSnapshotPath(file: string): void {
   if (file.includes(':')) {
     throw new Error(`非法的快照文件路径（含协议或冒号）：${file}`);
   }
-  if (!GEOMETRY_FILE_PATTERN.test(file) && !INSTANCE_FILE_PATTERN.test(file)) {
-    throw new Error(`非法的快照文件路径（只允许 geometries/<id>/<attribute>.bin 或 instances/<id>.bin）：${file}`);
+  if (
+    !GEOMETRY_FILE_PATTERN.test(file) &&
+    !INSTANCE_FILE_PATTERN.test(file) &&
+    !CHUNK_INSTANCE_FILE_PATTERN.test(file)
+  ) {
+    throw new Error(`非法的快照文件路径（只允许 geometries/<id>/<attribute>.bin、instances/<id>.bin 或 chunks/<chunkId>/<sourceId>.bin）：${file}`);
   }
 }
 
@@ -162,6 +223,17 @@ const requireVec3 = (value: unknown, label: string): [number, number, number] =>
 const requireOptionalString = (value: unknown, label: string): string | undefined =>
   value === undefined ? undefined : requireString(value, label);
 
+const requireLevel = (value: unknown, label: string): ProceduralLevel => {
+  const level = requireString(value, label);
+  if (!(PROCEDURAL_LEVEL_ORDER as readonly string[]).includes(level)) {
+    throw new Error(`${label} 档位必须是 ${PROCEDURAL_LEVEL_ORDER.join('/')} 之一，实际 ${level}`);
+  }
+  return level as ProceduralLevel;
+};
+
+const requireOptionalLevel = (value: unknown, label: string): ProceduralLevel | undefined =>
+  value === undefined ? undefined : requireLevel(value, label);
+
 interface BinaryBase {
   file: string;
   arrayType: ArrayType;
@@ -170,13 +242,17 @@ interface BinaryBase {
 }
 
 /** 校验 file/arrayType/bytesPerElement/count 公共字段（itemSize 仅 attribute 有；index/instances 各有专字段）。 */
-function validateBinaryBase(raw: unknown, label: string, fileKind: 'geometry' | 'instance'): BinaryBase {
+function validateBinaryBase(raw: unknown, label: string, fileKind: 'geometry' | 'instance' | 'chunk'): BinaryBase {
   const value = requireRecord(raw, label);
   const file = requireString(value.file, `${label}.file`);
   assertSafeSnapshotPath(file);
-  const matchesKind = fileKind === 'geometry' ? GEOMETRY_FILE_PATTERN.test(file) : INSTANCE_FILE_PATTERN.test(file);
-  if (!matchesKind) {
-    throw new Error(`${label}.file 必须位于 ${fileKind === 'geometry' ? 'geometries/' : 'instances/'} 目录`);
+  const expectedKind = fileKind === 'geometry'
+    ? GEOMETRY_FILE_PATTERN
+    : fileKind === 'instance'
+      ? INSTANCE_FILE_PATTERN
+      : CHUNK_INSTANCE_FILE_PATTERN;
+  if (!expectedKind.test(file)) {
+    throw new Error(`${label}.file 必须位于 ${fileKind === 'geometry' ? 'geometries/' : fileKind === 'instance' ? 'instances/' : 'chunks/'} 目录`);
   }
   const arrayType = requireString(value.arrayType, `${label}.arrayType`);
   if (!ARRAY_TYPES.includes(arrayType as ArrayType)) {
@@ -202,12 +278,58 @@ function validateBinaryAttribute(raw: unknown, label: string): BinaryAttribute {
   };
 }
 
+/** 实例矩阵描述符公共校验（batch 与 chunk source 同一 stride/类型纪律）。 */
+function validateInstances(raw: unknown, label: string, ownerLabel: string, fileKind: 'instance' | 'chunk'): BinaryInstances {
+  const instancesRecord = requireRecord(raw, label);
+  const stride = requireInt(instancesRecord.stride, `${label}.stride`, 1);
+  if (stride !== INSTANCE_STRIDE) {
+    throw new Error(`${ownerLabel} 的实例矩阵 stride 必须是 ${INSTANCE_STRIDE}，实际 ${stride}`);
+  }
+  const validated = validateBinaryBase(instancesRecord, label, fileKind);
+  if (validated.arrayType !== 'Float32Array' || validated.bytesPerElement !== 4) {
+    throw new Error(`${ownerLabel} 的实例矩阵必须是 Float32Array/4`);
+  }
+  return {
+    file: validated.file,
+    arrayType: 'Float32Array',
+    bytesPerElement: 4,
+    count: validated.count,
+    stride: INSTANCE_STRIDE,
+  };
+}
+
+function validateLodStrategy(raw: unknown): LodStrategy {
+  const value = requireRecord(raw, 'manifest.lodStrategy');
+  const chunkCellSize = requireFiniteNumber(value.chunkCellSize, 'manifest.lodStrategy.chunkCellSize');
+  if (chunkCellSize <= 0) throw new Error('manifest.lodStrategy.chunkCellSize 必须为正数');
+  const hysteresisFactor = requireFiniteNumber(value.hysteresisFactor, 'manifest.lodStrategy.hysteresisFactor');
+  if (hysteresisFactor < 1) throw new Error('manifest.lodStrategy.hysteresisFactor 必须 ≥ 1');
+  const cullDistance = requireFiniteNumber(value.cullDistance, 'manifest.lodStrategy.cullDistance');
+  if (cullDistance <= 0) throw new Error('manifest.lodStrategy.cullDistance 必须为正数');
+  const distancesRecord = requireRecord(value.levelEnterDistances, 'manifest.lodStrategy.levelEnterDistances');
+  const levelEnterDistances: Partial<Record<ProceduralLevel, number>> = {};
+  for (const [level, enter] of Object.entries(distancesRecord)) {
+    if (!(PROCEDURAL_LEVEL_ORDER as readonly string[]).includes(level)) {
+      throw new Error(`manifest.lodStrategy.levelEnterDistances 档位必须是 ${PROCEDURAL_LEVEL_ORDER.join('/')} 之一，实际 ${level}`);
+    }
+    const distance = requireFiniteNumber(enter, `manifest.lodStrategy.levelEnterDistances.${level}`);
+    if (distance <= 0) throw new Error(`manifest.lodStrategy.levelEnterDistances.${level} 必须为正数`);
+    levelEnterDistances[level as ProceduralLevel] = distance;
+  }
+  if (Object.keys(levelEnterDistances).length === 0) {
+    throw new Error('manifest.lodStrategy.levelEnterDistances 至少要有一个档位进入阈值');
+  }
+  return { chunkCellSize, levelEnterDistances, hysteresisFactor, cullDistance };
+}
+
 /** 校验并返回查看器 manifest；篡改 format/version/引用/stride 等均在此明确报错。 */
 export function parseManifest(value: unknown): ViewerManifest {
   const root = requireRecord(value, 'manifest');
   const format = requireString(root.format, 'manifest.format');
   if (format !== 'park-viewer') throw new Error(`快照格式不是 park-viewer：${format}`);
-  if (root.version !== 1) throw new Error(`不支持的快照格式版本：${String(root.version)}`);
+  if (root.version !== SNAPSHOT_VERSION) {
+    throw new Error(`不支持的快照格式版本：${String(root.version)}（本格式校验器支持 ${SNAPSHOT_VERSION}）`);
+  }
   if (root.endian !== 'little') throw new Error(`不支持的快照字节序：${String(root.endian)}（仅支持 little）`);
 
   const site = requireRecord(root.site, 'manifest.site');
@@ -237,8 +359,11 @@ export function parseManifest(value: unknown): ViewerManifest {
     };
   });
 
+  const lodStrategy = validateLodStrategy(root.lodStrategy);
+
   if (!Array.isArray(root.geometries)) throw new Error('manifest.geometries 必须是数组');
   const geometryIds = new Set<string>();
+  const geometryLevels = new Map<string, ProceduralLevel | undefined>();
   const geometries: GeometryEntry[] = root.geometries.map((raw, index) => {
     const label = `manifest.geometries[${index}]`;
     const geometry = requireRecord(raw, label);
@@ -275,12 +400,14 @@ export function parseManifest(value: unknown): ViewerManifest {
       };
     });
     const boundsRecord = requireRecord(geometry.bounds, `${label}.bounds`);
+    const level = requireOptionalLevel(geometry.level, `${label}.level`);
+    geometryLevels.set(id, level);
     return {
       id,
       role: requireString(geometry.role, `${label}.role`),
       assetId: requireOptionalString(geometry.assetId, `${label}.assetId`),
       preset: requireOptionalString(geometry.preset, `${label}.preset`),
-      level: requireOptionalString(geometry.level, `${label}.level`),
+      level,
       attributes,
       index: geometryIndex,
       groups,
@@ -311,25 +438,9 @@ export function parseManifest(value: unknown): ViewerManifest {
       throw new Error(`批 ${id} 引用了未声明的图层：${layerId}`);
     }
     const materialRecord = requireRecord(batch.material, `${label}.material`);
-    let instances: BinaryInstances | undefined;
-    if (batch.instances !== undefined) {
-      const instancesRecord = requireRecord(batch.instances, `${label}.instances`);
-      const stride = requireInt(instancesRecord.stride, `${label}.instances.stride`, 1);
-      if (stride !== INSTANCE_STRIDE) {
-        throw new Error(`批 ${id} 的实例矩阵 stride 必须是 ${INSTANCE_STRIDE}，实际 ${stride}`);
-      }
-      const validated = validateBinaryBase(instancesRecord, `${label}.instances`, 'instance');
-      if (validated.arrayType !== 'Float32Array' || validated.bytesPerElement !== 4) {
-        throw new Error(`批 ${id} 的实例矩阵必须是 Float32Array/4`);
-      }
-      instances = {
-        file: validated.file,
-        arrayType: 'Float32Array',
-        bytesPerElement: 4,
-        count: validated.count,
-        stride: INSTANCE_STRIDE,
-      };
-    }
+    const instances = batch.instances !== undefined
+      ? validateInstances(batch.instances, `${label}.instances`, `批 ${id}`, 'instance')
+      : undefined;
     return {
       id,
       geometryId,
@@ -339,15 +450,78 @@ export function parseManifest(value: unknown): ViewerManifest {
         role: requireString(materialRecord.role, `${label}.material.role`),
         assetId: requireOptionalString(materialRecord.assetId, `${label}.material.assetId`),
         preset: requireOptionalString(materialRecord.preset, `${label}.material.preset`),
-        level: requireOptionalString(materialRecord.level, `${label}.material.level`),
+        level: requireOptionalLevel(materialRecord.level, `${label}.material.level`),
       },
       instances,
     };
   });
 
+  if (!Array.isArray(root.chunks)) throw new Error('manifest.chunks 必须是数组');
+  const chunkIds = new Set<string>();
+  const chunks: ChunkEntry[] = root.chunks.map((raw, index) => {
+    const label = `manifest.chunks[${index}]`;
+    const chunk = requireRecord(raw, label);
+    const id = requireString(chunk.id, `${label}.id`);
+    if (!/^(region|path-network|asset):[^/]+\/[^/]+$/.test(id)) {
+      throw new Error(`${label}.id 必须形如 owner.kind:owner.id/cell：${id}`);
+    }
+    if (chunkIds.has(id)) throw new Error(`manifest.chunks 存在重复 chunk ID：${id}`);
+    chunkIds.add(id);
+    const layerId = requireString(chunk.layerId, `${label}.layerId`);
+    if (!layerIds.has(layerId)) {
+      throw new Error(`块 ${id} 引用了未声明的图层：${layerId}`);
+    }
+    const radius = requireFiniteNumber(chunk.radius, `${label}.radius`);
+    if (radius < 0) throw new Error(`${label}.radius 必须是非负数`);
+    if (!Array.isArray(chunk.sources) || chunk.sources.length === 0) {
+      throw new Error(`${label}.sources 必须是非空数组`);
+    }
+    const sourceIds = new Set<string>();
+    const sources: ChunkSourceEntry[] = chunk.sources.map((rawSource, sourceIndex) => {
+      const sourceLabel = `${label}.sources[${sourceIndex}]`;
+      const source = requireRecord(rawSource, sourceLabel);
+      const sourceId = requireString(source.sourceId, `${sourceLabel}.sourceId`);
+      if (sourceIds.has(sourceId)) throw new Error(`块 ${id} 存在重复实例源：${sourceId}`);
+      sourceIds.add(sourceId);
+      if (!Array.isArray(source.levels) || source.levels.length === 0) {
+        throw new Error(`${sourceLabel}.levels 必须是非空数组（只记录实际包含的档位）`);
+      }
+      const seenLevels = new Set<string>();
+      const levels = source.levels.map((rawLevel, levelIndex) => {
+        const levelLabel = `${sourceLabel}.levels[${levelIndex}]`;
+        const entry = requireRecord(rawLevel, levelLabel);
+        const level = requireLevel(entry.level, `${levelLabel}.level`);
+        if (seenLevels.has(level)) throw new Error(`${sourceLabel}.levels 存在重复档位：${level}`);
+        seenLevels.add(level);
+        const geometryId = requireString(entry.geometryId, `${levelLabel}.geometryId`);
+        if (!geometryIds.has(geometryId)) {
+          throw new Error(`块 ${id} 实例源 ${sourceId} 引用了 manifest 中不存在的几何：${geometryId}`);
+        }
+        if (geometryLevels.get(geometryId) !== level) {
+          throw new Error(`块 ${id} 实例源 ${sourceId} 的 ${level} 档几何 ${geometryId} 档位不一致（几何 level＝${String(geometryLevels.get(geometryId))}）`);
+        }
+        return { level, geometryId };
+      });
+      return {
+        sourceId,
+        assetId: requireString(source.assetId, `${sourceLabel}.assetId`),
+        preset: requireString(source.preset, `${sourceLabel}.preset`),
+        levels,
+        instances: validateInstances(source.instances, `${sourceLabel}.instances`, `块 ${id} 实例源 ${sourceId}`, 'chunk'),
+      };
+    });
+    return {
+      id,
+      layerId,
+      center: requireVec3(chunk.center, `${label}.center`),
+      radius,
+      sources,
+    };
+  });
+
   return {
     format: 'park-viewer',
-    version: 1,
+    version: SNAPSHOT_VERSION,
     endian: 'little',
     name: requireString(root.name, 'manifest.name'),
     site: {
@@ -365,8 +539,10 @@ export function parseManifest(value: unknown): ViewerManifest {
       target: requireVec3(camera.target, 'manifest.camera.target'),
     },
     layers,
+    lodStrategy,
     geometries,
     batches,
+    chunks,
   };
 }
 
@@ -438,5 +614,24 @@ export function readInstances(
     batch.instances,
     batch.instances.count * batch.instances.stride,
     'instances',
+  ) as Float32Array;
+}
+
+/** 读取某个分块实例源的本块实例矩阵切片（列主序 4×4，每实例 16 个 float）。 */
+export function readChunkInstances(
+  manifest: ViewerManifest,
+  chunkId: string,
+  sourceId: string,
+  files: Readonly<Record<string, Uint8Array>>,
+): Float32Array {
+  const chunk = manifest.chunks.find((entry) => entry.id === chunkId);
+  if (!chunk) throw new Error(`快照中不存在的块：${chunkId}`);
+  const source = chunk.sources.find((entry) => entry.sourceId === sourceId);
+  if (!source) throw new Error(`块 ${chunkId} 中不存在的块实例源：${sourceId}`);
+  return readBinary(
+    files,
+    source.instances,
+    source.instances.count * source.instances.stride,
+    'chunk-instances',
   ) as Float32Array;
 }

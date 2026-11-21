@@ -1,6 +1,12 @@
 export type ProceduralLevel = 'high' | 'mid' | 'low';
 
 /**
+ * LOD 档位质量序（高质量 → 低质量）：档位寻址、缺档就近回退与档位排序的
+ * 单一序源（Task 3 LOD 契约——命名全链统一 level 族，不设旧式双词命名）。
+ */
+export const PROCEDURAL_LEVEL_ORDER: readonly ProceduralLevel[] = ['high', 'mid', 'low'];
+
+/**
  * 程序化资产 id：开放字符串（承接后续 91 个资产迁移，不逐资产扩展封闭联合）。
  * id 域的单一真相源是 ASSET_CATALOG（catalog.ts）与几何定义注册表
  * （geometryRegistry.ts）；两者的一致性由运行时守卫（buildAssetGeometry /

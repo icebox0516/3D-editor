@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
+import type { GeneratedArtifact, SingleGeometryArtifact } from '../../src/domain/generation';
 import type { Region, Vec2 } from '../../src/domain/project';
 import { pointInPolygon } from '../../src/domain/polygon';
 import { morphSeedOf } from '../../src/assets/legacy/shapeFamily';
+import { ASSET_CATALOG, availableLevelsOf } from '../../src/assets/catalog';
 import { generateFlowerbed } from '../../src/generation/flowerbed';
 
 function flowerbedFixture(overrides: Partial<Region> = {}): Region {
@@ -93,7 +94,7 @@ describe('generateFlowerbed', () => {
     }
   });
 
-  it('按几何键分组：artifact ID 即 plant:asset:preset:level:seed，seed 只取形态槽', () => {
+  it('按几何键分组：artifact ID 即 plant:asset:preset:seed（多档单 Artifact），seed 只取形态槽', () => {
     const region = flowerbedFixture();
     const a = generateFlowerbed(region);
     const plantArtifacts = a.filter((x) => x.role === 'plant');
@@ -106,7 +107,13 @@ describe('generateFlowerbed', () => {
     let zephyranthesSeen = 0;
     for (const artifact of plantArtifacts) {
       expect(artifact.preset).toBe('default');
-      expect(artifact.level).toBe('mid');
+      // 多档实例类 artifact：几何只经 lods 承载（重门评审处置②：花坛请求物种
+      // 声明全档——catalog 声明 high/mid/low 即三档实含，缺省声明物种为单档），
+      // 无 level 标量；档位顺序＝质量序高→低（availableLevelsOf 单源）。
+      expect(artifact.geometry).toBeUndefined();
+      expect('level' in artifact).toBe(false);
+      const entry = ASSET_CATALOG.find((candidate) => candidate.id === artifact.assetId)!;
+      expect(Object.keys(artifact.lods ?? {})).toEqual([...availableLevelsOf(entry)]);
       const seed = Number(artifact.id.split(':').at(-1));
       const slots = morphSeedSlots(artifact.assetId!);
       expect(slots).toContain(seed);
@@ -129,8 +136,8 @@ describe('generateFlowerbed', () => {
         const left = plantArtifacts[i]!;
         const right = plantArtifacts[j]!;
         if (left.assetId !== right.assetId) continue;
-        expect(left.geometry.attributes.position.array)
-          .not.toEqual(right.geometry.attributes.position.array);
+        expect(left.lods!.mid!.attributes.position.array)
+          .not.toEqual(right.lods!.mid!.attributes.position.array);
       }
     }
   });
@@ -169,14 +176,14 @@ describe('generateFlowerbed', () => {
     const height = 0.26;
     const region = flowerbedFixture({ params: { density: 1, height } });
     const a = generateFlowerbed(region);
-    const soil = a.find((artifact) => artifact.role === 'soil');
+    const soil = a.find((artifact) => artifact.role === 'soil') as SingleGeometryArtifact;
     expect(soil).toBeDefined();
-    expect(soil!.id).toBe('flowerbed:region-1:soil');
-    const { min, max } = soil!.geometry.bounds;
+    expect(soil.id).toBe('flowerbed:region-1:soil');
+    const { min, max } = soil.geometry.bounds;
     expect(min[1]).toBeCloseTo(0, 5);
     expect(max[1]).toBeCloseTo(height, 5);
     // 顶面 group + 侧面 group 两个材质组。
-    expect(soil!.geometry.groups.map((group) => group.materialIndex)).toEqual([0, 1]);
+    expect(soil.geometry.groups.map((group) => group.materialIndex)).toEqual([0, 1]);
     // 12×8 矩形：xz 包络与轮廓一致。
     expect(min[0]).toBeCloseTo(-6, 5);
     expect(max[0]).toBeCloseTo(6, 5);
@@ -188,10 +195,10 @@ describe('generateFlowerbed', () => {
     const height = 0.18;
     const region = flowerbedFixture({ params: { density: 1, height } });
     const a = generateFlowerbed(region);
-    const border = a.find((artifact) => artifact.role === 'border');
+    const border = a.find((artifact) => artifact.role === 'border') as SingleGeometryArtifact;
     expect(border).toBeDefined();
-    expect(border!.id).toBe('flowerbed:region-1:border');
-    const { min, max } = border!.geometry.bounds;
+    expect(border.id).toBe('flowerbed:region-1:border');
+    const { min, max } = border.geometry.bounds;
     expect(min[1]).toBeCloseTo(height, 5);
     expect(max[1]).toBeCloseTo(height + 0.12, 5);
     // 包络宽度 = 轮廓跨度 + 石块宽（每侧外扩半宽，含补角后近似 0.08）。

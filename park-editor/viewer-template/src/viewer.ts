@@ -68,18 +68,19 @@ export function mountViewer(root: HTMLElement): ViewerHandle {
   const emptyScene = new THREE.Scene();
   emptyScene.background = new THREE.Color('#171d19');
   let activeScene: THREE.Scene | null = null;
+  let snapshot: LoadedSnapshot | null = null;
+  let projectBase: ProjectBase | null = null;
 
   const render = () => {
     if (disposed) return;
     controls.update();
     materialClock.update((performance.now() - startedAt) / 1000);
+    // Task 3 v2：分块 LOD 每帧驱动（按快照 lodStrategy 距离切档〔带滞后〕与块级裁剪）。
+    snapshot?.chunkRuntime.update(camera);
     renderer.render(activeScene ?? emptyScene, camera);
     frame = requestAnimationFrame(render);
   };
   render();
-
-  let snapshot: LoadedSnapshot | null = null;
-  let projectBase: ProjectBase | null = null;
 
   const applyCamera = (manifest: RawManifest) => {
     camera.position.fromArray(manifest.camera.position);

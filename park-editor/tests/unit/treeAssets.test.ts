@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
+import type { SingleGeometryArtifact } from '../../src/domain/generation';
 import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
 import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
@@ -66,12 +66,12 @@ const TREE_ASSETS: readonly TreeAssetExpectation[] = [
 /** 旧 meta 带值按两位小数归整（如树桩实测宽 0.655 → 声明 0.65）：带断言容差。 */
 const BAND_EPSILON = 1e-2;
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
 
-function triangleCountOf(artifact: GeneratedArtifact): number {
+function triangleCountOf(artifact: SingleGeometryArtifact): number {
   // 乔木合并几何为非索引三角 soup（herb/bamboo 先例同型）：三角形数 = 顶点数/3；
   // 索引形态则取 index 长度/3（两口径等价换算，防索引形态回归）。
   const geometry = artifact.geometry;

@@ -87,8 +87,7 @@ function flowerbedArtifacts(regionId: string, instances: Float32Array): Generate
       role: 'plant',
       assetId: 'asset_herb_miscanthus',
       preset: 'default',
-      level: 'mid',
-      geometry: plantGeometry(),
+      lods: { mid: plantGeometry() },
       instances,
     },
   ];
@@ -184,8 +183,7 @@ function cacheFixture(project: ParkProject): ArtifactCache {
       role: 'plant',
       assetId: 'asset_tree_camphor',
       preset: 'default',
-      level: 'high',
-      geometry: treeGeometry(),
+      lods: { high: treeGeometry() },
       instances: new Float32Array(IDENTITY_MATRIX),
     },
   ]);

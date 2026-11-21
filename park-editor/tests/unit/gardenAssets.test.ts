@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
+import type { SingleGeometryArtifact } from '../../src/domain/generation';
 import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
 import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
@@ -60,12 +60,12 @@ const ROCK_SLOT_GROUPS = [1, 1, 1, 1, 1, 1];
 /** 旧 meta 带值按两位小数归整（如桥实测宽 9.50）：带断言容差（treeAssets 同款）。 */
 const BAND_EPSILON = 1e-2;
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
 
-function triangleCountOf(artifact: GeneratedArtifact): number {
+function triangleCountOf(artifact: SingleGeometryArtifact): number {
   // 非索引三角 soup（bridge/wall）取顶点数/3；索引形态（pavilion/rock）取
   // index 长度/3（两口径等价换算，防索引形态回归——treeAssets 同款）。
   const geometry = artifact.geometry;

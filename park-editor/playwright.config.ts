@@ -30,16 +30,59 @@ export default defineConfig({
   // local-regeneration（性能测量，N024 冻结测试条件）是两个最重 spec——拆入独立
   // heavy project：workers:1 串行，且依赖 default 先跑完，避免与其余 spec 并发
   // 互相拖慢或使性能断言自干扰。过滤单跑某 spec 时，另一 project 无匹配即空转。
+  //
+  // e2e 降载开关（Task 3 Step 5，阶段 1 遗留④）：default project 全部导航注入
+  // ?parkTestMode=1——编辑器视口挂起连续渲染（仅交互/变更时渲染一帧），截图等待
+  // 改页内采样；perf project（性能基准）与 heavy project（冻结测试条件的既有
+  // 性能/导出测量）不带该参数，保持连续渲染语义。
   projects: [
     {
       name: 'default',
-      testIgnore: /(?:local-regeneration|viewer-export)\.spec\.ts$/,
+      testIgnore: /(?:local-regeneration|viewer-export|perf-benchmark)\.spec\.ts$/,
+      use: {
+        // e2e 降载开关注入（本版 Playwright 无 extraHTTPParams，经 storageState
+        // 预置 localStorage）：应用启动读取 parkTestMode=1 → 视口 on-demand 渲染。
+        storageState: {
+          cookies: [],
+          origins: [
+            {
+              origin: 'http://127.0.0.1:4173',
+              localStorage: [{ name: 'parkTestMode', value: '1' }],
+            },
+          ],
+        },
+      },
     },
     {
       name: 'heavy',
       testMatch: /(?:local-regeneration|viewer-export)\.spec\.ts$/,
       workers: 1,
       dependencies: ['default'],
+    },
+    {
+      // 性能冒烟（Task 3 Step 5–6）：真实浏览器窗口（headed）＋1920×1080＋真实
+      // GPU（页内断言渲染器串非软件渲染）；workers:1 且依赖 default＋heavy 收口
+      // 后串行——无依赖关系的 project 并行调度（本仓 probe 实测：无序 project
+      // 同拍启动、dependencies 完成后才启动依赖方），只排 default 会让 perf 与
+      // heavy（临时目录 npm ci/独立构建/浏览器负载）在全量门并发污染帧率采样。
+      // 单跑 perf 仍可 --project=perf --no-deps（既有 T3c 用法不受影响）。
+      name: 'perf',
+      testMatch: /perf-benchmark\.spec\.ts$/,
+      workers: 1,
+      dependencies: ['default', 'heavy'],
+      use: {
+        headless: false,
+        viewport: { width: 1920, height: 1080 },
+        screenshot: 'only-on-failure',
+        launchOptions: {
+          args: [
+            '--window-size=1936,1096',
+            '--disable-background-timer-throttling',
+            '--disable-backgrounding-occluded-windows',
+            '--disable-renderer-backgrounding',
+          ],
+        },
+      },
     },
   ],
 });

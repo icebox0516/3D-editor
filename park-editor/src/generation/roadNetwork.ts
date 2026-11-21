@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import * as ClipperLib from 'clipper-lib';
-import type { GeneratedArtifact } from '../domain/generation';
+import type { SingleGeometryArtifact } from '../domain/generation';
 import type { ParkPath, Vec2 } from '../domain/project';
 import { bufferGeometryToData } from '../assets/geometryData';
 
@@ -300,17 +300,17 @@ function buildSurfaceGeometry(shapes: THREE.Shape[]): THREE.BufferGeometry {
 }
 
 /** 生成道路网络的 paving（单一连续路面）与 curb（沿并集边界）artifact。 */
-export function generateRoadNetwork(paths: ReadonlyArray<ParkPath>): GeneratedArtifact[] {
+export function generateRoadNetwork(paths: ReadonlyArray<ParkPath>): SingleGeometryArtifact[] {
   const network = buildRoadNetwork(paths);
   if (network.surfaceShapes.length === 0) return [];
   const surfaceGeometry = buildSurfaceGeometry(network.surfaceShapes);
   const curbGeometry = buildCurbGeometry(network.surfacePaths);
-  const paving: GeneratedArtifact = {
+  const paving: SingleGeometryArtifact = {
     id: 'road-network:paving',
     role: 'paving',
     geometry: bufferGeometryToData(surfaceGeometry),
   };
-  const curb: GeneratedArtifact = {
+  const curb: SingleGeometryArtifact = {
     id: 'road-network:curb',
     role: 'curb',
     geometry: bufferGeometryToData(curbGeometry),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
+import type { SingleGeometryArtifact } from '../../src/domain/generation';
 import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
 import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
@@ -39,12 +39,12 @@ const BAMBOO_ASSETS: readonly BambooAssetExpectation[] = [
   { id: 'asset_bamboo_fortunei', label: '菲白竹', presets: ['default', 'striped'], triangleCount: 5401, height: [0.4, 0.6], width: [2.11, 2.3], leafForksByPreset: true },
 ];
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
 
-function triangleCountOf(artifact: GeneratedArtifact): number {
+function triangleCountOf(artifact: SingleGeometryArtifact): number {
   // 竹族合并几何为非索引三角soup（herb 先例同型）：三角形数 = 顶点数/3；
   // 索引形态则取 index 长度/3（两口径等价换算，防索引形态回归）。
   const geometry = artifact.geometry;

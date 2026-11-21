@@ -23,6 +23,13 @@ export type DevRuntime = {
   getReferencePlaneState(): ReturnType<ReferenceImagePlane['getPlaneState']>;
   getGizmoState(): ReturnType<TransformGizmo['describeForTests']>;
   getMouseMapping(): ReturnType<ViewportRuntime['getMouseMapping']>;
+  /** 请求渲染一帧（测试模式挂起连续渲染后，程序化变更后的取证渲染）。 */
+  requestFrame(): void;
+  /**
+   * 页内采样等待（阶段 1 遗留④替换轮询）：在途帧等其落帧，空闲立即返回
+   * 当前帧号——e2e 截图/画面断言据此替代固定时长 waitForTimeout。
+   */
+  waitForFrame(): Promise<number>;
 };
 
 declare global {
@@ -32,6 +39,21 @@ declare global {
 }
 
 const sameJson = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right);
+
+/**
+ * e2e 降载开关（Task 3 Step 5，阶段 1 遗留④）：playwright default project 经
+ * storageState 预置 `localStorage.parkTestMode=1`（或手工 `?parkTestMode=1`）
+ * 时视口挂起连续渲染，仅交互/变更时渲染一帧；性能 spec 不注入（基准页独立
+ * 入口，不受影响）。
+ */
+const isTestModeRequested = () => {
+  try {
+    return new URLSearchParams(window.location.search).get('parkTestMode') === '1'
+      || window.localStorage.getItem('parkTestMode') === '1';
+  } catch {
+    return false;
+  }
+};
 
 const referenceLayerVisibleOf = (project: { layers: Array<{ id: string; visible: boolean }> }) =>
   project.layers.find((layer) => layer.id === 'layer-reference')?.visible ?? false;
@@ -59,13 +81,16 @@ export function Viewport() {
     let sceneReconciler: SceneReconciler | null = null;
     let referencePlane: ReferenceImagePlane | null = null;
     let removeFocusShortcut: (() => void) | null = null;
+    let removeFrameListener: (() => void) | null = null;
     let effectDisposed = false;
     if (error.current) {
       error.current.hidden = true;
       error.current.textContent = '';
     }
     try {
-      const created = createViewportRuntime(host.current);
+      const created = createViewportRuntime(host.current, {
+        renderMode: isTestModeRequested() ? 'on-demand' : 'continuous',
+      });
       runtime.current = created;
       const pathLayer = created.getLayerGroup('layer-paths') ?? created.getRegionLayer();
       const assetLayer = created.getLayerGroup('layer-assets') ?? created.getRegionLayer();
@@ -92,6 +117,8 @@ export function Viewport() {
       // 资产拖拽实时预览直接改写实例矩阵（绝对矩阵设计，渲染 Group 在原点），
       // mouseUp 提交整体变换命令。
       const reconciler = sceneReconciler;
+      // Task 3 分块接线：每帧驱动 InstancedPool 块级裁剪与 LOD 距离切档（渲染前）。
+      removeFrameListener = created.onFrame((camera) => reconciler.frameUpdate(camera));
       const gizmo = new TransformGizmo({
         camera: created.getCamera(),
         element: created.getCanvas(),
@@ -183,7 +210,12 @@ export function Viewport() {
         window.__PARK_EDITOR_DEV__ = {
           isLayerVisible: (id) => created.isLayerVisible(id),
           getCameraPose: () => created.getCameraPose(),
-          setMaterialTime: (seconds) => materialClock.freeze(seconds),
+          setMaterialTime: (seconds) => {
+            materialClock.freeze(seconds);
+            created.invalidate();
+          },
+          requestFrame: () => created.invalidate(),
+          waitForFrame: () => created.waitForFrame(),
           focusBounds: (min, max) => created.focusBounds(new THREE.Box3(
             new THREE.Vector3(...min),
             new THREE.Vector3(...max),
@@ -232,6 +264,7 @@ export function Viewport() {
       if (readyFrame) cancelAnimationFrame(readyFrame);
       effectDisposed = true;
       removeFocusShortcut?.();
+      removeFrameListener?.();
       if (import.meta.env.DEV) {
         delete window.__PARK_EDITOR_DEV__;
         delete window.__parkDev;
@@ -260,6 +293,9 @@ export function Viewport() {
     const current = runtime.current;
     const controller = drawing.current;
     if (!current) return;
+    // 任何 store 变更（项目/选择/草稿/生成态…）都请求渲染一帧——测试模式
+    // 挂起连续渲染后，这是「变更时渲染一帧」的主通道（Task 3 Step 5）。
+    current.invalidate();
     if (state.tool !== previous.tool) current.setTool(state.tool);
     if (state.project.grid.visible !== previous.project.grid.visible) {
       current.setGridVisible(state.project.grid.visible);

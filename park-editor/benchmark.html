@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>park-editor benchmark</title>
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #10141a; }
+      #bench-root { position: fixed; inset: 0; }
+      #bench-hud {
+        position: fixed; left: 8px; top: 8px; z-index: 10;
+        font: 12px/1.5 Consolas, monospace; color: #9fb3a5;
+        background: rgba(10, 14, 12, 0.72); padding: 6px 10px; border-radius: 4px;
+        pointer-events: none; white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="bench-root"></div>
+    <div id="bench-hud" data-testid="bench-hud">benchmark booting…</div>
+    <script type="module" src="/src/benchmark/main.ts"></script>
+  </body>
+</html>

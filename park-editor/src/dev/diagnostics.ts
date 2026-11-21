@@ -71,9 +71,15 @@ export function wrapFailureInjection(client: WorkerClient): FailureInjection {
 
 function snapshotGroup(group: THREE.Group | undefined): SceneSnapshot | null {
   if (!group) return null;
+  // Task 3 分块接线：散布植物嵌在 chunk 组内——指纹按可渲染叶对象（Mesh/
+  // InstancedMesh）收集，容器组本身不进指纹（顺序＝深度优先，确定性）。
+  const leaves: THREE.Object3D[] = [];
+  group.traverse((object) => {
+    if ((object as THREE.Mesh).isMesh) leaves.push(object);
+  });
   return {
     groupUuid: group.uuid,
-    children: group.children.map((child) => {
+    children: leaves.map((child) => {
       const mesh = child as THREE.Mesh;
       const instanced = mesh as THREE.InstancedMesh;
       return {

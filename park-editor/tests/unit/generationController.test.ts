@@ -11,7 +11,7 @@ import type {
   GenerateSuccess,
 } from '../../src/domain/generation';
 import type { GenerationState } from '../../src/state/editorStore';
-import { createDefaultProject, type ParkProject, type Region } from '../../src/domain/project';
+import { createDefaultProject, type AssetInstance, type ParkProject, type Region } from '../../src/domain/project';
 
 function flowerbedRegion(overrides: Partial<Region> = {}): Region {
   return {
@@ -64,7 +64,7 @@ function createHarness() {
     setState: (owner, state) => states.set(`${owner.kind}:${owner.id}`, state),
     clearState: (owner) => states.set(`${owner.kind}:${owner.id}`, null),
   });
-  return { controller, calls, states, cache };
+  return { controller, calls, states, cache, reconciler };
 }
 
 function settleSuccess(call: PendingCall, artifacts: GenerateSuccess['artifacts'], elapsedMs: number): void {
@@ -157,5 +157,77 @@ describe('打开项目瞬时缺状态修复（计划 Task 2 Step 6）', () => {
     await flush();
     expect(harness.states.get('region:region-1')?.status).toBe('ready');
     expect(harness.calls.length).toBe(1);
+  });
+});
+
+describe('花坛散布分块接线（Task 3 Step 4）', () => {
+  it('散布实例表经控制器组块、经 InstancedPool 建 InstancedMesh；土壤/边缘仍逐个 Mesh；独立资产不进分块', async () => {
+    const region = flowerbedRegion();
+    const artifacts = generateFlowerbed(region);
+    const plantInstances = artifacts
+      .filter((artifact) => artifact.role === 'plant')
+      .reduce((sum, artifact) => sum + artifact.instances!.length / 16, 0);
+    expect(plantInstances).toBeGreaterThan(0);
+    const harness = createHarness();
+    harness.controller.reconcileProject(projectWith(region));
+    settleSuccess(harness.calls[0]!, artifacts, 5);
+    await flush();
+
+    const group = harness.reconciler.getOwnerGroup({ kind: 'region', id: 'region-1' });
+    expect(group).toBeDefined();
+    // soil/border 两个单几何 artifact 仍逐个 Mesh 直挂 owner Group。
+    const directMeshes = group!.children
+      .filter((child) => (child as THREE.Mesh).isMesh) as THREE.Mesh[];
+    expect(directMeshes.length).toBe(2);
+    // 植物实例全部走分块：InstancedMesh 只存在于 chunk 组内，块元数据齐全。
+    const instanced: THREE.InstancedMesh[] = [];
+    group!.traverse((object) => {
+      if ((object as THREE.InstancedMesh).isInstancedMesh) {
+        instanced.push(object as THREE.InstancedMesh);
+      }
+    });
+    expect(instanced.length).toBeGreaterThan(0);
+    for (const mesh of instanced) {
+      expect(String(mesh.userData.chunkId)).toMatch(/^-?\d+:-?\d+$/);
+      expect(String(mesh.userData.sourceId)).toMatch(/^plant:/);
+    }
+    // 实例无丢失无重复。
+    expect(instanced.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(plantInstances);
+
+    // 块级裁剪经 frameUpdate：远离超距离裁剪整块隐藏（只影响渲染），回近恢复。
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 10_000);
+    camera.position.set(0, 0, 600);
+    camera.lookAt(0, 0, 0);
+    harness.reconciler.frameUpdate(camera);
+    for (const mesh of instanced) expect(mesh.parent!.visible).toBe(false);
+    camera.position.set(0, 0, 30);
+    harness.reconciler.frameUpdate(camera);
+    for (const mesh of instanced) expect(mesh.parent!.visible).toBe(true);
+
+    // 独立资产（单实例、无散布标记）不进分块：InstancedMesh 直挂 owner Group。
+    const asset: AssetInstance = {
+      id: 'asset-1', kind: 'asset', assetId: 'asset_herb_miscanthus', name: '芒草',
+      preset: 'default', seed: 98765, layerId: 'layer-assets',
+      position: [2, 0, 2], rotationY: 0, scale: 1,
+    };
+    const project = projectWith(region);
+    project.assets = [asset];
+    harness.controller.reconcileProject(project);
+    expect(harness.calls.length).toBe(2);
+    settleSuccess(harness.calls[1]!, [{
+      id: 'plant:asset_herb_miscanthus:default:98765',
+      role: 'plant',
+      assetId: 'asset_herb_miscanthus',
+      preset: 'default',
+      lods: artifacts.find((artifact) => artifact.role === 'plant')!.lods,
+      instances: new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]),
+    }], 4);
+    await flush();
+    const assetGroup = harness.reconciler.getOwnerGroup({ kind: 'asset', id: 'asset-1' });
+    const assetMeshes = assetGroup!.children
+      .filter((child) => (child as THREE.InstancedMesh).isInstancedMesh) as THREE.InstancedMesh[];
+    expect(assetMeshes.length).toBe(1);
+    expect(assetMeshes[0]!.userData.chunkId).toBeUndefined();
+    expect(assetMeshes[0]!.count).toBe(1);
   });
 });

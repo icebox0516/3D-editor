@@ -233,6 +233,9 @@ import trashbinAssetSource from '../assets/legacy/facility/trashbin.asset.ts?raw
 import facilityMergePartsSource from '../assets/legacy/facility/mergePartsByMaterial.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
+// Task 3 Step 7：快照 v2 分块 LOD 运行时（查看器按同一策略组块、切档与裁剪）。
+// 仅依赖 three 与 src/assets（ZIP 内既有闭包），不 import 编辑器 domain/instancing。
+import viewerChunksSource from './viewerChunks.ts?raw';
 
 const RAW_SOURCES: Record<string, string> = {
   'src/assets/materialRegistry.ts': materialRegistrySource,
@@ -432,6 +435,7 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/facility/mergePartsByMaterial.ts': facilityMergePartsSource,
   'src/runtime/projectBase.ts': projectBaseSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
+  'src/snapshot/viewerChunks.ts': viewerChunksSource,
 };
 
 /** 模板必需文件：缺失即说明模板目录被破坏，导出必须失败而不是生成坏工程。 */

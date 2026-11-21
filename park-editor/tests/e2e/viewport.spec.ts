@@ -284,13 +284,17 @@ test('two React root remount cycles preserve state and clean canvas, RAF and obs
   await page.goto('/');
   const canvas = page.locator('#viewport canvas');
   await expect(canvas).toHaveCount(1);
+  // 在途 rAF 断言随渲染模式（Task 3 Step 5 e2e 降载开关）：连续渲染空闲恒
+  // 挂 1 个循环帧；测试模式挂起连续渲染，空闲时 0 个（observer 资源语义不变）。
+  const expectedIdleRafs = await page.evaluate(() =>
+    (window.localStorage.getItem('parkTestMode') === '1' ? 0 : 1));
   await expect.poll(() => page.evaluate(() => {
     const browserWindow = window as ViewportTestWindow;
     return {
       observers: browserWindow.__viewportActiveObservers?.size,
       rafs: browserWindow.__viewportPendingRafs?.size,
     };
-  })).toEqual({ observers: 1, rafs: 1 });
+  })).toEqual({ observers: 1, rafs: expectedIdleRafs });
 
   await dragCanvas(page);
   const orbitFrame = await canvas.screenshot();

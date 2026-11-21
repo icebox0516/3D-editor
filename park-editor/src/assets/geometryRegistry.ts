@@ -1,5 +1,5 @@
 import type { BufferGeometry } from 'three';
-import type { GeneratedArtifact } from '../domain/generation';
+import type { GeneratedArtifact, GeometryData, SingleGeometryArtifact } from '../domain/generation';
 import { mulberry32 } from './legacy/core/random';
 import { morphSeedOf } from './legacy/shapeFamily';
 import { buildCamphorGeometry } from './legacy/tree/camphor/camphorGeometry';
@@ -353,7 +353,7 @@ function profileForSeed<Profile>(
 function buildWithDefinition(
   request: AssetGeometryRequest,
   definition: GeometryDefinition,
-): GeneratedArtifact {
+): SingleGeometryArtifact {
   const profile = profileForSeed(request.assetId, definition.profiles, request.seed);
   const built = definition.build(mulberry32(request.seed), profile, request.level, request.preset, request.seed);
   built.geometry.computeBoundingBox();
@@ -362,7 +362,6 @@ function buildWithDefinition(
     role: 'plant',
     assetId: request.assetId,
     preset: request.preset,
-    level: request.level,
     geometry: bufferGeometryToData(built.geometry),
   };
 }
@@ -1001,8 +1000,35 @@ export function hasGeometryDefinition(assetId: string): boolean {
   return Object.hasOwn(geometryDefinitions, assetId);
 }
 
-export function buildAssetGeometry(request: AssetGeometryRequest): GeneratedArtifact {
+/** 单档构建入口（缩略图/直测消费面）：返回类型收窄为单几何必有（非 lods 形态）。 */
+export function buildAssetGeometry(request: AssetGeometryRequest): SingleGeometryArtifact {
   const definition = geometryDefinitions[request.assetId];
   if (!definition) throw new Error(`Unsupported asset id: ${request.assetId}`);
   return buildWithDefinition(request, definition);
+}
+
+/**
+ * 多档 lods 构建（Task 3 LOD 契约，2026-11-20 裁定）：同一设计对象（同
+ * assetId/preset/seed）的所请求各档几何汇入单 Artifact 的 `lods` 档位表——
+ * 同一构建器按 level 参数逐档构建（随机消费顺序与旧区一致），artifact id
+ * 不含档位（多档＝单 Artifact/单缓存条目/单实例源，不是多个独立资产）。
+ * `levels` 只按传入顺序寻址记录，缺省不补齐、缺失不冒充。
+ */
+export function buildAssetLods(
+  request: Omit<AssetGeometryRequest, 'level'>,
+  levels: readonly ProceduralLevel[],
+): GeneratedArtifact {
+  const definition = geometryDefinitions[request.assetId];
+  if (!definition) throw new Error(`Unsupported asset id: ${request.assetId}`);
+  const lods: Partial<Record<ProceduralLevel, GeometryData>> = {};
+  for (const level of levels) {
+    lods[level] = buildWithDefinition({ ...request, level }, definition).geometry;
+  }
+  return {
+    id: `plant:${request.assetId}:${request.preset}:${request.seed}`,
+    role: 'plant',
+    assetId: request.assetId,
+    preset: request.preset,
+    lods,
+  };
 }

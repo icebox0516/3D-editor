@@ -1,8 +1,8 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
-import type { GeneratedArtifact } from '../../src/domain/generation';
-import { ASSET_CATALOG, morphSeedOf } from '../../src/assets/catalog';
-import { buildAssetGeometry } from '../../src/assets/geometryRegistry';
+import type { SingleGeometryArtifact } from '../../src/domain/generation';
+import { ASSET_CATALOG, availableLevelsOf, morphSeedOf } from '../../src/assets/catalog';
+import { buildAssetGeometry, buildAssetLods } from '../../src/assets/geometryRegistry';
 import { bufferGeometryToData, geometryDataToBuffer } from '../../src/assets/geometryData';
 import { createArtifactMaterials } from '../../src/assets/materialRegistry';
 import { materialClock } from '../../src/assets/materialClock';
@@ -53,7 +53,7 @@ const sizeRanges = {
   asset_herb_cosmos: { height: [0.66, 1.0] as const, width: [0.36, 0.72] as const },
 };
 
-function horizontalWidth(artifact: GeneratedArtifact): number {
+function horizontalWidth(artifact: SingleGeometryArtifact): number {
   const { min, max } = artifact.geometry.bounds;
   return Math.max(max[0] - min[0], max[2] - min[2]);
 }
@@ -120,6 +120,27 @@ describe('herb geometry migration', () => {
       const bloom = buildAssetGeometry({ ...request, preset: 'default' });
       const foliage = buildAssetGeometry({ ...request, preset: 'foliage' });
       expect(foliage.geometry.attributes.position.array).not.toEqual(bloom.geometry.attributes.position.array);
+    }
+  });
+
+  it('基准两草本（芒草/葱莲）补 low 后声明全三档，buildAssetLods 三档互异（同一构建器按 level 参数）', () => {
+    for (const assetId of ['asset_herb_miscanthus', 'asset_herb_zephyranthes'] as const) {
+      const entry = ASSET_CATALOG.find((item) => item.id === assetId)!;
+      expect(availableLevelsOf(entry), assetId).toEqual(['high', 'mid', 'low']);
+      expect(availableLevelsOf(entry)).toContain(entry.level);
+
+      const artifact = buildAssetLods({
+        assetId, preset: 'default', seed: morphSeedOf(assetId, 0),
+      }, ['high', 'mid', 'low']);
+      expect(artifact.id).toBe(`plant:${assetId}:default:${morphSeedOf(assetId, 0)}`);
+      expect(artifact.geometry).toBeUndefined();
+      expect('level' in artifact).toBe(false);
+      expect(Object.keys(artifact.lods ?? {})).toEqual(['high', 'mid', 'low']);
+      const { high, mid, low } = artifact.lods!;
+      expect(high!.attributes.position.array, `${assetId} high≠mid`)
+        .not.toEqual(mid!.attributes.position.array);
+      expect(mid!.attributes.position.array, `${assetId} mid≠low`)
+        .not.toEqual(low!.attributes.position.array);
     }
   });
 });

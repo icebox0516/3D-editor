@@ -42,6 +42,8 @@ type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge; __parkDev?: ParkDe
 const storeModulePath = '/src/state/editorStore.ts';
 const fixturePath = fileURLToPath(new URL('../fixtures/reference.png', import.meta.url));
 const acceptanceDir = fileURLToPath(new URL('../../docs/acceptance/stage1', import.meta.url));
+// Task 3 Step 7 同机位对照截图（编辑器 vs 查看器）与查看器远距 LOD 帧留档目录。
+const stage2Dir = fileURLToPath(new URL('../../docs/acceptance/stage2', import.meta.url));
 // Windows 上 Node 禁止 execFile 直接执行 .cmd（spawn EINVAL）——经 cmd /c 调 npm。
 const npmInvocation = process.platform === 'win32'
   ? { command: 'cmd', prefix: ['/c', 'npm'] }
@@ -228,6 +230,9 @@ test('导出的查看器 ZIP 在空目录独立安装、构建并运行', async 
   await page.waitForTimeout(300);
   await mkdir(acceptanceDir, { recursive: true });
   await page.locator('canvas').screenshot({ path: path.join(acceptanceDir, 'editor-view.png') });
+  // Task 3 Step 7：同一帧另存 stage2（导出时 captureInitialCamera 固化此机位进 manifest）。
+  await mkdir(stage2Dir, { recursive: true });
+  await page.locator('canvas').screenshot({ path: path.join(stage2Dir, 'task-3d-editor-frame.png') });
 
   await expect.poll(async () => {
     const state = await readProjectState(page);
@@ -326,6 +331,25 @@ test('导出的查看器 ZIP 在空目录独立安装、构建并运行', async 
     await page.waitForTimeout(200);
     const resetShot = await canvas.screenshot();
     expect(resetShot.equals(initialShot), '复位视图必须精确恢复初始相机画面').toBe(true);
+
+    // Task 3 Step 7 同机位对照：查看器初始相机帧（＝manifest.camera＝导出时编辑器
+    // 机位，freezeTime=0 与编辑器参考帧同条件）留档 stage2。
+    await canvas.screenshot({ path: path.join(stage2Dir, 'task-3d-viewer-frame.png') });
+    // 远距 LOD 帧（视觉留档）：花坛散布源实含声明全档（重门评审处置②），相机拉远
+    // 越过 mid 进入带×1.2（80×1.2=96m）后散布植物按 manifest lodStrategy 渲染 low
+    // 档。页面无档位激活探针（查看器模板不带 dev bridge）——切档发生由机制承证
+    // （lodStrategy 消费＋resolveViewerLevel 回退语义＋全链单测同距离序列断言），
+    // 本帧只作对照留档，不作档位激活断言。初始相机距离 √(32²+28²+32²)≈53m；
+    // OrbitControls 每次滚轮事件只缩一步（×1/0.95），26 步 ×1.0526^26≈3.8 →
+    // ~200m（低档带内、未超 400m 距离裁剪——多拉会整块裁隐而非切 low 档）。
+    await page.mouse.move(centerX, centerY);
+    for (let zoomStep = 0; zoomStep < 26; zoomStep += 1) {
+      await page.mouse.wheel(0, 120);
+    }
+    await page.waitForTimeout(400);
+    await canvas.screenshot({ path: path.join(stage2Dir, 'task-3d-viewer-far-lod.png') });
+    await page.getByRole('button', { name: '复位视图' }).click();
+    await page.waitForTimeout(200);
   } finally {
     if (viteProcess.current && viteProcess.current.exitCode === null) {
       viteProcess.current.kill();

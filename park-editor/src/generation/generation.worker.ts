@@ -1,7 +1,8 @@
 import type { GenerateFailure, GenerateRequest, GenerateSuccess } from '../domain/generation';
 import type { AssetInstance } from '../domain/project';
-import { ASSET_CATALOG } from '../assets/catalog';
-import { buildAssetGeometry } from '../assets/geometryRegistry';
+import { ASSET_CATALOG, resolveAssetLevels } from '../assets/catalog';
+import { buildAssetLods } from '../assets/geometryRegistry';
+import type { ProceduralLevel } from '../assets/types';
 import { generateFlowerbed } from './flowerbed';
 import { generateRoadNetwork } from './roadNetwork';
 import { collectTransferables } from './workerClient';
@@ -23,21 +24,22 @@ function failureOf(request: GenerateRequest, message: string): GenerateFailure {
 }
 
 /**
- * 独立资产几何（Task 7）：Worker 只按注册表规则构建形态几何并附带单位实例矩阵；
- * 位置/旋转/缩放由主线程设计源投影（不重算、不进 Worker），避免画面与导出分叉。
+ * 独立资产几何（Task 7 / Task 3 LOD 契约）：Worker 只按注册表规则构建形态几何
+ * 并附带单位实例矩阵；位置/旋转/缩放由主线程设计源投影（不重算、不进 Worker），
+ * 避免画面与导出分叉。多档 LOD＝单 Artifact：所请求各档（levels 缺省＝全三档，
+ * 按资产声明档回退去重）汇入同一 lods 档位表，单次执行全部返回。
  */
-function generateAssetArtifacts(asset: AssetInstance) {
+function generateAssetArtifacts(asset: AssetInstance, levels?: ProceduralLevel[]) {
   const entry = ASSET_CATALOG.find((candidate) => candidate.id === asset.assetId);
   if (!entry) throw new Error(`未知资产：${asset.assetId}`);
   if (!entry.presets.some((preset) => preset === asset.preset)) {
     throw new Error(`资产 ${asset.assetId} 不支持预设 ${asset.preset}`);
   }
-  const artifact = buildAssetGeometry({
+  const artifact = buildAssetLods({
     assetId: entry.id,
     preset: asset.preset,
-    level: entry.level,
     seed: asset.seed,
-  });
+  }, resolveAssetLevels(entry, levels));
   return [{ ...artifact, instances: new Float32Array(IDENTITY_MATRIX) }];
 }
 
@@ -76,7 +78,7 @@ workerScope.onmessage = (event) => {
       return;
     }
     if (request.operation === 'asset') {
-      const artifacts = generateAssetArtifacts(request.asset);
+      const artifacts = generateAssetArtifacts(request.asset, request.levels);
       const success: GenerateSuccess = {
         type: 'result',
         taskId: request.taskId,

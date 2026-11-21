@@ -35,12 +35,14 @@ async function filledThumbnailCount(page: Page): Promise<number> {
   return page.locator('img[data-testid^="asset-thumb-"][src^="data:image/png"]').count();
 }
 
-/** 卡片总数（资产按钮数）与占位数。 */
+/** 卡片总数（资产按钮数）与占位数＋渲染清单长（同一 evaluate 原子读取，防空闲填充竞态）。 */
 async function cardCounts(page: Page) {
-  const cards = await page.getByTestId('asset-drawer').locator('button.asset-entry').count();
-  const placeholders = await page.locator('[data-testid^="asset-thumb-placeholder-"]').count();
-  const filled = await filledThumbnailCount(page);
-  return { cards, placeholders, filled };
+  return page.evaluate(() => ({
+    cards: document.querySelectorAll('[data-testid="asset-drawer"] button.asset-entry').length,
+    placeholders: document.querySelectorAll('[data-testid^="asset-thumb-placeholder-"]').length,
+    filled: document.querySelectorAll('img[data-testid^="asset-thumb-"][src^="data:image/png"]').length,
+    renderedLength: (window as TestWindow).__PARK_EDITOR_THUMBS__!.diagnostics().rendered.length,
+  }));
 }
 
 test('资产卡片结构：分组、可达名按钮、卡上预设选择（多卡资产才有）', async ({ page }) => {
@@ -78,12 +80,18 @@ test('缩略图按需生成：先占位后填充、不全量渲染、滚动补�
 
   // 先占位后填充：全部卡片都有缩略位（img 或占位），可见卡空闲分帧填充为 dataURL。
   await expect.poll(() => filledThumbnailCount(page), { timeout: 30_000 }).toBeGreaterThan(0);
+  // 等空闲分帧收口（在途/排队皆 0）再过一帧取快照：渲染完成与 React DOM
+  // 提交之间有一拍 commit，e2e 降载后主线程更空闲、填充更快，须以收口态断言。
+  await expect.poll(async () => {
+    const diag = await thumbsDiagnostics(page);
+    return diag.inFlight === 0 && diag.queued === 0 ? 1 : 0;
+  }, { timeout: 30_000 }).toBe(1);
+  await page.evaluate(() => new Promise<void>((resolve) => requestAnimationFrame(() => resolve())));
   const initial = await cardCounts(page);
   expect(initial.placeholders + initial.filled).toBe(initial.cards);
   // 禁启动时全量渲染：默认视口只展示部分卡片，已渲染数必须小于目录总数。
   expect(initial.filled).toBeLessThan(initial.cards);
-  const diagnostics = await thumbsDiagnostics(page);
-  expect(diagnostics.rendered.length).toBe(initial.filled);
+  expect(initial.renderedLength).toBe(initial.filled);
 
   // 滚动资产库到末尾：新展示卡片按需补生成（渲染数增长）。
   await page.evaluate(() => {

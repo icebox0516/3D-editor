@@ -1,15 +1,23 @@
 import * as THREE from 'three';
 import type { GeneratedArtifact, OwnerRef } from '../domain/generation';
+import { renderGeometryOf } from '../domain/generation';
 import { geometryDataToBuffer } from '../assets/geometryData';
 import { createArtifactMaterials, type ArtifactMaterials } from '../assets/materialRegistry';
+import { InstancedPool } from '../instancing/instancedPool';
+import type { Chunk } from '../instancing/chunkGrid';
 
 /**
  * 按 owner 局部更新生成内容：每个 owner 一个 Group（挂在其所属图层，由
  * `resolveParent` 决定——region→layer-regions、path-network→layer-paths），
  * `apply` 先在旧画面之外构建全部新对象（构建失败保留旧画面），成功后原子
- * 替换并释放旧 geometry、material、texture 与实例缓冲。植物按实例矩阵渲染
- * 为 InstancedMesh，soil/paving 顶面 Mesh 标记 `userData.supportSurface`
- * 供后续资产落面使用。
+ * 替换并释放旧 geometry、material、texture 与实例缓冲。soil/paving 顶面
+ * Mesh 标记 `userData.supportSurface` 供后续资产落面使用；独立资产 plant
+ * artifact 仍逐个 InstancedMesh。
+ *
+ * Task 3 Step 4 分块接线：散布产物（scatter 实例表，由 generationController
+ * 组块）经 {@link InstancedPool} 渲染——块级 frustum＋距离裁剪与 LOD 距离
+ * 切换带滞后（`frameUpdate` 每帧驱动，挂视口 onFrame）；块组挂 owner Group
+ * 内随图层显隐。
  */
 
 interface OwnedObject {
@@ -28,13 +36,18 @@ export type OwnerParentResolver = (owner: OwnerRef) => THREE.Object3D;
 const ownerKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
 
 function buildArtifactObject(artifact: GeneratedArtifact): OwnedObject {
-  const geometry = geometryDataToBuffer(artifact.geometry);
+  // Task 3 LOD 契约：多档 artifact 几何只经 lods 承载——渲染取最高实含档
+  // （缺档就近向较高质量档回退不报错），材质描述符 level＝实际渲染档；
+  // 单几何 artifact（表面/构造类）无档位标量。分块距离切档归 instancing 层。
+  const render = renderGeometryOf(artifact);
+  if (!render) throw new Error(`artifact ${artifact.id} 既无 geometry 也无 lods 档位`);
+  const geometry = geometryDataToBuffer(render.geometry);
   const bundle = createArtifactMaterials({
     id: artifact.id,
     role: artifact.role,
     assetId: artifact.assetId,
     preset: artifact.preset,
-    level: artifact.level,
+    level: render.level,
   });
   if (artifact.role === 'plant') {
     const instances = artifact.instances ?? new Float32Array(0);
@@ -69,18 +82,31 @@ function disposeOwnedObject(item: OwnedObject): void {
 export class SceneReconciler {
   private readonly entries = new Map<string, OwnerEntry>();
   private readonly resolveParent: OwnerParentResolver;
+  /** 分块实例池（Task 3）：散布产物块级裁剪与 LOD 切档；按 owner 局部替换。 */
+  private readonly pool = new InstancedPool();
   private disposed = false;
 
   constructor(parent: THREE.Object3D | OwnerParentResolver) {
     this.resolveParent = typeof parent === 'function' ? parent : () => parent;
   }
 
-  /** 原子替换该 owner 的生成内容；构建抛错时旧 Group 保持不动。 */
-  apply(owner: OwnerRef, artifacts: GeneratedArtifact[]): void {
+  /**
+   * 原子替换该 owner 的生成内容；构建抛错时旧 Group 保持不动。散布产物
+   * （scatter artifact）不进逐个渲染——由 `chunks`（控制器组块）经 InstancedPool
+   * 建 InstancedMesh；scatter artifact 存在而 chunks 为空＝组块缺口，显式报错。
+   */
+  apply(owner: OwnerRef, artifacts: GeneratedArtifact[], chunks: readonly Chunk[] = []): void {
     if (this.disposed) return;
+    const scatterCount = artifacts.filter((artifact) => artifact.scatter === true).length;
+    if (scatterCount > 0 && chunks.length === 0) {
+      throw new Error(`owner ${ownerKey(owner)} 有 ${scatterCount} 个散布 artifact 但未提供分块`);
+    }
     const items: OwnedObject[] = [];
     try {
-      for (const artifact of artifacts) items.push(buildArtifactObject(artifact));
+      for (const artifact of artifacts) {
+        if (artifact.scatter === true) continue;
+        items.push(buildArtifactObject(artifact));
+      }
     } catch (cause) {
       for (const item of items) disposeOwnedObject(item);
       throw cause;
@@ -95,6 +121,14 @@ export class SceneReconciler {
       entry = { group, items: [] };
       this.entries.set(key, entry);
     }
+    // 先同步分块池（自身原子：失败保留旧块），再替换逐个对象——两者都成功才换画面；
+    // 池同步失败时新 items 尚未上屏，就地释放，旧画面（items 与池）保持不动。
+    try {
+      this.pool.sync(owner, chunks, entry.group);
+    } catch (cause) {
+      for (const item of items) disposeOwnedObject(item);
+      throw cause;
+    }
     for (const item of entry.items) {
       entry.group.remove(item.object);
       disposeOwnedObject(item);
@@ -103,10 +137,16 @@ export class SceneReconciler {
     entry.items = items;
   }
 
+  /** 每帧驱动块级裁剪与 LOD 切档（挂视口渲染循环；只影响渲染不影响数据）。 */
+  frameUpdate(camera: THREE.Camera): void {
+    this.pool.update(camera);
+  }
+
   /** 移除该 owner 的生成 Group 并释放资源（区域删除/回到中性轮廓）。 */
   remove(owner: OwnerRef): void {
     const entry = this.entries.get(ownerKey(owner));
     if (!entry) return;
+    this.pool.remove(owner);
     entry.group.parent?.remove(entry.group);
     for (const item of entry.items) disposeOwnedObject(item);
     entry.group.clear();
@@ -139,6 +179,7 @@ export class SceneReconciler {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.pool.dispose();
     for (const entry of this.entries.values()) {
       entry.group.parent?.remove(entry.group);
       for (const item of entry.items) disposeOwnedObject(item);

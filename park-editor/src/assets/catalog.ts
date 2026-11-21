@@ -1,4 +1,5 @@
 import type { AssetPresetId, ProceduralAssetId, ProceduralLevel } from './types';
+import { PROCEDURAL_LEVEL_ORDER } from './types';
 import { morphSeedOf } from './legacy/shapeFamily';
 
 export { morphSeedOf };
@@ -18,14 +19,22 @@ export interface AssetCatalogEntry {
   category: AssetCategoryId;
   presets: readonly AssetPresetId[];
   level: ProceduralLevel;
+  /**
+   * LOD 可用档位声明（Task 3 LOD 契约，2026-11-20 裁定）：本资产实际支持的
+   * 构建档清单（高 → 低序）；缺省＝单档 [level]。不要求迁移资产全部补齐三档
+   * ——LOD 选择只取可用档，缺档就近向较高质量档回退不报错。level 标量仍是
+   * 声明面（放置/缩略图缺省构建档），且必须落在可用档内（assetCatalog 测试锁定）。
+   */
+  levels?: readonly ProceduralLevel[];
 }
 
 export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   // category 回填自旧区 meta（src/runtime/procedural/assets/asset_*.asset.ts，
-  // 香樟/芒草/葱莲/竹族六资产均为 category: 'plant'）。
-  { id: 'asset_tree_camphor', label: '香樟', category: 'plant', presets: ['default'], level: 'high' },
-  { id: 'asset_herb_miscanthus', label: '芒草', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
-  { id: 'asset_herb_zephyranthes', label: '葱莲', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  // 香樟/芒草/葱莲/竹族六资产均为 category: 'plant'）。基准三资产（Task 3）补齐
+  // high/mid/low 三档声明（同一构建器按 level 参数，旧资产本有 LOD 能力）。
+  { id: 'asset_tree_camphor', label: '香樟', category: 'plant', presets: ['default'], level: 'high', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_herb_miscanthus', label: '芒草', category: 'plant', presets: ['default', 'foliage'], level: 'mid', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_herb_zephyranthes', label: '葱莲', category: 'plant', presets: ['default', 'foliage'], level: 'mid', levels: ['high', 'mid', 'low'] },
   // 竹族六资产（T030.1–T030.6，按族内立项顺序）：label/presets 逐条回填自旧区
   // meta（asset_bamboo_*.asset.ts），零裁剪；本批 catalog 声明面统一 level 'high'。
   { id: 'asset_bamboo_moso', label: '毛竹', category: 'plant', presets: ['default', 'powder'], level: 'high' },
@@ -178,4 +187,43 @@ export function groupAssetCatalog(catalog: readonly AssetCatalogEntry[] = ASSET_
     else byCategory.set(entry.category, [entry]);
   }
   return [...byCategory].map(([category, entries]) => ({ category, entries }));
+}
+
+/**
+ * 资产实际支持的 LOD 构建档清单（高 → 低序）：缺省声明＝单档 [level]。
+ * LOD 选择与 Worker 构建都只取可用档（2026-11-20 裁定「不要求迁移资产全部
+ * 补齐三档」——未声明 levels 的迁移资产保持单档声明面）。
+ */
+export function availableLevelsOf(entry: AssetCatalogEntry): readonly ProceduralLevel[] {
+  const declared = entry.levels ?? [entry.level];
+  return [...declared]
+    .filter((level, index) => declared.indexOf(level) === index)
+    .sort((left, right) => PROCEDURAL_LEVEL_ORDER.indexOf(left) - PROCEDURAL_LEVEL_ORDER.indexOf(right));
+}
+
+/**
+ * 解析 Worker 构建档位（Task 3 LOD 契约）：请求缺省＝全三档；每个请求档按
+ * 声明可用档「就近向较高质量档」回退（请求档高于全部可用档时取可用档中质量
+ * 最高档），去重后按请求顺序返回——缺档不报错。
+ */
+export function resolveAssetLevels(
+  entry: AssetCatalogEntry,
+  requested?: readonly ProceduralLevel[],
+): readonly ProceduralLevel[] {
+  const available = availableLevelsOf(entry);
+  const wanted = requested !== undefined && requested.length > 0 ? requested : PROCEDURAL_LEVEL_ORDER;
+  const resolved: ProceduralLevel[] = [];
+  for (const level of wanted) {
+    const quality = PROCEDURAL_LEVEL_ORDER.indexOf(level);
+    if (quality === -1) continue;
+    // available 已按高→低序：取「质量不低于请求档」的候选中最接近请求档者
+    // （= 最后一个满足者）；请求档高于全部可用档时取可用档中质量最高档。
+    let chosen: ProceduralLevel | undefined;
+    for (const candidate of available) {
+      if (PROCEDURAL_LEVEL_ORDER.indexOf(candidate) <= quality) chosen = candidate;
+    }
+    const final = chosen ?? available[0]!;
+    if (!resolved.includes(final)) resolved.push(final);
+  }
+  return resolved;
 }

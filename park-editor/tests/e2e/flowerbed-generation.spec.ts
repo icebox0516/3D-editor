@@ -35,6 +35,14 @@ type DevBridge = {
 
 type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge; __parkDev?: ParkDev };
 
+/**
+ * 页内采样等待（Task 3 Step 5，阶段 1 遗留④替换轮询）：在途帧等其落帧、
+ * 空闲立即返回——截图/画面断言据此替代固定时长 waitForTimeout。
+ */
+async function waitForRenderedFrame(page: Page): Promise<void> {
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+}
+
 type StoreSnapshot = {
   regionId: string | null;
   preset: string | null;
@@ -319,7 +327,7 @@ test('visual screenshots: near and mid views of the generated flowerbed', async 
     await page.evaluate(({ min: lo, max: hi }) => {
       (window as TestWindow).__PARK_EDITOR_DEV__?.focusBounds(lo, hi);
     }, { min, max });
-    await page.waitForTimeout(800);
+    await waitForRenderedFrame(page);
   };
 
   await focus([-6.5, 0, -4.5], [6.5, 1.4, 4.5]);
