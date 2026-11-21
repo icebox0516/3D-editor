@@ -8,10 +8,18 @@ export interface Region {
   category: RegionCategory | null; preset: string | null;
   /**
    * 区域参数：density/height 为花坛（阶段 1 既有）；undulation＝草地起伏幅度
-   * （m，2–5cm 带，缺省取预设默认）；depth＝水面下沉深度（m，缺省 0.35）。
-   * 可选字段向后兼容（旧项目无这些字段照常打开，生成器按预设缺省）。
+   * （m，2–5cm 带，缺省取预设默认）；depth＝水面下沉深度（m，缺省 0.35）；
+   * rowSpacing/columnSpacing＝规则花坛（formal-bed）行距/列距（m，Task 5，
+   * 缺省各 0.5）。可选字段向后兼容（旧项目无这些字段照常打开，生成器按预设缺省）。
    */
-  params: { density: number; height: number; undulation?: number; depth?: number };
+  params: {
+    density: number;
+    height: number;
+    undulation?: number;
+    depth?: number;
+    rowSpacing?: number;
+    columnSpacing?: number;
+  };
   seed: number; layerId: string;
 }
 export interface ParkPath {

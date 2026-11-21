@@ -191,13 +191,15 @@ describe('generateFlowerbed', () => {
     expect(max[2]).toBeCloseTo(4, 5);
   });
 
-  it('边缘石块位于土壤顶面之上，宽 0.08、高 0.12', () => {
+  it('边缘（natural-mixed＝土缘）位于土壤顶面之上，宽 0.08、高 0.12', () => {
     const height = 0.18;
     const region = flowerbedFixture({ params: { density: 1, height } });
     const a = generateFlowerbed(region);
     const border = a.find((artifact) => artifact.role === 'border') as SingleGeometryArtifact;
     expect(border).toBeDefined();
     expect(border.id).toBe('flowerbed:region-1:border');
+    // Task 5：natural-mixed 边缘 preset 随行（材质＝土缘分支）。
+    expect(border.preset).toBe('natural-mixed');
     const { min, max } = border.geometry.bounds;
     expect(min[1]).toBeCloseTo(height, 5);
     expect(max[1]).toBeCloseTo(height + 0.12, 5);

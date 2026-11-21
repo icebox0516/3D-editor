@@ -5,6 +5,10 @@ import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
 import { generatableRegionCategories } from '../generation/regionCatalog';
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
+import {
+  FORMAL_COLUMN_SPACING_DEFAULT,
+  FORMAL_ROW_SPACING_DEFAULT,
+} from '../generation/flowerbed';
 import type { RegionCategory, Vec2 } from '../domain/project';
 
 interface NumberFieldProps {
@@ -303,11 +307,27 @@ export function ContextPanel() {
                   )}
                   {selectedRegion.category === 'flowerbed' && (
                     <>
-                      <NumberField
-                        label="密度" ariaLabel="区域密度" min={0.1} max={3} step={0.1}
-                        value={selectedRegion.params.density}
-                        onCommit={(value) => setRegionParam(selectedRegion.id, 'density', value)}
-                      />
+                      {selectedRegion.preset !== 'formal-bed' && (
+                        <NumberField
+                          label="密度" ariaLabel="区域密度" min={0.1} max={3} step={0.1}
+                          value={selectedRegion.params.density}
+                          onCommit={(value) => setRegionParam(selectedRegion.id, 'density', value)}
+                        />
+                      )}
+                      {selectedRegion.preset === 'formal-bed' && (
+                        <>
+                          <NumberField
+                            label="行距（m）" ariaLabel="花坛行距" min={0.3} max={1.5} step={0.05} clamp
+                            value={selectedRegion.params.rowSpacing ?? FORMAL_ROW_SPACING_DEFAULT}
+                            onCommit={(value) => setRegionParam(selectedRegion.id, 'rowSpacing', value)}
+                          />
+                          <NumberField
+                            label="列距（m）" ariaLabel="花坛列距" min={0.3} max={1.5} step={0.05} clamp
+                            value={selectedRegion.params.columnSpacing ?? FORMAL_COLUMN_SPACING_DEFAULT}
+                            onCommit={(value) => setRegionParam(selectedRegion.id, 'columnSpacing', value)}
+                          />
+                        </>
+                      )}
                       <NumberField
                         label="高度" ariaLabel="区域高度" min={0.05} max={0.6} step={0.01}
                         value={selectedRegion.params.height}

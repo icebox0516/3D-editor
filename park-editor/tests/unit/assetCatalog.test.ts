@@ -246,8 +246,16 @@ describe('LOD 可用档位声明面（Task 3 LOD 契约，2026-11-20 裁定）',
     }
   });
 
-  it('基准三资产（香樟/芒草/葱莲）声明全三档；其余资产缺省单档（不要求迁移资产补齐三档）', () => {
-    const benchmarkIds = ['asset_tree_camphor', 'asset_herb_miscanthus', 'asset_herb_zephyranthes'];
+  it('基准三资产（香樟/芒草/葱莲）与 Task 5a 两属（萱草/麦冬）声明全三档；其余资产缺省单档（不要求迁移资产补齐三档）', () => {
+    const benchmarkIds = [
+      'asset_tree_camphor',
+      'asset_herb_miscanthus',
+      'asset_herb_zephyranthes',
+      // Task 5a 迁移接线（计划 Task 5 资产迁移段）：两属按 Task 3 模式点亮
+      // 全三档声明（家族工厂既有三档能力，level/preset 透传不烧死单档）。
+      'asset_herb_hemerocallis',
+      'asset_herb_ophiopogon',
+    ];
     for (const entry of ASSET_CATALOG) {
       const levels = availableLevelsOf(entry);
       if (benchmarkIds.includes(entry.id)) expect(levels).toEqual(['high', 'mid', 'low']);

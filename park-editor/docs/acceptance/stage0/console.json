@@ -9,6 +9,9 @@
     "height": 900
   },
   "tests": [
+    "undo and redo work globally but not while editing the project name",
+    "Meta undo and redo shortcuts follow the same command history",
+    "textarea, select and nested contenteditable input never run project undo",
     "Escape keeps docked panels open and exits pure3d only when active",
     "menu Escape, outside click and Tab preserve separate overlay and focus behavior",
     "help lists exactly five shortcuts and Escape closes only the dialog first",
@@ -16,29 +19,8 @@
   ],
   "totals": {
     "errors": 0,
-    "warnings": 4,
+    "warnings": 0,
     "pageErrors": 0
   },
-  "entries": [
-    {
-      "test": "Escape keeps docked panels open and exits pure3d only when active",
-      "type": "warning",
-      "text": "[.WebGL-0x7b0c0a495400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
-    },
-    {
-      "test": "Escape keeps docked panels open and exits pure3d only when active",
-      "type": "warning",
-      "text": "[.WebGL-0x7b0c0a495400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
-    },
-    {
-      "test": "Escape keeps docked panels open and exits pure3d only when active",
-      "type": "warning",
-      "text": "[.WebGL-0x7b0c00e40200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
-    },
-    {
-      "test": "Escape keeps docked panels open and exits pure3d only when active",
-      "type": "warning",
-      "text": "[.WebGL-0x7b0c00e40200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
-    }
-  ]
+  "entries": []
 }

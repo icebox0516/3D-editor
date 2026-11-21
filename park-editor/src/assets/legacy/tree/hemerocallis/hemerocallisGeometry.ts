@@ -133,48 +133,18 @@ import { emitBarkDomainTube } from '../shared/barkEmit';
 import type { BarkSink } from '../shared/barkEmit';
 import { emitCardSpatial, emitShellCardCentered } from '../shared/cardEmit';
 
-// ── 冻结接口 1：花卡宽米制导出（3b 材质横向归一分母单源——DAG：单源在本
-//    文件、3b import 消费禁双写禁硬编码；值 = 花径主锚 0.105m〔NC State
-//    3-6 in（7.6-15cm）园艺口径中位 + FOC 瓣带长换算互证——Spec §2〕+
-//    0.02m billboard 余量〔iris 同构算术：0.10 主锚 + 0.02 = 0.12〕）──
+// ── 冻结接口 1/2：花卡宽与四域卡组 v 域常量（Task 5a 迁移第四文件——单源
+//    已下沉 materialDomains.ts，miscanthus/zephyranthes 阶段 1 同型；本文件
+//    import 消费并再导出，冻结名与消费面零改动；值由来记档见原接口注释
+//    〔花卡宽 = 花径主锚 0.105 + 0.02 billboard 余量；域阈值 3.0/6.0/7.0
+//    iris 同构，管域 = barkEmit 皮域原生同址 D49 #4〕）──
+import {
+  HEMEROCALLIS_CARD_V_DOMAINS,
+  HEMEROCALLIS_FLOWER_CARD_W_MID,
+} from './materialDomains';
 
-/** 花卡宽（米，单值）：朵级真比例近 1:1 直绘 + billboard 余量——开相全幅卡
- *  = 0.105 + 0.02 = **0.125**（方卡 0.125 × 0.125：花径半径 ~5.25cm + 皱波
- *  缘/端反曲外探 ⊂ ±6.25cm 卡半幅；蕊柱伸出件沿卡面法线伸出——面内占用
- *  予余量；蕾相卡 = 本值 × 0.52 缩幅〔盛花人口门差分③〕；3b 横向重建
- *  s = dot(position, normalize(cross(UP, 花面法线)))/本值 的归一分母 import
- *  消费——iris IRIS_FLOWER_CARD_W_MID 同型 DAG） */
-const HEMEROCALLIS_FLOWER_CARD_W = 0.125;
-
-/** 花卡宽米制冻结导出（Step 3a/3b 冻结接口 1——派遣简报冻结名；3b import
- *  对账） */
-export const HEMEROCALLIS_FLOWER_CARD_W_MID = HEMEROCALLIS_FLOWER_CARD_W;
-
-// ── 冻结接口 2：四域卡组 v 域分配常量导出（3b 材质按组域门控的单源——
-//    域阈值 3.0 / 6.0 / 7.0 iris 同构；管域 [6.0, 6.97] = shared barkEmit
-//    皮域原生同址〔D49 #4 禁改写〕）──
-
-/** 四域卡组 v 域分配（fan 叶卡 ∥ 葶系统卡〔苞片〕∥ 葶管 ∥ 花卡〔开/蕾共用〕） */
-export interface HemerocallisCardVDomains {
-  /** fan 叶域 [vBase, vTip]（u = 横向 0–1 空间坐标） */
-  fanLeaf: { vBase: number; vTip: number };
-  /** 葶系统卡域（苞片单卡种——裸葶无茎生叶；u = 横向 0–1 空间坐标） */
-  scapeCard: { vBase: number; vTip: number };
-  /** 葶管域（emitBarkDomainTube 原生 [6.0, 6.97]——逐管归一弧长） */
-  tube: { vBase: number; vTip: number };
-  /** 花卡域（开/蕾两态共用〔二态承载在卡幅/卡姿非 v 通道〕；u = 卡心横向锚
-   *  s_c——signed 实数 = aLeafRand 同值双消费） */
-  flower: { vBase: number; vTip: number };
-}
-
-/** 四域卡组 v 域常量（冻结导出——3b 材质域门控单源；全网格 v 单调可分：
- *  v < 3 ⇔ fan 叶 / 3≤v<6 ⇔ 葶系统卡 / 6≤v<7 ⇔ 葶管 / v≥7 ⇔ 花卡） */
-export const HEMEROCALLIS_CARD_V_DOMAINS: HemerocallisCardVDomains = {
-  fanLeaf: { vBase: 0.0, vTip: 2.97 },
-  scapeCard: { vBase: 3.0, vTip: 5.95 },
-  tube: { vBase: 6.0, vTip: 6.97 },
-  flower: { vBase: 7.0, vTip: 9.95 },
-};
+export { HEMEROCALLIS_CARD_V_DOMAINS, HEMEROCALLIS_FLOWER_CARD_W_MID };
+export type { HemerocallisCardVDomains } from './materialDomains';
 
 // ── fan 姿态常量（工程设定——萱草差分①「强下弯拱垂」的曲线族升级实现；
 //    结构常数槽间恒等）──

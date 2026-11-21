@@ -263,15 +263,27 @@ function createSoilMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMa
   };
 }
 
+/**
+ * 花坛边缘材质两分支（Task 5 formal-bed）：`formal-bed`＝硬质石缘（规则花坛
+ * 硬质收边——阶段 1 遗留「0.08m 不可辨」两方案截图对比后定档＝加高方案
+ * 〔flowerbed.FORMAL_BORDER_HEIGHT 0.12→0.20〕，石色保持中灰原调：加对比
+ * 方案（浅花岗岩）在明亮草地背景外侧被稀释，加高方案四面连续可辨且不依赖
+ * 相邻色语境，对比记档见 docs/acceptance/stage2/task-5b.md）；缺省/
+ * `natural-mixed`＝土缘（自然混植的土体收边，与种植土同族暗棕）。
+ */
 function createBorderMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
-  const stone = createSolidNoiseMaterial(hashString(descriptor.id), {
-    baseColor: [138, 134, 126], colorNoise: 20, roughness: 0.86, roughnessNoise: 0.08,
-    bumpScale: 0.008, repeat: 0.5,
+  if (descriptor.preset === 'formal-bed') {
+    const granite = createSolidNoiseMaterial(hashString(descriptor.id), {
+      baseColor: [138, 134, 126], colorNoise: 20, roughness: 0.86, roughnessNoise: 0.08,
+      bumpScale: 0.008, repeat: 0.5,
+    });
+    return { materials: [granite.material], dispose: granite.dispose };
+  }
+  const earth = createSolidNoiseMaterial(hashString(descriptor.id), {
+    baseColor: [104, 84, 58], colorNoise: 14, roughness: 0.95, roughnessNoise: 0.06,
+    bumpScale: 0.02, repeat: 0.8,
   });
-  return {
-    materials: [stone.material],
-    dispose: stone.dispose,
-  };
+  return { materials: [earth.material], dispose: earth.dispose };
 }
 
 /** 透水砖纹理周期：0.4m = 两行 200×100 砖错缝铺设（UV 以世界米为单位）。 */
@@ -358,6 +370,161 @@ function createCurbMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMa
   return {
     materials: [concrete.material],
     dispose: concrete.dispose,
+  };
+}
+
+// ── 广场铺装四预设（Task 5）：格线入 shader、UV 按世界坐标 ──────────────────
+// 铺装面几何自带世界米 UV（ShapeGeometry），分格/砖缝/表面轻微变化在片元
+// shader 内程序化绘制（计划 Task 5 Step 3「铺装分格用几何＋材质双承载」）。
+// 道路铺装（preset 缺省）保持阶段 1 DataTexture 透水砖路径，不走本分支。
+
+/** 广场铺装预设 id（与 editorStore REGION_PRESET_CATALOG plaza 预设一致）。 */
+export type PlazaPresetId = 'concrete' | 'permeable-brick' | 'stone' | 'asphalt';
+
+/** 单一分格参数（长度均米；stagger＝隔行错缝比例，0＝齐缝、0.5＝半格错缝）。 */
+export interface PlazaPavingParams {
+  /** 分格宽（列向，世界 X）。 */
+  cellX: number;
+  /** 分格高（行向，世界 Y）。 */
+  cellY: number;
+  /** 缝宽（m）。 */
+  joint: number;
+  /** 隔行错缝比例（0 | 0.5）。 */
+  stagger: 0 | 0.5;
+  /** 基色（sRGB 0–255）。 */
+  baseColor: [number, number, number];
+  /** 逐格明度差幅度（轻微表面变化①，0–1）。 */
+  cellTint: number;
+  /** 细噪波幅度（轻微表面变化②，0–1）。 */
+  fineNoise: number;
+  roughness: number;
+  /** 无格（沥青）：只保留细噪波，不画缝。 */
+  gridless: boolean;
+}
+
+/** 四预设分格参数单源（Task 5）：混凝土大格 / 透水砖小格错缝 / 石材错缝 / 沥青无格。 */
+export const PLAZA_PAVING_PARAMS: Record<PlazaPresetId, PlazaPavingParams> = {
+  // 混凝土大格：3m 分格（大板伸缩缝），无错缝，冷灰基色。
+  concrete: {
+    cellX: 3, cellY: 3, joint: 0.012, stagger: 0,
+    baseColor: [158, 156, 150], cellTint: 0.05, fineNoise: 0.04,
+    roughness: 0.9, gridless: false,
+  },
+  // 透水砖小格：200×100 标准砖、隔行半砖错缝、8mm 砖缝，暖灰红（与道路铺装同族）。
+  'permeable-brick': {
+    cellX: 0.2, cellY: 0.1, joint: 0.008, stagger: 0.5,
+    baseColor: [182, 168, 150], cellTint: 0.08, fineNoise: 0.05,
+    roughness: 0.92, gridless: false,
+  },
+  // 石材错缝：600×300 板、隔行半板错缝、10mm 板缝，冷灰花岗岩。
+  stone: {
+    cellX: 0.6, cellY: 0.3, joint: 0.01, stagger: 0.5,
+    baseColor: [148, 144, 136], cellTint: 0.1, fineNoise: 0.05,
+    roughness: 0.82, gridless: false,
+  },
+  // 沥青无格：不画缝，深灰细粒噪波（骨料斑点）。
+  asphalt: {
+    cellX: 1, cellY: 1, joint: 0, stagger: 0,
+    baseColor: [74, 74, 76], cellTint: 0, fineNoise: 0.1,
+    roughness: 0.96, gridless: true,
+  },
+};
+
+/** 广场铺装 uniforms（材质 userData.plazaPattern 同引用，编译期注入 shader）。 */
+interface PlazaPatternUniforms {
+  uCellSize: { value: THREE.Vector2 };
+  uJoint: { value: number };
+  uStagger: { value: number };
+  uGridOn: { value: number };
+  uBaseColor: { value: THREE.Color };
+  uJointColor: { value: THREE.Color };
+  uCellTint: { value: number };
+  uFineNoise: { value: number };
+  uSeed: { value: number };
+}
+
+/**
+ * 广场铺装 shader 材质（Task 5）：`vUv`＝世界米（几何 UV 即设计坐标），分格/
+ * 砖缝/逐格明度差/细噪波全部在片元 shader 绘制；`USE_UV` define 强制开启
+ * vUv varying（无贴图时 three 默认不编 UV）。程序缓存键按预设互异。
+ */
+function createPlazaPavingMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const preset = (descriptor.preset ?? 'concrete') as PlazaPresetId;
+  const params = PLAZA_PAVING_PARAMS[preset] ?? PLAZA_PAVING_PARAMS.concrete;
+  // 基色按本注册表既定 sRGB 约定消费（重门评审处置①）：DataTexture 路径靠
+  // texture.colorSpace=SRGBColorSpace 采样转换，本 shader 路径无贴图——经
+  // Color.setRGB(…, SRGBColorSpace) 显式 sRGB→linear（数值构造器直写线性
+  // 分量不转换，直用会系统性偏亮失真）。
+  const baseColor = new THREE.Color().setRGB(
+    params.baseColor[0]! / 255,
+    params.baseColor[1]! / 255,
+    params.baseColor[2]! / 255,
+    THREE.SRGBColorSpace,
+  );
+  // 缝色＝基色线性值压暗（阴影缝读向）。
+  const jointColor = baseColor.clone().multiplyScalar(0.5);
+  const uniforms: PlazaPatternUniforms = {
+    uCellSize: { value: new THREE.Vector2(params.cellX, params.cellY) },
+    uJoint: { value: params.joint },
+    uStagger: { value: params.stagger },
+    uGridOn: { value: params.gridless ? 0 : 1 },
+    uBaseColor: { value: baseColor },
+    uJointColor: { value: jointColor },
+    uCellTint: { value: params.cellTint },
+    uFineNoise: { value: params.fineNoise },
+    uSeed: { value: (hashString(descriptor.id) % 1000) / 10 },
+  };
+  const material = new THREE.MeshStandardMaterial({ roughness: params.roughness, metalness: 0 });
+  material.defines = { USE_UV: '' };
+  material.userData.plazaPattern = uniforms;
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <common>',
+      `#include <common>
+      // ── 广场铺装分格 uniforms（Task 5：格线入 shader，UV＝世界坐标）──
+      uniform vec2 uCellSize;
+      uniform float uJoint;
+      uniform float uStagger;
+      uniform float uGridOn;
+      uniform vec3 uBaseColor;
+      uniform vec3 uJointColor;
+      uniform float uCellTint;
+      uniform float uFineNoise;
+      uniform float uSeed;`,
+    );
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      {
+        vec3 plazaCol = uBaseColor;
+        if (uGridOn > 0.5) {
+          float row = floor(vUv.y / uCellSize.y);
+          float shift = uStagger * mod(row, 2.0) * uCellSize.x;
+          vec2 cellUv = vec2(vUv.x + shift, vUv.y) / uCellSize;
+          vec2 cellIdx = floor(cellUv);
+          vec2 inCell = fract(cellUv);
+          // 到最近格边的距离（米）＋屏幕导数抗锯齿。
+          vec2 edgeMeters = min(inCell, 1.0 - inCell) * uCellSize;
+          float edgeDist = min(edgeMeters.x, edgeMeters.y);
+          float aa = fwidth(edgeDist) * 1.5 + 1e-5;
+          float joint = 1.0 - smoothstep(uJoint * 0.5, uJoint * 0.5 + aa, edgeDist);
+          // 逐格明度差（轻微表面变化①）：格索引哈希。
+          float cellHash = fract(sin(dot(cellIdx + uSeed, vec2(12.9898, 78.233))) * 43758.5453);
+          plazaCol *= 1.0 + (cellHash - 0.5) * uCellTint;
+          plazaCol = mix(plazaCol, uJointColor, joint);
+        }
+        // 细噪波（轻微表面变化②）：高频格点哈希（沥青骨料斑点/表面风化）。
+        float fineH = fract(sin(dot(floor(vUv * 24.0), vec2(127.1, 311.7)) + uSeed) * 43758.5453);
+        plazaCol *= 1.0 + (fineH - 0.5) * uFineNoise;
+        diffuseColor.rgb *= plazaCol;
+      }`,
+    );
+  };
+  material.customProgramCacheKey = () => `plaza-paving:${preset}`;
+  return {
+    materials: [material],
+    dispose: () => material.dispose(),
   };
 }
 
@@ -528,6 +695,11 @@ function createWaterShoreMaterials(descriptor: ArtifactMaterialDescriptor): Arti
 export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
+  // 广场铺装（Task 5）：preset 随行＝shader 分格四预设；道路铺装（preset 缺省）
+  // 保持阶段 1 DataTexture 透水砖路径。
+  if (descriptor.role === 'paving' && descriptor.preset !== undefined) {
+    return createPlazaPavingMaterials(descriptor);
+  }
   if (descriptor.role === 'paving') return createPavingMaterials();
   if (descriptor.role === 'curb') return createCurbMaterials(descriptor);
   if (descriptor.role === 'grass') return createGrassMaterials(descriptor);

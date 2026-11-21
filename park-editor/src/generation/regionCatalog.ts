@@ -2,6 +2,7 @@ import type { GeneratedArtifact } from '../domain/generation';
 import type { Region, RegionCategory } from '../domain/project';
 import { generateFlowerbed } from './flowerbed';
 import { buildGrassRegion } from './grassRegion';
+import { buildPlazaRegion } from './plazaRegion';
 import { buildWaterRegion } from './waterRegion';
 
 /**
@@ -52,9 +53,10 @@ export function buildRegionArtifacts(region: Region): GeneratedArtifact[] {
   return builder(region, region.preset);
 }
 
-// ── 渐进点亮（Task 4：花坛沿阶段 1 既有生成、草地/水面本任务点亮）──
+// ── 渐进点亮（Task 4：花坛/草地/水面；Task 5：广场——停车场归 T11）──
 // 花坛生成器签名不感知 preset（natural-mixed/formal-bed 由生成器内部按
 // region.preset 分派），经薄适配注册为统一 (region, preset) 形状。
 registerRegionBuilder('flowerbed', (region) => generateFlowerbed(region));
 registerRegionBuilder('grass', buildGrassRegion);
 registerRegionBuilder('water', buildWaterRegion);
+registerRegionBuilder('plaza', buildPlazaRegion);

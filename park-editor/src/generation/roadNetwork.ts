@@ -23,7 +23,12 @@ export const CLIPPER_SCALE = 1000;
 export const ROAD_SURFACE_Y = 0.06;
 /** 路缘顶面高度（m）。 */
 export const ROAD_CURB_TOP_Y = 0.16;
-const ROAD_CURB_BASE_Y = 0.04;
+/**
+ * 路缘底基高度（m）：藏在路面之下的连续石基。导出供广场收边同源消费
+ * （Task 5 重门评审处置③——「接道路无台阶/路缘同高」语义靠单源保证，
+ * 不做跨文件字面量复制）。
+ */
+export const ROAD_CURB_BASE_Y = 0.04;
 const ROAD_CURB_WIDTH = 0.08;
 const MITER_LIMIT = 2;
 /** 交点去重量化精度：10^-4 m。 */

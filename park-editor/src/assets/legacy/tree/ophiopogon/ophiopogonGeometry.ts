@@ -176,32 +176,15 @@ const OPHIOPOGON_FRUIT_CARD_W = 0.009;
  *  对账） */
 export const OPHIOPOGON_FRUIT_CARD_W_MID = OPHIOPOGON_FRUIT_CARD_W;
 
-// ── 冻结接口 2：四域卡组 v 域分配常量导出（3b 材质按组域门控的单源——
-//    域阈值 3.0 / 6.0 / 7.0 族先例同构；管域 [6.0, 6.97] = shared barkEmit
-//    皮域原生同址〔D49 #4 禁改写〕；第四域 = 果卡域〔iris/hem 花卡域同位
+// ── 冻结接口 2：四域卡组 v 域分配常量（Task 5a 迁移第四文件——单源已下沉
+//    materialDomains.ts，miscanthus 阶段 1 同型；本文件 import 消费并再导出，
+//    冻结名与消费面零改动；域阈值 3.0/6.0/7.0 族先例同构，管域 = barkEmit
+//    皮域原生同址〔D49 #4 禁改写〕，第四域 = 果卡域〔iris/hem 花卡域同位
 //    ——观果资产差分记档〕）──
+import { OPHIOPOGON_CARD_V_DOMAINS } from './materialDomains';
 
-/** 四域卡组 v 域分配（fan 叶卡 ∥ 葶系统卡〔苞片〕∥ 葶管 ∥ 果卡） */
-export interface OphiopogonCardVDomains {
-  /** fan 叶域 [vBase, vTip]（u = 横向 0–1 空间坐标） */
-  fanLeaf: { vBase: number; vTip: number };
-  /** 葶系统卡域（苞片单卡种——裸葶无茎生叶；u = 横向 0–1 空间坐标） */
-  scapeCard: { vBase: number; vTip: number };
-  /** 葶管域（emitBarkDomainTube 原生 [6.0, 6.97]——逐管归一弧长） */
-  tube: { vBase: number; vTip: number };
-  /** 果卡域（u = 卡内横向 0–1 空间坐标——**零 s_c 锚**：观果统计卡无朵级
-   *  重建链，卡内坐标即 3b 消费面〔合并对账记档——见模块头 uv 契约节〕） */
-  fruit: { vBase: number; vTip: number };
-}
-
-/** 四域卡组 v 域常量（冻结导出——3b 材质域门控单源；全网格 v 单调可分：
- *  v < 3 ⇔ fan 叶 / 3≤v<6 ⇔ 葶系统卡 / 6≤v<7 ⇔ 葶管 / v≥7 ⇔ 果卡） */
-export const OPHIOPOGON_CARD_V_DOMAINS: OphiopogonCardVDomains = {
-  fanLeaf: { vBase: 0.0, vTip: 2.97 },
-  scapeCard: { vBase: 3.0, vTip: 5.95 },
-  tube: { vBase: 6.0, vTip: 6.97 },
-  fruit: { vBase: 7.0, vTip: 9.95 },
-};
+export { OPHIOPOGON_CARD_V_DOMAINS };
+export type { OphiopogonCardVDomains } from './materialDomains';
 
 // ── fan 姿态常量（工程设定——麦冬差分①「微弯最小端」的曲线族实现〔沿
 //    hemerocallis 曲线族、微弯端参数〕；结构常数槽间恒等）──

@@ -269,7 +269,7 @@ import * as THREE from 'three';
 import { FACILITY_GLSL_NOISE } from '../../materials/facilityGlsl';
 import type { ProceduralLevel } from '../../../types';
 import { applyTreeFadeDither } from '../treeFadeDither';
-import { OPHIOPOGON_CARD_V_DOMAINS } from './ophiopogonGeometry'; // 冻结接口（3a 已并行落地——import 单源消费，合并对账见模块尾记档①）
+import { OPHIOPOGON_CARD_V_DOMAINS } from './materialDomains'; // 冻结接口（Task 5a 迁移第四文件——单源自几何侧下沉，miscanthus 阶段 1 同型；import 单源消费，合并对账见模块尾记档①）
 import {
   OPHIOPOGON_PRESET_COLOR_ANCHORS,
   OPHIOPOGON_SLOT0_PROFILE,
@@ -295,17 +295,18 @@ const fmt = (x: number): string => {
   return s.endsWith('.') ? `${s}0` : s;
 };
 
-// ── 冻结接口派生数（ophiopogonGeometry 单源 import 派生——DAG 上游 = 3a 冻结
-//    导出；合并对账位①已收口见模块尾记档）────────────────────────────────────
+// ── 冻结接口派生数（materialDomains 单源 import 派生——DAG 上游 = 3a 冻结
+//    导出，Task 5a 下沉；合并对账位①已收口见模块尾记档）────────────────────
 
 /** 四域卡组 v 域分配（fan 叶卡 ∥ 葶系统卡〔苞片〕∥ 葶管 ∥ 果卡）。
- * **3a 几何冻结导出再导出**（派遣简报冻结阈值 3.0/6.0/7.0 + 族先例 span 逐位
- * 同值〔iris/hemerocallis〕——3a 交付值与本侧冻结约定逐位一致，合并对账位①
- * 已收口免回调）。tube [6.0, 6.97] = emitBarkDomainTube 皮域原生同址（D49 #4
- * 禁改写）⇒ 果卡域恒后置 [7.0, 9.95]——域序结构性锁定（合并对账位②）。
+ * **materialDomains 单源 import 再导出**（派遣简报冻结阈值 3.0/6.0/7.0 + 族
+ * 先例 span 逐位同值〔iris/hemerocallis〕——3a 交付值与本侧冻结约定逐位一致，
+ * 合并对账位①已收口免回调）。tube [6.0, 6.97] = emitBarkDomainTube 皮域原生
+ * 同址（D49 #4 禁改写）⇒ 果卡域恒后置 [7.0, 9.95]——域序结构性锁定（合并
+ * 对账位②）。
  */
 export { OPHIOPOGON_CARD_V_DOMAINS };
-export type { OphiopogonCardVDomains } from './ophiopogonGeometry';
+export type { OphiopogonCardVDomains } from './materialDomains';
 
 /** 路由阈值：fan 叶卡 → 葶系统卡（苞片单卡种起点） */
 const V_LEAF_SCAPE = OPHIOPOGON_CARD_V_DOMAINS.scapeCard.vBase;

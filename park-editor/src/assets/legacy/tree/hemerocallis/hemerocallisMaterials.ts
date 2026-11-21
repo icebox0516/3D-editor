@@ -332,7 +332,7 @@ import * as THREE from 'three';
 import { FACILITY_GLSL_NOISE } from '../../materials/facilityGlsl';
 import type { ProceduralLevel } from '../../../types';
 import { applyTreeFadeDither } from '../treeFadeDither';
-import { HEMEROCALLIS_CARD_V_DOMAINS, HEMEROCALLIS_FLOWER_CARD_W_MID } from './hemerocallisGeometry'; // 冻结接口（3a 并行交付——import 单源消费，合并对账见模块尾记档）
+import { HEMEROCALLIS_CARD_V_DOMAINS, HEMEROCALLIS_FLOWER_CARD_W_MID } from './materialDomains'; // 冻结接口（Task 5a 迁移第四文件——单源自几何侧下沉，miscanthus/zephyranthes 阶段 1 同型；import 单源消费，合并对账见模块尾记档）
 import {
   HEMEROCALLIS_PRESET_COLOR_ANCHORS,
   HEMEROCALLIS_SCAPE_FLOWER_PARAMS,
@@ -359,18 +359,18 @@ const fmt = (x: number): string => {
   return s.endsWith('.') ? `${s}0` : s;
 };
 
-// ── 冻结接口派生数（hemerocallisGeometry 单源 import 派生——DAG 上游 = 3a 冻结导出）────────
+// ── 冻结接口派生数（materialDomains 单源 import 派生——DAG 上游 = 3a 冻结导出，Task 5a 下沉）────────
 
 /**
- * 花卡宽域中值（横向归一分母——方案 A）：**几何侧单源 import 再导出**（3a
- * hemerocallisGeometry = 花径主锚 0.105 + billboard 余量——朵级真比例第八例）。
+ * 花卡宽域中值（横向归一分母——方案 A）：**materialDomains 单源 import 再导出**
+ * （值 = 花径主锚 0.105 + billboard 余量——朵级真比例第八例）。
  * 本文件零本地数值零双写——测试锁 import 恒等。
  */
 export { HEMEROCALLIS_FLOWER_CARD_W_MID };
 
-/** 四域卡组 v 域（3a 冻结导出再导出——测试锁恒等） */
+/** 四域卡组 v 域（冻结导出再导出——测试锁恒等） */
 export { HEMEROCALLIS_CARD_V_DOMAINS };
-export type { HemerocallisCardVDomains } from './hemerocallisGeometry';
+export type { HemerocallisCardVDomains } from './materialDomains';
 
 /** 路由阈值：fan 叶卡 → 葶系统卡（苞片单卡种起点） */
 const V_LEAF_SCAPE = HEMEROCALLIS_CARD_V_DOMAINS.scapeCard.vBase;

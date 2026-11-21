@@ -12,13 +12,21 @@ import { bufferGeometryToData } from '../assets/geometryData';
 import type { HerbAssetId, ProceduralLevel } from '../assets/types';
 
 /**
- * 实体自然混植花坛生成（Worker 侧纯函数）。
+ * 花坛生成（Worker 侧纯函数，Task 5 扩 formal-bed 分支）。
  *
  * 设计坐标 `(x, y)` 统一映射为世界 `(x, height, -y)`（与 ShapeGeometry rotateX(-π/2)
- * 后的映射一致）。散布用 `mulberry32(region.seed)` 单随机流、固定物种顺序（先芒草后
- * 葱莲），每株带平移、Y 旋转与 0.85–1.10 等比缩放；形态 seed 经
- * `morphSeedOf(assetId, hashCell(seed, index, speciesIndex) % 8)` 只取 8 个形态槽，
- * 同 seed 的植株合并为同一 artifact 的实例矩阵。
+ * 后的映射一致）。
+ *
+ * - `natural-mixed`（阶段 1 既有）：自然散布——`mulberry32(region.seed)` 单随机流、
+ *   固定物种顺序（先芒草后葱莲），每株带平移、Y 旋转与 0.85–1.10 等比缩放；形态
+ *   seed 经 `morphSeedOf(assetId, hashCell(seed, index, speciesIndex) % 8)` 只取
+ *   8 个形态槽；边缘＝土缘（材质 preset 分支，几何同构造）。
+ * - `formal-bed`（Task 5）：规则行列种植——萱草主体＋麦冬镶边行，行列格沿轮廓
+ *   包络长轴居中铺排（行距/列距参数见 {@link FORMAL_ROW_SPACING_DEFAULT}），靠边
+ *   一带（{@link FORMAL_EDGE_BAND_OF}）落麦冬、内域落萱草；边界裁剪按株冠半径
+ *   整株取舍（不出半截株）；边缘＝硬质石缘——两方案对比定档＝加高方案
+ *   （{@link FORMAL_BORDER_HEIGHT} 0.12→0.20，石色保持中灰原调；加对比方案被
+ *   否决——浅花岗岩在明亮草地一侧被稀释，见 task-5b.md 定档记档）。
  */
 
 interface SpeciesSpec {
@@ -43,6 +51,20 @@ const SPECIES: readonly SpeciesSpec[] = [
   },
 ];
 
+/** formal-bed 物种（Task 5）：萱草主体＋麦冬镶边（Task 5a 迁移资产三档消费）。 */
+const FORMAL_MAIN = {
+  assetId: 'asset_herb_hemerocallis' as HerbAssetId,
+  speciesIndex: 0,
+  /** 主体株冠半径（m）：边界裁剪「不出半截株」的下限。 */
+  clearance: 0.2,
+};
+const FORMAL_EDGE = {
+  assetId: 'asset_herb_ophiopogon' as HerbAssetId,
+  speciesIndex: 1,
+  /** 镶边株冠半径（m）。 */
+  clearance: 0.15,
+};
+
 const EDGE_CLEARANCE = 0.25;
 const MAX_ATTEMPTS = 30;
 const SCALE_MIN = 0.85;
@@ -50,6 +72,41 @@ const SCALE_RANGE = 0.25;
 const BORDER_WIDTH = 0.08;
 const BORDER_HEIGHT = 0.12;
 const PLANT_PRESET = 'default';
+
+/** formal-bed 行距缺省（m）：萱草行列种植典型株行距。 */
+export const FORMAL_ROW_SPACING_DEFAULT = 0.5;
+/** formal-bed 列距缺省（m）。 */
+export const FORMAL_COLUMN_SPACING_DEFAULT = 0.5;
+/**
+ * formal-bed 硬质石缘高（m）：阶段 1 遗留「0.08m 宽不可辨」的定档结果——
+ * 加高方案 0.12→0.20（两方案截图对比定档，证据与对比记档见
+ * docs/acceptance/stage2/task-5b.md）。
+ */
+export const FORMAL_BORDER_HEIGHT = 0.2;
+/** formal-bed 行列株缩放带：规则行列读向保留轻微株差（0.90–1.05）。 */
+const FORMAL_SCALE_MIN = 0.9;
+const FORMAL_SCALE_RANGE = 0.15;
+
+/**
+ * 镶边带宽度（m）：距轮廓 ≤ 行列距较大者＋镶边株冠半径的格点落麦冬，
+ * 其余内域格点落萱草（带随行距/列距参数自适应，保证镶边至少一圈）。
+ */
+export function FORMAL_EDGE_BAND_OF(rowSpacing: number, columnSpacing: number): number {
+  return Math.max(rowSpacing, columnSpacing);
+}
+
+/** 主体/镶边株冠半径（测试与消费面单源）。 */
+export const FORMAL_HEMEROCALLIS_CLEARANCE = FORMAL_MAIN.clearance;
+export const FORMAL_OPHIOPOGON_CLEARANCE = FORMAL_EDGE.clearance;
+
+const FLOWERBED_PRESETS = ['natural-mixed', 'formal-bed'] as const;
+type FlowerbedPreset = (typeof FLOWERBED_PRESETS)[number];
+
+function parseFlowerbedPreset(preset: string | null): FlowerbedPreset {
+  const value = FLOWERBED_PRESETS.find((candidate) => candidate === preset);
+  if (!value) throw new Error(`未知花坛预设：${String(preset)}`);
+  return value;
+}
 
 /**
  * 散布植物请求档位＝物种 catalog 声明全档（重门评审处置②：Task 3 Step 4 分块
@@ -173,8 +230,12 @@ function buildSoilGeometry(outline: ReadonlyArray<Vec2>, height: number): THREE.
   return merged;
 }
 
-/** 沿轮廓每边的石质长方体，宽 0.08、高 0.12，中心位于土壤顶面之上。 */
-function buildBorderGeometry(outline: ReadonlyArray<Vec2>, height: number): THREE.BufferGeometry {
+/** 沿轮廓每边的石质长方体（补角＝长度加一个石宽），自土壤顶面起增高 borderHeight。 */
+function buildBorderGeometry(
+  outline: ReadonlyArray<Vec2>,
+  height: number,
+  borderHeight: number,
+): THREE.BufferGeometry {
   const boxes: THREE.BufferGeometry[] = [];
   for (let i = 0; i < outline.length; i += 1) {
     const a = outline[i]!;
@@ -183,9 +244,9 @@ function buildBorderGeometry(outline: ReadonlyArray<Vec2>, height: number): THRE
     const dy = b.y - a.y;
     const length = Math.hypot(dx, dy);
     if (length === 0) continue;
-    const box = new THREE.BoxGeometry(length + BORDER_WIDTH, BORDER_HEIGHT, BORDER_WIDTH);
+    const box = new THREE.BoxGeometry(length + BORDER_WIDTH, borderHeight, BORDER_WIDTH);
     box.rotateY(Math.atan2(dy, dx));
-    box.translate((a.x + b.x) / 2, height + BORDER_HEIGHT / 2, -(a.y + b.y) / 2);
+    box.translate((a.x + b.x) / 2, height + borderHeight / 2, -(a.y + b.y) / 2);
     boxes.push(box);
   }
   const merged = mergeGeometries(boxes, false);
@@ -268,22 +329,102 @@ function groupPlantArtifacts(records: ReadonlyArray<PlantInstanceRecord>): Gener
   return artifacts;
 }
 
-/** 生成一个自然混植花坛的全部 artifact：土壤、边缘与按形态槽分组的植物实例。 */
+/**
+ * formal-bed 规则行列种植（Task 5）：行列格沿轮廓包络长轴居中铺排（列距沿长轴、
+ * 行距沿短轴），每个格点按「点到轮廓距离」分工——镶边带内落麦冬、内域落萱草；
+ * 边界裁剪＝株冠半径整株取舍（离边不足株冠半径的格点直接跳过，不出半截株）。
+ * 落点完全确定（无随机位置），株间差异只有旋转/缩放/形态槽（seed 派生，恒定）。
+ */
+function formalPlantInstances(region: Region): PlantInstanceRecord[] {
+  const rowSpacing = region.params.rowSpacing ?? FORMAL_ROW_SPACING_DEFAULT;
+  const columnSpacing = region.params.columnSpacing ?? FORMAL_COLUMN_SPACING_DEFAULT;
+  const band = FORMAL_EDGE_BAND_OF(rowSpacing, columnSpacing);
+  let minX = Infinity; let minY = Infinity; let maxX = -Infinity; let maxY = -Infinity;
+  for (const point of region.outline) {
+    minX = Math.min(minX, point.x); maxX = Math.max(maxX, point.x);
+    minY = Math.min(minY, point.y); maxY = Math.max(maxY, point.y);
+  }
+  const spanX = maxX - minX;
+  const spanY = maxY - minY;
+  // 行沿长轴：span 大的轴向为「列向」（行内株距＝列距），另一向为「行向」（行距）。
+  const alongX = spanX >= spanY;
+  const longSpan = alongX ? spanX : spanY;
+  const shortSpan = alongX ? spanY : spanX;
+  const columnCount = Math.floor(longSpan / columnSpacing);
+  const rowCount = Math.floor(shortSpan / rowSpacing);
+  const records: PlantInstanceRecord[] = [];
+  if (columnCount < 1 || rowCount < 1) return records;
+  // 居中铺排：格点从 (span - (n-1)×spacing)/2 偏移起，两侧对称。
+  const columnStart = (alongX ? minX : minY) + (longSpan - (columnCount - 1) * columnSpacing) / 2;
+  const rowStart = (alongX ? minY : minX) + (shortSpan - (rowCount - 1) * rowSpacing) / 2;
+
+  const speciesCounters = new Map<HerbAssetId, number>();
+  for (let row = 0; row < rowCount; row += 1) {
+    for (let column = 0; column < columnCount; column += 1) {
+      const columnValue = columnStart + column * columnSpacing;
+      const rowValue = rowStart + row * rowSpacing;
+      const point: Vec2 = alongX
+        ? { x: columnValue, y: rowValue }
+        : { x: rowValue, y: columnValue };
+      if (!pointInPolygon(point, region.outline)) continue;
+      const edgeDistance = distanceToOutline(point, region.outline);
+      const isEdgeRing = edgeDistance <= band + FORMAL_EDGE.clearance;
+      const species = isEdgeRing ? FORMAL_EDGE : FORMAL_MAIN;
+      // 边界裁剪：株冠半径不足的格点整株跳过（不出半截株）。
+      if (edgeDistance < species.clearance) continue;
+      // 株间差异（seed 派生恒定）：旋转与 0.90–1.05 等比缩放。
+      const hashA = hashCell(region.seed, column, row);
+      const hashB = hashCell(region.seed ^ 0x5f35_6495, column, row);
+      const rotation = (hashA / 4294967296) * Math.PI * 2;
+      const scale = FORMAL_SCALE_MIN + (hashB / 4294967296) * FORMAL_SCALE_RANGE;
+      const index = speciesCounters.get(species.assetId) ?? 0;
+      speciesCounters.set(species.assetId, index + 1);
+      const seed = morphSeedOf(
+        species.assetId,
+        hashCell(region.seed, index, species.speciesIndex) % 8,
+      );
+      const matrix = new THREE.Matrix4().compose(
+        new THREE.Vector3(point.x, region.params.height, -point.y),
+        new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rotation),
+        new THREE.Vector3(scale, scale, scale),
+      );
+      records.push({
+        key: `plant:${species.assetId}:${PLANT_PRESET}:${seed}`,
+        assetId: species.assetId,
+        seed,
+        matrix,
+      });
+    }
+  }
+  return records;
+}
+
+/**
+ * 生成一个花坛的全部 artifact：土壤、边缘与按形态槽分组的植物实例。
+ * natural-mixed＝自然散布＋土缘；formal-bed＝规则行列＋硬质石缘（Task 5）。
+ */
 export function generateFlowerbed(region: Region): GeneratedArtifact[] {
+  const preset = parseFlowerbedPreset(region.preset);
   const height = region.params.height;
   const soilGeometry = buildSoilGeometry(region.outline, height);
-  const borderGeometry = buildBorderGeometry(region.outline, height);
+  const borderHeight = preset === 'formal-bed' ? FORMAL_BORDER_HEIGHT : BORDER_HEIGHT;
+  const borderGeometry = buildBorderGeometry(region.outline, height, borderHeight);
   const soil = {
     id: `flowerbed:${region.id}:soil`,
     role: MATERIAL_ROLES.soil,
     geometry: bufferGeometryToData(soilGeometry),
+    preset,
   };
   const border = {
     id: `flowerbed:${region.id}:border`,
     role: MATERIAL_ROLES.border,
     geometry: bufferGeometryToData(borderGeometry),
+    preset,
   };
   soilGeometry.dispose();
   borderGeometry.dispose();
-  return [soil, border, ...groupPlantArtifacts(scatterPlantInstances(region))];
+  const plants = preset === 'formal-bed'
+    ? formalPlantInstances(region)
+    : scatterPlantInstances(region);
+  return [soil, border, ...groupPlantArtifacts(plants)];
 }

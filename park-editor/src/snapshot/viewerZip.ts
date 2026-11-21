@@ -161,15 +161,21 @@ import viburnumShapeProfileSource from '../assets/legacy/tree/viburnum/viburnumS
 import viburnumGeometrySource from '../assets/legacy/tree/viburnum/viburnumGeometry.ts?raw';
 // 草本地被批 7 资产（第四批迁移）：Materials/ShapeProfile + Geometry——七物种
 // 材质均 import 几何侧冻结 v 域/卡宽常量，Geometry 全部在闭包内（同灌木批）。
+// Task 5a 迁移第四文件：萱草/麦冬冻结卡域常量单源下沉 materialDomains.ts
+// （miscanthus/zephyranthes 阶段 1 同型），两属材质改经该文件消费——
+// materialDomains 随批增列；两属 Geometry 沿批次四既有清单保留（2026-11-19
+// 主代理裁定的成文例外，非本任务回收面）。
 import irisMaterialsSource from '../assets/legacy/tree/iris/irisMaterials.ts?raw';
 import irisShapeProfileSource from '../assets/legacy/tree/iris/irisShapeProfile.ts?raw';
 import irisGeometrySource from '../assets/legacy/tree/iris/irisGeometry.ts?raw';
 import hemerocallisMaterialsSource from '../assets/legacy/tree/hemerocallis/hemerocallisMaterials.ts?raw';
 import hemerocallisShapeProfileSource from '../assets/legacy/tree/hemerocallis/hemerocallisShapeProfile.ts?raw';
 import hemerocallisGeometrySource from '../assets/legacy/tree/hemerocallis/hemerocallisGeometry.ts?raw';
+import hemerocallisMaterialDomainsSource from '../assets/legacy/tree/hemerocallis/materialDomains.ts?raw';
 import ophiopogonMaterialsSource from '../assets/legacy/tree/ophiopogon/ophiopogonMaterials.ts?raw';
 import ophiopogonShapeProfileSource from '../assets/legacy/tree/ophiopogon/ophiopogonShapeProfile.ts?raw';
 import ophiopogonGeometrySource from '../assets/legacy/tree/ophiopogon/ophiopogonGeometry.ts?raw';
+import ophiopogonMaterialDomainsSource from '../assets/legacy/tree/ophiopogon/materialDomains.ts?raw';
 import hostaMaterialsSource from '../assets/legacy/tree/hosta/hostaMaterials.ts?raw';
 import hostaShapeProfileSource from '../assets/legacy/tree/hosta/hostaShapeProfile.ts?raw';
 import hostaGeometrySource from '../assets/legacy/tree/hosta/hostaGeometry.ts?raw';
@@ -368,16 +374,20 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/viburnum/viburnumGeometry.ts': viburnumGeometrySource,
   // 草本地被批 7 资产（第四批迁移）：Materials/ShapeProfile——七物种材质均
   // import 几何侧冻结 v 域/卡宽常量（旧区「几何单源、材质消费禁双写」纪律），
-  // 故 Geometry 全部在闭包内须打包（灌木批同款例外通道）。
+  // 故 Geometry 全部在闭包内须打包（灌木批同款例外通道）。Task 5a：萱草/麦冬
+  // 常量单源下沉 materialDomains.ts（阶段 1 同型增列），材质改经该文件消费；
+  // 两属 Geometry 沿既有清单保留（成文例外裁定面，非本任务回收面）。
   'src/assets/legacy/tree/iris/irisMaterials.ts': irisMaterialsSource,
   'src/assets/legacy/tree/iris/irisShapeProfile.ts': irisShapeProfileSource,
   'src/assets/legacy/tree/iris/irisGeometry.ts': irisGeometrySource,
   'src/assets/legacy/tree/hemerocallis/hemerocallisMaterials.ts': hemerocallisMaterialsSource,
   'src/assets/legacy/tree/hemerocallis/hemerocallisShapeProfile.ts': hemerocallisShapeProfileSource,
   'src/assets/legacy/tree/hemerocallis/hemerocallisGeometry.ts': hemerocallisGeometrySource,
+  'src/assets/legacy/tree/hemerocallis/materialDomains.ts': hemerocallisMaterialDomainsSource,
   'src/assets/legacy/tree/ophiopogon/ophiopogonMaterials.ts': ophiopogonMaterialsSource,
   'src/assets/legacy/tree/ophiopogon/ophiopogonShapeProfile.ts': ophiopogonShapeProfileSource,
   'src/assets/legacy/tree/ophiopogon/ophiopogonGeometry.ts': ophiopogonGeometrySource,
+  'src/assets/legacy/tree/ophiopogon/materialDomains.ts': ophiopogonMaterialDomainsSource,
   'src/assets/legacy/tree/hosta/hostaMaterials.ts': hostaMaterialsSource,
   'src/assets/legacy/tree/hosta/hostaShapeProfile.ts': hostaShapeProfileSource,
   'src/assets/legacy/tree/hosta/hostaGeometry.ts': hostaGeometrySource,

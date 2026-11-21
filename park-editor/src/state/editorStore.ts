@@ -101,10 +101,10 @@ interface EditorState {
   setDraft(draft: DraftOutline | null): void;
   setRegionCategory(regionId: string, category: RegionCategory | null): void;
   setRegionPreset(regionId: string, preset: string | null): void;
-  /** 区域参数键（Task 4 扩）：density/height 花坛；undulation 草地起伏；depth 水面下沉深度。 */
+  /** 区域参数键（Task 4 扩；Task 5 扩 formal-bed 行距/列距）。 */
   setRegionParam(
     regionId: string,
-    key: 'density' | 'height' | 'undulation' | 'depth',
+    key: 'density' | 'height' | 'undulation' | 'depth' | 'rowSpacing' | 'columnSpacing',
     value: number,
   ): void;
   setPathParam(pathId: string, key: 'width', value: number): void;

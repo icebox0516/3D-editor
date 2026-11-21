@@ -97,8 +97,11 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   // 本批 catalog 声明面统一 level 'mid'（与阶段 1 两草本先例一致）。列树桩前
   // 保持 plant 块连续（§5.5 分组按类别首次出现聚组）。
   { id: 'asset_herb_iris', label: '鸢尾', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
-  { id: 'asset_herb_hemerocallis', label: '萱草', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
-  { id: 'asset_herb_ophiopogon', label: '麦冬', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
+  // Task 5a（计划 Task 5 资产迁移段）：萱草/麦冬两属按 Task 3 模式点亮全三档
+  // 声明——几何工厂家族既有三档能力（lodPlanFor(level) 全档发射），适配签名
+  // level/preset 透传不烧死单档；规则花坛行列种植经分块实例池按距离切档消费。
+  { id: 'asset_herb_hemerocallis', label: '萱草', category: 'plant', presets: ['default', 'foliage'], level: 'mid', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_herb_ophiopogon', label: '麦冬', category: 'plant', presets: ['default', 'foliage'], level: 'mid', levels: ['high', 'mid', 'low'] },
   { id: 'asset_herb_hosta', label: '玉簪', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   { id: 'asset_herb_hylotelephium', label: '八宝', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },
   { id: 'asset_herb_coreopsis', label: '金鸡菊', category: 'plant', presets: ['default', 'foliage'], level: 'mid' },

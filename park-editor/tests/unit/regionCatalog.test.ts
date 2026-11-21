@@ -36,21 +36,21 @@ const readSource = (relative: string): string =>
   readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8');
 
 describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
-  it('已注册类别（花坛/草地/水面）进入可生成列表；列表由注册表派生且目录数据保持全量五类', () => {
-    expect(new Set(generatableRegionCategories())).toEqual(new Set(['flowerbed', 'grass', 'water']));
-    // 类别目录数据不随注册裁剪（plaza/parking 数据仍在目录中）。
+  it('已注册类别（花坛/草地/水面/广场〔Task 5〕）进入可生成列表；目录数据保持全量五类', () => {
+    expect(new Set(generatableRegionCategories())).toEqual(new Set(['flowerbed', 'grass', 'water', 'plaza']));
+    // 类别目录数据不随注册裁剪（parking 数据仍在目录中，归 T11 点亮）。
     expect(REGION_PRESET_CATALOG.map((entry) => entry.id)).toEqual(
       ['grass', 'flowerbed', 'water', 'plaza', 'parking'],
     );
     expect(isRegionBuildable('grass')).toBe(true);
     expect(isRegionBuildable('flowerbed')).toBe(true);
     expect(isRegionBuildable('water')).toBe(true);
+    expect(isRegionBuildable('plaza')).toBe(true);
   });
 
-  it('未注册类别（广场/停车场）不可触发：isRegionBuildable 为假，buildRegionArtifacts 显式报错', () => {
-    expect(isRegionBuildable('plaza')).toBe(false);
+  it('未注册类别（停车场）不可触发：isRegionBuildable 为假，buildRegionArtifacts 显式报错', () => {
     expect(isRegionBuildable('parking')).toBe(false);
-    expect(() => buildRegionArtifacts(regionFixture('plaza', 'concrete'))).toThrow(/未注册/);
+    expect(() => buildRegionArtifacts(regionFixture('parking', 'asphalt-marked'))).toThrow(/未注册/);
     // 类别或预设缺失同样不可生成（中性轮廓守卫）。
     expect(() => buildRegionArtifacts(regionFixture('grass', null))).toThrow();
     expect(() => buildRegionArtifacts({ ...regionFixture(null, null) })).toThrow();
@@ -92,7 +92,6 @@ describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
     });
     const project: ParkProject = createDefaultProject('project-1');
     project.regions = [
-      regionFixture('plaza', 'concrete'),
       regionFixture('parking', 'asphalt-marked'),
       regionFixture('water', null),
     ];
