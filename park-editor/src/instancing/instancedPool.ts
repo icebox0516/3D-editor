@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { GeometryData, OwnerRef } from '../domain/generation';
+import { MATERIAL_ROLES } from '../domain/generation';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 import type { Chunk } from './chunkGrid';
 import { geometryDataToBuffer } from '../assets/geometryData';
@@ -411,7 +412,7 @@ export class InstancedPool {
       entry = {
         bundle: createArtifactMaterials({
           id: `${assetId}:${preset}`,
-          role: 'plant',
+          role: MATERIAL_ROLES.plant,
           assetId,
           preset,
           level,

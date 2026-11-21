@@ -125,10 +125,14 @@ import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkov
 import { materialClock } from './materialClock';
 import { hashString } from './legacy/core/random';
 import { morphSeedOf } from './legacy/shapeFamily';
+// 材质角色单源（Task 4，2026-11-20 裁定）：本文件会被原样打入查看器导出 ZIP，
+// 故从 ZIP 闭包可携带的零依赖叶子模块消费（domain/generation.ts re-export 同一
+// 定义，见 src/domain/materialRole.ts 头注）。
+import { MATERIAL_ROLES, type MaterialRole } from '../domain/materialRole';
 
 export interface ArtifactMaterialDescriptor {
   id: string;
-  role: 'soil' | 'border' | 'paving' | 'curb' | 'plant';
+  role: MaterialRole;
   assetId?: ProceduralAssetId;
   preset?: string;
   level?: ProceduralLevel;
@@ -357,12 +361,179 @@ function createCurbMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMa
   };
 }
 
+/** 草地两预设的草纹配方（Task 4）：色基/草纹强度/粗糙度/纹理周期差异。 */
+interface GrassPalette {
+  baseColor: [number, number, number];
+  bladeContrast: number;
+  patchNoise: number;
+  roughness: number;
+  roughnessNoise: number;
+  bumpScale: number;
+  repeat: number;
+}
+const GRASS_PALETTES: Record<'maintained-lawn' | 'natural-meadow', GrassPalette> = {
+  // 养护草坪：均匀深绿、细密草纹（高频周期）、低噪声。
+  'maintained-lawn': {
+    baseColor: [92, 128, 58], bladeContrast: 13, patchNoise: 9,
+    roughness: 0.92, roughnessNoise: 0.05, bumpScale: 0.02, repeat: 2.2,
+  },
+  // 自然草地：黄绿混杂、粗草纹块斑（低频）、高粗糙度噪声。
+  'natural-meadow': {
+    baseColor: [117, 123, 63], bladeContrast: 24, patchNoise: 18,
+    roughness: 0.96, roughnessNoise: 0.1, bumpScale: 0.035, repeat: 1.1,
+  },
+};
+
+/**
+ * 程序化草纹材质（Task 4）：色图＋粗糙度/凹凸图共用同一「草叶条带＋斑块」
+ * 噪声场——条带沿纹理 V 向拉长（草叶读向），斑块低频混色；seed 由描述符 id
+ * 派生（同 artifact 恒定）。
+ */
+function createGrassMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const palette = descriptor.preset === 'natural-meadow'
+    ? GRASS_PALETTES['natural-meadow']
+    : GRASS_PALETTES['maintained-lawn'];
+  const size = 128;
+  const colorData = new Uint8Array(size * size * 4);
+  const rawData = new Uint8Array(size * size * 4);
+  let state = hashString(descriptor.id) >>> 0;
+  const noiseAt = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296 - 0.5;
+  };
+  // 草叶条带：列向（V）拉长的低频条带；斑块：低频场再混一层。
+  const stripes: number[] = [];
+  const patches: number[] = [];
+  for (let column = 0; column < size; column += 1) stripes.push(noiseAt() * 2);
+  for (let patchIndex = 0; patchIndex < 16; patchIndex += 1) patches.push(noiseAt() * 2);
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const stripe = stripes[x % size]!;
+      const patch = patches[(Math.floor(y / 32) * 4 + Math.floor(x / 32)) % 16]!;
+      const fine = noiseAt();
+      const value = stripe * 0.55 + patch * 0.3 + fine * 0.5;
+      const [r, g, b] = palette.baseColor;
+      const index = (y * size + x) * 4;
+      colorData[index] = THREE.MathUtils.clamp(r + value * palette.bladeContrast, 0, 255);
+      colorData[index + 1] = THREE.MathUtils.clamp(g + value * palette.bladeContrast * 1.1, 0, 255);
+      colorData[index + 2] = THREE.MathUtils.clamp(b + value * palette.patchNoise * 0.5, 0, 255);
+      colorData[index + 3] = 255;
+      rawData[index + 1] = THREE.MathUtils.clamp(
+        (palette.roughness + value * palette.roughnessNoise) * 255, 0, 255,
+      );
+      rawData[index + 3] = 255;
+    }
+  }
+  const colorTexture = new THREE.DataTexture(colorData, size, size, THREE.RGBAFormat);
+  const dataTexture = new THREE.DataTexture(rawData, size, size, THREE.RGBAFormat);
+  for (const texture of [colorTexture, dataTexture]) {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(palette.repeat, palette.repeat);
+    texture.needsUpdate = true;
+  }
+  colorTexture.colorSpace = THREE.SRGBColorSpace;
+  dataTexture.colorSpace = THREE.NoColorSpace;
+  const material = new THREE.MeshStandardMaterial({
+    map: colorTexture,
+    roughnessMap: dataTexture,
+    bumpMap: dataTexture,
+    bumpScale: palette.bumpScale,
+    roughness: 1,
+  });
+  return {
+    materials: [material],
+    dispose: () => {
+      colorTexture.dispose();
+      dataTexture.dispose();
+      material.dispose();
+    },
+  };
+}
+
+/**
+ * 半透明水面材质（Task 4）：蓝绿水色＋低粗糙度镜面反射感；「轻微水波噪声」
+ * ＝两组交叉正弦波＋细噪声生成的高度场驱动凹凸/粗糙度，纹理同源恒定。
+ */
+function createWaterMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const size = 128;
+  const colorData = new Uint8Array(size * size * 4);
+  const waveData = new Uint8Array(size * size * 4);
+  let state = hashString(descriptor.id) >>> 0;
+  const noiseAt = () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 4294967296 - 0.5;
+  };
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const wave = Math.sin((x / size) * Math.PI * 6) * 0.35
+        + Math.sin((y / size) * Math.PI * 4 + 1.7) * 0.35
+        + noiseAt() * 0.3;
+      const index = (y * size + x) * 4;
+      colorData[index] = THREE.MathUtils.clamp(46 + wave * 16, 0, 255);
+      colorData[index + 1] = THREE.MathUtils.clamp(92 + wave * 18, 0, 255);
+      colorData[index + 2] = THREE.MathUtils.clamp(112 + wave * 14, 0, 255);
+      colorData[index + 3] = 255;
+      waveData[index + 1] = THREE.MathUtils.clamp(150 + wave * 70, 0, 255);
+      waveData[index + 3] = 255;
+    }
+  }
+  const colorTexture = new THREE.DataTexture(colorData, size, size, THREE.RGBAFormat);
+  const waveTexture = new THREE.DataTexture(waveData, size, size, THREE.RGBAFormat);
+  for (const texture of [colorTexture, waveTexture]) {
+    texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+    texture.repeat.set(0.8, 0.8);
+    texture.needsUpdate = true;
+  }
+  colorTexture.colorSpace = THREE.SRGBColorSpace;
+  waveTexture.colorSpace = THREE.NoColorSpace;
+  const material = new THREE.MeshStandardMaterial({
+    map: colorTexture,
+    roughnessMap: waveTexture,
+    bumpMap: waveTexture,
+    bumpScale: 0.025,
+    roughness: 0.32,
+    transparent: true,
+    opacity: 0.78,
+    depthWrite: false,
+  });
+  return {
+    materials: [material],
+    dispose: () => {
+      colorTexture.dispose();
+      waveTexture.dispose();
+      material.dispose();
+    },
+  };
+}
+
+/**
+ * 驳岸材质（Task 4）：自然驳岸＝含水土坡/砾石（暖褐、高粗糙度）；
+ * 硬质驳岸＝石砌/混凝土直壁（冷灰、低噪声）。
+ */
+function createWaterShoreMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  if (descriptor.preset === 'hard-shoreline') {
+    const stone = createSolidNoiseMaterial(hashString(descriptor.id), {
+      baseColor: [150, 147, 140], colorNoise: 14, roughness: 0.88, roughnessNoise: 0.05,
+      bumpScale: 0.008, repeat: 0.7,
+    });
+    return { materials: [stone.material], dispose: stone.dispose };
+  }
+  const earth = createSolidNoiseMaterial(hashString(descriptor.id), {
+    baseColor: [108, 94, 66], colorNoise: 18, roughness: 0.95, roughnessNoise: 0.06,
+    bumpScale: 0.03, repeat: 1.6, side: THREE.DoubleSide,
+  });
+  return { materials: [earth.material], dispose: earth.dispose };
+}
+
 export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
   if (descriptor.role === 'paving') return createPavingMaterials();
   if (descriptor.role === 'curb') return createCurbMaterials(descriptor);
-  if (descriptor.role !== 'plant' || !descriptor.assetId) {
+  if (descriptor.role === 'grass') return createGrassMaterials(descriptor);
+  if (descriptor.role === 'water') return createWaterMaterials(descriptor);
+  if (descriptor.role === 'waterShore') return createWaterShoreMaterials(descriptor);
+  if (descriptor.role !== MATERIAL_ROLES.plant || !descriptor.assetId) {
     throw new Error(`Artifact material role is not implemented: ${descriptor.role}`);
   }
 

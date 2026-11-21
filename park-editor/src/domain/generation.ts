@@ -1,5 +1,14 @@
 import type { AssetInstance, ParkPath, Region } from './project';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
+import type { MaterialRole } from './materialRole';
+
+/**
+ * 材质角色单源（2026-11-20 裁定）：`GeneratedArtifact.role`、materialRegistry
+ * 描述符、manifest v2 与全部生成器只消费本入口；生成器禁止自定义材质角色
+ * 字面量（新增 Role 只扩 `domain/materialRole.ts`，链条编译期强制一致）。
+ */
+export { MATERIAL_ROLES, MATERIAL_ROLE_NAMES } from './materialRole';
+export type { MaterialRole } from './materialRole';
 
 export type OwnerRef = { kind: 'region' | 'path-network' | 'asset'; id: string };
 export type TypedArrayData = Float32Array | Uint16Array | Uint32Array;
@@ -18,7 +27,7 @@ export interface GeometryData {
  */
 export interface GeneratedArtifact {
   id: string;
-  role: 'soil' | 'border' | 'paving' | 'curb' | 'plant';
+  role: MaterialRole;
   /** 表面/构造类 artifact 的单一几何（与 lods 互斥）。 */
   geometry?: GeometryData;
   /** 多档实例类 artifact 的按档几何表（按 ProceduralLevel 寻址）。 */
@@ -44,7 +53,12 @@ interface RequestBase {
   sourceRevision: number;
 }
 export type GenerateRequest = RequestBase & (
-  | { operation: 'flowerbed'; region: Region }
+  /**
+   * 区域生成（Task 4 注册表派发）：取代阶段 1 花坛专用操作——类别到 builder
+   * 的路由由 `generation/regionCatalog` 注册表决定，Worker 端按注册表构建；
+   * 未注册类别在主线程守卫处已被拦截（中性轮廓，不提交 Worker）。
+   */
+  | { operation: 'region'; region: Region }
   | { operation: 'road-network'; paths: ParkPath[] }
   | {
     operation: 'asset';

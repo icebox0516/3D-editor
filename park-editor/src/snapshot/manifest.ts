@@ -1,4 +1,5 @@
 import type { GeometryData, TypedArrayData } from '../domain/generation';
+import { MATERIAL_ROLE_NAMES, type MaterialRole } from '../domain/generation';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 
 /**
@@ -47,7 +48,8 @@ export interface BinaryInstances {
 
 export interface GeometryEntry {
   id: string;
-  role: string;
+  /** 材质角色（Task 4 类型化）：自裸 string 收敛为单源 MaterialRole。 */
+  role: MaterialRole;
   assetId?: string;
   preset?: string;
   /** 档位几何（lods artifact 逐档条目）携带所属档；单几何条目无档位。 */
@@ -70,7 +72,8 @@ export const leveledGeometryId = (artifactId: string, level: ProceduralLevel): s
 
 export interface BatchMaterial {
   id: string;
-  role: string;
+  /** 材质角色（Task 4 类型化）：自裸 string 收敛为单源 MaterialRole。 */
+  role: MaterialRole;
   assetId?: string;
   preset?: string;
   level?: ProceduralLevel;
@@ -233,6 +236,15 @@ const requireLevel = (value: unknown, label: string): ProceduralLevel => {
 
 const requireOptionalLevel = (value: unknown, label: string): ProceduralLevel | undefined =>
   value === undefined ? undefined : requireLevel(value, label);
+
+/** 材质角色（Task 4 类型化）：非空字符串且必须是单源 MATERIAL_ROLES 成员。 */
+const requireRole = (value: unknown, label: string): MaterialRole => {
+  const role = requireString(value, label);
+  if (!MATERIAL_ROLE_NAMES.includes(role as MaterialRole)) {
+    throw new Error(`${label} 必须是 ${MATERIAL_ROLE_NAMES.join('/')} 之一，实际 ${role}`);
+  }
+  return role as MaterialRole;
+};
 
 interface BinaryBase {
   file: string;
@@ -404,7 +416,7 @@ export function parseManifest(value: unknown): ViewerManifest {
     geometryLevels.set(id, level);
     return {
       id,
-      role: requireString(geometry.role, `${label}.role`),
+      role: requireRole(geometry.role, `${label}.role`),
       assetId: requireOptionalString(geometry.assetId, `${label}.assetId`),
       preset: requireOptionalString(geometry.preset, `${label}.preset`),
       level,
@@ -447,7 +459,7 @@ export function parseManifest(value: unknown): ViewerManifest {
       layerId,
       material: {
         id: requireString(materialRecord.id, `${label}.material.id`),
-        role: requireString(materialRecord.role, `${label}.material.role`),
+        role: requireRole(materialRecord.role, `${label}.material.role`),
         assetId: requireOptionalString(materialRecord.assetId, `${label}.material.assetId`),
         preset: requireOptionalString(materialRecord.preset, `${label}.material.preset`),
         level: requireOptionalLevel(materialRecord.level, `${label}.material.level`),

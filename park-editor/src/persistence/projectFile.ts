@@ -25,7 +25,13 @@ const regionSchema = z.strictObject({
   outline: z.array(vec2),
   category: z.enum(['grass', 'flowerbed', 'water', 'plaza', 'parking']).nullable(),
   preset: z.string().nullable(),
-  params: z.strictObject({ density: finiteNumber, height: finiteNumber }),
+  params: z.strictObject({
+    density: finiteNumber,
+    height: finiteNumber,
+    // Task 4：草地起伏/水面下沉深度（可选；缺省由生成器按预设补齐）。
+    undulation: finiteNumber.optional(),
+    depth: finiteNumber.optional(),
+  }),
   seed: finiteNumber,
   layerId: z.string(),
 }).superRefine((region, ctx) => {

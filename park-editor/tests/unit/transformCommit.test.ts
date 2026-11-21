@@ -358,8 +358,8 @@ describe('变换提交触发所属 owner 重算请求', () => {
     expect(harness.calls).toHaveLength(4);
     const regionCall = harness.calls[3]!.request;
     expect(regionCall.owner).toEqual({ kind: 'region', id: region.id });
-    expect(regionCall.operation).toBe('flowerbed');
-    if (regionCall.operation === 'flowerbed') {
+    expect(regionCall.operation).toBe('region');
+    if (regionCall.operation === 'region') {
       expect(regionCall.region.outline[0]!.x).toBeCloseTo(4, 10);
     }
     settleSuccess(harness.calls[3]!, generateFlowerbed(useEditorStore.getState().project.regions[0]!), 6);

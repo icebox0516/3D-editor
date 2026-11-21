@@ -1,5 +1,6 @@
 import type { BufferGeometry } from 'three';
 import type { GeneratedArtifact, GeometryData, SingleGeometryArtifact } from '../domain/generation';
+import { MATERIAL_ROLES } from '../domain/generation';
 import { mulberry32 } from './legacy/core/random';
 import { morphSeedOf } from './legacy/shapeFamily';
 import { buildCamphorGeometry } from './legacy/tree/camphor/camphorGeometry';
@@ -359,7 +360,7 @@ function buildWithDefinition(
   built.geometry.computeBoundingBox();
   return {
     id: `plant:${request.assetId}:${request.preset}:${request.level}:${request.seed}`,
-    role: 'plant',
+    role: MATERIAL_ROLES.plant,
     assetId: request.assetId,
     preset: request.preset,
     geometry: bufferGeometryToData(built.geometry),
@@ -1026,7 +1027,7 @@ export function buildAssetLods(
   }
   return {
     id: `plant:${request.assetId}:${request.preset}:${request.seed}`,
-    role: 'plant',
+    role: MATERIAL_ROLES.plant,
     assetId: request.assetId,
     preset: request.preset,
     lods,

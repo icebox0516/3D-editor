@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { createArtifactMaterials, type ArtifactMaterials } from './assets/materialRegistry';
+// 材质角色单源（Task 4）：ZIP 闭包携带的零依赖叶子（domain/generation.ts 的
+// re-export 同一定义）——加载链路 role 校验与编辑器序列化侧编译期同源。
+import { MATERIAL_ROLE_NAMES, type MaterialRole } from './domain/materialRole';
 import {
   ViewerChunkRuntime,
   type ViewerChunk,
@@ -41,7 +44,7 @@ interface RawAttribute extends BinaryBase {
 
 interface RawGeometry {
   id: string;
-  role: string;
+  role: MaterialRole;
   assetId?: string;
   preset?: string;
   level?: string;
@@ -55,7 +58,7 @@ interface RawBatch {
   id: string;
   geometryId: string;
   layerId: string;
-  material: { id: string; role: string; assetId?: string; preset?: string; level?: string };
+  material: { id: string; role: MaterialRole; assetId?: string; preset?: string; level?: string };
   instances?: BinaryBase & { stride: number };
 }
 
@@ -147,6 +150,14 @@ const requireLevel = (value: unknown, label: string): LevelName => {
   return (LEVEL_NAMES as readonly string[]).includes(level)
     ? level as LevelName
     : fail(`${label} 档位必须是 ${LEVEL_NAMES.join('/')} 之一，实际 ${level}`);
+};
+
+/** 材质角色（Task 4 类型化）：必须是单源 MATERIAL_ROLES 成员（与编辑器序列化侧同源）。 */
+const requireRole = (value: unknown, label: string): MaterialRole => {
+  const role = requireString(value, label);
+  return (MATERIAL_ROLE_NAMES as readonly string[]).includes(role)
+    ? role as MaterialRole
+    : fail(`${label} 必须是 ${MATERIAL_ROLE_NAMES.join('/')} 之一，实际 ${role}`);
 };
 
 /** manifest 内文件路径只接受快照根的相对子路径（拒绝 `..`、反斜杠、绝对路径与协议）。 */
@@ -244,7 +255,7 @@ function parseManifest(value: unknown): RawManifest {
     geometryLevels.set(id, level);
     return {
       id,
-      role: requireString(raw.role, `${label}.role`),
+      role: requireRole(raw.role, `${label}.role`),
       assetId: typeof raw.assetId === 'string' ? raw.assetId : undefined,
       preset: typeof raw.preset === 'string' ? raw.preset : undefined,
       level,
@@ -305,7 +316,7 @@ function parseManifest(value: unknown): RawManifest {
       layerId,
       material: {
         id: requireString(material.id, `${label}.material.id`),
-        role: requireString(material.role, `${label}.material.role`),
+        role: requireRole(material.role, `${label}.material.role`),
         assetId: typeof material.assetId === 'string' ? material.assetId : undefined,
         preset: typeof material.preset === 'string' ? material.preset : undefined,
         level: material.level === undefined ? undefined : requireLevel(material.level, `${label}.material.level`),
@@ -478,7 +489,7 @@ function buildObjects(manifest: RawManifest, binaries: Map<string, ArrayBuffer>)
     const geometry = buildGeometry(entry);
     const bundle = createArtifactMaterials({
       id: batch.material.id,
-      role: batch.material.role as 'soil' | 'border' | 'paving' | 'curb' | 'plant',
+      role: batch.material.role,
       assetId: batch.material.assetId as never,
       preset: batch.material.preset,
       level: batch.material.level as 'high' | 'mid' | 'low',

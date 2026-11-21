@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import * as ClipperLib from 'clipper-lib';
 import type { SingleGeometryArtifact } from '../domain/generation';
+import { MATERIAL_ROLES } from '../domain/generation';
 import type { ParkPath, Vec2 } from '../domain/project';
 import { bufferGeometryToData } from '../assets/geometryData';
 
@@ -307,12 +308,12 @@ export function generateRoadNetwork(paths: ReadonlyArray<ParkPath>): SingleGeome
   const curbGeometry = buildCurbGeometry(network.surfacePaths);
   const paving: SingleGeometryArtifact = {
     id: 'road-network:paving',
-    role: 'paving',
+    role: MATERIAL_ROLES.paving,
     geometry: bufferGeometryToData(surfaceGeometry),
   };
   const curb: SingleGeometryArtifact = {
     id: 'road-network:curb',
-    role: 'curb',
+    role: MATERIAL_ROLES.curb,
     geometry: bufferGeometryToData(curbGeometry),
   };
   surfaceGeometry.dispose();

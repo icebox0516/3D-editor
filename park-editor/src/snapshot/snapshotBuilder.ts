@@ -1,5 +1,7 @@
-import type { GeneratedArtifact, GenerateSuccess, GeometryData, OwnerRef, TypedArrayData } from '../domain/generation';
-import { renderGeometryOf } from '../domain/generation';
+import type {
+  GeneratedArtifact, GenerateSuccess, GeometryData, MaterialRole, OwnerRef, TypedArrayData,
+} from '../domain/generation';
+import { MATERIAL_ROLES, renderGeometryOf } from '../domain/generation';
 import type { ParkProject } from '../domain/project';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 import {
@@ -69,7 +71,8 @@ function writeBinary(files: Record<string, Uint8Array>, file: string, array: Typ
 }
 
 interface GeometryMeta {
-  role: string;
+  /** 材质角色单源（Task 4 类型化）：artifact.role 直传，不再裸 string。 */
+  role: MaterialRole;
   assetId?: string;
   preset?: string;
   level?: ProceduralLevel;
@@ -240,7 +243,7 @@ export function buildSnapshot(project: ParkProject, cache: { entries(): readonly
               geometryId: ensureGeometry(
                 leveledGeometryId(source.sourceId, level),
                 source.lods[level]!,
-                { role: 'plant', assetId: source.assetId, preset: source.preset, level },
+                { role: MATERIAL_ROLES.plant, assetId: source.assetId, preset: source.preset, level },
               ),
             }));
           const instanceCount = source.matrices.length / INSTANCE_STRIDE;

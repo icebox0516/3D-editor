@@ -4,6 +4,7 @@ import { buildAssetGeometry } from './geometryRegistry';
 import { geometryDataToBuffer } from './geometryData';
 import { createArtifactMaterials, type ArtifactMaterials } from './materialRegistry';
 import type { ProceduralAssetId } from './types';
+import { MATERIAL_ROLES } from '../domain/generation';
 
 /**
  * 资产库缩略图（计划 Task 2 Step 5，2026-11-20 二轮裁定）：按需生成——卡片
@@ -85,7 +86,7 @@ function createThumbnailRenderer(): ThumbnailRenderer {
       geometry.computeBoundingBox();
       const bundle: ArtifactMaterials = createArtifactMaterials({
         id: `thumbnail:${assetId}`,
-        role: 'plant',
+        role: MATERIAL_ROLES.plant,
         assetId,
         preset: entry.presets[0] ?? 'default',
         level: entry.level,

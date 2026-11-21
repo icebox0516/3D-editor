@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 import { createArtifactMaterials, type ArtifactMaterials } from '../assets/materialRegistry';
+// 材质角色单源（Task 4）：ZIP 闭包内经零依赖叶子消费（materialRegistry 同源注释）。
+import { MATERIAL_ROLES } from '../domain/materialRole';
 
 /**
  * 快照 v2 分块 LOD 运行时（Task 3 Step 7）：消费查看器快照携带的分块实例表，
@@ -298,7 +300,7 @@ export class ViewerChunkRuntime {
     if (!bundle) {
       bundle = createArtifactMaterials({
         id: `${assetId}:${preset}`,
-        role: 'plant',
+        role: MATERIAL_ROLES.plant,
         assetId,
         preset,
         level,

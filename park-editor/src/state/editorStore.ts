@@ -101,7 +101,12 @@ interface EditorState {
   setDraft(draft: DraftOutline | null): void;
   setRegionCategory(regionId: string, category: RegionCategory | null): void;
   setRegionPreset(regionId: string, preset: string | null): void;
-  setRegionParam(regionId: string, key: 'density' | 'height', value: number): void;
+  /** 区域参数键（Task 4 扩）：density/height 花坛；undulation 草地起伏；depth 水面下沉深度。 */
+  setRegionParam(
+    regionId: string,
+    key: 'density' | 'height' | 'undulation' | 'depth',
+    value: number,
+  ): void;
   setPathParam(pathId: string, key: 'width', value: number): void;
   /** 导入参考底图：一条命令同时写 referenceImage 与参考图层 visible（Task 8）。 */
   importReferenceImage(reference: ReferenceImage): void;

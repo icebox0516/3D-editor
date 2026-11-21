@@ -6,7 +6,13 @@ export type PathCategory = 'road' | 'wall' | 'hedge';
 export interface Region {
   id: string; kind: 'region'; name: string; outline: Vec2[];
   category: RegionCategory | null; preset: string | null;
-  params: { density: number; height: number }; seed: number; layerId: string;
+  /**
+   * 区域参数：density/height 为花坛（阶段 1 既有）；undulation＝草地起伏幅度
+   * （m，2–5cm 带，缺省取预设默认）；depth＝水面下沉深度（m，缺省 0.35）。
+   * 可选字段向后兼容（旧项目无这些字段照常打开，生成器按预设缺省）。
+   */
+  params: { density: number; height: number; undulation?: number; depth?: number };
+  seed: number; layerId: string;
 }
 export interface ParkPath {
   id: string; kind: 'path'; points: Vec2[]; category: PathCategory;

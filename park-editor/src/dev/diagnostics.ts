@@ -21,6 +21,8 @@ export interface SceneSnapshot {
     uuid: string;
     type: string;
     geometryUuid: string;
+    /** 几何包围盒（Task 4）：确定性生成下同源逐位一致——内容比较不依赖重建即变的 uuid。 */
+    bounds: [number, number, number, number, number, number] | null;
     instanceMatrix: number[];
     supportSurface: boolean;
   }>;
@@ -82,10 +84,14 @@ function snapshotGroup(group: THREE.Group | undefined): SceneSnapshot | null {
     children: leaves.map((child) => {
       const mesh = child as THREE.Mesh;
       const instanced = mesh as THREE.InstancedMesh;
+      const box = mesh.geometry?.boundingBox;
       return {
         uuid: child.uuid,
         type: child.type,
         geometryUuid: mesh.geometry?.uuid ?? '',
+        bounds: box
+          ? [box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z]
+          : null,
         instanceMatrix: instanced.isInstancedMesh
           ? Array.from(instanced.instanceMatrix.array as ArrayLike<number>)
           : [],

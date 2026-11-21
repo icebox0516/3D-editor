@@ -3,7 +3,7 @@ import type { AssetInstance } from '../domain/project';
 import { ASSET_CATALOG, resolveAssetLevels } from '../assets/catalog';
 import { buildAssetLods } from '../assets/geometryRegistry';
 import type { ProceduralLevel } from '../assets/types';
-import { generateFlowerbed } from './flowerbed';
+import { buildRegionArtifacts } from './regionCatalog';
 import { generateRoadNetwork } from './roadNetwork';
 import { collectTransferables } from './workerClient';
 
@@ -51,8 +51,10 @@ workerScope.onmessage = (event) => {
   const operation = request.operation;
   const started = performance.now();
   try {
-    if (request.operation === 'flowerbed') {
-      const artifacts = generateFlowerbed(request.region);
+    if (request.operation === 'region') {
+      // Task 4 注册表派发：类别→builder 路由交给 regionCatalog（花坛/草地/水面
+      // 已注册；未注册类别在主线程守卫处已被拦截，不会到达这里）。
+      const artifacts = buildRegionArtifacts(request.region);
       const success: GenerateSuccess = {
         type: 'result',
         taskId: request.taskId,

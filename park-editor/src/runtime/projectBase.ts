@@ -2,10 +2,26 @@ import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { disposeMaterial, disposeObject3D } from './threeResources';
 
+/**
+ * 设计平面点（结构等价 domain/project.Vec2）：本模块被原样打入查看器 ZIP
+ * 闭包（禁携带设计源 domain/project），故就地声明最小结构而不是 import。
+ */
+interface DesignPoint {
+  x: number;
+  y: number;
+}
+
 export interface ProjectBaseSettings {
   site: { width: number; depth: number };
   environment: { preset: 'sunny-morning'; sunAzimuth: number; sunElevation: number };
   ground: { preset: 'maintained-lawn'; seed: number };
+  /**
+   * 水面区域地面洞轮廓（Task 4）：水面盆体下沉地面之下，整幅地面面片会遮挡
+   * 盆体——这些轮廓处地面开洞，盆壁/坡带在洞缘与地面相接。调用方（Viewport）
+   * 先经 `unionWaterOutlines` 做并集（重叠水面区域合并为单洞）；本模块被原样
+   * 打入查看器 ZIP 闭包，故不引入 Clipper 依赖。缺省/空数组＝整面地面。
+   */
+  waterOutlines?: ReadonlyArray<ReadonlyArray<DesignPoint>>;
 }
 export interface ProjectBase {
   group: THREE.Group;
@@ -46,8 +62,39 @@ function createLawnMaterial(seed: number): THREE.MeshStandardMaterial {
   });
 }
 
-export function createProjectBase(settings: ProjectBaseSettings): ProjectBase {
-  const group = new THREE.Group();
+/** 场地矩形带洞地面（设计坐标绝对值；mesh 的 rotateX(-π/2) 负责映到世界）。 */
+function buildGroundWithHoles(width: number, depth: number, holes: DesignPoint[][]): THREE.BufferGeometry {
+  const shape = new THREE.Shape([
+    new THREE.Vector2(-width / 2, -depth / 2),
+    new THREE.Vector2(width / 2, -depth / 2),
+    new THREE.Vector2(width / 2, depth / 2),
+    new THREE.Vector2(-width / 2, depth / 2),
+  ]);
+  for (const hole of holes) {
+    shape.holes.push(new THREE.Path(hole.map((point) => new THREE.Vector2(point.x, point.y))));
+  }
+  return new THREE.ShapeGeometry(shape);
+}
+
+/**
+ * 草坪纹理周期对齐：PlaneGeometry 的 UV 是 0..1（repeat 12/9 → 周期＝场地/12）；
+ * 带洞 ShapeGeometry 的 UV 是绝对米（repeat 换算 12/width、9/depth 得同一周期），
+ * 两种地面形态的视觉密度一致。
+ */
+function applyLawnTiling(
+  material: THREE.MeshStandardMaterial,
+  width: number,
+  depth: number,
+  absoluteUv: boolean,
+): void {
+  const repeatX = absoluteUv ? 12 / width : 12;
+  const repeatY = absoluteUv ? 9 / depth : 9;
+  material.map?.repeat.set(repeatX, repeatY);
+  material.roughnessMap?.repeat.set(repeatX, repeatY);
+  material.bumpMap?.repeat.set(repeatX, repeatY);
+}
+
+export function createProjectBase(settings: ProjectBaseSettings): ProjectBase {  const group = new THREE.Group();
   group.name = 'project-base';
 
   const sky = new Sky();
@@ -59,7 +106,11 @@ export function createProjectBase(settings: ProjectBaseSettings): ProjectBase {
   skyUniforms.mieDirectionalG.value = 0.7;
   group.add(sky);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), createLawnMaterial(settings.ground.seed));
+  // 地面几何两形态（PlaneGeometry ↔ 带洞 ShapeGeometry）运行时互切，按基类型声明。
+  const ground = new THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>(
+    new THREE.PlaneGeometry(1, 1),
+    createLawnMaterial(settings.ground.seed),
+  );
   ground.name = 'project-ground';
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -77,13 +128,49 @@ export function createProjectBase(settings: ProjectBaseSettings): ProjectBase {
   group.add(sun.target);
 
   let groundSeed = settings.ground.seed;
+  // 地面形态键（Task 4 开洞）：场地尺寸＋水面轮廓任一变化才重建几何。
+  let groundShapeKey = '';
+
+  /**
+   * 地面几何两形态：
+   * - 无水面轮廓：PlaneGeometry(1,1)＋mesh scale＝场地尺寸（既有路径零变化）；
+   * - 有水面轮廓：场地矩形带洞 ShapeGeometry（设计坐标绝对值，mesh scale＝1；
+   *   重叠轮廓先经 Clipper 并集，洞缘即盆壁/坡带外缘，与盆体在 y=0 相接）。
+   * 两种形态的草坪纹理周期保持一致（UV 0..1 vs 绝对米制按尺寸换算 repeat）。
+   */
+  const applyGroundShape = (next: ProjectBaseSettings) => {
+    const outlines = next.waterOutlines ?? [];
+    const nextKey = `${next.site.width}x${next.site.depth}|${JSON.stringify(outlines)}`;
+    if (nextKey === groundShapeKey) return;
+    groundShapeKey = nextKey;
+    const previousGeometry = ground.geometry;
+    if (outlines.length === 0) {
+      ground.geometry = new THREE.PlaneGeometry(1, 1);
+      ground.scale.set(next.site.width, next.site.depth, 1);
+      applyLawnTiling(ground.material as THREE.MeshStandardMaterial, next.site.width, next.site.depth, false);
+    } else {
+      // 调用方已并集（见 ProjectBaseSettings.waterOutlines 注释）——洞轮廓直接使用。
+      ground.geometry = buildGroundWithHoles(next.site.width, next.site.depth, outlines as DesignPoint[][]);
+      ground.scale.set(1, 1, 1);
+      applyLawnTiling(ground.material as THREE.MeshStandardMaterial, next.site.width, next.site.depth, true);
+    }
+    previousGeometry.dispose();
+  };
+
   const update = (next: ProjectBaseSettings) => {
-    ground.scale.set(next.site.width, next.site.depth, 1);
+    applyGroundShape(next);
     if (groundSeed !== next.ground.seed) {
       const previous = ground.material;
       ground.material = createLawnMaterial(next.ground.seed);
       disposeMaterial(previous);
       groundSeed = next.ground.seed;
+      // 新材质 repeat 回出厂值：按当前地面形态重贴周期。
+      applyLawnTiling(
+        ground.material as THREE.MeshStandardMaterial,
+        next.site.width,
+        next.site.depth,
+        (next.waterOutlines ?? []).length > 0,
+      );
     }
 
     const shadowHalf = Math.max(next.site.width, next.site.depth) * 0.62 + 12;

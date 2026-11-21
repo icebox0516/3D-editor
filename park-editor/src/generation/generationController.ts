@@ -12,6 +12,7 @@ import type { SceneReconciler } from '../runtime/sceneReconciler';
 import type { GenerationState } from '../state/editorStore';
 import { DEFAULT_CHUNK_CELL_SIZE, buildChunkGrid, type Chunk, type ChunkSourceInput } from '../instancing/chunkGrid';
 import type { GeneratedArtifact } from '../domain/generation';
+import { isRegionBuildable } from './regionCatalog';
 
 /** 资产设计源 → 实例矩阵的唯一投影公式（画面与导出共用）。 */
 export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
@@ -26,7 +27,8 @@ export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
  * 设计源修订到局部生成结果的编排（计划 Task 5 Step 4；Task 6 扩展 path-network）。
  *
  * 每个生成 owner 维护单调 sourceRevision 与「当前画面对应的源快照」：
- * - 区域（region）只有类别与预设齐全（当前仅 flowerbed）才发 Worker；
+ * - 区域（region）只有类别与预设齐全（regionCatalog 已注册的类别——Task 4
+ *   起为花坛/草地/水面，渐进点亮）才发 Worker；
  * - 道路共享单一 owner `{kind:'path-network',id:'main'}`：所有 road 类别路径
  *   组成一个网络整体重算，任一节点/宽度变化只重算该网络，不触碰区域或资产；
  * - 独立资产每个实例一个 owner `{kind:'asset',id}`：形态键（assetId/preset/seed）
@@ -203,9 +205,11 @@ export class GenerationController {
 
   private reconcileRegion(region: Region): void {
     const owner: OwnerRef = { kind: 'region', id: region.id };
-    const supported = region.category === 'flowerbed' && region.preset !== null;
+    // Task 4 注册表派发（撤除花坛专用分支）：类别已注册 builder 且预设齐全才
+    // 提交 Worker；未注册类别（广场/停车场等）停在无生成的中性轮廓。
+    const supported = isRegionBuildable(region.category) && region.preset !== null;
     this.syncTrack(owner, supported, JSON.stringify(region), (taskId, sourceRevision) => ({
-      taskId, owner, sourceRevision, operation: 'flowerbed', region,
+      taskId, owner, sourceRevision, operation: 'region', region,
     }));
   }
 

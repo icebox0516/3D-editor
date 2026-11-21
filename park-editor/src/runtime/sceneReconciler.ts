@@ -10,8 +10,8 @@ import type { Chunk } from '../instancing/chunkGrid';
  * 按 owner 局部更新生成内容：每个 owner 一个 Group（挂在其所属图层，由
  * `resolveParent` 决定——region→layer-regions、path-network→layer-paths），
  * `apply` 先在旧画面之外构建全部新对象（构建失败保留旧画面），成功后原子
- * 替换并释放旧 geometry、material、texture 与实例缓冲。soil/paving 顶面
- * Mesh 标记 `userData.supportSurface` 供后续资产落面使用；独立资产 plant
+ * 替换并释放旧 geometry、material、texture 与实例缓冲。soil/paving/grass
+ * 顶面 Mesh 标记 `userData.supportSurface` 供后续资产落面使用；独立资产 plant
  * artifact 仍逐个 InstancedMesh。
  *
  * Task 3 Step 4 分块接线：散布产物（scatter 实例表，由 generationController
@@ -61,11 +61,21 @@ function buildArtifactObject(artifact: GeneratedArtifact): OwnedObject {
     mesh.frustumCulled = false;
     return { object: mesh, bundle };
   }
-  const mesh = new THREE.Mesh(geometry, bundle.materials);
+  // 单材质且几何无材质组时直接传材质本体：three 对「材质数组」按组逐段绘制，
+  // 无组＝零绘制（Task 4 水面实测定档）；盆体/草皮等自带全区间组不受影响。
+  const surfaceMaterial = bundle.materials.length === 1 && geometry.groups.length === 0
+    ? bundle.materials[0]
+    : bundle.materials;
+  const mesh = new THREE.Mesh(geometry, surfaceMaterial);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
-  if (artifact.role === 'soil' || artifact.role === 'paving') {
+  // 草皮（Task 4）与土壤/铺装同为落面支撑；半透明水面（Task 4）不投阴影
+  // （盆体已投），避免水面以不透明剪影把盆底整片压暗。
+  if (artifact.role === 'soil' || artifact.role === 'paving' || artifact.role === 'grass') {
     mesh.userData.supportSurface = true;
+  }
+  if (artifact.role === 'water') {
+    mesh.castShadow = false;
   }
   return { object: mesh, bundle };
 }

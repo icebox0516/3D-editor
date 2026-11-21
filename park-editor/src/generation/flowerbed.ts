@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import type { GeneratedArtifact } from '../domain/generation';
+import { MATERIAL_ROLES } from '../domain/generation';
 import type { Region, Vec2 } from '../domain/project';
 import { pointInPolygon, polygonArea } from '../domain/polygon';
 import { mulberry32, hashCell } from '../assets/legacy/core/random';
@@ -274,12 +275,12 @@ export function generateFlowerbed(region: Region): GeneratedArtifact[] {
   const borderGeometry = buildBorderGeometry(region.outline, height);
   const soil = {
     id: `flowerbed:${region.id}:soil`,
-    role: 'soil' as const,
+    role: MATERIAL_ROLES.soil,
     geometry: bufferGeometryToData(soilGeometry),
   };
   const border = {
     id: `flowerbed:${region.id}:border`,
-    role: 'border' as const,
+    role: MATERIAL_ROLES.border,
     geometry: bufferGeometryToData(borderGeometry),
   };
   soilGeometry.dispose();

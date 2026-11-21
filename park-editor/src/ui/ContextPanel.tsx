@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { ASSET_CATALOG } from '../assets/catalog';
 import { REFERENCE_IMAGE_NODE_ID } from '../domain/sceneTree';
 import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
+import { generatableRegionCategories } from '../generation/regionCatalog';
+import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
+import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
 import type { RegionCategory, Vec2 } from '../domain/project';
 
 interface NumberFieldProps {
@@ -214,6 +217,12 @@ export function ContextPanel() {
   const categoryOption = selectedRegion?.category
     ? REGION_PRESET_CATALOG.find((entry) => entry.id === selectedRegion.category)
     : undefined;
+  // 可生成类别列表＝已注册 builder 派生（Task 4 渐进点亮：花坛/草地/水面）；
+  // 目录数据保持全量五类，未注册类别（广场/停车场）在下拉中不可见不可触发。
+  const generatableCategories = new Set(generatableRegionCategories());
+  const generatableCategoryOptions = REGION_PRESET_CATALOG.filter(
+    (entry) => generatableCategories.has(entry.id),
+  );
   const generationState = selectedRegion
     ? generation[`region:${selectedRegion.id}`]
     : selectedPath
@@ -273,7 +282,7 @@ export function ContextPanel() {
                       }}
                     >
                       <option value="">未分类</option>
-                      {REGION_PRESET_CATALOG.map((entry) => (
+                      {generatableCategoryOptions.map((entry) => (
                         <option key={entry.id} value={entry.id}>{entry.label}</option>
                       ))}
                     </select>
@@ -305,6 +314,23 @@ export function ContextPanel() {
                         onCommit={(value) => setRegionParam(selectedRegion.id, 'height', value)}
                       />
                     </>
+                  )}
+                  {selectedRegion.category === 'grass' && (
+                    <NumberField
+                      label="起伏（m）" ariaLabel="草地起伏" min={0.01} max={0.05} step={0.005} clamp
+                      value={selectedRegion.params.undulation
+                        ?? GRASS_UNDULATION_DEFAULTS[(selectedRegion.preset === 'natural-meadow'
+                          ? 'natural-meadow'
+                          : 'maintained-lawn')]}
+                      onCommit={(value) => setRegionParam(selectedRegion.id, 'undulation', value)}
+                    />
+                  )}
+                  {selectedRegion.category === 'water' && (
+                    <NumberField
+                      label="下沉深度（m）" ariaLabel="水面下沉深度" min={0.1} max={1} step={0.05} clamp
+                      value={selectedRegion.params.depth ?? WATER_DEPTH_DEFAULT}
+                      onCommit={(value) => setRegionParam(selectedRegion.id, 'depth', value)}
+                    />
                   )}
                 </div>
               )}

@@ -5,12 +5,25 @@ import { materialClock } from '../assets/materialClock';
 import { ArtifactCache } from '../generation/artifactCache';
 import { GenerationController } from '../generation/generationController';
 import { getWorkerClient } from '../generation/workerClient';
+import { isRegionBuildable } from '../generation/regionCatalog';
+import { unionWaterOutlines } from '../generation/waterRegion';
 import { setEditorRuntime } from './editorRuntime';
 import { DrawingController } from './drawingController';
 import { createReferenceImagePlane, type ReferenceImagePlane } from './referenceImagePlane';
 import { SceneReconciler } from './sceneReconciler';
 import { TransformGizmo } from './transformGizmo';
 import { createViewportRuntime, type ViewportRuntime } from './viewportRuntime';
+import type { ParkProject } from '../domain/project';
+
+/**
+ * 地面开洞轮廓（Task 4）：水面盆体下沉地面之下，这些轮廓处地面开洞才可见。
+ * 只取「已具备生成能力」的水面区域（注册表判定＋预设齐全）——未注册/未设
+ * 预设的水面区域不生成盆体，也不能把地面挖穿；重叠轮廓先并集（projectBase
+ * 不携带 Clipper 依赖——查看器 ZIP 闭包纪律）。
+ */
+const waterOutlinesOf = (project: ParkProject) => unionWaterOutlines(project.regions
+  .filter((region) => region.category === 'water' && region.preset !== null && isRegionBuildable('water'))
+  .map((region) => region.outline));
 
 export type DevRuntime = {
   isLayerVisible(id: string): boolean;
@@ -142,7 +155,7 @@ export function Viewport() {
       created.setGridVisible(state.project.grid.visible);
       created.setTool(state.tool);
       controller.syncTool(state.tool);
-      created.updateProjectBase(state.project);
+      created.updateProjectBase({ ...state.project, waterOutlines: waterOutlinesOf(state.project) });
       for (const layer of state.project.layers) created.setLayerVisible(layer.id, layer.visible);
       controller.updateRegions(state.project.regions);
       controller.updatePaths(state.project.paths);
@@ -304,9 +317,10 @@ export function Viewport() {
     if (
       !sameJson(state.project.site, previous.project.site) ||
       !sameJson(state.project.environment, previous.project.environment) ||
-      !sameJson(state.project.ground, previous.project.ground)
+      !sameJson(state.project.ground, previous.project.ground) ||
+      !sameJson(waterOutlinesOf(state.project), waterOutlinesOf(previous.project))
     ) {
-      current.updateProjectBase(state.project);
+      current.updateProjectBase({ ...state.project, waterOutlines: waterOutlinesOf(state.project) });
     }
     for (const [index, layer] of state.project.layers.entries()) {
       if (layer.visible !== previous.project.layers[index]?.visible) current.setLayerVisible(layer.id, layer.visible);

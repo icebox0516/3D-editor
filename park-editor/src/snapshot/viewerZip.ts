@@ -1,6 +1,7 @@
 import { zipSync, type Zippable } from 'fflate';
 import type { OwnerRef } from '../domain/generation';
 import type { ParkProject } from '../domain/project';
+import { isRegionBuildable } from '../generation/regionCatalog';
 import { captureInitialCamera, getEditorRuntime, type SnapshotCacheSource } from '../runtime/editorRuntime';
 import { recoveryService } from '../persistence/recoveryService';
 import { useEditorStore } from '../state/editorStore';
@@ -27,7 +28,10 @@ const templateSources = import.meta.glob('../../viewer-template/**/*', {
 
 // 实际材质与底座 raw source：显式 import 清单，路径与 ZIP 内目录一一对应。
 // 注意：materialRegistry 传递依赖 legacy/core/random（hashString），必须同清单打包。
+// Task 4：materialRegistry 消费材质角色单源 domain/materialRole（零依赖叶子，
+// 不携带设计源 domain/project——ZIP 闭包禁入设计源的边界不变）。
 import materialRegistrySource from '../assets/materialRegistry.ts?raw';
+import domainMaterialRoleSource from '../domain/materialRole.ts?raw';
 import materialClockSource from '../assets/materialClock.ts?raw';
 import assetsTypesSource from '../assets/types.ts?raw';
 import legacyRandomSource from '../assets/legacy/core/random.ts?raw';
@@ -239,6 +243,7 @@ import viewerChunksSource from './viewerChunks.ts?raw';
 
 const RAW_SOURCES: Record<string, string> = {
   'src/assets/materialRegistry.ts': materialRegistrySource,
+  'src/domain/materialRole.ts': domainMaterialRoleSource,
   'src/assets/materialClock.ts': materialClockSource,
   'src/assets/types.ts': assetsTypesSource,
   'src/assets/legacy/core/random.ts': legacyRandomSource,
@@ -475,9 +480,11 @@ export function assertExportReady(project: ParkProject, cache: SnapshotCacheSour
   }
 
   // stale：项目对象当前应有生成结果但缓存缺失（画面对应旧源）。
+  // 区域侧按注册表判定（Task 4 撤花坛专用分支）：已注册类别且预设齐全才
+  // 期待生成结果，未注册类别本就无生成、不构成导出阻塞。
   const expectedOwners: OwnerRef[] = [
     ...project.regions
-      .filter((region) => region.category === 'flowerbed' && region.preset !== null)
+      .filter((region) => isRegionBuildable(region.category) && region.preset !== null)
       .map((region) => ({ kind: 'region' as const, id: region.id })),
     ...(project.paths.some((path) => path.category === 'road' && path.points.length >= 2)
       ? [{ kind: 'path-network' as const, id: 'main' }]
