@@ -35,7 +35,7 @@ export function useKeyboardShortcuts() {
       const state = useEditorStore.getState();
       // 输入控件与绘制草稿优先消费自己的键盘事件。
       if (!isEditingTarget(event.target) && !state.draft) {
-        // Q 回到选择工具。
+        // Q 回到选择工具（gizmo 卸下）。
         if (key === 'q') {
           event.preventDefault();
           state.setTool('select');
@@ -48,9 +48,13 @@ export function useKeyboardShortcuts() {
           state.deleteSelection();
           return;
         }
-        // W/E/R 仅在有选中资产时切换 move/rotate/scale；放置预览中的 R 只旋转预览
+        // W/E/R 切换 gizmo 模式（计划 Task 2 Step 4）：对区域/路径/资产/底图选择生效；
+        // 底图锁定时不进入变换（底图手势全禁）；放置预览中的 R 只旋转预览
         // （由 DrawingController 消费），此处跳过。
-        if (state.tool !== 'place-asset' && state.selection?.kind === 'asset') {
+        const referenceLocked = state.selection?.kind === 'reference-image'
+          && state.project.referenceImage?.locked === true;
+        const transformable = state.tool !== 'place-asset' && state.selection && !referenceLocked;
+        if (transformable) {
           if (key === 'w') {
             event.preventDefault();
             state.setTool('move');
@@ -69,13 +73,17 @@ export function useKeyboardShortcuts() {
         }
       }
 
-      if (event.key !== 'Escape') return;
-      if (state.draft) {
+      // Esc：工具/绘制激活时取消回选择工具（计划 Task 2 Step 3）；
+      // 无活动工具时维持既有行为（pure3d 退出）。
+      if (event.key !== 'Escape' || isEditingTarget(event.target)) return;
+      const live = useEditorStore.getState();
+      if (live.draft || live.tool !== 'select') {
         event.preventDefault();
-        state.setDraft(null);
-      } else if (state.ui.pure3d) {
+        if (live.draft) live.setDraft(null);
+        if (live.tool !== 'select') live.setTool('select');
+      } else if (live.ui.pure3d) {
         event.preventDefault();
-        state.togglePanel('pure3d');
+        live.togglePanel('pure3d');
       }
     };
 

@@ -21,6 +21,11 @@ export interface ViewportRuntime {
   updateProjectBase(settings: ProjectBaseSettings): void;
   getCamera(): THREE.PerspectiveCamera;
   getCanvas(): HTMLCanvasElement;
+  getScene(): THREE.Scene;
+  /** gizmo 拖拽期间禁用相机导航（中键/滚轮），松手恢复（计划 Task 2 Step 4）。 */
+  setNavigationEnabled(enabled: boolean): void;
+  /** 诊断：当前生效的鼠标手势映射（e2e 断言导航手势用）。 */
+  getMouseMapping(): { left: string | null; middle: string | null; right: string | null };
   /** renderer.info.memory 快照（Task 13 资源释放诊断，经 DEV 桥暴露）。 */
   getRendererInfo(): { geometries: number; textures: number };
   getRegionLayer(): THREE.Group;
@@ -52,6 +57,45 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0, 0, 0);
   controls.update();
+
+  // 导航手势（计划 Task 2 Step 3）：左键只留给选择与工具/gizmo 交互；
+  // 中键拖拽环绕、Shift＋中键平移、滚轮缩放；无中键以 Ctrl＋左键平移兜底。
+  // OrbitControls 在 pointerdown 时内建修饰键反转（ROTATE＋Shift/Ctrl/Meta→PAN），
+  // 因此 MIDDLE 恒 ROTATE（Shift 按下即平移）；Ctrl 按下时把 LEFT 短暂设为
+  // ROTATE，让同一路径内建反转成平移（选择工具下兜底）。
+  let currentTool: ToolId = 'select';
+  let ctrlHeld = false;
+  let navigationEnabled = true;
+  const buttonName = (value: THREE.MOUSE | null): string | null =>
+    value === THREE.MOUSE.ROTATE ? 'rotate'
+      : value === THREE.MOUSE.PAN ? 'pan'
+        : value === THREE.MOUSE.DOLLY ? 'dolly' : null;
+  const applyMouseButtons = () => {
+    controls.mouseButtons.LEFT = ctrlHeld && currentTool === 'select' && navigationEnabled
+      ? THREE.MOUSE.ROTATE : null;
+    controls.mouseButtons.MIDDLE = THREE.MOUSE.ROTATE;
+    controls.mouseButtons.RIGHT = null;
+  };
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Control' && !ctrlHeld) {
+      ctrlHeld = true;
+      applyMouseButtons();
+    }
+  };
+  const onKeyUp = (event: KeyboardEvent) => {
+    if (event.key === 'Control') {
+      ctrlHeld = false;
+      applyMouseButtons();
+    }
+  };
+  const onWindowBlur = () => {
+    ctrlHeld = false;
+    applyMouseButtons();
+  };
+  window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onWindowBlur);
+  applyMouseButtons();
 
   const projectBase: ProjectBase = createProjectBase(defaultBaseSettings);
   scene.add(projectBase.group);
@@ -145,12 +189,8 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
       rebuildGrid();
     },
     setTool: (tool) => {
-      // 放置/变换手势期间左键归手势专用，不旋转相机（与绘制工具同款约束）。
-      const gestureTools = tool === 'draw-region' || tool === 'draw-path'
-        || tool === 'place-asset' || tool === 'move' || tool === 'rotate' || tool === 'scale';
-      controls.mouseButtons.LEFT = tool === 'pan' ? THREE.MOUSE.PAN
-        : gestureTools ? null as unknown as THREE.MOUSE
-          : THREE.MOUSE.ROTATE;
+      currentTool = tool;
+      applyMouseButtons();
     },
     getCameraPose,
     setCameraPose: (pose) => {
@@ -184,6 +224,17 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
     },
     getCamera: () => camera,
     getCanvas: () => renderer.domElement,
+    getScene: () => scene,
+    setNavigationEnabled: (enabled) => {
+      navigationEnabled = enabled;
+      controls.enabled = enabled;
+      applyMouseButtons();
+    },
+    getMouseMapping: () => ({
+      left: buttonName(controls.mouseButtons.LEFT ?? null),
+      middle: buttonName(controls.mouseButtons.MIDDLE ?? null),
+      right: buttonName(controls.mouseButtons.RIGHT ?? null),
+    }),
     getRendererInfo: () => ({ geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
     getRegionLayer: () => regionLayer,
     getLayerGroup: (id) => {
@@ -195,6 +246,10 @@ export function createViewportRuntime(container: HTMLElement): ViewportRuntime {
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
+      // 导航手势监听器随视口销毁移除（重门评审条1：StrictMode/重挂载下不泄漏）。
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onWindowBlur);
       controls.dispose();
       projectBase.dispose();
       disposeObject3D(scene);

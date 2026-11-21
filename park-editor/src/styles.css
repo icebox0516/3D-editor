@@ -308,20 +308,54 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   font-weight: 600;
   letter-spacing: 0.08em;
 }
-.asset-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.asset-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 0; padding: 0; list-style: none; }
+/* 资产卡（计划 Task 2 Step 5）：缩略图预览＋卡上预设选择。 */
+.asset-card { display: flex; flex-direction: column; gap: 4px; width: 128px; }
 .asset-entry {
-  padding: 7px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
   color: #dce3d8;
   background: #20261f;
   border: 1px solid var(--line);
   border-radius: 3px;
-  font-size: 13px;
-  text-align: left;
+  font-size: 12px;
+  text-align: center;
 }
 .asset-entry[aria-pressed='true'] {
   color: #0f130f;
   background: var(--active);
   border-color: var(--active);
+}
+.asset-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #141a15;
+  border-radius: 3px;
+}
+.asset-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.asset-thumb-placeholder {
+  width: 34px;
+  height: 26px;
+  background: #2a3529;
+  border: 1px dashed #46543f;
+  border-radius: 3px;
+}
+.asset-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-preset {
+  width: 100%;
+  min-width: 0;
+  padding: 3px 4px;
+  color: #edf1ea;
+  background: #171d19;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 11px;
 }
 .asset-hint { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .property-asset-name { margin: 2px 0 8px; color: #eef3ec; font-size: 14px; }

@@ -287,7 +287,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   await captureEvidenceShot(page, 'flowerbed-detail.png', [[-7, 0, -5], [10, 4, 7]]);
   // 香樟在设计 (-14,-8)（three z = +8）；树高 12m 级取景框。
   await captureEvidenceShot(page, 'tree-detail.png', [[-18, 0, 5], [-10, 12, 11]]);
-  // 视图复位检查：拖动相机改变机位后，F 聚焦把相机带回选中对象。
+  // 视图复位检查：中键环绕改变机位后（Task 2 后左键只留选择），F 聚焦把相机带回选中对象。
   state = await readProjectState(page);
   expect(state.selection).toEqual({ kind: 'asset', id: state.project.assets[0]!.id });
   const poseBefore = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
@@ -295,9 +295,9 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
   const box = await canvas.boundingBox();
   expect(box).not.toBeNull();
   await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
-  await page.mouse.down();
+  await page.mouse.down({ button: 'middle' });
   await page.mouse.move(box!.x + box!.width / 2 + 200, box!.y + box!.height / 2 - 100, { steps: 12 });
-  await page.mouse.up();
+  await page.mouse.up({ button: 'middle' });
   await page.waitForTimeout(200);
   const poseDragged = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
   expect(JSON.stringify(poseDragged)).not.toBe(JSON.stringify(poseBefore));

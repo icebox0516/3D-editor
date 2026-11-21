@@ -32,9 +32,17 @@ type ParkDev = {
 
 type DevBridge = {
   groundToScreen(x: number, y: number): { clientX: number; clientY: number } | null;
+  worldToScreen(x: number, y: number, z: number): { clientX: number; clientY: number } | null;
   focusBounds(min: [number, number, number], max: [number, number, number]): void;
   getCameraPose(): { position: number[]; target: number[] };
   setMaterialTime(seconds: number | null): void;
+  getGizmoState(): {
+    active: boolean;
+    mode: string | null;
+    target: { kind: string; id?: string } | null;
+    unit: number;
+    handles: Array<{ name: string; clientX: number; clientY: number }>;
+  };
 };
 
 type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge; __parkDev?: ParkDev };
@@ -103,6 +111,35 @@ async function groundToScreen(page: Page, x: number, y: number) {
   }, { x, y });
   expect(screen, `design point (${x}, ${y}) must project into the viewport`).not.toBeNull();
   return screen!;
+}
+
+async function worldToScreen(page: Page, x: number, y: number, z: number) {
+  const screen = await page.evaluate(({ x: wx, y: wy, z: wz }) => {
+    return (window as TestWindow).__PARK_EDITOR_DEV__?.worldToScreen(wx, wy, wz) ?? null;
+  }, { x, y, z });
+  expect(screen, `world point (${x}, ${y}, ${z}) must project into the viewport`).not.toBeNull();
+  return screen!;
+}
+
+/** gizmo 挂接态（Task 2）：active/mode/target/handles（手柄屏幕取点）。 */
+async function gizmoState(page: Page) {
+  const state = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getGizmoState());
+  expect(state.active, 'gizmo must be attached').toBe(true);
+  return state;
+}
+
+/** 从指定手柄屏幕点拖到目标屏幕点（gizmo 手势驱动）。 */
+async function dragGizmoHandle(
+  page: Page,
+  handle: { clientX: number; clientY: number },
+  target: { clientX: number; clientY: number },
+  steps = 8,
+) {
+  await page.mouse.move(handle.clientX, handle.clientY);
+  await page.mouse.down();
+  await page.mouse.move(target.clientX, target.clientY, { steps });
+  await page.mouse.up();
+  await page.waitForTimeout(120);
 }
 
 async function generationLog(page: Page): Promise<GenerationLogEntry[]> {
@@ -257,50 +294,91 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
   expect(onGround!.position[1]).toBeCloseTo(0, 6);
   expect(onGround!.seed).toBe(morphSeedOf('asset_tree_camphor', 2));
 
-  // W 移动：拖动到道路上方，锚点 Y 随支撑面同步为 0.06。
+  // W 移动（gizmo X 轴手柄，Task 2）：拖到道路上方，落点 Y 随支撑面吸附为 0.06，
+  // X 轴约束下 z 保持不变（一次拖拽一条撤销）。
+  const historyBeforeTransform = store.undoCount;
   await page.keyboard.press('q');
-  const tree1Screen = await groundToScreen(page, tree1.position[0], -tree1.position[2]);
-  await page.mouse.click(tree1Screen.clientX, tree1Screen.clientY);
+  // 场景树节点选择（确定性）：视口点击可能穿过细树干落到花坛面。
+  await page.getByTestId(`tree-node-${tree1.id}`).click();
   store = await readStore(page);
   expect(store.selection).toEqual({ kind: 'asset', id: tree1.id });
   await page.keyboard.press('w');
   expect((await readStore(page)).tool).toBe('move');
-  const roadTarget = await groundToScreen(page, 2, 1);
-  await page.mouse.move(tree1Screen.clientX, tree1Screen.clientY);
-  await page.mouse.down();
-  await page.mouse.move(roadTarget.clientX, roadTarget.clientY, { steps: 8 });
-  await page.mouse.up();
+  const moveGizmo = await gizmoState(page);
+  expect(moveGizmo.mode).toBe('translate');
+  expect(moveGizmo.target).toEqual({ kind: 'asset', id: tree1.id });
+  const xAxisHandle = moveGizmo.handles.find((handle) => handle.name === 'X')!;
+  // 轴拖拽位移＝鼠标平面点−手柄起点：目标落点加回 0.25u 手柄偏移。
+  const moveTarget = await worldToScreen(
+    page, 2 + moveGizmo.unit * 0.25, tree1.position[1], tree1.position[2],
+  );
+  await dragGizmoHandle(page, xAxisHandle, moveTarget, 12);
   store = await readStore(page);
+  expect(store.undoCount).toBe(historyBeforeTransform + 1);
   const moved = store.assets[0]!;
   expect(moved.position[0]).toBeCloseTo(2, 0);
   expect(moved.position[1]).toBeCloseTo(0.06, 3);
-  expect(moved.position[2]).toBeCloseTo(-1, 0);
+  expect(moved.position[2]).toBeCloseTo(6, 0);
   expect(moved.rotationY).toBeCloseTo(Math.PI / 6, 3);
 
-  // E 旋转：绕锚点的角度手势，从锚点手柄内（正东 1.5m）拖到正北 1.5m = +90°。
-  // 拖拽点相对「实际锚点」取位（角度基准 = y=0 地面平面，与投影平面一致）。
+  // E 旋转（gizmo Y 旋转环）：按 TransformControls 旋转公式（angle＝弦·切向×20/d）
+  // 从环上东点沿世界切向拖出确定性 90°。
   await page.keyboard.press('e');
   expect((await readStore(page)).tool).toBe('rotate');
-  const anchorWorld = moved.position;
-  const anchor = { x: anchorWorld[0], y: -anchorWorld[2] };
-  const east = await groundToScreen(page, anchor.x + 1.5, anchor.y);
-  const north = await groundToScreen(page, anchor.x, anchor.y - 1.5);
-  await page.mouse.move(east.clientX, east.clientY);
-  await page.mouse.down();
-  await page.mouse.move(north.clientX, north.clientY, { steps: 8 });
-  await page.mouse.up();
+  const rotateGizmo = await gizmoState(page);
+  expect(rotateGizmo.mode).toBe('rotate');
+  const ringHandle = rotateGizmo.handles.find((handle) => handle.name === 'Y')!;
+  const anchorWorld: [number, number, number] = [moved.position[0], moved.position[1], moved.position[2]];
+  const pose = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
+  const cam = [pose.position[0], pose.position[1], pose.position[2]];
+  const eyeV = [cam[0] - anchorWorld[0], cam[1] - anchorWorld[1], cam[2] - anchorWorld[2]];
+  const d = Math.hypot(eyeV[0], eyeV[1], eyeV[2]);
+  // 旋转平面是相机朝向平面（法向＝视线方向 cam−target），不是朝向锚点的 eye。
+  const n = [cam[0] - pose.target[0], cam[1] - pose.target[1], cam[2] - pose.target[2]];
+  const nLen = Math.hypot(n[0], n[1], n[2]);
+  n[0] /= nLen; n[1] /= nLen; n[2] /= nLen;
+  // 环上东点 E（世界）→ 抓取射线 C→E 与旋转平面（过锚点、法向 n）的交点 E'。
+  const ringEast = [anchorWorld[0] + rotateGizmo.unit * 0.5, anchorWorld[1], anchorWorld[2]];
+  const ray = [ringEast[0] - cam[0], ringEast[1] - cam[1], ringEast[2] - cam[2]];
+  const denom = ray[0] * n[0] + ray[1] * n[1] + ray[2] * n[2];
+  const mu = -((cam[0] - anchorWorld[0]) * n[0] + (cam[1] - anchorWorld[1]) * n[1]
+    + (cam[2] - anchorWorld[2]) * n[2]) / denom;
+  const grabPoint = [cam[0] + ray[0] * mu, cam[1] + ray[1] * mu, cam[2] + ray[2] * mu];
+  // 角公式切向 t = normalize(unitY × eye)（eye 朝锚点）；angle = 弦·t × 20/d。
+  const tangentLen = Math.hypot(eyeV[2], eyeV[0]);
+  const tangent = [eyeV[2] / tangentLen, 0, -eyeV[0] / tangentLen];
+  const sweep = (Math.PI / 2) * d / 20;
+  // 目标点须在旋转平面内：t 投影回平面后取 k＝sweep/sin²φ，保证 (P−E')·t＝sweep。
+  const cosPhi = tangent[0] * n[0] + tangent[1] * n[1] + tangent[2] * n[2];
+  const sinSq = 1 - cosPhi * cosPhi;
+  const inPlane = [
+    tangent[0] - cosPhi * n[0], tangent[1] - cosPhi * n[1], tangent[2] - cosPhi * n[2],
+  ];
+  const k = sweep / sinSq;
+  const ringTarget = await worldToScreen(
+    page,
+    grabPoint[0] + inPlane[0] * k,
+    grabPoint[1] + inPlane[1] * k,
+    grabPoint[2] + inPlane[2] * k,
+  );
+  await dragGizmoHandle(page, ringHandle, ringTarget, 12);
   store = await readStore(page);
+  // 精确平面交点解算 90°，残差为浮点级；容 0.5°。
   expect(store.assets[0]!.rotationY).toBeCloseTo(Math.PI / 6 + Math.PI / 2, 2);
 
-  // R 切换等比缩放：距离手势 1m → 2m = ×2。
+  // R 等比缩放（gizmo 统一模式）：抓 X 轴手柄沿轴 0.25u → 0.5u = ×2。
   await page.keyboard.press('r');
   expect((await readStore(page)).tool).toBe('scale');
-  const near = await groundToScreen(page, anchor.x + 1, anchor.y);
-  const far = await groundToScreen(page, anchor.x + 2, anchor.y);
-  await page.mouse.move(near.clientX, near.clientY);
-  await page.mouse.down();
-  await page.mouse.move(far.clientX, far.clientY, { steps: 8 });
-  await page.mouse.up();
+  const scaleGizmo = await gizmoState(page);
+  expect(scaleGizmo.mode).toBe('scale');
+  const scaleHandle = scaleGizmo.handles.find((handle) => handle.name === 'X')!;
+  const scaleTarget = await worldToScreen(
+    page,
+    moved.position[0] + scaleGizmo.unit * 0.5,
+    moved.position[1],
+    moved.position[2],
+  );
+  await dragGizmoHandle(page, scaleHandle, scaleTarget, 12);
   store = await readStore(page);
   const gestured = store.assets[0]!;
   expect(gestured.scale).toBeCloseTo(2, 1);

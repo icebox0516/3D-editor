@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Viewport } from './runtime/Viewport';
 import { useEditorStore } from './state/editorStore';
-import { AssetDrawer } from './ui/AssetDrawer';
+import { AssetLibrary } from './ui/AssetLibrary';
 import { ContextPanel } from './ui/ContextPanel';
 import { HelpDialog } from './ui/HelpDialog';
 import { LeftToolbar } from './ui/LeftToolbar';
@@ -56,7 +56,7 @@ export default function App() {
             {layout.assetLibraryCollapsed ? '展开' : '收起'}
           </button>
         </header>
-        {!layout.assetLibraryCollapsed && <AssetDrawer />}
+        {!layout.assetLibraryCollapsed && <AssetLibrary />}
       </section>
       <StatusBar />
       {helpOpen && <HelpDialog onClose={() => setHelpOpen(false)} />}

@@ -116,10 +116,11 @@ test('one orbit gesture commits one reversible camera command and focusBounds fr
   expectPoseClose(initial.camera, before);
 
   const poseBefore = await page.getByTestId('camera-pose').textContent();
+  // 中键拖拽＝环绕（计划 Task 2 Step 3：左键只留选择与工具交互）。
   await page.mouse.move(760, 420);
-  await page.mouse.down();
+  await page.mouse.down({ button: 'middle' });
   await page.mouse.move(890, 455, { steps: 12 });
-  await page.mouse.up();
+  await page.mouse.up({ button: 'middle' });
   await expect.poll(() => page.getByTestId('camera-pose').textContent()).not.toBe(poseBefore);
 
   const afterGesture = await readProject(page);

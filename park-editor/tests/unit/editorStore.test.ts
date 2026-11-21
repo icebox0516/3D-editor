@@ -48,7 +48,7 @@ it('resets project history and transient state while preserving manual view pref
   const store = useEditorStore.getState();
   store.renameProject('A');
   store.undo();
-  store.setTool('pan');
+  store.setTool('draw-region');
   store.toggleLayoutPanel('contextCollapsed');
   store.toggleLayoutPanel('sceneTreeCollapsed');
   store.toggleLayoutPanel('assetLibraryCollapsed');
@@ -89,9 +89,9 @@ it('executes grid toggles as undoable commands', () => {
 
 it('changes tools without touching project data, revision, or history', () => {
   const before = useEditorStore.getState();
-  before.setTool('pan');
+  before.setTool('draw-path');
   const after = useEditorStore.getState();
-  expect(after.tool).toBe('pan');
+  expect(after.tool).toBe('draw-path');
   expect(after.project).toBe(before.project);
   expect(after.revision).toBe(before.revision);
   expect(after.undoStack).toBe(before.undoStack);

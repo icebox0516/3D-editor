@@ -8,9 +8,16 @@ import {
 import { ASSET_CATALOG, morphSeedOf } from '../assets/catalog';
 import type { ProceduralAssetId } from '../assets/types';
 import type { RecoveryRecord } from '../persistence/recoveryDb';
+import {
+  buildTransformCommand, type TransformDelta, type TransformTarget,
+} from '../runtime/transformGizmo';
 
+/**
+ * 工具集（计划 Task 2 Step 3）：删除「平移」工具——导航改由中键/滚轮手势承担；
+ * move/rotate/scale 由 TransformControls gizmo 承担（W/E/R 进入，Q 回选择）。
+ */
 export type ToolId =
-  | 'select' | 'pan' | 'draw-region' | 'draw-path'
+  | 'select' | 'draw-region' | 'draw-path'
   | 'place-asset' | 'move' | 'rotate' | 'scale';
 
 /** 资产变换补丁：只提交变化字段，before 由当前设计源捕获（Task 7）。 */
@@ -66,6 +73,8 @@ export type RecoveryPrompt = RecoveryRecord;
 interface EditorState {
   project: ParkProject; revision: number; selection: Selection | null; tool: ToolId;
   placingAssetId: ProceduralAssetId | null;
+  /** 放置携带的预设（计划 Task 2 Step 5）：来自资产卡所选预设，落点写入实例。 */
+  placingAssetPreset: string | null;
   cursor: Vec2 | null; draft: DraftOutline | null;
   generation: Record<string, GenerationState>;
   fileStatus: FileStatus | null; saveBusy: boolean;
@@ -79,11 +88,13 @@ interface EditorState {
   toggleLayer(layerId: string): void;
   recordCameraGesture(before: CameraPose, after: CameraPose): void;
   setTool(tool: ToolId): void; togglePanel(key: 'pure3d'): void; toggleLayoutPanel(id: LayoutPanelId): void;
-  beginPlaceAsset(assetId: ProceduralAssetId): void;
+  beginPlaceAsset(assetId: ProceduralAssetId, preset?: string): void;
   placeAsset(assetId: ProceduralAssetId, position: Vec3Tuple, rotationY?: number): void;
   updateAssetTransform(assetId: string, transform: AssetTransformPatch, options?: {
     label?: string; coalesceKey?: string;
   }): void;
+  /** gizmo 变换提交（计划 Task 2）：一次拖拽一条命令，gestureId 即手势合并键。 */
+  commitTransform(target: TransformTarget, delta: TransformDelta, gestureId: string): void;
   deleteSelection(): void;
   setSelection(selection: Selection | null): void;
   setCursor(position: Vec2 | null): void;
@@ -159,12 +170,13 @@ function findAsset(project: ParkProject, assetId: string): { index: number; asse
 
 export const useEditorStore = create<EditorState>()((set) => ({
   project: createDefaultProject(), revision: 0, selection: null, tool: 'select',
-  placingAssetId: null,
+  placingAssetId: null, placingAssetPreset: null,
   cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
   ui: { layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false }, pure3d: false },
   undoStack: [], redoStack: [],
   reset: (project) => set((state) => ({
     project, revision: 0, selection: null, tool: 'select', placingAssetId: null,
+    placingAssetPreset: null,
     cursor: null, draft: null,
     generation: {},
     undoStack: [], redoStack: [],
@@ -230,22 +242,30 @@ export const useEditorStore = create<EditorState>()((set) => ({
     tool,
     // 离开放置工具即清空放置目标（重新选择资产时再进入）。
     placingAssetId: tool === 'place-asset' ? state.placingAssetId : null,
+    placingAssetPreset: tool === 'place-asset' ? state.placingAssetPreset : null,
   })),
   togglePanel: (key) => set((state) => ({ ui: { ...state.ui, [key]: !state.ui[key] } })),
   toggleLayoutPanel: (id) => set((state) => ({
     ui: { ...state.ui, layout: { ...state.ui.layout, [id]: !state.ui.layout[id] } },
   })),
-  /** 从资产抽屉选择资产进入放置模式（抽屉保持展开）。 */
-  beginPlaceAsset: (assetId) => set({ placingAssetId: assetId, tool: 'place-asset' }),
-  /** 单击放置：seed 取同种既有资产数量 % 8（删除后允许复用形态槽）。 */
+  /** 从资产卡选择资产进入放置模式（携带卡上所选预设；库保持展开）。 */
+  beginPlaceAsset: (assetId, preset) => {
+    const entry = ASSET_CATALOG.find((candidate) => candidate.id === assetId);
+    set({
+      placingAssetId: assetId,
+      placingAssetPreset: preset ?? entry?.presets[0] ?? 'default',
+      tool: 'place-asset',
+    });
+  },
+  /** 单击放置：seed 取同种既有资产数量 % 8（删除后允许复用形态槽）；preset 取放置携带预设。 */
   placeAsset: (assetId, position, rotationY = 0) => {
-    const { project, execute } = useEditorStore.getState();
+    const { project, execute, placingAssetPreset } = useEditorStore.getState();
     const entry = ASSET_CATALOG.find((candidate) => candidate.id === assetId);
     if (!entry) return;
     const slot = project.assets.filter((asset) => asset.assetId === assetId).length % 8;
     const asset: AssetInstance = {
       id: crypto.randomUUID(), kind: 'asset', assetId,
-      name: entry.label, layerId: 'layer-assets', preset: entry.presets[0] ?? 'default',
+      name: entry.label, layerId: 'layer-assets', preset: placingAssetPreset ?? entry.presets[0] ?? 'default',
       seed: morphSeedOf(assetId, slot),
       position: [position[0], position[1], position[2]], rotationY, scale: 1,
     };
@@ -294,6 +314,12 @@ export const useEditorStore = create<EditorState>()((set) => ({
       coalesceKey: options?.coalesceKey,
       patches,
     });
+  },
+  /** gizmo 变换提交：命令构建在纯函数 buildTransformCommand，非法/零位移不进撤销栈。 */
+  commitTransform: (target, delta, gestureId) => {
+    const { project, execute } = useEditorStore.getState();
+    const command = buildTransformCommand(project, target, delta, gestureId);
+    if (command) execute(command);
   },
   /** 删除当前选中对象：before 对象、after undefined 的单补丁命令并清空选择。
    * 参考底图不提供删除出口（2026-11-20 用户裁定延后记档），Delete 对其无操作。 */

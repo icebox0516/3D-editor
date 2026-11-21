@@ -197,13 +197,15 @@ test('project name is editable and idle context has no object tabs', async ({ pa
   await expect(page.getByRole('tab')).toHaveCount(0);
 });
 
-test('tool selection updates the pressed state', async ({ page }) => {
+test('tool selection updates the pressed state and the pan tool is gone', async ({ page }) => {
   await page.goto('/');
   const select = page.getByRole('button', { name: '选择', exact: true });
-  const pan = page.getByRole('button', { name: '平移', exact: true });
+  const drawRegion = page.getByRole('button', { name: '绘制区域', exact: true });
+  // 「平移」工具已删（计划 Task 2 Step 3）：导航改由中键/滚轮手势承担。
+  await expect(page.getByRole('button', { name: '平移', exact: true })).toHaveCount(0);
   await expect(select).toHaveAttribute('aria-pressed', 'true');
-  await pan.click();
-  await expect(pan).toHaveAttribute('aria-pressed', 'true');
+  await drawRegion.click();
+  await expect(drawRegion).toHaveAttribute('aria-pressed', 'true');
   await expect(select).toHaveAttribute('aria-pressed', 'false');
   await select.click();
   await expect(select).toHaveAttribute('aria-pressed', 'true');

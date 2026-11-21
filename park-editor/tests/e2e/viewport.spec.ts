@@ -35,7 +35,7 @@ function expectCameraPose(actual: CameraPose, expected: CameraPose) {
   }
 }
 
-async function setViewportState(page: Page, tool: 'select' | 'pan', gridVisible: boolean) {
+async function setViewportState(page: Page, gridVisible: boolean, tool: 'select' | 'draw-region' = 'select') {
   const storeModulePath = '/src/state/editorStore.ts';
   await page.evaluate(async ({ path, nextTool, nextGridVisible }) => {
     const { useEditorStore } = await import(/* @vite-ignore */ path) as typeof import('../../src/state/editorStore');
@@ -57,15 +57,23 @@ async function dismissRecoveryDialogIfPresent(page: Page): Promise<void> {
   await dialog.waitFor({ state: 'hidden', timeout: 5_000 });
 }
 
-async function dragCanvas(page: Page, selector = '#viewport canvas') {
+async function dragCanvas(
+  page: Page,
+  options: { button?: 'left' | 'middle'; modifiers?: string[]; selector?: string } = {},
+) {
+  const { button = 'middle', modifiers = [], selector = '#viewport canvas' } = options;
   const bounds = await page.locator(selector).boundingBox();
   if (!bounds) throw new Error(`No bounds for ${selector}`);
   const startX = bounds.x + bounds.width * 0.55;
   const startY = bounds.y + bounds.height * 0.45;
+  // mouse.down() 不接收 modifiers：修饰键经 keyboard 按下/抬起（与窗口级
+  // Shift/Ctrl 监听同一路径切换按钮映射）。
+  for (const modifier of modifiers) await page.keyboard.down(modifier);
   await page.mouse.move(startX, startY);
-  await page.mouse.down();
+  await page.mouse.down({ button });
   await page.mouse.move(startX + 72, startY + 28, { steps: 8 });
-  await page.mouse.up();
+  await page.mouse.up({ button });
+  for (const modifier of modifiers) await page.keyboard.up(modifier);
   await page.evaluate(() => new Promise<void>((resolve) => {
     requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   }));
@@ -115,7 +123,7 @@ test('mounts a WebGL2 canvas, follows container size and supports grid toggle', 
   expect(errors).toEqual([]);
 });
 
-test('standalone runtime gets and sets camera poses and applies select/pan tools', async ({ page }) => {
+test('standalone runtime gets and sets camera poses and applies navigation gestures', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
   const runtimeModulePath = '/src/runtime/viewportRuntime.ts';
@@ -146,16 +154,17 @@ test('standalone runtime gets and sets camera poses and applies select/pan tools
     }, requestedPose);
     expectCameraPose(updated, requestedPose);
 
-    await page.evaluate(() => (window as ViewportTestWindow).__viewportRuntimeTest!.runtime.setTool('pan'));
-    await dragCanvas(page, '#runtime-api-test canvas');
-    const panned = await page.evaluate(() => (window as ViewportTestWindow).__viewportRuntimeTest!.runtime.getCameraPose());
-    expect(panned.target).not.toEqual(updated.target);
-
-    await page.evaluate(() => (window as ViewportTestWindow).__viewportRuntimeTest!.runtime.setTool('select'));
-    await dragCanvas(page, '#runtime-api-test canvas');
+    // 中键拖拽＝环绕（Task 2 Step 3）：机位变化、注视点不变。
+    await dragCanvas(page, { selector: '#runtime-api-test canvas' });
     const rotated = await page.evaluate(() => (window as ViewportTestWindow).__viewportRuntimeTest!.runtime.getCameraPose());
-    expect(rotated.target).toEqual(panned.target);
-    expect(rotated.position).not.toEqual(panned.position);
+    expect(rotated.target).toEqual(updated.target);
+    expect(rotated.position).not.toEqual(updated.position);
+
+    // Shift＋中键＝平移：机位与注视点同向平移。
+    await dragCanvas(page, { selector: '#runtime-api-test canvas', modifiers: ['Shift'] });
+    const panned = await page.evaluate(() => (window as ViewportTestWindow).__viewportRuntimeTest!.runtime.getCameraPose());
+    expect(panned.target).not.toEqual(rotated.target);
+    expect(panned.position).not.toEqual(rotated.position);
   } finally {
     await page.evaluate(() => {
       const browserWindow = window as ViewportTestWindow;
@@ -168,7 +177,7 @@ test('standalone runtime gets and sets camera poses and applies select/pan tools
   expectNoBrowserErrors(browser);
 });
 
-test('store updates change rendered grid pixels and the active OrbitControls tool', async ({ page }) => {
+test('store updates change rendered grid pixels and navigation gestures move the camera', async ({ page }) => {
   test.setTimeout(90_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
@@ -181,29 +190,27 @@ test('store updates change rendered grid pixels and the active OrbitControls too
   const gridVisible = await canvas.screenshot();
   await page.screenshot({ path: 'docs/acceptance/stage0/viewport-webgl2.png' });
 
-  await setViewportState(page, 'pan', false);
-  await expect(page.getByRole('button', { name: '平移', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await setViewportState(page, false);
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await expect(page.getByRole('button', { name: '网格', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await expect.poll(async () => (await canvas.screenshot()).equals(gridVisible)).toBe(false);
 
-  await setViewportState(page, 'pan', true);
+  await setViewportState(page, true);
   await expect.poll(async () => (await canvas.screenshot()).equals(gridVisible)).toBe(true);
 
   await page.reload();
   await expect(canvas).toBeVisible();
   await dismissRecoveryDialogIfPresent(page);
   await dragCanvas(page);
-  const selectFrame = await canvas.screenshot();
+  const orbitFrame = await canvas.screenshot();
 
   await page.reload();
   await expect(canvas).toBeVisible();
   await dismissRecoveryDialogIfPresent(page);
-  await setViewportState(page, 'pan', true);
-  await dragCanvas(page);
+  await dragCanvas(page, { modifiers: ['Shift'] });
   const panFrame = await canvas.screenshot();
-  expect(panFrame.equals(selectFrame), 'pan and rotate must produce different rendered frames').toBe(false);
+  expect(panFrame.equals(orbitFrame), 'pan and orbit gestures must produce different rendered frames').toBe(false);
   expectNoBrowserErrors(browser);
 });
 
@@ -286,33 +293,32 @@ test('two React root remount cycles preserve state and clean canvas, RAF and obs
   })).toEqual({ observers: 1, rafs: 1 });
 
   await dragCanvas(page);
-  const selectFrame = await canvas.screenshot();
-  await setViewportState(page, 'pan', false);
-  await expect.poll(async () => (await canvas.screenshot()).equals(selectFrame)).toBe(false);
+  const orbitFrame = await canvas.screenshot();
+  await setViewportState(page, false, 'draw-region');
+  await expect.poll(async () => (await canvas.screenshot()).equals(orbitFrame)).toBe(false);
   const hiddenGridFrame = await canvas.screenshot();
 
   await unmountApp(page);
   await remountApp(page);
   await dismissRecoveryDialogIfPresent(page);
-  await expect(page.getByRole('button', { name: '平移', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: '绘制区域', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await expect(page.getByRole('button', { name: '网格', exact: true })).toHaveAttribute('aria-pressed', 'false');
   await page.getByRole('button', { name: '视图', exact: true }).click();
   expect((await canvas.screenshot()).equals(hiddenGridFrame), 'remount must preserve the hidden grid').toBe(true);
 
-  await setViewportState(page, 'pan', true);
+  await setViewportState(page, true);
   await expect.poll(async () => (await canvas.screenshot()).equals(hiddenGridFrame)).toBe(false);
-  await dragCanvas(page);
+  await dragCanvas(page, { modifiers: ['Shift'] });
   const panFrame = await canvas.screenshot();
-  expect(panFrame.equals(selectFrame), 'remount must initialize OrbitControls with the preserved pan tool').toBe(false);
+  expect(panFrame.equals(orbitFrame), 'remount must keep navigation gestures moving the camera').toBe(false);
 
   await unmountApp(page);
   await remountApp(page);
   await dismissRecoveryDialogIfPresent(page);
-  await expect(page.getByRole('button', { name: '平移', exact: true })).toHaveAttribute('aria-pressed', 'true');
   expect((await canvas.screenshot()).equals(panFrame), 'second remount must restore the preserved camera and visible grid').toBe(true);
   await dragCanvas(page);
-  expect(!(await canvas.screenshot()).equals(panFrame), 'a further pan gesture must move the restored camera').toBe(true);
+  expect(!(await canvas.screenshot()).equals(panFrame), 'a further orbit gesture must move the restored camera').toBe(true);
   await unmountApp(page);
   expectNoBrowserErrors(browser);
 });

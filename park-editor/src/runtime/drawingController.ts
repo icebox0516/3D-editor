@@ -4,9 +4,9 @@ import type { ParkPath, ParkProject, Region, Vec2, Vec3Tuple } from '../domain/p
 import { validatePolygon } from '../domain/polygon';
 import type { DraftOutline, Selection, ToolId } from '../state/editorStore';
 import type { ProceduralAssetId } from '../assets/types';
-import { composeAssetMatrix } from '../generation/generationController';
 import { pickSupportSurface, resolveSelection } from './selection';
 import { disposeObject3D } from './threeResources';
+import type { OutlinePreviewHost } from './transformGizmo';
 
 /** FNV-1a 字符串哈希，用于由稳定业务 ID 派生确定性 seed。 */
 export function hashString(value: string): number {
@@ -27,6 +27,7 @@ export interface DrawingStoreApi {
     draft: DraftOutline | null;
     execute(command: SemanticCommand): void;
     setSelection(selection: Selection | null): void;
+    setTool(tool: ToolId): void;
     setCursor(position: Vec2 | null): void;
     setDraft(draft: DraftOutline | null): void;
     placeAsset(assetId: ProceduralAssetId, position: Vec3Tuple, rotationY?: number): void;
@@ -84,19 +85,6 @@ interface PressState {
   moved: boolean;
 }
 
-/** 资产变换手势状态：W 移动 / E 旋转 / R 等比缩放（Task 7）。 */
-interface AssetGestureState {
-  assetId: string;
-  mode: 'move' | 'rotate' | 'scale';
-  before: { position: Vec3Tuple; rotationY: number; scale: number };
-  /** 世界锚点（手势起点，世界坐标）。 */
-  anchor: THREE.Vector3;
-  /** rotate：抓取时指针绕锚点的方位角。 */
-  grabAngle: number;
-  /** scale：抓取时指针到锚点的水平距离。 */
-  grabDistance: number;
-}
-
 const FILL_Y = 0.05;
 const OUTLINE_Y = 0.07;
 const HANDLE_Y = 0.1;
@@ -108,17 +96,24 @@ const NEUTRAL_FILL = 0x9db2a4;
 const SELECTED_LINE = 0xe4f2e6;
 const SELECTED_FILL = 0xaad2b0;
 const DRAFT_LINE = 0xeef5ef;
-const HANDLE_COLOR = 0xf4c95d;
+/**
+ * 顶点手柄定档（计划 Task 2 Step 6，阶段 1 遗留③）：0.45×0.09 暗黄薄块在
+ * 花坛土面（params.height≈0.18）与路面下被遮且对比弱——调大平面尺寸与厚度、
+ * 换高饱和琥珀对比色，并关深度测试＋提渲染序（overlay 语义：手柄不被任何
+ * 生成内容遮挡）。取证对比见 docs/acceptance/stage2/task-2b-handles-*.png。
+ */
+const HANDLE_COLOR = 0xffb020;
+const HANDLE_SIZE_XZ = 0.62;
+const HANDLE_SIZE_Y = 0.14;
+const HANDLE_RENDER_ORDER = 10;
 const CLICK_SLOP_PX = 4;
 const DUPLICATE_EPSILON = 1e-6;
 /** 放置预览每次 R 旋转 15°（计划 Task 7）。 */
 const PREVIEW_ROTATE_STEP = Math.PI / 12;
-/** 变换手势抓取半径（米，世界水平距离；选中资产锚点附近即可开始拖动）。 */
-const ASSET_GRAB_RADIUS = 2.5;
-/** 手势缩放下限（与数值输入共用 0.1 下限，只允许正数）。 */
-const ASSET_GESTURE_SCALE_MIN = 0.1;
 /** 预览环半径（米）：树干锚点附近的放置指示。 */
 const PREVIEW_RING_RADIUS = 0.9;
+/** 支撑面高度探测射线起点高度（米）。 */
+const SUPPORT_PROBE_ORIGIN_Y = 500;
 
 const toWorld = (point: Vec2, y: number) => new THREE.Vector3(point.x, y, -point.y);
 const toDesign = (world: THREE.Vector3): Vec2 => ({ x: world.x, y: -world.z });
@@ -153,7 +148,7 @@ function buildOutlineGeometry(outline: ReadonlyArray<Vec2>, y: number): THREE.Bu
   return geometry;
 }
 
-export class DrawingController {
+export class DrawingController implements OutlinePreviewHost {
   private readonly camera: THREE.Camera;
   private readonly element: HTMLCanvasElement;
   private readonly layerGroup: THREE.Group;
@@ -174,7 +169,6 @@ export class DrawingController {
   private readonly rubberLine: THREE.Line<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   private dragState: VertexDragState | null = null;
   private pressState: PressState | null = null;
-  private assetGesture: AssetGestureState | null = null;
   private previewRotation = 0;
   private disposed = false;
 
@@ -225,6 +219,7 @@ export class DrawingController {
     window.addEventListener('pointerup', this.onPointerUp);
     window.addEventListener('pointercancel', this.onPointerCancel);
     this.element.addEventListener('dblclick', this.onDoubleClick);
+    this.element.addEventListener('contextmenu', this.onContextMenu);
     window.addEventListener('keydown', this.onKeyDown);
     this.element.addEventListener('pointerleave', this.onPointerLeave);
   }
@@ -237,6 +232,7 @@ export class DrawingController {
     window.removeEventListener('pointerup', this.onPointerUp);
     window.removeEventListener('pointercancel', this.onPointerCancel);
     this.element.removeEventListener('dblclick', this.onDoubleClick);
+    this.element.removeEventListener('contextmenu', this.onContextMenu);
     window.removeEventListener('keydown', this.onKeyDown);
     this.element.removeEventListener('pointerleave', this.onPointerLeave);
     disposeObject3D(this.handleGroup);
@@ -384,15 +380,6 @@ export class DrawingController {
     this.raycaster.setFromCamera(pointer, this.camera);
   }
 
-  /** 地面基准面（y=0）交点：旋转/缩放手势的角度与距离、抓取判定统一在此
-   *  平面计算——与 groundToScreen/screenToGround 投影平面一致，消除高度视差。 */
-  private groundPlanePointFromEvent(event: PointerEvent | MouseEvent): THREE.Vector3 | null {
-    this.setRaycasterFromEvent(event);
-    const hit = new THREE.Vector3();
-    if (!this.raycaster.ray.intersectPlane(this.groundPlane, hit)) return null;
-    return hit;
-  }
-
   private updatePreviewHeading(): void {
     const heading = this.assetPreviewGroup.getObjectByName('asset-preview-heading');
     if (heading) heading.rotation.y = this.previewRotation;
@@ -403,110 +390,29 @@ export class DrawingController {
     this.assetPreviewGroup.visible = true;
   }
 
-  /** 手势期间把变换直接写到已渲染 InstancedMesh（缓存/设计源在手势结束时提交）。 */
-  private previewAssetTransform(gesture: AssetGestureState, transform: {
-    position?: Vec3Tuple; rotationY?: number; scale?: number;
-  }): void {
-    const { project } = this.store.getState();
-    const asset = project.assets.find((entry) => entry.id === gesture.assetId);
-    if (!asset) return;
-    const instances = new Float32Array(16);
-    composeAssetMatrix({
-      ...asset,
-      position: transform.position ?? asset.position,
-      rotationY: transform.rotationY ?? asset.rotationY,
-      scale: transform.scale ?? asset.scale,
-    }).toArray(instances);
-    this.assets.updateInstances({ kind: 'asset', id: gesture.assetId }, instances);
+  /** gizmo 拖拽期间的区域/道路中性轮廓实时预览（计划 Task 2 Step 4）。 */
+  applyOutlinePreview(kind: 'region' | 'path', id: string, matrix: THREE.Matrix4): void {
+    const group = kind === 'region' ? this.regionVisuals.get(id)?.group : this.pathVisuals.get(id)?.group;
+    if (!group) return;
+    matrix.decompose(group.position, group.quaternion, group.scale);
   }
 
-  private startAssetGesture(event: PointerEvent, mode: 'move' | 'rotate' | 'scale'): boolean {
-    const { project, selection } = this.store.getState();
-    if (selection?.kind !== 'asset') return false;
-    const asset = project.assets.find((entry) => entry.id === selection.id);
-    if (!asset) return false;
-    const anchor = new THREE.Vector3(asset.position[0], asset.position[1], asset.position[2]);
-    // 命中已渲染资产本身，或指针落在锚点附近的地面把手内，即可开始手势。
-    const group = this.assets.getOwnerGroup({ kind: 'asset', id: asset.id });
-    this.setRaycasterFromEvent(event);
-    const meshHit = group ? this.raycaster.intersectObject(group, true).length > 0 : false;
-    const planePoint = this.groundPlanePointFromEvent(event);
-    const nearAnchor = planePoint !== null
-      && Math.hypot(planePoint.x - anchor.x, planePoint.z - anchor.z) <= ASSET_GRAB_RADIUS;
-    if (!meshHit && !nearAnchor) return false;
-    this.assetGesture = {
-      assetId: asset.id,
-      mode,
-      before: {
-        position: [...asset.position] as Vec3Tuple,
-        rotationY: asset.rotationY,
-        scale: asset.scale,
-      },
-      anchor,
-      grabAngle: this.angleAroundAnchor(event, anchor),
-      grabDistance: this.distanceToAnchor(event, anchor),
-    };
-    return true;
+  resetOutlinePreview(kind: 'region' | 'path', id: string): void {
+    const group = kind === 'region' ? this.regionVisuals.get(id)?.group : this.pathVisuals.get(id)?.group;
+    if (!group) return;
+    group.position.set(0, 0, 0);
+    group.quaternion.identity();
+    group.scale.set(1, 1, 1);
   }
 
-  /** 指针绕锚点的水平方位角 atan2(dz, dx)。 */
-  private angleAroundAnchor(event: PointerEvent | MouseEvent, anchor: THREE.Vector3): number {
-    const point = this.groundPlanePointFromEvent(event) ?? anchor;
-    return Math.atan2(point.z - anchor.z, point.x - anchor.x);
-  }
-
-  private distanceToAnchor(event: PointerEvent | MouseEvent, anchor: THREE.Vector3): number {
-    const point = this.groundPlanePointFromEvent(event) ?? anchor;
-    return Math.hypot(point.x - anchor.x, point.z - anchor.z);
-  }
-
-  private updateAssetGesture(event: PointerEvent): void {
-    const gesture = this.assetGesture;
-    if (!gesture) return;
-    if (gesture.mode === 'move') {
-      const point = this.supportPointFromEvent(event);
-      if (!point) return;
-      this.previewAssetTransform(gesture, { position: [point.x, point.y, point.z] });
-      return;
-    }
-    if (gesture.mode === 'rotate') {
-      const angle = this.angleAroundAnchor(event, gesture.anchor);
-      this.previewAssetTransform(gesture, {
-        rotationY: gesture.before.rotationY + (angle - gesture.grabAngle),
-      });
-      return;
-    }
-    const distance = this.distanceToAnchor(event, gesture.anchor);
-    if (distance <= 1e-4) return;
-    const scale = Math.max(ASSET_GESTURE_SCALE_MIN, gesture.before.scale * distance / gesture.grabDistance);
-    this.previewAssetTransform(gesture, { scale });
-  }
-
-  private commitAssetGesture(event: PointerEvent): void {
-    const gesture = this.assetGesture;
-    this.assetGesture = null;
-    if (!gesture) return;
-    const { updateAssetTransform } = this.store.getState();
-    if (gesture.mode === 'move') {
-      const point = this.supportPointFromEvent(event);
-      if (!point) return;
-      updateAssetTransform(gesture.assetId, {
-        position: [point.x, point.y, point.z],
-      }, { label: '移动资产' });
-      return;
-    }
-    if (gesture.mode === 'rotate') {
-      const angle = this.angleAroundAnchor(event, gesture.anchor);
-      updateAssetTransform(gesture.assetId, {
-        rotationY: gesture.before.rotationY + (angle - gesture.grabAngle),
-      }, { label: '旋转资产' });
-      return;
-    }
-    const distance = this.distanceToAnchor(event, gesture.anchor);
-    if (distance <= 1e-4) return;
-    updateAssetTransform(gesture.assetId, {
-      scale: Math.max(ASSET_GESTURE_SCALE_MIN, gesture.before.scale * distance / gesture.grabDistance),
-    }, { label: '缩放资产' });
+  /** 世界 (x, z) 处的支撑面高度（土壤/路面/地面顶面）；gizmo 资产平移落点吸附用。 */
+  supportHeightAt(x: number, z: number): number | null {
+    this.raycaster.set(
+      new THREE.Vector3(x, SUPPORT_PROBE_ORIGIN_Y, z),
+      new THREE.Vector3(0, -1, 0),
+    );
+    const point = pickSupportSurface(this.raycaster, [this.layerGroup, this.pathLayer]);
+    return point ? point.y : null;
   }
 
   /** 以 store 草稿为唯一事实同步草稿可视化（折线＋顶点＋橡皮筋）。 */
@@ -609,10 +515,11 @@ export class DrawingController {
     if (!selectedPathId) return;
     const path = paths.find((entry) => entry.id === selectedPathId);
     if (!path) return;
-    const geometry = new THREE.BoxGeometry(0.45, 0.09, 0.45);
-    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR });
+    const geometry = new THREE.BoxGeometry(HANDLE_SIZE_XZ, HANDLE_SIZE_Y, HANDLE_SIZE_XZ);
+    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR, depthTest: false });
     path.points.forEach((point, vertexIndex) => {
       const handle = new THREE.Mesh(geometry, material);
+      handle.renderOrder = HANDLE_RENDER_ORDER;
       handle.position.copy(toWorld(point, PATH_HANDLE_Y));
       handle.userData.owner = { kind: 'path', id: path.id } satisfies Selection;
       handle.userData.vertexIndex = vertexIndex;
@@ -628,10 +535,11 @@ export class DrawingController {
     if (!selectedRegionId) return;
     const region = regions.find((entry) => entry.id === selectedRegionId);
     if (!region) return;
-    const geometry = new THREE.BoxGeometry(0.45, 0.09, 0.45);
-    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR });
+    const geometry = new THREE.BoxGeometry(HANDLE_SIZE_XZ, HANDLE_SIZE_Y, HANDLE_SIZE_XZ);
+    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR, depthTest: false });
     region.outline.forEach((point, vertexIndex) => {
       const handle = new THREE.Mesh(geometry, material);
+      handle.renderOrder = HANDLE_RENDER_ORDER;
       handle.position.copy(toWorld(point, HANDLE_Y));
       handle.userData.owner = { kind: 'region', id: region.id } satisfies Selection;
       handle.userData.vertexIndex = vertexIndex;
@@ -849,13 +757,12 @@ export class DrawingController {
       return;
     }
     if (tool === 'move' || tool === 'rotate' || tool === 'scale') {
-      if (this.startAssetGesture(event, tool)) {
-        event.stopPropagation();
-        return;
-      }
+      // 变换 gizmo 自行消费指针事件（TransformControls），此处不拦截。
       return;
     }
     if (tool !== 'select') return;
+    // Ctrl＋左键＝无中键平移兜底（计划 Task 2 Step 3）：不产生点击选择。
+    if (event.ctrlKey || event.metaKey) return;
     if (this.startVertexDrag(event)) {
       event.stopPropagation();
       return;
@@ -865,10 +772,6 @@ export class DrawingController {
 
   private readonly onPointerMove = (event: PointerEvent): void => {
     if (this.disposed) return;
-    if (this.assetGesture) {
-      this.updateAssetGesture(event);
-      return;
-    }
     if (this.dragState) {
       const point = this.groundPointFromEvent(event);
       if (point) this.previewVertexDrag(point);
@@ -901,10 +804,6 @@ export class DrawingController {
 
   private readonly onPointerUp = (event: PointerEvent): void => {
     if (this.disposed) return;
-    if (this.assetGesture) {
-      this.commitAssetGesture(event);
-      return;
-    }
     if (this.dragState) {
       const point = this.groundPointFromEvent(event);
       if (point) this.commitVertexDrag(point);
@@ -922,7 +821,15 @@ export class DrawingController {
   private readonly onPointerCancel = (): void => {
     this.dragState = null;
     this.pressState = null;
-    this.assetGesture = null;
+  };
+
+  /** 工具/绘制激活时右键取消回选择工具（计划 Task 2 Step 3）；视口不弹上下文菜单。 */
+  private readonly onContextMenu = (event: MouseEvent): void => {
+    event.preventDefault();
+    if (this.disposed) return;
+    const { tool, draft, setDraft, setTool } = this.store.getState();
+    if (draft) setDraft(null);
+    if (tool !== 'select') setTool('select');
   };
 
   private readonly onPointerLeave = (): void => {

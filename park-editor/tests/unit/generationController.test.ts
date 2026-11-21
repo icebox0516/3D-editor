@@ -132,3 +132,30 @@ describe('GenerationController 失败状态与源回退', () => {
     expect((harness.states.get('region:region-1') as { elapsedMs?: number }).elapsedMs).toBe(7);
   });
 });
+
+describe('打开项目瞬时缺状态修复（计划 Task 2 Step 6）', () => {
+  it('同源任务在途时再次 reconcile：重断言 pending，打开项目 reset 清空 generation 后「生成中…」不缺失', async () => {
+    const region = flowerbedRegion();
+    const harness = createHarness();
+
+    // 打开项目路径：rebuildAll 按新源派发任务并置 pending（结果未返回）。
+    harness.controller.rebuildAll(projectWith(region));
+    expect(harness.calls.length).toBe(1);
+    expect(harness.states.get('region:region-1')?.status).toBe('pending');
+
+    // store.reset(project) 会清空 generation 瞬态（阶段 1 遗留：打开项目瞬时无「生成中」）。
+    harness.states.clear();
+
+    // 随后 Viewport 订阅以同一项目再次 reconcileProject：同源在途不重发 Worker，
+    // 但必须把被清空的 pending 状态补回来——生成期间状态栏持续可见「生成中…」。
+    harness.controller.reconcileProject(projectWith(region));
+    expect(harness.calls.length).toBe(1);
+    expect(harness.states.get('region:region-1')?.status).toBe('pending');
+
+    // 结果返回后照常 ready，无重复提交。
+    settleSuccess(harness.calls[0]!, generateFlowerbed(region), 6);
+    await flush();
+    expect(harness.states.get('region:region-1')?.status).toBe('ready');
+    expect(harness.calls.length).toBe(1);
+  });
+});

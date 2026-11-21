@@ -2,7 +2,6 @@ import { useEditorStore, type ToolId } from '../state/editorStore';
 
 const tools: Array<{ id: ToolId; label: string }> = [
   { id: 'select', label: '选择' },
-  { id: 'pan', label: '平移' },
   { id: 'draw-region', label: '绘制区域' },
   { id: 'draw-path', label: '绘制道路' },
 ];

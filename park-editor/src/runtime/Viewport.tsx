@@ -9,6 +9,7 @@ import { setEditorRuntime } from './editorRuntime';
 import { DrawingController } from './drawingController';
 import { createReferenceImagePlane, type ReferenceImagePlane } from './referenceImagePlane';
 import { SceneReconciler } from './sceneReconciler';
+import { TransformGizmo } from './transformGizmo';
 import { createViewportRuntime, type ViewportRuntime } from './viewportRuntime';
 
 export type DevRuntime = {
@@ -17,8 +18,11 @@ export type DevRuntime = {
   setMaterialTime(seconds: number | null): void;
   focusBounds(min: [number, number, number], max: [number, number, number]): void;
   groundToScreen(x: number, y: number): { clientX: number; clientY: number } | null;
+  worldToScreen(x: number, y: number, z: number): { clientX: number; clientY: number } | null;
   screenToGround(clientX: number, clientY: number): { x: number; y: number } | null;
   getReferencePlaneState(): ReturnType<ReferenceImagePlane['getPlaneState']>;
+  getGizmoState(): ReturnType<TransformGizmo['describeForTests']>;
+  getMouseMapping(): ReturnType<ViewportRuntime['getMouseMapping']>;
 };
 
 declare global {
@@ -44,6 +48,7 @@ export function Viewport() {
   const drawing = useRef<DrawingController | null>(null);
   const referencePlaneRef = useRef<ReferenceImagePlane | null>(null);
   const generationControllerRef = useRef<GenerationController | null>(null);
+  const gizmoRef = useRef<TransformGizmo | null>(null);
   const camera = useEditorStore((state) => state.project.camera);
   const [baseReady, setBaseReady] = useState(false);
 
@@ -83,6 +88,22 @@ export function Viewport() {
         store: useEditorStore,
       });
       drawing.current = controller;
+      // Q/W/E/R 变换 gizmo（计划 Task 2 Step 4）：gizmo 作用于代理 Object3D，
+      // 资产拖拽实时预览直接改写实例矩阵（绝对矩阵设计，渲染 Group 在原点），
+      // mouseUp 提交整体变换命令。
+      const reconciler = sceneReconciler;
+      const gizmo = new TransformGizmo({
+        camera: created.getCamera(),
+        element: created.getCanvas(),
+        scene: created.getScene(),
+        store: useEditorStore,
+        setNavigationEnabled: (enabled) => created.setNavigationEnabled(enabled),
+        preview: controller,
+        previewAssetInstances: (id, instances) =>
+          reconciler.updateInstances({ kind: 'asset', id }, instances),
+        resolveSupportHeight: (x, z) => controller.supportHeightAt(x, z),
+      });
+      gizmoRef.current = gizmo;
       // 参考底图平面：编辑器专用，挂在 layer-reference 图层组内，
       // 最终可见性取 reference.visible && 参考图层.visible（Task 8）。
       referencePlane = createReferenceImagePlane();
@@ -104,6 +125,7 @@ export function Viewport() {
       created.setCameraGestureListener((before, after) => {
         useEditorStore.getState().recordCameraGesture(before, after);
       });
+      gizmo.sync();
       let transport = client.generate.bind(client);
       let armFailure: () => void = () => {};
       generationController = new GenerationController({
@@ -167,8 +189,19 @@ export function Viewport() {
             new THREE.Vector3(...max),
           )),
           getReferencePlaneState: () => referencePlane?.getPlaneState() ?? null,
+          getGizmoState: () => gizmo.describeForTests(),
+          getMouseMapping: () => created.getMouseMapping(),
           groundToScreen: (x, y) => {
             const projected = new THREE.Vector3(x, 0, -y).project(cameraObject);
+            if (projected.z < -1 || projected.z > 1) return null;
+            const bounds = canvas.getBoundingClientRect();
+            return {
+              clientX: bounds.left + (projected.x * 0.5 + 0.5) * bounds.width,
+              clientY: bounds.top + (-projected.y * 0.5 + 0.5) * bounds.height,
+            };
+          },
+          worldToScreen: (x, y, z) => {
+            const projected = new THREE.Vector3(x, y, z).project(cameraObject);
             if (projected.z < -1 || projected.z > 1) return null;
             const bounds = canvas.getBoundingClientRect();
             return {
@@ -206,6 +239,8 @@ export function Viewport() {
       generationController?.dispose();
       generationControllerRef.current = null;
       setEditorRuntime(null);
+      gizmoRef.current?.dispose();
+      gizmoRef.current = null;
       sceneReconciler?.dispose();
       if (referencePlane) {
         referencePlane.group.parent?.remove(referencePlane.group);
@@ -254,6 +289,11 @@ export function Viewport() {
       if (state.project.paths !== previous.project.paths) controller.updatePaths(state.project.paths);
       if (state.selection !== previous.selection) controller.setSelection(state.selection);
       if (state.draft !== previous.draft) controller.syncDraft(state.draft);
+    }
+    // gizmo 挂接随工具/选择/项目/生成就绪态变化（资产 Group 迟到）重同步。
+    if (state.tool !== previous.tool || state.selection !== previous.selection
+      || state.project !== previous.project || state.generation !== previous.generation) {
+      gizmoRef.current?.sync();
     }
   }), []);
 

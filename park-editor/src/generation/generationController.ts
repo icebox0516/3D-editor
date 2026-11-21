@@ -275,8 +275,13 @@ export class GenerationController {
       return;
     }
 
-    // 同源任务在途：等待结果，不重复提交。
-    if (track.inflight && track.inflight.json === json) return;
+    // 同源任务在途：等待结果，不重复提交；重断言 pending——打开项目 reset 会
+    // 清空 generation 瞬态，随后订阅以同项目再次 reconcile 时补回「生成中…」
+    //（计划 Task 2 Step 6：修复打开项目后瞬时缺状态遗留）。
+    if (track.inflight && track.inflight.json === json) {
+      this.options.setState(owner, { status: 'pending' });
+      return;
+    }
     // 源已变化：作废在途任务（含撤销回旧源——画面仍对应旧源时无需重算）。
     if (track.inflight) {
       this.voidInflight(owner, track);
