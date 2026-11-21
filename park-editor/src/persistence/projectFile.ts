@@ -50,6 +50,8 @@ const pathSchema = z.strictObject({
     width: finiteNumber,
     height: finiteNumber.optional(),
     postSpacing: finiteNumber.optional(),
+    // Task 8：绿篱密度（formal-hedge 叶卡面密度倍率／organic-band 线性密度）。
+    density: finiteNumber.optional(),
   }),
   seed: finiteNumber,
   layerId: z.string(),

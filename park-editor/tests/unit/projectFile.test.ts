@@ -48,6 +48,32 @@ describe('serializeProject / parseProject', () => {
     expect(parseProject(text)).toEqual(projectFixture());
   });
 
+  it('路径 params.density（Task 8 绿篱）经 serialize → parse 往返保留', () => {
+    const project = projectFixture();
+    project.paths = [{
+      id: 'hedge-1', kind: 'path',
+      points: [{ x: -6, y: 0 }, { x: 6, y: 0 }],
+      category: 'hedge', preset: 'organic-band',
+      params: { width: 0.8, height: 1.1, density: 1.2 }, seed: 21, layerId: 'layer-paths',
+    }];
+    const parsed = parseProject(serializeProject(project));
+    expect(parsed.paths[0]!.params.density).toBeCloseTo(1.2, 10);
+    expect(parsed.paths[0]!.params.height).toBeCloseTo(1.1, 10);
+    expect(parsed.paths).toEqual(project.paths);
+  });
+
+  it('旧项目路径无 density 键照常打开（可选字段向后兼容，生成器按预设缺省）', () => {
+    const project = projectFixture();
+    const text = serializeProject(project);
+    // 剥离 density 键模拟 Task 8 前保存的旧项目（fixture 道路路径本无 density，
+    // 再显式断言剥离后的围墙式路径形态）。
+    const legacy = JSON.parse(text);
+    legacy.paths[0].params = { width: 2.5 };
+    const parsed = parseProject(JSON.stringify(legacy));
+    expect(parsed.paths[0]!.params.density).toBeUndefined();
+    expect(parsed.paths[0]!.params.width).toBeCloseTo(2.5, 10);
+  });
+
   it('serialize 输出两空格缩进的可读 JSON', () => {
     expect(serializeProject(projectFixture())).toContain('\n  "format"');
   });

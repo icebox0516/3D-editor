@@ -242,6 +242,13 @@ import { FACILITY_GLSL_NOISE } from '../../materials/facilityGlsl';
 import type { ProceduralLevel } from '../../../types';
 import { applyTreeFadeDither } from '../treeFadeDither';
 import { EUONYMUS_SLOT0_PROFILE } from './euonymusShapeProfile';
+// 冻结卡域常量单源（Task 8a 迁移第四文件——阶段 1 miscanthus/zephyranthes 同型）：
+// 皮组域基自此派生，深度域路由阈值与枝龄门控 GLSL 字面量经 fmt 注入——材质侧
+// 消费不 import 几何模块。
+import { EUONYMUS_CARD_V_DOMAINS } from './materialDomains';
+
+/** 皮组枝龄编码域基（v 域路由阈值——materialDomains 单源派生；GLSL 经 fmt 注入） */
+const EUO_BARK_V_BASE = EUONYMUS_CARD_V_DOMAINS.bark.vBase;
 
 /** onBeforeCompile 材质的 uTime 桥接面（TimeUniformService 扫描材质级 uniforms.uTime） */
 type TimeBridgedMaterial = THREE.MeshStandardMaterial & {
@@ -487,7 +494,7 @@ float euoLeafAlpha(vec2 euoUv, float euoR, out float euoLw, out float euoLv, out
 const EUO_DEPTH_ALPHA = /* glsl */ `
 float euoDepthAlpha(vec2 euoUv, float euoRand) {
   float euoD = 1.0; // 守卫初值（单返回——T021.8 X4000 口径；v ≥ 6.0 皮组域 → 守卫方向实心）
-  if (euoUv.y < 6.0) {
+  if (euoUv.y < ${fmt(EUO_BARK_V_BASE)}) {
     float euoDLw = 0.0; float euoDLv = 0.5; float euoDLh = 0.0; float euoDAx = 0.0; // 哑元 out 参（callee 无条件覆写 + 深度路径零回读——koe 先例）
     euoD = mix(1.0, euoLeafAlpha(vec2(euoUv.x, euoUv.y), euoRand, euoDLw, euoDLv, euoDLh, euoDAx), step(0.0001, euoRand)); // 叶簇卡裁切（皮组 rand≡0 双守卫；rand 兼逐卡 hash 源——与表面 vLeafRand 同源）
   }
@@ -598,7 +605,7 @@ float euoTone = facVnoise(vec2(vUv.x * 2.0, vUv.y * 1.7) + vec2(83.3, 47.9)); //
  *  编码：皮管 v∈[6,7)，v = 6.0 + ageNorm·0.97〔老 0 → 嫩 1〕——3a 枝龄映射契约；
  *  阈值 6.42/6.58 中带过渡） */
 const EUO_BARK_AGE = /* glsl */ `
-float euoTwigG = smoothstep(6.42, 6.58, vUv.y); // 枝龄门控（v 域——v∈[6.0,6.5) 老枝灰绿褐 ↔ v∈[6.5,7.0) 小枝绿；3a 冻结编码 ageNorm）`;
+float euoTwigG = smoothstep(${fmt(EUO_BARK_V_BASE + 0.42)}, ${fmt(EUO_BARK_V_BASE + 0.58)}, vUv.y); // 枝龄门控（v 域——v∈[6.0,6.5) 老枝灰绿褐 ↔ v∈[6.5,7.0) 小枝绿；3a 冻结编码 ageNorm）`;
 
 /** 小枝微四棱（High 专属——FRPS「小枝四棱，具细微皱突」：4 纵棱 u 域载波 ±2.5%
  *  近距弱表达，棱线随游走微扭；Mid/Low 随档去——微棱几何侧另有 3a 棱线表达记档） */

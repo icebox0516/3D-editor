@@ -47,7 +47,7 @@ export function buildSceneTree(project: ParkProject): SceneTreeNode[] {
   // 路径节点按类别命名并按类别内序号计数（Task 7 起路径不再只有道路）。
   const pathCounters = new Map<string, number>();
   const pathNodes = project.paths.map((path) => {
-    const label = path.category === 'wall' ? '围墙' : '道路';
+    const label = path.category === 'wall' ? '围墙' : path.category === 'hedge' ? '绿篱' : '道路';
     const counter = (pathCounters.get(label) ?? 0) + 1;
     pathCounters.set(label, counter);
     return {

@@ -6,6 +6,7 @@ import type { DraftOutline, Selection, ToolId } from '../state/editorStore';
 import type { ProceduralAssetId } from '../assets/types';
 import { roadPresetOf } from '../generation/roadPresets';
 import { wallPresetOf } from '../generation/wallPath';
+import { hedgePresetOf } from '../generation/hedgePath';
 import { pickSupportSurface, resolveSelection } from './selection';
 import { disposeObject3D } from './threeResources';
 import type { OutlinePreviewHost } from './transformGizmo';
@@ -580,8 +581,9 @@ export class DrawingController implements OutlinePreviewHost {
   }
 
   /**
-   * 路径草稿：两个以上点按绘制携带类别生成 ParkPath（Task 6 道路／Task 7 围墙）
-   * ——道路＝预设＋默认宽度；围墙＝预设＋默认厚度/高度/柱距（铁艺柱距随配方）。
+   * 路径草稿：两个以上点按绘制携带类别生成 ParkPath（Task 6 道路／Task 7 围墙
+   * ／Task 8 绿篱）——道路＝预设＋默认宽度；围墙＝预设＋默认厚度/高度/柱距
+   * （铁艺柱距随配方）；绿篱＝预设＋默认厚度/高度/密度。
    */
   private finishPathDraft(): void {
     const {
@@ -609,6 +611,19 @@ export class DrawingController implements OutlinePreviewHost {
         seed: hashString(id), layerId: 'layer-paths',
       };
       label = '绘制围墙';
+    } else if (drawingPathCategory === 'hedge') {
+      const recipe = hedgePresetOf(drawingPathPreset);
+      path = {
+        id, kind: 'path', points,
+        category: 'hedge', preset: recipe.id,
+        params: {
+          width: recipe.defaultThickness,
+          height: recipe.defaultHeight,
+          density: recipe.defaultDensity,
+        },
+        seed: hashString(id), layerId: 'layer-paths',
+      };
+      label = '绘制绿篱';
     } else {
       const recipe = roadPresetOf(drawingPathPreset);
       path = {

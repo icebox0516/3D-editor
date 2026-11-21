@@ -90,8 +90,12 @@ type RequestBuilder = (taskId: string, sourceRevision: number) => GenerateReques
 const ROAD_NETWORK_OWNER: OwnerRef = { kind: 'path-network', id: 'main' };
 /** 围墙 owner 前缀（Task 7）：wall 类别路径逐条独立 owner，id = `wall:<pathId>`。 */
 const WALL_OWNER_ID_PREFIX = 'wall:';
+/** 绿篱 owner 前缀（Task 8）：hedge 类别路径逐条独立 owner，id = `hedge:<pathId>`。 */
+const HEDGE_OWNER_ID_PREFIX = 'hedge:';
 const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
+const hedgeOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${HEDGE_OWNER_ID_PREFIX}${pathId}` });
 const wallTrackKeyPrefix = `path-network:${WALL_OWNER_ID_PREFIX}`;
+const hedgeTrackKeyPrefix = `path-network:${HEDGE_OWNER_ID_PREFIX}`;
 const ownerKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
 
 export class GenerationController {
@@ -116,6 +120,7 @@ export class GenerationController {
     }
     this.reconcilePathNetwork(project.paths);
     this.reconcileWallPaths(project.paths);
+    this.reconcileHedgePaths(project.paths);
     for (const asset of project.assets) {
       seen.add(asset.id);
       this.reconcileAsset(asset);
@@ -240,20 +245,53 @@ export class GenerationController {
    * （道路主网络常驻，不走删除清理）。
    */
   private reconcileWallPaths(paths: ReadonlyArray<ParkPath>): void {
-    const wallIds = new Set<string>();
-    for (const path of paths) {
-      if (path.category !== 'wall' || path.points.length < 2) continue;
-      wallIds.add(path.id);
-      const owner = wallOwnerOf(path.id);
-      this.syncTrack(owner, true, JSON.stringify(path), (taskId, sourceRevision) => ({
+    this.reconcilePerPathOwners(
+      paths, 'wall', wallTrackKeyPrefix, wallOwnerOf,
+      (taskId, sourceRevision, owner, path) => ({
         taskId, owner, sourceRevision, operation: 'wall-path', path,
-      }));
+      }),
+    );
+  }
+
+  /**
+   * 绿篱逐条独立 owner（Task 8）：hedge 类别路径不参与路网——每条绿篱的
+   * 点位/参数/预设变化只重算该绿篱（两预设切换＝同 owner 原位重算）；
+   * 绿篱删除时作废在途并回收缓存与 Group。
+   */
+  private reconcileHedgePaths(paths: ReadonlyArray<ParkPath>): void {
+    this.reconcilePerPathOwners(
+      paths, 'hedge', hedgeTrackKeyPrefix, hedgeOwnerOf,
+      (taskId, sourceRevision, owner, path) => ({
+        taskId, owner, sourceRevision, operation: 'hedge-path', path,
+      }),
+    );
+  }
+
+  /**
+   * 线状类别逐条独立 owner 的通用同步（Task 7 围墙/Task 8 绿篱共用）：
+   * 该类别每条路径一个 owner（前缀区分），源快照＝整条路径 JSON；已删除
+   * 路径的 owner 作废在途并回收缓存/Group/状态。
+   */
+  private reconcilePerPathOwners(
+    paths: ReadonlyArray<ParkPath>,
+    category: 'wall' | 'hedge',
+    trackKeyPrefix: string,
+    ownerOf: (pathId: string) => OwnerRef,
+    buildRequest: (taskId: string, sourceRevision: number, owner: OwnerRef, path: ParkPath) => GenerateRequest,
+  ): void {
+    const activeIds = new Set<string>();
+    for (const path of paths) {
+      if (path.category !== category || path.points.length < 2) continue;
+      activeIds.add(path.id);
+      const owner = ownerOf(path.id);
+      this.syncTrack(owner, true, JSON.stringify(path), (taskId, sourceRevision) =>
+        buildRequest(taskId, sourceRevision, owner, path));
     }
     for (const [key, track] of this.tracks) {
-      if (!key.startsWith(wallTrackKeyPrefix)) continue;
-      const pathId = key.slice(wallTrackKeyPrefix.length);
-      if (wallIds.has(pathId)) continue;
-      const owner = wallOwnerOf(pathId);
+      if (!key.startsWith(trackKeyPrefix)) continue;
+      const pathId = key.slice(trackKeyPrefix.length);
+      if (activeIds.has(pathId)) continue;
+      const owner = ownerOf(pathId);
       this.voidInflight(owner, track);
       if (track.displayedJson !== null) {
         this.options.cache.remove(owner);

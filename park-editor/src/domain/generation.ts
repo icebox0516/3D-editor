@@ -66,6 +66,13 @@ export type GenerateRequest = RequestBase & (
    * 实体围墙（基础＋连续墙身＋压顶）或铁艺围栏（按柱距立柱＋重复栏板模块）。
    */
   | { operation: 'wall-path'; path: ParkPath }
+  /**
+   * 绿篱生成（Task 8）：hedge 类别路径逐条独立 owner
+   * （`path-network:hedge:<id>`），不参与路网——道路网络请求只携带 road
+   * 类别路径；Worker 端按预设构建连续修剪绿篱体（内膛＋叶卡两材质组）或
+   * 有机绿篱带实例表（冬青卫矛双行错位散布，scatter 分块消费）。
+   */
+  | { operation: 'hedge-path'; path: ParkPath }
   | {
     operation: 'asset';
     asset: AssetInstance;

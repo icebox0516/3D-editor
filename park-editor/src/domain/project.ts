@@ -25,13 +25,16 @@ export interface Region {
 export interface ParkPath {
   id: string; kind: 'path'; points: Vec2[]; category: PathCategory;
   /**
-   * 路径参数：width＝道路宽度 / 围墙厚度（m，语义随类别——围墙沿法向的构造
-   * 厚度）；height＝围墙高度（m，Task 7，缺省取预设配方）；postSpacing＝铁艺
-   * 围栏柱距（m，Task 7，缺省取预设配方）。可选字段向后兼容（旧项目照常打开，
+   * 路径参数：width＝道路宽度 / 围墙厚度 / 绿篱厚度（m，语义随类别——围墙
+   * 与 formal-hedge 绿篱沿法向的构造厚度、organic-band 绿篱的双行带宽度）；
+   * height＝围墙/绿篱高度（m，Task 7/8，缺省取预设配方；organic-band 为
+   * 株高目标）；postSpacing＝铁艺围栏柱距（m，Task 7，缺省取预设配方）；
+   * density＝绿篱密度（Task 8：formal-hedge 叶卡面密度倍率／organic-band
+   * 线性密度株/m，缺省取预设配方）。可选字段向后兼容（旧项目照常打开，
    * 生成器按预设缺省）。
    */
   preset: string;
-  params: { width: number; height?: number; postSpacing?: number };
+  params: { width: number; height?: number; postSpacing?: number; density?: number };
   seed: number; layerId: string;
 }
 export interface AssetInstance {

@@ -118,7 +118,8 @@ import zelkovaShapeProfileSource from '../assets/legacy/tree/zelkova/zelkovaShap
 // 灌木批 12 资产（第三批迁移）：Materials/ShapeProfile + 灌木家族契约
 // shrub/shrubShapeProfile + shared 四件（几何发射共享件——灌木材质 import 几何侧
 // 冻结卡宽常量，故 11 物种 Geometry 亦须打包；euonymus 材质零几何 import，其
-// Geometry 不在闭包内不打包）。
+// Geometry 不在闭包内不打包——Task 8a 起其冻结卡域常量单源 materialDomains.ts
+// 进材质闭包，随批增列）。
 import shrubShapeProfileSource from '../assets/legacy/tree/shrub/shrubShapeProfile.ts?raw';
 import sharedTreeGeometryMathSource from '../assets/legacy/tree/shared/treeGeometryMath.ts?raw';
 import sharedBarkEmitSource from '../assets/legacy/tree/shared/barkEmit.ts?raw';
@@ -132,6 +133,9 @@ import cercisShapeProfileSource from '../assets/legacy/tree/cercis/cercisShapePr
 import cercisGeometrySource from '../assets/legacy/tree/cercis/cercisGeometry.ts?raw';
 import euonymusMaterialsSource from '../assets/legacy/tree/euonymus/euonymusMaterials.ts?raw';
 import euonymusShapeProfileSource from '../assets/legacy/tree/euonymus/euonymusShapeProfile.ts?raw';
+// Task 8a 迁移第四文件：冬青卫矛冻结卡域常量单源下沉 materialDomains.ts
+// （皮组域基经 fmt 注入 GLSL——材质闭包改经该文件解析）。
+import euonymusMaterialDomainsSource from '../assets/legacy/tree/euonymus/materialDomains.ts?raw';
 import gardeniaMaterialsSource from '../assets/legacy/tree/gardenia/gardeniaMaterials.ts?raw';
 import gardeniaShapeProfileSource from '../assets/legacy/tree/gardenia/gardeniaShapeProfile.ts?raw';
 import gardeniaGeometrySource from '../assets/legacy/tree/gardenia/gardeniaGeometry.ts?raw';
@@ -345,6 +349,7 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/tree/cercis/cercisGeometry.ts': cercisGeometrySource,
   'src/assets/legacy/tree/euonymus/euonymusMaterials.ts': euonymusMaterialsSource,
   'src/assets/legacy/tree/euonymus/euonymusShapeProfile.ts': euonymusShapeProfileSource,
+  'src/assets/legacy/tree/euonymus/materialDomains.ts': euonymusMaterialDomainsSource,
   'src/assets/legacy/tree/gardenia/gardeniaMaterials.ts': gardeniaMaterialsSource,
   'src/assets/legacy/tree/gardenia/gardeniaShapeProfile.ts': gardeniaShapeProfileSource,
   'src/assets/legacy/tree/gardenia/gardeniaGeometry.ts': gardeniaGeometrySource,

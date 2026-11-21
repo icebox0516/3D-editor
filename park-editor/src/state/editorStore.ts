@@ -12,6 +12,7 @@ import {
   DEFAULT_ROAD_PRESET, isRoadPreset, roadPresetOf,
 } from '../generation/roadPresets';
 import { DEFAULT_WALL_PRESET, isWallPreset, wallPresetOf } from '../generation/wallPath';
+import { DEFAULT_HEDGE_PRESET, isHedgePreset, hedgePresetOf } from '../generation/hedgePath';
 import {
   buildTransformCommand, type TransformDelta, type TransformTarget,
 } from '../runtime/transformGizmo';
@@ -120,13 +121,14 @@ interface EditorState {
   ): void;
   setPathParam(
     pathId: string,
-    key: 'width' | 'height' | 'postSpacing',
+    key: 'width' | 'height' | 'postSpacing' | 'density',
     value: number,
   ): void;
   /**
-   * 设置路径预设（计划 Task 6 道路／Task 7 围墙）：预设＝完整配方——单命令
-   * 同改 preset 与配方默认参数（道路＝宽度；围墙＝厚度/高度/柱距，撤销/重做
-   * 一次全覆盖）；未知或相同预设不产生命令。
+   * 设置路径预设（计划 Task 6 道路／Task 7 围墙／Task 8 绿篱）：预设＝完整
+   * 配方——单命令同改 preset 与配方默认参数（道路＝宽度；围墙＝厚度/高度/
+   * 柱距；绿篱＝厚度/高度/密度，撤销/重做一次全覆盖）；未知或相同预设不产生
+   * 命令。
    */
   setPathPreset(pathId: string, preset: string): void;
   /** 绘制携带类别切换（带出该类别默认预设；非路径类别忽略；不进撤销栈）。 */
@@ -425,7 +427,9 @@ export const useEditorStore = create<EditorState>()((set) => ({
     if (!found || found.path.params[key] === value) return;
     const label = found.path.category === 'wall'
       ? key === 'width' ? '调整围墙厚度' : key === 'height' ? '调整围墙高度' : '调整围墙柱距'
-      : '调整道路宽度';
+      : found.path.category === 'hedge'
+        ? key === 'width' ? '调整绿篱厚度' : key === 'height' ? '调整绿篱高度' : '调整绿篱密度'
+        : '调整道路宽度';
     useEditorStore.getState().execute({
       id: crypto.randomUUID(), label, scope: { kind: 'path', id: pathId },
       coalesceKey: `path:${pathId}:params.${key}`,
@@ -454,6 +458,24 @@ export const useEditorStore = create<EditorState>()((set) => ({
       });
       return;
     }
+    if (found.path.category === 'hedge' && isHedgePreset(preset)) {
+      // 绿篱预设＝完整配方（Task 8）：单命令同改预设＋厚度/高度/密度默认
+      //（两预设切换＝同 owner 原位重算，撤销/重做一次覆盖）。
+      const recipe = hedgePresetOf(preset);
+      useEditorStore.getState().execute({
+        id: crypto.randomUUID(), label: '设置绿篱预设', scope: { kind: 'path', id: pathId },
+        patches: [
+          { path: ['paths', found.index, 'preset'], before: found.path.preset, after: preset },
+          { path: ['paths', found.index, 'params', 'width'],
+            before: found.path.params.width, after: recipe.defaultThickness },
+          { path: ['paths', found.index, 'params', 'height'],
+            before: found.path.params.height, after: recipe.defaultHeight },
+          { path: ['paths', found.index, 'params', 'density'],
+            before: found.path.params.density, after: recipe.defaultDensity },
+        ],
+      });
+      return;
+    }
     if (found.path.category !== 'road' || !isRoadPreset(preset)) return;
     const recipe = roadPresetOf(preset);
     useEditorStore.getState().execute({
@@ -466,14 +488,18 @@ export const useEditorStore = create<EditorState>()((set) => ({
     });
   },
   setDrawingPathCategory: (category) => {
-    if (category !== 'road' && category !== 'wall') return;
+    if (category !== 'road' && category !== 'wall' && category !== 'hedge') return;
     set({
       drawingPathCategory: category,
-      drawingPathPreset: category === 'road' ? DEFAULT_ROAD_PRESET : DEFAULT_WALL_PRESET,
+      drawingPathPreset: category === 'road'
+        ? DEFAULT_ROAD_PRESET
+        : category === 'wall' ? DEFAULT_WALL_PRESET : DEFAULT_HEDGE_PRESET,
     });
   },
   setDrawingPathPreset: (preset) => {
-    if (isRoadPreset(preset) || isWallPreset(preset)) set({ drawingPathPreset: preset });
+    if (isRoadPreset(preset) || isWallPreset(preset) || isHedgePreset(preset)) {
+      set({ drawingPathPreset: preset });
+    }
   },
   importReferenceImage: (reference) => {
     const { project, execute } = useEditorStore.getState();

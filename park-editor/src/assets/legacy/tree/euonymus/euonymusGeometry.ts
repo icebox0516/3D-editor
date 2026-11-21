@@ -183,6 +183,11 @@ import type { ChannelSeg } from '../shared/treeGeometryMath';
 import { emitBarkDomainTube, emitBarkDomainBaseCap } from '../shared/barkEmit';
 import type { BarkSink } from '../shared/barkEmit';
 import { emitCardSpatial } from '../shared/cardEmit';
+// 冻结卡域常量单源（Task 8a 迁移第四文件——阶段 1 miscanthus/zephyranthes 同型）：
+// 叶域 uv 常量自此派生不再本地双写；稳定面再导出（消费方 import 路径零改动）。
+import { EUONYMUS_CARD_V_DOMAINS } from './materialDomains';
+
+export { EUONYMUS_CARD_V_DOMAINS };
 
 /** 卡候选描述子：烘焙前先收集（候选 → 通透过滤 → 双包络映射 → 两段式烘焙，冠内
  *  高度权重需存活卡 Y 域）。尺寸/朝向 rng 无条件消费后存 **u 值**（不落域）——
@@ -400,8 +405,8 @@ const SHEAR_TILT_SALT = 13.9;
  *  （叶尖）5.95（<6 守卫——与皮域 v ≥ 6.0 严格隔离）；**u = 卡内横向空间坐标
  *  [0,1]**（r0 左缘 0 / r1 右缘 1——osmanthus 叶卡同契约，修复轮冻结改写；逐卡
  *  相位宿主 = aLeafRand） */
-const LEAF_UV_V_BASE = 0.0;
-const LEAF_UV_V_TIP = 5.95;
+const LEAF_UV_V_BASE = EUONYMUS_CARD_V_DOMAINS.leafCard.vBase;
+const LEAF_UV_V_TIP = EUONYMUS_CARD_V_DOMAINS.leafCard.vTip;
 
 // ── LOD 三档发射计划（家族方法复制——档位只改「发射」，不改骨架决策/rng 消费序）──
 

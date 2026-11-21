@@ -80,7 +80,11 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   // 'high'。列树桩前保持 plant 块连续（§5.5 分组按类别首次出现聚组）。
   { id: 'asset_shrub_camellia', label: '山茶', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_shrub_cercis', label: '紫荆', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
-  { id: 'asset_shrub_euonymus', label: '冬青卫矛', category: 'plant', presets: ['default', 'clipped', 'aurea', 'albo'], level: 'high' },
+  // Task 8a（计划 Task 8 资产迁移段）：冬青卫矛按 Task 3 模式点亮全三档声明
+  // ——几何工厂既有三档能力（旧区 meta levels 三档：lodPlanFor(level) 全档发射），
+  // 适配签名 level/preset 透传不烧死单档；绿篱有机带散布实例经分块实例池按
+  // 距离切档消费（formal-hedge 连续修剪绿篱体走 hedge 生成器，不消费本条目）。
+  { id: 'asset_shrub_euonymus', label: '冬青卫矛', category: 'plant', presets: ['default', 'clipped', 'aurea', 'albo'], level: 'high', levels: ['high', 'mid', 'low'] },
   { id: 'asset_shrub_gardenia', label: '栀子', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_shrub_hibiscus', label: '木槿', category: 'plant', presets: ['default', 'foliage'], level: 'high' },
   { id: 'asset_shrub_nandina', label: '南天竹', category: 'plant', presets: ['default', 'autumn'], level: 'high' },

@@ -69,6 +69,8 @@ function buildArtifactObject(artifact: GeneratedArtifact): OwnedObject {
   const mesh = new THREE.Mesh(geometry, surfaceMaterial);
   mesh.castShadow = true;
   mesh.receiveShadow = true;
+  // 带 alpha 裁切卡的构造体（Task 8 绿篱叶卡）：深度材质按卡形状裁切阴影。
+  if (bundle.depthMaterial) mesh.customDepthMaterial = bundle.depthMaterial;
   // 草皮（Task 4）与土壤/铺装同为落面支撑；半透明水面（Task 4）不投阴影
   // （盆体已投），避免水面以不透明剪影把盆底整片压暗。
   if (artifact.role === 'soil' || artifact.role === 'paving' || artifact.role === 'grass') {

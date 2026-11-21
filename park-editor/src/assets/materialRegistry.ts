@@ -777,6 +777,33 @@ function createWallMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMa
   return { materials: [masonry.material], dispose: masonry.dispose };
 }
 
+/**
+ * 绿篱材质（Task 8，role 单源扩 hedge）：连续修剪绿篱体两材质组——组 0＝
+ * 致密内膛填充（深绿暗基底，叶卡缝隙的背衬——「连续植物体」体量感来源）；
+ * 组 1＝叶卡壳层＝复用冬青卫矛 clipped 卡材质（Task 8a 迁移资产同源——
+ * uv 叶卡冻结域/aLeafRand/aBend 契约与 emitCardSpatial 发射面一致，修剪面
+ * 更均匀的 clipped 变体承载「连续修剪」读向，非光面）；深度材质＝
+ * canopyDepth（alpha 裁切卡阴影）。皮组 bark 不消费（绿篱体无裸干读向），
+ * 即建即弃。
+ */
+function createHedgeMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const bundle = buildEuonymusMaterials('high', 'clipped');
+  bundle.bark.dispose();
+  const interior = createSolidNoiseMaterial(hashString(descriptor.id) ^ 0x2f6a_91d3, {
+    baseColor: [56, 88, 46], colorNoise: 10, roughness: 0.9, roughnessNoise: 0.06,
+    bumpScale: 0.02, repeat: 2.2,
+  });
+  return {
+    materials: [interior.material, bundle.canopy],
+    depthMaterial: bundle.canopyDepth,
+    dispose: () => {
+      interior.dispose();
+      bundle.canopy.dispose();
+      bundle.canopyDepth.dispose();
+    },
+  };
+}
+
 export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
@@ -796,6 +823,7 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
   if (descriptor.role === 'water') return createWaterMaterials(descriptor);
   if (descriptor.role === 'waterShore') return createWaterShoreMaterials(descriptor);
   if (descriptor.role === 'wall') return createWallMaterials(descriptor);
+  if (descriptor.role === 'hedge') return createHedgeMaterials(descriptor);
   if (descriptor.role !== MATERIAL_ROLES.plant || !descriptor.assetId) {
     throw new Error(`Artifact material role is not implemented: ${descriptor.role}`);
   }
