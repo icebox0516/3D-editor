@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ASSET_CATALOG } from '../assets/catalog';
 import { REFERENCE_IMAGE_NODE_ID } from '../domain/sceneTree';
 import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
+import { ROAD_PRESET_CATALOG, roadPresetOf } from '../generation/roadPresets';
 import { generatableRegionCategories } from '../generation/regionCatalog';
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
@@ -63,12 +64,16 @@ function InteractionContext() {
   const tool = useEditorStore((state) => state.tool);
   const placingAssetId = useEditorStore((state) => state.placingAssetId);
   const draft = useEditorStore((state) => state.draft);
+  const drawingPathPreset = useEditorStore((state) => state.drawingPathPreset);
+  const setDrawingPathPreset = useEditorStore((state) => state.setDrawingPathPreset);
   const placingEntry = tool === 'place-asset' && placingAssetId
     ? ASSET_CATALOG.find((entry) => entry.id === placingAssetId)
     : undefined;
   const toolLabel = tool === 'draw-region' ? '绘制区域'
     : tool === 'draw-path' ? '绘制道路'
       : '放置资产';
+  // 绘制中可选类别＋预设（计划 Task 6）：draw-path 携带当前预设＋默认宽度完成。
+  const drawingRecipe = roadPresetOf(drawingPathPreset);
   return (
     <div data-testid="interaction-fields" role="group" aria-label="绘制与放置">
       <h2>{toolLabel}</h2>
@@ -77,6 +82,26 @@ function InteractionContext() {
           <dt>资产</dt><dd>{placingEntry.label}</dd>
           <dt>预设</dt><dd>{placingEntry.presets[0] ?? '默认'}</dd>
         </dl>
+      )}
+      {tool === 'draw-path' && (
+        <>
+          <label>
+            预设
+            <select
+              aria-label="绘制道路预设"
+              value={drawingRecipe.id}
+              onChange={(event) => setDrawingPathPreset(event.target.value)}
+            >
+              {ROAD_PRESET_CATALOG.map((preset) => (
+                <option key={preset.id} value={preset.id}>{preset.label}</option>
+              ))}
+            </select>
+          </label>
+          <dl>
+            <dt>类别</dt><dd>道路</dd>
+            <dt>默认宽度</dt><dd>{drawingRecipe.defaultWidth.toFixed(1)} m</dd>
+          </dl>
+        </>
       )}
       {tool !== 'place-asset' && (
         <dl>
@@ -192,6 +217,7 @@ export function ContextPanel() {
   const setRegionPreset = useEditorStore((state) => state.setRegionPreset);
   const setRegionParam = useEditorStore((state) => state.setRegionParam);
   const setPathParam = useEditorStore((state) => state.setPathParam);
+  const setPathPreset = useEditorStore((state) => state.setPathPreset);
   const updateAssetTransform = useEditorStore((state) => state.updateAssetTransform);
   const updateReferenceImage = useEditorStore((state) => state.updateReferenceImage);
   const resetReferenceImage = useEditorStore((state) => state.resetReferenceImage);
@@ -369,9 +395,22 @@ export function ContextPanel() {
                   )}
                   <dl>
                     <dt>类别</dt><dd>道路</dd>
-                    <dt>预设</dt><dd>透水砖</dd>
                     <dt>长度</dt><dd>{polylineLength(selectedPath.points).toFixed(2)} m</dd>
                   </dl>
+                  {/* 道路预设下拉激活（计划 Task 6）：替换静态文本；切换＝单命令同改
+                      预设与默认宽度（撤销/重做一次覆盖）。 */}
+                  <label>
+                    预设
+                    <select
+                      aria-label="道路预设"
+                      value={selectedPath.preset}
+                      onChange={(event) => setPathPreset(selectedPath.id, event.target.value)}
+                    >
+                      {ROAD_PRESET_CATALOG.map((preset) => (
+                        <option key={preset.id} value={preset.id}>{preset.label}</option>
+                      ))}
+                    </select>
+                  </label>
                   <NumberField
                     label="宽度" ariaLabel="道路宽度" min={0.5} max={8} step={0.1}
                     value={selectedPath.params.width}

@@ -451,6 +451,70 @@ interface PlazaPatternUniforms {
 function createPlazaPavingMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   const preset = (descriptor.preset ?? 'concrete') as PlazaPresetId;
   const params = PLAZA_PAVING_PARAMS[preset] ?? PLAZA_PAVING_PARAMS.concrete;
+  return createPatternPavingMaterials(descriptor, params, 'plaza-paving', 'plazaPattern');
+}
+
+// ── 道路铺装表面（Task 6）：四预设路面＋车行双侧人行道，同一分格 shader ───────
+// 道路几何 UV 同为世界米（ShapeGeometry）；表面 id 与 generation/roadPresets
+// 的 surfacePreset/sidewalk.surfacePreset 逐字一致（单测交叉锁定；广场预设
+// id 域与道路 id 域不相交——路由按成员判定，互不抢占）。
+
+/** 道路铺装表面 id（透水砖步行/混凝土步行/沥青车行/混凝土车行/人行道）。 */
+export type RoadSurfaceId =
+  | 'permeable-paver'
+  | 'concrete-pedestrian'
+  | 'asphalt-vehicle'
+  | 'concrete-vehicle'
+  | 'road-sidewalk';
+
+/** 道路表面分格参数单源（Task 6）：与广场共用 PlazaPavingParams 形状。 */
+export const ROAD_PAVING_PARAMS: Record<RoadSurfaceId, PlazaPavingParams> = {
+  // 透水砖步行：200×100 标准砖隔行半砖错缝、8mm 缝——与阶段 1 透水砖同族暖灰红。
+  'permeable-paver': {
+    cellX: 0.2, cellY: 0.1, joint: 0.008, stagger: 0.5,
+    baseColor: [186, 172, 155], cellTint: 0.08, fineNoise: 0.05,
+    roughness: 0.92, gridless: false,
+  },
+  // 混凝土步行：1.5m 分格（人行板伸缩缝）、无错缝、偏亮冷灰（轻量铺装读向）。
+  'concrete-pedestrian': {
+    cellX: 1.5, cellY: 1.5, joint: 0.01, stagger: 0,
+    baseColor: [170, 167, 159], cellTint: 0.05, fineNoise: 0.04,
+    roughness: 0.9, gridless: false,
+  },
+  // 沥青车行：无格深灰细粒（骨料斑点），高粗糙度。
+  'asphalt-vehicle': {
+    cellX: 1, cellY: 1, joint: 0, stagger: 0,
+    baseColor: [72, 72, 74], cellTint: 0, fineNoise: 0.12,
+    roughness: 0.96, gridless: true,
+  },
+  // 混凝土车行：3m 大格伸缩缝、无错缝、较步行版更深的中灰（重载铺装读向）。
+  'concrete-vehicle': {
+    cellX: 3, cellY: 3, joint: 0.012, stagger: 0,
+    baseColor: [150, 148, 142], cellTint: 0.06, fineNoise: 0.05,
+    roughness: 0.9, gridless: false,
+  },
+  // 车行双侧人行道：300×150 小板隔行半板错缝、浅冷灰（与路面明显区分）。
+  'road-sidewalk': {
+    cellX: 0.3, cellY: 0.15, joint: 0.01, stagger: 0.5,
+    baseColor: [178, 174, 164], cellTint: 0.07, fineNoise: 0.04,
+    roughness: 0.9, gridless: false,
+  },
+};
+
+/** 道路铺装 shader 材质（Task 6）：广场同款分格 builder，uniforms 挂 roadPattern。 */
+function createRoadPavingMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const surface = (descriptor.preset ?? 'permeable-paver') as RoadSurfaceId;
+  const params = ROAD_PAVING_PARAMS[surface] ?? ROAD_PAVING_PARAMS['permeable-paver'];
+  return createPatternPavingMaterials(descriptor, params, `road-paving`, 'roadPattern');
+}
+
+/** 分格铺装 shader 共用 builder（广场/道路两表面族，Task 6 起共用）。 */
+function createPatternPavingMaterials(
+  descriptor: ArtifactMaterialDescriptor,
+  params: PlazaPavingParams,
+  cacheKeyPrefix: string,
+  userDataKey: string,
+): ArtifactMaterials {
   // 基色按本注册表既定 sRGB 约定消费（重门评审处置①）：DataTexture 路径靠
   // texture.colorSpace=SRGBColorSpace 采样转换，本 shader 路径无贴图——经
   // Color.setRGB(…, SRGBColorSpace) 显式 sRGB→linear（数值构造器直写线性
@@ -476,7 +540,7 @@ function createPlazaPavingMaterials(descriptor: ArtifactMaterialDescriptor): Art
   };
   const material = new THREE.MeshStandardMaterial({ roughness: params.roughness, metalness: 0 });
   material.defines = { USE_UV: '' };
-  material.userData.plazaPattern = uniforms;
+  material.userData[userDataKey] = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -521,7 +585,7 @@ function createPlazaPavingMaterials(descriptor: ArtifactMaterialDescriptor): Art
       }`,
     );
   };
-  material.customProgramCacheKey = () => `plaza-paving:${preset}`;
+  material.customProgramCacheKey = () => `${cacheKeyPrefix}:${descriptor.preset ?? 'default'}`;
   return {
     materials: [material],
     dispose: () => material.dispose(),
@@ -695,8 +759,13 @@ function createWaterShoreMaterials(descriptor: ArtifactMaterialDescriptor): Arti
 export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
-  // 广场铺装（Task 5）：preset 随行＝shader 分格四预设；道路铺装（preset 缺省）
-  // 保持阶段 1 DataTexture 透水砖路径。
+  // 广场铺装（Task 5）：preset 随行＝shader 分格四预设；道路铺装（Task 6）：
+  // 表面 id 命中 ROAD_PAVING_PARAMS 走道路分格（含人行道）；preset 缺省保持
+  // 阶段 1 DataTexture 透水砖路径。两族 id 域不相交，按成员判定互不抢占。
+  if (descriptor.role === 'paving' && descriptor.preset !== undefined
+    && descriptor.preset in ROAD_PAVING_PARAMS) {
+    return createRoadPavingMaterials(descriptor);
+  }
   if (descriptor.role === 'paving' && descriptor.preset !== undefined) {
     return createPlazaPavingMaterials(descriptor);
   }

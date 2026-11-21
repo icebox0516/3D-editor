@@ -9,6 +9,9 @@ import { ASSET_CATALOG, morphSeedOf } from '../assets/catalog';
 import type { ProceduralAssetId } from '../assets/types';
 import type { RecoveryRecord } from '../persistence/recoveryDb';
 import {
+  DEFAULT_ROAD_PRESET, isRoadPreset, roadPresetOf, type RoadPresetId,
+} from '../generation/roadPresets';
+import {
   buildTransformCommand, type TransformDelta, type TransformTarget,
 } from '../runtime/transformGizmo';
 
@@ -75,6 +78,11 @@ interface EditorState {
   placingAssetId: ProceduralAssetId | null;
   /** 放置携带的预设（计划 Task 2 Step 5）：来自资产卡所选预设，落点写入实例。 */
   placingAssetPreset: string | null;
+  /**
+   * 绘制携带的道路预设（计划 Task 6）：draw-path 完成时写入新路径（类别＋
+   * 预设＋默认宽度）。工作区偏好语义，不进撤销栈、reset 不重置。
+   */
+  drawingPathPreset: RoadPresetId;
   cursor: Vec2 | null; draft: DraftOutline | null;
   generation: Record<string, GenerationState>;
   fileStatus: FileStatus | null; saveBusy: boolean;
@@ -108,6 +116,13 @@ interface EditorState {
     value: number,
   ): void;
   setPathParam(pathId: string, key: 'width', value: number): void;
+  /**
+   * 设置道路预设（计划 Task 6）：预设＝完整配方——单命令同改 preset 与默认
+   * 宽度（撤销/重做一次覆盖两者）；未知或相同预设不产生命令。
+   */
+  setPathPreset(pathId: string, preset: string): void;
+  /** 绘制携带预设切换（未知 id 忽略；不进撤销栈）。 */
+  setDrawingPathPreset(preset: string): void;
   /** 导入参考底图：一条命令同时写 referenceImage 与参考图层 visible（Task 8）。 */
   importReferenceImage(reference: ReferenceImage): void;
   /** 底图变换经 update-reference-image 补丁命令，手势/输入可按 coalesceKey 合并。 */
@@ -176,6 +191,7 @@ function findAsset(project: ParkProject, assetId: string): { index: number; asse
 export const useEditorStore = create<EditorState>()((set) => ({
   project: createDefaultProject(), revision: 0, selection: null, tool: 'select',
   placingAssetId: null, placingAssetPreset: null,
+  drawingPathPreset: DEFAULT_ROAD_PRESET,
   cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
   ui: { layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false }, pure3d: false },
   undoStack: [], redoStack: [],
@@ -401,6 +417,23 @@ export const useEditorStore = create<EditorState>()((set) => ({
       coalesceKey: `path:${pathId}:params.${key}`,
       patches: [{ path: ['paths', found.index, 'params', key], before: found.path.params[key], after: value }],
     });
+  },
+  setPathPreset: (pathId, preset) => {
+    const { project } = useEditorStore.getState();
+    const found = findPath(project, pathId);
+    if (!found || !isRoadPreset(preset) || found.path.preset === preset) return;
+    const recipe = roadPresetOf(preset);
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '设置道路预设', scope: { kind: 'path', id: pathId },
+      patches: [
+        { path: ['paths', found.index, 'preset'], before: found.path.preset, after: preset },
+        { path: ['paths', found.index, 'params', 'width'],
+          before: found.path.params.width, after: recipe.defaultWidth },
+      ],
+    });
+  },
+  setDrawingPathPreset: (preset) => {
+    if (isRoadPreset(preset)) set({ drawingPathPreset: preset });
   },
   importReferenceImage: (reference) => {
     const { project, execute } = useEditorStore.getState();
