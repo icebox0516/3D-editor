@@ -35,6 +35,11 @@ export interface GeneratedArtifact {
   /** 与 AssetInstance.assetId 同型：开放字符串（资产 id 域真相源在 src/assets）。 */
   assetId?: string;
   preset?: string;
+  /**
+   * 实例类 artifact 的形态 seed（与 AssetInstance.seed 同型，Task 12）：脱离
+   * 枚举据此为独立资产保留同一形态身份（assetId/preset/seed ⇒ 同几何）。
+   */
+  seed?: number;
   instances?: Float32Array;
   /**
    * 散布产物标记（Task 3 Step 4 分块接线）：花坛等成片散布的实例表 artifact

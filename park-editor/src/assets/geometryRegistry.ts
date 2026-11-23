@@ -1030,6 +1030,9 @@ export function buildAssetLods(
     role: MATERIAL_ROLES.plant,
     assetId: request.assetId,
     preset: request.preset,
+    // 形态 seed 随 artifact 携带（Task 12 脱离枚举）：脱离为独立资产时保留
+    // 同一形态身份（assetId/preset/seed ⇒ 同几何），不改变株形。
+    seed: request.seed,
     lods,
   };
 }

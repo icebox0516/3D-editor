@@ -99,7 +99,8 @@ const WALL_OWNER_ID_PREFIX = 'wall:';
 /** 绿篱 owner 前缀（Task 8）：hedge 类别路径逐条独立 owner，id = `hedge:<pathId>`。 */
 const HEDGE_OWNER_ID_PREFIX = 'hedge:';
 const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
-const hedgeOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${HEDGE_OWNER_ID_PREFIX}${pathId}` });
+/** 绿篱 owner（Task 8 起 per-path；Task 12 脱离枚举复用同一 id 约定）。 */
+export const hedgeOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${HEDGE_OWNER_ID_PREFIX}${pathId}` });
 const roadTrackKeyPrefix = `path-network:${ROAD_OWNER_ID_PREFIX}`;
 const wallTrackKeyPrefix = `path-network:${WALL_OWNER_ID_PREFIX}`;
 const hedgeTrackKeyPrefix = `path-network:${HEDGE_OWNER_ID_PREFIX}`;
@@ -196,12 +197,16 @@ export class GenerationController {
       });
       return;
     }
-    this.options.cache.accept(message);
+    // Task 12 脱离后散布剔除：设计源已置脱离标记的 owner，结果入口剔除散布
+    // artifact（缓存/画面/快照同源只留表面构造）；散布此时以独立资产 owner
+    // 单独生成。标记随源 JSON 变化触发重算，撤销脱离即整体恢复派生散布。
+    const accepted = this.stripDetachedScatter(message);
+    this.options.cache.accept(accepted);
     // Task 3 Step 4 分块接线：散布产物（scatter 实例表）由控制器组块，渲染经
     // InstancedPool；独立资产/表面构造类 artifact 仍逐个 Mesh。块大小初始
     // cell 8m（冒烟后按数据定档并记档依据）。
-    const chunks = buildChunksOf(message.artifacts);
-    this.options.reconciler.apply(owner, message.artifacts, chunks);
+    const chunks = buildChunksOf(accepted.artifacts);
+    this.options.reconciler.apply(owner, accepted.artifacts, chunks);
     if (track) {
       if (inflight?.taskId === message.taskId) track.inflight = null;
       if (inflight) track.displayedJson = inflight.json;
@@ -218,6 +223,21 @@ export class GenerationController {
   /** 诊断用：已完成/被忽略任务的实测记录拷贝。 */
   generationLog(): GenerationLogEntry[] {
     return this.log.map((entry) => ({ ...entry }));
+  }
+
+  /**
+   * 脱离后散布剔除（计划 Task 12）：owner 对应设计源（区域/绿篱路径）已置
+   * `assetsDetached` 时，成功结果在进缓存/画面前剔除全部 scatter artifact——
+   * Worker 构造不变，剔除只在主线程结果入口。以 latestProject（每次修订同步
+   * 刷新）为判据：标记翻转在请求提交前已生效，在途旧结果经 ledger 过期丢弃。
+   */
+  private stripDetachedScatter(message: GenerateSuccess): GenerateSuccess {
+    const project = this.latestProject;
+    if (!project) return message;
+    const detached = ownerKindOfDetached(project, message.owner);
+    if (!detached) return message;
+    const artifacts = message.artifacts.filter((artifact) => artifact.scatter !== true);
+    return artifacts.length === message.artifacts.length ? message : { ...message, artifacts };
   }
 
   dispose(): void {
@@ -479,4 +499,19 @@ function ownerFromKey(key: string): OwnerRef {
   if (kind === 'region') return { kind: 'region', id };
   if (kind === 'asset') return { kind: 'asset', id };
   return { kind: 'path-network', id };
+}
+
+/**
+ * 该 owner 的设计源是否已置资产层脱离标记（计划 Task 12）：region→区域；
+ * `hedge:<id>`→绿篱路径；其余 owner（asset/道路分量/围墙）无派生资产层。
+ */
+function ownerKindOfDetached(project: ParkProject, owner: OwnerRef): boolean {
+  if (owner.kind === 'region') {
+    return project.regions.find((region) => region.id === owner.id)?.assetsDetached === true;
+  }
+  if (owner.kind === 'path-network' && owner.id.startsWith(HEDGE_OWNER_ID_PREFIX)) {
+    const pathId = owner.id.slice(HEDGE_OWNER_ID_PREFIX.length);
+    return project.paths.find((path) => path.id === pathId)?.assetsDetached === true;
+  }
+  return false;
 }

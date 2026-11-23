@@ -20,6 +20,10 @@ import {
   buildTransformCommand, type TransformDelta, type TransformTarget,
 } from '../runtime/transformGizmo';
 import { hashString } from '../runtime/drawingController';
+import {
+  detachOwnerOf, detachSourceNameOf, enumerateDetachAssets,
+  type DetachInstanceSource, type DetachTarget,
+} from '../generation/detachAssets';
 
 /**
  * 工具集（计划 Task 2 Step 3）：删除「平移」工具——导航改由中键/滚轮手势承担；
@@ -184,6 +188,7 @@ interface EditorState {
   setGenerationState(owner: OwnerRef, state: GenerationState): void;
   clearGenerationState(owner: OwnerRef): void;
   setRecoveryPrompt(prompt: RecoveryPrompt | null): void;
+  detachAssetLayer(target: DetachTarget, cache: DetachInstanceSource): void;
 }
 
 const generationKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
@@ -743,4 +748,52 @@ export const useEditorStore = create<EditorState>()((set) => ({
     return { generation };
   }),
   setRecoveryPrompt: (prompt) => set({ recoveryPrompt: prompt }),
+  /**
+   * 脱离资产层（计划 Task 12，spec §4.7）：单命令「置设计源脱离标记＋按稳定
+   * 序追加全部独立资产」。撤销＝一条命令删除这些独立资产、恢复派生态（源在
+   * 脱离后已重生成时，派生按源当前状态重算，不回滚源——补丁只碰标记与
+   * assets）；重做复用原独立 ID（补丁 after 承载原对象，不重新分配）。映射
+   * 只存在会话撤销栈（N014）：保存只存独立资产与脱离标记，不存命令历史。
+   * 空实例表/已脱离/目标无派生资产层时不产生命令。
+   */
+  detachAssetLayer: (target, cache) => {
+    const { project, execute } = useEditorStore.getState();
+    const owner = detachOwnerOf(project, target);
+    if (!owner) return;
+    const sourceName = detachSourceNameOf(project, target);
+    if (!sourceName) return;
+    if (target.kind === 'region') {
+      const found = findRegion(project, target.id);
+      if (!found || found.region.assetsDetached) return;
+      const assets = enumerateDetachAssets(cache.get(owner), sourceName);
+      if (assets.length === 0) return;
+      const patches: FieldPatch[] = [
+        { path: ['regions', found.index, 'assetsDetached'], before: found.region.assetsDetached, after: true },
+        ...assets.map((asset, offset) => ({
+          path: ['assets', project.assets.length + offset] as const,
+          before: undefined,
+          after: asset,
+        })),
+      ];
+      execute({
+        id: crypto.randomUUID(), label: '脱离资产层', scope: { kind: 'region', id: target.id }, patches,
+      });
+      return;
+    }
+    const found = findPath(project, target.id);
+    if (!found || found.path.assetsDetached) return;
+    const assets = enumerateDetachAssets(cache.get(owner), sourceName);
+    if (assets.length === 0) return;
+    const patches: FieldPatch[] = [
+      { path: ['paths', found.index, 'assetsDetached'], before: found.path.assetsDetached, after: true },
+      ...assets.map((asset, offset) => ({
+        path: ['assets', project.assets.length + offset] as const,
+        before: undefined,
+        after: asset,
+      })),
+    ];
+    execute({
+      id: crypto.randomUUID(), label: '脱离资产层', scope: { kind: 'path', id: target.id }, patches,
+    });
+  },
 }));

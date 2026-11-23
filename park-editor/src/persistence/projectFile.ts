@@ -44,6 +44,9 @@ const regionSchema = z.strictObject({
   }),
   seed: finiteNumber,
   layerId: z.string(),
+  // Task 12 资产层整体脱离标记：脱离后该区域只重算表面构造、不再生成散布
+  // 资产（独立资产已入 assets）；随项目保存/重开，保证重开不重复生成。
+  assetsDetached: z.boolean().optional(),
 }).superRefine((region, ctx) => {
   for (const message of validatePolygon(region.outline)) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, message: `区域「${region.name}」${message}` });
@@ -65,6 +68,8 @@ const pathSchema = z.strictObject({
   }),
   seed: finiteNumber,
   layerId: z.string(),
+  // Task 12 资产层整体脱离标记（语义同区域；仅 organic-band 绿篱消费）。
+  assetsDetached: z.boolean().optional(),
 });
 
 const assetSchema = z.strictObject({

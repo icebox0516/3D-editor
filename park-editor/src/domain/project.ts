@@ -31,6 +31,13 @@ export interface Region {
     aisleWidth?: number;
   };
   seed: number; layerId: string;
+  /**
+   * 资产层已整体脱离（计划 Task 12，spec §4.7）：该区域当前派生资产实例已全部
+   * 转为独立资产（进入 `assets`）——后续预设/参数修改只重算表面构造（土壤/
+   * 边缘等），不再生成散布资产；撤销脱离即移除标记恢复派生态。持久字段：
+   * 随项目保存/重开，保证重开后不重复生成已脱离的派生资产。
+   */
+  assetsDetached?: boolean;
 }
 export interface ParkPath {
   id: string; kind: 'path'; points: Vec2[]; category: PathCategory;
@@ -46,6 +53,12 @@ export interface ParkPath {
   preset: string;
   params: { width: number; height?: number; postSpacing?: number; density?: number };
   seed: number; layerId: string;
+  /**
+   * 资产层已整体脱离（计划 Task 12，spec §4.7，语义同 Region.assetsDetached）：
+   * 仅对带散布资产层的路径（organic-band 绿篱）有意义；脱离后该路径不再生成
+   * 散布实例，构造表面（若有）仍随设计源重算。
+   */
+  assetsDetached?: boolean;
 }
 export interface AssetInstance {
   id: string; kind: 'asset'; assetId: string; name: string; preset: string; seed: number; layerId: string;

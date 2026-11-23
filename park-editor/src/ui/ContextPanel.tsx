@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { ASSET_CATALOG } from '../assets/catalog';
 import { REFERENCE_IMAGE_NODE_ID } from '../domain/sceneTree';
 import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
+import { getEditorRuntime } from '../runtime/editorRuntime';
+import {
+  detachOwnerOf, detachSourceNameOf, enumerateDetachAssets, type DetachTarget,
+} from '../generation/detachAssets';
 import { ROAD_PRESET_CATALOG, roadPresetOf } from '../generation/roadPresets';
 import { WALL_PRESET_CATALOG, isWallPreset, wallPresetOf } from '../generation/wallPath';
 import { HEDGE_PRESET_CATALOG, isHedgePreset, hedgePresetOf } from '../generation/hedgePath';
@@ -395,6 +399,58 @@ function ParkingFields({ region }: { region: Region }) {
   );
 }
 
+/**
+ * 脱离资产层入口（计划 Task 12，spec §4.7）：整体把该设计源当前派生资产实例
+ * 表转为独立资产——带确认提示（株数＋后果）；实例表经运行时缓存只读视图读取，
+ * 生成未就绪或已脱离时禁用。仅对有派生资产层的设计源显示（花坛区域/有机绿篱带）。
+ */
+function DetachAssetLayerButton({ target, sourceName }: { target: DetachTarget; sourceName: string | null }) {
+  const detachAssetLayer = useEditorStore((state) => state.detachAssetLayer);
+  const detached = useEditorStore((state) => (target.kind === 'region'
+    ? state.project.regions.find((region) => region.id === target.id)?.assetsDetached
+    : state.project.paths.find((path) => path.id === target.id)?.assetsDetached));
+  const ready = useEditorStore((state) => {
+    const project = state.project;
+    const owner = detachOwnerOf(project, target);
+    return owner ? state.generation[`${owner.kind}:${owner.id}`]?.status === 'ready' : false;
+  });
+  const disabled = detached === true || !ready;
+  const title = detached === true
+    ? '资产层已脱离：独立资产在资产图层逐株编辑；撤销脱离（Ctrl+Z）可恢复派生态'
+    : !ready
+      ? '等待该对象生成完成后可脱离资产层'
+      : '把该对象的全部派生植物转为独立资产（此后预设/参数修改不再重算这些植物）';
+  const run = () => {
+    const state = useEditorStore.getState();
+    const owner = detachOwnerOf(state.project, target);
+    const cache = getEditorRuntime()?.cache;
+    if (!owner || !cache || !sourceName) return;
+    const count = enumerateDetachAssets(cache.get(owner), sourceName).length;
+    if (count === 0) return;
+    const sourceLabel = target.kind === 'region' ? '区域' : '路径';
+    const confirmed = window.confirm(
+      `脱离资产层：将把${sourceLabel}「${sourceName}」的 ${count} 株派生植物转为独立资产。`
+      + '此后预设/参数修改只重算表面构造、不再重算这些植物（表面构造仍随源管理）；'
+      + '脱离可撤销恢复派生态，保存后独立资产长期保留。确定脱离？',
+    );
+    if (!confirmed) return;
+    detachAssetLayer(target, cache);
+  };
+  return (
+    <div className="detach-entry" role="group" aria-label="脱离资产层">
+      <button
+        type="button"
+        data-testid="detach-asset-layer"
+        disabled={disabled}
+        title={title}
+        onClick={run}
+      >
+        脱离资产层
+      </button>
+    </div>
+  );
+}
+
 /** 空闲上下文＝园区全局属性（计划 Task 1 Step 4）。 */
 function GlobalContext() {
   const project = useEditorStore((state) => state.project);
@@ -664,6 +720,12 @@ export function ContextPanel() {
                   {selectedRegion.category === 'parking' && (
                     <ParkingFields region={selectedRegion} />
                   )}
+                  {selectedRegion.category === 'flowerbed' && (
+                    <DetachAssetLayerButton
+                      target={{ kind: 'region', id: selectedRegion.id }}
+                      sourceName={selectedRegion.name}
+                    />
+                  )}
                   {/* 边线转路径入口（计划 Task 10）：入口按钮决定默认类别（围墙/
                       绿篱）；进入点选起止边＋滑杆实时预览，确认才建快照。 */}
                   <div className="edge-reuse-entry" role="group" aria-label="边线转路径">
@@ -803,6 +865,13 @@ export function ContextPanel() {
                     value={selectedPath.params.density ?? hedgePresetOf(selectedPath.preset).defaultDensity}
                     onCommit={(value) => setPathParam(selectedPath.id, 'density', value)}
                   />
+                  {/* 有机绿篱带＝散布资产层（Task 12 脱离入口；修剪绿篱体是构造，无脱离）。 */}
+                  {selectedPath.preset === 'organic-band' && (
+                    <DetachAssetLayerButton
+                      target={{ kind: 'path', id: selectedPath.id }}
+                      sourceName={detachSourceNameOf(project, { kind: 'path', id: selectedPath.id })}
+                    />
+                  )}
                 </div>
               )}
               {selectedPath && selectedPath.category === 'road' && (
