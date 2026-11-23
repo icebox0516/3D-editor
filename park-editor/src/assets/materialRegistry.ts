@@ -508,6 +508,51 @@ function createRoadPavingMaterials(descriptor: ArtifactMaterialDescriptor): Arti
   return createPatternPavingMaterials(descriptor, params, `road-paving`, 'roadPattern');
 }
 
+// ── 停车场表面与标线（Task 11） ─────────────────────────────────────────────
+
+/** 停车场铺装预设 id（与 editorStore REGION_PRESET_CATALOG parking 预设一致）。 */
+export type ParkingPresetId = 'asphalt-marked' | 'paving-only';
+
+/**
+ * 停车场铺装分格参数单源（Task 11）：沥青划线＝车行沥青同族深灰无格；
+ * 仅铺装＝素铺装（无标线读向下略提亮的中性面）。
+ */
+export const PARKING_PAVING_PARAMS: Record<ParkingPresetId, PlazaPavingParams> = {
+  'asphalt-marked': {
+    cellX: 1, cellY: 1, joint: 0, stagger: 0,
+    baseColor: [72, 72, 74], cellTint: 0, fineNoise: 0.12,
+    roughness: 0.96, gridless: true,
+  },
+  'paving-only': {
+    cellX: 1, cellY: 1, joint: 0, stagger: 0,
+    baseColor: [88, 88, 90], cellTint: 0, fineNoise: 0.1,
+    roughness: 0.95, gridless: true,
+  },
+};
+
+/** 停车场铺装 shader 材质：分格共用 builder，uniforms 挂 parkingPattern。 */
+function createParkingPavingMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const preset = (descriptor.preset ?? 'asphalt-marked') as ParkingPresetId;
+  const params = PARKING_PAVING_PARAMS[preset] ?? PARKING_PAVING_PARAMS['asphalt-marked'];
+  return createPatternPavingMaterials(descriptor, params, 'parking-paving', 'parkingPattern');
+}
+
+/**
+ * 停车标线材质（Task 11，role 单源扩 parkingMark）：白色路漆细条——近白基色
+ * ＋轻微噪波（磨损读向），比路面略光滑（漆面）。标线噪声由几何侧 seed 扰动
+ * 承载（线长 ±2cm），材质侧仅 hashString(descriptor.id) 恒定颗粒。
+ */
+function createParkingMarkMaterials(descriptor: ArtifactMaterialDescriptor): ArtifactMaterials {
+  const paint = createSolidNoiseMaterial(hashString(descriptor.id), {
+    baseColor: [236, 236, 230], colorNoise: 6, roughness: 0.66, roughnessNoise: 0.04,
+    bumpScale: 0.002, repeat: 1.6,
+  });
+  return {
+    materials: [paint.material],
+    dispose: paint.dispose,
+  };
+}
+
 /** 分格铺装 shader 共用 builder（广场/道路两表面族，Task 6 起共用）。 */
 function createPatternPavingMaterials(
   descriptor: ArtifactMaterialDescriptor,
@@ -808,11 +853,16 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
   if (descriptor.role === 'soil') return createSoilMaterials(descriptor);
   if (descriptor.role === 'border') return createBorderMaterials(descriptor);
   // 广场铺装（Task 5）：preset 随行＝shader 分格四预设；道路铺装（Task 6）：
-  // 表面 id 命中 ROAD_PAVING_PARAMS 走道路分格（含人行道）；preset 缺省保持
-  // 阶段 1 DataTexture 透水砖路径。两族 id 域不相交，按成员判定互不抢占。
+  // 表面 id 命中 ROAD_PAVING_PARAMS 走道路分格（含人行道）；停车场铺装
+  // （Task 11）：preset 命中 PARKING_PAVING_PARAMS；preset 缺省保持阶段 1
+  // DataTexture 透水砖路径。各族 id 域不相交，按成员判定互不抢占。
   if (descriptor.role === 'paving' && descriptor.preset !== undefined
     && descriptor.preset in ROAD_PAVING_PARAMS) {
     return createRoadPavingMaterials(descriptor);
+  }
+  if (descriptor.role === 'paving' && descriptor.preset !== undefined
+    && descriptor.preset in PARKING_PAVING_PARAMS) {
+    return createParkingPavingMaterials(descriptor);
   }
   if (descriptor.role === 'paving' && descriptor.preset !== undefined) {
     return createPlazaPavingMaterials(descriptor);
@@ -824,6 +874,7 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
   if (descriptor.role === 'waterShore') return createWaterShoreMaterials(descriptor);
   if (descriptor.role === 'wall') return createWallMaterials(descriptor);
   if (descriptor.role === 'hedge') return createHedgeMaterials(descriptor);
+  if (descriptor.role === 'parkingMark') return createParkingMarkMaterials(descriptor);
   if (descriptor.role !== MATERIAL_ROLES.plant || !descriptor.assetId) {
     throw new Error(`Artifact material role is not implemented: ${descriptor.role}`);
   }

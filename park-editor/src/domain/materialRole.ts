@@ -13,7 +13,8 @@
  * 现有角色：soil/border/paving/curb/plant（阶段 1）；Task 4 扩展
  * grass/water/waterShore；Task 7 扩展 wall（实体围墙/铁艺围栏共用角色，
  * preset 随行驱动材质视觉）；Task 8 扩展 hedge（连续修剪绿篱体——内膛＋
- * 叶卡两材质组，卡视觉复用冬青卫矛 clipped 材质）。
+ * 叶卡两材质组，卡视觉复用冬青卫矛 clipped 材质）；Task 11 扩展
+ * parkingMark（停车标线白漆——薄漆条几何，seed 噪声随行）。
  */
 export const MATERIAL_ROLES = {
   soil: 'soil',
@@ -26,6 +27,7 @@ export const MATERIAL_ROLES = {
   waterShore: 'waterShore',
   wall: 'wall',
   hedge: 'hedge',
+  parkingMark: 'parkingMark',
 } as const;
 
 export type MaterialRole = keyof typeof MATERIAL_ROLES;

@@ -172,10 +172,10 @@ test('grass generates immediately on category select, presets recompute in place
   expect(snapshot!.children[0]!.type).toBe('Mesh');
   expect(snapshot!.children[0]!.supportSurface).toBe(true);
 
-  // 渐进点亮：类别下拉只含已注册类别（未分类＋草地/花坛/水面/广场〔Task 5〕），停车场不可见不可触发。
+  // 渐进点亮：类别下拉只含已注册类别（未分类＋草地/花坛/水面/广场〔Task 5〕＋停车场〔Task 11〕）。
   const options = await page.getByRole('combobox', { name: '区域类别' })
     .locator('option').evaluateAll((elements) => elements.map((option) => (option as HTMLOptionElement).value));
-  expect(options).toEqual(['', 'grass', 'flowerbed', 'water', 'plaza']);
+  expect(options).toEqual(['', 'grass', 'flowerbed', 'water', 'plaza', 'parking']);
 
   // 换预设原位重算：自然草地（默认起伏 0.05）与养护草坪（0.02）画面不同。
   await page.getByRole('combobox', { name: '区域预设' }).selectOption('natural-meadow');

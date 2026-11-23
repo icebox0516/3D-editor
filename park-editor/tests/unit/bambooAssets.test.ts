@@ -90,7 +90,10 @@ describe('bamboo geometry migration', () => {
         }
       }
     }
-  });
+    // 6 资产 × 8 槽 × 确定性双建＝96 次整几何构建：全量并行负载下单测
+    // 超过默认 5s（重门两跑均超时）——补显式超时对齐 tree/shrub 同类
+    // 压力测试约定（treeAssets:133、shrubAssets:110 同为 240_000）。
+  }, 240_000);
 
   it('routes non-slot morph seeds to the matching profile (moso direct comparison)', () => {
     const seed = morphSeedOf('asset_bamboo_moso', 3);

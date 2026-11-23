@@ -134,10 +134,12 @@ interface EditorState {
   setDraft(draft: DraftOutline | null): void;
   setRegionCategory(regionId: string, category: RegionCategory | null): void;
   setRegionPreset(regionId: string, preset: string | null): void;
-  /** 区域参数键（Task 4 扩；Task 5 扩 formal-bed 行距/列距）。 */
+  /** 区域参数键（Task 4 扩；Task 5 扩 formal-bed 行距/列距；Task 11 扩停车布局参数）。 */
   setRegionParam(
     regionId: string,
-    key: 'density' | 'height' | 'undulation' | 'depth' | 'rowSpacing' | 'columnSpacing',
+    key: 'density' | 'height' | 'undulation' | 'depth' | 'rowSpacing' | 'columnSpacing'
+      | 'parkingAngle' | 'parkingRows' | 'parkingDirection' | 'parkingMargin'
+      | 'stallWidth' | 'stallDepth' | 'aisleWidth',
     value: number,
   ): void;
   setPathParam(

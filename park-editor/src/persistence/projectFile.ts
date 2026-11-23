@@ -28,9 +28,19 @@ const regionSchema = z.strictObject({
   params: z.strictObject({
     density: finiteNumber,
     height: finiteNumber,
-    // Task 4：草地起伏/水面下沉深度（可选；缺省由生成器按预设补齐）。
+    // Task 4：草地起伏/水面下沉深度；Task 5：规则花坛行距/列距；Task 11：
+    // 停车布局参数（可选；缺省由生成器按预设补齐）。
     undulation: finiteNumber.optional(),
     depth: finiteNumber.optional(),
+    rowSpacing: finiteNumber.optional(),
+    columnSpacing: finiteNumber.optional(),
+    parkingAngle: finiteNumber.optional(),
+    parkingRows: finiteNumber.optional(),
+    parkingDirection: finiteNumber.optional(),
+    parkingMargin: finiteNumber.optional(),
+    stallWidth: finiteNumber.optional(),
+    stallDepth: finiteNumber.optional(),
+    aisleWidth: finiteNumber.optional(),
   }),
   seed: finiteNumber,
   layerId: z.string(),

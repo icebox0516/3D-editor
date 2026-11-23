@@ -10,7 +10,10 @@ export interface Region {
    * 区域参数：density/height 为花坛（阶段 1 既有）；undulation＝草地起伏幅度
    * （m，2–5cm 带，缺省取预设默认）；depth＝水面下沉深度（m，缺省 0.35）；
    * rowSpacing/columnSpacing＝规则花坛（formal-bed）行距/列距（m，Task 5，
-   * 缺省各 0.5）。可选字段向后兼容（旧项目无这些字段照常打开，生成器按预设缺省）。
+   * 缺省各 0.5）；parking 族＝停车场布局参数（Task 11：角度 0/45/60/90 度、
+   * 单双排 1/2、主排列方向 0/90 度、边距/车位宽/车位深/通道宽 m，缺省取
+   * PARKING_PARAM_DEFAULTS）。可选字段向后兼容（旧项目无这些字段照常打开，
+   * 生成器按预设缺省）。
    */
   params: {
     density: number;
@@ -19,6 +22,13 @@ export interface Region {
     depth?: number;
     rowSpacing?: number;
     columnSpacing?: number;
+    parkingAngle?: number;
+    parkingRows?: number;
+    parkingDirection?: number;
+    parkingMargin?: number;
+    stallWidth?: number;
+    stallDepth?: number;
+    aisleWidth?: number;
   };
   seed: number; layerId: string;
 }

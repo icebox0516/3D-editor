@@ -36,9 +36,11 @@ const readSource = (relative: string): string =>
   readFileSync(fileURLToPath(new URL(relative, import.meta.url)), 'utf8');
 
 describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
-  it('已注册类别（花坛/草地/水面/广场〔Task 5〕）进入可生成列表；目录数据保持全量五类', () => {
-    expect(new Set(generatableRegionCategories())).toEqual(new Set(['flowerbed', 'grass', 'water', 'plaza']));
-    // 类别目录数据不随注册裁剪（parking 数据仍在目录中，归 T11 点亮）。
+  it('已注册类别（花坛/草地/水面/广场〔Task 5〕＋停车场〔Task 11〕——五类全量）进入可生成列表；目录数据保持全量五类', () => {
+    expect(new Set(generatableRegionCategories())).toEqual(
+      new Set(['flowerbed', 'grass', 'water', 'plaza', 'parking']),
+    );
+    // 类别目录数据不随注册裁剪。
     expect(REGION_PRESET_CATALOG.map((entry) => entry.id)).toEqual(
       ['grass', 'flowerbed', 'water', 'plaza', 'parking'],
     );
@@ -46,11 +48,11 @@ describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
     expect(isRegionBuildable('flowerbed')).toBe(true);
     expect(isRegionBuildable('water')).toBe(true);
     expect(isRegionBuildable('plaza')).toBe(true);
+    expect(isRegionBuildable('parking')).toBe(true);
   });
 
-  it('未注册类别（停车场）不可触发：isRegionBuildable 为假，buildRegionArtifacts 显式报错', () => {
-    expect(isRegionBuildable('parking')).toBe(false);
-    expect(() => buildRegionArtifacts(regionFixture('parking', 'asphalt-marked'))).toThrow(/未注册/);
+  it('类别或预设缺失不可生成：isRegionBuildable 为假，buildRegionArtifacts 显式报错（中性轮廓守卫）', () => {
+    expect(isRegionBuildable(null)).toBe(false);
     // 类别或预设缺失同样不可生成（中性轮廓守卫）。
     expect(() => buildRegionArtifacts(regionFixture('grass', null))).toThrow();
     expect(() => buildRegionArtifacts({ ...regionFixture(null, null) })).toThrow();
@@ -92,7 +94,7 @@ describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
     });
     const project: ParkProject = createDefaultProject('project-1');
     project.regions = [
-      regionFixture('parking', 'asphalt-marked'),
+      regionFixture(null, null),
       regionFixture('water', null),
     ];
     controller.reconcileProject(project);
@@ -113,9 +115,9 @@ describe('regionCatalog 类别生成注册表（渐进点亮）', () => {
 });
 
 describe('MATERIAL_ROLES 单源（2026-11-20 裁定）', () => {
-  it('单源含 grass/water/waterShore（Task 4）、wall（Task 7）与 hedge（Task 8 扩展），全链路消费点类型与单源一致', () => {
+  it('单源含 grass/water/waterShore（Task 4）、wall（Task 7）、hedge（Task 8）与 parkingMark（Task 11 扩展），全链路消费点类型与单源一致', () => {
     expect(Object.values(MATERIAL_ROLES)).toEqual([
-      'soil', 'border', 'paving', 'curb', 'plant', 'grass', 'water', 'waterShore', 'wall', 'hedge',
+      'soil', 'border', 'paving', 'curb', 'plant', 'grass', 'water', 'waterShore', 'wall', 'hedge', 'parkingMark',
     ]);
     // GeneratedArtifact.role ←→ MaterialRole（domain 单源）。
     expectTypeOf<import('../../src/domain/generation').GeneratedArtifact['role']>().toEqualTypeOf<MaterialRole>();
@@ -150,6 +152,9 @@ describe('MATERIAL_ROLES 单源（2026-11-20 裁定）', () => {
       '../../src/generation/grassRegion.ts',
       '../../src/generation/waterRegion.ts',
       '../../src/generation/wallPath.ts',
+      '../../src/generation/plazaRegion.ts',
+      '../../src/generation/hedgePath.ts',
+      '../../src/generation/parkingLayout.ts',
       '../../src/assets/geometryRegistry.ts',
       '../../src/assets/thumbnails.ts',
       '../../src/snapshot/snapshotBuilder.ts',

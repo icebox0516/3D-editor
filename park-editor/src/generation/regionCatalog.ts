@@ -2,6 +2,7 @@ import type { GeneratedArtifact } from '../domain/generation';
 import type { Region, RegionCategory } from '../domain/project';
 import { generateFlowerbed } from './flowerbed';
 import { buildGrassRegion } from './grassRegion';
+import { buildParkingRegion } from './parkingLayout';
 import { buildPlazaRegion } from './plazaRegion';
 import { buildWaterRegion } from './waterRegion';
 
@@ -10,8 +11,8 @@ import { buildWaterRegion } from './waterRegion';
  *
  * - `registerRegionBuilder(category, builder)` 是唯一的类别→builder 绑定点；
  * - UI 可生成类别列表＝已注册 builder 派生（`generatableRegionCategories`），
- *   渐进点亮——本任务注册花坛/草地/水面（T5 广场、T11 停车场后续点亮）；
- *   未注册类别在 UI 不可见、不可触发无效生成；
+ *   渐进点亮——五类已全量点亮（Task 4 花坛/草地/水面、Task 5 广场、
+ *   Task 11 停车场）；未注册类别在 UI 不可见、不可触发无效生成；
  * - `REGION_PRESET_CATALOG` 目录数据保持全量五类不动（类别/预设有数据、
  *   只是尚未点亮）；
  * - 注册表内部保留中性轮廓守卫：`isRegionBuildable` 供 generationController
@@ -53,10 +54,11 @@ export function buildRegionArtifacts(region: Region): GeneratedArtifact[] {
   return builder(region, region.preset);
 }
 
-// ── 渐进点亮（Task 4：花坛/草地/水面；Task 5：广场——停车场归 T11）──
+// ── 渐进点亮（Task 4：花坛/草地/水面；Task 5：广场；Task 11：停车场）──
 // 花坛生成器签名不感知 preset（natural-mixed/formal-bed 由生成器内部按
 // region.preset 分派），经薄适配注册为统一 (region, preset) 形状。
 registerRegionBuilder('flowerbed', (region) => generateFlowerbed(region));
 registerRegionBuilder('grass', buildGrassRegion);
 registerRegionBuilder('water', buildWaterRegion);
 registerRegionBuilder('plaza', buildPlazaRegion);
+registerRegionBuilder('parking', buildParkingRegion);

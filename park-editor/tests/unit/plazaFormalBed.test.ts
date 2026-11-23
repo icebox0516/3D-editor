@@ -168,9 +168,9 @@ describe('buildPlazaRegion 广场四预设', () => {
     expect(PLAZA_CURB_BASE_Y).toBe(ROAD_CURB_BASE_Y);
   });
 
-  it('广场进入可生成类别列表（渐进点亮：T5 亮广场，停车场仍未点亮）', () => {
+  it('广场进入可生成类别列表（渐进点亮：T5 亮广场、T11 亮停车场——五类全量）', () => {
     expect(new Set(generatableRegionCategories()))
-      .toEqual(new Set(['flowerbed', 'grass', 'water', 'plaza']));
+      .toEqual(new Set(['flowerbed', 'grass', 'water', 'plaza', 'parking']));
   });
 });
 

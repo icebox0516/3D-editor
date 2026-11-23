@@ -11,10 +11,16 @@ import { buildEdgeReusePreview, resolveEdgeChainForPreview } from '../generation
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
 import {
+  layoutParking,
+  parkingParamsOf,
+  PARKING_PARAM_DEFAULTS,
+  type ParkingResult,
+} from '../generation/parkingLayout';
+import {
   FORMAL_COLUMN_SPACING_DEFAULT,
   FORMAL_ROW_SPACING_DEFAULT,
 } from '../generation/flowerbed';
-import type { PathCategory, RegionCategory, Vec2 } from '../domain/project';
+import type { PathCategory, Region, RegionCategory, Vec2 } from '../domain/project';
 
 interface NumberFieldProps {
   label: string;
@@ -297,6 +303,98 @@ function EdgeReuseContext() {
   );
 }
 
+/**
+ * 停车场属性面（计划 Task 11）：布局参数（角度/单双排/主排列方向/边距/车位
+ * 尺寸/通道宽）＋车位统计面板。统计由纯函数 `layoutParking` 在主线程按当前
+ * 设计源即时推导（与 Worker 生成共用同一纯函数——两侧数字恒一致）；降级时
+ * 展示提示（减车位保通道／放不下不生成）。
+ */
+function ParkingFields({ region }: { region: Region }) {
+  const setRegionParam = useEditorStore((state) => state.setRegionParam);
+  // 预览中的轮廓/参数异常不让属性面崩树：统计回落为不可用提示。
+  let layout: ParkingResult | null = null;
+  let layoutError: string | null = null;
+  try {
+    layout = layoutParking(region.outline, parkingParamsOf(region));
+  } catch (cause) {
+    layoutError = cause instanceof Error ? cause.message : String(cause);
+  }
+  const parkingParams = region.params;
+  return (
+    <div className="parking-fields" data-testid="parking-fields" role="group" aria-label="停车场布局">
+      <label>
+        停车角度
+        <select
+          aria-label="停车角度"
+          value={String(parkingParams.parkingAngle ?? PARKING_PARAM_DEFAULTS.parkingAngle)}
+          onChange={(event) => setRegionParam(region.id, 'parkingAngle', Number(event.target.value))}
+        >
+          <option value="90">90°（垂直）</option>
+          <option value="60">60°</option>
+          <option value="45">45°</option>
+          <option value="0">平行</option>
+        </select>
+      </label>
+      <label>
+        停车排布
+        <select
+          aria-label="停车排布"
+          value={String(parkingParams.parkingRows ?? PARKING_PARAM_DEFAULTS.parkingRows)}
+          onChange={(event) => setRegionParam(region.id, 'parkingRows', Number(event.target.value))}
+        >
+          <option value="1">单排</option>
+          <option value="2">双排</option>
+        </select>
+      </label>
+      <label>
+        排列方向
+        <select
+          aria-label="排列方向"
+          value={String(parkingParams.parkingDirection ?? PARKING_PARAM_DEFAULTS.parkingDirection)}
+          onChange={(event) => setRegionParam(region.id, 'parkingDirection', Number(event.target.value))}
+        >
+          <option value="0">横向（沿 X）</option>
+          <option value="90">纵向（沿 Y）</option>
+        </select>
+      </label>
+      <NumberField
+        label="边距（m）" ariaLabel="停车边距" min={0} max={5} step={0.1} clamp
+        value={parkingParams.parkingMargin ?? PARKING_PARAM_DEFAULTS.parkingMargin}
+        onCommit={(value) => setRegionParam(region.id, 'parkingMargin', value)}
+      />
+      <NumberField
+        label="车位宽（m）" ariaLabel="车位宽" min={2} max={4} step={0.1} clamp
+        value={parkingParams.stallWidth ?? PARKING_PARAM_DEFAULTS.stallWidth}
+        onCommit={(value) => setRegionParam(region.id, 'stallWidth', value)}
+      />
+      <NumberField
+        label="车位深（m）" ariaLabel="车位深" min={4.5} max={7} step={0.1} clamp
+        value={parkingParams.stallDepth ?? PARKING_PARAM_DEFAULTS.stallDepth}
+        onCommit={(value) => setRegionParam(region.id, 'stallDepth', value)}
+      />
+      <NumberField
+        label="通道宽（m）" ariaLabel="通道宽" min={4} max={10} step={0.5} clamp
+        value={parkingParams.aisleWidth ?? PARKING_PARAM_DEFAULTS.aisleWidth}
+        onCommit={(value) => setRegionParam(region.id, 'aisleWidth', value)}
+      />
+      {layout ? (
+        <dl data-testid="parking-stats" aria-label="车位统计">
+          <dt>车位</dt><dd data-testid="parking-stats-stalls">{layout.stats.stalls}</dd>
+          <dt>排数</dt><dd data-testid="parking-stats-rows">{layout.stats.rows}</dd>
+          <dt>通道</dt><dd data-testid="parking-stats-aisles">{layout.stats.aisles}</dd>
+        </dl>
+      ) : (
+        <p className="interaction-hint" data-testid="parking-stats-error">
+          布局统计暂不可用：{layoutError}
+        </p>
+      )}
+      {layout?.hint && (
+        <p className="interaction-hint" data-testid="parking-stats-hint">{layout.hint}</p>
+      )}
+    </div>
+  );
+}
+
 /** 空闲上下文＝园区全局属性（计划 Task 1 Step 4）。 */
 function GlobalContext() {
   const project = useEditorStore((state) => state.project);
@@ -562,6 +660,9 @@ export function ContextPanel() {
                       value={selectedRegion.params.depth ?? WATER_DEPTH_DEFAULT}
                       onCommit={(value) => setRegionParam(selectedRegion.id, 'depth', value)}
                     />
+                  )}
+                  {selectedRegion.category === 'parking' && (
+                    <ParkingFields region={selectedRegion} />
                   )}
                   {/* 边线转路径入口（计划 Task 10）：入口按钮决定默认类别（围墙/
                       绿篱）；进入点选起止边＋滑杆实时预览，确认才建快照。 */}
