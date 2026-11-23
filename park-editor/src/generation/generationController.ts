@@ -13,6 +13,7 @@ import type { GenerationState } from '../state/editorStore';
 import { DEFAULT_CHUNK_CELL_SIZE, buildChunkGrid, type Chunk, type ChunkSourceInput } from '../instancing/chunkGrid';
 import type { GeneratedArtifact } from '../domain/generation';
 import { isRegionBuildable } from './regionCatalog';
+import { partitionRoadNetworks, roadNetworkOwnerId } from './roadNetwork';
 
 /** 资产设计源 → 实例矩阵的唯一投影公式（画面与导出共用）。 */
 export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
@@ -24,13 +25,17 @@ export function composeAssetMatrix(asset: AssetInstance): THREE.Matrix4 {
 }
 
 /**
- * 设计源修订到局部生成结果的编排（计划 Task 5 Step 4；Task 6 扩展 path-network）。
+ * 设计源修订到局部生成结果的编排（计划 Task 5 Step 4；Task 6/7/8/9 扩展 path-network）。
  *
  * 每个生成 owner 维护单调 sourceRevision 与「当前画面对应的源快照」：
  * - 区域（region）只有类别与预设齐全（regionCatalog 已注册的类别——Task 4
  *   起为花坛/草地/水面，渐进点亮）才发 Worker；
- * - 道路共享单一 owner `{kind:'path-network',id:'main'}`：所有 road 类别路径
- *   组成一个网络整体重算，任一节点/宽度变化只重算该网络，不触碰区域或资产；
+ * - 道路按连通关系划分为独立连通网络（Task 9，2026-11-20 裁定，替换单一
+ *   `path-network:main` 全网重算）：每分量一个 owner
+ *   `{kind:'path-network',id:'road:<成员 ID 排序连接>'}`（确定性推导，N018），
+ *   请求只携带本分量成员；道路修改只重算受影响网络，不连通网络互不影响；
+ *   合并/分离/删除后不再存在的旧分量 Owner 即时清理（在途任务作废防迟到
+ *   写回——N022「过期丢弃」；缓存与场景 Group 回收）；
  * - 围墙（Task 7）逐条独立 owner `{kind:'path-network',id:'wall:<pathId>'}`：
  *   wall 类别路径不参与路网，任一墙的节点/参数变化只重算该墙；墙删除时
  *   作废在途任务并回收该 owner 的缓存与 Group；
@@ -87,13 +92,15 @@ interface Track {
 
 type RequestBuilder = (taskId: string, sourceRevision: number) => GenerateRequest;
 
-const ROAD_NETWORK_OWNER: OwnerRef = { kind: 'path-network', id: 'main' };
+/** 道路分量 owner 前缀（Task 9）：连通分量逐网络独立 owner，id = `road:<成员 ID 排序连接>`。 */
+const ROAD_OWNER_ID_PREFIX = 'road:';
 /** 围墙 owner 前缀（Task 7）：wall 类别路径逐条独立 owner，id = `wall:<pathId>`。 */
 const WALL_OWNER_ID_PREFIX = 'wall:';
 /** 绿篱 owner 前缀（Task 8）：hedge 类别路径逐条独立 owner，id = `hedge:<pathId>`。 */
 const HEDGE_OWNER_ID_PREFIX = 'hedge:';
 const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
 const hedgeOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${HEDGE_OWNER_ID_PREFIX}${pathId}` });
+const roadTrackKeyPrefix = `path-network:${ROAD_OWNER_ID_PREFIX}`;
 const wallTrackKeyPrefix = `path-network:${WALL_OWNER_ID_PREFIX}`;
 const hedgeTrackKeyPrefix = `path-network:${HEDGE_OWNER_ID_PREFIX}`;
 const ownerKey = (owner: OwnerRef) => `${owner.kind}:${owner.id}`;
@@ -125,7 +132,8 @@ export class GenerationController {
       seen.add(asset.id);
       this.reconcileAsset(asset);
     }
-    // 已删除的区域/资产：作废在途任务并回收缓存/Group（path-network 常驻，不走删除清理）。
+    // 已删除的区域/资产：作废在途任务并回收缓存/Group（path-network 三类——道路
+    // 分量/围墙/绿篱——各自的 reconcile 内做消亡清理，不走这里的对象级清理）。
     for (const [key, track] of this.tracks) {
       if (!key.startsWith('region:') && !key.startsWith('asset:')) continue;
       const prefix = key.startsWith('region:') ? 'region:' : 'asset:';
@@ -226,17 +234,38 @@ export class GenerationController {
     }));
   }
 
-  /** 所有道路共享单一路网 owner：任一节点/宽度变化只重算道路网络整体。 */
+  /**
+   * 道路按连通分量逐网络派发（Task 9，2026-11-20 裁定，替换单一全网 owner）：
+   * 分量划分沿用 roadNetwork 的交点检测与吸附容差；每分量一个确定性 owner
+   * （成员 ID 排序推导，N018），请求只携带本分量成员——修改某网络内道路只
+   * 重算该网络，不连通网络互不影响。分量合并/分离/道路删除后，不再存在的
+   * 旧分量 Owner 即时清理：在途任务作废（迟到结果按 N022「过期丢弃」忽略，
+   * 不写回已消亡 Owner）、缓存与场景 Group 回收、状态清除。
+   */
   private reconcilePathNetwork(paths: ReadonlyArray<ParkPath>): void {
-    const roadPaths = paths.filter((path) => path.category === 'road' && path.points.length >= 2);
-    this.syncTrack(
-      ROAD_NETWORK_OWNER,
-      roadPaths.length > 0,
-      JSON.stringify(roadPaths),
-      (taskId, sourceRevision) => ({
-        taskId, owner: ROAD_NETWORK_OWNER, sourceRevision, operation: 'road-network', paths: roadPaths,
-      }),
-    );
+    const activeKeys = new Set<string>();
+    for (const component of partitionRoadNetworks(paths)) {
+      const owner: OwnerRef = {
+        kind: 'path-network',
+        id: roadNetworkOwnerId(component.map((path) => path.id)),
+      };
+      activeKeys.add(ownerKey(owner));
+      this.syncTrack(owner, true, JSON.stringify(component), (taskId, sourceRevision) => ({
+        taskId, owner, sourceRevision, operation: 'road-network', paths: component,
+      }));
+    }
+    for (const [key, track] of this.tracks) {
+      if (!key.startsWith(roadTrackKeyPrefix) || activeKeys.has(key)) continue;
+      const owner: OwnerRef = { kind: 'path-network', id: key.slice('path-network:'.length) };
+      this.voidInflight(owner, track);
+      if (track.displayedJson !== null) {
+        this.options.cache.remove(owner);
+        this.options.reconciler.remove(owner);
+        track.displayedJson = null;
+      }
+      this.options.clearState(owner);
+      this.tracks.delete(key);
+    }
   }
 
   /**

@@ -6,6 +6,7 @@ import { ROAD_PRESET_CATALOG, roadPresetOf } from '../generation/roadPresets';
 import { WALL_PRESET_CATALOG, isWallPreset, wallPresetOf } from '../generation/wallPath';
 import { HEDGE_PRESET_CATALOG, isHedgePreset, hedgePresetOf } from '../generation/hedgePath';
 import { generatableRegionCategories } from '../generation/regionCatalog';
+import { roadNetworkIdOfPath } from '../generation/roadNetwork';
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
 import {
@@ -302,7 +303,11 @@ export function ContextPanel() {
   const generatableCategoryOptions = REGION_PRESET_CATALOG.filter(
     (entry) => generatableCategories.has(entry.id),
   );
-  // 生成状态键随 owner（Task 7/8）：道路＝路网 main；围墙/绿篱＝逐条独立 owner。
+  // 生成状态键随 owner（Task 7/8/9）：道路＝所属连通分量 owner（成员 ID 排序
+  // 确定性推导）；围墙/绿篱＝逐条独立 owner。
+  const roadNetworkId = selectedPath?.category === 'road'
+    ? roadNetworkIdOfPath(project.paths, selectedPath.id)
+    : null;
   const generationState = selectedRegion
     ? generation[`region:${selectedRegion.id}`]
     : selectedPath
@@ -310,7 +315,7 @@ export function ContextPanel() {
         ? `path-network:wall:${selectedPath.id}`
         : selectedPath.category === 'hedge'
           ? `path-network:hedge:${selectedPath.id}`
-          : 'path-network:main']
+          : roadNetworkId !== null ? `path-network:${roadNetworkId}` : '']
       : undefined;
   let generationLabel: string | null = null;
   if (generationState?.status === 'pending') generationLabel = '生成中…';

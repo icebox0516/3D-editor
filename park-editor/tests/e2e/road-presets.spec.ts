@@ -60,7 +60,17 @@ type StoreSnapshot = {
 };
 
 const storeModulePath = '/src/state/editorStore.ts';
-const ROAD_OWNER = 'path-network:main';
+const roadNetworkModulePath = '/src/generation/roadNetwork.ts';
+
+/** 当前项目道路连通分量 owner 键（Task 9：成员道路 ID 排序确定性推导，多例化）。 */
+async function roadOwnerKeys(page: Page): Promise<string[]> {
+  return page.evaluate(async ({ networkPath, storePath }) => {
+    const { partitionRoadNetworks, roadNetworkOwnerId } = await import(/* @vite-ignore */ networkPath) as typeof import('../../src/generation/roadNetwork');
+    const { useEditorStore } = await import(/* @vite-ignore */ storePath) as typeof import('../../src/state/editorStore');
+    return partitionRoadNetworks(useEditorStore.getState().project.paths)
+      .map((component) => `path-network:${roadNetworkOwnerId(component.map((path) => path.id))}`);
+  }, { networkPath: roadNetworkModulePath, storePath: storeModulePath });
+}
 
 async function readStore(page: Page): Promise<StoreSnapshot> {
   return page.evaluate(async (path) => {
@@ -199,6 +209,9 @@ test('four presets recompute in place with sidewalk/width recipes; undo/redo cov
   expect(store.paths).toHaveLength(1);
   expect(store.paths[0]!.preset).toBe('permeable-paver');
   expect(store.paths[0]!.width).toBeCloseTo(2, 5);
+  const ownerKeys = await roadOwnerKeys(page);
+  expect(ownerKeys).toHaveLength(1);
+  const ROAD_OWNER = ownerKeys[0]!;
   expect(store.generation[ROAD_OWNER]?.status).toBe('ready');
   let snapshot = await ownerSnapshot(page, ROAD_OWNER);
   expect(snapshot).not.toBeNull();
@@ -301,6 +314,9 @@ test('mixed-tier junction attributes paving to vehicle tier; pedestrian preset s
   expect(store.paths.map((path) => path.preset)).toEqual(['asphalt-vehicle', 'permeable-paver']);
   expect(store.paths[0]!.width).toBeCloseTo(6, 5);
   expect(store.paths[1]!.width).toBeCloseTo(2, 5);
+  const ownerKeys = await roadOwnerKeys(page);
+  expect(ownerKeys).toHaveLength(1);
+  const ROAD_OWNER = ownerKeys[0]!;
   expect(store.generation[ROAD_OWNER]?.status).toBe('ready');
 
   // 混合网络：三条铺装面（车行/步行/人行道）＋一条路缘；步行面在路口被车行占据

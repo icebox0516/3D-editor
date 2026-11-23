@@ -173,7 +173,7 @@ function cacheFixture(project: ParkProject): ArtifactCache {
     cache.accept(success);
   };
   accept({ kind: 'region', id: project.regions[0]!.id }, 't-r1', flowerbedArtifacts('r1', matrices(1, 2)));
-  accept({ kind: 'path-network', id: 'main' }, 't-road', [
+  accept({ kind: 'path-network', id: 'road:p1' }, 't-road', [
     { id: 'road-network:paving', role: 'paving', geometry: soilGeometry() },
     { id: 'road-network:curb', role: 'curb', geometry: borderGeometry() },
   ]);
@@ -416,7 +416,7 @@ describe('assertExportReady 导出暂停', () => {
     useEditorStore.setState({
       generation: {
         'region:r1': { status: 'ready', elapsedMs: 12 },
-        'path-network:main': { status: 'ready', elapsedMs: 8 },
+        'path-network:road:p1': { status: 'ready', elapsedMs: 8 },
         'asset:a1': { status: 'ready', elapsedMs: 20 },
       },
     });

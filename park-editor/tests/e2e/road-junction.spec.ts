@@ -148,7 +148,17 @@ function expectSingleContinuousSurface(snapshot: SceneSnapshot) {
   expect(curb, 'exactly one curb mesh along the union boundary').toHaveLength(1);
 }
 
-const ROAD_OWNER = 'path-network:main';
+const roadNetworkModulePath = '/src/generation/roadNetwork.ts';
+
+/** 当前项目道路连通分量 owner 键（Task 9：成员道路 ID 排序确定性推导，多例化）。 */
+async function roadOwnerKeys(page: Page): Promise<string[]> {
+  return page.evaluate(async ({ networkPath, storePath }) => {
+    const { partitionRoadNetworks, roadNetworkOwnerId } = await import(/* @vite-ignore */ networkPath) as typeof import('../../src/generation/roadNetwork');
+    const { useEditorStore } = await import(/* @vite-ignore */ storePath) as typeof import('../../src/state/editorStore');
+    return partitionRoadNetworks(useEditorStore.getState().project.paths)
+      .map((component) => `path-network:${roadNetworkOwnerId(component.map((path) => path.id))}`);
+  }, { networkPath: roadNetworkModulePath, storePath: storeModulePath });
+}
 
 async function drawCross(page: Page) {
   await page.goto('/');
@@ -172,6 +182,10 @@ test('cross junction renders one continuous surface and survives junction vertex
     expect(path.preset).toBe('permeable-paver');
     expect(path.width).toBeCloseTo(2, 5);
   }
+  // 两路相交＝单一连通分量：owner id＝成员道路 ID 排序推导（Task 9）。
+  const ownerKeys = await roadOwnerKeys(page);
+  expect(ownerKeys).toHaveLength(1);
+  const ROAD_OWNER = ownerKeys[0]!;
   expect(store.generation[ROAD_OWNER]?.status).toBe('ready');
 
   const baseline = await ownerSnapshot(page, ROAD_OWNER);
@@ -214,7 +228,7 @@ test('cross junction renders one continuous surface and survives junction vertex
   const redone = await ownerSnapshot(page, ROAD_OWNER);
   expect(contentFingerprint(redone!)).toEqual(contentFingerprint(dragged!));
 
-  // 道路网络是唯一生成 owner：没有区域被连带重算。
+  // 道路连通网络是唯一生成 owner：没有区域被连带重算。
   expect(await page.evaluate(() => (window as TestWindow).__parkDev!.cacheKeys())).toEqual([ROAD_OWNER]);
 
   expect(browser.consoleErrors).toEqual([]);
@@ -232,11 +246,12 @@ test('width edit recomputes the network and near/mid screenshots capture the cro
   await page.mouse.click(onLine.clientX, onLine.clientY);
   const widthField = page.getByRole('spinbutton', { name: '道路宽度' });
   await expect(widthField).toHaveValue('2');
+  const [ROAD_OWNER] = await roadOwnerKeys(page);
   const before = await ownerSnapshot(page, ROAD_OWNER);
   await widthField.fill('3');
   const settled = await waitForSettled(page);
   const last = settled[settled.length - 1]!;
-  expect(last.owner).toEqual({ kind: 'path-network', id: 'main' });
+  expect(`${last.owner.kind}:${last.owner.id}`).toBe(ROAD_OWNER);
   expect(last.status).toBe('ready');
   const after = await ownerSnapshot(page, ROAD_OWNER);
   expect(after!.children.map((child) => child.geometryUuid))

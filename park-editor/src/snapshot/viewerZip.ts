@@ -2,6 +2,7 @@ import { zipSync, type Zippable } from 'fflate';
 import type { OwnerRef } from '../domain/generation';
 import type { ParkProject } from '../domain/project';
 import { isRegionBuildable } from '../generation/regionCatalog';
+import { partitionRoadNetworks, roadNetworkOwnerId } from '../generation/roadNetwork';
 import { captureInitialCamera, getEditorRuntime, type SnapshotCacheSource } from '../runtime/editorRuntime';
 import { recoveryService } from '../persistence/recoveryService';
 import { useEditorStore } from '../state/editorStore';
@@ -501,9 +502,12 @@ export function assertExportReady(project: ParkProject, cache: SnapshotCacheSour
     ...project.regions
       .filter((region) => isRegionBuildable(region.category) && region.preset !== null)
       .map((region) => ({ kind: 'region' as const, id: region.id })),
-    ...(project.paths.some((path) => path.category === 'road' && path.points.length >= 2)
-      ? [{ kind: 'path-network' as const, id: 'main' }]
-      : []),
+    // 道路按连通分量逐网络期待生成结果（Task 9）：owner id＝成员 ID 排序确定性推导。
+    ...partitionRoadNetworks(project.paths)
+      .map((component) => ({
+        kind: 'path-network' as const,
+        id: roadNetworkOwnerId(component.map((path) => path.id)),
+      })),
     ...project.assets.map((asset) => ({ kind: 'asset' as const, id: asset.id })),
   ];
   for (const owner of expectedOwners) {

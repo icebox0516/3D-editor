@@ -91,11 +91,11 @@ describe('buildRoadNetwork', () => {
     expect(a.surfacePaths).toEqual(b.surfacePaths);
   });
 
-  it('共享端点的 L 形路口只记一个交点', () => {
+  it('共享端点的 L 形路口只记一个交点（Task 9 起归类 corner）', () => {
     const a = roadFixture('p1', [{ x: 0, y: 0 }, { x: 10, y: 0 }]);
     const b = roadFixture('p2', [{ x: 0, y: 0 }, { x: 0, y: 10 }]);
     const result = buildRoadNetwork([a, b]);
-    expect(result.junctions).toEqual([{ x: 0, y: 0, kind: 'cross', pathIds: ['p1', 'p2'] }]);
+    expect(result.junctions).toEqual([{ x: 0, y: 0, kind: 'corner', pathIds: ['p1', 'p2'] }]);
     // 平头端不外伸：重叠只在共享端点的同一象限 1×1，并集 20 + 20 − 1 = 39。
     expect(Math.abs(result.area)).toBeCloseTo(39, 6);
   });

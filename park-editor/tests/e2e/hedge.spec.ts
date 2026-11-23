@@ -63,6 +63,17 @@ type StoreSnapshot = {
 };
 
 const storeModulePath = '/src/state/editorStore.ts';
+const roadNetworkModulePath = '/src/generation/roadNetwork.ts';
+
+/** 当前项目道路连通分量 owner 键（Task 9：成员道路 ID 排序确定性推导，多例化）。 */
+async function roadOwnerKeys(page: Page): Promise<string[]> {
+  return page.evaluate(async ({ networkPath, storePath }) => {
+    const { partitionRoadNetworks, roadNetworkOwnerId } = await import(/* @vite-ignore */ networkPath) as typeof import('../../src/generation/roadNetwork');
+    const { useEditorStore } = await import(/* @vite-ignore */ storePath) as typeof import('../../src/state/editorStore');
+    return partitionRoadNetworks(useEditorStore.getState().project.paths)
+      .map((component) => `path-network:${roadNetworkOwnerId(component.map((path) => path.id))}`);
+  }, { networkPath: roadNetworkModulePath, storePath: storeModulePath });
+}
 
 async function readStore(page: Page): Promise<StoreSnapshot> {
   return page.evaluate(async (path) => {
@@ -283,7 +294,7 @@ test('organic band instances land via chunk pool; preset switch recomputes in pl
   for (const entry of settled) expect(entry.status).not.toBe('failed');
   let store = await readStore(page);
   expect(store.paths[0]!.category).toBe('road');
-  const roadOwner = 'path-network:main';
+  const [roadOwner] = await roadOwnerKeys(page);
   const roadFingerprint = (await ownerSnapshot(page, roadOwner))!.children.map((child) => ({
     type: child.type, bounds: child.bounds,
   }));

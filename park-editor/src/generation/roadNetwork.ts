@@ -7,13 +7,20 @@ import { bufferGeometryToData } from '../assets/geometryData';
 import { ROAD_PRESET_CATALOG, roadPresetOf, roadPrecedenceOf } from './roadPresets';
 
 /**
- * 道路网络与同高程十字路口（计划 Task 6：四预设差异化）。
+ * 道路网络与同高程路口（计划 Task 6 四预设差异化；Task 9 四 junction kind 与连通分量）。
  *
  * Clipper 只用整数坐标（SCALE=1000）：设计坐标先乘 SCALE 取整做偏移与并集，
  * 结果除回米。所有道路（category='road'）共享同一网络几何：每条中心线按宽度做
  * 平头开放偏移，全部带状轮廓做 NonZero 并集，重叠路口只保留一份面。路缘沿
  * 并集 PolyTree 的外边界及洞边界生成（禁止沿中心线各自在路口内部出路缘），
  * 因此拖动交点附近顶点后路面依旧连续、无内部路缘与叠面。
+ *
+ * Task 9 起路口检测扩四 kind（'cross'|'tee'|'corner'|'end'，容差参数化＝吸附
+ * 距离）：十字＝内部穿越；T 字＝端点落于段内容差内；拐角＝端点接端点成折角；
+ * 端点对接＝端点接端点方向连续。同一位置只记一个 kind（精确交点与近距候选
+ * 同点去重）。连通分量划分（`partitionRoadNetworks`）沿用同一检测与容差
+ * （不建第二套连接规则）：有任一 junction 的道路归同一网络，分量 ID 由成员
+ * 道路 ID 排序确定性推导（保存/重开/重生成恒等，N018）。
  *
  * Task 6 起并集路面按预设分层：路口铺装归属规则＝车行＞步行、同级取先建
  * 道路（roadPresets.roadPrecedenceOf 全序，数组序＝创建序）——高优先级路面
@@ -23,8 +30,8 @@ import { ROAD_PRESET_CATALOG, roadPresetOf, roadPrecedenceOf } from './roadPrese
  * 带上开口）。路缘带宽取网络内最高优先级预设的路缘配方（与归属规则同构）。
  *
  * 设计坐标 `(x, y)` 统一映射为世界 `(x, 0, -y)`（ShapeGeometry rotateX(-π/2)
- * 后的映射一致），路面顶面 `y=0.06`，路缘顶面 `y=0.16`，人行道顶面
- * `y=0.13`（高于路面、低于路缘顶）。
+ * 后的映射一致），路面顶面 `y=0.06`，路缘顶面 `y=0.16`，人行道顶面 `y=0.13`
+ * （高于路面、低于路缘顶）。
  */
 
 export const CLIPPER_SCALE = 1000;
@@ -112,7 +119,7 @@ export interface RoadNetworkResult {
   surfacePaths: ClipperLib.Paths;
   surfaceShapes: THREE.Shape[];
   area: number;
-  junctions: Array<{ x: number; y: number; kind: 'cross'; pathIds: string[] }>;
+  junctions: RoadJunction[];
 }
 
 /** 预设分层后的单一路面层（同一表面 id 的所有份额合并，归属序插入）。 */
@@ -184,13 +191,118 @@ function intersectSegments(a1: Vec2, a2: Vec2, b1: Vec2, b2: Vec2): SegmentInter
   return { x: a1.x + t * dxA, y: a1.y + t * dyA, alongA: t };
 }
 
-/** 线段相交 + 量化去重；同一对路径的重复交点（共享端点、顶点相接）只记一次。 */
-function detectJunctions(paths: ReadonlyArray<ParkPath>): RoadNetworkResult['junctions'] {
-  const junctions: Array<{ x: number; y: number; kind: 'cross'; pathIds: string[] }> = [];
+/** 路口 kind（Task 9）：十字＝内部穿越；T 字＝端点落于段内容差内；拐角＝端点
+ * 接端点成折角；端点对接＝端点接端点方向连续（共线顺接）。 */
+export type RoadJunctionKind = 'cross' | 'tee' | 'corner' | 'end';
+
+export interface RoadJunction {
+  x: number;
+  y: number;
+  kind: RoadJunctionKind;
+  /** 参与该路口的两条道路 id（数组序＝输入序，与既有约定一致）。 */
+  pathIds: string[];
+}
+
+/**
+ * 检测吸附距离（m，Task 9 参数化容差）：端点距另一路径段内/端点小于该值即
+ * 视为连接。取 0.5 ≤ 最窄路面半宽（步行 2m/2），容差内落点恒落在本路面带内，
+ * 网络合并后几何连续。精确相交（距离 0）自然覆盖。
+ */
+export const ROAD_SNAP_DISTANCE = 0.5;
+
+/** 端点对接的方向判据：两端「向路径内部」方向点积 ≤ 该值（≈26° 内顺接）判 end，否则 corner。 */
+const END_ALIGNMENT_DOT = -0.9;
+
+/** 路径端点标识：first＝points[0]，last＝points 末位。 */
+type PathEnd = 'first' | 'last';
+
+const endpointOf = (path: ParkPath, which: PathEnd): Vec2 =>
+  which === 'first' ? path.points[0]! : path.points[path.points.length - 1]!;
+
+/** 从端点向路径内部的单位方向（跳过零长度退化步；不可得时返回零向量）。 */
+function directionIntoPath(path: ParkPath, which: PathEnd): Vec2 {
+  const forward = which === 'first';
+  for (let step = 0; step < path.points.length - 1; step += 1) {
+    const index = forward ? step + 1 : path.points.length - 2 - step;
+    const from = endpointOf(path, which);
+    const to = path.points[index]!;
+    const dx = to.x - from.x;
+    const dy = to.y - from.y;
+    const length = Math.hypot(dx, dy);
+    if (length > 1e-9) return { x: dx / length, y: dy / length };
+  }
+  return { x: 0, y: 0 };
+}
+
+/** 点到路径两个端点的最近者（距离与端点标识）。 */
+function nearestEndpointOf(p: Vec2, path: ParkPath): { distance: number; at: PathEnd } {
+  const first = path.points[0]!;
+  const last = path.points[path.points.length - 1]!;
+  const dFirst = Math.hypot(p.x - first.x, p.y - first.y);
+  const dLast = Math.hypot(p.x - last.x, p.y - last.y);
+  return dFirst <= dLast ? { distance: dFirst, at: 'first' } : { distance: dLast, at: 'last' };
+}
+
+/** 点到折线的最近点：垂足在段内部返回 onEndpoint=null；落在折线端点返回其标识。 */
+function nearestPointOnPolyline(p: Vec2, path: ParkPath): {
+  distance: number; point: Vec2; onEndpoint: PathEnd | null;
+} {
+  let best: { distance: number; point: Vec2; onEndpoint: PathEnd | null } = {
+    distance: Infinity, point: p, onEndpoint: null,
+  };
+  for (let s = 0; s < path.points.length - 1; s += 1) {
+    const a = path.points[s]!;
+    const b = path.points[s + 1]!;
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const lengthSquared = dx * dx + dy * dy;
+    const t = lengthSquared > 1e-12
+      ? Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lengthSquared))
+      : 0;
+    const point = { x: a.x + t * dx, y: a.y + t * dy };
+    const distance = Math.hypot(p.x - point.x, p.y - point.y);
+    if (distance < best.distance - 1e-12) {
+      let onEndpoint: PathEnd | null = null;
+      if (t <= 1e-9 && s === 0) onEndpoint = 'first';
+      else if (t >= 1 - 1e-9 && s === path.points.length - 2) onEndpoint = 'last';
+      best = { distance, point, onEndpoint };
+    }
+  }
+  return best;
+}
+
+/** 端点接端点的细分：两端向内方向共线顺接＝end（对接），成折角＝corner。 */
+function endToEndKind(a: ParkPath, atA: PathEnd, b: ParkPath, atB: PathEnd): RoadJunctionKind {
+  const dirA = directionIntoPath(a, atA);
+  const dirB = directionIntoPath(b, atB);
+  return dirA.x * dirB.x + dirA.y * dirB.y <= END_ALIGNMENT_DOT ? 'end' : 'corner';
+}
+
+const junctionKey = (x: number, y: number): string =>
+  `${x.toFixed(JUNCTION_DEDUP_EPSILON_EXPONENT)}:${y.toFixed(JUNCTION_DEDUP_EPSILON_EXPONENT)}`;
+
+/**
+ * 路口检测（Task 9）：沿用既有线段求交，扩容差候选与四 kind 分类；同一对
+ * 路径同一位置（量化去重）只记一个 kind——精确交点优先，其次端点容差候选
+ * （每端点先试端点接端点、再试段内垂足）。精确交点按「距两端点是否在容差内」
+ * 分类：双端点＝corner/end（方向细分），单端点＝tee，双内部＝cross。
+ */
+export function detectRoadJunctions(
+  paths: ReadonlyArray<ParkPath>, snapDistance: number = ROAD_SNAP_DISTANCE,
+): RoadJunction[] {
+  const junctions: RoadJunction[] = [];
   for (let i = 0; i < paths.length; i += 1) {
     for (let j = i + 1; j < paths.length; j += 1) {
       const a = paths[i]!;
       const b = paths[j]!;
+      const seen = new Set<string>();
+      const emit = (x: number, y: number, kind: RoadJunctionKind) => {
+        const key = junctionKey(x, y);
+        if (seen.has(key)) return;
+        seen.add(key);
+        junctions.push({ x, y, kind, pathIds: [a.id, b.id] });
+      };
+      // ① 精确交点（沿 a 段序输出，与既有行为一致）。
       const hits: SegmentIntersection[] = [];
       for (let sa = 0; sa < a.points.length - 1; sa += 1) {
         for (let sb = 0; sb < b.points.length - 1; sb += 1) {
@@ -198,16 +310,100 @@ function detectJunctions(paths: ReadonlyArray<ParkPath>): RoadNetworkResult['jun
           if (hit) hits.push(hit);
         }
       }
-      const seen = new Set<string>();
       for (const hit of hits.sort((left, right) => left.alongA - right.alongA)) {
-        const key = `${hit.x.toFixed(JUNCTION_DEDUP_EPSILON_EXPONENT)}:${hit.y.toFixed(JUNCTION_DEDUP_EPSILON_EXPONENT)}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        junctions.push({ x: hit.x, y: hit.y, kind: 'cross', pathIds: [a.id, b.id] });
+        const point = { x: hit.x, y: hit.y };
+        const endA = nearestEndpointOf(point, a);
+        const endB = nearestEndpointOf(point, b);
+        const nearA = endA.distance <= snapDistance;
+        const nearB = endB.distance <= snapDistance;
+        if (nearA && nearB) emit(hit.x, hit.y, endToEndKind(a, endA.at, b, endB.at));
+        else if (nearA || nearB) emit(hit.x, hit.y, 'tee');
+        else emit(hit.x, hit.y, 'cross');
+      }
+      // ② 端点容差候选：端点接端点（中点）优先，其次端点落于段内（垂足）。
+      for (const [self, other] of [[a, b], [b, a]] as const) {
+        for (const which of ['first', 'last'] as const) {
+          const endpoint = endpointOf(self, which);
+          const otherEnd = nearestEndpointOf(endpoint, other);
+          if (otherEnd.distance <= snapDistance) {
+            const otherPoint = endpointOf(other, otherEnd.at);
+            emit(
+              (endpoint.x + otherPoint.x) / 2, (endpoint.y + otherPoint.y) / 2,
+              endToEndKind(self, which, other, otherEnd.at),
+            );
+            continue;
+          }
+          const nearest = nearestPointOnPolyline(endpoint, other);
+          if (nearest.distance <= snapDistance && nearest.onEndpoint === null) {
+            emit(nearest.point.x, nearest.point.y, 'tee');
+          }
+        }
       }
     }
   }
   return junctions;
+}
+
+/**
+ * 连通分量划分（Task 9，2026-11-20 裁定）：沿用 {@link detectRoadJunctions} 的
+ * 交点检测与吸附容差（不建第二套连接规则）——有任一 junction 的道路归同一
+ * 网络。分量内成员保持项目序（创建序＝路口归属全序依据）；分量列表按分量 ID
+ * 排序（确定性）。连通分量粒度＝N011「只重算受影响路段和相连路口」的首版
+ * 落地粒度（网络内并集路面使段级隔离无独立几何意义）。
+ */
+export function partitionRoadNetworks(
+  paths: ReadonlyArray<ParkPath>, snapDistance: number = ROAD_SNAP_DISTANCE,
+): ParkPath[][] {
+  const roadPaths = paths.filter((path) => path.category === 'road' && path.points.length >= 2);
+  if (roadPaths.length === 0) return [];
+  const parent = roadPaths.map((_, index) => index);
+  const find = (index: number): number => {
+    let root = index;
+    while (parent[root] !== root) root = parent[root];
+    while (parent[index] !== root) {
+      const next = parent[index];
+      parent[index] = root;
+      index = next!;
+    }
+    return root;
+  };
+  const indexById = new Map(roadPaths.map((path, index) => [path.id, index]));
+  for (const junction of detectRoadJunctions(roadPaths, snapDistance)) {
+    const i = indexById.get(junction.pathIds[0]!);
+    const j = indexById.get(junction.pathIds[1]!);
+    if (i === undefined || j === undefined) continue;
+    parent[find(i)] = find(j);
+  }
+  const groups = new Map<number, ParkPath[]>();
+  roadPaths.forEach((path, index) => {
+    const root = find(index);
+    const group = groups.get(root);
+    if (group) group.push(path);
+    else groups.set(root, [path]);
+  });
+  return [...groups.values()]
+    .sort((left, right) => (componentSortKey(left) < componentSortKey(right) ? -1 : 1));
+}
+
+const componentSortKey = (component: readonly ParkPath[]): string =>
+  roadNetworkOwnerId(component.map((path) => path.id));
+
+/**
+ * 连通分量 owner id（Task 9）：成员道路 ID 排序后以 `+` 连接、`road:` 前缀——
+ * 纯由成员 ID 集合决定，保存/重开/重生成恒等（N018）；道路合并/分离＝成员
+ * 集合变化＝新分量 ID（定义行为）。
+ */
+export function roadNetworkOwnerId(memberPathIds: readonly string[]): string {
+  return `road:${[...memberPathIds].sort().join('+')}`;
+}
+
+/** 定位某条道路所属连通分量的 owner id（未参与路网/不存在返回 null）。 */
+export function roadNetworkIdOfPath(
+  paths: ReadonlyArray<ParkPath>, pathId: string,
+): string | null {
+  const component = partitionRoadNetworks(paths)
+    .find((member) => member.some((path) => path.id === pathId));
+  return component ? roadNetworkOwnerId(component.map((path) => path.id)) : null;
 }
 
 export function buildRoadNetwork(paths: ReadonlyArray<ParkPath>): RoadNetworkResult {
@@ -221,7 +417,7 @@ export function buildRoadNetwork(paths: ReadonlyArray<ParkPath>): RoadNetworkRes
     surfacePaths: collectContours(tree),
     surfaceShapes: roadPolyTreeToShapes(tree),
     area: surfaceAreaOf(tree),
-    junctions: detectJunctions(roadPaths),
+    junctions: detectRoadJunctions(roadPaths),
   };
 }
 

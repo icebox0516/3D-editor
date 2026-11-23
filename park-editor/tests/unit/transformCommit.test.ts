@@ -374,7 +374,7 @@ describe('变换提交触发所属 owner 重算请求', () => {
     harness.controller.reconcileProject(useEditorStore.getState().project);
     expect(harness.calls).toHaveLength(5);
     const networkCall = harness.calls[4]!.request;
-    expect(networkCall.owner).toEqual({ kind: 'path-network', id: 'main' });
+    expect(networkCall.owner).toEqual({ kind: 'path-network', id: 'road:path-1' });
     if (networkCall.operation === 'road-network') {
       expect(networkCall.paths[0]!.points[0]!.y).toBeCloseTo(6, 10);
     }
