@@ -539,11 +539,10 @@ export async function buildViewerZip(project: ParkProject, cache: SnapshotCacheS
   await recoveryService.flush();
   assertExportReady(project, cache);
 
-  // captureInitialCamera 可能刚提交 set-camera 命令：store 中已是最新项目。
-  // store 与传入引用不同时（编辑器运行时提交了新命令）以 store 为准。
-  const storeProject = useEditorStore.getState().project;
-  const effectiveProject = storeProject === project ? project : storeProject;
-  const snapshot = buildSnapshot(effectiveProject, cache);
+  // captureInitialCamera 可能刚提交 set-camera 命令：store 中已是最新项目，
+  // 一律以 store 为准（与传入引用相同时两者本就是同一对象——Task 13 删除
+  // 恒等冗余三元，等价性由既有 viewerZip 测试守卫）。
+  const snapshot = buildSnapshot(useEditorStore.getState().project, cache);
 
   const encoder = new TextEncoder();
   const files: Record<string, Uint8Array> = {};

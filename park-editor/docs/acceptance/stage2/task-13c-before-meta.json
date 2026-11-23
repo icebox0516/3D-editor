@@ -1,0 +1,16 @@
+{
+  "tag": "before",
+  "rendererString": "ANGLE (NVIDIA, NVIDIA GeForce RTX 2080 Ti (0x00001E07) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "poseReadback": {
+    "position": [
+      22.000000000000004,
+      11.000000000000002,
+      22
+    ],
+    "target": [
+      2,
+      1,
+      0
+    ]
+  }
+}

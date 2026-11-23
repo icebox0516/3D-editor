@@ -2,7 +2,9 @@ import type {
   GeneratedArtifact, GenerateSuccess, GeometryData, MaterialRole, OwnerRef, TypedArrayData,
 } from '../domain/generation';
 import { MATERIAL_ROLES, renderGeometryOf } from '../domain/generation';
-import type { ParkProject } from '../domain/project';
+import { REFERENCE_LAYER_ID, type ParkProject, type ParkPath } from '../domain/project';
+import { hedgeOwnerOf, wallOwnerOf } from '../generation/generationController';
+import { partitionRoadNetworks, roadNetworkOwnerId } from '../generation/roadNetwork';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 import {
   buildChunkGrid,
@@ -37,9 +39,6 @@ export interface SnapshotFiles {
   manifest: string;
   files: Record<string, Uint8Array>;
 }
-
-/** 底图只在编辑器层（计划 Task 8），不进入查看器快照——图层清单排除参考底图层。 */
-const REFERENCE_LAYER_ID = 'layer-reference';
 
 const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
 
@@ -167,6 +166,26 @@ function buildBatch(
   return batch;
 }
 
+/**
+ * path-network owner → 当前设计源中对应路径集合（Task 13 构建前自检）：
+ * 三族 owner id 全部以生成链同一单源推导函数比对（`roadNetworkOwnerId`／
+ * `wallOwnerOf`／`hedgeOwnerOf`——不复制前缀字面量），消亡 owner 返回空集。
+ */
+function memberPathsOf(paths: ReadonlyArray<ParkPath>, owner: OwnerRef): ParkPath[] {
+  // 围墙/绿篱逐条 owner：同 id 路径按类别经各自推导函数回查。
+  const perPathOwners = paths.filter((path) => {
+    const derived = path.category === 'wall' ? wallOwnerOf(path.id)
+      : path.category === 'hedge' ? hedgeOwnerOf(path.id)
+        : null;
+    return derived !== null && derived.id === owner.id;
+  });
+  if (perPathOwners.length > 0) return perPathOwners;
+  // 道路连通分量 owner：分量成员并集（Task 9 确定性推导）。
+  return partitionRoadNetworks(paths)
+    .filter((member) => roadNetworkOwnerId(member.map((path) => path.id)) === owner.id)
+    .flat();
+}
+
 /** 导出只读与当前项目一致的数据：缓存 owner 必须能定位到项目对象，否则明确报错。 */
 function layerIdOf(project: ParkProject, owner: OwnerRef): string {
   if (owner.kind === 'region') {
@@ -175,9 +194,21 @@ function layerIdOf(project: ParkProject, owner: OwnerRef): string {
     return region.layerId;
   }
   if (owner.kind === 'path-network') {
-    const path = project.paths[0];
-    if (!path) throw new Error('快照导出中止：缓存包含道路网络，但项目中没有道路');
-    return path.layerId;
+    // Task 13 构建前自检：path-network 三族 owner 各按生成链同一确定性推导回查
+    // 当前设计源——道路连通分量（Task 9，成员 ID 排序，N018：保存/重开/重生成
+    // 恒等）/围墙逐条（Task 7）/绿篱逐条（Task 8）；缓存中已消亡的 owner（道路
+    // 删除/合并/分离、墙/篱删除后遗留）显式报错，不静默借用 paths[0] 的图层。
+    const memberPaths = memberPathsOf(project.paths, owner);
+    if (memberPaths.length === 0) {
+      throw new Error(`快照导出中止：缓存包含项目已不存在的路径生成源 ${owner.id}`);
+    }
+    // Task 13 消除单图层假设：batch/chunk 只携带一个 layerId——按 owner 对应
+    // 路径各自的 layerId 解析；成员跨图层时单一 layerId 无法冒充，显式报错。
+    const layerIds = [...new Set(memberPaths.map((path) => path.layerId))];
+    if (layerIds.length > 1) {
+      throw new Error(`快照导出中止：道路网络 ${owner.id} 跨多图层（${layerIds.sort().join('、')}），无法按单一图层落显隐`);
+    }
+    return layerIds[0]!;
   }
   const asset = project.assets.find((candidate) => candidate.id === owner.id);
   if (!asset) throw new Error(`快照导出中止：缓存包含项目已不存在的资产 ${owner.id}`);
@@ -207,6 +238,13 @@ function isScatterSource(artifact: GeneratedArtifact): artifact is GeneratedArti
  */
 export function buildSnapshot(project: ParkProject, cache: { entries(): readonly GenerateSuccess[] }): SnapshotFiles {
   if (!LITTLE_ENDIAN) throw new Error('快照只支持小端字节序平台');
+  // 构建前自检（Task 13）：先解析全部缓存 owner 的图层归属——缺失 owner
+  // （区域/资产/path-network 三族：道路分量/围墙/绿篱）或不可按单一图层落层
+  // 的网络，在任何二进制文件写出之前显式报错，不产出半途或错位快照。
+  const layerByOwnerKey = new Map<string, string>();
+  for (const success of cache.entries()) {
+    layerByOwnerKey.set(`${success.owner.kind}:${success.owner.id}`, layerIdOf(project, success.owner));
+  }
   const files: Record<string, Uint8Array> = {};
   const geometryEntries: GeometryEntry[] = [];
   const geometryById = new Map<string, GeometryEntry>();
@@ -222,7 +260,7 @@ export function buildSnapshot(project: ParkProject, cache: { entries(): readonly
     return entry.id;
   };
   for (const success of cache.entries()) {
-    const layerId = layerIdOf(project, success.owner);
+    const layerId = layerByOwnerKey.get(`${success.owner.kind}:${success.owner.id}`)!;
     const scatterSources = success.artifacts.filter(isScatterSource);
     for (const source of scatterSources) {
       const present = Object.keys(source.lods).filter((level) => source.lods[level as ProceduralLevel] !== undefined);
@@ -309,6 +347,8 @@ export function buildSnapshot(project: ParkProject, cache: { entries(): readonly
       position: [...project.camera.position] as [number, number, number],
       target: [...project.camera.target] as [number, number, number],
     },
+    // 底图只在编辑器层（计划 Task 8），不进入查看器快照——图层清单排除参考
+    // 底图层（id 单源 domain/project，Task 13 收敛：与 sceneTree 同一常量）。
     layers: project.layers
       .filter((layer) => layer.id !== REFERENCE_LAYER_ID)
       .map((layer) => ({ ...layer })),

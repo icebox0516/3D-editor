@@ -98,7 +98,8 @@ const ROAD_OWNER_ID_PREFIX = 'road:';
 const WALL_OWNER_ID_PREFIX = 'wall:';
 /** 绿篱 owner 前缀（Task 8）：hedge 类别路径逐条独立 owner，id = `hedge:<pathId>`。 */
 const HEDGE_OWNER_ID_PREFIX = 'hedge:';
-const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
+/** 围墙 owner（Task 7 起 per-path；Task 13 快照构建前自检复用同一 id 单源回查设计源）。 */
+export const wallOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${WALL_OWNER_ID_PREFIX}${pathId}` });
 /** 绿篱 owner（Task 8 起 per-path；Task 12 脱离枚举复用同一 id 约定）。 */
 export const hedgeOwnerOf = (pathId: string): OwnerRef => ({ kind: 'path-network', id: `${HEDGE_OWNER_ID_PREFIX}${pathId}` });
 const roadTrackKeyPrefix = `path-network:${ROAD_OWNER_ID_PREFIX}`;

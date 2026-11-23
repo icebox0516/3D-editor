@@ -3,26 +3,26 @@
   "visibleFeedbackMs": {
     "count": 30,
     "p50": 2.5999999940395355,
-    "p95": 3,
-    "max": 3.600000023841858
+    "p95": 3.2999999821186066,
+    "max": 3.7000000178813934
   },
   "regionRegeneration": {
     "elapsedMs": {
       "count": 31,
-      "p50": 14.699999988079071,
-      "p95": 25.599999994039536,
-      "max": 34.80000001192093
+      "p50": 12.099999994039536,
+      "p95": 23.30000001192093,
+      "max": 26.099999994039536
     },
     "endToEndFeedbackMs": {
       "count": 31,
-      "p50": 67,
-      "p95": 69.5,
-      "max": 70
+      "p50": 65.5,
+      "p95": 69.59999999403954,
+      "max": 241.09999999403954
     },
     "samples": 31
   },
   "untouchedAsset": {
-    "assetId": "065ed5c4-597a-4ac7-8280-a0af966224ad",
+    "assetId": "3fdd69fb-8cd7-448a-af13-928ce268f77f",
     "seed": 1994803898,
     "geometryUuidsStable": true,
     "instanceMatricesStable": true

@@ -491,7 +491,7 @@
       }
     },
     {
-      "id": "path-network:main/road-network:curb",
+      "id": "path-network:road:p1/road-network:curb",
       "geometryId": "road-network:curb",
       "layerId": "layer-paths",
       "material": {
@@ -500,7 +500,7 @@
       }
     },
     {
-      "id": "path-network:main/road-network:paving",
+      "id": "path-network:road:p1/road-network:paving",
       "geometryId": "road-network:paving",
       "layerId": "layer-paths",
       "material": {

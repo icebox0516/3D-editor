@@ -9,7 +9,8 @@ import type {
   OwnerRef,
 } from '../../src/domain/generation';
 import { highestAvailableLevel } from '../../src/domain/generation';
-import { createDefaultProject, type ParkProject, type Region } from '../../src/domain/project';
+import { createDefaultProject, REFERENCE_LAYER_ID, type ParkProject, type Region } from '../../src/domain/project';
+import { buildSceneTree } from '../../src/domain/sceneTree';
 import { buildAssetLods } from '../../src/assets/geometryRegistry';
 import { geometryDataToBuffer } from '../../src/assets/geometryData';
 import { ArtifactCache } from '../../src/generation/artifactCache';
@@ -237,7 +238,9 @@ function cacheFixture(): { cache: ArtifactCache; artifactsById: Map<string, Gene
   };
   accept({ kind: 'region', id: 'r1' }, 't-r1', flowerbedArtifacts('r1', matrices(1, 2)));
   accept({ kind: 'region', id: 'r2' }, 't-r2', flowerbedArtifacts('r2', matrices(10, 20)));
-  accept({ kind: 'path-network', id: 'main' }, 't-road', roadArtifacts());
+  // 道路 owner id＝Task 9 连通分量确定性推导（成员 ID 排序，N018）——
+  // 单道路 p1 的分量即 `road:p1`（阶段 1 遗留的 `'main'` 硬编码已废）。
+  accept({ kind: 'path-network', id: 'road:p1' }, 't-road', roadArtifacts());
   accept({ kind: 'asset', id: 'a1' }, 't-a1', [camphorArtifact()]);
   return { cache, artifactsById };
 }
@@ -382,9 +385,9 @@ describe('buildSnapshot 确定性与二进制布局', () => {
       .toBeUndefined();
     expect(manifest.batches.find((batch) => batch.id === 'region:r2/flowerbed:r2:soil')!.instances)
       .toBeUndefined();
-    expect(manifest.batches.find((batch) => batch.id === 'path-network:main/road-network:paving')!.instances)
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:road:p1/road-network:paving')!.instances)
       .toBeUndefined();
-    expect(manifest.batches.find((batch) => batch.id === 'path-network:main/road-network:curb')!.instances)
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:road:p1/road-network:curb')!.instances)
       .toBeUndefined();
   });
 
@@ -402,7 +405,7 @@ describe('buildSnapshot 确定性与二进制布局', () => {
     });
     const soil = manifest.batches.find((batch) => batch.id === 'region:r1/flowerbed:r1:soil')!;
     expect(soil.material).toEqual({ id: 'flowerbed:r1:soil', role: 'soil' });
-    const paving = manifest.batches.find((batch) => batch.id === 'path-network:main/road-network:paving')!;
+    const paving = manifest.batches.find((batch) => batch.id === 'path-network:road:p1/road-network:paving')!;
     expect(paving.layerId).toBe('layer-paths');
     expect(paving.material).toEqual({ id: 'road-network:paving', role: 'paving' });
     // 非散布 lods artifact（香樟独立资产只含 high 档）不冒充其余档位。
@@ -904,6 +907,152 @@ describe('多档全链：生成→ArtifactCache→快照→加载→距离切档
     expect(resolveViewerLevel(['mid'], 'high')).toBe('mid');
     expect(resolveViewerLevel(['high', 'low'], 'mid')).toBe('high');
     expect(resolveViewerLevel(['low'], 'high')).toBe('low');
+  });
+});
+
+describe('Task 13 技术卫生：道路网络 owner 自检与多图层落位', () => {
+  /** 单 owner 独立缓存（自定义 owner/artifacts 组合的自检用例）。 */
+  function singleOwnerCache(owner: OwnerRef, artifacts: GeneratedArtifact[]): ArtifactCache {
+    const ledger = new TaskLedger();
+    const cache = new ArtifactCache(ledger);
+    ledger.begin(owner, 't-single', 1);
+    cache.accept({
+      type: 'result', taskId: 't-single', owner, sourceRevision: 1, artifacts, elapsedMs: 1,
+    });
+    return cache;
+  }
+
+  /** 与既有道路 p1（y=0）不连通的第二条道路（y=60），可指定图层。 */
+  function secondRoad(layerId: string) {
+    return {
+      id: 'p2',
+      kind: 'path' as const,
+      points: [
+        { x: -5, y: 60 },
+        { x: 5, y: 60 },
+      ],
+      category: 'road' as const,
+      preset: 'permeable-paver' as const,
+      params: { width: 2 },
+      seed: 12,
+      layerId,
+    };
+  }
+
+  it('缓存含项目已不存在的道路网络分量时构建前显式报错（不静默落 paths[0] 图层）', () => {
+    const project = projectFixture();
+    // 道路合并/分离/删除后消亡的旧分量 owner（当前项目只剩分量 road:p1）。
+    const stale: OwnerRef = { kind: 'path-network', id: 'road:p1+p2' };
+    const cache = singleOwnerCache(stale, roadArtifacts());
+    expect(() => buildSnapshot(project, cache)).toThrow(/road:p1\+p2/);
+  });
+
+  it('项目中没有道路时缓存的道路网络 owner 显式报错（携带具体 owner id）', () => {
+    const project = projectFixture();
+    project.paths = [];
+    const cache = singleOwnerCache({ kind: 'path-network', id: 'road:p1' }, roadArtifacts());
+    expect(() => buildSnapshot(project, cache)).toThrow(/road:p1/);
+  });
+
+  it('两个不连通道路网络按各自分量成员的 layerId 落显隐（消除 paths[0] 单图层假设）', () => {
+    const project = projectFixture();
+    project.paths.push(secondRoad('layer-assets'));
+    const ledger = new TaskLedger();
+    const cache = new ArtifactCache(ledger);
+    for (const [owner, taskId] of [
+      [{ kind: 'path-network', id: 'road:p1' }, 't-p1'],
+      [{ kind: 'path-network', id: 'road:p2' }, 't-p2'],
+    ] as Array<[OwnerRef, string]>) {
+      ledger.begin(owner, taskId, 1);
+      cache.accept({
+        type: 'result', taskId, owner, sourceRevision: 1, artifacts: roadArtifacts(), elapsedMs: 1,
+      });
+    }
+    const manifest = parseManifest(JSON.parse(buildSnapshot(project, cache).manifest));
+    // paths[0]（p1）在 layer-paths：若无按分量解析，p2 的 batch 会错拿 paths[0] 的图层。
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:road:p1/road-network:paving')!.layerId)
+      .toBe('layer-paths');
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:road:p2/road-network:paving')!.layerId)
+      .toBe('layer-assets');
+  });
+
+  it('同一连通分量内道路 layerId 不一致时快照导出显式报错（单一 layerId 不冒充）', () => {
+    const project = projectFixture();
+    // 与 p1 相交于原点的纵向道路（分量成员合并为 road:p1+p3），落在另一图层。
+    project.paths.push({
+      id: 'p3',
+      kind: 'path',
+      points: [
+        { x: 0, y: -10 },
+        { x: 0, y: 10 },
+      ],
+      category: 'road',
+      preset: 'permeable-paver',
+      params: { width: 2 },
+      seed: 13,
+      layerId: 'layer-regions',
+    });
+    const cache = singleOwnerCache({ kind: 'path-network', id: 'road:p1+p3' }, roadArtifacts());
+    expect(() => buildSnapshot(project, cache)).toThrow(/跨多图层/);
+  });
+
+  it('围墙/绿篱逐条 owner 按各自路径的 layerId 落显隐（三族 owner 全部经自检回查）', () => {
+    const project = projectFixture();
+    project.paths.push(
+      {
+        id: 'w1', kind: 'path',
+        points: [{ x: 0, y: 30 }, { x: 6, y: 30 }],
+        category: 'wall', preset: 'solid-wall', params: { width: 0.24, height: 2.2 },
+        seed: 31, layerId: 'layer-paths',
+      },
+      {
+        id: 'h1', kind: 'path',
+        points: [{ x: 0, y: 40 }, { x: 6, y: 40 }],
+        category: 'hedge', preset: 'organic-band', params: { width: 0.5, height: 0.9, density: 1 },
+        seed: 32, layerId: 'layer-regions',
+      },
+    );
+    const ledger = new TaskLedger();
+    const cache = new ArtifactCache(ledger);
+    for (const [owner, taskId] of [
+      [{ kind: 'path-network', id: 'wall:w1' }, 't-w1'],
+      [{ kind: 'path-network', id: 'hedge:h1' }, 't-h1'],
+    ] as Array<[OwnerRef, string]>) {
+      ledger.begin(owner, taskId, 1);
+      cache.accept({
+        type: 'result', taskId, owner, sourceRevision: 1, artifacts: roadArtifacts(), elapsedMs: 1,
+      });
+    }
+    const manifest = parseManifest(JSON.parse(buildSnapshot(project, cache).manifest));
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:wall:w1/road-network:paving')!.layerId)
+      .toBe('layer-paths');
+    expect(manifest.batches.find((batch) => batch.id === 'path-network:hedge:h1/road-network:paving')!.layerId)
+      .toBe('layer-regions');
+    // 墙/篱删除后的遗留缓存 owner 同样显式报错（不静默落 paths[0] 图层）。
+    project.paths = project.paths.filter((path) => path.id !== 'h1');
+    expect(() => buildSnapshot(project, cache)).toThrow(/hedge:h1/);
+  });
+});
+
+describe('Task 13 技术卫生：REFERENCE_LAYER_ID 单源', () => {
+  it('两模块同源引用：场景树底图节点与快照图层过滤消费同一 domain/project 常量', () => {
+    const project = projectFixture();
+    // 单源声明面：默认项目的参考底图层即该常量（createDefaultProject 同源消费）。
+    expect(project.layers.some((layer) => layer.id === REFERENCE_LAYER_ID)).toBe(true);
+    // 模块一（sceneTree）：底图节点挂在 REFERENCE_LAYER_ID 图层分组下，
+    // 节点自身 layerId 同源（若模块漂移为私有字面量，此断言即红）。
+    const referenceLayer = buildSceneTree(project)
+      .find((node) => node.id === REFERENCE_LAYER_ID)!;
+    const referenceChildren = referenceLayer.children!;
+    expect(referenceChildren).toHaveLength(1);
+    const referenceNode = referenceChildren[0]!;
+    expect(referenceNode.kind).toBe('reference-image');
+    expect(referenceNode.layerId).toBe(REFERENCE_LAYER_ID);
+    // 模块二（snapshotBuilder）：manifest 图层清单排除该常量标记的图层
+    // （底图只在编辑器层，不进查看器快照——若快照侧漂移为私有字面量，
+    // 实际底图层会漏排除、此断言即红）。
+    const manifest = parseManifest(JSON.parse(buildSnapshot(project, cacheFixture().cache).manifest));
+    expect(manifest.layers.some((layer) => layer.id === REFERENCE_LAYER_ID)).toBe(false);
   });
 });
 

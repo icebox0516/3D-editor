@@ -87,6 +87,7 @@ export async function saveProject(fileName?: string): Promise<void> {
 export async function openProjectFile(file: File): Promise<void> {
   try {
     const project = parseProject(await file.text());
+    await dropReplacedProjectRecord(project.id);
     runtime?.generation.rebuildAll(project);
     useEditorStore.getState().reset(project);
     // 外部文件用 File.lastModified 作为「最近显式保存」比较时间（计划 Task 10 Step 3）。
@@ -100,6 +101,24 @@ export async function openProjectFile(file: File): Promise<void> {
 }
 
 /**
+ * 项目替换时消费被替换项目的恢复点（计划 Task 13 项 2，多项目隔离）：
+ * 新建/打开/恢复都会替换当前项目，被替换项目的库内记录与 pending 防抖
+ * 一并按项目 ID 消费——不残留他项目恢复点，也不让 pending 迟到落盘复活。
+ * 同 ID 重开（重新打开同一项目文件）不消费：该记录与显式打开时间仍可比较，
+ * 由启动恢复对话框语义处理。删除失败不阻塞替换：残留记录下次启动仍会提示，
+ * 由用户再选。
+ */
+async function dropReplacedProjectRecord(nextProjectId: string): Promise<void> {
+  const replacedId = useEditorStore.getState().project.id;
+  if (replacedId === nextProjectId) return;
+  try {
+    await recoveryService.dropProject(replacedId);
+  } catch {
+    // 保留记录，下次启动提示该项目的恢复点，由用户再选。
+  }
+}
+
+/**
  * 恢复启动发现的恢复点（计划 Task 10 Step 3）：恢复记录经 `parseProject`
  * 重新校验后全量重建（作废在途任务、清空缓存按当前生成器重算）并替换
  * store——使用记录自己的项目 ID；恢复成功即消费该记录（删除），失败时
@@ -108,6 +127,8 @@ export async function openProjectFile(file: File): Promise<void> {
 export async function restoreRecoveryRecord(record: RecoveryRecord): Promise<void> {
   try {
     const project = parseProject(JSON.stringify(record.project));
+    // 恢复替换当前项目：被替换项目的恢复点一并消费（Task 13 项 2 多项目隔离）。
+    await dropReplacedProjectRecord(project.id);
     runtime?.generation.rebuildAll(project);
     useEditorStore.getState().reset(project);
     useEditorStore.setState({

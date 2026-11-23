@@ -944,9 +944,32 @@ export class DrawingController implements OutlinePreviewHost {
     this.pickSelection(event);
   };
 
+  /**
+   * pointercancel 回滚（计划 Task 13 项 1）：顶点拖动预览直接改写中性可视化
+   * 几何与手柄位置，设计源在手势期间未提交。手势被系统打断（触控抢占、
+   * Alt+Tab 等）时按设计源重建被拖对象的可视化与手柄——预览回滚到手势前，
+   * 不残留「画面已动、设计源未提交」的半提交状态；迟到的 pointerup 因
+   * dragState 已清空不会再提交任何命令。
+   */
   private readonly onPointerCancel = (): void => {
+    const drag = this.dragState;
     this.dragState = null;
     this.pressState = null;
+    if (!drag) return;
+    const { project, selection } = this.store.getState();
+    if (drag.kind === 'region') {
+      const region = project.regions.find((entry) => entry.id === drag.id);
+      const visual = this.regionVisuals.get(drag.id);
+      const selected = selection?.kind === 'region' && selection.id === drag.id;
+      if (region && visual) this.refreshRegionVisual(visual, region, selected);
+      this.syncHandles(project.regions, selected ? drag.id : null);
+      return;
+    }
+    const path = project.paths.find((entry) => entry.id === drag.id);
+    const visual = this.pathVisuals.get(drag.id);
+    const selected = selection?.kind === 'path' && selection.id === drag.id;
+    if (path && visual) this.refreshPathVisual(visual, path, selected);
+    this.syncPathHandles(project.paths, selected ? drag.id : null);
   };
 
   /** 工具/绘制激活时右键取消回选择工具（计划 Task 2 Step 3）；视口不弹上下文菜单。 */

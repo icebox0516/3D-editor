@@ -1,4 +1,4 @@
-import type { ParkProject } from './project';
+import { REFERENCE_LAYER_ID, type ParkProject } from './project';
 
 /** 场景树节点类型：项目底座固定节点、图层分组、各分组下的设计对象与参考底图。 */
 export type SceneTreeNodeKind =
@@ -71,8 +71,9 @@ export function buildSceneTree(project: ParkProject): SceneTreeNode[] {
     kind: 'reference-image' as const,
     id: REFERENCE_IMAGE_NODE_ID,
     name: project.referenceImage.name,
-    layerId: 'layer-reference',
-    visible: project.referenceImage.visible && layerVisible('layer-reference'),
+    // 图层 id 单源 domain/project（Task 13 收敛）：与快照图层过滤同一常量。
+    layerId: REFERENCE_LAYER_ID,
+    visible: project.referenceImage.visible && layerVisible(REFERENCE_LAYER_ID),
   }] : [];
 
   const nodesByLayer = (layerId: string, candidates: Array<{ layerId: string }>): SceneTreeNode[] =>
@@ -83,7 +84,7 @@ export function buildSceneTree(project: ParkProject): SceneTreeNode[] {
     'layer-regions': nodesByLayer('layer-regions', regionNodes),
     'layer-paths': nodesByLayer('layer-paths', pathNodes),
     'layer-assets': nodesByLayer('layer-assets', assetNodes),
-    'layer-reference': referenceNodes,
+    [REFERENCE_LAYER_ID]: referenceNodes,
   };
 
   const root: SceneTreeNode[] = [{

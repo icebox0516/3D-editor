@@ -291,6 +291,53 @@ test('explicit download stays untouched by autosave; restore and ignore write no
   expect(browser.pageErrors).toEqual([]);
 });
 
+test('replacing the project consumes the replaced project recovery point (multi-project isolation)', async ({ page }) => {
+  test.setTimeout(180_000);
+  const browser = monitorBrowser(page);
+  page.on('dialog', (dialog) => dialog.accept());
+  await page.goto('/');
+  await readyForInteraction(page);
+
+  // 项目 A（旧园区）编辑落盘恢复点。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('旧园区');
+  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  const recordsA = await readRecoveryRecords(page);
+  expect(recordsA).toHaveLength(1);
+  expect(recordsA[0]!.project.name).toBe('旧园区');
+  const replacedId = recordsA[0]!.project.id;
+
+  // 新建项目替换之：A 的库内恢复点必须被消费（按项目 ID 删除）。
+  await page.getByRole('button', { name: '文件', exact: true }).click();
+  await page.getByRole('button', { name: '新建', exact: true }).click();
+  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  expect(await readRecoveryRecords(page), '新建项目不得残留被替换项目的恢复点').toHaveLength(0);
+
+  // 防抖窗口内替换：pending 不得迟到落盘复活被替换项目。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('防抖中园区');
+  await page.getByRole('button', { name: '文件', exact: true }).click();
+  await page.getByRole('button', { name: '新建', exact: true }).click();
+  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  expect(await readRecoveryRecords(page), 'pending 恢复点随项目替换一并取消').toHaveLength(0);
+
+  // 新项目自己的恢复点照常工作（按项目 ID 隔离——记录键为新项目 ID）。
+  await page.getByRole('textbox', { name: '项目名称' }).fill('新园区');
+  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  const recordsNew = await readRecoveryRecords(page);
+  expect(recordsNew).toHaveLength(1);
+  expect(recordsNew[0]!.project.name).toBe('新园区');
+  expect(recordsNew[0]!.project.id).not.toBe(replacedId);
+
+  // 刷新：启动只发现当前编辑过项目的恢复点，不提示被替换项目。
+  await page.reload();
+  await readyForInteraction(page);
+  const dialog = page.getByTestId('recovery-dialog');
+  await expect(dialog).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('recovery-project-name')).toHaveText('新园区');
+
+  expect(browser.consoleErrors).toEqual([]);
+  expect(browser.pageErrors).toEqual([]);
+});
+
 test('put failure and transaction abort keep the previous record and surface an error', async ({ page }) => {
   test.setTimeout(180_000);
   const browser = monitorBrowser(page);

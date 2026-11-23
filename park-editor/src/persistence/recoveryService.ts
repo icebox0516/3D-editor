@@ -14,6 +14,8 @@ import {
  *   `records` 按 `savedAt` 取最新完整记录，刷新后即使新默认项目 ID 不同
  *   也能发现上一份恢复点；
  * - `discard(projectId)`：删除该记录（「忽略」与恢复成功后的消费语义）；
+ * - `dropProject(projectId)`（Task 13 项 2）：项目被替换/删除时按项目 ID 消费
+ *   恢复点——取消 pending 防抖防迟到落盘复活，删除排队在写链之后；
  * - 按「项目 ID」在 localStorage 持久记录最近显式保存时间，供恢复对话框
  *   比较「恢复点是否晚于最近显式保存」；无法比较时同样交给用户选择。
  * - 刻意不在 `beforeunload`/`pagehide` 强制 flush 或写恢复点：延迟窗口内
@@ -96,6 +98,27 @@ export class RecoveryService {
   /** 删除指定项目的恢复点。 */
   async discard(projectId: string): Promise<void> {
     return deleteRecovery(projectId);
+  }
+
+  /**
+   * 项目替换/删除时按项目 ID 消费其恢复点（计划 Task 13 项 2）：
+   * - 同步取消该项目的 pending 防抖与定时器——否则 400ms 后迟到落盘会把
+   *   已放弃项目的恢复点写回复活；
+   * - 删除排队在 `writeChain` 之后（在途写事务 settle 后才删），杜绝
+   *   「先删后写」把刚删除的记录写回；内存 latest 属于该项目时一并清空。
+   */
+  async dropProject(projectId: string): Promise<void> {
+    if (this.pending && this.pending.project.id === projectId) {
+      this.pending = null;
+      if (this.timer !== null) {
+        clearTimeout(this.timer);
+        this.timer = null;
+      }
+    }
+    const drop = this.writeChain.catch(() => {}).then(() => deleteRecovery(projectId));
+    this.writeChain = drop;
+    await drop;
+    if (this.latest?.project.id === projectId) this.latest = null;
   }
 
   /** 显式保存成功后记录时间（打开外部文件传 `File.lastModified`）。 */

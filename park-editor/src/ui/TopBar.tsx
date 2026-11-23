@@ -113,9 +113,18 @@ export function TopBar({ onHelp }: TopBarProps) {
   }, [openMenu]);
 
   const createNewProject = () => {
-    if (window.confirm('新建项目将替换当前项目，是否继续？')) {
-      reset(createDefaultProject());
+    if (!window.confirm('新建项目将替换当前项目，是否继续？')) return;
+    // 新建＝删除当前项目并新建（Task 13 项 2 多项目隔离）：被替换项目的恢复点
+    // 与 pending 防抖一并按项目 ID 消费，不残留他项目恢复点；dropProject 的
+    // pending 取消是同步的，reset 前捕获被替换 ID 即可。删除失败不阻塞新建。
+    const replacedId = useEditorStore.getState().project.id;
+    const next = createDefaultProject();
+    if (next.id !== replacedId) {
+      void recoveryService.dropProject(replacedId).catch(() => {
+        // 残留记录下次启动仍会提示该项目的恢复点，由用户再选。
+      });
     }
+    reset(next);
   };
 
   const handleReferenceFile = (file: File | undefined) => {

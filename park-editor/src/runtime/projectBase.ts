@@ -117,7 +117,14 @@ export function createProjectBase(settings: ProjectBaseSettings): ProjectBase { 
   ground.userData.layerId = 'layer-ground';
   group.add(ground);
 
-  const hemisphere = new THREE.HemisphereLight('#d9ecff', '#526044', 1.25);
+  // 接触阴影定档（Task 13 项 5，N025「优先保证近景接触感」）：阶段 1 观察记录
+  // （stage1/task-7.md）树基接触阴影「存在但偏弱」，成因＝整场 PCF 2048 texel
+  // ≈8cm 的软影＋半球补光对阴影区的填充；性能基线（perf-smoke 100k 档仅 +6.7fps
+  // 余量且负载集中于整场阴影 pass）不允许升分辨率/扩 pass。定档取补光项：半球
+  // 强度 1.25→1.00（阴影区近似只受半球照明的暗化幅度大于受光面，接触带与投影
+  // 读向增强；阳光主照与阴影 pass 成本不变）。阴影偏差（bias/normalBias）经
+  // 基线帧观察无自阴影条纹/脱离伪影，保持 0 不为改而改。
+  const hemisphere = new THREE.HemisphereLight('#d9ecff', '#526044', 1.0);
   group.add(hemisphere);
   const sun = new THREE.DirectionalLight('#fff3db', 3.0);
   sun.castShadow = true;

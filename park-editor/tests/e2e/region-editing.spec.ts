@@ -4,6 +4,9 @@ import type { Vec2 } from '../../src/domain/project';
 type DevBridge = {
   groundToScreen(x: number, y: number): { clientX: number; clientY: number } | null;
   screenToGround(clientX: number, clientY: number): { x: number; y: number } | null;
+  /** on-demand 渲染下显式请求一帧并等待其落帧（pointercancel 回滚取证）。 */
+  requestFrame(): void;
+  waitForFrame(): Promise<number>;
 };
 type TestWindow = Window & { __PARK_EDITOR_DEV__?: DevBridge };
 
@@ -177,6 +180,64 @@ test('flowerbed choice reveals density params and one vertex drag is one undoabl
   await expect(page.getByTestId('status-area')).toContainText(/^面积 9[56]\.\d{2} m²$/);
 
   await page.screenshot({ path: 'docs/acceptance/stage1/region-selected.png', animations: 'disabled' });
+  expect(browser.consoleErrors).toEqual([]);
+  expect(browser.pageErrors).toEqual([]);
+});
+
+test('pointercancel during vertex drag rolls the preview back with no half-committed state', async ({ page }) => {
+  test.setTimeout(120_000);
+  const browser = monitorBrowser(page);
+  await page.goto('/');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+
+  // 选中区域使顶点手柄出现（手柄只在选中时渲染）。
+  await page.getByRole('button', { name: '绘制区域', exact: true }).click();
+  await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
+  const created = await readRegionState(page);
+  expect(created.undoCount).toBe(1);
+  await page.getByRole('button', { name: '选择', exact: true }).click();
+
+  const canvas = page.locator('#viewport canvas');
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.requestFrame());
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+  const beforeFrame = await canvas.screenshot();
+
+  // 顶点 (6,4) 拖向 (9,6)：预览只改可视化几何，设计源不动（半提交态的来源）。
+  const start = await groundToScreen(page, 6, 4);
+  const end = await groundToScreen(page, 9, 6);
+  await page.mouse.move(start.clientX, start.clientY);
+  await page.mouse.down();
+  await page.mouse.move(end.clientX, end.clientY, { steps: 6 });
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.requestFrame());
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+  const draggingFrame = await canvas.screenshot();
+  expect(!draggingFrame.equals(beforeFrame), 'drag preview must be visible before the cancel').toBe(true);
+
+  // 注入 pointercancel（浏览器打断手势的等价事件）：预览必须回滚到手势前。
+  await page.evaluate(() => {
+    window.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, pointerType: 'mouse' }));
+  });
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.requestFrame());
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+  const afterCancelFrame = await canvas.screenshot();
+  expect(afterCancelFrame.equals(beforeFrame), 'canvas must return to the pre-gesture frame').toBe(true);
+
+  // 无残留半提交状态：设计源顶点未动、撤销栈零新增；迟到的 pointerup 不提交任何命令。
+  await page.mouse.up();
+  const cancelled = await readRegionState(page);
+  expectOutline(cancelled.region?.outline, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
+  expect(cancelled.undoCount).toBe(1);
+  await expect(page.getByTestId('status-area')).toContainText(/^面积 9[56]\.\d{2} m²$/);
+
+  // 取消后再正常拖动一次仍可提交（回滚没有破坏后续手势）。
+  await page.mouse.move(start.clientX, start.clientY);
+  await page.mouse.down();
+  await page.mouse.move(end.clientX, end.clientY, { steps: 6 });
+  await page.mouse.up();
+  const committed = await readRegionState(page);
+  expectOutline(committed.region?.outline, [[-6, -4], [6, -4], [9, 6], [-6, 4]]);
+  expect(committed.undoCount).toBe(2);
+
   expect(browser.consoleErrors).toEqual([]);
   expect(browser.pageErrors).toEqual([]);
 });

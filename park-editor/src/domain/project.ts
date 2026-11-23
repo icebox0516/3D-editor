@@ -71,6 +71,12 @@ export interface ReferenceImage {
 }
 /** 参考底图初始透明度（导入与“复位底图”共用，计划 Task 8）。 */
 export const REFERENCE_DEFAULT_OPACITY = 0.55;
+/**
+ * 参考底图图层 id 单源（Task 13 收敛）：图层声明（createDefaultProject）、
+ * 场景树底图节点（sceneTree）与快照图层过滤（snapshotBuilder）一律引用本常量，
+ * 禁止各模块私有字面量。
+ */
+export const REFERENCE_LAYER_ID = 'layer-reference';
 export interface ParkProject {
   format: 'park-project'; version: 1; id: string; name: string; units: 'm';
   site: { width: number; depth: number };
@@ -93,7 +99,7 @@ export function createDefaultProject(id: string = crypto.randomUUID()): ParkProj
       { id: 'layer-regions', name: '区域', visible: true },
       { id: 'layer-paths', name: '道路', visible: true },
       { id: 'layer-assets', name: '资产', visible: true },
-      { id: 'layer-reference', name: '参考底图', visible: false },
+      { id: REFERENCE_LAYER_ID, name: '参考底图', visible: false },
     ],
     regions: [], paths: [], assets: [],
     camera: { position: [32, 28, 32], target: [0, 0, 0] }, referenceImage: null,
