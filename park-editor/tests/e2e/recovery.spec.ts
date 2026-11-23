@@ -193,8 +193,12 @@ test('debounced recovery point survives reload and restores as a new revision', 
   expect(restored.undoCount).toBe(0);
 
   // 恢复不是只读还原：生成链全量重算 + 继续编辑得到新修订。
+  // （全量重门修复：settled 后重读再断言——restored 是恢复对话框关闭瞬间的快照，
+  //  其 generation 可能仍是 pending（重算在途），断言陈旧快照属两读竞态〔仓内
+  //  Task 13 同型修复先例〕； waitForSettled 已证链路随后收口 ready。）
   await waitForSettled(page);
-  for (const entry of Object.values(restored.generation)) expect(entry.status).toBe('ready');
+  const settled = await readProjectState(page);
+  for (const entry of Object.values(settled.generation)) expect(entry.status).toBe('ready');
   await page.getByRole('button', { name: '视图', exact: true }).click();
   await page.getByRole('button', { name: '网格', exact: true }).click();
   const afterEdit = await readProjectState(page);

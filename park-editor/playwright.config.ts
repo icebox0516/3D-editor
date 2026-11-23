@@ -38,7 +38,9 @@ export default defineConfig({
   projects: [
     {
       name: 'default',
-      testIgnore: /(?:local-regeneration|viewer-export|perf-benchmark)\.spec\.ts$/,
+      // stage2-golden-path（Task 14 Step 3）：导出查看器段含临时目录 npm ci＋查看器
+      // 运行时，与 viewer-export 同类重载——路由进 heavy 串行（见下）。
+      testIgnore: /(?:local-regeneration|viewer-export|perf-benchmark|stage2-golden-path)\.spec\.ts$/,
       use: {
         // e2e 降载开关注入（本版 Playwright 无 extraHTTPParams，经 storageState
         // 预置 localStorage）：应用启动读取 parkTestMode=1 → 视口 on-demand 渲染。
@@ -55,7 +57,7 @@ export default defineConfig({
     },
     {
       name: 'heavy',
-      testMatch: /(?:local-regeneration|viewer-export)\.spec\.ts$/,
+      testMatch: /(?:local-regeneration|viewer-export|stage2-golden-path)\.spec\.ts$/,
       workers: 1,
       dependencies: ['default'],
     },

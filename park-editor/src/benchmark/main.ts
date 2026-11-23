@@ -51,6 +51,28 @@ interface BenchResult {
   };
 }
 
+/**
+ * 冻结清单条件（计划 Task 14 Step 1，2026-11-20 无人值守裁定：自动采集冻结）：
+ * 页内单源描述本页即将执行的测量条件——配方 seed 与资产构成、分块/LOD 参数、
+ * 画质档（阴影/LOD 自动/pixelRatio）与采样协议。e2e 冻结测试在测量前采集写盘，
+ * 测量测试再逐位核对（冻结后不得测后择优）。
+ */
+interface BenchConditions {
+  recipeId: string;
+  label: string;
+  seed: number;
+  totalInstances: number;
+  site: { width: number; depth: number };
+  species: ReadonlyArray<{ assetId: string; preset: string; count: number; morphSlots: number }>;
+  chunkCellSize: number;
+  levelEnterDistances: { high: number; mid: number };
+  cameraLoopMs: number;
+  cameraWaypoints: number;
+  quality: { shadows: string; lod: string; pixelRatio: number };
+  protocol: { warmupMs: number; sampleMs: number };
+  overrides: Record<string, string>;
+}
+
 const WARMUP_MS = 10_000;
 const SAMPLE_MS = 60_000;
 const CALIBRATION_MS = 1_000;
@@ -361,12 +383,36 @@ async function main(): Promise<void> {
     return pool.stats();
   };
 
+  const shadowTypeText = renderer.shadowMap.type === THREE.PCFShadowMap ? 'PCFShadowMap' : `0x${Number(renderer.shadowMap.type).toString(16)}`;
+  const conditions = (): BenchConditions => ({
+    recipeId: recipe.id,
+    label: recipe.label,
+    seed: recipe.seed,
+    totalInstances: instanceTotal,
+    site: { width: recipe.site.width, depth: recipe.site.depth },
+    species: recipe.species.map((plan) => ({
+      assetId: plan.assetId, preset: plan.preset, count: plan.count, morphSlots: plan.morphSlots,
+    })),
+    chunkCellSize,
+    levelEnterDistances: { high: levelEnterDistances.high, mid: levelEnterDistances.mid },
+    cameraLoopMs: recipe.cameraLoopMs,
+    cameraWaypoints: recipe.cameraPath.length,
+    quality: {
+      shadows: renderer.shadowMap.enabled ? `on（${shadowTypeText}）` : 'off',
+      lod: `auto（距离切档：enter high ${levelEnterDistances.high}m / mid ${levelEnterDistances.mid}m）`,
+      pixelRatio: renderer.getPixelRatio(),
+    },
+    protocol: { warmupMs: WARMUP_MS, sampleMs: SAMPLE_MS },
+    overrides: { ...overrides },
+  });
+
   window.__parkBench = {
     getState: () => ({ ...state }),
     waitForReady,
     run,
     poolStats: () => pool.stats(),
     setVantage,
+    conditions,
   };
 }
 
@@ -389,6 +435,7 @@ declare global {
       run(): Promise<BenchResult>;
       poolStats(): ReturnType<InstancedPool['stats']>;
       setVantage(name: 'far'): Promise<ReturnType<InstancedPool['stats']>>;
+      conditions(): BenchConditions;
     };
   }
 }

@@ -1,0 +1,22 @@
+{
+  "scenario": "正式验收场景（四新类别区域＋一条道路＋一株香樟）文件操作耗时（单列，不计入稳态帧率）",
+  "frozen": {
+    "stamp": "20261123133235",
+    "file": "docs\\acceptance\\stage2\\perf\\frozen-conditions-20261123133235.json"
+  },
+  "save": {
+    "ms": 160,
+    "suggestedFilename": "T14a验收.park.json",
+    "bytes": 4675
+  },
+  "open": {
+    "ms": 802,
+    "to": "生成 settled＋状态就绪＋一帧渲染"
+  },
+  "exportViewer": {
+    "ms": 671,
+    "suggestedFilename": "T14a验收-viewer.zip",
+    "bytes": 4366963,
+    "note": "仅编辑器导出动作；临时目录独立安装构建归 viewer-export.spec"
+  }
+}
