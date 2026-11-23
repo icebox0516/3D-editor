@@ -74,9 +74,14 @@ export function useKeyboardShortcuts() {
       }
 
       // Esc：工具/绘制激活时取消回选择工具（计划 Task 2 Step 3）；
-      // 无活动工具时维持既有行为（pure3d 退出）。
+      // 边线转路径预览态取消（计划 Task 10）；无活动工具时维持既有行为（pure3d 退出）。
       if (event.key !== 'Escape' || isEditingTarget(event.target)) return;
       const live = useEditorStore.getState();
+      if (live.edgeReuse) {
+        event.preventDefault();
+        live.cancelEdgeReuse();
+        return;
+      }
       if (live.draft || live.tool !== 'select') {
         event.preventDefault();
         if (live.draft) live.setDraft(null);

@@ -161,6 +161,7 @@ export function Viewport() {
       controller.updatePaths(state.project.paths);
       controller.setSelection(state.selection);
       controller.syncDraft(state.draft);
+      controller.syncEdgeReuse(state.edgeReuse, state.project.regions);
       referencePlane.update(state.project.referenceImage, referenceLayerVisibleOf(state.project));
       created.setCameraGestureListener((before, after) => {
         useEditorStore.getState().recordCameraGesture(before, after);
@@ -339,6 +340,11 @@ export function Viewport() {
       if (state.project.paths !== previous.project.paths) controller.updatePaths(state.project.paths);
       if (state.selection !== previous.selection) controller.setSelection(state.selection);
       if (state.draft !== previous.draft) controller.syncDraft(state.draft);
+      // 边线转路径预览（计划 Task 10）：预览参数或源区域轮廓变化即重建预览线。
+      if (state.edgeReuse !== previous.edgeReuse
+        || (state.edgeReuse !== null && state.project.regions !== previous.project.regions)) {
+        controller.syncEdgeReuse(state.edgeReuse, state.project.regions);
+      }
     }
     // gizmo 挂接随工具/选择/项目/生成就绪态变化（资产 Group 迟到）重同步。
     if (state.tool !== previous.tool || state.selection !== previous.selection

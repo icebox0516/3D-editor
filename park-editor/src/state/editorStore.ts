@@ -14,8 +14,12 @@ import {
 import { DEFAULT_WALL_PRESET, isWallPreset, wallPresetOf } from '../generation/wallPath';
 import { DEFAULT_HEDGE_PRESET, isHedgePreset, hedgePresetOf } from '../generation/hedgePath';
 import {
+  buildEdgeReusePreview, type EdgeOffsetSide, type EdgeReuseSettings,
+} from '../generation/edgeReuse';
+import {
   buildTransformCommand, type TransformDelta, type TransformTarget,
 } from '../runtime/transformGizmo';
+import { hashString } from '../runtime/drawingController';
 
 /**
  * 工具集（计划 Task 2 Step 3）：删除「平移」工具——导航改由中键/滚轮手势承担；
@@ -54,6 +58,23 @@ export interface Selection {
   id: string;
 }
 export interface DraftOutline { points: Vec2[]; errors: string[] }
+/**
+ * 边线转路径预览态（计划 Task 10）：区域轮廓边链→偏移/开口的实时预览参数。
+ * 与 draft 同语义——工作区瞬态：不进撤销栈、reset 清空、预览期间不改设计源；
+ * 确认（confirmEdgeReuse）才以一条命令建路径快照（闭合边界→闭合路径／局部
+ * 边→开放路径），源区域不变、无隐式同步。
+ */
+export interface EdgeReuseDraft {
+  regionId: string;
+  /** 入口按钮决定的默认类别（围墙/绿篱）；路径类别可后续切换。 */
+  category: 'wall' | 'hedge';
+  startEdge: number | null;
+  endEdge: number | null;
+  side: EdgeOffsetSide;
+  distance: number;
+  openingAt: number;
+  openingWidth: number;
+}
 /** 生成瞬态（非项目数据、不进撤销栈）：owner key → 最新生成状态。 */
 export interface GenerationState {
   status: 'pending' | 'ready' | 'failed';
@@ -87,7 +108,7 @@ interface EditorState {
    */
   drawingPathCategory: PathCategory;
   drawingPathPreset: string;
-  cursor: Vec2 | null; draft: DraftOutline | null;
+  cursor: Vec2 | null; draft: DraftOutline | null; edgeReuse: EdgeReuseDraft | null;
   generation: Record<string, GenerationState>;
   fileStatus: FileStatus | null; saveBusy: boolean;
   recoveryPrompt: RecoveryPrompt | null;
@@ -135,6 +156,21 @@ interface EditorState {
   setDrawingPathCategory(category: string): void;
   /** 绘制携带预设切换（道路/围墙目录内 id 生效；未知 id 忽略；不进撤销栈）。 */
   setDrawingPathPreset(preset: string): void;
+  /**
+   * 边线转路径（计划 Task 10）：begin/update/pick 只写预览态（不进撤销栈）；
+   * 确认＝一条命令建独立路径快照（多段一次可撤销）；取消清态无命令。
+   */
+  beginEdgeReuse(regionId: string, category: 'wall' | 'hedge'): void;
+  updateEdgeReuse(patch: Partial<Omit<EdgeReuseDraft, 'regionId' | 'category'>>): void;
+  /** 点选边：首点定起点、次点定终点、再次点选重启链。 */
+  pickEdgeReuseEdge(edgeIndex: number): void;
+  confirmEdgeReuse(): void;
+  cancelEdgeReuse(): void;
+  /**
+   * 设置路径类别（计划 Task 10「类别由用户后续选择」）：单命令同改类别＋该
+   * 类别默认预设＋配方默认参数（与绘制完成/预设切换同构；相同类别不产命令）。
+   */
+  setPathCategory(pathId: string, category: PathCategory): void;
   /** 导入参考底图：一条命令同时写 referenceImage 与参考图层 visible（Task 8）。 */
   importReferenceImage(reference: ReferenceImage): void;
   /** 底图变换经 update-reference-image 补丁命令，手势/输入可按 coalesceKey 合并。 */
@@ -205,13 +241,14 @@ export const useEditorStore = create<EditorState>()((set) => ({
   placingAssetId: null, placingAssetPreset: null,
   drawingPathCategory: 'road',
   drawingPathPreset: DEFAULT_ROAD_PRESET,
-  cursor: null, draft: null, generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
+  cursor: null, draft: null, edgeReuse: null,
+  generation: {}, fileStatus: null, saveBusy: false, recoveryPrompt: null,
   ui: { layout: { sceneTreeCollapsed: false, contextCollapsed: false, assetLibraryCollapsed: false }, pure3d: false },
   undoStack: [], redoStack: [],
   reset: (project) => set((state) => ({
     project, revision: 0, selection: null, tool: 'select', placingAssetId: null,
     placingAssetPreset: null,
-    cursor: null, draft: null,
+    cursor: null, draft: null, edgeReuse: null,
     generation: {},
     undoStack: [], redoStack: [],
     // 停靠折叠态是工作区偏好（计划 Task 1）：打开/新建项目保持用户折叠态。
@@ -500,6 +537,121 @@ export const useEditorStore = create<EditorState>()((set) => ({
     if (isRoadPreset(preset) || isWallPreset(preset) || isHedgePreset(preset)) {
       set({ drawingPathPreset: preset });
     }
+  },
+  /** 边线转路径预览开始：入口按钮携带默认类别（围墙/绿篱），缺省全外环＋零偏移。 */
+  beginEdgeReuse: (regionId, category) => set({
+    edgeReuse: {
+      regionId, category, startEdge: null, endEdge: null,
+      side: 'inner', distance: 0, openingAt: 0.5, openingWidth: 0,
+    },
+  }),
+  /** 预览参数合并（滑杆/侧别实时预览）：只写工作区态，不进撤销栈。 */
+  updateEdgeReuse: (patch) => set((state) => (
+    state.edgeReuse ? { edgeReuse: { ...state.edgeReuse, ...patch } } : state
+  )),
+  pickEdgeReuseEdge: (edgeIndex) => set((state) => {
+    const current = state.edgeReuse;
+    if (!current) return state;
+    // 首点定起点；起点已定且无终点＝定终点；已完整＝重启新链。
+    if (current.startEdge === null || current.endEdge !== null) {
+      return { edgeReuse: { ...current, startEdge: edgeIndex, endEdge: null } };
+    }
+    return { edgeReuse: { ...current, endEdge: edgeIndex } };
+  }),
+  /**
+   * 确认建路径快照：纯函数推导（链→偏移→开口）出 N 段，一条命令批量 append
+   * （一次撤销全撤）；全外环无开口＝闭合路径（首点复写末尾），其余＝开放路径。
+   * 类别/预设取入口类别默认配方；seed 由新 id 派生（与绘制同构）。
+   */
+  confirmEdgeReuse: () => {
+    const { project, edgeReuse, execute } = useEditorStore.getState();
+    if (!edgeReuse) return;
+    const found = findRegion(project, edgeReuse.regionId);
+    if (!found) {
+      set({ edgeReuse: null });
+      return;
+    }
+    const settings: EdgeReuseSettings = {
+      startEdge: edgeReuse.startEdge, endEdge: edgeReuse.endEdge,
+      side: edgeReuse.side, distance: edgeReuse.distance,
+      openingAt: edgeReuse.openingAt, openingWidth: edgeReuse.openingWidth,
+    };
+    const preview = buildEdgeReusePreview(found.region.outline, settings);
+    if (preview.segments.length === 0) return;
+    const closed = preview.closed && preview.segments.length === 1;
+    const paths: ParkPath[] = preview.segments.map((segment, index) => {
+      const id = crypto.randomUUID();
+      const points = index === 0 && closed
+        ? [...segment, { ...segment[0]! }]
+        : segment;
+      if (edgeReuse.category === 'hedge') {
+        const recipe = hedgePresetOf(DEFAULT_HEDGE_PRESET);
+        return {
+          id, kind: 'path', points, category: 'hedge', preset: recipe.id,
+          params: {
+            width: recipe.defaultThickness, height: recipe.defaultHeight,
+            density: recipe.defaultDensity,
+          },
+          seed: hashString(id), layerId: 'layer-paths',
+        } satisfies ParkPath;
+      }
+      const recipe = wallPresetOf(DEFAULT_WALL_PRESET);
+      return {
+        id, kind: 'path', points, category: 'wall', preset: recipe.id,
+        params: {
+          width: recipe.defaultThickness, height: recipe.defaultHeight,
+          ...(recipe.defaultPostSpacing !== null && { postSpacing: recipe.defaultPostSpacing }),
+        },
+        seed: hashString(id), layerId: 'layer-paths',
+      } satisfies ParkPath;
+    });
+    execute({
+      id: crypto.randomUUID(),
+      label: edgeReuse.category === 'hedge' ? '边线转绿篱路径' : '边线转围墙路径',
+      scope: { kind: 'path', id: paths[0]!.id },
+      patches: paths.map((path, index) => ({
+        path: ['paths', project.paths.length + index] as const,
+        before: undefined,
+        after: path,
+      })),
+    });
+    set({ edgeReuse: null, selection: { kind: 'path', id: paths[0]!.id } });
+  },
+  cancelEdgeReuse: () => set({ edgeReuse: null }),
+  setPathCategory: (pathId, category) => {
+    const { project } = useEditorStore.getState();
+    const found = findPath(project, pathId);
+    if (!found || found.path.category === category) return;
+    const { index, path } = found;
+    let preset: string;
+    let params: ParkPath['params'];
+    if (category === 'wall') {
+      const recipe = wallPresetOf(DEFAULT_WALL_PRESET);
+      preset = recipe.id;
+      params = {
+        width: recipe.defaultThickness, height: recipe.defaultHeight,
+        ...(recipe.defaultPostSpacing !== null && { postSpacing: recipe.defaultPostSpacing }),
+      };
+    } else if (category === 'hedge') {
+      const recipe = hedgePresetOf(DEFAULT_HEDGE_PRESET);
+      preset = recipe.id;
+      params = {
+        width: recipe.defaultThickness, height: recipe.defaultHeight,
+        density: recipe.defaultDensity,
+      };
+    } else {
+      const recipe = roadPresetOf(DEFAULT_ROAD_PRESET);
+      preset = recipe.id;
+      params = { width: recipe.defaultWidth };
+    }
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '设置路径类别', scope: { kind: 'path', id: pathId },
+      patches: [
+        { path: ['paths', index, 'category'], before: path.category, after: category },
+        { path: ['paths', index, 'preset'], before: path.preset, after: preset },
+        { path: ['paths', index, 'params'], before: path.params, after: params },
+      ],
+    });
   },
   importReferenceImage: (reference) => {
     const { project, execute } = useEditorStore.getState();

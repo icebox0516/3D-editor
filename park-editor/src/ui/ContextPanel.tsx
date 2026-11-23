@@ -7,13 +7,14 @@ import { WALL_PRESET_CATALOG, isWallPreset, wallPresetOf } from '../generation/w
 import { HEDGE_PRESET_CATALOG, isHedgePreset, hedgePresetOf } from '../generation/hedgePath';
 import { generatableRegionCategories } from '../generation/regionCatalog';
 import { roadNetworkIdOfPath } from '../generation/roadNetwork';
+import { buildEdgeReusePreview, resolveEdgeChainForPreview } from '../generation/edgeReuse';
 import { GRASS_UNDULATION_DEFAULTS } from '../generation/grassRegion';
 import { WATER_DEPTH_DEFAULT } from '../generation/waterRegion';
 import {
   FORMAL_COLUMN_SPACING_DEFAULT,
   FORMAL_ROW_SPACING_DEFAULT,
 } from '../generation/flowerbed';
-import type { RegionCategory, Vec2 } from '../domain/project';
+import type { PathCategory, RegionCategory, Vec2 } from '../domain/project';
 
 interface NumberFieldProps {
   label: string;
@@ -177,6 +178,125 @@ function InteractionContext() {
   );
 }
 
+/** 滑杆字段（计划 Task 10 偏移/开口实时预览）：值实时提交（预览态，不进撤销栈）。 */
+interface RangeFieldProps {
+  label: string;
+  ariaLabel: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  format(value: number): string;
+  onCommit(value: number): void;
+}
+
+function RangeField({ label, ariaLabel, min, max, step, value, format, onCommit }: RangeFieldProps) {
+  return (
+    <label>
+      {label}
+      <input
+        type="range"
+        aria-label={ariaLabel}
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(event) => onCommit(Number(event.target.value))}
+      />
+      <span className="range-value">{format(value)}</span>
+    </label>
+  );
+}
+
+/**
+ * 边线转路径上下文（计划 Task 10）：区域选中经入口按钮进入；点选起止边→
+ * 偏移/开口滑杆实时预览→确认建独立路径快照。全部字段只写工作区预览态；
+ * 确认（一条命令）才落设计源。
+ */
+function EdgeReuseContext() {
+  const edgeReuse = useEditorStore((state) => state.edgeReuse);
+  const project = useEditorStore((state) => state.project);
+  const updateEdgeReuse = useEditorStore((state) => state.updateEdgeReuse);
+  const confirmEdgeReuse = useEditorStore((state) => state.confirmEdgeReuse);
+  const cancelEdgeReuse = useEditorStore((state) => state.cancelEdgeReuse);
+  if (!edgeReuse) return null;
+  const region = project.regions.find((entry) => entry.id === edgeReuse.regionId);
+  if (!region) {
+    return (
+      <div data-testid="edge-reuse-fields" role="group" aria-label="边线转路径">
+        <h2>边线转路径</h2>
+        <p className="interaction-hint">源区域已不存在，请取消</p>
+        <button type="button" data-testid="edge-reuse-cancel" onClick={() => cancelEdgeReuse()}>取消</button>
+      </div>
+    );
+  }
+  const chain = resolveEdgeChainForPreview(region.outline, edgeReuse.startEdge, edgeReuse.endEdge);
+  const preview = buildEdgeReusePreview(region.outline, {
+    startEdge: edgeReuse.startEdge, endEdge: edgeReuse.endEdge, side: edgeReuse.side,
+    distance: edgeReuse.distance, openingAt: edgeReuse.openingAt, openingWidth: edgeReuse.openingWidth,
+  });
+  const status = chain.closed
+    ? edgeReuse.startEdge !== null && edgeReuse.endEdge === null
+      ? `已选边 ${edgeReuse.startEdge}（继续点选结束边）`
+      : '全外环（闭合）'
+    : `边 ${edgeReuse.startEdge} → 边 ${edgeReuse.endEdge}（开放，${chain.edgeIndices.length} 段）`;
+  return (
+    <div data-testid="edge-reuse-fields" role="group" aria-label="边线转路径">
+      <h2>边线转{edgeReuse.category === 'hedge' ? '绿篱' : '围墙'}路径</h2>
+      <p data-testid="edge-reuse-status">{status}</p>
+      <p className="interaction-hint">
+        依次点选起始边与结束边（第三次点选重启链）；Esc 取消
+      </p>
+      <button type="button" onClick={() => updateEdgeReuse({ startEdge: null, endEdge: null })}>
+        重置全环
+      </button>
+      <label>
+        偏移侧
+        <select
+          aria-label="偏移侧"
+          value={edgeReuse.side}
+          onChange={(event) => updateEdgeReuse({ side: event.target.value as 'inner' | 'outer' })}
+        >
+          <option value="inner">内侧</option>
+          <option value="outer">外侧</option>
+        </select>
+      </label>
+      <RangeField
+        label="偏移距离" ariaLabel="偏移距离" min={0} max={3} step={0.1}
+        value={edgeReuse.distance}
+        format={(value) => `${value.toFixed(1)} m`}
+        onCommit={(value) => updateEdgeReuse({ distance: value })}
+      />
+      <RangeField
+        label="开口宽度" ariaLabel="开口宽度" min={0} max={10} step={0.5}
+        value={edgeReuse.openingWidth}
+        format={(value) => (value > 0 ? `${value.toFixed(1)} m` : '无开口')}
+        onCommit={(value) => updateEdgeReuse({ openingWidth: value })}
+      />
+      {edgeReuse.openingWidth > 0 && (
+        <RangeField
+          label="开口位置" ariaLabel="开口位置" min={0} max={100} step={1}
+          value={Math.round(edgeReuse.openingAt * 100)}
+          format={(value) => `${value}%`}
+          onCommit={(value) => updateEdgeReuse({ openingAt: value / 100 })}
+        />
+      )}
+      <dl>
+        <dt>预览段数</dt><dd>{preview.segments.length}{preview.closed ? '（闭合）' : ''}</dd>
+      </dl>
+      <button
+        type="button"
+        data-testid="edge-reuse-confirm"
+        disabled={preview.segments.length === 0}
+        onClick={() => confirmEdgeReuse()}
+      >
+        确认建路径
+      </button>
+      <button type="button" data-testid="edge-reuse-cancel" onClick={() => cancelEdgeReuse()}>取消</button>
+    </div>
+  );
+}
+
 /** 空闲上下文＝园区全局属性（计划 Task 1 Step 4）。 */
 function GlobalContext() {
   const project = useEditorStore((state) => state.project);
@@ -271,6 +391,9 @@ export function ContextPanel() {
   const updateAssetTransform = useEditorStore((state) => state.updateAssetTransform);
   const updateReferenceImage = useEditorStore((state) => state.updateReferenceImage);
   const resetReferenceImage = useEditorStore((state) => state.resetReferenceImage);
+  const beginEdgeReuse = useEditorStore((state) => state.beginEdgeReuse);
+  const setPathCategory = useEditorStore((state) => state.setPathCategory);
+  const edgeReuse = useEditorStore((state) => state.edgeReuse);
 
   const selectedRegion = selection?.kind === 'region'
     ? project.regions.find((region) => region.id === selection.id) ?? null
@@ -285,8 +408,9 @@ export function ContextPanel() {
   const selectedReference = selection?.kind === 'reference-image'
     ? project.referenceImage
     : null;
-  // 三态优先级：正在落点草稿 → 选中对象 → 放置武装态（无选中）→ 空闲全局。
-  // 绘制提交后选择即新对象：立即可设类别/预设（黄金路径不破）。
+  // 三态优先级：边线转路径预览（计划 Task 10）→ 正在落点草稿 → 选中对象 →
+  // 放置武装态（无选中）→ 空闲全局。绘制提交后选择即新对象：立即可设类别/
+  // 预设（黄金路径不破）。
   const hasSelection = Boolean(
     selectedRegion || selectedPath || selectedAsset || selectedReference,
   );
@@ -342,7 +466,9 @@ export function ContextPanel() {
       </header>
       {!collapsed && (
         <div className="context-body">
-          {interacting ? (
+          {edgeReuse ? (
+            <EdgeReuseContext />
+          ) : interacting ? (
             <InteractionContext />
           ) : hasSelection ? (
             <>
@@ -437,6 +563,45 @@ export function ContextPanel() {
                       onCommit={(value) => setRegionParam(selectedRegion.id, 'depth', value)}
                     />
                   )}
+                  {/* 边线转路径入口（计划 Task 10）：入口按钮决定默认类别（围墙/
+                      绿篱）；进入点选起止边＋滑杆实时预览，确认才建快照。 */}
+                  <div className="edge-reuse-entry" role="group" aria-label="边线转路径">
+                    <button
+                      type="button"
+                      data-testid="edge-reuse-wall"
+                      onClick={() => beginEdgeReuse(selectedRegion.id, 'wall')}
+                    >
+                      边线转围墙
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="edge-reuse-hedge"
+                      onClick={() => beginEdgeReuse(selectedRegion.id, 'hedge')}
+                    >
+                      边线转绿篱
+                    </button>
+                  </div>
+                </div>
+              )}
+              {selectedPath && (
+                <div className="path-category-fields" data-testid="path-category-fields">
+                  {/* 路径类别后续选择（计划 Task 10）：快照路径与绘制路径一致可改；
+                      单命令同改类别＋默认预设＋配方默认参数。 */}
+                  <label>
+                    类别
+                    <select
+                      aria-label="路径类别"
+                      value={selectedPath.category}
+                      onChange={(event) => setPathCategory(
+                        selectedPath.id,
+                        event.target.value as PathCategory,
+                      )}
+                    >
+                      <option value="road">道路</option>
+                      <option value="wall">围墙</option>
+                      <option value="hedge">绿篱</option>
+                    </select>
+                  </label>
                 </div>
               )}
               {selectedPath && selectedPath.category === 'wall' && (

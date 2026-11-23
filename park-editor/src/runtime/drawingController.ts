@@ -2,11 +2,14 @@ import * as THREE from 'three';
 import type { SemanticCommand } from '../domain/commands';
 import type { ParkPath, ParkProject, Region, Vec2, Vec3Tuple } from '../domain/project';
 import { validatePolygon } from '../domain/polygon';
-import type { DraftOutline, Selection, ToolId } from '../state/editorStore';
+import type { DraftOutline, EdgeReuseDraft, Selection, ToolId } from '../state/editorStore';
 import type { ProceduralAssetId } from '../assets/types';
 import { roadPresetOf } from '../generation/roadPresets';
 import { wallPresetOf } from '../generation/wallPath';
 import { hedgePresetOf } from '../generation/hedgePath';
+import {
+  buildEdgeReusePreview, nearestOutlineEdge, resolveEdgeChainForPreview,
+} from '../generation/edgeReuse';
 import { pickSupportSurface, resolveSelection } from './selection';
 import { disposeObject3D } from './threeResources';
 import type { OutlinePreviewHost } from './transformGizmo';
@@ -32,11 +35,15 @@ export interface DrawingStoreApi {
     drawingPathCategory: 'road' | 'wall' | 'hedge';
     selection: Selection | null;
     draft: DraftOutline | null;
+    /** 边线转路径预览态（计划 Task 10）：激活期间画布点选＝边拾取。 */
+    edgeReuse: EdgeReuseDraft | null;
     execute(command: SemanticCommand): void;
     setSelection(selection: Selection | null): void;
     setTool(tool: ToolId): void;
     setCursor(position: Vec2 | null): void;
     setDraft(draft: DraftOutline | null): void;
+    /** 边拾取结果写回预览态（首点起点/次点终点/再次重启）。 */
+    pickEdgeReuseEdge(edgeIndex: number): void;
     placeAsset(assetId: ProceduralAssetId, position: Vec3Tuple, rotationY?: number): void;
     updateAssetTransform(assetId: string, transform: {
       position?: Vec3Tuple; rotationY?: number; scale?: number;
@@ -98,6 +105,15 @@ const HANDLE_Y = 0.1;
 /** 道路中性折线/手柄高度：高于路面（0.06）避免被生成路面遮住。 */
 const PATH_LINE_Y = 0.07;
 const PATH_HANDLE_Y = 0.1;
+/**
+ * 边线转路径预览（计划 Task 10）：链高亮线与偏移/开口预览线分层高度（高于
+ * 道路中性折线，低于顶点手柄覆盖层）；预览色沿用顶点手柄琥珀对比色。边拾取
+ * 容差 1m（点边中点容差内命中、远距不误拾）。
+ */
+const EDGE_REUSE_CHAIN_Y = 0.09;
+const EDGE_REUSE_PREVIEW_Y = 0.11;
+const EDGE_REUSE_PREVIEW_COLOR = 0xffb020;
+const EDGE_PICK_TOLERANCE = 1.0;
 const NEUTRAL_LINE = 0xb9c8be;
 const NEUTRAL_FILL = 0x9db2a4;
 const SELECTED_LINE = 0xe4f2e6;
@@ -170,6 +186,7 @@ export class DrawingController implements OutlinePreviewHost {
   private readonly handleGroup = new THREE.Group();
   private readonly draftGroup = new THREE.Group();
   private readonly pathHandleGroup = new THREE.Group();
+  private readonly edgeReuseGroup = new THREE.Group();
   private readonly assetPreviewGroup = new THREE.Group();
   private readonly assetPreviewRing: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
   private readonly assetPreviewArrow: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
@@ -194,6 +211,10 @@ export class DrawingController implements OutlinePreviewHost {
     this.layerGroup.add(this.handleGroup, this.draftGroup);
     this.pathHandleGroup.name = 'path-handles';
     this.pathLayer.add(this.pathHandleGroup);
+    // 边线转路径预览（计划 Task 10）：链高亮＋偏移/开口预览线（路径图层，
+    // 编辑器专用，不进 ArtifactCache/快照——预览态不改设计源）。
+    this.edgeReuseGroup.name = 'edge-reuse-preview';
+    this.pathLayer.add(this.edgeReuseGroup);
     // 资产放置预览：支撑面上的环 + 朝向箭头（编辑器专用，不进 ArtifactCache/快照）。
     this.assetPreviewGroup.name = 'asset-placement-preview';
     this.assetPreviewGroup.visible = false;
@@ -246,10 +267,12 @@ export class DrawingController implements OutlinePreviewHost {
     disposeObject3D(this.draftGroup);
     disposeObject3D(this.pathHandleGroup);
     disposeObject3D(this.assetPreviewGroup);
+    disposeObject3D(this.edgeReuseGroup);
     this.handleGroup.clear();
     this.draftGroup.clear();
     this.pathHandleGroup.clear();
     this.assetPreviewGroup.clear();
+    this.edgeReuseGroup.clear();
     for (const visual of this.regionVisuals.values()) {
       this.layerGroup.remove(visual.group);
       disposeObject3D(visual.group);
@@ -450,6 +473,59 @@ export class DrawingController implements OutlinePreviewHost {
       toWorld(draft.points[draft.points.length - 1]!, OUTLINE_Y),
     ]);
     this.rubberLine.visible = true;
+  }
+
+  /**
+   * 边线转路径预览同步（计划 Task 10）：以预览态＋当前区域轮廓为唯一输入重建
+   * 预览线（链高亮＝亮色细线；偏移/开口结果＝琥珀线，开口断口由分段自然显
+   * 现）。纯预览——不触碰设计源与 ArtifactCache。
+   */
+  syncEdgeReuse(draft: EdgeReuseDraft | null, regions: ReadonlyArray<Region>): void {
+    if (this.disposed) return;
+    for (const child of [...this.edgeReuseGroup.children]) {
+      this.edgeReuseGroup.remove(child);
+      disposeObject3D(child);
+    }
+    if (!draft) return;
+    const region = regions.find((entry) => entry.id === draft.regionId);
+    if (!region) return;
+    const chain = resolveEdgeChainForPreview(region.outline, draft.startEdge, draft.endEdge);
+    const chainLine = new THREE.Line(
+      buildOutlineGeometry(chain.points, EDGE_REUSE_CHAIN_Y),
+      new THREE.LineBasicMaterial({ color: DRAFT_LINE, transparent: true, opacity: 0.95 }),
+    );
+    chainLine.frustumCulled = false;
+    this.edgeReuseGroup.add(chainLine);
+    const preview = buildEdgeReusePreview(region.outline, {
+      startEdge: draft.startEdge, endEdge: draft.endEdge, side: draft.side,
+      distance: draft.distance, openingAt: draft.openingAt, openingWidth: draft.openingWidth,
+    });
+    preview.segments.forEach((segment, index) => {
+      const closed = preview.closed && index === 0;
+      const points = closed ? [...segment, segment[0]!] : segment;
+      const line = new THREE.Line(
+        buildOutlineGeometry(points, EDGE_REUSE_PREVIEW_Y),
+        new THREE.LineBasicMaterial({ color: EDGE_REUSE_PREVIEW_COLOR, transparent: true, opacity: 0.95 }),
+      );
+      line.frustumCulled = false;
+      this.edgeReuseGroup.add(line);
+    });
+  }
+
+  /**
+   * 边拾取（计划 Task 10）：预览态激活＋选择工具下，画布左键全部由边拾取消费
+   * （命中边写预览态；未命中维持原态——不起选择、不拖手柄）。返回是否已消费。
+   */
+  private consumeEdgeReusePick(event: PointerEvent): boolean {
+    const { edgeReuse, tool, project } = this.store.getState();
+    if (!edgeReuse || tool !== 'select') return false;
+    const region = project.regions.find((entry) => entry.id === edgeReuse.regionId);
+    if (!region) return false;
+    const point = this.groundPointFromEvent(event);
+    if (!point) return true;
+    const edge = nearestOutlineEdge(region.outline, point, EDGE_PICK_TOLERANCE);
+    if (edge !== null) this.store.getState().pickEdgeReuseEdge(edge);
+    return true;
   }
 
   private createRegionVisual(region: Region, selected: boolean): RegionVisual {
@@ -785,6 +861,11 @@ export class DrawingController implements OutlinePreviewHost {
   private readonly onPointerDown = (event: PointerEvent): void => {
     if (this.disposed || event.target !== this.element || event.button !== 0) return;
     const { tool, placingAssetId } = this.store.getState();
+    // 边线转路径预览态优先消费画布左键（边拾取；计划 Task 10）。
+    if (this.consumeEdgeReusePick(event)) {
+      event.stopPropagation();
+      return;
+    }
     if (tool === 'draw-region' || tool === 'draw-path') {
       const point = this.groundPointFromEvent(event);
       if (point) this.addDraftPoint(point, tool);
