@@ -48,7 +48,7 @@ async function cardCounts(page: Page) {
 test('资产卡片结构：分组、可达名按钮、卡上预设选择（多卡资产才有）', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const drawer = page.getByTestId('asset-drawer');
   await expect(drawer).toBeVisible();
@@ -76,7 +76,7 @@ test('资产卡片结构：分组、可达名按钮、卡上预设选择（多�
 test('缩略图按需生成：先占位后填充、不全量渲染、滚动补生成、透明底 dataURL', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   // 先占位后填充：全部卡片都有缩略位（img 或占位），可见卡空闲分帧填充为 dataURL。
   await expect.poll(() => filledThumbnailCount(page), { timeout: 30_000 }).toBeGreaterThan(0);
@@ -166,7 +166,7 @@ test('点卡片进入放置工具携带所选预设；放置落点写入该预�
   test.setTimeout(180_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const drawer = page.getByTestId('asset-drawer');
   // 卡上选 foliage 预设 → 点卡片进入放置工具（携带所选预设）。

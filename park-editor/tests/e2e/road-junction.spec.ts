@@ -162,7 +162,7 @@ async function roadOwnerKeys(page: Page): Promise<string[]> {
 
 async function drawCross(page: Page) {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   // 水平路以 (0,0) 为中间顶点：交点处存在可拖动的设计节点。
   await drawPathByEnter(page, [[-10, 0], [0, 0], [10, 0]]);

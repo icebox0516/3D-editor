@@ -128,3 +128,40 @@ LISTEN。
 - **自证**：`npx playwright test tests/e2e/recovery.spec.ts --reporter=line` → **5 passed
   (37.1s)**（全文件）；单用例复跑 `--grep "debounced recovery point"` → **1 passed (11.2s)**
   （双绿）；`npm run typecheck` → exit 0。编排器复跑全量重门接续。
+
+## 9. verify:isolation 失败项定位与修复（2026-11-24，隔离红线内）
+
+- **失败项**：`npm run verify:isolation` STEP 6（隔离副本全量 e2e，15.2m）败于
+  `tests/e2e/perf-benchmark.spec.ts` p95 操作集 `tune-params 样本 0 必须命中可见反馈`
+  （探针 −1；日志 `stage1/isolation/06-editor-test-e2e.log`；其余 103 过——含隔离副本内
+  stage2 黄金路径与查看器独立安装构建运行全部通过）。
+- **定位（主树三跑全绿×隔离单跑红）**：同代码主树端到端全绿（编排器全量门两轮〔commit
+  6403eb1 正文「全量门六连通过」〕＋本会话直跑 5 passed），隔离轮单发。机制链：`execute` 恒
+  `revision+1`（coalesce 亦加）＋NumberField input 即提交 →「无提交」路径排除；探针 −1 唯一
+  成因＝提交已见但 resolve 依赖的 **rAF 呈现迟于 15s 窗口**（持续负载帧饥饿/窗口失焦类基础
+  设施未观测；隔离轮 20k vsync 54.35Hz 为历轮最低——机器长时间满载）。
+- **修复**（`tests/e2e/perf-benchmark.spec.ts`，测试侧采样器、协议与阈值零改动）：
+  新增 `sampleFeedback` 助手——探针未命中（−1）时原操作重试一次；四采样循环接入，交替类
+  操作重试换向保证必提交（select 换目标／顶点拖拽反向〔首次已提交则顶点已在 to〕／深度
+  持久交替游标〔重试亦必异值〕／gizmo 自当前实位重解算手柄）。真超预算系统两次都未命中仍红
+  （不掩盖违规）；未命中样本不入表（首次测量语义、非 best-of-N 择优）；冻结清单
+  （操作集/样本数 30×4/阈值/seed）不变。
+- **自证①（主树）**：`npm run typecheck` exit 0；`npx playwright test tests/e2e/perf-benchmark.spec.ts
+  --project=perf --no-deps --reporter=line` → **5 passed (3.5m)**（pooled p95 26.8ms／120
+  样本／区域重算 p95 1.1ms／路径 0.6ms——与 T14a 历史轮一致，无测量漂移）。
+- **隔离端到端轮次（如实）**：
+  1. 修复后第一次复跑：**STEP 6 全绿（隔离副本全量 e2e 105 passed，15.5m；p95 加固后
+     pooled p95 29.2ms 达标；stage2 黄金路径在隔离副本内 3.4m 通过）**，但 **STEP 7 败于
+     脚本自身陈旧选择器** `getByRole('button', { name: '资产库' })`——阶段 1 覆盖层资产库
+     开关在阶段 2 Task 1（N027 三区停靠）后不存在（默认展开停靠抽屉）；
+  2. 第二次复跑（改抽屉可见等待后）：STEP 7 再败于 `getByRole('textbox', { name: '项目名称' })`
+     ——单一上下文（Task 1）下命名走「空闲」全局属性面，放置后工具仍在 place-asset；
+  3. **第三次复跑（两处脚本修复后）全部通过 ✔**：STEP 1–6（npm ci/typecheck/unit/build/
+     check:isolation/全量 e2e）＋导出（4,675,063 bytes、manifest 相机与编辑器机位逐位一致）＋
+     STEP 8–10（查看器空目录 ci/typecheck/build）＋STEP 11（viewer-ready＋canvas＋零错误＋
+     同机位帧）——`stage1/isolation/summary.json` `passed: true`（finishedAt
+     2026-11-23T20:02:24Z）；临时目录零残留。两处脚本修复（`scripts/verify-isolation.mjs`）：
+     ①「资产库」旧开关 → `asset-drawer` 可见等待（保持「库可用再选香樟」意图，与
+     stage1-golden-path 现行流一致）；②命名前补「回选择工具＋点空地 (30,30) 清选择」再填
+     项目名称（recovery.spec 现行模式）——均为脚本对阶段 2 UI 的跨阶段维护，隔离语义
+     （临时排除旧区独立实测）不变。

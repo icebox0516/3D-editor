@@ -138,7 +138,7 @@ function monitorBrowser(page: Page) {
 /** 画一个 6×4 花坛并等待首轮生成完成（小面积控制脱离资产规模，断言与语义不变）。 */
 async function drawFlowerbed(page: Page): Promise<string> {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   for (const point of [[-3, -2], [3, -2], [3, 2]] as const) {
@@ -362,7 +362,7 @@ test('detached assets persist through save/reopen and enter the viewer snapshot;
   expect(saved.assets.map((asset) => asset.id)).toEqual(detachedIds);
 
   await page.reload();
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   const recoveryDialog = page.getByTestId('recovery-dialog');
   try {

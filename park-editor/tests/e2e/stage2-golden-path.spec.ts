@@ -176,6 +176,116 @@ async function focusBounds(
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
 }
 
+// ── 逐像素比较（全仓统一做法·核心块）──────────────────────────────────────────
+// 无头 SwiftShader 上确定性大气形态的云通道逐帧不逐位可复现：同机位相邻帧实测差 ≤208 像素、
+// 通道差 ≤4，集中在地平线一带（真显卡 0 像素）。整帧 Buffer.equals 在软件渲染下既会误判
+// 「不相等」，也让「不相等」靠噪声空过，所以统一按通道差比较。
+//   强差异像素＝通道差 > FRAME_NOISE_LEVELS 的像素（实测噪声最大通道差 4，取 2 倍）。
+// 实测同状态帧对的强差异像素恒为 0；最小的真实变化是 25 像素／通道差 46（选中区域的顶点预览与轮廓）。
+const FRAME_NOISE_LEVELS = 8;
+
+type FrameDifference = { pixels: number; differing: number; strong: number; maxDelta: number };
+interface FrameLab {
+  difference(urlA: string, urlB: string, noiseLevels: number): Promise<FrameDifference>;
+  /** 手势三帧：预览像素＝手势中相对手势前的强差异像素；restored＝其中取消后逐字节回到手势前的个数。 */
+  rollback(urlBefore: string, urlDragging: string, urlAfter: string, noiseLevels: number): Promise<{
+    previewPixels: number; previewRestored: number; drag: FrameDifference; after: FrameDifference;
+  }>;
+}
+type FrameLabWindow = Window & { __frameLab?: FrameLab };
+
+/** 在给定页面里装一次解码/比较器（createImageBitmap＋OffscreenCanvas，写法同 detach.spec.ts 的 pixelDiff，无新依赖）。 */
+async function installFrameLab(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const win = window as FrameLabWindow;
+    if (win.__frameLab) return;
+    const decode = async (url: string) => {
+      const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d')!;
+      context.drawImage(bitmap, 0, 0);
+      return context.getImageData(0, 0, bitmap.width, bitmap.height);
+    };
+    const sameSize = (a: ImageData, b: ImageData) => {
+      if (a.width !== b.width || a.height !== b.height) {
+        throw new Error(`截图尺寸不一致：${a.width}×${a.height} vs ${b.width}×${b.height}`);
+      }
+    };
+    const deltaAt = (a: ImageData, b: ImageData, index: number) => Math.max(
+      Math.abs(a.data[index]! - b.data[index]!),
+      Math.abs(a.data[index + 1]! - b.data[index + 1]!),
+      Math.abs(a.data[index + 2]! - b.data[index + 2]!),
+    );
+    const differenceOf = (a: ImageData, b: ImageData, noiseLevels: number): FrameDifference => {
+      sameSize(a, b);
+      let differing = 0;
+      let strong = 0;
+      let maxDelta = 0;
+      for (let index = 0; index < a.data.length; index += 4) {
+        const delta = deltaAt(a, b, index);
+        if (delta === 0) continue;
+        differing += 1;
+        if (delta > noiseLevels) strong += 1;
+        if (delta > maxDelta) maxDelta = delta;
+      }
+      return { pixels: a.width * a.height, differing, strong, maxDelta };
+    };
+    win.__frameLab = {
+      difference: async (urlA, urlB, noiseLevels) => differenceOf(await decode(urlA), await decode(urlB), noiseLevels),
+      rollback: async (urlBefore, urlDragging, urlAfter, noiseLevels) => {
+        const before = await decode(urlBefore);
+        const dragging = await decode(urlDragging);
+        const after = await decode(urlAfter);
+        sameSize(before, dragging);
+        sameSize(before, after);
+        let previewPixels = 0;
+        let previewRestored = 0;
+        for (let index = 0; index < before.data.length; index += 4) {
+          if (deltaAt(before, dragging, index) <= noiseLevels) continue;
+          previewPixels += 1;
+          if (deltaAt(before, after, index) === 0) previewRestored += 1;
+        }
+        return {
+          previewPixels, previewRestored,
+          drag: differenceOf(before, dragging, noiseLevels),
+          after: differenceOf(before, after, noiseLevels),
+        };
+      },
+    };
+  });
+}
+
+const pngDataUrl = (png: Buffer): string => `data:image/png;base64,${png.toString('base64')}`;
+
+/** 比较两张截图。page 选主线程空闲的页面：编辑器页（按需出帧、空闲不出帧）或另开的一个空白页。 */
+async function frameDifference(page: Page, left: Buffer, right: Buffer): Promise<FrameDifference> {
+  await installFrameLab(page);
+  return page.evaluate(async ([a, b, noise]) => (window as FrameLabWindow).__frameLab!.difference(a, b, noise),
+    [pngDataUrl(left), pngDataUrl(right), FRAME_NOISE_LEVELS] as const);
+}
+
+// ── 逐像素比较·谓词「相等」（用到才放；tsc 的 noUnusedLocals 不允许放着不用）──────────
+// 差异像素上限：实测噪声最多 208 像素（604,992 的 0.03%），取约 5 倍。
+const FRAME_NOISE_PIXELS = 1000;
+/** 相等：没有强差异像素，且差异像素不超过 FRAME_NOISE_PIXELS。 */
+const visiblyEqual = (difference: FrameDifference): boolean =>
+  difference.strong === 0 && difference.differing <= FRAME_NOISE_PIXELS;
+
+// ── 逐像素比较·谓词「不同」（用到才放；tsc 的 noUnusedLocals 不允许放着不用）──────────
+// 「画面必须变化」的最低要求：至少 8 个强差异像素（最小的真实变化 25 像素）且最大通道差 ≥ 16（噪声最大 4，真实变化最小 46）。
+const FRAME_MIN_VISIBLE_PIXELS = 8;
+const FRAME_MIN_VISIBLE_LEVELS = 16;
+/** 不同：强差异像素 ≥ FRAME_MIN_VISIBLE_PIXELS 且最大通道差 ≥ FRAME_MIN_VISIBLE_LEVELS。 */
+const visiblyDifferent = (difference: FrameDifference): boolean =>
+  difference.strong >= FRAME_MIN_VISIBLE_PIXELS && difference.maxDelta >= FRAME_MIN_VISIBLE_LEVELS;
+
+/** 查看器页没有测试桥、固定连续渲染：等页面自己出满 2 个动画帧再截图（软件渲染约 1.4–1.8 s/帧，固定 200 ms 不到一帧）。 */
+async function waitForViewerFrames(page: Page): Promise<void> {
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  }));
+}
+
 /** 前三点单击、末点双击完成区域绘制（完成后自动选中新区域）。 */
 async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, number]>) {
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
@@ -302,7 +412,7 @@ function instanceCountOf(snapshot: SceneSnapshot): number {
 }
 
 test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边线转路径新资产整体变换脱离描摹保存恢复导出查看器全链', async ({ page }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(1_200_000);
   const consoleErrors: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text());
@@ -316,8 +426,8 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
   await mkdir(acceptanceDir, { recursive: true });
 
   // ① 空白默认底座。
-  await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await page.goto('/?parkTestMode=1');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await expect(page.locator('#viewport canvas')).toBeVisible();
   let state = await readStore(page);
@@ -623,7 +733,7 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
   expect(saved.assets).toEqual(before.project.assets);
   expect(saved.referenceImage?.dataUrl).toBe(before.project.referenceImage?.dataUrl);
   await page.reload();
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await expect(page.getByTestId('recovery-dialog')).toBeVisible({ timeout: 10_000 });
   await page.getByTestId('recovery-restore').click();
@@ -645,7 +755,7 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
   await page.getByTestId('layer-toggle-layer-reference').click();
   await focusBounds(page, [-34, 0, -36], [34, 18, 30]);
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(0));
-  await page.waitForTimeout(300);
+  await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.waitForFrame());
   const editorPose = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
   await page.locator('#viewport canvas').screenshot({ path: path.join(acceptanceDir, 'task-14b-editor-frame.png') });
   await page.getByRole('button', { name: '文件', exact: true }).click();
@@ -704,6 +814,9 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
     await expect(page.locator('[data-viewer-ready="true"]')).toBeVisible({ timeout: 30_000 });
     await expect(page.locator('canvas')).toBeVisible();
     await expect(page.locator('#viewer-error')).toBeHidden();
+    // 查看器页连续渲染（软件渲染约 0.7 帧/秒），主线程一直被占着：像素比较放到同上下文的一个空白页里做。
+    const frameLab = await page.context().newPage();
+    await frameLab.goto('about:blank');
     // 同机位对照帧：查看器初始相机＝导出固化机位（与编辑器参考帧同条件留档人工判读）。
     const canvas = page.locator('canvas');
     const initialShot = await canvas.screenshot();
@@ -717,11 +830,11 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
     }
     expect(page.locator('#viewer-layers label').filter({ hasText: '参考底图' })).toHaveCount(0);
     await page.locator('#viewer-layers label').filter({ hasText: '区域' }).locator('input').uncheck();
-    await page.waitForTimeout(200);
+    await waitForViewerFrames(page);
     const layersShot = await canvas.screenshot();
-    expect(layersShot.equals(initialShot), '取消「区域」图层后画面必须变化').toBe(false);
+    expect(visiblyDifferent(await frameDifference(frameLab, layersShot, initialShot)), '取消「区域」图层后画面必须变化').toBe(true);
     await page.locator('#viewer-layers label').filter({ hasText: '区域' }).locator('input').check();
-    await page.waitForTimeout(200);
+    await waitForViewerFrames(page);
 
     // 视图复位：拖动相机后画面变化，「复位视图」精确恢复初始画面。
     const box = await canvas.boundingBox();
@@ -730,25 +843,26 @@ test('阶段 2 黄金路径：五类区域两预设道路路口围墙绿篱边�
     const centerY = box!.y + box!.height / 2;
     await page.mouse.move(centerX, centerY);
     await page.mouse.down();
-    await page.mouse.move(centerX + 180, centerY - 90, { steps: 12 });
+    await page.mouse.move(centerX + 180, centerY - 90, { steps: 4 });
     await page.mouse.up();
-    await page.waitForTimeout(200);
+    await waitForViewerFrames(page);
     const movedShot = await canvas.screenshot();
-    expect(movedShot.equals(initialShot), '拖动相机后画面必须变化').toBe(false);
+    expect(visiblyDifferent(await frameDifference(frameLab, movedShot, initialShot)), '拖动相机后画面必须变化').toBe(true);
     await page.getByRole('button', { name: '复位视图' }).click();
-    await page.waitForTimeout(200);
+    await waitForViewerFrames(page);
     const resetShot = await canvas.screenshot();
-    expect(resetShot.equals(initialShot), '复位视图必须精确恢复初始相机画面').toBe(true);
+    expect(visiblyEqual(await frameDifference(frameLab, resetShot, initialShot)), '复位视图必须精确恢复初始相机画面').toBe(true);
 
     // 远距 LOD 帧（视觉留档）：拉远越过 mid 进入 low 带，散布植物按 lodStrategy 降档。
     await page.mouse.move(centerX, centerY);
-    for (let zoomStep = 0; zoomStep < 26; zoomStep += 1) {
-      await page.mouse.wheel(0, 120);
+    for (let zoomStep = 0; zoomStep < 2; zoomStep += 1) {
+      await page.mouse.wheel(0, 1560);
     }
-    await page.waitForTimeout(400);
+    await waitForViewerFrames(page);
     await canvas.screenshot({ path: path.join(acceptanceDir, 'task-14b-viewer-far-lod.png') });
     await page.getByRole('button', { name: '复位视图' }).click();
-    await page.waitForTimeout(200);
+    await waitForViewerFrames(page);
+    await frameLab.close();
   } finally {
     if (viteProcess.current && viteProcess.current.exitCode === null) {
       viteProcess.current.kill();

@@ -9,7 +9,13 @@ import type {
   OwnerRef,
 } from '../../src/domain/generation';
 import { highestAvailableLevel } from '../../src/domain/generation';
-import { createDefaultProject, REFERENCE_LAYER_ID, type ParkProject, type Region } from '../../src/domain/project';
+import {
+  computeSiteCameraPose,
+  createDefaultProject,
+  REFERENCE_LAYER_ID,
+  type ParkProject,
+  type Region,
+} from '../../src/domain/project';
 import { buildSceneTree } from '../../src/domain/sceneTree';
 import { buildAssetLods } from '../../src/assets/geometryRegistry';
 import { geometryDataToBuffer } from '../../src/assets/geometryData';
@@ -21,11 +27,13 @@ import {
   type ChunkSourceInput,
 } from '../../src/instancing/chunkGrid';
 import {
+  CAMERA_CULL_FLOOR_FACTOR,
   DEFAULT_CULL_DISTANCE,
   DEFAULT_HYSTERESIS_FACTOR,
   DEFAULT_LEVEL_ENTER_DISTANCES,
   InstancedPool,
   resolveRenderLevel,
+  siteCullDistance,
 } from '../../src/instancing/instancedPool';
 import {
   chunkInstanceFile,
@@ -36,7 +44,12 @@ import {
   readInstances,
 } from '../../src/snapshot/manifest';
 import { buildSnapshot } from '../../src/snapshot/snapshotBuilder';
-import { ViewerChunkRuntime, resolveViewerLevel } from '../../src/snapshot/viewerChunks';
+import {
+  ViewerChunkRuntime,
+  resolveViewerLevel,
+  VIEWER_CAMERA_CULL_FLOOR_FACTOR,
+  type ViewerChunkOptions,
+} from '../../src/snapshot/viewerChunks';
 
 /** 两个花坛 owner 共享的同一形态 plant artifact（同 assetId/preset/level/seed ⇒ 同 ID）。 */
 const PLANT_ARTIFACT_ID = 'plant:asset_herb_miscanthus:default:mid:12345';
@@ -159,6 +172,11 @@ function projectFixture(): ParkProject {
   const project = createDefaultProject('snapshot-project-id');
   project.name = '快照示例园区';
   project.camera = { position: [12, 9, 16], target: [1, 2, 3] };
+  // 验收目录的两份清单不许变（文件末尾的用例每次运行都会重写它们）：默认场地已换成 500×500、
+  // 默认网格跟着场地走，示例清单仍按 120×90、网格 5 m、草坪来建，不随默认值漂移。
+  project.site = { width: 120, depth: 90 };
+  project.ground = { preset: 'maintained-lawn', seed: 1001 };
+  project.grid = { visible: true, size: 5 };
   const region = (id: string): Region => ({
     id,
     kind: 'region',
@@ -540,6 +558,39 @@ describe('manifest v2：版本门与 LOD 策略块', () => {
     });
   });
 
+  // 默认机位按场地算之后，500×500 的机位到目标约 606 m、到原点约 613 m；裁剪半径原先写死常量 400，
+  // 导出的查看器在初始帧就把场地中央的散布植物整块裁掉。manifest 的 cullDistance 与编辑器实例池
+  // 同一个联动函数。
+  it('lodStrategy.cullDistance 随场地尺寸联动：120×90 仍是 400，500×500 放大到覆盖默认机位下的最远角', () => {
+    // 夹具是 120×90（对角线 150 m）：与常量逐位相同，旧工程与既有验收示例不变。
+    const small = parseManifest(JSON.parse(buildFixtureSnapshot().manifest));
+    expect(small.site).toEqual({ width: 120, depth: 90 });
+    expect(small.lodStrategy.cullDistance).toBe(400);
+
+    const project = projectFixture();
+    project.site = { width: 500, depth: 500 };
+    project.camera = computeSiteCameraPose(project.site);
+    const large = parseManifest(JSON.parse(buildSnapshot(project, cacheFixture().cache).manifest));
+    expect(large.site).toEqual({ width: 500, depth: 500 });
+    expect(large.lodStrategy.cullDistance).toBe(siteCullDistance({ width: 500, depth: 500 }));
+    expect(large.lodStrategy.cullDistance).toBeCloseTo(1885.618, 2);
+    // 默认机位（＝manifest 初始相机）到场地最远角约 960.8 m：超出旧的 400，落在联动后的半径内。
+    const [px, py, pz] = large.camera.position;
+    const far = Math.max(...[-250, 250].flatMap((x) => [-250, 250]
+      .map((z) => Math.hypot(x - px, -py, z - pz))));
+    expect(far).toBeCloseTo(960.8, 0);
+    expect(far).toBeGreaterThan(DEFAULT_CULL_DISTANCE);
+    expect(far).toBeLessThan(large.lodStrategy.cullDistance);
+    // 其余策略（块尺寸、切档阈值、滞后系数）不随场地变。
+    expect(large.lodStrategy).toEqual({ ...small.lodStrategy, cullDistance: large.lodStrategy.cullDistance });
+
+    // 更大的场地只放大；联动值经 JSON 往返是有限数（manifest 校验要求正数）。
+    const larger = projectFixture();
+    larger.site = { width: 1000, depth: 1000 };
+    const largerManifest = parseManifest(JSON.parse(buildSnapshot(larger, cacheFixture().cache).manifest));
+    expect(largerManifest.lodStrategy.cullDistance).toBeCloseTo(2 * large.lodStrategy.cullDistance, 6);
+  });
+
   it('v1 与未知版本都明确报错（不支持即报错，不静默降级）', () => {
     expect(() => parseManifest(tampered((value) => {
       value.version = 1;
@@ -789,8 +840,9 @@ describe('多档全链：生成→ArtifactCache→快照→加载→距离切档
         .toEqual(merged.lods![level]);
     }
 
-    // 查看器分块运行时（快照 lodStrategy 驱动＝同一策略）。
-    const runtime = new ViewerChunkRuntime(manifest.lodStrategy);
+    // 查看器分块运行时（快照 lodStrategy 驱动＝同一策略）。这里关掉随相机的裁剪保底：下面要验「超 cullDistance
+    // 整块隐藏」，410 m 处的机位离原点约 413 m，保底（1.3×413≈537 m）开着时这块不会被裁。
+    const runtime = new ViewerChunkRuntime(manifest.lodStrategy, { cameraCullFloor: false });
     const parent = new THREE.Group();
     const viewerChunks = loadViewerChunks(manifest, snapshot.files);
     for (const chunk of viewerChunks) runtime.add(chunk, parent);
@@ -893,6 +945,224 @@ describe('多档全链：生成→ArtifactCache→快照→加载→距离切档
     }
     pool.dispose();
     runtime.dispose();
+  });
+
+  // 查看器按 manifest 的 lodStrategy 裁剪（模板不改）：500×500 的快照里，场地中心离默认机位约
+  // 613 m，旧的常量 400 会让初始帧把这块裁掉。这里关掉随相机的裁剪保底，只验 manifest 半径本身（保底另有一条）。
+  it('裁剪距离联动在查看器运行时生效：500×500 的 manifest 半径下 613 m 与最远角处的块不裁，越出半径才裁', () => {
+    const { cache } = chainCache();
+    const project = chainProject();
+    project.site = { width: 500, depth: 500 };
+    const snapshot = buildSnapshot(project, cache);
+    const manifest = parseManifest(JSON.parse(snapshot.manifest));
+    expect(manifest.lodStrategy.cullDistance).toBeCloseTo(1885.618, 2);
+
+    const runtime = new ViewerChunkRuntime(manifest.lodStrategy, { cameraCullFloor: false });
+    const parent = new THREE.Group();
+    const viewerChunks = loadViewerChunks(manifest, snapshot.files);
+    for (const chunk of viewerChunks) runtime.add(chunk, parent);
+    const chunk00 = viewerChunks.find((chunk) => chunk.id === 'region:r-chain/0:0')!;
+    const chunkGroup = parent.children.find((group) => group.name === `chunk:${chunk00.id}`)!;
+    const center = new THREE.Vector3(...chunk00.center);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 5000);
+    const stepAt = (surfaceDistance: number) => {
+      camera.position.copy(center).add(new THREE.Vector3(0, 0, chunk00.radius + surfaceDistance));
+      camera.lookAt(center);
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      runtime.update(camera);
+    };
+
+    // 场地中心离默认机位约 613 m：超出旧的 400，在联动后的半径之内。
+    stepAt(613.4);
+    expect(chunkGroup.visible).toBe(true);
+    expect(runtime.stats().distanceCulledChunks).toBe(0);
+    // 默认机位到场地最远角的距离（约 960.8 m）处仍不裁；越出联动半径才裁。
+    stepAt(960.8);
+    expect(chunkGroup.visible).toBe(true);
+    expect(runtime.stats().distanceCulledChunks).toBe(0);
+    stepAt(manifest.lodStrategy.cullDistance + 10);
+    expect(chunkGroup.visible).toBe(false);
+    expect(runtime.stats().distanceCulledChunks).toBeGreaterThan(0);
+    stepAt(30);
+    expect(chunkGroup.visible).toBe(true);
+    runtime.dispose();
+  });
+
+  // 随相机的裁剪保底（查看器侧）：查看器运行时缺省打开（开关在代码里，不进 manifest），与编辑器实例池同一算式。
+  // 四段机位与编辑器实例池逐位对齐：500×500 默认机位、场地改成 120×90 机位不动、相机 3 公里外、旧工程 53 米机位。
+  it('查看器分块运行时的随相机裁剪保底：关着时逐位不变；开着时四段机位与编辑器实例池逐位对齐', () => {
+    const { cache } = chainCache();
+    const snapshot = buildSnapshot(chainProject(), cache);
+    const manifest = parseManifest(JSON.parse(snapshot.manifest));
+    // manifest 格式不变：lodStrategy 仍是这四个字段，保底的开关不在里面。
+    expect(Object.keys(manifest.lodStrategy).sort())
+      .toEqual(['chunkCellSize', 'cullDistance', 'hysteresisFactor', 'levelEnterDistances']);
+    expect(VIEWER_CAMERA_CULL_FLOOR_FACTOR).toBe(CAMERA_CULL_FLOOR_FACTOR);
+
+    // 夹具取链上第一块的实例源（真香樟，按实含档）；每个探针块只放一个实例。
+    const template = manifest.chunks[0]!.sources[0]!;
+    const lods = Object.fromEntries(template.levels.map(({ level, geometryId }) => [
+      level, readGeometry(manifest, geometryId, snapshot.files),
+    ])) as Partial<Record<'high' | 'mid' | 'low', GeometryData>>;
+    const geometries = Object.fromEntries(template.levels.map(({ level, geometryId }) => [
+      level, geometryDataToBuffer(readGeometry(manifest, geometryId, snapshot.files)),
+    ])) as Partial<Record<'high' | 'mid' | 'low', THREE.BufferGeometry>>;
+
+    const POSE_500: readonly [number, number, number] = computeSiteCameraPose({ width: 500, depth: 500 }).position;
+    const POSE_LEGACY: readonly [number, number, number] = [32, 28, 32];
+    /** 机位沿「原点 → 机位」挪到离原点 distance 米处（方向不变）。 */
+    const scaled = (position: readonly [number, number, number], distance: number): readonly [number, number, number] => {
+      const length = Math.hypot(position[0], position[1], position[2]);
+      return [
+        position[0] * distance / length, position[1] * distance / length, position[2] * distance / length,
+      ];
+    };
+    /** 地面上的点：从机位水平望向原点的方向上、离相机的三维距离为 distance（可越过原点）。 */
+    const groundAhead = (position: readonly [number, number, number], distance: number): [number, number] => {
+      const flat = Math.hypot(position[0], position[2]);
+      const reach = Math.sqrt(distance * distance - position[1] * position[1]);
+      return [position[0] * (1 - reach / flat), position[2] * (1 - reach / flat)];
+    };
+    const farCamera = scaled(POSE_500, 3000);
+    // 探针块用真香樟几何，块包围球半径有几米：阈值两侧的探针各留 20 m 上下的余量。
+    const points: Record<string, [number, number]> = {
+      origin: [0, 0],
+      'corner-120x90': [-58, -43],
+      'corner-500x500': [-248, -248],
+      'pose500-1850': groundAhead(POSE_500, 1850),
+      'pose500-1920': groundAhead(POSE_500, 1920),
+      'pose500-780': groundAhead(POSE_500, 780),
+      'pose500-815': groundAhead(POSE_500, 815),
+      'far-3860': groundAhead(farCamera, 3860),
+      'far-3940': groundAhead(farCamera, 3940),
+      'legacy-380': groundAhead(POSE_LEGACY, 380),
+      'legacy-420': groundAhead(POSE_LEGACY, 420),
+    };
+
+    /**
+     * 一个探针一块：编辑器实例池与查看器运行时各建一份同球心同半径的块（池那侧经 buildChunkGrid），
+     * 只比距离裁剪的判定（distanceCulledChunks），不掺视锥。查看器那侧按 viewerOptions 建（缺省＝保底开）。
+     */
+    const build = (point: [number, number], cullDistance: number, viewerOptions?: ViewerChunkOptions) => {
+      const [x, z] = point;
+      const sourceId = `probe:${x}:${z}`;
+      const pool = new InstancedPool({
+        cullDistance,
+        cameraCullFloorFactor: viewerOptions?.cameraCullFloor === false ? undefined : CAMERA_CULL_FLOOR_FACTOR,
+      });
+      const chunk = buildChunkGrid([{
+        id: sourceId, assetId: template.assetId, preset: template.preset, lods, instances: matricesAt([x, 0, z]),
+      }], manifest.lodStrategy.chunkCellSize)[0]!;
+      pool.sync(CHAIN_OWNER, [chunk], new THREE.Group());
+      const runtime = new ViewerChunkRuntime({ ...manifest.lodStrategy, cullDistance }, viewerOptions);
+      runtime.add({
+        id: sourceId,
+        center: chunk.center,
+        radius: chunk.radius,
+        sources: [{
+          sourceId, assetId: template.assetId, preset: template.preset, geometries, matrices: chunk.sources[0]!.matrices,
+        }],
+      }, new THREE.Group());
+      const surface = (position: readonly [number, number, number]) => Math.hypot(
+        chunk.center[0] - position[0], chunk.center[1] - position[1], chunk.center[2] - position[2],
+      ) - chunk.radius;
+      return {
+        pool, runtime, surface,
+        update: (position: readonly [number, number, number]) => {
+          const camera = new THREE.PerspectiveCamera(170, 1, 0.1, 10_000);
+          camera.position.set(position[0], position[1], position[2]);
+          camera.lookAt(0, 0, 0);
+          pool.update(camera);
+          runtime.update(camera);
+        },
+        dispose: () => {
+          pool.dispose();
+          runtime.dispose();
+        },
+      };
+    };
+
+    type Step = {
+      label: string;
+      site: { width: number; depth: number };
+      position: readonly [number, number, number];
+      /** 这段机位下实际生效的半径（米）：exact＝与给定值逐位相等，否则约等于。 */
+      radius: number;
+      exact: boolean;
+      /** 这段机位下必须可见／必须被裁的探针块（点名核对；全部探针另按算式逐一核对）。 */
+      visible: readonly string[];
+      hidden: readonly string[];
+      /** some＝这段机位下确有「关着保底被裁、开着保底可见」的块；none＝保底不改变任何判定。 */
+      rescued: 'some' | 'none';
+    };
+    const steps: Step[] = [
+      {
+        label: '500×500 默认机位（约 613 米）', site: { width: 500, depth: 500 }, position: POSE_500,
+        radius: siteCullDistance({ width: 500, depth: 500 }), exact: true,
+        visible: ['origin', 'corner-120x90', 'corner-500x500', 'pose500-1850'], hidden: ['pose500-1920'], rescued: 'none',
+      },
+      {
+        label: '场地改成 120×90、机位不动', site: { width: 120, depth: 90 }, position: POSE_500,
+        radius: 797, exact: false,
+        visible: ['origin', 'corner-120x90', 'pose500-780'], hidden: ['corner-500x500', 'pose500-815'], rescued: 'some',
+      },
+      {
+        label: '相机在 3 公里外', site: { width: 500, depth: 500 }, position: farCamera,
+        radius: 3900, exact: false,
+        visible: ['corner-500x500', 'far-3860'], hidden: ['far-3940'], rescued: 'some',
+      },
+      {
+        label: '旧工程 53 米机位', site: { width: 120, depth: 90 }, position: POSE_LEGACY,
+        radius: DEFAULT_CULL_DISTANCE, exact: true,
+        visible: ['legacy-380'], hidden: ['legacy-420'], rescued: 'none',
+      },
+    ];
+    for (const step of steps) {
+      const siteRadius = siteCullDistance(step.site);
+      const on = Object.entries(points).map(([id, point]) => ({ id, rig: build(point, siteRadius) }));
+      const off = Object.entries(points).map(([id, point]) => ({ id, rig: build(point, siteRadius, { cameraCullFloor: false }) }));
+      for (const { rig } of [...on, ...off]) rig.update(step.position);
+
+      // 开着保底：查看器与编辑器实例池实际生效的半径逐位相同（同一算式、同一系数），每块的判定相同，
+      // 且与按算式独立算出的结果一致：半径＝max(场地半径, 1.3 × 相机到原点的距离)，表面距离超出半径才裁。
+      const oracleRadius = Math.max(siteRadius, 1.3 * Math.hypot(...step.position));
+      for (const { id, rig } of on) {
+        expect(rig.runtime.effectiveCullDistance, `${step.label}／${id} 两侧半径逐位相同`)
+          .toBe(rig.pool.effectiveCullDistance);
+        const radius = rig.runtime.effectiveCullDistance;
+        expect(radius, step.label).toBeCloseTo(oracleRadius, 6);
+        if (step.exact) expect(radius, step.label).toBe(step.radius);
+        else expect(radius, step.label).toBeCloseTo(step.radius, 0);
+        const expectedVisible = rig.surface(step.position) <= oracleRadius ? 1 : 0;
+        expect(1 - rig.runtime.stats().distanceCulledChunks, `${step.label}／${id} 查看器`).toBe(expectedVisible);
+        expect(1 - rig.pool.stats().distanceCulledChunks, `${step.label}／${id} 编辑器实例池`).toBe(expectedVisible);
+        if (step.visible.includes(id)) {
+          expect(expectedVisible, `${step.label}／${id} 应可见`).toBe(1);
+        }
+        if (step.hidden.includes(id)) {
+          expect(expectedVisible, `${step.label}／${id} 应被裁`).toBe(0);
+        }
+      }
+      // 关着保底：实际生效的半径就是 manifest 的 cullDistance 本身，判定与「表面距离 > cullDistance 才裁」逐位相同。
+      for (const { id, rig } of off) {
+        expect(rig.runtime.effectiveCullDistance, `${step.label}／${id}`).toBe(siteRadius);
+        expect(rig.pool.effectiveCullDistance, `${step.label}／${id}`).toBe(siteRadius);
+        expect(rig.runtime.stats().distanceCulledChunks, `${step.label}／${id} 关着保底的查看器`)
+          .toBe(rig.surface(step.position) > siteRadius ? 1 : 0);
+        expect(rig.pool.stats().distanceCulledChunks, `${step.label}／${id} 关着保底的编辑器实例池`)
+          .toBe(rig.runtime.stats().distanceCulledChunks);
+      }
+      const rescuedCount = on.filter(({ id, rig }) =>
+        rig.runtime.stats().distanceCulledChunks === 0
+        && off.find((entry) => entry.id === id)!.rig.runtime.stats().distanceCulledChunks === 1).length;
+      if (step.rescued === 'some') {
+        expect(rescuedCount, `${step.label} 应有靠保底才可见的块`).toBeGreaterThan(0);
+      } else {
+        expect(rescuedCount, `${step.label} 保底不改变任何判定`).toBe(0);
+      }
+      for (const { rig } of [...on, ...off]) rig.dispose();
+    }
   });
 
   it('resolveViewerLevel 缺档就近向较高质量档回退与编辑器规则全组合等价', () => {

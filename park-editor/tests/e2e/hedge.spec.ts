@@ -198,7 +198,7 @@ test('formal hedge draws with recipe defaults; height/density params and undo re
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 默认绘制类别＝道路；切绿篱后默认预设＝连续修剪绿篱。
@@ -280,7 +280,7 @@ test('organic band instances land via chunk pool; preset switch recomputes in pl
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 先建道路（默认类别/预设）：路网 owner 基线指纹。

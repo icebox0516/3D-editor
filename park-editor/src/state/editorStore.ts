@@ -2,9 +2,11 @@ import { create } from 'zustand';
 import { applyCommand, coalesceCommands, type FieldPatch, type SemanticCommand } from '../domain/commands';
 import type { OwnerRef } from '../domain/generation';
 import {
-  createDefaultProject, REFERENCE_DEFAULT_OPACITY, type AssetInstance, type CameraPose, type ParkPath,
+  cameraFitsSite, computeSiteCameraPose, createDefaultProject, REFERENCE_DEFAULT_OPACITY, type AssetInstance,
+  type CameraPose, type ParkPath,
   type ParkProject, type PathCategory, type ReferenceImage, type Region, type RegionCategory, type Vec2, type Vec3Tuple,
 } from '../domain/project';
+import { isGroundPreset } from '../domain/groundPreset';
 import { ASSET_CATALOG, morphSeedOf } from '../assets/catalog';
 import type { ProceduralAssetId } from '../assets/types';
 import type { RecoveryRecord } from '../persistence/recoveryDb';
@@ -122,6 +124,7 @@ interface EditorState {
   setSiteDimension(dimension: 'width' | 'depth', value: number): void;
   setSunAngle(angle: 'sunAzimuth' | 'sunElevation', value: number): void;
   setGridSize(size: number): void;
+  setGroundPreset(preset: string): void;
   toggleLayer(layerId: string): void;
   recordCameraGesture(before: CameraPose, after: CameraPose): void;
   setTool(tool: ToolId): void; togglePanel(key: 'pure3d'): void; toggleLayoutPanel(id: LayoutPanelId): void;
@@ -278,11 +281,25 @@ export const useEditorStore = create<EditorState>()((set) => ({
     patches: [{ path: ['grid', 'visible'], before: useEditorStore.getState().project.grid.visible,
       after: !useEditorStore.getState().project.grid.visible }],
   }),
-  setSiteDimension: (dimension, value) => useEditorStore.getState().execute({
-    id: crypto.randomUUID(), label: '调整场地尺寸', scope: { kind: 'project' },
-    coalesceKey: `project:site.${dimension}`,
-    patches: [{ path: ['site', dimension], before: useEditorStore.getState().project.site[dimension], after: value }],
-  }),
+  setSiteDimension: (dimension, value) => {
+    const project = useEditorStore.getState().project;
+    const nextSite = { ...project.site, [dimension]: value };
+    const patches: FieldPatch[] = [{
+      path: ['site', dimension], before: project.site[dimension], after: value,
+    }];
+    // 机位只在「原来装得下、改完装不下」时才随新尺寸换（用户已凑近看局部时机位不动）；尺寸非法
+    // （输入到一半）时不算装不装，只打尺寸补丁。
+    const validSize = Number.isFinite(nextSite.width) && nextSite.width > 0
+      && Number.isFinite(nextSite.depth) && nextSite.depth > 0;
+    if (validSize && cameraFitsSite(project.camera, project.site)
+      && !cameraFitsSite(project.camera, nextSite)) {
+      patches.push({ path: ['camera'], before: project.camera, after: computeSiteCameraPose(nextSite) });
+    }
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '调整场地尺寸', scope: { kind: 'project' },
+      coalesceKey: `project:site.${dimension}`, patches,
+    });
+  },
   setSunAngle: (angle, value) => useEditorStore.getState().execute({
     id: crypto.randomUUID(), label: '调整太阳角度', scope: { kind: 'project' },
     coalesceKey: `project:environment.${angle}`,
@@ -292,6 +309,14 @@ export const useEditorStore = create<EditorState>()((set) => ({
     id: crypto.randomUUID(), label: '调整网格尺寸', scope: { kind: 'project' }, coalesceKey: 'project:grid.size',
     patches: [{ path: ['grid', 'size'], before: useEditorStore.getState().project.grid.size, after: size }],
   }),
+  setGroundPreset: (preset) => {
+    // 不是地面预设的取值直接忽略：不建命令，revision 与撤销栈都不动。
+    if (!isGroundPreset(preset)) return;
+    useEditorStore.getState().execute({
+      id: crypto.randomUUID(), label: '切换地面', scope: { kind: 'project' },
+      patches: [{ path: ['ground', 'preset'], before: useEditorStore.getState().project.ground.preset, after: preset }],
+    });
+  },
   toggleLayer: (layerId) => {
     const project = useEditorStore.getState().project;
     const index = project.layers.findIndex((layer) => layer.id === layerId);

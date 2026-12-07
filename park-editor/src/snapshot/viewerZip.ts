@@ -32,6 +32,11 @@ const templateSources = import.meta.glob('../../viewer-template/**/*', {
 // Task 4：materialRegistry 消费材质角色单源 domain/materialRole（零依赖叶子，
 // 不携带设计源 domain/project——ZIP 闭包禁入设计源的边界不变）。
 import materialRegistrySource from '../assets/materialRegistry.ts?raw';
+// 写字楼 4 资产（新区原创批，2026-12-03）：materialRegistry 新消费的 building/
+// 材质工厂与色卡域单源（officePresets 零依赖叶子）——materialRegistry 的相对
+// import 必须同清单打包（本文件头「缺任一项构建即失败」边界）。
+import officeMaterialsSource from '../assets/building/officeMaterials.ts?raw';
+import officePresetsSource from '../assets/building/officePresets.ts?raw';
 import domainMaterialRoleSource from '../domain/materialRole.ts?raw';
 import materialClockSource from '../assets/materialClock.ts?raw';
 import assetsTypesSource from '../assets/types.ts?raw';
@@ -246,14 +251,35 @@ import signpostAssetSource from '../assets/legacy/facility/signpost.asset.ts?raw
 import streetlampAssetSource from '../assets/legacy/facility/streetlamp.asset.ts?raw';
 import trashbinAssetSource from '../assets/legacy/facility/trashbin.asset.ts?raw';
 import facilityMergePartsSource from '../assets/legacy/facility/mergePartsByMaterial.ts?raw';
+// 项目底座内部模块：颜色换算 ← 纹理集 ← 地面材质 ← groundPaving（场地铺装小样）／projectTerrain ←
+// projectBase；projectBase 另取 atmosphereProfile 的常量，并直接 import 大气库与地理库的类（模板依赖里有）。
+// 城市街区：city ← cityLayout（布点表的常量，零 import），projectTerrain 的铺装也取 cityLayout 的常量。
+// 缺任一项查看器工程即无法构建。projectBase（取校验函数与类型）与模板 snapshotLoader（取校验函数）另取
+// 地面预设单源 domain/groundPreset（零依赖叶子，与 materialRole 同例，不携带设计源）。
+import projectColorSource from '../runtime/projectColor.ts?raw';
+import groundTexturesSource from '../runtime/groundTextures.ts?raw';
+import groundMaterialSource from '../runtime/groundMaterial.ts?raw';
+import groundPavingSource from '../runtime/groundPaving.ts?raw';
+import projectCityLayoutSource from '../runtime/projectCityLayout.ts?raw';
+import projectCitySource from '../runtime/projectCity.ts?raw';
+import projectTerrainSource from '../runtime/projectTerrain.ts?raw';
 import projectBaseSource from '../runtime/projectBase.ts?raw';
+import domainGroundPresetSource from '../domain/groundPreset.ts?raw';
 import threeResourcesSource from '../runtime/threeResources.ts?raw';
+// 项目大气（天空、云、空气透视、远场收敛、色调映射）：形态规则（零 import）← 数据文件地址 ← 渲染模块，
+// 只依赖 three、四个渲染库与闭包内的兄弟模块。数据文件不在 ZIP 里：查看器工程 npm ci 之后由自己的
+// Vite 别名从包里取。
+import atmosphereProfileSource from '../runtime/atmosphereProfile.ts?raw';
+import atmosphereAssetsSource from '../runtime/atmosphereAssets.ts?raw';
+import projectAtmosphereSource from '../runtime/projectAtmosphere.ts?raw';
 // Task 3 Step 7：快照 v2 分块 LOD 运行时（查看器按同一策略组块、切档与裁剪）。
 // 仅依赖 three 与 src/assets（ZIP 内既有闭包），不 import 编辑器 domain/instancing。
 import viewerChunksSource from './viewerChunks.ts?raw';
 
 const RAW_SOURCES: Record<string, string> = {
   'src/assets/materialRegistry.ts': materialRegistrySource,
+  'src/assets/building/officeMaterials.ts': officeMaterialsSource,
+  'src/assets/building/officePresets.ts': officePresetsSource,
   'src/domain/materialRole.ts': domainMaterialRoleSource,
   'src/assets/materialClock.ts': materialClockSource,
   'src/assets/types.ts': assetsTypesSource,
@@ -454,8 +480,19 @@ const RAW_SOURCES: Record<string, string> = {
   'src/assets/legacy/facility/streetlamp.asset.ts': streetlampAssetSource,
   'src/assets/legacy/facility/trashbin.asset.ts': trashbinAssetSource,
   'src/assets/legacy/facility/mergePartsByMaterial.ts': facilityMergePartsSource,
+  'src/runtime/projectColor.ts': projectColorSource,
+  'src/runtime/groundTextures.ts': groundTexturesSource,
+  'src/runtime/groundMaterial.ts': groundMaterialSource,
+  'src/runtime/groundPaving.ts': groundPavingSource,
+  'src/runtime/projectCityLayout.ts': projectCityLayoutSource,
+  'src/runtime/projectCity.ts': projectCitySource,
+  'src/runtime/projectTerrain.ts': projectTerrainSource,
   'src/runtime/projectBase.ts': projectBaseSource,
+  'src/domain/groundPreset.ts': domainGroundPresetSource,
   'src/runtime/threeResources.ts': threeResourcesSource,
+  'src/runtime/atmosphereProfile.ts': atmosphereProfileSource,
+  'src/runtime/atmosphereAssets.ts': atmosphereAssetsSource,
+  'src/runtime/projectAtmosphere.ts': projectAtmosphereSource,
   'src/snapshot/viewerChunks.ts': viewerChunksSource,
 };
 

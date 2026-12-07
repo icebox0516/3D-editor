@@ -182,7 +182,7 @@ const vecJson = (values: number[]) => JSON.stringify(values.map((value) => value
 test('中键环绕、Shift＋中键平移、滚轮缩放；左键只留选择不再旋转相机', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const initial = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
 
@@ -226,7 +226,7 @@ test('中键环绕、Shift＋中键平移、滚轮缩放；左键只留选择不
 test('无中键时 Ctrl＋左键平移兜底（仅选择工具）', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   const initial = await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.getCameraPose());
 
   const bounds = await page.locator('#viewport canvas').boundingBox();
@@ -255,7 +255,7 @@ test('无中键时 Ctrl＋左键平移兜底（仅选择工具）', async ({ pag
 test('「平移」工具已删；工具/绘制激活时 Esc 与右键取消回选择', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await expect(page.getByRole('button', { name: '平移', exact: true })).toHaveCount(0);
 
   // 绘制区域 → 右键取消：清草稿并回选择。
@@ -296,11 +296,12 @@ test('区域 W 整体移动：gizmo 代理一次拖拽一条撤销、松手按�
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 非方形花坛（10×4）：包围盒中心＝设计 (-9, -8) → 世界锚点 (-9, 0, 8)。
-  await drawRegionRectangle(page, [[-14, -10], [-4, -10], [-4, -6], [-14, -6]]);
+  const intendedOutline: ReadonlyArray<[number, number]> = [[-14, -10], [-4, -10], [-4, -6], [-14, -6]];
+  await drawRegionRectangle(page, intendedOutline);
   await page.getByLabel('区域类别').selectOption('flowerbed');
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
   const settledBefore = await waitForSettled(page);
@@ -311,6 +312,13 @@ test('区域 W 整体移动：gizmo 代理一次拖拽一条撤销、松手按�
   const drawnOutline = (await readStore(page)).regions[0]!.outline.map(
     (point) => ({ x: point.x, y: point.y }),
   );
+  // 「轮廓画在设计位置」在这里显式核对（半毫米）：绘制点击的指针坐标被浏览器输入链路舍入到
+  // float32，换算到地面的误差随视距放大，所以「y 不动」下面改为相对这份快照，而不是绝对坐标。
+  expect(drawnOutline).toHaveLength(intendedOutline.length);
+  for (const [index, point] of drawnOutline.entries()) {
+    expect(point.x, `drawn[${index}].x`).toBeCloseTo(intendedOutline[index]![0], 3);
+    expect(point.y, `drawn[${index}].y`).toBeCloseTo(intendedOutline[index]![1], 3);
+  }
   // 回选择工具（绘制完成后仍在 draw-region），点击中心选中区域 → W 进入移动 gizmo。
   await page.keyboard.press('q');
   const center = await groundToScreen(page, -9, -8);
@@ -334,9 +342,9 @@ test('区域 W 整体移动：gizmo 代理一次拖拽一条撤销、松手按�
   expect(store.undoCount).toBe(undoBefore + 1);
   const moved = store.regions[0]!.outline;
   expect(moved[0]!.x).toBeCloseTo(-10, 0);
-  expect(moved[0]!.y).toBeCloseTo(-10, 5);
+  expect(moved[0]!.y).toBeCloseTo(drawnOutline[0]!.y, 6);
   expect(moved[2]!.x).toBeCloseTo(0, 0);
-  expect(moved[2]!.y).toBeCloseTo(-6, 5);
+  expect(moved[2]!.y).toBeCloseTo(drawnOutline[2]!.y, 6);
 
   // 松手重算：region owner 按当前预设重新请求（携新轮廓）。
   const settledAfter = await waitForSettled(page);
@@ -361,7 +369,7 @@ test('区域 R 缩放为统一等比模式：抓 X 轴手柄结果仍等比（�
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await drawRegionRectangle(page, [[-14, -10], [-4, -10], [-4, -6], [-14, -6]]);
@@ -396,7 +404,7 @@ test('区域 E 旋转：绕包围盒底面中心的世界 Y 旋转', async ({ pa
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await drawRegionRectangle(page, [[-14, -10], [-4, -10], [-4, -6], [-14, -6]]);
@@ -467,7 +475,7 @@ test('区域 E 旋转：绕包围盒底面中心的世界 Y 旋转', async ({ pa
 test('参考底图 locked：底图手势全禁（gizmo 不挂接）但导航可用；解锁后恢复', async ({ page }) => {
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   // 注入锁定底图并选中（场景树底图节点 id 固定 reference-image）。
   await page.evaluate(async (path) => {
@@ -518,7 +526,7 @@ test('独立资产 gizmo 移动：一次拖拽一条撤销、矩阵与设计源�
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();

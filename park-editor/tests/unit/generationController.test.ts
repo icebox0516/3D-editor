@@ -4,6 +4,7 @@ import { GenerationController, type GenerationTransport } from '../../src/genera
 import { TaskLedger } from '../../src/generation/taskLedger';
 import { ArtifactCache } from '../../src/generation/artifactCache';
 import { SceneReconciler } from '../../src/runtime/sceneReconciler';
+import { siteCullDistance } from '../../src/instancing/instancedPool';
 import { generateFlowerbed } from '../../src/generation/flowerbed';
 import type {
   GenerateFailure,
@@ -11,7 +12,9 @@ import type {
   GenerateSuccess,
 } from '../../src/domain/generation';
 import type { GenerationState } from '../../src/state/editorStore';
-import { createDefaultProject, type AssetInstance, type ParkProject, type Region } from '../../src/domain/project';
+import {
+  computeSiteCameraPose, createDefaultProject, type AssetInstance, type ParkProject, type Region,
+} from '../../src/domain/project';
 
 function flowerbedRegion(overrides: Partial<Region> = {}): Region {
   return {
@@ -162,7 +165,10 @@ describe('打开项目瞬时缺状态修复（计划 Task 2 Step 6）', () => {
 
 describe('花坛散布分块接线（Task 3 Step 4）', () => {
   it('散布实例表经控制器组块、经 InstancedPool 建 InstancedMesh；土壤/边缘仍逐个 Mesh；独立资产不进分块', async () => {
-    const region = flowerbedRegion();
+    // 花坛放在离原点约 606 m 处（设计 x 600–612）：下面的距离裁剪往返要它离原点够远，见那段注释。
+    const region = flowerbedRegion({
+      outline: [{ x: 600, y: -4 }, { x: 612, y: -4 }, { x: 612, y: 4 }, { x: 600, y: 4 }],
+    });
     const artifacts = generateFlowerbed(region);
     const plantInstances = artifacts
       .filter((artifact) => artifact.role === 'plant')
@@ -194,13 +200,17 @@ describe('花坛散布分块接线（Task 3 Step 4）', () => {
     // 实例无丢失无重复。
     expect(instanced.reduce((sum, mesh) => sum + mesh.count, 0)).toBe(plantInstances);
 
-    // 块级裁剪经 frameUpdate：远离超距离裁剪整块隐藏（只影响渲染），回近恢复。
+    // 块级裁剪经 frameUpdate：远离超距离裁剪整块隐藏（只影响渲染），回近恢复。编辑器实例池开着随相机的保底
+    // （相机到原点距离 ×1.3）：机位在原点这一侧 600 m 外时保底 780 m 盖不住这块花坛（离相机约 843 m）；
+    // 机位凑到花坛旁时保底很小，花坛在缺省 400 m 的场地半径之内，照常可见。
+    const bedX = 606;
     const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 10_000);
     camera.position.set(0, 0, 600);
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(bedX, 0, 0);
     harness.reconciler.frameUpdate(camera);
     for (const mesh of instanced) expect(mesh.parent!.visible).toBe(false);
-    camera.position.set(0, 0, 30);
+    camera.position.set(bedX, 0, 30);
+    camera.lookAt(bedX, 0, 0);
     harness.reconciler.frameUpdate(camera);
     for (const mesh of instanced) expect(mesh.parent!.visible).toBe(true);
 
@@ -230,4 +240,56 @@ describe('花坛散布分块接线（Task 3 Step 4）', () => {
     expect(assetMeshes[0]!.userData.chunkId).toBeUndefined();
     expect(assetMeshes[0]!.count).toBe(1);
   });
+
+  // 默认机位按场地算之后，500×500 的机位到场地中心约 613 m；Viewport 在挂载与场地尺寸变化时
+  // 经 reconciler.setCullDistance 按场地联动实例池的裁剪半径（与快照 lodStrategy.cullDistance 同一函数）。
+  // 编辑器实例池另开着随相机的保底（1.3 × 相机到原点距离）：613 m 处的中心花坛靠保底可见——把 500×500 改成
+  // 120×90、机位不换时场地半径缩回 400 m，正是这个处境；远侧花坛（离相机约 836–946 m）在保底之外，要等场地半径放大。
+  // 两个花坛的生成结果都出块、再按机位裁剪两遍：机器安静时 1.1 秒，别的会话在跑重活时会超过 Vitest 默认的 5 秒；只放时限，断言不变。
+  it('裁剪距离按场地联动：500×500 默认机位下 613 m 处的中心花坛靠随相机的保底出块，远侧花坛要等 setCullDistance；块不重建', async () => {
+    const centre = flowerbedRegion();
+    // 远侧花坛靠场地远角（设计 x −240…−160、y 160…240）。
+    const far = flowerbedRegion({
+      id: 'region-far', name: '远侧花坛', seed: 777,
+      outline: [{ x: -240, y: 160 }, { x: -160, y: 160 }, { x: -160, y: 240 }, { x: -240, y: 240 }],
+    });
+    const project = createDefaultProject('project-1');
+    project.regions = [centre, far];
+    const harness = createHarness();
+    harness.controller.reconcileProject(project);
+    expect(harness.calls.length).toBe(2);
+    for (const call of harness.calls) {
+      settleSuccess(call, generateFlowerbed(call.request.owner.id === 'region-far' ? far : centre), 5);
+    }
+    await flush();
+    const chunkGroupsOf = (id: string) => harness.reconciler.getOwnerGroup({ kind: 'region', id })!
+      .children.filter((child) => child.name.startsWith('chunk:'));
+    const centreChunks = chunkGroupsOf('region-1');
+    const farChunks = chunkGroupsOf('region-far');
+    expect(centreChunks.length).toBeGreaterThan(0);
+    expect(farChunks.length).toBeGreaterThan(0);
+    const chunkIds = [...centreChunks, ...farChunks].map((chunk) => chunk.uuid);
+
+    const pose = computeSiteCameraPose({ width: 500, depth: 500 });
+    // 机位到目标（场地中心上方）约 606 m，到原点约 613 m。
+    expect(Math.hypot(pose.position[0] - pose.target[0], pose.position[1] - pose.target[1], pose.position[2] - pose.target[2]))
+      .toBeCloseTo(606, 0);
+    expect(Math.hypot(...pose.position)).toBeCloseTo(613.4, 0);
+    const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 10_000);
+    camera.position.fromArray(pose.position);
+    camera.lookAt(0, 0, 0);
+    // 池的半径还是缺省 400 m（Viewport 挂载时才按场地设成 1886）。保底 1.3×613≈797 m：中心花坛可见；
+    // 远侧花坛离相机约 836–946 m，在保底之外，照裁。
+    harness.reconciler.frameUpdate(camera);
+    expect(centreChunks.every((chunk) => chunk.visible)).toBe(true);
+    expect(farChunks.every((chunk) => chunk.visible)).toBe(false);
+
+    harness.reconciler.setCullDistance(siteCullDistance({ width: 500, depth: 500 }));
+    harness.reconciler.frameUpdate(camera);
+    expect(centreChunks.every((chunk) => chunk.visible)).toBe(true);
+    expect(farChunks.every((chunk) => chunk.visible)).toBe(true);
+    // 只改阈值：块组是同一批对象，没有被重建。
+    expect([...chunkGroupsOf('region-1'), ...chunkGroupsOf('region-far')].map((chunk) => chunk.uuid))
+      .toEqual(chunkIds);
+  }, 30_000);
 });

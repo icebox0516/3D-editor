@@ -190,6 +190,8 @@ test('help lists exactly five shortcuts and Escape closes only the dialog first'
 test('real Chromium captures the docked acceptance states with real layout changes', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#viewport canvas')).toBeVisible();
+  // 截整窗之前先等启动加载层撤掉（base-ready＝首帧已出且加载层已移除），视口里是真实画面。
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await page.screenshot({ path: 'docs/acceptance/stage2/task-1-idle-1440.png', animations: 'disabled' });
 
   await page.getByRole('button', { name: '收起上下文属性', exact: true }).click();

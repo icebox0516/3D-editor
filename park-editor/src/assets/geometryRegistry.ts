@@ -203,6 +203,20 @@ import { build as buildParkbench } from './legacy/facility/parkbench.asset';
 import { build as buildSignpost } from './legacy/facility/signpost.asset';
 import { build as buildStreetlamp } from './legacy/facility/streetlamp.asset';
 import { build as buildTrashbin } from './legacy/facility/trashbin.asset';
+// ── 中国大城市写字楼 4 资产（新区原创批，2026-12-03——src/assets/building/
+// 非 legacy 迁移件）：多档资产同一构建器按 level 参数切档（四轮 LOD 连续性：
+// 玻璃塔/板楼/裙楼综合体三档同几何——切档零跳变；竖纹塔 mid=high，low = 塔
+// 身+冠圈+机盒+roof slab（省略桅杆 / 冷却塔 / 百叶等薄壁件）并由幕墙 shader
+// 把翼板画在立面——切档仅有轻微可见变化（冻结时间同机位 low−high 通道均差
+// 约 1–2 级）；几何注册表侧全档透传）；preset
+// 只走材质分叉（几何
+// 跨卡恒等，域校验在构建器内 officePresets 单源 parser——未知卡显式报错）；
+// seed 不消费（静态直构——车辆/人物批「无 rng 消费」同型记档）；profiles
+// 占位 [{}]（garden/facility 批先例）。
+import { buildOfficeBandBlockGeometry } from './building/officeBandBlock';
+import { buildOfficeGlassTowerGeometry } from './building/officeGlassTower';
+import { buildOfficePodiumComplexGeometry } from './building/officePodiumComplex';
+import { buildOfficeRibbedTowerGeometry } from './building/officeRibbedTower';
 import { bufferGeometryToData } from './geometryData';
 import type { AssetGeometryRequest, ProceduralLevel } from './types';
 
@@ -993,6 +1007,33 @@ const geometryDefinitions: Record<AssetGeometryRequest['assetId'], GeometryDefin
       parseFacilityNoCardPreset(preset);
       return { geometry: buildTrashbin().geometry };
     },
+  }),
+  // ── 中国大城市写字楼 4 资产（新区原创批，接线面与上批同型）：level 三档
+  // 全透传（多档资产——分档内容见上方导入段注释）；preset 只校验域（几何
+  // 跨卡恒等，卡值在 materialRegistry 侧消费）；seed 不消费照旧不传。
+  asset_office_glass_tower: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset) => ({
+      geometry: buildOfficeGlassTowerGeometry(level, preset),
+    }),
+  }),
+  asset_office_ribbed_tower: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset) => ({
+      geometry: buildOfficeRibbedTowerGeometry(level, preset),
+    }),
+  }),
+  asset_office_band_block: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset) => ({
+      geometry: buildOfficeBandBlockGeometry(level, preset),
+    }),
+  }),
+  asset_office_podium_complex: defineGeometry<object>({
+    profiles: [{}],
+    build: (_rng, _profile, level, preset) => ({
+      geometry: buildOfficePodiumComplexGeometry(level, preset),
+    }),
   }),
 };
 

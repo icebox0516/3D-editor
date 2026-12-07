@@ -12,6 +12,7 @@ import {
 } from '../generation/edgeReuse';
 import { pickSupportSurface, resolveSelection } from './selection';
 import { disposeObject3D } from './threeResources';
+import { enableOverlayPicking, markViewportOverlay, overlayColor } from './viewportOverlay';
 import type { OutlinePreviewHost } from './transformGizmo';
 
 /** FNV-1a 字符串哈希，用于由稳定业务 ID 派生确定性 seed。 */
@@ -114,11 +115,20 @@ const EDGE_REUSE_CHAIN_Y = 0.09;
 const EDGE_REUSE_PREVIEW_Y = 0.11;
 const EDGE_REUSE_PREVIEW_COLOR = 0xffb020;
 const EDGE_PICK_TOLERANCE = 1.0;
+/**
+ * 配色（2026-11-26 裁定「阻塞项 1」）：这里写的仍是对照渲染器色调映射（ACES × 0.62）
+ * 编写的场景色，括号里是它在屏幕上的样子；本控制器画的一切都是界面叠加物，不进色调
+ * 映射，所以取用时经 overlayColor 换算成屏幕上不变的显示色（见 viewportOverlay.ts）。
+ */
 const NEUTRAL_LINE = 0xb9c8be;
 const NEUTRAL_FILL = 0x9db2a4;
 const SELECTED_LINE = 0xe4f2e6;
 const SELECTED_FILL = 0xaad2b0;
 const DRAFT_LINE = 0xeef5ef;
+const NEUTRAL_LINE_COLOR = overlayColor(NEUTRAL_LINE);
+const NEUTRAL_FILL_COLOR = overlayColor(NEUTRAL_FILL);
+const SELECTED_LINE_COLOR = overlayColor(SELECTED_LINE);
+const SELECTED_FILL_COLOR = overlayColor(SELECTED_FILL);
 /**
  * 顶点手柄定档（计划 Task 2 Step 6，阶段 1 遗留③）：0.45×0.09 暗黄薄块在
  * 花坛土面（params.height≈0.18）与路面下被遮且对比弱——调大平面尺寸与厚度、
@@ -205,6 +215,9 @@ export class DrawingController implements OutlinePreviewHost {
     this.assets = options.assets;
     this.store = options.store;
     this.raycaster.params.Line = { threshold: 0.6 };
+    // 本控制器画的都是界面叠加物（three 的 1 号图层，见 viewportOverlay.ts）；拾取手柄、
+    // 点选中性轮廓要测得到它们，射线得放开这一层——世界物体的候选集合不变。
+    enableOverlayPicking(this.raycaster);
 
     this.handleGroup.name = 'region-handles';
     this.draftGroup.name = 'region-draft';
@@ -220,12 +233,12 @@ export class DrawingController implements OutlinePreviewHost {
     this.assetPreviewGroup.visible = false;
     this.assetPreviewRing = new THREE.Mesh(
       new THREE.RingGeometry(PREVIEW_RING_RADIUS * 0.92, PREVIEW_RING_RADIUS, 48),
-      new THREE.MeshBasicMaterial({ color: DRAFT_LINE, transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
+      new THREE.MeshBasicMaterial({ color: overlayColor(DRAFT_LINE), transparent: true, opacity: 0.75, side: THREE.DoubleSide }),
     );
     this.assetPreviewRing.rotation.x = -Math.PI / 2;
     this.assetPreviewArrow = new THREE.Mesh(
       new THREE.ConeGeometry(0.16, 0.5, 12),
-      new THREE.MeshBasicMaterial({ color: HANDLE_COLOR }),
+      new THREE.MeshBasicMaterial({ color: overlayColor(HANDLE_COLOR) }),
     );
     this.assetPreviewArrow.rotation.x = Math.PI / 2;
     this.assetPreviewArrow.position.set(PREVIEW_RING_RADIUS, 0.12, 0);
@@ -234,13 +247,15 @@ export class DrawingController implements OutlinePreviewHost {
     arrowPivot.name = 'asset-preview-heading';
     this.assetPreviewGroup.add(this.assetPreviewRing, arrowPivot);
     this.assetLayer.add(this.assetPreviewGroup);
+    markViewportOverlay(this.assetPreviewGroup);
     this.rubberLine = new THREE.Line(
       new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-      new THREE.LineBasicMaterial({ color: DRAFT_LINE, transparent: true, opacity: 0.55 }),
+      new THREE.LineBasicMaterial({ color: overlayColor(DRAFT_LINE), transparent: true, opacity: 0.55 }),
     );
     this.rubberLine.frustumCulled = false;
     this.rubberLine.visible = false;
     this.draftGroup.add(this.rubberLine);
+    markViewportOverlay(this.rubberLine);
 
     window.addEventListener('pointerdown', this.onPointerDown, { capture: true });
     window.addEventListener('pointermove', this.onPointerMove);
@@ -298,6 +313,12 @@ export class DrawingController implements OutlinePreviewHost {
         visual = this.createRegionVisual(region, region.id === selectedRegionId);
         this.regionVisuals.set(region.id, visual);
         this.layerGroup.add(visual.group);
+        // 区域可视化就位（与幻影手柄同一机理，见 syncHandles）：新建的 fill 绕 x 轴转 −90° 并抬高，世界矩阵要到
+        // 下一次渲染才更新，在那之前它还是一块立在 z=0 平面里的竖面（设计 x→世界 x、设计 y→世界 y）。撤销／重做
+        // 在同一个同步任务里重建可视化后、首帧渲染前点击画布，pickSelection 的射线会打到这块竖面而误选该区域
+        // （只影响选择，不改数据）。加进场景后立刻连祖先链一起刷新，结果与下一帧渲染算出的逐位相同。
+        // 轮廓线与路径可视化的几何本来就按世界坐标写、自身不带变换，单位阵就是它们的最终值，不在其列。
+        visual.group.updateWorldMatrix(true, true);
       } else {
         this.refreshRegionVisual(visual, region, region.id === selectedRegionId);
       }
@@ -457,17 +478,18 @@ export class DrawingController implements OutlinePreviewHost {
     if (!draft || draft.points.length === 0) return;
     const line = new THREE.Line(
       buildOutlineGeometry(draft.points, OUTLINE_Y),
-      new THREE.LineBasicMaterial({ color: DRAFT_LINE, transparent: true, opacity: 0.9 }),
+      new THREE.LineBasicMaterial({ color: overlayColor(DRAFT_LINE), transparent: true, opacity: 0.9 }),
     );
     line.frustumCulled = false;
     this.draftGroup.add(line);
     const dotGeometry = new THREE.BoxGeometry(0.32, 0.05, 0.32);
-    const dotMaterial = new THREE.MeshBasicMaterial({ color: DRAFT_LINE });
+    const dotMaterial = new THREE.MeshBasicMaterial({ color: overlayColor(DRAFT_LINE) });
     for (const point of draft.points) {
       const dot = new THREE.Mesh(dotGeometry, dotMaterial);
       dot.position.copy(toWorld(point, HANDLE_Y));
       this.draftGroup.add(dot);
     }
+    markViewportOverlay(this.draftGroup);
     this.rubberLine.geometry.setFromPoints([
       toWorld(draft.points[draft.points.length - 1]!, OUTLINE_Y),
       toWorld(draft.points[draft.points.length - 1]!, OUTLINE_Y),
@@ -492,7 +514,7 @@ export class DrawingController implements OutlinePreviewHost {
     const chain = resolveEdgeChainForPreview(region.outline, draft.startEdge, draft.endEdge);
     const chainLine = new THREE.Line(
       buildOutlineGeometry(chain.points, EDGE_REUSE_CHAIN_Y),
-      new THREE.LineBasicMaterial({ color: DRAFT_LINE, transparent: true, opacity: 0.95 }),
+      new THREE.LineBasicMaterial({ color: overlayColor(DRAFT_LINE), transparent: true, opacity: 0.95 }),
     );
     chainLine.frustumCulled = false;
     this.edgeReuseGroup.add(chainLine);
@@ -505,11 +527,12 @@ export class DrawingController implements OutlinePreviewHost {
       const points = closed ? [...segment, segment[0]!] : segment;
       const line = new THREE.Line(
         buildOutlineGeometry(points, EDGE_REUSE_PREVIEW_Y),
-        new THREE.LineBasicMaterial({ color: EDGE_REUSE_PREVIEW_COLOR, transparent: true, opacity: 0.95 }),
+        new THREE.LineBasicMaterial({ color: overlayColor(EDGE_REUSE_PREVIEW_COLOR), transparent: true, opacity: 0.95 }),
       );
       line.frustumCulled = false;
       this.edgeReuseGroup.add(line);
     });
+    markViewportOverlay(this.edgeReuseGroup);
   }
 
   /**
@@ -544,6 +567,8 @@ export class DrawingController implements OutlinePreviewHost {
     );
     outline.frustumCulled = false;
     group.add(fill, outline);
+    // 中性轮廓是界面叠加物：拾取要测得到它（fill 带 owner），显示不进色调映射。
+    markViewportOverlay(group);
     const visual: RegionVisual = { group, fill, outline };
     this.styleRegionVisual(visual, selected);
     return visual;
@@ -558,9 +583,9 @@ export class DrawingController implements OutlinePreviewHost {
   }
 
   private styleRegionVisual(visual: RegionVisual, selected: boolean): void {
-    visual.fill.material.color.setHex(selected ? SELECTED_FILL : NEUTRAL_FILL);
+    visual.fill.material.color.copy(selected ? SELECTED_FILL_COLOR : NEUTRAL_FILL_COLOR);
     visual.fill.material.opacity = selected ? 0.16 : 0.08;
-    visual.outline.material.color.setHex(selected ? SELECTED_LINE : NEUTRAL_LINE);
+    visual.outline.material.color.copy(selected ? SELECTED_LINE_COLOR : NEUTRAL_LINE_COLOR);
     visual.outline.material.opacity = selected ? 0.95 : 0.7;
   }
 
@@ -574,6 +599,7 @@ export class DrawingController implements OutlinePreviewHost {
     );
     line.frustumCulled = false;
     group.add(line);
+    markViewportOverlay(group);
     const visual: PathVisual = { group, line };
     this.stylePathVisual(visual, selected);
     return visual;
@@ -586,7 +612,7 @@ export class DrawingController implements OutlinePreviewHost {
   }
 
   private stylePathVisual(visual: PathVisual, selected: boolean): void {
-    visual.line.material.color.setHex(selected ? SELECTED_LINE : NEUTRAL_LINE);
+    visual.line.material.color.copy(selected ? SELECTED_LINE_COLOR : NEUTRAL_LINE_COLOR);
     visual.line.material.opacity = selected ? 0.95 : 0.7;
   }
 
@@ -599,7 +625,7 @@ export class DrawingController implements OutlinePreviewHost {
     const path = paths.find((entry) => entry.id === selectedPathId);
     if (!path) return;
     const geometry = new THREE.BoxGeometry(HANDLE_SIZE_XZ, HANDLE_SIZE_Y, HANDLE_SIZE_XZ);
-    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR, depthTest: false });
+    const material = new THREE.MeshBasicMaterial({ color: overlayColor(HANDLE_COLOR), depthTest: false });
     path.points.forEach((point, vertexIndex) => {
       const handle = new THREE.Mesh(geometry, material);
       handle.renderOrder = HANDLE_RENDER_ORDER;
@@ -608,6 +634,11 @@ export class DrawingController implements OutlinePreviewHost {
       handle.userData.vertexIndex = vertexIndex;
       this.pathHandleGroup.add(handle);
     });
+    markViewportOverlay(this.pathHandleGroup);
+    // 手柄是整组重建的：新手柄的 matrixWorld 要到下一次渲染才更新，在那之前还是单位阵（全在原点），
+    // hitHandle／pickSelection 的射线会把点击判到「原点处的手柄」上并起手拖走顶点（幻影手柄）。
+    // 重建后立刻连祖先链一起刷新，结果与下一帧渲染算出的逐位相同（区域手柄 syncHandles 同此）。
+    this.pathHandleGroup.updateWorldMatrix(true, true);
   }
 
   private syncHandles(regions: ReadonlyArray<Region>, selectedRegionId: string | null): void {
@@ -619,7 +650,7 @@ export class DrawingController implements OutlinePreviewHost {
     const region = regions.find((entry) => entry.id === selectedRegionId);
     if (!region) return;
     const geometry = new THREE.BoxGeometry(HANDLE_SIZE_XZ, HANDLE_SIZE_Y, HANDLE_SIZE_XZ);
-    const material = new THREE.MeshBasicMaterial({ color: HANDLE_COLOR, depthTest: false });
+    const material = new THREE.MeshBasicMaterial({ color: overlayColor(HANDLE_COLOR), depthTest: false });
     region.outline.forEach((point, vertexIndex) => {
       const handle = new THREE.Mesh(geometry, material);
       handle.renderOrder = HANDLE_RENDER_ORDER;
@@ -628,6 +659,11 @@ export class DrawingController implements OutlinePreviewHost {
       handle.userData.vertexIndex = vertexIndex;
       this.handleGroup.add(handle);
     });
+    markViewportOverlay(this.handleGroup);
+    // 幻影手柄修复，同 syncPathHandles：每条命令后 applyCommand 用 structuredClone 重建 project，
+    // regions 身份一变 updateRegions 就到这里重建手柄；不等下一帧渲染就把世界矩阵刷新到位，
+    // 渲染前点击画布不会再命中「原点处的手柄」。
+    this.handleGroup.updateWorldMatrix(true, true);
   }
 
   private groundPointFromEvent(event: PointerEvent | MouseEvent): Vec2 | null {

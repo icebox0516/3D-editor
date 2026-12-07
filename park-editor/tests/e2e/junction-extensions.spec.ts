@@ -207,7 +207,7 @@ function expectSingleContinuousSurface(snapshot: SceneSnapshot) {
 
 async function bootstrap(page: Page) {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 }
 

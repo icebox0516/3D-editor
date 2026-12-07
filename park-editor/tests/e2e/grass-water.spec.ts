@@ -95,7 +95,7 @@ async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, num
 /** 画一个 12×8 区域并选择给定类别（选类别即生成——预设自动取目录默认）。 */
 async function drawRegionAsCategory(page: Page, category: 'grass' | 'water') {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);

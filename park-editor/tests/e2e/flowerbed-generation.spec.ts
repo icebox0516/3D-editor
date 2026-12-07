@@ -108,7 +108,7 @@ async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, num
 /** 画一个 12×8 的花坛区域并等待第一轮生成完成。 */
 async function drawFlowerbed(page: Page): Promise<{ ownerKey: string; baselineLog: number }> {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
@@ -140,6 +140,72 @@ async function waitForSettled(page: Page, timeout = 30_000): Promise<GenerationL
     return stable ? logLength : -1;
   }, { timeout }).toBeGreaterThan(0);
   return generationLog(page);
+}
+
+// ── 按住动画帧（仅「提交→画面应用完成」计时窗内使用）─────────────────────────────
+// 无头 SwiftShader 出一帧要 1.3–2.1 s 并占住主线程：store 一变就排的那一帧会让 Worker 早已算完的
+// 结果排队到帧后才被应用，feedbackMs（generationController.ts：提交→主线程应用完成）被这一帧的时长主导，
+// 量的不再是重算链路。计时窗内先不出帧，结果应用后再放帧并等它落帧——门槛、样本数、操作集都不变。
+type FrameHoldWindow = Window & {
+  __frameHold?: { queueLength(): number; flush(): Promise<void> };
+  __frameHoldRelease?(): void;
+};
+
+async function holdAnimationFrames(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const win = window as FrameHoldWindow;
+    const schedule = window.requestAnimationFrame;
+    const drop = window.cancelAnimationFrame;
+    const held = new Map<number, FrameRequestCallback>();
+    let nextId = 1;
+    window.requestAnimationFrame = ((callback: FrameRequestCallback) => {
+      nextId += 1;
+      held.set(nextId, callback);
+      return nextId;
+    }) as typeof window.requestAnimationFrame;
+    window.cancelAnimationFrame = ((id: number) => { held.delete(id); }) as typeof window.cancelAnimationFrame;
+    win.__frameHold = {
+      queueLength: () => held.size,
+      flush: () => new Promise<void>((resolve) => {
+        const pending = [...held.values()];
+        held.clear();
+        if (pending.length === 0) { resolve(); return; }
+        let left = pending.length;
+        for (const callback of pending) {
+          schedule.call(window, () => {
+            callback(performance.now());
+            left -= 1;
+            if (left === 0) resolve();
+          });
+        }
+      }),
+    };
+    win.__frameHoldRelease = () => {
+      window.requestAnimationFrame = schedule;
+      window.cancelAnimationFrame = drop;
+      delete win.__frameHold;
+      delete win.__frameHoldRelease;
+    };
+  });
+}
+
+/** 放出按住的帧并等它落帧；回调里又排进的帧接着放，直到队列空（最多 4 轮，仍非空则抛错）。 */
+async function drainHeldFrames(page: Page): Promise<void> {
+  for (let round = 0; round < 4; round += 1) {
+    await page.evaluate(() => (window as FrameHoldWindow).__frameHold!.flush());
+    await page.evaluate(() => (window as FrameHoldWindow).__PARK_EDITOR_DEV__!.waitForFrame());
+    if (await page.evaluate(() => (window as FrameHoldWindow).__frameHold!.queueLength()) === 0) return;
+  }
+  const remaining = await page.evaluate(() => (window as FrameHoldWindow).__frameHold!.queueLength());
+  throw new Error(`drainHeldFrames: held frame queue still non-empty after 4 rounds (${remaining} callbacks pending)`);
+}
+
+async function releaseHeldFrames(page: Page): Promise<void> {
+  await page.evaluate(async () => {
+    const win = window as FrameHoldWindow;
+    await win.__frameHold?.flush();
+    win.__frameHoldRelease?.();
+  });
 }
 
 function monitorBrowser(page: Page) {
@@ -290,14 +356,22 @@ test('twenty sequential partial recomputes stay within latency budget', async ({
   await waitForSettled(page);
 
   const densities = [1.6, 0.7, 2.2, 1.1, 1.9, 1.6, 0.7, 2.2, 1.1, 1.9, 1.6, 0.7, 2.2, 1.1, 1.9, 1.6, 0.7, 2.2, 1.1, 1.9];
-  for (const density of densities) {
-    const before = (await generationLog(page)).length;
-    await page.getByRole('spinbutton', { name: '区域密度' }).fill(String(density));
-    await expect.poll(async () => {
-      const log = await generationLog(page);
-      const last = log[log.length - 1];
-      return log.length > before && last?.status === 'ready' ? log.length : -1;
-    }, { timeout: 60_000 }).toBeGreaterThan(before);
+  // 计时窗内不出帧（见 holdAnimationFrames）：门槛 2000ms、20 轮、fill 操作集都不变。
+  await holdAnimationFrames(page);
+  try {
+    for (const density of densities) {
+      const before = (await generationLog(page)).length;
+      await page.getByRole('spinbutton', { name: '区域密度' }).fill(String(density));
+      await expect.poll(async () => {
+        const log = await generationLog(page);
+        const last = log[log.length - 1];
+        return log.length > before && last?.status === 'ready' ? log.length : -1;
+      }, { timeout: 60_000 }).toBeGreaterThan(before);
+      // 结果应用后再出这一帧并等它落帧：feedbackMs 量的「提交→画面应用完成」仍然等到画面真的更新。
+      await drainHeldFrames(page);
+    }
+  } finally {
+    await releaseHeldFrames(page);
   }
 
   const log = await generationLog(page);

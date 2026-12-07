@@ -3,7 +3,7 @@ import type { GeneratedArtifact, OwnerRef } from '../domain/generation';
 import { renderGeometryOf } from '../domain/generation';
 import { geometryDataToBuffer } from '../assets/geometryData';
 import { createArtifactMaterials, type ArtifactMaterials } from '../assets/materialRegistry';
-import { InstancedPool } from '../instancing/instancedPool';
+import { CAMERA_CULL_FLOOR_FACTOR, InstancedPool } from '../instancing/instancedPool';
 import type { Chunk } from '../instancing/chunkGrid';
 
 /**
@@ -94,8 +94,11 @@ function disposeOwnedObject(item: OwnedObject): void {
 export class SceneReconciler {
   private readonly entries = new Map<string, OwnerEntry>();
   private readonly resolveParent: OwnerParentResolver;
-  /** 分块实例池（Task 3）：散布产物块级裁剪与 LOD 切档；按 owner 局部替换。 */
-  private readonly pool = new InstancedPool();
+  /**
+   * 分块实例池（Task 3）：散布产物块级裁剪与 LOD 切档；按 owner 局部替换。编辑器实例池打开随相机的裁剪保底
+   * （`CAMERA_CULL_FLOOR_FACTOR`）：改小场地时机位不换、或从默认机位拉远时，场地里的植物不再被整片裁掉。
+   */
+  private readonly pool = new InstancedPool({ cameraCullFloorFactor: CAMERA_CULL_FLOOR_FACTOR });
   private disposed = false;
 
   constructor(parent: THREE.Object3D | OwnerParentResolver) {
@@ -152,6 +155,15 @@ export class SceneReconciler {
   /** 每帧驱动块级裁剪与 LOD 切档（挂视口渲染循环；只影响渲染不影响数据）。 */
   frameUpdate(camera: THREE.Camera): void {
     this.pool.update(camera);
+  }
+
+  /**
+   * 改实例池的块级距离裁剪半径（只影响渲染）：Viewport 在挂载时与场地尺寸变化时按
+   * `siteCullDistance(project.site)` 调用，与快照 `lodStrategy.cullDistance` 同一函数。池开着随相机的
+   * 保底，实际生效的半径是这个值与「相机到原点距离 × CAMERA_CULL_FLOOR_FACTOR」的较大者。
+   */
+  setCullDistance(distance: number): void {
+    this.pool.setCullDistance(distance);
   }
 
   /** 移除该 owner 的生成 Group 并释放资源（区域删除/回到中性轮廓）。 */

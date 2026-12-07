@@ -60,6 +60,8 @@ test('三区默认全开：场景树、上下文属性与底部资产库同时�
     await expect(page.getByTestId(`layer-toggle-${layerId}`)).toBeVisible();
   }
   await expect(sceneTree.getByText('项目底座')).toBeVisible();
+  // 截整窗之前先等启动加载层撤掉（base-ready＝首帧已出且加载层已移除），视口里是真实画面。
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await page.screenshot({ path: 'docs/acceptance/stage2/task-1-layout-default.png', animations: 'disabled' });
 });
 
@@ -124,7 +126,7 @@ test('底部资产库折叠成窄条再展开', async ({ page }) => {
 test('场景树点选区域设置语义选择并同步视口与状态栏', async ({ page }) => {
   await page.goto('/');
   await seedRegionAndReference(page);
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const node = page.getByTestId('tree-node-region-layout');
   await expect(node).toHaveText('入口花境');

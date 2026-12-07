@@ -283,6 +283,223 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outl
   pointer-events: none;
 }
 .app.pure3d .viewport-diagnostics { display: none; }
+
+/* 三维视口加载层（启动进度）：盖在 #viewport 上、不透明底；顶栏等外壳照常立即可点。首帧上屏、进度走完
+   才淡出撤掉。动画只用 transform 与 opacity——同步段和首帧绘制会卡住主线程，这两个属性由合成线程推进，
+   照常动。 */
+.startup-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #141815;
+  container: startup / size;
+}
+/* 极淡的网格底纹，向四周淡出。 */
+.startup-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#39443b 1px, transparent 1px), linear-gradient(90deg, #39443b 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: .34;
+  -webkit-mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 10%, transparent 80%);
+  mask-image: radial-gradient(ellipse 66% 66% at 50% 50%, #000 10%, transparent 80%);
+  pointer-events: none;
+}
+/* 苔绿光晕，衬在卡片后面。 */
+.startup-loader::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 50% at 50% 50%, #71866a3d, transparent 72%);
+  pointer-events: none;
+}
+/* --track 是进度条轨道的宽度：前导光点按它平移（卡片内宽减去百分比那一栏与间距）。 */
+.startup-loader-card {
+  --track: calc(min(380px, 100cqw - 32px) - 126px);
+  position: relative;
+  width: min(380px, calc(100cqw - 32px));
+  padding: 24px 30px 26px;
+  background: linear-gradient(180deg, #232a25, #1d231f);
+  border: 1px solid #39443b;
+  border-radius: 6px;
+  box-shadow: 0 22px 60px #0009, inset 0 1px 0 #ffffff0a;
+  animation: startup-enter 480ms cubic-bezier(.2, .7, .2, 1) both;
+}
+/* 卡片上缘一道渐隐的强调色细线。 */
+.startup-loader-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 22px;
+  right: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b2cb68a0, transparent);
+  pointer-events: none;
+}
+.startup-loader-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 16px;
+  color: #f0f3ed;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+.startup-loader-title::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  background: var(--active);
+  border-radius: 1px;
+  box-shadow: 0 0 10px #b2cb6880;
+}
+.startup-loader-stages {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* 阶段：没到（更暗）→ 当前（亮）→ 完成（暗下来并打勾）。颜色即时切换，不做过渡。 */
+.startup-loader-stage {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 24px;
+  color: #6b776c;
+  animation: startup-enter 420ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.startup-loader-stage[data-state="active"] { color: #e3e8e2; }
+.startup-loader-stage[data-state="done"] { color: #96a297; }
+.startup-loader-mark { position: relative; width: 16px; height: 16px; }
+/* 没到：细环。 */
+.startup-loader-mark::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #4a574c;
+  border-radius: 50%;
+}
+/* 当前：亮青柠圆点，带光晕，缓慢呼吸。 */
+.startup-loader-stage[data-state="active"] .startup-loader-mark::before {
+  border-color: var(--active);
+  background: var(--active);
+  box-shadow: 0 0 0 3px #b2cb6822, 0 0 10px 2px #b2cb6866;
+  animation: startup-breathe 1.8s ease-in-out infinite;
+}
+/* 完成：打勾。 */
+.startup-loader-stage[data-state="done"] .startup-loader-mark::before { display: none; }
+.startup-loader-stage[data-state="done"] .startup-loader-mark::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid #b7d06f;
+  border-bottom: 2px solid #b7d06f;
+  transform: rotate(-45deg);
+  animation: startup-tick 200ms ease-out both;
+}
+.startup-loader-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 18px;
+  animation: startup-enter 420ms 300ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.startup-loader-track {
+  position: relative;
+  height: 4px;
+  background: #2b342c;
+  border-radius: 2px;
+}
+/* 填充：从左往右展开（只动 transform；渐变随之铺满当前长度，末端始终是强调色）。 */
+.startup-loader-fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #71866a, #b2cb68);
+  transform: scaleX(var(--p));
+  transform-origin: left center;
+  transition: transform 360ms cubic-bezier(.22, .61, .36, 1);
+}
+/* 流光：填充里一道反复扫过的亮带。 */
+.startup-loader-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, #ffffff5c, transparent);
+  transform: translateX(-130%);
+  animation: startup-flow 2.6s ease-in-out infinite;
+}
+/* 前导光点：跟着填充的末端走。 */
+.startup-loader-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #e9f6b4;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #b2cb6826, 0 0 12px 3px #b2cb6873;
+  transform: translateX(calc(var(--p) * var(--track)));
+  transition: transform 360ms cubic-bezier(.22, .61, .36, 1);
+}
+.startup-loader-percent {
+  color: #96a297;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-align: right;
+}
+/* 走到 100%：百分比换成强调色。 */
+.startup-loader[data-complete="true"] .startup-loader-percent { color: var(--active); }
+@keyframes startup-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes startup-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+@keyframes startup-tick {
+  from { opacity: 0; transform: rotate(-45deg) scale(.6); }
+  to { opacity: 1; transform: rotate(-45deg) scale(1); }
+}
+@keyframes startup-flow {
+  from { transform: translateX(-130%); }
+  to { transform: translateX(380%); }
+}
+/* 视口很矮（如 900×600 窗口，视口高约 248px）：阶段表只留当前一行，卡片收紧。 */
+@container startup (max-height: 330px) {
+  .startup-loader-card {
+    --track: calc(min(380px, 100cqw - 32px) - 106px);
+    padding: 16px 24px 18px;
+  }
+  .startup-loader-title { margin-bottom: 10px; }
+  .startup-loader-meter { margin-top: 12px; }
+  .startup-loader-stage:not([data-state="active"]) { display: none; }
+  /* 全部走完时留下最后一行（打勾），免得淡出前清单突然消失。 */
+  .startup-loader[data-complete="true"] .startup-loader-stage:last-child { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-loader-card, .startup-loader-stage, .startup-loader-meter,
+  .startup-loader-fill::after, .startup-loader-stage[data-state="active"] .startup-loader-mark::before,
+  .startup-loader-stage[data-state="done"] .startup-loader-mark::after { animation: none; }
+  .startup-loader-fill, .startup-loader-dot { transition: none; }
+}
 .layer-visibility { width: 6px; height: 6px; border: 1px solid var(--moss); border-radius: 50%; }
 .layer-visibility[data-visible="true"] { background: var(--active); border-color: var(--active); }
 /* 底部资产库停靠容器（计划 Task 1：展开约 280px、可折叠成窄条；卡片内容归 Task 2）。 */

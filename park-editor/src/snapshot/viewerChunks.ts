@@ -9,7 +9,8 @@ import { MATERIAL_ROLES } from '../domain/materialRole';
  * 按同一策略（manifest `lodStrategy`，builder 写自编辑器 InstancedPool 常量）
  * 组块、距离切档（带滞后）与块级 frustum＋距离裁剪——语义与编辑器
  * `InstancedPool` 逐位对齐（`tests/unit/snapshot.test.ts` 以同距离序列做逐步
- * 等价锁定）。切档只换 geometry/material：mesh 对象、实例矩阵与块数据不动
+ * 等价锁定）。距离裁剪的实际半径还带一道随相机的保底（{@link VIEWER_CAMERA_CULL_FLOOR_FACTOR}，
+ * 与编辑器实例池同值同算式；manifest 不变）。切档只换 geometry/material：mesh 对象、实例矩阵与块数据不动
  * （实例业务 ID 稳定）；裁剪只改可见性，不影响数据。
  *
  * 本模块会被原样打进查看器 ZIP（viewerZip RAW_SOURCES），故只允许依赖 three
@@ -41,6 +42,24 @@ export interface ViewerChunkStrategy {
   levelEnterDistances: Partial<Record<ProceduralLevel, number>>;
   hysteresisFactor: number;
   cullDistance: number;
+}
+
+/**
+ * 随相机的裁剪保底系数（查看器侧）：与编辑器 InstancedPool 的 CAMERA_CULL_FLOOR_FACTOR 同值、同一算式——
+ * 实际生效的裁剪半径＝max(manifest cullDistance, 相机到场地中心（世界原点）的距离 × 本系数)。本模块随导出包
+ * 进查看器、不得 import 编辑器 instancing 模块，系数在这里另写一份，单测锁两侧同值。理由见编辑器侧注释
+ * （500×500 默认机位 1.3×613≈797 m < 1886 m，默认画面不变；旧工程 53 m 机位 1.3×53≈69 m < 400 m；相机很远时
+ * 保证场地远角不被裁）。
+ */
+export const VIEWER_CAMERA_CULL_FLOOR_FACTOR = 1.3;
+
+/** 查看器分块运行时的构造选项（不进 manifest：开关在代码里，manifest 格式不变）。 */
+export interface ViewerChunkOptions {
+  /**
+   * 随相机的裁剪保底：缺省开——查看器是本运行时唯一的消费方，模板构造处只传 manifest 策略。传 false 关闭＝
+   * 只按 manifest 的 cullDistance 裁剪（与引入保底之前逐位相同）。
+   */
+  cameraCullFloor?: boolean;
 }
 
 export interface ViewerChunkStats {
@@ -98,11 +117,17 @@ interface ChunkRuntime {
  * 查看器分块 LOD 运行时。`add(chunk, parent)` 把一块挂入图层组（每实例源恰一组
  * InstancedMesh；几何按 (sourceId,level) 共享、材质按 (assetId,preset,level) 共享
  * 〔N025〕）；`update(camera)` 每帧执行块级裁剪与切档；`dispose()` 全量释放。
+ * 距离裁剪按 manifest 的 cullDistance 与随相机的保底（{@link VIEWER_CAMERA_CULL_FLOOR_FACTOR}）取大，
+ * 与编辑器实例池同一算式。
  */
 export class ViewerChunkRuntime {
   private readonly levelEnterDistances: Partial<Record<ProceduralLevel, number>>;
   private readonly hysteresisFactor: number;
   private readonly cullDistance: number;
+  /** 随相机的裁剪保底系数（米／米）；null＝关闭。 */
+  private readonly cameraCullFloorFactor: number | null;
+  /** 最近一次 {@link update} 实际生效的裁剪半径（米）：保底关闭时恒等于 {@link cullDistance}。 */
+  private effectiveCull: number;
   private readonly chunks = new Map<string, ChunkRuntime>();
   private readonly geometries = new Map<string, THREE.BufferGeometry>();
   private readonly materials = new Map<string, ArtifactMaterials>();
@@ -112,10 +137,17 @@ export class ViewerChunkRuntime {
   private readonly viewProjection = new THREE.Matrix4();
   private readonly cameraPosition = new THREE.Vector3();
 
-  constructor(strategy: ViewerChunkStrategy) {
+  constructor(strategy: ViewerChunkStrategy, options: ViewerChunkOptions = {}) {
     this.levelEnterDistances = { ...strategy.levelEnterDistances };
     this.hysteresisFactor = strategy.hysteresisFactor;
     this.cullDistance = strategy.cullDistance;
+    this.cameraCullFloorFactor = options.cameraCullFloor === false ? null : VIEWER_CAMERA_CULL_FLOOR_FACTOR;
+    this.effectiveCull = this.cullDistance;
+  }
+
+  /** 诊断/测试：最近一次 `update` 实际生效的裁剪半径（米；还没 update 过＝manifest 的 cullDistance）。 */
+  get effectiveCullDistance(): number {
+    return this.effectiveCull;
   }
 
   /** 挂载一块（同 id 重复添加先释放旧块再建新）。 */
@@ -176,6 +208,11 @@ export class ViewerChunkRuntime {
     if (this.disposed) return;
     camera.updateMatrixWorld();
     this.cameraPosition.setFromMatrixPosition(camera.matrixWorld);
+    // 实际生效的裁剪半径：manifest 半径与随相机的保底（相机到世界原点的距离 × 系数）取大。保底关闭时就是
+    // cullDistance 本身——与引入保底之前逐位相同（同编辑器 InstancedPool.update）。
+    this.effectiveCull = this.cameraCullFloorFactor === null
+      ? this.cullDistance
+      : Math.max(this.cullDistance, this.cameraCullFloorFactor * this.cameraPosition.length());
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.viewProjection);
     for (const chunk of this.chunks.values()) this.updateChunk(chunk);
@@ -237,7 +274,7 @@ export class ViewerChunkRuntime {
       this.cameraPosition.distanceTo(chunk.sphere.center) - chunk.sphere.radius,
     );
     chunk.frustumCulled = !this.frustum.intersectsSphere(chunk.sphere);
-    chunk.distanceCulled = distance > this.cullDistance;
+    chunk.distanceCulled = distance > this.effectiveCull;
     chunk.visible = !chunk.frustumCulled && !chunk.distanceCulled;
     chunk.level = this.stepLevel(chunk.level, distance);
     for (const source of chunk.sources) {

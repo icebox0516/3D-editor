@@ -181,7 +181,7 @@ test('full outer ring becomes a closed wall snapshot; preview keeps the design s
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 矩形区域（12×8）→ 自动选中 → 区域属性面出现「边线转路径」入口。
@@ -275,7 +275,7 @@ test('partial edge chain with outer offset and one opening becomes two hedge pat
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await drawRectangleRegion(page, SQUARE);

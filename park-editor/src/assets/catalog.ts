@@ -125,6 +125,16 @@ export const ASSET_CATALOG: readonly AssetCatalogEntry[] = [
   { id: 'asset_garden_bridge', label: '景观桥', category: 'building', presets: ['default', 'marble-white'], level: 'high' },
   { id: 'asset_garden_pavilion', label: '四角亭', category: 'building', presets: ['default'], level: 'high' },
   { id: 'asset_garden_wall', label: '景墙', category: 'building', presets: ['default', 'sesame-grey'], level: 'high' },
+  // 中国大城市写字楼 4 资产（新区原创批，2026-12-03——src/assets/building/ 非
+  // legacy 迁移件；设计依据 = generator_city 体量学 + GLSL 幕墙配方，见构建器
+  // 文件头）：category 'building' 进既有建筑组（§5.5 按类别首次出现聚组，本批
+  // 插园景建筑块尾不破坏分组连续性）；多档声明 levels 三档（Task 3 LOD 契约
+  // ——同一构建器按 level 参数切换细节度，face 预算测试锁）；presets 材质
+  // 分叉卡（几何跨卡恒等），域由 src/assets/building/officePresets.ts 单源。
+  { id: 'asset_office_glass_tower', label: '玻璃幕墙塔楼', category: 'building', presets: ['default', 'smoke', 'dusk'], level: 'high', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_office_ribbed_tower', label: '竖纹幕墙塔楼', category: 'building', presets: ['default', 'champagne'], level: 'high', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_office_band_block', label: '横带窗板楼', category: 'building', presets: ['default', 'white'], level: 'high', levels: ['high', 'mid', 'low'] },
+  { id: 'asset_office_podium_complex', label: '裙楼综合体', category: 'building', presets: ['default', 'grey'], level: 'high', levels: ['high', 'mid', 'low'] },
   // 车辆 5 资产（薄适配第六批，按旧区立项序 T026.1→T026.3→T026.4）：label/
   // category/presets 逐条回填自旧区 meta（src/runtime/procedural/assets/
   // asset_{sedan,suv,truck,shuttle,bicycle}.asset.ts），presets 零裁剪（轿车/

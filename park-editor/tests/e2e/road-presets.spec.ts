@@ -199,7 +199,7 @@ test('four presets recompute in place with sidewalk/width recipes; undo/redo cov
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 默认绘制＝透水砖步行 2m：路面＋路缘两件，无独立人行道。
@@ -301,7 +301,7 @@ test('mixed-tier junction attributes paving to vehicle tier; pedestrian preset s
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 先建沥青车行（横），后建透水砖步行（纵，先选人行预设再落点）——路口应归车行。

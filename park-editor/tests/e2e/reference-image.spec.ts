@@ -71,7 +71,7 @@ test('importing a real PNG shows a 20×15 plane with original aspect and one und
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   await importReference(page, fixturePath);
 
@@ -117,7 +117,7 @@ test('transform inputs update the plane and panel readings; reset restores defau
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await importReference(page, fixturePath);
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
   // 单一上下文（Task 1）：场景树点选底图节点后右侧展示既有底图属性面。
@@ -176,7 +176,7 @@ test('drawing over the reference locks it, tracing still works and the lock can 
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await importReference(page, fixturePath);
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
   // 底图属性面需先经场景树选中（单一上下文）。
@@ -228,7 +228,7 @@ test('toggling the reference layer hides the plane without touching the Data URL
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await importReference(page, fixturePath);
   await expect.poll(async () => (await readReferenceState(page)).reference?.name).toBe('reference.png');
   const dataUrlBefore = (await readReferenceState(page)).reference?.dataUrl;
@@ -252,7 +252,7 @@ test('rejecting a non-PNG upload shows an error and leaves the project unchanged
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   await importReference(page, {
     name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image'),

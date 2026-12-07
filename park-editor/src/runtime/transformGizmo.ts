@@ -5,6 +5,7 @@ import type { AssetInstance, ParkProject, Vec2 } from '../domain/project';
 import { composeAssetMatrix } from '../generation/generationController';
 import { ASSET_SCALE_MAX, ASSET_SCALE_MIN } from '../state/editorStore';
 import type { Selection, ToolId } from '../state/editorStore';
+import { enableOverlayPicking, markViewportOverlay } from './viewportOverlay';
 
 /** 资产设计源 → 实例矩阵（与生成链投影同一公式）。 */
 function instanceMatrixOf(asset: AssetInstance): Float32Array {
@@ -273,6 +274,10 @@ export class TransformGizmo {
     // TransformControls 要求挂接对象在场景图内（每帧沿 parent 链更新世界矩阵）。
     options.scene.add(this.proxy);
     this.controls = new TransformControls(options.camera, options.element);
+    // gizmo（关深度测试的无光照显示色）是界面叠加物：放到 1 号图层，在世界画面之后画；
+    // 它自带的拾取射线默认只测 0 号图层，不放开就点不到手柄。材质本来就不做色调映射，颜色不换算。
+    markViewportOverlay(this.controls.getHelper());
+    enableOverlayPicking(this.controls.getRaycaster());
     this.controls.detach();
     options.scene.add(this.controls.getHelper());
     this.controls.addEventListener('mouseDown', this.onGestureStart);

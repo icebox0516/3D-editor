@@ -16,8 +16,12 @@
     "snapshot:example": "vitest run tests/unit/snapshot.test.ts -t \"记录 manifest 示例\""
   },
   "dependencies": {
+    "@takram/three-atmosphere": "^0.19.1",
+    "@takram/three-clouds": "^0.7.6",
+    "@takram/three-geospatial": "^0.9.1",
     "clipper-lib": "^6.4.2",
     "fflate": "^0.8.3",
+    "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",

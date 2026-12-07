@@ -70,6 +70,14 @@ async function readRecoveryRecords(page: Page): Promise<RecoveryRow[]> {
   }));
 }
 
+/** 等指定名字的恢复点真正落盘（取代刷新前的固定时长等待）：主线程被按需出帧占住时，400ms 防抖要 4–10 s 后才落盘。 */
+async function waitForRecoveryRecord(page: Page, name: string): Promise<void> {
+  await expect.poll(
+    async () => (await readRecoveryRecords(page)).some((row) => row.project.name === name),
+    { timeout: 60_000, message: `自动保存记录应已落盘为「${name}」` },
+  ).toBe(true);
+}
+
 async function parkDevReady(page: Page): Promise<void> {
   await expect.poll(
     async () => page.evaluate(() => !!((window as TestWindow).__parkDev)),
@@ -131,7 +139,7 @@ function monitorBrowser(page: Page) {
 }
 
 async function readyForInteraction(page: Page): Promise<void> {
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 }
 
@@ -264,7 +272,7 @@ test('explicit download stays untouched by autosave; restore and ignore write no
 
   // 之后触发自动保存（防抖落盘），已下载文件必须保持不变。
   await page.getByRole('textbox', { name: '项目名称' }).fill('自动保存改动');
-  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  await waitForRecoveryRecord(page, '自动保存改动');
   const explicitAfter = await (await import('node:fs/promises')).readFile(savedPath!, 'utf8');
   expect(explicitAfter).toBe(explicitBefore);
 
@@ -281,7 +289,7 @@ test('explicit download stays untouched by autosave; restore and ignore write no
 
   // 「忽略」：只删除该记录，同样不写文件。
   await page.getByRole('textbox', { name: '项目名称' }).fill('恢复后再改');
-  await page.waitForTimeout(DEBOUNCE_SETTLE_MS);
+  await waitForRecoveryRecord(page, '恢复后再改');
   await page.reload();
   await readyForInteraction(page);
   await expect(page.getByTestId('recovery-dialog')).toBeVisible({ timeout: 10_000 });

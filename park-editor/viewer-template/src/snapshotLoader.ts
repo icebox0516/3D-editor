@@ -3,6 +3,9 @@ import { createArtifactMaterials, type ArtifactMaterials } from './assets/materi
 // 材质角色单源（Task 4）：ZIP 闭包携带的零依赖叶子（domain/generation.ts 的
 // re-export 同一定义）——加载链路 role 校验与编辑器序列化侧编译期同源。
 import { MATERIAL_ROLE_NAMES, type MaterialRole } from './domain/materialRole';
+// 地面预设取值单源：同为 ZIP 闭包携带的零依赖叶子——加载链路 ground.preset 校验与编辑器
+// 序列化侧（persistence/projectFile、snapshot/manifest）同源，不私写字面量。
+import { isGroundPreset, type GroundPreset } from './domain/groundPreset';
 import {
   ViewerChunkRuntime,
   type ViewerChunk,
@@ -92,7 +95,7 @@ export interface RawManifest {
   name: string;
   site: { width: number; depth: number };
   environment: { preset: 'sunny-morning'; sunAzimuth: number; sunElevation: number };
-  ground: { preset: 'maintained-lawn'; seed: number };
+  ground: { preset: GroundPreset; seed: number };
   camera: { position: [number, number, number]; target: [number, number, number] };
   layers: ViewerLayer[];
   lodStrategy: RawLodStrategy;
@@ -179,7 +182,7 @@ function parseManifest(value: unknown): RawManifest {
   const environment = isRecord(value.environment) ? value.environment : fail('manifest.environment 必须是对象');
   if (environment.preset !== 'sunny-morning') fail(`不支持的环境预设：${String(environment.preset)}`);
   const ground = isRecord(value.ground) ? value.ground : fail('manifest.ground 必须是对象');
-  if (ground.preset !== 'maintained-lawn') fail(`不支持的地面预设：${String(ground.preset)}`);
+  if (!isGroundPreset(ground.preset)) fail(`不支持的地面预设：${String(ground.preset)}`);
   const camera = isRecord(value.camera) ? value.camera : fail('manifest.camera 必须是对象');
   const vec3 = (input: unknown, label: string): [number, number, number] => {
     if (!Array.isArray(input) || input.length !== 3) fail(`${label} 必须是长度 3 的数组`);
@@ -395,7 +398,7 @@ function parseManifest(value: unknown): RawManifest {
       sunElevation: requireFinite(environment.sunElevation, 'manifest.environment.sunElevation'),
     },
     ground: {
-      preset: 'maintained-lawn',
+      preset: ground.preset,
       seed: requireFinite(ground.seed, 'manifest.ground.seed'),
     },
     camera: {

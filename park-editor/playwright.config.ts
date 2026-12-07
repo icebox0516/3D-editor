@@ -25,6 +25,9 @@ export default defineConfig({
     command: 'npm run dev -- --host 127.0.0.1 --port 4173',
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: false,
+    // 让测试用的开发服务器关掉文件监听（vite.config.ts 读这个变量）：同一个工作区里别的会话改源码时，
+    // 热更新会重载正在跑的用例页面。测试期间的源码按服务器启动时的快照算。
+    env: { PARK_EDITOR_E2E: '1' },
   },
   // 错峰（2026-11-19 裁决）：viewer-export（临时目录 npm ci + 查看器独立构建流水线）与
   // local-regeneration（性能测量，N024 冻结测试条件）是两个最重 spec——拆入独立
@@ -57,7 +60,9 @@ export default defineConfig({
     },
     {
       name: 'heavy',
-      testMatch: /(?:local-regeneration|viewer-export|stage2-golden-path)\.spec\.ts$/,
+      // startup-progress.spec.ts 在这里只跑它那条连续渲染（不带 parkTestMode）的用例，其余几条在
+      // default 项目里跑（文件内按项目名跳过）。
+      testMatch: /(?:local-regeneration|viewer-export|stage2-golden-path|startup-progress)\.spec\.ts$/,
       workers: 1,
       dependencies: ['default'],
     },

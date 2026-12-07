@@ -137,7 +137,7 @@ async function dismissRecoveryDialogIfPresent(page: Page): Promise<void> {
 /** 建立完整薄链路内容：花坛 + 十字路口 + 香樟 + 参考底图（计划 Task 9 Step 4）。 */
 async function buildFullScene(page: Page): Promise<void> {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   // 单一上下文（Task 1）：改名走空闲全局属性面——建场景前先命名。
   await page.getByRole('textbox', { name: '项目名称' }).fill('验收园区');
@@ -200,7 +200,7 @@ test('save a full scene, reload, reopen the file and continue editing it', async
 
   // 刷新后是全新的空项目（新默认 ID），再上传刚下载的文件。
   await page.reload();
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   // 本用例关注显式文件链路：自动保存的恢复点选「忽略」。
   await dismissRecoveryDialogIfPresent(page);
@@ -270,7 +270,7 @@ test('save and save-as produce two downloads with sanitized suggested names; can
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await page.getByRole('textbox', { name: '项目名称' }).fill('园区A');
 
   // 保存项目：直接使用当前安全项目名。
@@ -315,7 +315,7 @@ test('Ctrl+S saves from a focused name input without browser dialogs and without
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   // 注入受控的保存前挂点（Task 10 flush 的同一挂点），把保存动作拦在“进行中”。
   await page.evaluate(async (path) => {
@@ -355,7 +355,7 @@ test('a corrupt project file is rejected with a visible error and keeps the curr
   test.setTimeout(120_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   const before = await readProjectState(page);
 
   await openProject(page, { name: 'broken.park.json', mimeType: 'application/json', buffer: Buffer.from('{') });

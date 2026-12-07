@@ -17,7 +17,7 @@
  *    （编辑器/查看器 vite 与浏览器）与两个 mkdtemp 临时目录，不触碰其他进程。
  */
 
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import net from 'node:net';
@@ -82,6 +82,26 @@ function waitForHttp(url, timeoutMs = 120_000) {
   });
 }
 
+/**
+ * 结束一条命令的整棵进程树。Windows 上 child.kill() 只结束直接子进程（cmd /c npm …），孙进程（node、vite、
+ * 浏览器）会攥着继承来的输出管道继续活着，本脚本也就跟着不退出（2026-12-04 实测：STEP 6 超时后端到端测试
+ * 又跑了一个多小时，占着 4173 端口）。所以整树结束，并关掉读端，不让本进程陪它挂着。
+ */
+function killTree(child) {
+  if (!child || child.exitCode !== null) return;
+  if (process.platform === 'win32') {
+    spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+  } else {
+    try {
+      process.kill(-child.pid, 'SIGKILL');
+    } catch {
+      child.kill('SIGKILL');
+    }
+  }
+  child.stdout?.destroy();
+  child.stderr?.destroy();
+}
+
 /** 执行一条命令：记录绝对命令、exit code 与日志；非零退出抛错终止实测。 */
 function runStep(step, command, args, cwd, timeoutMs) {
   const display = `${command} ${args.join(' ')}`;
@@ -91,7 +111,7 @@ function runStep(step, command, args, cwd, timeoutMs) {
     let stdout = '';
     let stderr = '';
     const timer = setTimeout(() => {
-      child.kill();
+      killTree(child);
       reject(new Error(`STEP ${step} 超时（${timeoutMs}ms）：${display}`));
     }, timeoutMs);
     child.stdout.on('data', (chunk) => { stdout += chunk.toString(); });
@@ -228,8 +248,19 @@ async function copyProject(target) {
   log(`已复制工程（排除：${[...excluded].join(', ')}；acceptance 仅镜像目录骨架）到 ${target}`);
 }
 
+/**
+ * 截页面里第一个 canvas 的画面。不用 locator.screenshot：它会先等元素「稳定」（连续两帧包围盒不变）。这里的页面不带
+ * 测试模式、连续渲染；园区场景第二轮改造后无头软件渲染一帧要一秒多，机器忙时更久，2026-12-04 实测等稳定等过了
+ * 默认的 30 秒。直接量一次包围盒再按区域截整页，画面相同。
+ */
+async function screenshotCanvas(page, file) {
+  const box = await page.locator('canvas').first().boundingBox();
+  if (!box) throw new Error(`截帧失败：页面上找不到 canvas（${path.basename(file)}）`);
+  await page.screenshot({ path: file, clip: box });
+}
+
 /** 在隔离编辑器上复刻薄链路场景并导出查看器 ZIP；chromium 来自隔离编辑器副本。 */
-async function exportViewerZipFromIsolatedEditor(editorDir, chromium) {
+async function exportViewerZipFromIsolatedEditor(editorDir, chromium, expect) {
   const port = await getFreePort();
   const vite = spawnVite(editorDir, port);
   let browser;
@@ -237,6 +268,10 @@ async function exportViewerZipFromIsolatedEditor(editorDir, chromium) {
     await waitForHttp(`http://127.0.0.1:${port}/`);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    // 页面不带测试模式、连续渲染，无头软件渲染下一帧要一秒以上；Playwright 做完一个动作要等页面出两帧才返回，
+    // 库模式默认 30 秒不够（2026-12-04 实测第一次点「绘制区域」就等过了 30 秒）。与端到端测试配置同一口径
+    // （playwright.config.ts 给用例 120 秒）：只放时限，断言不变。
+    page.setDefaultTimeout(120_000);
     const consoleErrors = [];
     page.on('console', (message) => {
       if (message.type() === 'error') consoleErrors.push(message.text());
@@ -264,7 +299,8 @@ async function exportViewerZipFromIsolatedEditor(editorDir, chromium) {
     };
 
     await page.goto(`http://127.0.0.1:${port}/`);
-    await page.getByTestId('base-ready').textContent({ timeout: 60_000 });
+    // 等编辑器真正就绪（标记文本是 ready），不是等标记出现：大气查找表加载并出首帧之前它一直是 loading。
+    await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
     await page.waitForFunction(() => !!window.__PARK_EDITOR_DEV__ && !!window.__parkDev, null, { timeout: 60_000 });
 
     await page.getByRole('button', { name: '绘制区域', exact: true }).click();
@@ -272,9 +308,18 @@ async function exportViewerZipFromIsolatedEditor(editorDir, chromium) {
     await page.getByRole('combobox', { name: '区域类别' }).selectOption('flowerbed');
     await drawPath([[-10, 0], [0, 0], [10, 0]]);
     await drawPath([[0, -10], [0, 10]]);
-    await page.getByRole('button', { name: '资产库', exact: true }).click();
+    // 三区停靠（阶段 2 Task 1/N027）：资产库默认展开停靠，旧「资产库」覆盖层开关
+    // 已不存在——改为等待抽屉在场（保持「库可用再选香樟」意图；verify:isolation
+    // STEP 7 跨阶段维护点，2026-11-24 修复记档）。
+    // 时限与页面默认的 120 秒一致：这个页面在连续渲染，等待本身可能很慢（见上面 setDefaultTimeout 处的说明）。
+    await page.getByTestId('asset-drawer').waitFor({ state: 'visible', timeout: 120_000 });
     await page.getByTestId('asset-drawer').getByRole('button', { name: '香樟', exact: true }).click();
     await clickDesign(-12, -8);
+    // 单一上下文（阶段 2 Task 1）：项目名称走「空闲」全局属性面——放置后工具仍在
+    // place-asset、面板非空闲；按 recovery.spec 现行模式回选择工具并点空地清选择
+    // （空地 (30,30) 远离场景对象）。verify:isolation STEP 7 跨阶段维护点。
+    await page.getByRole('button', { name: '选择', exact: true }).click();
+    await clickDesign(30, 30);
     await page.getByRole('textbox', { name: '项目名称' }).fill('隔离验收园区');
 
     // 等生成链稳定：全部 owner ready 且日志停止增长。
@@ -290,7 +335,7 @@ async function exportViewerZipFromIsolatedEditor(editorDir, chromium) {
     await page.evaluate(() => window.__PARK_EDITOR_DEV__?.setMaterialTime(0));
     await page.waitForTimeout(300);
     summary.editorFrame = path.relative(projectDir, path.join(logDir, 'editor-frame.png'));
-    await page.locator('canvas').first().screenshot({ path: path.join(logDir, 'editor-frame.png') });
+    await screenshotCanvas(page, path.join(logDir, 'editor-frame.png'));
     const cameraPose = await page.evaluate(() => window.__PARK_EDITOR_DEV__?.getCameraPose());
 
     const downloadPromise = page.waitForEvent('download');
@@ -341,6 +386,10 @@ async function verifyIsolatedViewer(viewerDir, zipBytes, chromium) {
     await waitForHttp(`http://127.0.0.1:${port}/`);
     browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    // 页面不带测试模式、连续渲染，无头软件渲染下一帧要一秒以上；Playwright 做完一个动作要等页面出两帧才返回，
+    // 库模式默认 30 秒不够（2026-12-04 实测第一次点「绘制区域」就等过了 30 秒）。与端到端测试配置同一口径
+    // （playwright.config.ts 给用例 120 秒）：只放时限，断言不变。
+    page.setDefaultTimeout(120_000);
     const consoleErrors = [];
     page.on('console', (message) => {
       if (message.type() === 'error') consoleErrors.push(message.text());
@@ -348,11 +397,13 @@ async function verifyIsolatedViewer(viewerDir, zipBytes, chromium) {
     page.on('pageerror', (error) => consoleErrors.push(error.message));
     await page.goto(`http://127.0.0.1:${port}/?freezeTime=0`);
     await page.waitForSelector('[data-viewer-ready="true"]', { timeout: 60_000 });
-    await page.waitForSelector('canvas', { timeout: 30_000 });
+    // 上一行等到 viewer-ready 时 canvas 已经在页面上，但页面接着连续出帧，无头软件渲染下一帧要一秒以上，这次
+    // 等待本身会很慢（2026-12-04 实测写死的 30 秒超时时 canvas 已可见）。时限与页面默认的 120 秒一致。
+    await page.waitForSelector('canvas', { timeout: 120_000 });
     const errorVisible = await page.locator('#viewer-error').isVisible().catch(() => false);
     if (errorVisible) throw new Error('查看器显示了错误（#viewer-error 可见）');
     summary.viewerFrame = path.relative(projectDir, path.join(logDir, 'viewer-frame.png'));
-    await page.locator('canvas').first().screenshot({ path: path.join(logDir, 'viewer-frame.png') });
+    await screenshotCanvas(page, path.join(logDir, 'viewer-frame.png'));
     if (consoleErrors.length) throw new Error(`隔离查看器控制台错误：${consoleErrors.join(' | ')}`);
     log('隔离查看器验收通过：viewer-ready + canvas + 零错误 + 同机位帧已存档');
   } finally {
@@ -384,13 +435,19 @@ async function main() {
     await runStep(5, npmCommand, [...npmPrefix, 'run', 'check:isolation'], editorDir, 10 * 60_000);
     // 全新 node_modules 无 .vite 缓存：先预热依赖预打包，再跑全套 e2e（冷启动会把首个用例拖超时）。
     await warmupEditorDevServer(editorDir);
-    await runStep(6, npmCommand, [...npmPrefix, 'run', 'test:e2e'], editorDir, 40 * 60_000);
+    // 2026-12-04：全套端到端放到 180 分钟。园区场景第二轮改造后，无头软件渲染一帧约 1.35 秒（改造前 33 毫秒），
+    // 同一台机器实测三段合计约 100 分钟（default 37、heavy 58、perf 4，机器负载 84%–92%）；原来的 40 分钟是按
+    // 改造前的时长定的。超时仍按失败处理，只是给够时间。
+    await runStep(6, npmCommand, [...npmPrefix, 'run', 'test:e2e'], editorDir, 180 * 60_000);
 
-    // 浏览器库来自隔离编辑器副本（查看器工程只依赖 three/vite/typescript）。
+    // 浏览器实例来自隔离编辑器副本。查看器工程除 three 与构建工具外还带着大气、云与后处理的几个库
+    // （版本在 ZIP 的 package.json 与锁文件里，STEP 8 在查看器目录 npm ci 安装），不从隔离编辑器副本借。
+    // @playwright/test 只能从隔离副本加载一次——同进程再从主仓库加载一次会触发
+    // playwright 的二次加载保护（Requiring @playwright/test second time）。
     const requireFromEditor = createRequire(path.join(editorDir, 'package.json'));
-    const { chromium } = requireFromEditor('@playwright/test');
+    const { chromium, expect } = requireFromEditor('@playwright/test');
 
-    const zipBytes = await exportViewerZipFromIsolatedEditor(editorDir, chromium);
+    const zipBytes = await exportViewerZipFromIsolatedEditor(editorDir, chromium, expect);
     await verifyIsolatedViewer(viewerDir, zipBytes, chromium);
 
     summary.finishedAt = new Date().toISOString();

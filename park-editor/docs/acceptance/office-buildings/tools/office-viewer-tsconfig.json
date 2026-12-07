@@ -1,0 +1,9 @@
+{
+  "extends": "../viewer-template/tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": [],
+  "files": [
+    "../src/assets/building/officeMaterials.ts",
+    "../src/assets/building/officePresets.ts"
+  ]
+}

@@ -115,6 +115,12 @@ const LEGACY_CATEGORY: Record<string, string> = {
   asset_signpost: 'facility',
   asset_streetlamp: 'facility',
   asset_trashbin: 'facility',
+  // 写字楼 4 资产（新区原创批，2026-12-03）：非旧区回填——category 定档
+  // 'building'（进既有建筑组，catalog.ts 同批注释记档）。
+  asset_office_glass_tower: 'building',
+  asset_office_ribbed_tower: 'building',
+  asset_office_band_block: 'building',
+  asset_office_podium_complex: 'building',
 };
 
 /**
@@ -258,6 +264,12 @@ describe('LOD 可用档位声明面（Task 3 LOD 契约，2026-11-20 裁定）',
       // Task 8a 迁移接线（计划 Task 8 资产迁移段）：冬青卫矛同模式点亮全三档
       // 声明（旧区 meta levels 三档能力；绿篱有机带散布实例按距离切档消费）。
       'asset_shrub_euonymus',
+      // 写字楼 4 资产（新区原创批，2026-12-03）：多档 LOD 资产同模式点亮全
+      // 三档声明（同一构建器按 level 参数切细节度，面数预算测试锁）。
+      'asset_office_glass_tower',
+      'asset_office_ribbed_tower',
+      'asset_office_band_block',
+      'asset_office_podium_complex',
     ];
     for (const entry of ASSET_CATALOG) {
       const levels = availableLevelsOf(entry);

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import * as THREE from 'three';
 import { useEditorStore } from '../state/editorStore';
 import { materialClock } from '../assets/materialClock';
@@ -11,9 +11,13 @@ import { setEditorRuntime } from './editorRuntime';
 import { DrawingController } from './drawingController';
 import { createReferenceImagePlane, type ReferenceImagePlane } from './referenceImagePlane';
 import { SceneReconciler } from './sceneReconciler';
+import { StartupLoader } from '../ui/StartupLoader';
 import { TransformGizmo } from './transformGizmo';
+import { createStartupProgress, resolveStartupPacing } from './startupProgress';
 import { createViewportRuntime, type ViewportRuntime } from './viewportRuntime';
+import type { AtmosphereProfile } from './atmosphereProfile';
 import type { ParkProject } from '../domain/project';
+import { siteCullDistance } from '../instancing/instancedPool';
 
 /**
  * 地面开洞轮廓（Task 4）：水面盆体下沉地面之下，这些轮廓处地面开洞才可见。
@@ -43,6 +47,11 @@ export type DevRuntime = {
    * 当前帧号——e2e 截图/画面断言据此替代固定时长 waitForTimeout。
    */
   waitForFrame(): Promise<number>;
+  /** 大气就绪闸门与诊断（同 ViewportRuntime 的同名方法；形态切换与连画供取证用）。 */
+  whenAtmosphereReady(): ReturnType<ViewportRuntime['whenAtmosphereReady']>;
+  getAtmosphereSnapshot(): ReturnType<ViewportRuntime['getAtmosphereSnapshot']>;
+  setAtmosphereProfile(profile: AtmosphereProfile): void;
+  renderFrames(count: number): void;
 };
 
 declare global {
@@ -84,25 +93,98 @@ export function Viewport() {
   const referencePlaneRef = useRef<ReferenceImagePlane | null>(null);
   const generationControllerRef = useRef<GenerationController | null>(null);
   const gizmoRef = useRef<TransformGizmo | null>(null);
+  /** 场地尺寸变化时要改实例池的裁剪半径（store 订阅在挂载 effect 之外，经 ref 找到它）。 */
+  const sceneReconcilerRef = useRef<SceneReconciler | null>(null);
   const camera = useEditorStore((state) => state.project.camera);
-  const [baseReady, setBaseReady] = useState(false);
+  /**
+   * 首帧已出（大气就绪闸门以 ready 结束）。base-ready 标记＝首帧已出且加载层已撤出 DOM，两个条件在同一帧
+   * 界面里合成：加载层撤出的那次提交里标记同时变 ready，不必再等下一次渲染（软件渲染下一帧要一秒多）。
+   */
+  const [firstFrameShown, setFirstFrameShown] = useState(false);
+  /**
+   * 启动进度（加载层的数据源）：首次渲染就要有，加载层才能随外壳一起画出来。测试模式不排队、不停留。
+   */
+  const [startup] = useState(() => {
+    const testMode = isTestModeRequested();
+    return { testMode, progress: createStartupProgress(resolveStartupPacing(testMode)) };
+  });
+  /** 加载层画出来之后才置真：下面的同步段到那时才开始。 */
+  const [started, setStarted] = useState(false);
+  // 加载层结束后把它从树上摘掉（组件真的卸载，才会通知启动流程「已离开 DOM」）；只在结束时重渲染一次。
+  const loaderDone = useSyncExternalStore(startup.progress.subscribe, startup.progress.isDone, startup.progress.isDone);
+
+  // 重活挪到第一次绘制之后再开始：加载层先画出来（rAF 之后再排一个宏任务，样式提交、绘制之后才轮到它），
+  // 同步段才来卡主线程。绘制之前挂载就被撤销（StrictMode 双挂载）时取消——被撤销的那次挂载什么都不建。
+  useEffect(() => {
+    const { progress } = startup;
+    let cancelled = false;
+    void progress.enter('scene').then(() => {
+      if (cancelled) return;
+      performance.mark('park:startup:start');
+      try {
+        performance.measure('park:startup:yield', 'park:startup:enter:scene', 'park:startup:start');
+      } catch {
+        // 起点打点不在就不量。
+      }
+      setStarted(true);
+    });
+    return () => {
+      cancelled = true;
+      // 撤销还没开始的启动：清掉加载层的让出请求与定时器（同一份数据第二次挂载接着用）。
+      progress.cancelPending();
+    };
+  }, [startup]);
 
   useEffect(() => {
-    if (!host.current) return;
-    let readyFrame = 0;
+    if (!host.current || !started) return;
+    const { progress, testMode } = startup;
     let generationController: GenerationController | null = null;
     let sceneReconciler: SceneReconciler | null = null;
     let referencePlane: ReferenceImagePlane | null = null;
     let removeFocusShortcut: (() => void) | null = null;
     let removeFrameListener: (() => void) | null = null;
     let effectDisposed = false;
+    /** role=alert 提示：同步初始化失败与大气就绪失败共用这一处。 */
+    const showViewportError = (message: string) => {
+      if (!error.current) return;
+      error.current.textContent = `三维视口初始化失败：${message}`;
+      error.current.hidden = false;
+    };
     if (error.current) {
       error.current.hidden = true;
       error.current.textContent = '';
     }
     try {
       const created = createViewportRuntime(host.current, {
-        renderMode: isTestModeRequested() ? 'on-demand' : 'continuous',
+        renderMode: testMode ? 'on-demand' : 'continuous',
+        // 大气就绪流程的阶段（推进加载层）：光照挂好之后让出一次，把「计算云层」的文案画出来再去跑
+        // 同步的预热帧；预热画完再让出一次，把「合成画面」的文案画出来再出首帧的世界画面。
+        onAtmosphereStage: (stage) => {
+          if (effectDisposed) return;
+          if (stage === 'data-loaded') {
+            progress.milestone('data');
+            return;
+          }
+          if (stage === 'lighting-ready') {
+            progress.milestone('lighting');
+            return progress.enter('clouds');
+          }
+          progress.milestone('clouds');
+          return progress.enter('compose');
+        },
+        // 首帧挂点（世界画面刚画完、整帧还没出）：确定性形态没有预热帧，云在首帧里步进，到这里才算完。
+        // 等到「合成画面」的文案画出来再出整帧；测试模式不做退场过渡，整帧发布之前就把加载层撤干净。
+        beforeFirstFrame: async () => {
+          if (effectDisposed) return;
+          performance.mark('park:startup:first-frame');
+          progress.milestone('clouds');
+          await progress.enter('compose');
+          if (effectDisposed) return;
+          if (testMode) await progress.finishNow();
+        },
+        // 首帧之后停帧到加载层退场结束：那几百毫秒里主线程和显卡让给淡出动画，画面就垫着首帧（启动时场景
+        // 本来不动）。软件渲染下一帧一秒多，不停帧的话停留与淡出都会被拖成好几秒。
+        holdFramesAfterFirst: true,
       });
       runtime.current = created;
       const pathLayer = created.getLayerGroup('layer-paths') ?? created.getRegionLayer();
@@ -116,6 +198,7 @@ export function Viewport() {
         if (owner.kind === 'asset') return assetLayer;
         return created.getRegionLayer();
       });
+      sceneReconcilerRef.current = sceneReconciler;
       const controller = new DrawingController({
         camera: created.getCamera(),
         element: created.getCanvas(),
@@ -156,6 +239,9 @@ export function Viewport() {
       created.setTool(state.tool);
       controller.syncTool(state.tool);
       created.updateProjectBase({ ...state.project, waterOutlines: waterOutlinesOf(state.project) });
+      // 块级距离裁剪半径按场地尺寸联动（与快照 lodStrategy.cullDistance 同一函数）：先于首轮
+      // 生成结果入池设好，首帧不按 400 m 的缺省值把大场地的植物裁掉。
+      sceneReconciler.setCullDistance(siteCullDistance(state.project.site));
       for (const layer of state.project.layers) created.setLayerVisible(layer.id, layer.visible);
       controller.updateRegions(state.project.regions);
       controller.updatePaths(state.project.paths);
@@ -237,6 +323,10 @@ export function Viewport() {
           getReferencePlaneState: () => referencePlane?.getPlaneState() ?? null,
           getGizmoState: () => gizmo.describeForTests(),
           getMouseMapping: () => created.getMouseMapping(),
+          whenAtmosphereReady: () => created.whenAtmosphereReady(),
+          getAtmosphereSnapshot: () => created.getAtmosphereSnapshot(),
+          setAtmosphereProfile: (profile) => created.setAtmosphereProfile(profile),
+          renderFrames: (count) => created.renderFrames(count),
           groundToScreen: (x, y) => {
             const projected = new THREE.Vector3(x, 0, -y).project(cameraObject);
             if (projected.z < -1 || projected.z > 1) return null;
@@ -267,15 +357,31 @@ export function Viewport() {
           },
         };
       }
-      readyFrame = requestAnimationFrame(() => setBaseReady(true));
+      // 场景建完（同步段结束）：第一个里程碑。
+      progress.milestone('scene');
+      // 就绪闸门：大气就绪、首帧已出、加载层已撤出 DOM，base-ready 才是 ready。就绪前不出帧（2026-11-26 裁定：
+      // 不显示残缺场景），期间画布上盖着加载层；查找表不可用时撤掉加载层、走 role=alert。加载可能晚于
+      // 本 effect 的 cleanup 才结束（重挂载、启动中途卸载），那时不再碰状态与提示。
+      void created.whenAtmosphereReady().then(async (state) => {
+        if (effectDisposed) return;
+        if (state === 'ready') {
+          // 首帧上屏：最后一个里程碑。真实模式下加载层还要走完（进度到 100%、停留、淡出）才撤出 DOM——
+          // 标记的另一半（加载层已撤）由它在同一次提交里落定。撤出之后才恢复出帧。
+          progress.milestone('compose');
+          setFirstFrameShown(true);
+          await progress.whenRemoved;
+          if (effectDisposed) return;
+          created.releaseFrames();
+        } else if (state === 'error') {
+          progress.dismiss();
+          showViewportError(created.getAtmosphereSnapshot().failure ?? '原因未知');
+        }
+      });
     } catch (cause) {
-      if (error.current) {
-        error.current.textContent = `三维视口初始化失败：${cause instanceof Error ? cause.message : String(cause)}`;
-        error.current.hidden = false;
-      }
+      progress.dismiss();
+      showViewportError(cause instanceof Error ? cause.message : String(cause));
     }
     return () => {
-      if (readyFrame) cancelAnimationFrame(readyFrame);
       effectDisposed = true;
       removeFocusShortcut?.();
       removeFrameListener?.();
@@ -288,6 +394,7 @@ export function Viewport() {
       setEditorRuntime(null);
       gizmoRef.current?.dispose();
       gizmoRef.current = null;
+      sceneReconcilerRef.current = null;
       sceneReconciler?.dispose();
       if (referencePlane) {
         referencePlane.group.parent?.remove(referencePlane.group);
@@ -301,7 +408,7 @@ export function Viewport() {
       runtime.current?.dispose();
       runtime.current = null;
     };
-  }, []);
+  }, [startup, started]);
 
   useEffect(() => useEditorStore.subscribe((state, previous) => {
     const current = runtime.current;
@@ -315,6 +422,11 @@ export function Viewport() {
       current.setGridVisible(state.project.grid.visible);
     }
     if (state.project.grid.size !== previous.project.grid.size) current.setGridSize(state.project.grid.size);
+    // 块级距离裁剪半径按场地尺寸联动（与快照 lodStrategy.cullDistance 同一函数）；下一帧的
+    // 池更新按新半径裁剪，上面的 invalidate 已请求出帧。
+    if (!sameJson(state.project.site, previous.project.site)) {
+      sceneReconcilerRef.current?.setCullDistance(siteCullDistance(state.project.site));
+    }
     if (
       !sameJson(state.project.site, previous.project.site) ||
       !sameJson(state.project.environment, previous.project.environment) ||
@@ -356,9 +468,11 @@ export function Viewport() {
   return (
     <>
       <div ref={host} className="viewport-runtime" />
+      {/* 加载层：盖在视口上，首帧上屏、进度走完才淡出撤掉（顶栏等外壳不归它管）。 */}
+      {!loaderDone && <StartupLoader startup={startup.progress} />}
       {import.meta.env.DEV && (
         <div className="viewport-diagnostics" aria-hidden="true">
-          <span data-testid="base-ready">{baseReady ? 'ready' : 'loading'}</span>
+          <span data-testid="base-ready">{firstFrameShown && loaderDone ? 'ready' : 'loading'}</span>
           <span data-testid="camera-pose">{formatPose(camera)}</span>
         </div>
       )}

@@ -1,5 +1,7 @@
 import type { GeometryData, TypedArrayData } from '../domain/generation';
 import { MATERIAL_ROLE_NAMES, type MaterialRole } from '../domain/generation';
+// 地面预设取值单源（零依赖叶子）：manifest 的类型与校验同处消费，不私写字面量。
+import { isGroundPreset, type GroundPreset } from '../domain/groundPreset';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 
 /**
@@ -113,6 +115,10 @@ export interface LodStrategy {
   chunkCellSize: number;
   levelEnterDistances: Partial<Record<ProceduralLevel, number>>;
   hysteresisFactor: number;
+  /**
+   * 块级距离裁剪半径（米）：builder 按场地尺寸联动写入（siteCullDistance，120×90 仍是 400）。
+   * 查看器运行时另带一道随相机的保底（与这个半径取大，不进 manifest）。
+   */
   cullDistance: number;
 }
 
@@ -123,7 +129,7 @@ export interface ViewerManifest {
   name: string;
   site: { width: number; depth: number };
   environment: { preset: 'sunny-morning'; sunAzimuth: number; sunElevation: number };
-  ground: { preset: 'maintained-lawn'; seed: number };
+  ground: { preset: GroundPreset; seed: number };
   camera: { position: [number, number, number]; target: [number, number, number] };
   layers: Array<{ id: string; name: string; visible: boolean }>;
   lodStrategy: LodStrategy;
@@ -350,7 +356,7 @@ export function parseManifest(value: unknown): ViewerManifest {
     throw new Error(`不支持的环境预设：${String(environment.preset)}`);
   }
   const ground = requireRecord(root.ground, 'manifest.ground');
-  if (ground.preset !== 'maintained-lawn') {
+  if (!isGroundPreset(ground.preset)) {
     throw new Error(`不支持的地面预设：${String(ground.preset)}`);
   }
   const camera = requireRecord(root.camera, 'manifest.camera');
@@ -545,7 +551,7 @@ export function parseManifest(value: unknown): ViewerManifest {
       sunAzimuth: requireFiniteNumber(environment.sunAzimuth, 'manifest.environment.sunAzimuth'),
       sunElevation: requireFiniteNumber(environment.sunElevation, 'manifest.environment.sunElevation'),
     },
-    ground: { preset: 'maintained-lawn', seed: requireFiniteNumber(ground.seed, 'manifest.ground.seed') },
+    ground: { preset: ground.preset, seed: requireFiniteNumber(ground.seed, 'manifest.ground.seed') },
     camera: {
       position: requireVec3(camera.position, 'manifest.camera.position'),
       target: requireVec3(camera.target, 'manifest.camera.target'),

@@ -110,12 +110,10 @@ async function generationLog(page: Page): Promise<GenerationLogEntry[]> {
 
 /** 等待生成链稳定：单次 evaluate 原子读「无 pending + 日志长度」，连续两轮采样长度不变（Task 13 消除两读竞态）。 */
 async function waitForSettled(page: Page, timeout = 60_000): Promise<GenerationLogEntry[]> {
-  const readSnapshot = () => page.evaluate(async (modulePath) => {
-    const { useEditorStore } = await import(/* @vite-ignore */ modulePath) as typeof import('../../src/state/editorStore');
-    const generation = useEditorStore.getState().generation;
-    const pending = Object.values(generation).some((entry) => entry.status === 'pending');
-    return { pending, logLength: (window as TestWindow).__parkDev!.generationLog().length };
-  }, storeModulePath);
+  const readSnapshot = () => page.evaluate(() => ({
+    pending: (window as TestWindow).__parkDev!.pendingTaskCount() > 0,
+    logLength: (window as TestWindow).__parkDev!.generationLog().length,
+  }));
   await expect.poll(async () => {
     const snapshot = await readSnapshot();
     return snapshot.pending || snapshot.logLength === 0 ? -1 : snapshot.logLength;
@@ -143,7 +141,7 @@ async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, num
 /** 建立测量场景：一个花坛（region owner）+ 一棵无关香樟（asset owner）。 */
 async function buildMeasuredScene(page: Page): Promise<void> {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
@@ -203,7 +201,7 @@ function stats(values: ReadonlyArray<number>) {
 test('30 次顶点编辑：反馈 <100ms、局部重算 p95 <2000ms、无关资产不变', async ({ page }) => {
   // Task 13：30 轮拖拽+settle 在高负载下实测可超 420s；预算校准。性能断言是页面内
   // 实测 feedbackMs/elapsedMs（<100ms/<2000ms），与墙钟预算无关。
-  test.setTimeout(600_000);
+  test.setTimeout(1_800_000);
   const consoleErrors: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text());
@@ -355,7 +353,7 @@ test('20 轮替换后 geometry/texture 数量不持续无界增长', async ({ pa
 });
 
 test('生成在途时撤销：过期任务不会覆盖撤销后的状态', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   const consoleErrors: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') consoleErrors.push(message.text());

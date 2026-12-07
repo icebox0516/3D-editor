@@ -147,7 +147,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
 
   // ① 空白默认底座。
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await expect(page.locator('#viewport canvas')).toBeVisible();
   let state = await readProjectState(page);
@@ -332,7 +332,7 @@ test('阶段 1 黄金路径：从空白底座到查看器导出的完整用户�
 
   // ⑫ 刷新触发恢复：恢复对话框出现，选择「恢复」回到编辑内容。
   await page.reload();
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await expect(page.getByTestId('recovery-dialog')).toBeVisible({ timeout: 10_000 });
   await page.getByTestId('recovery-restore').click();

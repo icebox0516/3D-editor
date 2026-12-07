@@ -23,7 +23,7 @@ test('migrated herb materials compile in WebGL2 for both species and presets', a
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   const result = await page.evaluate(async () => {
     const threePath = '/node_modules/.vite/deps/three.js';
     const geometryRegistryPath = '/src/assets/geometryRegistry.ts';

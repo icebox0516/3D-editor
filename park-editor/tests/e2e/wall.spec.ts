@@ -206,7 +206,7 @@ test('solid wall draws with recipe defaults; height param, preset switch and und
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 默认绘制类别＝道路；切围墙后默认预设＝实体围墙。
@@ -304,7 +304,7 @@ test('L-shaped iron fence follows polyline; walls never join the road network', 
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 先建道路（默认类别/预设）：路网 owner 基线指纹。

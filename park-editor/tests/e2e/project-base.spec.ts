@@ -38,19 +38,19 @@ test('project base exposes ready state and commits bounded numeric settings', as
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/');
   await expect(page.locator('#viewport canvas')).toBeVisible();
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const initial = await readProject(page);
-  expect(initial.site).toEqual({ width: 120, depth: 90 });
+  expect(initial.site).toEqual({ width: 500, depth: 500 });
   expect(initial.environment).toEqual({ preset: 'sunny-morning', sunAzimuth: 135, sunElevation: 42 });
-  expect(initial.grid).toEqual({ visible: true, size: 5 });
+  expect(initial.grid).toEqual({ visible: true, size: 20 });
 
   await page.getByRole('spinbutton', { name: '场地宽度' }).fill('100');
   await page.getByRole('spinbutton', { name: '场地深度' }).fill('80');
   await page.getByRole('spinbutton', { name: '太阳方位角' }).fill('120');
   await page.getByRole('spinbutton', { name: '太阳高度角' }).fill('35');
   await page.getByRole('spinbutton', { name: '网格尺寸' }).fill('10');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
 
   const changed = await readProject(page);
   expect(changed.site).toEqual({ width: 100, depth: 80 });
@@ -80,7 +80,7 @@ test('layer visibility is a semantic command projected into the runtime', async 
   const errors: string[] = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   // 图层开关收进右栏场景树顶部（Task 1）：默认在场，无需再开抽屉。
   const layerNames = page.locator('.tree-layer-row .layer-name');
   await expect(layerNames).toHaveCount(5);
@@ -107,10 +107,11 @@ test('layer visibility is a semantic command projected into the runtime', async 
 });
 
 test('one orbit gesture commits one reversible camera command and focusBounds frames a box', async ({ page }) => {
+  test.setTimeout(240_000);
   const errors: string[] = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   const initial = await readProject(page);
   const before = await page.evaluate(() => window.__PARK_EDITOR_DEV__!.getCameraPose());
   expectPoseClose(initial.camera, before);

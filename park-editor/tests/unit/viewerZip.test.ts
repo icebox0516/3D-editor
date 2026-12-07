@@ -228,6 +228,64 @@ const REQUIRED_ZIP_FILES = [
   'vite.config.ts',
 ];
 
+/** 模板的 vite.config.ts 是否把 name 声明为别名键：只认对象字面量的字符串键（'<name>': 或 "<name>":）。 */
+function declaresViteAlias(configText: string, name: string): boolean {
+  return [`'${name}':`, `'${name}' :`, `"${name}":`, `"${name}" :`].some((key) => configText.includes(key));
+}
+
+/** 裸说明符的包名段：@scope/name 取前两段，其余取第一段（three/examples/... 归 three）。 */
+function bareSpecifierPackage(specifier: string): string {
+  return specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
+}
+
+type TemplatePackage = {
+  dependencies: Record<string, string>;
+  devDependencies: Record<string, string>;
+};
+
+/**
+ * raw 清单的传递 import 逐条解析，返回全部未解析项（空数组即通过）。
+ * 相对 import 须在 ZIP 内；裸说明符须落在模板依赖内（node: 内置模块由运行时提供，不算依赖）；
+ * 经 ?url 取包内数据文件的说明符，其包名段须是 ZIP 内 vite.config.ts 声明的 Vite 别名
+ * （包名段取自说明符自身，本文件不写别名）。
+ */
+function unresolvedRawImports(files: Record<string, Uint8Array>, templatePackage: TemplatePackage): string[] {
+  const problems: string[] = [];
+  const bundled = new Set(Object.keys(files));
+  // 模板自己的 Vite 配置随 ZIP 打包（REQUIRED_ZIP_FILES 含 vite.config.ts）。
+  const templateViteConfig = new TextDecoder().decode(files['vite.config.ts'] ?? new Uint8Array());
+  const importPattern = /(?:from\s*|import\s*\(\s*|import\s+)['"]([^'"]+)['"]/g;
+  for (const name of [...bundled].sort()) {
+    if (!name.endsWith('.ts')) continue;
+    const text = new TextDecoder().decode(files[name]!);
+    for (const match of text.matchAll(importPattern)) {
+      const specifier = match[1]!;
+      if (specifier.startsWith('.')) {
+        const base = resolvePosix(posixDirname(name), specifier);
+        const candidates = [base, `${base}.ts`, `${base}/index.ts`];
+        if (!candidates.some((candidate) => bundled.has(candidate))) {
+          problems.push(`${name} 的相对 import '${specifier}' 未打包进 ZIP（候选：${candidates.join(', ')}）`);
+        }
+        continue;
+      }
+      // node: 前缀是 Node 内置模块：由运行时提供，不是依赖，在 ZIP 里和 npm 包里都解析不到是正常的
+      // （ZIP 内的 vite.config.ts 用 node:path 与 node:url 解析包目录）。
+      if (specifier.startsWith('node:')) continue;
+      const queryAt = specifier.indexOf('?');
+      const withoutQuery = queryAt < 0 ? specifier : specifier.slice(0, queryAt);
+      const query = queryAt < 0 ? '' : specifier.slice(queryAt + 1);
+      const packageName = bareSpecifierPackage(withoutQuery);
+      const inTemplate = templatePackage.dependencies[packageName] ?? templatePackage.devDependencies[packageName];
+      // 别名是单段名：'@xxx-assets/a.exr' 形似 scoped 包加子路径，既有规则取不到别名键，所以这里另取第一段去查声明。
+      const viaAlias = query === 'url' && declaresViteAlias(templateViteConfig, withoutQuery.split('/')[0]!);
+      if (inTemplate === undefined && !viaAlias) {
+        problems.push(`${name} 的裸 import '${specifier}' 既不在模板依赖中，其包名段也不是 ZIP 内 vite.config.ts 声明的别名`);
+      }
+    }
+  }
+  return problems;
+}
+
 describe('buildViewerZip ZIP 内容', () => {
   it('包含模板工程、锁文件与快照的必备文件', async () => {
     const files = unzipSync(await buildViewerZip(project, cache));
@@ -255,8 +313,19 @@ describe('buildViewerZip ZIP 内容', () => {
       'src/assets/legacy/tree/zephyranthes/zephyranthesShapeProfile.ts',
       'src/assets/legacy/tree/zephyranthes/materialDomains.ts',
       'src/assets/legacy/tree/camphor/camphorMaterials.ts',
+      'src/runtime/projectColor.ts',
+      'src/runtime/groundTextures.ts',
+      'src/runtime/groundMaterial.ts',
+      'src/runtime/groundPaving.ts',
+      'src/runtime/projectCityLayout.ts',
+      'src/runtime/projectCity.ts',
+      'src/runtime/projectTerrain.ts',
       'src/runtime/projectBase.ts',
+      'src/domain/groundPreset.ts',
       'src/runtime/threeResources.ts',
+      'src/runtime/atmosphereProfile.ts',
+      'src/runtime/atmosphereAssets.ts',
+      'src/runtime/projectAtmosphere.ts',
     ]) {
       expect(files[raw], `ZIP 缺少 raw 源 ${raw}`).toBeDefined();
     }
@@ -314,36 +383,10 @@ describe('buildViewerZip ZIP 内容', () => {
     expect(template.devDependencies.typescript).toBe(editor.devDependencies.typescript);
   });
 
-  it('raw 清单的传递 import 均能在 ZIP 内或 npm 包中解析', async () => {
+  it('raw 清单的传递 import 均能在 ZIP 内、npm 包或模板 Vite 别名中解析', async () => {
     const files = unzipSync(await buildViewerZip(project, cache));
-    const templatePackage = JSON.parse(new TextDecoder().decode(files['package.json']!)) as {
-      dependencies: Record<string, string>;
-      devDependencies: Record<string, string>;
-    };
-    const bundled = new Set(Object.keys(files));
-    const importPattern = /(?:from\s*|import\s*\(\s*|import\s+)['"]([^'"]+)['"]/g;
-    for (const name of [...bundled].sort()) {
-      if (!name.endsWith('.ts')) continue;
-      const text = new TextDecoder().decode(files[name]!);
-      for (const match of text.matchAll(importPattern)) {
-        const specifier = match[1]!;
-        if (specifier.startsWith('.')) {
-          const base = resolvePosix(posixDirname(name), specifier);
-          const candidates = [base, `${base}.ts`, `${base}/index.ts`];
-          expect(
-            candidates.some((candidate) => bundled.has(candidate)),
-            `${name} 的相对 import '${specifier}' 未打包进 ZIP（候选：${candidates.join(', ')}）`,
-          ).toBe(true);
-        } else {
-          // 裸说明符必须落在模板依赖内（three/examples/... 归 three）。
-          const packageName = specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
-          expect(
-            templatePackage.dependencies[packageName] ?? templatePackage.devDependencies[packageName],
-            `${name} 的裸 import '${specifier}' 不在模板依赖中`,
-          ).toBeDefined();
-        }
-      }
-    }
+    const templatePackage = JSON.parse(new TextDecoder().decode(files['package.json']!)) as TemplatePackage;
+    expect(unresolvedRawImports(files, templatePackage)).toEqual([]);
   });
 
   it('ZIP 内快照与 buildSnapshot 逐位一致且可被 parseManifest 校验', async () => {

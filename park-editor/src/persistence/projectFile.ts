@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { ASSET_CATALOG } from '../assets/catalog';
+import { GROUND_PRESETS } from '../domain/groundPreset';
 import { validatePolygon } from '../domain/polygon';
 import type { ParkProject } from '../domain/project';
 
@@ -119,7 +120,7 @@ const parkProjectSchema = z.strictObject({
     sunElevation: finiteNumber,
   }),
   grid: z.strictObject({ visible: z.boolean(), size: finiteNumber }),
-  ground: z.strictObject({ preset: z.literal('maintained-lawn'), seed: finiteNumber }),
+  ground: z.strictObject({ preset: z.enum(GROUND_PRESETS), seed: finiteNumber }),
   layers: z.array(layerSchema),
   regions: z.array(regionSchema),
   paths: z.array(pathSchema),

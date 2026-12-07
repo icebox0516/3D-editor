@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { GeometryData, OwnerRef } from '../domain/generation';
 import { MATERIAL_ROLES } from '../domain/generation';
+import { siteScale } from '../domain/project';
 import { PROCEDURAL_LEVEL_ORDER, type ProceduralLevel } from '../assets/types';
 import type { Chunk } from './chunkGrid';
 import { geometryDataToBuffer } from '../assets/geometryData';
@@ -23,6 +24,41 @@ export const DEFAULT_HYSTERESIS_FACTOR = 1.2;
 /** 初始块级距离裁剪半径（米）：超出隐藏整块；编辑器/基准场景（对角 ~150m）不受影响。 */
 export const DEFAULT_CULL_DISTANCE = 400;
 
+/**
+ * 块级距离裁剪半径按场地尺寸联动（纯函数）：DEFAULT_CULL_DISTANCE × max(1, siteScale(site))。
+ *
+ * 400 m 是按对角线 150 m 的场地（120×90）定的：默认机位离原点约 128 m、到场地最远角约 202.6 m，
+ * 余量近 2 倍。场地变大时机位按 siteScale（对角线÷150）等比后退，相机到场地各点的距离跟着
+ * 同一个倍率放大，裁剪半径也就按它放大——机位退多远，能画多远。相机位置是 (80k, 27k, 99k)、
+ * 长 130.1k，场地角点离原点不超过对角线之半 75k，所以任意形状的场地，默认机位到最远角都不超过
+ * 205.1k，小于 400k（余量 ≥ 1.96 倍）。500×500（k≈4.714）得约 1885.6 m，最远角约 960.8 m。
+ *
+ * 取 max(1, k)：只放大、不缩小——对角线不超过 150 m 的场地仍是 400 m，旧工程、基准配方与
+ * 既有验收不变。放在 instancing 模块：它缩放的是本模块的裁剪基数，编辑器实例池与快照
+ * `lodStrategy.cullDistance`（snapshotBuilder）都从这一个函数取值；反向让领域层 import 本模块
+ * 会把 three 带进零依赖的 domain/project。LOD 切档阈值 35／80 不在本函数内（另议）。
+ */
+export function siteCullDistance(site: { width: number; depth: number }): number {
+  return DEFAULT_CULL_DISTANCE * Math.max(1, siteScale(site));
+}
+
+/**
+ * 随相机的裁剪保底系数（可选项，默认关闭；编辑器实例池与查看器分块运行时打开）：打开后每帧实际生效的裁剪半径
+ * ＝ max(场地半径, 相机到场地中心（世界原点）的距离 × 本系数)。
+ *
+ * 场地半径只认场地、不看机位，两种情况会误裁：（a）改小场地时机位不换（editorStore.setSiteDimension：装得下就
+ * 不动），半径跟着场地缩回——500×500 改成 120×90、机位停在离原点 613 m 处时半径回到 400 m，离相机 560–666 m
+ * 的场地中心花坛整片消失；（b）从默认机位拉远——拉到约 3 倍（离原点 1840 m）时场地远角离相机约 2186 m，超出
+ * 1886 m 的场地半径。
+ *
+ * 系数取 1.3 的理由：500×500 默认机位离原点约 613 m，1.3×613≈797 m，小于场地半径 1886 m——默认画面不受影响；
+ * 旧工程的机位 (32, 28, 32) 离原点约 53 m，1.3×53≈69 m，小于 400——旧工程也不受影响。相机很远时它保证场地远角
+ * 不被裁：记机位到原点的距离为 d、场地对角线之半为 h，最远角离相机不超过 d＋h；对角线 ≥150 m 的场地半径
+ * 400k＝5.33h，d ≤ 4.33h 时场地半径盖得住，d ≥ 3.33h 时 1.3d ≥ d＋h 盖得住——两段首尾相接，任意机位下场地
+ * 最远角都不会被裁（对角线 <150 m 的场地半径恒 400，同理）。基准页用不带选项的实例池，冻结条件不变。
+ */
+export const CAMERA_CULL_FLOOR_FACTOR = 1.3;
+
 export interface InstancedPoolOptions {
   /** 各档进入阈值（相机到块包围球最近点距离，米）；未配置的档不作为切换候选。 */
   levelEnterDistances?: Partial<Record<ProceduralLevel, number>>;
@@ -30,6 +66,11 @@ export interface InstancedPoolOptions {
   hysteresisFactor?: number;
   /** 块级距离裁剪半径（米）。 */
   cullDistance?: number;
+  /**
+   * 随相机的裁剪保底（默认关闭）：给定后每帧实际生效的裁剪半径＝max(cullDistance, 相机到世界原点的距离 × 本系数)，
+   * 取值与理由见 {@link CAMERA_CULL_FLOOR_FACTOR}。非有限或 ≤0 的值按关闭处理。
+   */
+  cameraCullFloorFactor?: number;
 }
 
 export interface InstancedPoolStats {
@@ -124,7 +165,12 @@ function parseOwnerKey(key: string): OwnerRef {
 export class InstancedPool {
   private readonly levelEnterDistances: Partial<Record<ProceduralLevel, number>>;
   private readonly hysteresisFactor: number;
-  private readonly cullDistance: number;
+  /** 块级距离裁剪半径（米）：构造时取缺省，场地尺寸变化时经 {@link setCullDistance} 改。 */
+  private cullDistance: number;
+  /** 随相机的裁剪保底系数（米／米）；null＝关闭（缺省）。 */
+  private readonly cameraCullFloorFactor: number | null;
+  /** 最近一次 {@link update} 实际生效的裁剪半径（米）：保底关闭时恒等于 {@link cullDistance}。 */
+  private effectiveCull: number;
   private readonly owners = new Map<string, OwnerRuntime>();
   private readonly geometries = new Map<string, GeometryEntry>();
   private readonly materials = new Map<string, MaterialEntry>();
@@ -138,6 +184,11 @@ export class InstancedPool {
     this.levelEnterDistances = { ...DEFAULT_LEVEL_ENTER_DISTANCES, ...options.levelEnterDistances };
     this.hysteresisFactor = options.hysteresisFactor ?? DEFAULT_HYSTERESIS_FACTOR;
     this.cullDistance = options.cullDistance ?? DEFAULT_CULL_DISTANCE;
+    const floorFactor = options.cameraCullFloorFactor;
+    this.cameraCullFloorFactor = floorFactor !== undefined && Number.isFinite(floorFactor) && floorFactor > 0
+      ? floorFactor
+      : null;
+    this.effectiveCull = this.cullDistance;
   }
 
   /** 局部替换该 owner 的块：先建新（共享资源引用计数只增不减），再释放旧独占键。 */
@@ -196,6 +247,21 @@ export class InstancedPool {
   }
 
   /**
+   * 改块级距离裁剪半径（场地尺寸变化时经 {@link siteCullDistance} 联动）：只改阈值，不动块数据；
+   * 非有限或非正的值忽略。下一次 `update` 起生效（按需渲染模式下调用方负责请求出帧）。开着随相机的
+   * 保底（{@link InstancedPoolOptions.cameraCullFloorFactor}）时，实际生效的是它与保底的较大者。
+   */
+  setCullDistance(distance: number): void {
+    if (!Number.isFinite(distance) || distance <= 0) return;
+    this.cullDistance = distance;
+  }
+
+  /** 诊断/测试：最近一次 `update` 实际生效的裁剪半径（米；还没 update 过＝场地半径本身）。 */
+  get effectiveCullDistance(): number {
+    return this.effectiveCull;
+  }
+
+  /**
    * 每帧更新：块级 frustum＋距离裁剪、LOD 距离切换（带滞后）。只改可见性与
    * geometry/material 引用，实例矩阵与块数据不动。
    */
@@ -203,6 +269,11 @@ export class InstancedPool {
     if (this.disposed) return;
     camera.updateMatrixWorld();
     this.cameraPosition.setFromMatrixPosition(camera.matrixWorld);
+    // 实际生效的裁剪半径：场地半径与随相机的保底（相机到世界原点的距离 × 系数）取大。保底关闭时就是
+    // cullDistance 本身——与引入保底之前逐位相同。
+    this.effectiveCull = this.cameraCullFloorFactor === null
+      ? this.cullDistance
+      : Math.max(this.cullDistance, this.cameraCullFloorFactor * this.cameraPosition.length());
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     this.frustum.setFromProjectionMatrix(this.viewProjection);
     for (const owner of this.owners.values()) {
@@ -330,7 +401,7 @@ export class InstancedPool {
       this.cameraPosition.distanceTo(chunk.sphere.center) - chunk.sphere.radius,
     );
     chunk.frustumCulled = !this.frustum.intersectsSphere(chunk.sphere);
-    chunk.distanceCulled = distance > this.cullDistance;
+    chunk.distanceCulled = distance > this.effectiveCull;
     chunk.visible = !chunk.frustumCulled && !chunk.distanceCulled;
     chunk.level = this.stepLevel(chunk.level, distance);
     for (const source of chunk.sources) {

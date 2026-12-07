@@ -178,6 +178,102 @@ async function waitForSettled(page: Page, timeout = 60_000): Promise<GenerationL
   return settled;
 }
 
+// ── 逐像素比较（全仓统一做法·核心块）──────────────────────────────────────────
+// 无头 SwiftShader 上确定性大气形态的云通道逐帧不逐位可复现：同机位相邻帧实测差 ≤208 像素、
+// 通道差 ≤4，集中在地平线一带（真显卡 0 像素）。整帧 Buffer.equals 在软件渲染下既会误判
+// 「不相等」，也让「不相等」靠噪声空过，所以统一按通道差比较。
+//   强差异像素＝通道差 > FRAME_NOISE_LEVELS 的像素（实测噪声最大通道差 4，取 2 倍）。
+// 实测同状态帧对的强差异像素恒为 0；最小的真实变化是 25 像素／通道差 46（选中区域的顶点预览与轮廓）。
+const FRAME_NOISE_LEVELS = 8;
+
+type FrameDifference = { pixels: number; differing: number; strong: number; maxDelta: number };
+interface FrameLab {
+  difference(urlA: string, urlB: string, noiseLevels: number): Promise<FrameDifference>;
+  /** 手势三帧：预览像素＝手势中相对手势前的强差异像素；restored＝其中取消后逐字节回到手势前的个数。 */
+  rollback(urlBefore: string, urlDragging: string, urlAfter: string, noiseLevels: number): Promise<{
+    previewPixels: number; previewRestored: number; drag: FrameDifference; after: FrameDifference;
+  }>;
+}
+type FrameLabWindow = Window & { __frameLab?: FrameLab };
+
+/** 在给定页面里装一次解码/比较器（createImageBitmap＋OffscreenCanvas，写法同 detach.spec.ts 的 pixelDiff，无新依赖）。 */
+async function installFrameLab(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const win = window as FrameLabWindow;
+    if (win.__frameLab) return;
+    const decode = async (url: string) => {
+      const bitmap = await createImageBitmap(await (await fetch(url)).blob());
+      const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+      const context = canvas.getContext('2d')!;
+      context.drawImage(bitmap, 0, 0);
+      return context.getImageData(0, 0, bitmap.width, bitmap.height);
+    };
+    const sameSize = (a: ImageData, b: ImageData) => {
+      if (a.width !== b.width || a.height !== b.height) {
+        throw new Error(`截图尺寸不一致：${a.width}×${a.height} vs ${b.width}×${b.height}`);
+      }
+    };
+    const deltaAt = (a: ImageData, b: ImageData, index: number) => Math.max(
+      Math.abs(a.data[index]! - b.data[index]!),
+      Math.abs(a.data[index + 1]! - b.data[index + 1]!),
+      Math.abs(a.data[index + 2]! - b.data[index + 2]!),
+    );
+    const differenceOf = (a: ImageData, b: ImageData, noiseLevels: number): FrameDifference => {
+      sameSize(a, b);
+      let differing = 0;
+      let strong = 0;
+      let maxDelta = 0;
+      for (let index = 0; index < a.data.length; index += 4) {
+        const delta = deltaAt(a, b, index);
+        if (delta === 0) continue;
+        differing += 1;
+        if (delta > noiseLevels) strong += 1;
+        if (delta > maxDelta) maxDelta = delta;
+      }
+      return { pixels: a.width * a.height, differing, strong, maxDelta };
+    };
+    win.__frameLab = {
+      difference: async (urlA, urlB, noiseLevels) => differenceOf(await decode(urlA), await decode(urlB), noiseLevels),
+      rollback: async (urlBefore, urlDragging, urlAfter, noiseLevels) => {
+        const before = await decode(urlBefore);
+        const dragging = await decode(urlDragging);
+        const after = await decode(urlAfter);
+        sameSize(before, dragging);
+        sameSize(before, after);
+        let previewPixels = 0;
+        let previewRestored = 0;
+        for (let index = 0; index < before.data.length; index += 4) {
+          if (deltaAt(before, dragging, index) <= noiseLevels) continue;
+          previewPixels += 1;
+          if (deltaAt(before, after, index) === 0) previewRestored += 1;
+        }
+        return {
+          previewPixels, previewRestored,
+          drag: differenceOf(before, dragging, noiseLevels),
+          after: differenceOf(before, after, noiseLevels),
+        };
+      },
+    };
+  });
+}
+
+const pngDataUrl = (png: Buffer): string => `data:image/png;base64,${png.toString('base64')}`;
+
+/** 比较两张截图。page 选主线程空闲的页面：编辑器页（按需出帧、空闲不出帧）或另开的一个空白页。 */
+async function frameDifference(page: Page, left: Buffer, right: Buffer): Promise<FrameDifference> {
+  await installFrameLab(page);
+  return page.evaluate(async ([a, b, noise]) => (window as FrameLabWindow).__frameLab!.difference(a, b, noise),
+    [pngDataUrl(left), pngDataUrl(right), FRAME_NOISE_LEVELS] as const);
+}
+
+// ── 逐像素比较·谓词「不同」（用到才放；tsc 的 noUnusedLocals 不允许放着不用）──────────
+// 「画面必须变化」的最低要求：至少 8 个强差异像素（最小的真实变化 25 像素）且最大通道差 ≥ 16（噪声最大 4，真实变化最小 46）。
+const FRAME_MIN_VISIBLE_PIXELS = 8;
+const FRAME_MIN_VISIBLE_LEVELS = 16;
+/** 不同：强差异像素 ≥ FRAME_MIN_VISIBLE_PIXELS 且最大通道差 ≥ FRAME_MIN_VISIBLE_LEVELS。 */
+const visiblyDifferent = (difference: FrameDifference): boolean =>
+  difference.strong >= FRAME_MIN_VISIBLE_PIXELS && difference.maxDelta >= FRAME_MIN_VISIBLE_LEVELS;
+
 function monitorBrowser(page: Page) {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
@@ -219,8 +315,14 @@ async function armCamphorPlacement(page: Page) {
   expect(store.placingAssetId).toBe('asset_tree_camphor');
 }
 
-async function placeTreeAt(page: Page, x: number, y: number) {
-  const screen = await groundToScreen(page, x, y);
+/**
+ * 在设计点 (x, y) 单击放置，屏幕点按支撑面高度取：落在抬高支撑面上的点传 supportY（路面 0.06、
+ * 花坛土面 0.18），落在地面的用缺省 0。产品放置取的是点击射线与支撑面的交点（无吸附），默认机位的
+ * 射线俯角很低，按地面 y=0 投影再点击会偏 h/tan(俯角)；worldToScreen(x, 0, -y) 与
+ * groundToScreen(x, y) 是同一个投影式，supportY＝0 时取点不变。
+ */
+async function placeTreeAt(page: Page, x: number, y: number, supportY = 0) {
+  const screen = await worldToScreen(page, x, supportY, -y);
   await page.mouse.move(screen.clientX, screen.clientY);
   await page.mouse.click(screen.clientX, screen.clientY);
 }
@@ -251,10 +353,13 @@ async function assetSnapshot(page: Page, assetId: string) {
 
 test('drawer places camphor on soil, road and ground; gestures and numeric inputs share transforms', async ({ page }) => {
   // Task 13：长链路（放置+数值+三组手势）在高负载/隔离副本下实测可超 240s；预算校准，断言语义不变。
-  test.setTimeout(420_000);
+  // 2026-12-03 再校准 420 s → 900 s（用例级墙钟预算，不是性能断言；主会话裁决并入 R4）：当日 10:45–11:09
+  // 单 worker 三次实测 350–382 s，按 2 worker 放大 ×1.47 推算 515–560 s，原 420 s 余量不足。对照：12-01 单跑
+  // 121–124 s、12-02 两 worker 179 s、当日 11:17 同一代码单跑 137.8 s——那个时段环境慢约 2.7–3 倍，原因未查明。
+  test.setTimeout(900_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   // 场地准备：一个花坛（土壤顶 0.18）+ 一条南北路（路面 0.06）。
@@ -266,7 +371,8 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
 
   // 从资产抽屉选择香樟且抽屉保持展开；R 两次旋转预览 30°，单击放置。
   await armCamphorPlacement(page);
-  const soilPoint = await groundToScreen(page, -10, -6);
+  // 按花坛土面高度取点（设计点 (-10,-6) → 世界 (-10, 0.18, 6)）：点哪落哪，落点就是土面上的这一点。
+  const soilPoint = await worldToScreen(page, -10, 0.18, 6);
   await page.mouse.move(soilPoint.clientX, soilPoint.clientY);
   await page.keyboard.press('r');
   await page.keyboard.press('r');
@@ -288,7 +394,7 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
   expect(tree1.scale).toBe(1);
 
   // 预览旋转在放置后复位：道路上的第二棵、空地面第三棵。
-  await placeTreeAt(page, 2, 0);
+  await placeTreeAt(page, 2, 0, 0.06); // 路面 0.06
   await waitForSettled(page);
   await placeTreeAt(page, 14, 8);
   await waitForSettled(page);
@@ -421,7 +527,10 @@ test('drawer places camphor on soil, road and ground; gestures and numeric input
   expect(Math.abs(poseAfter.target[2] - 1)).toBeLessThan(4.5);
   expect(poseAfter.target).not.toEqual(poseBefore.target);
 
-  // 数值输入 clamp：缩放只接受 0.1–10；随后恢复 2 并回到默认视角再做删除段。
+  // 数值输入 clamp：缩放只接受 0.1–10；随后恢复 2，并把机位切到近距取景 (32,28,32)→(0,0,0) 再做删除段。
+  // 这是一次显式的近距取景，不是「回到默认视角」：产品默认机位由 computeSiteCameraPose 按场地尺寸算
+  // （500×500 时在数百米外），(32,28,32)→(0,0,0) 是改造前默认机位的字面量，离作业区近。F 聚焦只改
+  // 运行时机位、不写回 store，所以这条相机命令会真正生效，并在删除段读 historyBeforeDelete 之前入栈。
   await page.getByLabel('资产缩放').fill('15');
   store = await readStore(page);
   expect(store.assets[0]!.scale).toBeCloseTo(10, 6);
@@ -476,7 +585,7 @@ test('flowerbed recompute leaves unrelated trees untouched', async ({ page }) =>
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await drawRegionRectangle(page, [[-12, -8], [-4, -8], [-4, 0], [-12, 0]]);
@@ -520,7 +629,7 @@ test('camphor materials render wind and contact shadow without shader errors', a
   test.setTimeout(240_000);
   const browser = monitorBrowser(page);
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
 
   await armCamphorPlacement(page);
@@ -538,12 +647,23 @@ test('camphor materials render wind and contact shadow without shader errors', a
   // 冻结 uTime=0 截图；uTime=1 验证风动变化（页内采样等待落帧，替换固定时长轮询）。
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(0));
   await waitForRenderedFrame(page);
-  const frozen = await page.screenshot({ path: 'docs/acceptance/stage1/tree-near.png', animations: 'disabled' });
+  // 留档图取整页（取图时机不变）；像素比较只截视口画布（#viewport 里唯一的一张画布；资产库缩略图是
+  // <img>，不在其内）。整页截图里混有与风动无关的异步界面变化：底部资产库卡片的缩略图是空闲分帧、
+  // 先占位后填充的，实测单凭它就能让 visiblyDifferent 成立，不能拿来证明「风动变了」。
+  await page.screenshot({ path: 'docs/acceptance/stage1/tree-near.png', animations: 'disabled' });
+  const viewportCanvas = page.locator('#viewport canvas');
+  const frozen = await viewportCanvas.screenshot({ animations: 'disabled' });
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(1));
   await waitForRenderedFrame(page);
-  const windy = await page.screenshot({ animations: 'disabled' });
-  expect(windy.equals(frozen), 'uTime=1 must change the rendered wind displacement').toBe(false);
+  const windy = await viewportCanvas.screenshot({ animations: 'disabled' });
   await page.evaluate(() => (window as TestWindow).__PARK_EDITOR_DEV__!.setMaterialTime(0));
+  await waitForRenderedFrame(page);
+  const restored = await viewportCanvas.screenshot({ animations: 'disabled' });
+  // 先证「同状态不不同」：uTime 回到 0 后与 frozen 是同一状态，不得被判成不同——否则下一条的「不同」
+  // 可能来自与风动无关的画面变化。再证「异状态不同」。
+  expect(visiblyDifferent(await frameDifference(page, frozen, restored)),
+    'same state (uTime back to 0) must not read as a visible change').toBe(false);
+  expect(visiblyDifferent(await frameDifference(page, frozen, windy)), 'uTime=1 must change the rendered wind displacement').toBe(true);
 
   // 接触阴影视角：太阳位于世界 (+x,−z) 象限，影子落向 (−x,+z)——从 (+x,+z) 一侧低位取景。
   await page.evaluate(async (path) => {

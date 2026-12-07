@@ -105,7 +105,10 @@ describe('serializeProject / parseProject', () => {
   });
 
   it('非有限数（1e999 → Infinity）被拒绝', () => {
-    const text = serializeProject(projectFixture()).replace('"width": 120', '"width": 1e999');
+    // 夹具建在默认工程上，场地宽跟着默认值走（原写死 120，默认场地换成 500×500 后就替换不到了）：从夹具取。
+    const siteWidth = projectFixture().site.width;
+    const text = serializeProject(projectFixture()).replace(`"width": ${siteWidth}`, '"width": 1e999');
+    expect(text).not.toBe(serializeProject(projectFixture()));
     expect(() => parseProject(text)).toThrow('项目字段不完整');
   });
 

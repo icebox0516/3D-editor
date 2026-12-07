@@ -119,6 +119,25 @@ import { build as buildParkbench } from './legacy/facility/parkbench.asset';
 import { build as buildSignpost } from './legacy/facility/signpost.asset';
 import { build as buildStreetlamp } from './legacy/facility/streetlamp.asset';
 import { build as buildTrashbin } from './legacy/facility/trashbin.asset';
+// ── 中国大城市写字楼 4 资产（新区原创批，2026-12-03）：材质组序对位几何
+// groups——glass_tower/ribbed/band 2 组（幕墙玻璃 shader + solid 伴材）、
+// podium_complex 3 组（塔身玻璃 + 裙楼石材玻璃带 + solid）；preset 卡位域经
+// officePresets 单源 parser 校验（undefined 归一 default、未知卡显式报错，
+// bambooPreset 同型）；level 三档透传（四轮 LOD 连续性：竖纹塔 low 档 facade
+// 以 uFinPaint 把翼板画在立面，其余资产三档同材质；分格细节由 shader 按屏幕
+// 足迹淡出）。
+import {
+  createOfficeBandBlockMaterials,
+  createOfficeGlassTowerMaterials,
+  createOfficePodiumComplexMaterials,
+  createOfficeRibbedTowerMaterials,
+} from './building/officeMaterials';
+import {
+  parseOfficeBandBlockPreset,
+  parseOfficeGlassTowerPreset,
+  parseOfficePodiumComplexPreset,
+  parseOfficeRibbedTowerPreset,
+} from './building/officePresets';
 import { createTriadicaBarkMaterial, createTriadicaLeafDepthMaterial, createTriadicaLeafMaterial } from './legacy/tree/triadica/triadicaMaterials';
 import { createYedoensisBarkMaterial, createYedoensisCanopyDepthMaterial, createYedoensisCanopyMaterial } from './legacy/tree/yedoensis/yedoensisMaterials';
 import { createZelkovaBarkMaterial, createZelkovaLeafDepthMaterial, createZelkovaLeafMaterial } from './legacy/tree/zelkova/zelkovaMaterials';
@@ -1436,6 +1455,27 @@ export function createArtifactMaterials(descriptor: ArtifactMaterialDescriptor):
         trashbin.geometry.dispose();
         const materials = Array.isArray(trashbin.material) ? trashbin.material : [trashbin.material];
         return { materials, depthMaterial: undefined };
+      }
+      // ── 中国大城市写字楼 4 资产（新区原创批）：组序与几何 groups 逐位对位
+      // （组 0 幕墙玻璃 shader / 组 1 裙楼 podium shader〔仅 podium〕/ 尾组
+      // solid）；preset 经 officePresets parser 校验透传（几何跨卡恒等，材质
+      // 随卡变）；level 三档透传（四轮 LOD 连续性——分档内容见上方导入段注释）；无深度材质
+      // （体量建筑不透明——标准深度 pass 即可）。
+      case 'asset_office_glass_tower': {
+        const bundle = createOfficeGlassTowerMaterials(level, parseOfficeGlassTowerPreset(descriptor.preset));
+        return { materials: bundle.materials, depthMaterial: undefined };
+      }
+      case 'asset_office_ribbed_tower': {
+        const bundle = createOfficeRibbedTowerMaterials(level, parseOfficeRibbedTowerPreset(descriptor.preset));
+        return { materials: bundle.materials, depthMaterial: undefined };
+      }
+      case 'asset_office_band_block': {
+        const bundle = createOfficeBandBlockMaterials(level, parseOfficeBandBlockPreset(descriptor.preset));
+        return { materials: bundle.materials, depthMaterial: undefined };
+      }
+      case 'asset_office_podium_complex': {
+        const bundle = createOfficePodiumComplexMaterials(level, parseOfficePodiumComplexPreset(descriptor.preset));
+        return { materials: bundle.materials, depthMaterial: undefined };
       }
     }
   })();

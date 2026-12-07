@@ -12,9 +12,9 @@ import {
   type ChunkSourceInput,
 } from '../instancing/chunkGrid';
 import {
-  DEFAULT_CULL_DISTANCE,
   DEFAULT_HYSTERESIS_FACTOR,
   DEFAULT_LEVEL_ENTER_DISTANCES,
+  siteCullDistance,
 } from '../instancing/instancedPool';
 import {
   ARRAY_TYPES,
@@ -232,7 +232,10 @@ function isScatterSource(artifact: GeneratedArtifact): artifact is GeneratedArti
  *   组块为 `chunks` 携带（实例矩阵按块切片），不再进平铺 batch；
  * - 多档实例类 artifact 的几何按实含档位各记一条（只记实含档、缺失不冒充）；
  * - 非散布 artifact 走 batch（lods artifact 取最高实含档——与 sceneReconciler 渲染档一致）；
- * - `lodStrategy` 从编辑器 InstancedPool 常量写入（查看器按同一策略组块、切档与裁剪）；
+ * - `lodStrategy` 从编辑器 InstancedPool 常量写入（查看器按同一策略组块、切档与裁剪）；其中
+ *   `cullDistance` 按场地尺寸联动（siteCullDistance——与编辑器实例池同一函数，120×90 仍是 400）；
+ *   查看器运行时在这个半径之上还带一道随相机的保底（viewerChunks 的
+ *   VIEWER_CAMERA_CULL_FLOOR_FACTOR，与编辑器实例池同值），不写进 manifest；
  * - 相同 artifact ID 的共享几何只写一份；几何按 ID、属性按名、batch/chunk 按 ID 稳定排序，
  *   输出逐字节确定。
  */
@@ -356,7 +359,8 @@ export function buildSnapshot(project: ParkProject, cache: { entries(): readonly
       chunkCellSize: DEFAULT_CHUNK_CELL_SIZE,
       levelEnterDistances: { ...DEFAULT_LEVEL_ENTER_DISTANCES },
       hysteresisFactor: DEFAULT_HYSTERESIS_FACTOR,
-      cullDistance: DEFAULT_CULL_DISTANCE,
+      // 与 manifest.site 同源：默认机位离场地越远，裁剪半径越大（编辑器实例池同一函数）。
+      cullDistance: siteCullDistance(project.site),
     },
     geometries: geometryEntries,
     batches,

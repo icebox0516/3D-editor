@@ -96,7 +96,7 @@ async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, num
 /** 画一个 30×20 停车场区域并选择 parking 类别（选类别即生成——默认沥青划线）。 */
 async function drawParkingRegion(page: Page) {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-15, -10], [15, -10], [15, 10], [-15, 10]]);

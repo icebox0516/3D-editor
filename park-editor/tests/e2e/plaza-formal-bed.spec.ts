@@ -114,7 +114,7 @@ async function drawRegionByClicks(page: Page, points: ReadonlyArray<[number, num
 /** 画一个 12×8 区域并选择给定类别（选类别即生成——预设自动取目录默认）。 */
 async function drawRegionAsCategory(page: Page, category: 'plaza' | 'flowerbed') {
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-6, -4], [6, -4], [6, 4], [-6, 4]]);
@@ -237,7 +237,7 @@ test('formal-bed rows differ from natural-mixed, row spacing param recomputes, s
 
   // 左：自然混植（花坛默认预设）。
   await page.goto('/');
-  await expect(page.getByTestId('base-ready')).toHaveText('ready');
+  await expect(page.getByTestId('base-ready')).toHaveText('ready', { timeout: 60_000 });
   await parkDevReady(page);
   await page.getByRole('button', { name: '绘制区域', exact: true }).click();
   await drawRegionByClicks(page, [[-13, -4], [-1, -4], [-1, 4], [-13, 4]]);

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { REFERENCE_DEFAULT_OPACITY, type ReferenceImage } from '../domain/project';
+import { markViewportOverlay } from './viewportOverlay';
 
 /** 底图文件大小上限（计划 Task 8：10MB）。 */
 export const REFERENCE_MAX_BYTES = 10 * 1024 * 1024;
@@ -66,6 +67,8 @@ export interface ReferenceImagePlane {
  * 编辑器专用底图平面（计划 Task 8 Step 3）：PlaneGeometry(20, 20/aspectRatio)
  * 水平放置于 y=0.01，MeshBasicMaterial transparent/depthWrite=false/toneMapped=false，
  * 纹理 colorSpace 为 sRGB；mesh 标记 userData.referenceImage=true 供绘制射线排除。
+ * 整组是界面叠加物（three 的 1 号图层，世界画面之后按显示色直接画，见 viewportOverlay.ts）：
+ * 它本来就不做色调映射，颜色原样。
  */
 export function createReferenceImagePlane(): ReferenceImagePlane {
   const group = new THREE.Group();
@@ -81,6 +84,7 @@ export function createReferenceImagePlane(): ReferenceImagePlane {
   pivot.add(mesh);
   group.add(pivot);
   group.visible = false;
+  markViewportOverlay(group);
 
   const loader = new THREE.TextureLoader();
   let currentDataUrl: string | null = null;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ASSET_CATALOG } from '../assets/catalog';
 import { REFERENCE_IMAGE_NODE_ID } from '../domain/sceneTree';
+import { GROUND_PRESETS, GROUND_PRESET_LABELS } from '../domain/groundPreset';
 import { REGION_PRESET_CATALOG, useEditorStore } from '../state/editorStore';
 import { getEditorRuntime } from '../runtime/editorRuntime';
 import {
@@ -458,6 +459,7 @@ function GlobalContext() {
   const setSiteDimension = useEditorStore((state) => state.setSiteDimension);
   const setSunAngle = useEditorStore((state) => state.setSunAngle);
   const setGridSize = useEditorStore((state) => state.setGridSize);
+  const setGroundPreset = useEditorStore((state) => state.setGroundPreset);
   const setSelection = useEditorStore((state) => state.setSelection);
   return (
     <div className="property-content" data-testid="global-fields" role="group" aria-label="园区属性">
@@ -501,6 +503,18 @@ function GlobalContext() {
           value={project.grid.size}
           onCommit={setGridSize}
         />
+        <label>
+          地面
+          <select
+            aria-label="地面"
+            value={project.ground.preset}
+            onChange={(event) => setGroundPreset(event.target.value)}
+          >
+            {GROUND_PRESETS.map((preset) => (
+              <option key={preset} value={preset}>{GROUND_PRESET_LABELS[preset]}</option>
+            ))}
+          </select>
+        </label>
       </div>
       <div className="reference-entry" role="group" aria-label="参考底图入口">
         <h3>参考底图</h3>

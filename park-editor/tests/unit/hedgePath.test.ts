@@ -133,6 +133,7 @@ describe('MATERIAL_ROLES 扩 hedge（单源，2026-11-20 裁定）', () => {
     expect(MATERIAL_ROLE_NAMES).toContain('hedge');
   });
 
+  // 现建一件修剪绿篱和一段有机绿篱：机器安静时 1.4 秒，别的会话在跑重活时会超过 Vitest 默认的 5 秒；只放时限，断言不变。
   it('formal-hedge artifact 只以 MATERIAL_ROLES.hedge 为角色（生成器无本地角色字面量）', () => {
     const formal = formalArtifactOf(hedgeFixture('h1', straight));
     expect(formal.role).toBe(MATERIAL_ROLES.hedge);
@@ -143,7 +144,7 @@ describe('MATERIAL_ROLES 扩 hedge（单源，2026-11-20 裁定）', () => {
       expect(artifact.assetId).toBe(HEDGE_ORGANIC_ASSET_ID);
       expect(artifact.scatter).toBe(true);
     }
-  });
+  }, 30_000);
 
   it('materialRegistry 消费新 role：hedge 材质可创建（内膛＋叶卡两组、深度材质在位）', () => {
     const bundle = createArtifactMaterials({

@@ -4,14 +4,19 @@ import { buildAssetLods } from '../assets/geometryRegistry';
 import { BENCHMARK_RECIPES, buildBenchmarkInstanceTables, type BenchmarkRecipe } from '../generation/benchmarkRecipe';
 import { buildChunkGrid } from '../instancing/chunkGrid';
 import { InstancedPool } from '../instancing/instancedPool';
+import { chooseAtmosphereProfile, type AtmosphereProfile } from '../runtime/atmosphereProfile';
 import { createProjectBase, type ProjectBase } from '../runtime/projectBase';
+import { createProjectAtmosphere, detectSoftwareRenderer, type ProjectAtmosphere } from '../runtime/projectAtmosphere';
 
 /**
  * 基准场景页（计划 Task 3 Step 5「基准场景脚手架」，性能冒烟专用入口）：
  * 消费生产链组件装配固定 seed 配方场景——buildAssetLods 多档几何 → 实例表 →
  * buildChunkGrid 分块 → InstancedPool（块级裁剪＋LOD 距离切档）→ 底座草坪地面
- * ＋晴天环境（编辑器同款）。相机沿配方路径循环穿越密集区；页内 rAF 采样
- * （预热 10s＋连续 60s）输出平均 fps/分位数与渲染统计，并自证采样有效
+ * ＋晴天环境（编辑器同款）。世界画面经大气实例出帧（天空、云、空气透视与色调
+ * 映射在它的合成器里做，编辑器同款）：有头真实 GPU 落生产形态，检测到软件渲染
+ * 落确定性形态，形态与档位记进结果 JSON 的 validity.atmosphere。相机沿配方路径
+ * 循环穿越密集区；页内 rAF 采样（预热 10s＋连续 60s）输出平均 fps/分位数与
+ * 渲染统计（整帧合计，见建渲染器与循环里的 renderer.info），并自证采样有效
  * （空载 vsync 校准、全程可见/聚焦、真实 GPU 渲染器串）。
  *
  * 迭代旋钮（N024/N025 清单，query 覆盖 recipe 缺省，留痕进结果 JSON）：
@@ -48,6 +53,13 @@ interface BenchResult {
     innerHeight: number;
     devicePixelRatio: number;
     rendererString: string;
+    /** 采样时读自大气实例的形态与档位：fps 与渲染统计都是在这一组取值下量的。 */
+    atmosphere: {
+      profile: AtmosphereProfile;
+      qualityPreset: string;
+      resolutionScale: number;
+      multisampling: number;
+    };
   };
 }
 
@@ -159,14 +171,18 @@ async function main(): Promise<void> {
   // ── 场景装配（生产组件：底座环境 + 分块实例池）────────────────────────────
   setState('building');
   const buildStartedAt = performance.now();
+  // 天空由大气实例的天空板画满裁剪空间，场景不设背景色（留着只是让 RenderPass 每帧多清一次屏）。
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#171d19');
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2_000_000);
-  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  // 画布自身关抗锯齿、深度与模板缓冲：世界画面渲进大气实例的合成器，抗锯齿在那里做；画布只接
+  // 最后那一趟全屏绘制，用不到深度与模板。色调映射与曝光也不设在渲染器上——渲进合成器缓冲后由
+  // 末尾的色调映射效果统一做（大气实例创建时设）。
+  const renderer = new THREE.WebGLRenderer({ antialias: false, stencil: false, depth: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, dprCap));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.62;
+  // 渲染统计默认每次 render 自动清零；合成器一帧里有多次 render（场景、云的阴影级联与光线步进、
+  // 远场收敛的天空立方体图、合并效果）。关掉自动清零、改在每帧开头手动清零，采样读到的才是整帧合计。
+  renderer.info.autoReset = false;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   root!.appendChild(renderer.domElement);
@@ -226,16 +242,37 @@ async function main(): Promise<void> {
     camera.lookAt(pathTarget.x, lookHeight, pathTarget.z);
   };
 
-  const resize = () => {
+  /**
+   * 画布与相机跟随窗口尺寸，带着大气实例时连它的合成器缓冲一起换。尺寸（含像素比）要在建大气实例
+   * 之前设好——它按 drawing buffer 的大小建缓冲——所以初次调用不带实例。
+   */
+  const applySize = (instance: ProjectAtmosphere | null) => {
     const width = Math.max(1, window.innerWidth);
     const height = Math.max(1, window.innerHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    instance?.setSize(width, height);
   };
-  window.addEventListener('resize', resize);
-  resize();
+  applySize(null);
   applyCameraAt(0);
+
+  // ── 大气实例（天空板、云、空气透视、远场收敛、色调映射）──────────────────────
+  // 形态只按环境选：本页连续渲染，有头真实 GPU → 生产形态；检测到软件渲染 → 确定性形态。
+  // 就绪前它不出帧（画布保持透明），页面状态停在 building。
+  const atmosphere = createProjectAtmosphere({
+    renderer,
+    scene,
+    camera,
+    base: projectBase,
+    profile: chooseAtmosphereProfile({
+      renderMode: 'continuous',
+      frozen: false,
+      software: detectSoftwareRenderer(renderer).software,
+    }),
+    renderMode: 'continuous',
+  });
+  window.addEventListener('resize', () => applySize(atmosphere));
 
   // ── 渲染循环 + 页内采样 harness ────────────────────────────────────────────
   let visibilityMin = document.visibilityState;
@@ -244,6 +281,7 @@ async function main(): Promise<void> {
   const startedAt = performance.now();
   let runStart = 0;
   let runEnd = 0;
+  let lastFrameAt: number | null = null;
   const warmupTimestamps: number[] = [];
   const sampleTimestamps: number[] = [];
   const sampleCalls: number[] = [];
@@ -258,9 +296,15 @@ async function main(): Promise<void> {
     } else if (runStart > 0 && runEnd === 0) {
       applyCameraAt(now - runStart);
     }
+    // 帧间隔取相邻两帧的时间差（大气实例内部封顶 1/20 s；确定性形态它自己传 0）。
+    const deltaSeconds = lastFrameAt == null ? 0 : (now - lastFrameAt) / 1000;
+    lastFrameAt = now;
     materialClock.update((now - startedAt) / 1000);
     pool.update(camera);
-    renderer.render(scene, camera);
+    // 渲染统计的自动清零已关（见建渲染器处）：每帧开头清零，下面采到的是整帧合计。
+    renderer.info.reset();
+    // 世界画面经大气实例出帧。
+    atmosphere.render(deltaSeconds);
     if (document.visibilityState !== 'visible') visibilityMin = document.visibilityState;
     if (!document.hasFocus()) focusedAll = false;
     if (runStart > 0 && runEnd === 0) {
@@ -307,6 +351,7 @@ async function main(): Promise<void> {
       : 0;
     const fpsValues = frameMsOf(sampleTimestamps)
       .map((interval) => (interval > 0 ? 1000 / interval : 0));
+    const atmosphereSnapshot = atmosphere.getSnapshot();
     return {
       recipeId: recipe.id,
       protocol: { warmupMs: WARMUP_MS, sampleMs: SAMPLE_MS },
@@ -342,34 +387,58 @@ async function main(): Promise<void> {
         innerHeight: window.innerHeight,
         devicePixelRatio: window.devicePixelRatio,
         rendererString,
+        atmosphere: {
+          profile: atmosphereSnapshot.profile,
+          qualityPreset: atmosphereSnapshot.qualityPreset,
+          resolutionScale: atmosphereSnapshot.resolutionScale,
+          multisampling: atmosphereSnapshot.multisampling,
+        },
       },
     };
   }
 
-  setState('ready');
+  /**
+   * 大气就绪闸门：页面状态到 ready 以大气实例就绪为准（之前停在 building）。查找表不可用时置
+   * error 并带原因——e2e 轮询 getState() 见到 error 就把原因报出来；loading 只在实例加载期间
+   * 被销毁时出现（本页没有释放路径，这里只是把契约写全）。
+   */
+  const waitForAtmosphere = async (): Promise<void> => {
+    const result = await atmosphere.ready;
+    if (result === 'ready') return;
+    fail(new Error(result === 'error'
+      ? atmosphere.getSnapshot().failure ?? '大气实例出错（原因未知）'
+      : '大气实例在加载期间被销毁'));
+  };
 
-  const waitForReady = () => Promise.resolve({
-    recipeId: recipe.id,
-    buildMs,
-    instances: instanceTotal,
-    chunks: initialStats.chunks,
-    instancedMeshes: initialStats.instancedMeshes,
-    sources: tablesFirst.length,
-    deterministic,
-    overrides,
-  });
+  const waitForReady = async () => {
+    await waitForAtmosphere();
+    return {
+      recipeId: recipe.id,
+      buildMs,
+      instances: instanceTotal,
+      chunks: initialStats.chunks,
+      instancedMeshes: initialStats.instancedMeshes,
+      sources: tablesFirst.length,
+      deterministic,
+      overrides,
+    };
+  };
 
-  const run = () => new Promise<BenchResult>((resolve) => {
-    resolveRun = resolve;
-    warmupTimestamps.length = 0;
-    sampleTimestamps.length = 0;
-    sampleCalls.length = 0;
-    sampleTriangles.length = 0;
-    vantageOverride = null;
-    runEnd = 0;
-    runStart = performance.now();
-    setState('running');
-  });
+  const run = async (): Promise<BenchResult> => {
+    // 没出帧的帧不计入采样：等大气就绪再起表；失败时状态保持 error、带着原因拒绝。
+    await waitForAtmosphere();
+    return new Promise<BenchResult>((resolve) => {
+      resolveRun = resolve;
+      warmupTimestamps.length = 0;
+      sampleTimestamps.length = 0;
+      sampleCalls.length = 0;
+      sampleTriangles.length = 0;
+      vantageOverride = null;
+      runEnd = 0;
+      runStart = performance.now();
+      setState('running');
+    });
+  };
 
   const setVantage = async (name: 'far') => {
     if (name !== 'far') throw new Error(`未知机位：${name}`);
@@ -414,6 +483,10 @@ async function main(): Promise<void> {
     setVantage,
     conditions,
   };
+
+  // 桥先挂上再等大气：加载期间 getState() 报 building，失败时报 error 并带原因。
+  await waitForAtmosphere();
+  setState('ready');
 }
 
 main().catch((error) => fail(error));

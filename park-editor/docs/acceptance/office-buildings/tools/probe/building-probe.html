@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>building probe</title>
+    <style>
+      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #10141a; }
+      #probe-root { position: fixed; inset: 0; }
+      #probe-hud {
+        position: fixed; left: 8px; top: 8px; z-index: 10;
+        font: 12px/1.5 Consolas, monospace; color: #9fb3a5;
+        background: rgba(10, 14, 12, 0.72); padding: 6px 10px; border-radius: 4px;
+        pointer-events: none; white-space: pre;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="probe-root"></div>
+    <div id="probe-hud" data-testid="probe-hud">probe booting…</div>
+    <div data-testid="probe-ready" hidden></div>
+    <script type="module" src="/src/dev/buildingProbe.ts"></script>
+  </body>
+</html>
