@@ -1,46 +1,35 @@
-# TASKS — 新版任务导航
+# TASKS — 待办导航
 
-> 这里只导航新版工作。根目录 `tasks/` 下的旧任务书已全部转为历史资料，其 Current / Next / 冻结状态不再有效。
+> 只写要做什么。完成的工作进 [`docs/history/README.md`](docs/history/README.md)。
 
-## Current
+## 进行中
 
-- **T041 写字楼程序化建筑资产（已完成 2026-12-04，待用户过目与裁定——收口依用户 2026-12-04 指令「没有大问题直接清理收口，测试太过度了」；原指令 2026-12-03：「参考 generator_city 设计与 15_glass_curtain_wall.glsl 材质，资产库新增程序化建筑样式，中国大城市写字楼风格，质感真实，反复迭代至完成」）**：执行位置 = worktree `D:/3D-editor/.worktrees/park-editor-rebuild`（park-editor 内）。范围 = `src/assets/building/` 新建 4 资产（`asset_office_glass_tower` 单元式玻璃幕墙塔楼 / `asset_office_ribbed_tower` 竖向翼板幕墙塔楼 / `asset_office_band_block` 横带窗板写字楼 / `asset_office_podium_complex` 裙楼综合体）——catalog（category 'building'，levels 三档声明）+ geometryRegistry/materialRegistry 注册 + 幕墙 shader 材质（GLSL 配方转译：板格/竖梃横梃/密封胶缝/Fresnel 天空反射/分格哈希内透与遮帘/裙楼大堂；程序化反射不依赖 envMap——场景无 PMREM， PlazaPaving onBeforeCompile 先例同型）+ 单测 + 临时 DEV 探针页（`building-probe.html` + `src/dev/buildingProbe.ts`，vehicleProbe 先例，任务收尾删除）。边界：不碰旧区与根 `package.json`；零新依赖；不 git 提交；不触碰 worktree 内既有未提交改动（task-14a/b 证据与 perf 工件）。验收 = 范围内测试（见下「测试范围」）+ 探针视觉迭代至质感真实 + reviewer（异模型）交叉验收；TASKS/PROGRESS 同步不提交。**待用户裁定**：①质感是否达标（证据 `park-editor/docs/acceptance/office-buildings/README.md`——探针 14 视图、真实编辑器 App 18 张、LOD 三档并排 12 张）；②导出查看器 / 实例池 LOD 切档阈值 high<35 m / mid<80 m（`DEFAULT_LEVEL_ENTER_DISTANCES`，按植物体量定）是否按资产体量缩放——本轮未改阈值，已在楼这一侧收敛（三个盒体楼三档同几何；竖纹塔 low 档切档有轻微可见变化）；③是否提交（worktree 内未提交）。
-  - **T041 进度（2026-12-04）**：①第一、二轮施工落地——4 资产全链（几何三档 / catalog·geometryRegistry·materialRegistry·viewerZip 四处接线 / 单测 `buildingAssets` 13 条）；②主代理目视判读第二轮截图定位四病灶（玻璃白板＝辐射标定错误：场景是曝光 5 的后处理 ACES / 层间带藏青 / 掠射面细节消失＝`facadeLod` 取 `min(panelPx)` 的 bug / 翼板橄榄色＝大气地面反照率 `#5f7444` 的反弹光），随后以运行时 shader 原型定稿 **v5**（`park-editor/temp/office-lookdev-patch.js`，参考图 `temp/building-probe/lookdev/v5-*.png`）：反射为主模型（Schlick F0 0.40 + 镀膜色）、程序化昼间环境 `ofEnv`（天空渐变 + 远近两层城市剪影带窗格 + 地面 + 地平雾霭——对应参考 GLSL 的 `exterior(r)`）、逐板倾斜马赛克、自顶降下的遮帘与吊顶灯带点亮格、大堂清玻璃、金属件走同一环境反射、显示色→场景辐射按曝光 5 逆解 ACES（缩略图管线经 `TONE_MAPPING` 分支自适应）；已验证普通 Mesh 与 InstancedMesh 两条路径渲染一致；③第三轮 builder 交付（10:12 落盘）：原型移植进 `officeMaterials.ts`（GLSL 逐字 + 产品化适配 + 参数表带类型 + uniform 全表挂 userData + 参考出处署名）、四构建器补屋顶设备 / 入口门框 / 桅杆、屋面砖格加强、单测 19 条；主代理逐张目视复核 14 视图通过（builder 取样 21 框通道差 ≤2 级），并在**真实编辑器 App** 取证：资产库四张缩略图出图、九张卡经资产库点击放置全部上屏（生成日志 9/9 ready、console 无错误）；④四轮打磨与 LOD 连续性（完成）：主代理落地两处打磨——金属件环境反射改「无窗格平均」读向（雨棚/压顶/翼板上的锐窗格点阵消除）、玻璃反射入口按屏幕足迹抗锯齿（远景不闪烁，近景逐像素不变）；LOD 取证发现**导出查看器的分块 LOD 阈值 high<35 m / mid<80 m 是按植物定的**（`DEFAULT_LEVEL_ENTER_DISTANCES`，编辑器本身恒取最高档）——100 m 写字楼在查看器里超过约 96 m 即 low 档，原 low=12 三角形素盒会在阈值处跳变；策略阈值属既有系统设计本轮不改（是否按体量缩放待用户裁定），改在楼这一侧收敛（builder 第四轮落地：三个盒体楼三档同几何、竖纹塔 mid=high 且 low 档把翼板画在立面、移除按档降位的 uDetail；冻结时间同机位像素差——三盒体楼三档逐像素一致，竖纹塔 low−high 均差 0.8–1.9 级）；⑤最终源码范围内检查全绿（tsc 0 / lint 0/0 / 三份单测 43 / 查看器 tsconfig 0 / e2e 2 passed；e2e 取样框浮点下标缺陷已修）+ 真实 App 九卡重拍（9/9 ready）+ 证据归档 `park-editor/docs/acceptance/office-buildings/`；⑥交叉验收：reviewer（GLM-5.4）对 builder（GLM-5.3-Flash）施工件「有条件通过」（阻断 0 / 应修 2 / 建议 9，V1–V8 全过），builder 新实例对主代理起草件（e2e spec、`ofEnv` 抗锯齿写法——与 reviewer 同模型，故换模型复核）「通过」（建议 4）；⑦第五轮处置（完成）：合并两路意见派 builder——应修 2（注释「切档不跳变」夸大、一条单测断言恒真）+ 采纳的建议（程序缓存键按 shader 变体收敛、`SOLID_MAIN` 导数提到分支外、屋面高/总高与构建器常量真互证、恒等类用例逐位比较、注释按代码事实改写、e2e 帧差限定取景口 + 缩略图不过曝断言）；记档不改（`ofToScene` 高饱和暖色残差、裙楼顶机房盒埋入塔身、Worker 传输非直接断言、`ofEnv` ±π 接缝列）；⑧复验与收口（完成）：主代理在最终源码上独立复验全绿（tsc 0 / lint 0/0 / 三份单测 43 / 查看器 tsconfig 0 / e2e 2 passed 57.7s；第四、五轮代码探针截图 33 框通道差全 0；App 九卡重拍 9/9 ready）；reviewer 增量复验按用户指示提前停止、未出完整报告；收口前订正两处注释（`ofToScene` 残差注释的因果表述与实测相反——目标色在 ACES 可达色域内、残差为两轮乘性修正收敛不足；`SOLID_UNIFORMS` 段注释遗漏）；探针页与 `temp/` 原件已删（证据目录 `tools/` 留档）、5183 已停、删后 tsc 0；未提交 git。
-  - **T041 测试范围（用户指令 2026-12-04「本次任务测试，只涉及这几个楼」）**：只跑 `tests/unit/buildingAssets.test.ts`、`assetCatalog.test.ts`、`viewerZip.test.ts`（含写字楼接线）+ 新增定向 e2e `tests/e2e/office-buildings.spec.ts`（资产库卡片与预设 → 缩略图管线 → 放置链 Worker/InstancedMesh 上屏 → dusk 卡近景点亮格差分）；`tsc -b`、`lint`（写字楼文件零告警）照跑；**不跑全量 unit / 全量 e2e / build / check:isolation / verify:isolation**。
-- **阶段 2 已由无人值守工作流全链执行完毕（2026-11-20–24），待用户复核验收**：计划（`docs/superpowers/plans/2026-11-19-park-editor-stage2-full-generation.md`，2026-11-20 修订版）14 任务全数落地、逐任务提交；结果摘要与基线数字见下方「最近完成」首条，证据总入口 = `park-editor/docs/acceptance/stage2/README.md`（各任务 `task-*.md`）。
-- 前置插入任务「旧程序化资产全量兼容迁移」已完成收口（批次提交至收口 `00b75e1`＝N019 隔离实测证据；记录 `docs/acceptance/stage2/asset-migration.md`），其遗留 10 项设施市政源池文件由阶段 2 Task 0 预检提交 `88ca53e` 处置。
-- 执行位置：`D:/3D-editor/.worktrees/park-editor-rebuild`（分支 `feature/park-editor-rebuild`）；阶段 0+1 基线 `4d291a1` → 资产迁移批次 → 阶段 2 Task 0 预检 `88ca53e` ＋ 14 个任务提交 `b91c7e8`（Task 1）→ `6403eb1`（Task 14b）在案，分支未 push。
-- **待用户复核**：①阶段 2 执行结果与证据集（含过目①/② 材料 `checkpoint-1/`、`checkpoint-2/`）；②worktree 工作树尚有未提交改动——最终 `verify:isolation` 修复轮的测试侧加固（`tests/e2e/perf-benchmark.spec.ts` 采样器未命中重试、`scripts/verify-isolation.mjs` 两处跨阶段选择器维护）与 `task-14a/b.md` 证据补记、复跑 perf 工件（stamp `20261123185645`/`20261123190521`）——本轮 TASKS/PROGRESS 同步不运行 git 提交，随证据一并留用户复核；③核显档性能验收位「未验证—待硬件」，机型待用户提供。
-- 计划效力说明：2026-11-19 编写、2026-11-20 经十项前置裁定＋七项评审裁定终审修订的阶段 2 计划即本轮执行依据（裁定全文见计划文件头部裁定块）；「待用户批准开工」状态已闭合——阶段 2 于 2026-11-20 起由无人值守工作流执行（Task 0 预检 18:46、Task 1 提交 22:29；过目点、性能不达标仲裁与 Task 14 冻结清单均按 2026-11-20 无人值守裁定代理化），执行记录以提交链与证据集为准。
+暂无。
 
-## 最近完成
+## 待裁定
 
-- **T041 写字楼程序化建筑资产完成**（2026-12-03–04，worktree 内未提交，待用户过目）：资产库新增 4 个中国大城市写字楼资产（玻璃幕墙塔楼 / 竖纹幕墙塔楼 / 横带窗板楼 / 裙楼综合体，9 张预设卡）——`park-editor/src/assets/building/` 7 文件（幕墙 / 金属件 onBeforeCompile shader + 四构建器 + 几何工具 + 色卡域单源），catalog / geometryRegistry / materialRegistry / viewerZip 四处接线（仅新增行），单测 `buildingAssets` 19 条 + `assetCatalog` / `viewerZip` 增量断言，定向 e2e `office-buildings.spec.ts` 2 条；零新依赖。设计：GLSL 幕墙配方转译（反射为主 Schlick F0 0.40 + 镀膜色、程序化昼间环境、逐板倾斜马赛克、遮帘与吊顶灯带点亮格、大堂清玻璃；显示色→场景辐射按曝光 5 逆解 ACES，缩略图经 `TONE_MAPPING` 分支）；LOD——三个盒体楼三档同几何（272 / 252 / 312 三角形），竖纹塔 mid = high（1160）且 low 84 三角形 + shader 把翼板画在立面；程序缓存键按 shader 变体两枚。五轮迭代（全链落地与四病灶定位 → 运行时原型 v5 → 移植 → 打磨与 LOD 连续性 → 验收意见处置）。门（用户限定测试范围「只涉及这几个楼」）：最终源码 `tsc -b` 0、`lint` 0 errors（写字楼文件 0/0）、三份单测 43 passed、查看器编译配置类型检查 0、定向 e2e 2 passed。交叉验收：reviewer（GLM-5.4）对 builder（GLM-5.3-Flash）施工件「有条件通过」（阻断 0，应修 2 已闭合，建议 9 已处置或记档）；builder 新实例对主代理起草件（e2e spec、`ofEnv` 抗锯齿写法——与 reviewer 同模型故换模型复核）「通过」；第五轮改动面的 reviewer 增量复验按用户指示提前停止（主代理独立复验全绿、探针 33 框通道差 0）。证据：`park-editor/docs/acceptance/office-buildings/`（README + 探针 14 视图 + 真实编辑器 App 18 张 + LOD 三档并排 12 张 + 日志 + 复拍脚本留档）。**未验证**：导出查看器实机 LOD 切档 / build / 独立运行；全量 unit、全量 e2e、build、check:isolation、verify:isolation；核显档性能。收口：探针页与 `temp/` 原件已删、5183 dev 服务已停、未提交 git。
-- **阶段 2 全链执行完成**（2026-11-20–24，无人值守工作流、逐任务提交 `b91c7e8`→`6403eb1`）：
-  - **范围落地（14 任务）**：Task 1 三区停靠布局/场景树/单一上下文属性 → Task 2 场景导航、Q/W/E/R 变换 gizmo、资产库卡片与状态栏（重门①＋过目① PASS）→ Task 3 查看器同步 v2 与多档全链合拢（manifest v2 分块/按档几何、snapshotLoader v2 同策略切档、同机位对照；重门②＋过目② PASS）→ Task 4 类别生成注册表、草地与水面 → Task 5 广场四预设、规则花坛 formal-bed 与边缘石定档（萱草/麦冬迁移接线）→ Task 6 道路四预设、路口归属规则与绘制携带预设 → Task 7 围墙两预设（实体围墙＋铁艺围栏）与 MATERIAL_ROLES 扩 wall → Task 8 绿篱两预设（连续修剪绿篱体＋有机绿篱带）与 MATERIAL_ROLES 扩 hedge → Task 9 T 字与端点连接、连通网络局部重算与撤销 → Task 10 轮廓边线转路径快照 → Task 11 停车场布局 → Task 12 派生资产整体脱离 → Task 13 技术卫生与阶段 1 遗留清理（13a/13b/13c，含接触阴影定档）→ Task 14a/b 双档性能正式验收＋黄金路径双文件＋证据集。
-  - **门与过目**：每任务经 typecheck / test:unit / test:e2e 质量门，重门任务（2/3/5/8/11/13/14）加 lint / check:isolation / build（门序与命令见各 `task-*.md`）；过目①（Task 1/2 UI 基线，`checkpoint-1/`）与过目②（Task 3 LOD 切换帧，`checkpoint-2/`）均 PASS；冒烟两档达标（迭代 0 轮即过门：20k **53.24** / 100k **36.71** fps ≥30——`perf-smoke.md` §3/§4；其后 cell 12m 数据定档迭代为余量优化，非过门修复）。
-  - **全量门失败项四处均最小修复后复跑绿**：Task 3 typecheck 一次（perf-smoke.md §3 复证轮）；Task 11 bambooAssets 压力测试补 240s 家族同型超时；Task 14 recovery.spec 两读竞态（`task-14b.md` §8）；`verify:isolation` perf 采样器未命中重试＋verify-isolation.mjs 两处跨阶段选择器（`task-14b.md` §9，产物见 Current 待复核项②）。
-  - **基线数字**（读自 `docs/acceptance/stage2/` 实存证据）：全量 unit **40 文件 517 passed**（`task-13b.md`:51 收口基线、`task-13c.md`:60 复证）；default 全量 e2e **95 passed**、隔离副本全量 e2e **105 passed（15.5m，stage2 黄金路径在内 3.4m 通过）**（`task-14b.md` §1/§9）；`verify:isolation` **passed: true** 全 11 步（临时排除旧区独立实测，导出 4,675,063 bytes、查看器空目录 ci/typecheck/build/ready 全过）；重门⑦全量门六连通过（lint/typecheck/check:isolation/全量 unit/全量 e2e/build——`6403eb1` 提交正文）。性能正式验收（独显档 RTX 2080 Ti，冻结清单自动采集、阈值测试硬断言、双 stamp 在档——`task-14a.md`）：100k-dgpu 平均 **36.83 fps**（复跑 36.87）≥30 ✅；可见反馈 p95 **28.1ms**（复跑 27.2ms）＜100ms ✅；区域/路径重算 p95 **1.1/0.5ms**（复跑 1.0/0.7ms）＜2s ✅；20k-igpu 本机独显参照 53.46/53.48 fps；文件耗时单列：保存 157ms／打开 776ms／导出查看器 659ms（4.37MB）。
-  - **遗留**：核显档性能**未验证—待硬件**（机型未提供，不以独显代测——`task-14a.md` §3）；e2e 经 DEV 模块路径直读 store 延后记档（阶段 1 延续项）；其余观察位（layer-reference 收敛未扩面、project-base.spec 无条件写盘、bambooAssets 偶发 flake、end 对近景像素噪声、MCP 亲判通道间歇 400、查看器/编辑器 canvas 宽高比双轨承证）见 `stage2/README.md` §6；阶段 3（SVG/GeoJSON）不在本计划范围。阶段 1 遗留清单已处置完毕（顶点手柄对比度与状态栏「生成中」瞬时缺失＝Task 2b、边缘石定档＝Task 5、路口归属＝Task 6/9、pointercancel 回滚与 recoveryDb 多项目＝Task 13a、snapshotBuilder 三项/MOUSE/viewerZip 三元＝Task 13b、接触阴影定档＝Task 13c、N027 UI 与双档性能＝本阶段）。
-- **阶段 2 计划编写完成 + 终审修订**（2026-11-19/20）：14 任务/七批次/过目点与质量门成稿；2026-11-20 七项评审裁定逐条落位（22 处编辑：`lodLevel` 清零统一 `level` 族、`MATERIAL_ROLES` 单源、Task 9 连通分量局部重算 + N011 落地粒度记档、Task 12 严守 §4.7 身份语义、Task 13 阴影降视觉观察指标、Task 1 底图语义钉死、Task 14 双黄金路径；复核 `lodLevel` 零活引用）。
-- **阶段 1 用户验收通过**（2026-11-19）：用户确认验收；同日经 grill-me 质询完成阶段 2 十项前置裁定并启动计划编写。
+1. N035 终稿：实际删除 24 处（产品规格 10、技术架构 14），比裁定时的 13 处多。推荐照终稿。
+2. 技术架构 §15.1 仍写「导出查看器」「查看器 ZIP」，而 §15.2 已不导出。推荐改成「查看器模板」，与 `park-editor/scripts/check-isolation.mjs` 实际扫的对象一致；这是改写规格，须你点头。
+3. 资产迁移（N028）没有单独验收记录。推荐按「随阶段 0–2 一并验收」记入 history。
+4. 12-07 基线的 7 份日志只在被忽略的 `temp/` 里。推荐不入库：数字已记 PROGRESS，要复核就重跑。
+5. 车辆资产升级：12-04 的在途改动在 `stash@{0}`（6 个文件），工作区里没有。继续、另立任务还是作废。
 
-- **UI 基线修订 N027**（2026-11-19，用户逐项裁定）：规格第 4.2、5 章换锚——三区停靠布局（右＝场景树+上下文属性、底＝资产库，默认全开、无预设体系、无小地图）、Blender 式场景导航（删除「平移」工具）、Q/W/E/R 工具切换式 gizmo（区域/路径支持整体移动/旋转/等比缩放）、资产卡片基线＝缩略图预览+预设选择（附属能力后期再裁）。只改文档未动代码，实施归阶段 2 计划。
-- **broad review 裁决修订轮**（2026-11-19，用户逐项裁决后实施）：修复 generationController 失败后撤销回旧源的 failed 状态残留（TDD：新建单测红→绿 + e2e 回归）；花坛散布约束（离边 ≥0.25m、同物种株距 0.7/0.22）改逐株直接断言；重负载 spec（viewer-export/local-regeneration）拆 heavy project 串行错峰；check-isolation 补盘符绝对路径与 file:// URL 跨区扫描（+3 拒收/+1 放行用例，真树零误报）；验收证据同步（性能数字/截图口径、11:47 失败轮补记、verify:isolation 步数表述、task-12 tsconfig 补记）。waitForSettled 稳定判定经复核 Task 13 已闭合。约 20 条计划偏差记档经用户认可。复跑门：lint 0/0、typecheck 0、check:isolation 绿、unit 16 文件 170、e2e 60/60（10.3m）、build 绿；verify:isolation 沿用 Task 13 轮（改动全在新区内部，详见 stage1 README 裁决修订节）。
-- **阶段 1 Task 4–13 完成**（2026-11-19，动态工作流）：中性轮廓与顶点编辑、实体花坛与确定性散布、十字路口园路、香樟薄适配与独立变换、参考底图、`.park.json` 保存恢复、IndexedDB 恢复点、版本化快照、查看器 ZIP 导出、全链路收口。每任务由独立实现者按 TDD 实施，经脚本质量门（lint / typecheck / check:isolation / 全量 unit / 受影响 e2e；Task 13 为全量门含 build 与 `verify:isolation` 临时排除旧区独立实测）与独立评审员各 1 轮通过。证据：`park-editor/docs/acceptance/stage1/` 与运行交付物（执行报告 / 验收记录）。期间按性能审计修复测试基建：playwright `workers: 2` + trace 关闭截屏/快照附件（依据 N024 冻结测试条件）。
-- **阶段 1 Task 1–3 完成**（2026-11-18）：Worker 协议/最新任务判定/可转移 Artifact、默认项目底座/天空/光照/相机命令、芒草与葱莲薄适配及主线程材质边界；审查树 `97535a5` / `a60a354` / `4b944e4`。
-- **阶段 0 全部完成**（2026-11-18）：独立工程与质量门、设计源/语义命令/Zustand、视口优先布局、Three.js WebGL2 视口运行时；Stage 0 审查树 `2dfb85f`。
-- **阶段 0 与阶段 1 实施计划完成**（2026-11-17）：阶段 0 拆为 5 个任务，阶段 1 拆为 13 个任务。
-- **新版技术架构与开发验收规则通过**（2026-11-17）：N001–N026 已成为实施计划依据。
-- **新产品规格正式通过**（2026-11-17）：产品目标、首版范围、交互、交付物与验收边界已成为新版产品基线。
+## 待办池
 
-## Next
+主代理维护顺序，新待办排末尾；轮到第一位时展开成上面的五行卡。
 
-- 用户复核阶段 2 执行结果（证据总入口 `park-editor/docs/acceptance/stage2/README.md`）与 worktree 未提交的 `verify:isolation` 修复轮改动，裁定验收与提交；分支 `feature/park-editor-rebuild` 未 push。
-- 核显档性能验收：机型待用户提供，到位后按冻结协议实机补测（正式验收位现「未验证—待硬件」；独显档 RTX 2080 Ti 已达标）。
-- 阶段 3（SVG/GeoJSON）计划待用户确认后另行编写，不自动开始。
-
-## 历史任务
-
-- [旧版任务资料](tasks/README.md)：保留用于追溯，未完成项表示旧路线被取代，不表示已完成。
-- [旧版规则归档](docs/archive/legacy-editor/README.md)：换锚前副本，只读。
+1. 移除旧区与 4 份旧文档，保留 `scripts/check-docs.mjs`：需用户点名重门，并说明是否加 `verify:isolation`
+2. 排查 `shader-specialist` 未加载：文件开头的死文本已清，新会话里仍不出现就查设置里的 Subagents 开关
+3. 停跑保存与查看器的相关测试（DECISIONS N035）：只测这些功能的用例用配置跳过，混合用例保留
+4. 隔离脚本去掉「旧区」语义，查看器步骤停跑：`park-editor/scripts/check-isolation.mjs`、`park-editor/scripts/verify-isolation.mjs`。处理前点名 `verify:isolation`，第 7–11 步仍会导出并验收查看器
+5. 串行重跑全量 e2e，补一份无负载的完整记录并排查耗时：需用户点名重门（12-07 分段合计约 103 分钟，11-24 记录 15.5 分钟）
+6. 清理旧版遗留的本地目录、`temp/` 下 28 个已跟踪文件与 `.zcode/` 旧内容：先出清单
+7. 保存与查看器功能重构：范围待用户说明；查看器 LOD 切档阈值随它处理
+8. 阶段 3：SVG / GeoJSON 导入。计划待用户确认后另行编写，不自动开始
+9. 底景能力是否写入产品规格：先做规格与代码对账
+10. 16 类无预设卡设施资产放置必失败：`generation.worker.ts`，展开前先复验
+11. 闭合车行路环生成灰白街区底面：路网生成器，展开前先复验
+12. e2e 直读 DEV store，改建正式诊断接口
+13. 阶段 2 的 6 个观察位（非阻塞）：`park-editor/docs/acceptance/stage2/README.md` §6
+14. 核显档性能验收：待硬件
+15. 底景扩展补验收证据目录

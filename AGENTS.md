@@ -1,57 +1,60 @@
-# AGENTS.md — 新版项目规则
+# AGENTS.md — park-editor 项目规则
 
-## 权威入口
+> 只写读仓库发现不了、又容易反复违反的规则。
 
-- 产品目标、领域语言与首版范围：[`docs/superpowers/specs/2026-11-16-park-rapid-editor-design.md`](docs/superpowers/specs/2026-11-16-park-rapid-editor-design.md)。该文件已于 2026-11-17 通过，是新版产品基线。
-- 当前工作看 [`TASKS.md`](TASKS.md)；新版治理决策看 [`DECISIONS.md`](DECISIONS.md)；当前状态看 [`PROGRESS.md`](PROGRESS.md)。
-- 每次任务先读本文件和 TASKS，再按任务读取产品规格或相关新版决策。旧资料只在任务明确需要历史参考时定点读取，不作为启动必读。
-- 冲突处理：用户当前明确指令 > 本文件 > 已确认的新产品规格与新版决策 > TASKS / PROGRESS。TASKS 与 PROGRESS 只导航和记录状态，不产生新规则；不得回退到旧裁定解释新版。
+## 开工
 
-## 同仓双区与严格隔离
+1. 依次读本文件、[TASKS.md](TASKS.md)、[PROGRESS.md](PROGRESS.md)。
+2. 按任务再读：[产品规格](docs/superpowers/specs/2026-11-16-park-rapid-editor-design.md)、[技术架构](docs/superpowers/specs/2026-11-17-park-editor-architecture-design.md)、[DECISIONS.md](DECISIONS.md) 相关条目。
+3. 冲突序：用户当前明确指令 > 本文件 > 已通过的规格与 DECISIONS > TASKS、PROGRESS。不得拿旧版裁定解释新版。
 
-- 新版在同一仓库重建，新区命名与目录方案由后续新版技术架构决定；方案确定前不预设代码结构。
-- 新版不得直接 import 旧区代码，也不得依赖旧区配置、测试或脚本才能开发、运行、测试、构建或导出。
-- 隔离检查须覆盖静态与动态 import、路径别名、URL 与资源引用、环境配置、构建和测试脚本，以及查看器导出包。
-- 复用旧成果的含义是：复制迁移到新区、按新需求改造，并由新版测试和验收接管。阅读旧代码或选用旧素材不构成跨区依赖授权。
-- 新版独立的最终证据是：在临时排除旧区的环境中，开发、运行、测试、构建和查看器导出仍全部成立。旧区长期保留或移除另行决定。
+## 文档更新纪律
 
-## 旧体系的现行效力
+由主代理执行；子代理不改 TASKS、PROGRESS、`docs/history/`、DECISIONS。
 
-- 现有 `src/`、`tests/`、`assets/`、`tasks/`、`docs/procedural-assets/` 及其专用配置和脚本属于旧版实现或历史资料；旧版可以继续作为参考程序存在，但不是新版架构基线。
-- 旧任务中的 Current / Next / 冻结状态不再驱动工作。未完成的旧任务表示其执行路线已被新版取代，不表示已经完成。
-- 旧 Scene / Command 实现、九层 DAG、固定专业代理路由、Research Gate、asset-production Workflow、Family / Harness / 族门、LOD 基线、旧测试数量和旧完成记录均不是新版义务。
-- 旧规则的备份与归档索引见 [`docs/archive/legacy-editor/README.md`](docs/archive/legacy-editor/README.md)。归档资料保持只读，不通过逐条修补恢复其效力。
+- 需要验收的工作才建卡：接到任务即在 TASKS「进行中」建卡，五行齐全（目标、锚点、边界、完成、状态）。单点小改（不超过 3 个文件，不改接口与依赖）不建卡，在待办池留一行，做完即删。
+- 发现问题写 TASKS「待办池」；要用户拍板写「待裁定」并附推荐。
+- 改变结构、依赖、接口或验收口径的决定写 DECISIONS，新条目须经用户确认；一条不超过 500 字符，正文不改，修订用新条目。
+- 异模型评审通过或用户验收后，卡片移入 `docs/history/README.md`，按交付、证据、验收、遗留写成摘要，不复抄数字。提交由用户决定，有卡时提交说明写任务号。
+- 预算按 LF 计，注释也算：本文件 2,400 字符，TASKS 2,500，PROGRESS 1,200。TASKS 超了先压措辞，仍超就把要删的待办列进「待裁定」。当前分支、提交与推送状态只写 PROGRESS。
 
-## 当前工作边界
+## 工程命令（在 `park-editor/` 内执行）
 
-- 规则按「产品需求 → 新版技术架构 → 新版开发与验收规则 → 实施任务」重新产生，不继承旧技术答案。
-- 不删除旧区；任何扩大范围的动作须先获得用户明确指令。
-- 文档变更保持聚焦并保留可追溯性；代码阶段按变更面建立新版验证，不以历史测试全绿代替新功能验收。
-- 调试与验收只清理由当前任务启动的进程和页面，不停止用户已有服务。
+- `npm run` + `dev`、`lint`、`typecheck`、`check:isolation`、`test:unit`、`test:e2e`、`build`、`verify:isolation`。局部：`npm run test:unit -- <文件>`、`npm run test:e2e -- <spec>`。
 
-## 工程命令、目录约定与禁改清单（2026-12-03 追加）
+测试默认只跑受影响的，全量只在重门里跑。质量门只有两档：
 
-> 本节只补充命令、目录与禁改清单，不改变上文各条规则；执行位置与分支以 [`TASKS.md`](TASKS.md)「Current」为准。
+- **轻门**（完整独立的任务，即一张任务卡，结束时跑一次）：`typecheck` + 受影响的 `test:unit`；界面或交互任务加受影响的 `test:e2e`。不碰 `park-editor/` 源码、测试、配置与依赖的任务，只在仓库根跑 `node scripts/check-docs.mjs`。
+- **重门**（只在用户点名时）：`lint` + `typecheck` + `check:isolation` + 全量 `test:unit` + 全量 `test:e2e` + `build`，并由与施工异模型的评审者对完整 diff 做一轮评审。按用户说明加 `verify:isolation`。
+- 任务进行中只做自检，结果不作依据。受影响范围拿不准时先问用户，不自行跑全量。
+- 门由主代理或验收者跑，一次只跑一个门的命令，期间不并行其他负载；任何失败先单跑复核再判。
+- 用户限定测试范围时照办，记入任务卡「完成」行。
+- e2e 会改写已跟踪的证据文件，跑完默认还原；阶段收口时由用户决定取证入库。
 
-### 构建 / 测试命令
+## 目录
 
-- **新版工程 `park-editor/`** 是独立 npm 工程，下列命令一律在该目录内执行：`npm run lint`（oxlint）、`npm run typecheck`（`tsc -b`）、`npm run test:unit`（Vitest）、`npm run test:e2e`（Playwright）、`npm run build`（`tsc -b && vite build`）、`npm run check:isolation`、`npm run verify:isolation`；本地预览 `npm run dev`。
-- 只跑局部：`npm run test:unit -- <文件或过滤串>`、`npm run test:e2e -- <spec 路径>`。
-- 质量门口径（记录见 TASKS「最近完成」）：每任务过 `typecheck` / `test:unit` / `test:e2e`；重门任务加 `lint` / `check:isolation` / `build`；全量门 = lint、typecheck、check:isolation、全量 unit、全量 e2e、build 六连。
-- **根目录 `package.json` 的脚本（`npm test`、`npm run typecheck`、`npm run check:layers`、`npm run build` 等）属于旧版参考工程**，跑的是旧版页面与旧测试，不作为新版验收依据。
+- `park-editor/` 是唯一在维护的工程；模块职责见 DECISIONS N020。
+- `docs/superpowers/` 放规格与计划，`docs/history/` 放完成记录，`docs/research/` 放资产参数依据，`.zcode/` 放项目代理与技能。
+- 旧版以 `V1` 分支为准，查看用 `git worktree add <路径> V1`。根目录若仍有旧版的 src、tests、assets、tasks 等目录和 `package.json`，不改不删、不作新版依据。新版不 import、不依赖旧版代码、配置、脚本或资产；来源注释里的旧区路径以 V1 为准。
 
-### 目录约定
+## 禁改与须先问
 
-- 根目录 `src/`、`tests/`、`assets/`、`tasks/`、`docs/procedural-assets/` 及其专用配置与脚本（含根 `scripts/`、根 `package.json`）= 旧版参考工程。
-- 新版 = `park-editor/`：`src/`（`domain` / `state` / `generation` / `assets` / `instancing` / `runtime` / `snapshot` / `persistence` / `ui` / `benchmark` / `dev`，职责划分见 DECISIONS N020）、`tests/`（`unit` / `e2e` / `fixtures`）、`docs/acceptance/`（验收证据）、`viewer-template/`（导出查看器的独立源码工程模板）、`scripts/`。
-- 根目录 `AGENTS.md` / `TASKS.md` / `DECISIONS.md` / `PROGRESS.md` = 新版规则与导航；`docs/superpowers/` = 规格与计划；`docs/archive/legacy-editor/` = 只读归档。
-- **当前位置**：`park-editor/` 目前只存在于 worktree `D:/3D-editor/.worktrees/park-editor-rebuild`（分支 `feature/park-editor-rebuild`），`main` 上没有；新版施工与测试都在该 worktree 内进行。
+绝不改：
 
-### 不许改的文件与动作
+- `docs/history/` 只增不改。
+- 已通过的产品规格与架构设计，只能经用户裁定修改；`DECISIONS.md` 已确认条目的正文。
+- `package.json`、`package-lock.json` 不新增、不升级依赖。
+- 不动用户未提交的改动；只清理本任务启动的进程和页面，不停用户已有服务。
 
-- `docs/archive/legacy-editor/`：只读归档，不改。
-- 已通过的产品规格 `docs/superpowers/specs/2026-11-16-park-rapid-editor-design.md` 与 [`DECISIONS.md`](DECISIONS.md) 的已确认条目：只能经用户裁定修改，代理不得自行改写。
-- 旧区 `src/`、`tests/`、`assets/`、`tasks/`、`docs/procedural-assets/` 及其专用配置与脚本：不改、不删。
-- 依赖：根目录与 `park-editor/` 的 `package.json`、`package-lock.json` 不新增、不升级；确需新依赖先获用户明确指令。
-- 新区文件不得添加指向旧区的 import、路径别名、URL 或资源引用。
-- Git：不 `commit`、不 `push`、不改写历史，不动用户未提交的改动；提交与否由用户裁定。
+须先问用户：
+
+- Git：`commit`、`push`、改写历史。
+- 删除或移动整片目录；历史换锚。
+- 扩大任务范围：规格外功能、新依赖。
+
+## 代理与验收
+
+- 施工与验收必须异模型，同模型自查不算验收：`builder` → `reviewer`；主代理或同模型代理的改动 → `cross-reviewer`。不建卡的小改，改了代码或脚本也要验收，纯文字改动不用。
+- 验收一轮即止：阻断改完、自检通过就收口，不为建议再开复核。
+- 完成声明引用实际命令与输出；没运行的标「未验证」，不以历史测试数量充数。
+- 视觉与性能：固定 seed、机位、环境；真实 GPU 的有头浏览器，近中远截图由验收者判读，质感取舍交用户过目；不用 headless 软件渲染或静态检查代替。

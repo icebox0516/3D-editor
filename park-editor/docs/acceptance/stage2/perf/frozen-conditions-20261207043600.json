@@ -1,0 +1,177 @@
+{
+  "stamp": "20261207043600",
+  "frozenAt": "2026-12-07T04:36:00.308Z",
+  "ruling": "计划 Task 14 Step 1（2026-11-20 无人值守裁定 4：冻结清单自动采集；冻结后不得测后择优）",
+  "hardware": {
+    "gpuName": "NVIDIA GeForce RTX 2080 Ti",
+    "gpuDriver": "610.88",
+    "os": "Microsoft Windows 11 专业版 10.0.26300 build 26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13400",
+    "node": "v22.22.1",
+    "browser": "chromium 159.0.8154.6"
+  },
+  "display": {
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "screenWidth": 1920,
+    "screenHeight": 1080,
+    "devicePixelRatio": 1
+  },
+  "resolution": "1920×1080",
+  "qualityTier": {
+    "benchmark": {
+      "shadows": "on（PCFShadowMap）",
+      "lod": "auto（距离切档：enter high 35m / mid 80m）",
+      "pixelRatio": 1
+    },
+    "editor": {
+      "shadows": "on（PCFShadowMap，src/runtime/viewportRuntime.ts:81-82）",
+      "lod": "auto（分块实例池距离切档）",
+      "pixelRatio": "min(devicePixelRatio, 2)＝1（本机 DPR 1）"
+    }
+  },
+  "tiers": {
+    "100k-dgpu": {
+      "status": "正式验收（独显档）",
+      "hardware": "NVIDIA GeForce RTX 2080 Ti 驱动 610.88"
+    },
+    "20k-igpu": {
+      "status": "未验证—待硬件（核显机型未提供，不以外推或独显代测冒充）",
+      "hardware": null,
+      "fallback": "沿 Task 3 兜底：本机独显同协议参照记录，非核显验收位"
+    }
+  },
+  "recipes": {
+    "20k-igpu": {
+      "recipeId": "20k-igpu",
+      "label": "2 万实例·核显目标档（本机先以独显实测，核显机型待定）",
+      "seed": 20260301,
+      "totalInstances": 20000,
+      "site": {
+        "width": 130,
+        "depth": 100
+      },
+      "species": [
+        {
+          "assetId": "asset_tree_camphor",
+          "preset": "default",
+          "count": 3000,
+          "morphSlots": 4
+        },
+        {
+          "assetId": "asset_herb_miscanthus",
+          "preset": "default",
+          "count": 4000,
+          "morphSlots": 2
+        },
+        {
+          "assetId": "asset_herb_zephyranthes",
+          "preset": "default",
+          "count": 13000,
+          "morphSlots": 2
+        }
+      ],
+      "chunkCellSize": 12,
+      "levelEnterDistances": {
+        "high": 35,
+        "mid": 80
+      },
+      "cameraLoopMs": 55000,
+      "cameraWaypoints": 6,
+      "quality": {
+        "shadows": "on（PCFShadowMap）",
+        "lod": "auto（距离切档：enter high 35m / mid 80m）",
+        "pixelRatio": 1
+      },
+      "protocol": {
+        "warmupMs": 10000,
+        "sampleMs": 60000
+      },
+      "overrides": {}
+    },
+    "100k-dgpu": {
+      "recipeId": "100k-dgpu",
+      "label": "10 万实例·独显档（RTX 2080 Ti）",
+      "seed": 20260302,
+      "totalInstances": 100000,
+      "site": {
+        "width": 260,
+        "depth": 200
+      },
+      "species": [
+        {
+          "assetId": "asset_tree_camphor",
+          "preset": "default",
+          "count": 15000,
+          "morphSlots": 4
+        },
+        {
+          "assetId": "asset_herb_miscanthus",
+          "preset": "default",
+          "count": 20000,
+          "morphSlots": 2
+        },
+        {
+          "assetId": "asset_herb_zephyranthes",
+          "preset": "default",
+          "count": 65000,
+          "morphSlots": 2
+        }
+      ],
+      "chunkCellSize": 12,
+      "levelEnterDistances": {
+        "high": 35,
+        "mid": 80
+      },
+      "cameraLoopMs": 55000,
+      "cameraWaypoints": 6,
+      "quality": {
+        "shadows": "on（PCFShadowMap）",
+        "lod": "auto（距离切档：enter high 35m / mid 80m）",
+        "pixelRatio": 1
+      },
+      "protocol": {
+        "warmupMs": 10000,
+        "sampleMs": 60000
+      },
+      "overrides": {}
+    }
+  },
+  "p95OperationSet": {
+    "probe": "操作输入点（拖拽/点击＝窗口捕获 pointerup；参数填充＝标记＋fill，含一次往返的保守开销） → 第一次 revision/selection 提交后下一帧 rAF",
+    "scene": "四新类别区域（草地/水面/广场/停车场）＋一条道路＋一株香樟（构成见 task-14a.md）",
+    "ops": [
+      {
+        "id": "select",
+        "detail": "草地/水面区域中心交替点击选择",
+        "samples": 30
+      },
+      {
+        "id": "draw-vertex",
+        "detail": "草地顶点 (-2,-2)↔(0,0) 交替拖拽",
+        "samples": 30
+      },
+      {
+        "id": "tune-params",
+        "detail": "水面下沉深度 0.4↔0.5 交替填充",
+        "samples": 30
+      },
+      {
+        "id": "transform",
+        "detail": "广场 W 移动 gizmo X 轴 ±0.6m 交替整体拖拽",
+        "samples": 30
+      }
+    ],
+    "gates": {
+      "feedbackP95Ms": 100,
+      "regionRecomputeP95Ms": 2000,
+      "pathRecomputeP95Ms": 2000
+    },
+    "recomputeSampling": "编辑期生成日志 ready 条目（场景初建条目不计入）；预设切换轮：草地/水面/广场/停车场各 6、道路 20"
+  },
+  "fileTimings": [
+    "保存项目（点击→下载完成）",
+    "打开项目（选择文件→全部生成 settled＋状态就绪＋一帧渲染）",
+    "导出查看器（点击→下载完成；不含临时目录独立安装构建，归 viewer-export.spec）"
+  ]
+}

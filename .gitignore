@@ -1,14 +1,29 @@
 node_modules/
 dist/
 .vite/
-.zcode/
-shader-agent-temp/
 
-# 工作区素材不入库；正式验收取证统一落 docs/acceptance/（D31.9）
-screenshots/
+# .zcode 只入库 agents/、8 个在用技能目录和技能索引（DECISIONS N033），其余保持忽略
+.zcode/*
+!.zcode/agents/
+!.zcode/skills/
+.zcode/skills/*
+!.zcode/skills/README.md
+!.zcode/skills/3d-high-poly-models/
+!.zcode/skills/optimize-threejs-games/
+!.zcode/skills/shader-dev/
+!.zcode/skills/threejs-debugging/
+!.zcode/skills/threejs-landscape/
+!.zcode/skills/threejs-perf/
+!.zcode/skills/threejs-visual-validation/
+!.zcode/skills/web-shaders/
+
+# 工作区素材不入库；正式验收取证统一落 docs/acceptance/
+/screenshots/
 .vitest/
 .zcodeignore
+.verify-isolation-*
+# 旧版遗留的生成目录，随旧区移除时一并清掉
 docs/procedural-assets/probes/conifer/out/
 
-# 迁移批工作区 scratch（仲裁脚本/日志/临时截图）不入库，取证统一落 docs/acceptance/
+# 临时目录不入库
 temp/
